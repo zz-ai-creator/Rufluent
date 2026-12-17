@@ -4,7 +4,7 @@ export enum MenuChoice { command, checkbox, radio, toggle }
 export enum MenuPersistence { inherit-policy, keep-open, dismiss }
 export struct MenuEntry {
     checked-order:int, persistence: MenuPersistence,
-    id:string, label:string, sub-text:string, icon:image, disabled:bool, hint:string, href:string, split-end:bool,
+    id:string, label:string, sub-text:string, icon:image, icon-path:string, disabled:bool, hint:string, href:string, split-end:bool,
     kind:MenuChoice, name:string, checked:bool, header:string, divider:bool, grouped:bool, submenu:int,
 }
 import { RShadow } from "shadow.slint";
@@ -83,23 +83,36 @@ export component RMenuItem inherits Rectangle {
     }
 
     accessible-action-default => { if !self.item.disabled { invoke(); } }
-    if root.item.icon.width > 0: Image {
-        x: root.rtl ? parent.width - root.inset - 26px : root.inset + 6px; y: (root.line-box - self.height)/2; width: 20px; height: 20px; source: root.item.icon;
-        colorize: root.item.disabled ? S.color-neutral-foreground-disabled(root.theme-index) : root.current ? S.color-neutral-foreground2-brand-hover(root.theme-index) : S.color-neutral-foreground2(root.theme-index);
+    private property <bool> has-icon: item.icon.width > 0 || item.icon-path != "";
+    if root.has-icon: Rectangle {
+        x: root.rtl ? parent.width - root.inset - 26px : root.inset + 6px;
+        y: (root.line-box - self.height)/2; width: 20px; height: 20px;
+        private property <color> ink: root.item.disabled ? S.color-neutral-foreground-disabled(root.theme-index) :
+            root.hovered ? S.color-neutral-foreground2-brand-selected(root.theme-index) : S.color-neutral-foreground2(root.theme-index);
+        if root.item.icon-path != "": Path {
+            viewbox-width: 20; viewbox-height: 20;
+            commands: root.item.icon-path; fill: parent.ink;
+        }
+        if root.item.icon-path == "": Image {
+            width: 100%; height: 100%; source: root.item.icon; colorize: parent.ink;
+        }
     }
-    private property <length> leading: root.inset + (root.item.icon.width > 0 ? 32px : root.split-end ? 7px : 8px);
+    private property <length> leading: root.inset + (root.has-icon ? 32px : root.split-end ? 7px : 8px);
     caption := Text {
         x: root.rtl ? parent.width - leading - self.width : leading;
         horizontal-alignment: root.rtl ? right : left;
         width: max(0px,parent.width - leading - hint.preferred-width - (root.split-end && !root.has-submenu ? 4px : root.kind == MenuChoice.toggle ? 56px : root.has-submenu ? 32px : 12px));
         // Align the line box origin with the physical pixel grid before centering the glyphs.
         private property <length> snapped-y: round(root.absolute-position.y / 1phx) * 1phx - root.absolute-position.y;
-        // At 175% the 14px Segoe UI baseline rounds up on integer row origins.
-        private property <length> baseline-adjustment: self.font-size == 14px && 4px == 7phx && snapped-y == 0px ? 1phx : 0px;
+        // At 175% the 14px Segoe UI baseline rounds up when the row origin rounds down.
+        // At 150%, half-pixel row positions use the nearest even baseline.
+        private property <length> baseline-adjustment: self.font-size != 14px ? 0px :
+            4px == 7phx && snapped-y <= 0px ? 1phx :
+            2px == 3phx && snapped-y > 0.49phx && mod(round(root.absolute-position.y / 1phx),2) == 1 ? -1phx : 0px;
         y: self.font-family == "Segoe UI" ? T.text-offset + snapped-y + baseline-adjustment : 0px;
         height: root.line-box; vertical-alignment: center; overflow: elide;
         text: root.item.label; font-family: S.face-base(root.theme-index,"Segoe UI"); font-size: S.font-size-base300(root.theme-index);
-        color: root.item.disabled ? S.color-neutral-foreground-disabled(root.theme-index) : !root.current || root.keyboard ? S.color-neutral-foreground2(root.theme-index) :
+        color: root.item.disabled ? S.color-neutral-foreground-disabled(root.theme-index) : !root.hovered ? S.color-neutral-foreground2(root.theme-index) :
             hit.pressed ? S.color-neutral-foreground2-pressed(root.theme-index) : S.color-neutral-foreground2-hover(root.theme-index);
     }
     if root.item.sub-text != "" && root.item.href == "": Text {
@@ -117,9 +130,17 @@ export component RMenuItem inherits Rectangle {
         font-family: hint.font-family; font-size: hint.font-size * 10; text: root.item.hint;
     }
     hint := Text {
+        // Align the secondary line box with the row's physical center.
+        private property <length> center-y: root.absolute-position.y + root.height/2;
+        private property <length> aligned-y: ceil(center-y / 1phx)*1phx;
+        private property <length> baseline-adjustment: self.font-family == "Segoe UI" && self.font-size == 12px
+            && 2px == 3phx && center-y == aligned-y ? 1phx : 0px;
+        y: (root.height - self.height)/2 + aligned-y - center-y + baseline-adjustment;
         private property <length> measured: hint-measure.preferred-width / 10;
         text: root.item.hint; font-family: S.face-base(root.theme-index,"Segoe UI"); font-size: S.font-size-base200(root.theme-index);
-        x: root.rtl ? 8px : parent.width - (measured > 0px ? measured : self.preferred-width) - (root.kind == MenuChoice.toggle ? 56px : root.has-submenu ? 28px : 8px);
+        private property <length> origin: root.rtl ? 8px : parent.width - (measured > 0px ? measured : self.preferred-width)
+            - (root.kind == MenuChoice.toggle ? 56px : root.has-submenu ? 28px : 8px);
+        x: round((root.absolute-position.x + origin)/1phx)*1phx - root.absolute-position.x;
         color: root.item.disabled ? S.color-neutral-foreground-disabled(root.theme-index) : S.color-neutral-foreground3(root.theme-index);
     }
     hit := TouchArea {
@@ -147,7 +168,7 @@ export component RMenuSplitGroup inherits Rectangle {
     callback pick(int);
     height: max(MenuKeys.entry-height(theme-index,primary), MenuKeys.entry-height(theme-index,secondary));
     private property <length> tail: min(self.width/2,round(measure.preferred-width/10px)*1px + 15px +
-        (secondary.icon.width > 0 ? 24px : 0px) + (secondary.submenu > 0 ? 24px : 0px));
+        ((secondary.icon.width > 0 || secondary.icon-path != "") ? 24px : 0px) + (secondary.submenu > 0 ? 24px : 0px));
     measure := Text { visible: false; accessible-role: none; font-family: S.face-base(root.theme-index,"Segoe UI"); font-size: S.font-size-base300(root.theme-index)*10; text: root.secondary.label; }
     for i in 2: RMenuItem { theme-index: root.theme-index;
         item: i == 0 ? root.primary : root.secondary;

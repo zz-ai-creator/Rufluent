@@ -1,4 +1,4 @@
-import { RMenuViewport, MenuEntry, MenuChoice } from "fluent-menu.slint";
+import { RMenuViewport, MenuEntry, MenuChoice, MenuKeys } from "fluent-menu.slint";
 import { RShadow } from "shadow.slint";
 
 // Pages are numbered from 1. A zero submenu denotes a leaf command.
@@ -7,11 +7,13 @@ struct Layer { page:int, row:int, left:length, top:length, row-top:length }
 export component RCascadingMenu inherits Rectangle {
     in property <[CommandPage]> pages;
     in property <length> anchor-left;
+    in property <length> anchor-width: pane;
     in property <length> anchor-top;
     in property <length> anchor-height;
     in property <length> column-width: 180px;
     in property <duration> hover-delay: 300ms;
     in property <bool> enabled: true;
+    in property <bool> rtl;
     out property <int> depth;
     out property <bool> expanded: depth > 0;
     out property <int> cursor: expanded ? stack[depth - 1].row : -1;
@@ -27,28 +29,37 @@ export component RCascadingMenu inherits Rectangle {
     visible: expanded;
     changed enabled => { if !enabled { close(); } }
     changed pages => {
+        remaining = 0; pending = -1;
         if expanded && (pages.length == 0 || stack[depth - 1].page >= pages.length ||
             cursor >= pages[stack[depth - 1].page].rows.length) { close(); }
     }
     pure function tall(page:int) -> length { return min(max-menu-height,8px + pages[page].rows.length*34px); }
+    // Round each popup origin before using it to anchor the next submenu.
+    pure function snap(v:length) -> length { return round(v / 1phx) * 1phx; }
     public function open(by-key:bool) {
         if !enabled || pages.length == 0 || pages[0].rows.length == 0 { return; }
-        keyboard = by-key;
+        remaining = 0; pending = -1; keyboard = by-key;
         let bottom = anchor-top + anchor-height;
         let top = bottom + tall(0) <= root.height ? bottom : max(0px,anchor-top - tall(0));
-        stack = [{page:0,row:by-key ? 0 : -1,left:clamp(anchor-left,0px,root.width - pane),top:top,row-top:0px}];
+        let end-aligned = anchor-left + anchor-width - pane;
+        let preferred = rtl ? end-aligned : anchor-left;
+        let alternate = rtl ? anchor-left : end-aligned;
+        let flip = (preferred < 0px || preferred + pane > root.width) &&
+            alternate >= 0px && alternate + pane <= root.width;
+        let left = clamp(flip ? alternate : preferred,0px,root.width - pane);
+        stack = [{page:0,row:by-key ? 0 : -1,left:snap(left),top:snap(top),row-top:0px}];
         depth = 1;
         keys.focus();
     }
     public function close() {
-        pending = -1;
+        remaining = 0; pending = -1;
         if expanded { depth = 0; dismissed(keyboard); }
     }
     function back() {
         if depth <= 1 { close(); } else { depth -= 1; }
     }
     function enter(level:int,index:int,execute:bool) {
-        pending = -1;
+        remaining = 0; pending = -1;
         if level < 0 || level >= depth || index < 0 { return; }
         let parent-layer = stack[level];
         let entry = pages[parent-layer.page].rows[index];
@@ -67,15 +78,20 @@ export component RCascadingMenu inherits Rectangle {
         let child = entry.submenu - 1;
         if child < 0 || child >= pages.length || pages[child].rows.length == 0 || depth >= pages.length { return; }
         let right = parent-layer.left + pane - 5px;
-        let prefer-left = level > 0 && parent-layer.left < stack[level - 1].left && parent-layer.left >= pane - 5px;
-        let left = !prefer-left && right + pane <= root.width ? right : max(0px,parent-layer.left - pane + 5px);
+        // Each submenu tries the reading direction independently.
+        let before = parent-layer.left - pane + 5px;
+        let after-fits = right + pane <= root.width;
+        let left = clamp((rtl && before >= 0px) || !after-fits ? before : right,0px,root.width - pane);
         let top = max(0px,min(root.height - tall(child),parent-layer.top + 5px + parent-layer.row-top));
-        let layer = {page:child,row:keyboard ? 0 : -1,left:left,top:top,row-top:0px};
+        // A transformed anchor can sit just below a half pixel after CSS layout.
+        let fraction = parent-layer.left - floor(parent-layer.left / 1px)*1px;
+        let snapped-left = snap(left - (fraction > 0px && 2px == 3phx ? 0.0001phx : 0phx));
+        let layer = {page:child,row:keyboard ? 0 : -1,left:snapped-left,top:snap(top),row-top:0px};
         if depth == stack.length { stack.push(layer); } else { stack[depth] = layer; }
         depth += 1;
     }
     function hover(level:int,index:int) {
-        keyboard = false;
+        remaining = 0; keyboard = false;
         if level >= depth { return; }
         if stack[level].row == index && (depth > level+1 || pending == level) { return; }
         pending = -1;
@@ -90,6 +106,25 @@ export component RCascadingMenu inherits Rectangle {
         interval: root.hover-delay; running: root.pending >= 0;
         triggered => { if root.pending >= 0 { root.enter(root.pending,root.target,false); } }
     }
+    private property <string> prefix;
+    private property <int> scan;
+    private property <int> remaining;
+    function examine() {
+        if remaining > 0 && expanded {
+            let level = depth - 1;
+            let rows = pages[stack[level].page].rows;
+            if scan >= rows.length { remaining = 0; return; }
+            if rows[scan].label.to-lowercase().starts-with(prefix) {
+                stack[level].row = scan; remaining = 0;
+            } else {
+                remaining -= 1; scan = mod(scan+1,rows.length);
+            }
+        }
+    }
+    function batch() {
+        examine(); examine(); examine(); examine(); examine(); examine(); examine(); examine();
+    }
+    Timer { interval: 1ms; running: root.remaining > 0; triggered => { root.batch(); } }
     keys := FocusScope {
         enabled: root.expanded;
         focus-on-tab-navigation: false;
@@ -98,21 +133,38 @@ export component RCascadingMenu inherits Rectangle {
             root.keyboard = true; root.pending = -1;
             let level = root.depth - 1;
             let i = root.cursor;
-            let n = root.pages[root.stack[level].page].rows.length;
-            if e.text == Key.Tab { root.close(); return accept; }
-            if e.text == Key.Escape || e.text == Key.LeftArrow {
-                if root.depth > 1 || e.text == Key.Escape { root.back(); }
+            root.remaining = 0;
+            let rows = root.pages[root.stack[level].page].rows;
+            let n = rows.length;
+            if e.text == Key.Tab || e.text == Key.Backtab { root.close(); return accept; }
+            if e.text == Key.Escape { root.back(); return accept; }
+            if e.text == Key.LeftArrow || e.text == Key.RightArrow {
+                let forward = (e.text == Key.RightArrow) != root.rtl;
+                let next = MenuKeys.horizontal(rows,i,forward);
+                if next >= 0 { root.stack[level].row = next; }
+                else if forward { root.enter(level,i,false); }
+                else if level > 0 { root.back(); }
                 return accept;
             }
-            if e.text == Key.RightArrow || e.text == Key.Space || e.text == Key.Return {
-                root.enter(level,i,e.text != Key.RightArrow); return accept;
-            }
+            if e.text == Key.Space { return accept; }
+            if e.text == Key.Return { root.enter(level,i,true); return accept; }
             if e.text == Key.Home || e.text == Key.End || e.text == Key.UpArrow || e.text == Key.DownArrow {
                 root.stack[level].row = e.text == Key.Home ? 0 : e.text == Key.End ? n - 1 :
                     e.text == Key.UpArrow ? (i <= 0 ? n - 1 : i - 1) : (i+1 >= n ? 0 : i+1);
                 return accept;
             }
+            if i >= 0 && i < n && rows[i].href == "" && e.text > " " && e.text < "\u{e000}" {
+                root.prefix = e.text.to-lowercase();
+                root.scan = mod(i+1,n); root.remaining = n; root.batch();
+                return accept;
+            }
             return reject;
+        }
+        key-released(e) => {
+            if !root.expanded || e.text != Key.Space { return reject; }
+            root.keyboard = true;
+            root.enter(root.depth - 1,root.cursor,true);
+            return accept;
         }
         TouchArea {
             changed has-hover => { if self.has-hover { root.pending = -1; } }
@@ -126,6 +178,7 @@ export component RCascadingMenu inherits Rectangle {
             TouchArea { changed has-hover => { if self.has-hover { root.pending = -1; } } }
             viewport := RMenuViewport {
                 x: 5px; y: 5px; width: parent.width - 10px; height: parent.height - 10px;
+                rtl: root.rtl;
                 has-checkmarks: root.pages[layer.page].has-checkmarks;
                 items: root.pages[layer.page].rows; cursor: layer.row;
                 branch-open: root.depth > level + 1;

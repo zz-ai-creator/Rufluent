@@ -57,7 +57,7 @@ RTextArea 默认 20 列、2 行。cols 或 rows 为非正数时使用相应默�
 - `./gallery.ps1 button-icon-focus` 打开纯图标按钮，使用 DismissRegular 和无障碍名称 Dismiss。运行 `pwsh -NoProfile -File verify/button-focus.ps1 -IconOnly` 生成独立基准。九主题共 405 次 Tab，React 聚焦后的按钮边长依次为 24、32、40px。Windows 100% LCD 下 1,215 个区域通过，整格、按钮、内缩区域的最大 RGB MAE 分别为 1.1901、9.5330、4.3496。结果在 `.local/text-lcd/button-icon-focus`。焦点为正圆时单独绘制外轮廓、主按钮内圈、边框和细描边，保持各层边缘抗锯齿。这里验证键盘焦点与像素，未验证其他图标、按压、屏幕阅读器播报或多档 DPI。
 - 焦点外框使用 colorTransparentStroke 和 strokeWidthThick，在高对比度主题可见。主按钮内侧的品牌前景色描边仅显示粗描边比细描边多出的部分。Studio 和 Studio Ocean 的两档宽度相同，因此没有这条内线。
 - `./gallery.ps1 menu-choice` 展示分组、分隔线、复选、单选和开关。运行 `./verify/menu-choice.ps1` 比对两套主题下选择前后的画面。MenuEntry 以 name 分组、id 标识值，checked 由宿主传入。change-value(name,id,value) 报告变更，单选组由宿主用一个选中 id 驱动互斥。header 和 divider 插入到该项前，grouped 表示与前一项同组且无额外间距。
-- `./gallery.ps1 cascade` 展示三级命令菜单。RCascadingMenu 作为窗口最后一个子元素覆盖内容，pages 为无环的命令页数组，submenu 从 1 开始引用，0 表示执行命令。根页序号为 1。用 `./verify/cascade.ps1` 验证右侧翻转、逐层返回及两套主题。设置 max-menu-height 可限制每列高度。勾选、开关和单选通过 change-value 回调把值交给宿主保存。带勾选列的页面可设置 has-checkmarks，让普通命令为勾选图标留出相同空间。
+- `./gallery.ps1 cascade` 展示三级命令菜单。RCascadingMenu 作为窗口最后一个子元素覆盖内容，pages 为无环的命令页数组，submenu 从 1 开始引用，0 表示执行命令。根页序号为 1。设置 `rtl` 可镜像左右键和子菜单优先展开方向。每层独立判断展开方向。将按钮左边缘的逻辑像素坐标传给 `anchor-left`，宽度传给 `anchor-width`，首层空间不足时会尝试对齐按钮另一侧。首字母搜索在当前页循环，Enter 按下时激活，空格松开时激活当前焦点项。运行 `node reference/cascade-keys.cjs` 对照 90 个三级菜单键盘快照，添加 `--replay` 复用浏览器记录。用 `./verify/cascade.ps1` 验证双向布局、两种边缘位置及浅深主题下的键盘和指针操作，100% 缩放下的 8 组截图共对照 72 个区域，每组包含触发按钮、三级面板、三个文字标签和两个方向箭头。设置 max-menu-height 可限制每列高度。勾选、开关和单选通过 change-value 回调把值交给宿主保存。带勾选列的页面可设置 has-checkmarks，让普通命令为勾选图标留出相同空间。
 - `./gallery.ps1 menu-scroll` 展示可滚动的混合菜单。通过 `./verify/menu-scroll.ps1` 核对 React 的焦点、受控选择、滚轮与 Home/End、滚动后打开第三级的位置。对照文件 .local/menu/scroll-comparison.png 左侧为 React，右侧为 Slint。
 - `./gallery.ps1 designer` 运行原生 Theme Designer。Node 只为开发工具提供官方配色计算与本地导出。
 - `./verify/theme.ps1` 核对声明、生成的主题值、官方示例、导出与实际 Slint 属性。
@@ -1093,9 +1093,11 @@ RCarousel 的 card-width 为 0px 时每张卡片占满视口。group-size 为 0 
 
 将相邻两条命令的第二条标为 split-end，RMenuSplitGroup 会把它们排在同一行，按第二条文字宽度预留空间。每条保留独立的焦点和禁用状态。左右键在同组操作间移动，RTL 镜像方向。上下键按操作顺序移动。Home 和 End 到达首尾。Enter 和空格可激活链接或命令。禁用命令可聚焦但不执行，禁用链接仅悬停时不会夺取焦点。
 
-运行 `./verify/menu-split.ps1`。测试在独立桌面向 Slint 发送指针事件和 Windows 键盘消息，不移动桌面鼠标。链接可通过首字符搜索获得焦点，聚焦后输入其他字母不会继续跳转。传入 `-Scale 125` 测试 125% 缩放，可用 `-Replay` 复用该档浏览器截图。Windows 下浅色 LTR、深色 RTL 分别测试 Copy 可用和禁用。每档四组共 200 帧，逐步断言焦点与事件顺序。每档 2440 个区域，100%、125%、150%、175% 和 200% 下最大 MAE 分别为 4.6477、4.9828、4.4184、4.9030 和 3.8974，均低于阈值 10。每档另查 8 处静态分隔线，单通道最大差值不得超过 2。浏览器坐标仅在转换为物理像素时取整。已复测 menu-choice、menu-scroll 和 cascade。分段子菜单、系统链接打开、读屏和 200% 以上缩放尚未验收。
+运行 `./verify/menu-split.ps1`。测试在独立桌面向 Slint 发送指针事件和 Windows 键盘消息，不移动桌面鼠标。链接可通过首字符搜索获得焦点，聚焦后输入其他字母不会继续跳转。传入 `-Scale 125` 测试 125% 缩放，可用 `-Replay` 复用该档浏览器截图。Windows 下浅色 LTR、深色 RTL 分别测试 Copy 可用和禁用。每档四组共 200 帧，逐步断言焦点与事件顺序。每档 2440 个区域，100%、125%、150%、175% 和 200% 下最大 MAE 分别为 4.6477、4.0756、4.4184、4.9030 和 3.8974，均低于阈值 10。每档另查 8 处静态分隔线，单通道最大差值不得超过 2。浏览器坐标仅在转换为物理像素时取整。已复测 menu-choice、menu-scroll 和 cascade。分段子菜单、系统链接打开、读屏和 200% 以上缩放尚未验收。
 
-通过 `MenuEntry.sub-text` 添加第二行文字。默认主题下行高由 32px 增至 46px。分段操作共用较高一侧的高度，链接保持单行。运行 `pwsh -NoProfile -File verify/menu-split.ps1 -Multiline` 在 100% 缩放下检查 200 帧、3440 个区域，包括副标题、快捷键和图标。
+通过 `MenuEntry.sub-text` 添加第二行文字。默认主题下行高由 32px 增至 46px。分段操作共用较高一侧的高度，链接保持单行。单色图标可通过 `MenuEntry.icon-path` 传入 20 × 20 视图中的 SVG 路径命令。非空时优先使用路径，否则使用 `icon`。移出时即使焦点保留也会恢复常规图标颜色。
+
+运行 `pwsh -NoProfile -File verify/menu-split.ps1 -Multiline -Scale 125`。每档检查 200 帧、3440 个区域，包括副标题、快捷键和图标。最后一次移出时，两个渲染端的图标像素都必须分别恢复到初始值。100%、125%、150%、175% 和 200% 下最大区域 MAE 分别为 5.6868、5.3242、6.7532、5.5858 和 6.8032。
 
 ### MenuTrigger 与焦点返回
 

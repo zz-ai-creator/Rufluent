@@ -17,6 +17,7 @@ scores=[]
 dividers=[]
 for case in cases:
     n=case["id"]
+    idle_icon=None
     for j,s in enumerate(case["steps"]):
         a,b=[Image.open(d/f"{prefix}{n}-{j}.png").convert("RGB") for prefix in ("","native-")]
         assert a.size==b.size==(width,height)
@@ -41,6 +42,13 @@ for case in cases:
             assert len(s["details"])==5
             for name,x,y,w,h in s["details"]:
                 check(name,(x,y,x+w,y+h))
+                if name == "fui-MenuItem__icon":
+                    region=pixels((x,y,x+w,y+h))
+                    icons=tuple(im.crop(region).tobytes() for im in (a,b))
+                    if j == 0:
+                        idle_icon=icons
+                    if j == len(case["steps"])-1:
+                        assert s["target"] == [2,2] and icons == idle_icon, (n,"hover did not clear")
         for name,x,y,w,h in s["boxes"]:
             check(name,(x,y,x+w,y+h))
         if 0<=s['active'] and j>0 and not s.get("target"):

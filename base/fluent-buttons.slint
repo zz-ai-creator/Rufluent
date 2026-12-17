@@ -268,7 +268,7 @@ export component RFluentButton inherits Rectangle {
                     (2px == 3phx ? 2phx : 4px == 5phx ? 1phx : 0px) :
                 self.font-family != "Segoe UI" ? 0px :
                 root.large && self.font-size == 16px && root.primary-height > root.primary-line && 1px == 1phx ? -1phx :
-                !root.large && !root.small && self.font-size == 14px && 2px == 3phx ? 1phx : 0px;
+                !root.large && !root.small && self.font-size == 14px && (2px == 3phx || (root.menu && 4px == 7phx)) ? 1phx : 0px;
             y: root.compound ? root.copy-top + (root.primary-height - self.height)/2 - 1px : (parent.height - self.height)/2 + small-baseline + baseline-adjustment + (!root.compound && !root.large && !root.small && !(self.font-family == "Arial" && self.font-size == 15px && 1px == 1phx) ? T.text-offset : 0px);
             font-size: root.large ? S.font-size-base400(root.theme-index) : root.small && !root.compound ? S.font-size-base200(root.theme-index) : S.font-size-base300(root.theme-index);
             font-weight: root.small ? S.font-weight-regular(root.theme-index) : S.font-weight-semibold(root.theme-index);

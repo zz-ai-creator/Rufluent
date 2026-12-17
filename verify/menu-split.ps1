@@ -44,8 +44,12 @@ function Send-MenuKey($key,$scan,$up=$false) {
     if($up){[StateInput]::Send($h,257,$key,($code -bor -1073741824))}
     else{[StateInput]::Send($h,256,$key,$code)}
 }
-function Assert-MenuTitle($prefix) {
-    foreach($n in 1..90){
+function Assert-MenuTitle($prefix,[int]$Attempts=90) {
+    foreach($n in 1..$Attempts){
+        if($app.HasExited){
+            $detail=Get-Content "$dir/node-error.log" -Raw
+            throw "Menu renderer exited with code $($app.ExitCode). $detail"
+        }
         Start-Sleep -Milliseconds 20
         $h=[VmDpi]::Fixture($app.Id,'Split/')
         if([VmDpi]::Title($h) -like "Split/$prefix"){return}
@@ -69,7 +73,7 @@ try {
             $app=Start-Process node -WindowStyle Hidden -WorkingDirectory $repo -ArgumentList "reference/menu-split-input.cjs $token" -PassThru -RedirectStandardError "$dir/node-error.log"
             try {
                 $marker="$dir/pointer-$token"
-                Assert-MenuTitle "$($case.steps[0].active)/"
+                Assert-MenuTitle "$($case.steps[0].active)/" -Attempts 400
                 $h=[VmDpi]::Fixture($app.Id,'Split/')
                 Start-Sleep -Milliseconds 150
                 $index=0

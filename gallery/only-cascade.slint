@@ -5,18 +5,20 @@ export component CascadeGallery inherits Window {
     width: 640px; height: 320px; background: F.color-neutral-background1;
     in property <bool> dark;
     in property <bool> edge;
+    in property <bool> rtl;
     private property <string> last: "none";
     title: "Menu/" + panel.depth + "/" + panel.cursor + "/" + last;
     changed dark => { F.scheme = dark ? 1 : 0; }
     init => { F.scheme = dark ? 1 : 0; }
     file := RMenuButton {
-        x: root.edge ? 512px : 32px; y: 32px; width: self.preferred-width; height: self.preferred-height;
-        label: "File"; expanded: panel.expanded;
+        x: root.edge != root.rtl ? 512px : 32px; y: 32px; width: self.preferred-width; height: self.preferred-height;
+        label: "File"; rtl: root.rtl; expanded: panel.expanded;
         activate => { panel.open(self.keyboard-active); }
         request-open => { panel.open(true); }
     }
     panel := RCascadingMenu {
-        anchor-left: file.x; anchor-top: file.y; anchor-height: file.height;
+        rtl: root.rtl;
+        anchor-left: file.x; anchor-width: file.width; anchor-top: file.y; anchor-height: file.height;
         pages: [
             {rows:[{label:"Open",id:"open"},{label:"Export",submenu:2},{label:"Close",id:"close"}]},
             {rows:[{label:"Image",id:"image"},{label:"Video",submenu:3},{label:"Audio",id:"audio"}]},

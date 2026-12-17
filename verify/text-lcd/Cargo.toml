@@ -332,3 +332,7 @@ required-features = ["button-border"]
 name = "grid-traversal"
 path = "grid-traversal.rs"
 required-features = ["grid-traversal"]
+
+[[bin]]
+name = "cascade-window"
+path = "cascade-window.rs"

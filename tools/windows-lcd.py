@@ -87,9 +87,12 @@ if not args.uia_only:
 
     fn fractional_text_origin(&self) -> bool {
         static FRACTIONAL: std::sync::OnceLock<bool> = std::sync::OnceLock::new();
-        self.lcd_target() || (self.surface.is_none() && *FRACTIONAL.get_or_init(||
-            std::env::var("RUFLUENT_SNAPSHOT_TEXT").as_deref() == Ok("fractional")
-        ))
+        static WINDOW_FRACTIONAL: std::sync::OnceLock<bool> = std::sync::OnceLock::new();
+        self.lcd_target() || self.surface.map_or_else(
+            || *FRACTIONAL.get_or_init(|| std::env::var("RUFLUENT_SNAPSHOT_TEXT").as_deref() == Ok("fractional")),
+            |surface| surface.name() == "software" && *WINDOW_FRACTIONAL.get_or_init(||
+                std::env::var("RUFLUENT_LCD").as_deref() == Ok("fractional"))
+        )
     }
 
     fn save_canvas_and_pixel_align_origin(&self, anchor: PhysicalPoint, fractional_x: bool)""")

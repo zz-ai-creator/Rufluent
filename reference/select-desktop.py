@@ -9,7 +9,7 @@ from hidden_viewer import run_hidden
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("suite", choices=("select", "select-group", "menu-split"))
+    parser.add_argument("suite", choices=("select", "select-group", "menu-split", "cascade"))
     suite = parser.parse_args().suite
     os.chdir(Path(__file__).resolve().parents[1])
     log = Path(".local") / f"{suite}-desktop.log"
