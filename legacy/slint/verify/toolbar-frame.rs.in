@@ -1,6 +1,0 @@
-        // Private measurement build. Sample flat fill away from the Save glyph.
-        if width.get() == 680 && height.get() == 228 {
-            static START: std::sync::OnceLock<std::time::Instant> = std::sync::OnceLock::new();
-            let us = START.get_or_init(std::time::Instant::now).elapsed().as_micros();
-            println!("frame,{us},{}", target_buffer[110 * 680 + 145] & 0xffffff);
-        }

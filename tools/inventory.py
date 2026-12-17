@@ -4,28 +4,9 @@ import json
 import re
 from pathlib import Path
 
-old = Path("legacy/slint")
 catalog = Path("catalog")
 react = json.loads((catalog / "react-v9.json").read_text(encoding="utf8"))
 assert react["version"] == "9.75.0"
-links = {}
-for row in (old / "catalog/coverage.md").read_text(encoding="utf8").splitlines():
-    if row.startswith("| ") and row.count("|") == 5:
-        key, _, _, impl = map(str.strip, row[1:-1].split("|"))
-        links[key] = impl
-
-exports = {}
-for root in ("base", "tokens", "icons"):
-    for path in sorted((old / root).rglob("*.slint")):
-        text = re.sub(r"//[^\n]*", "", path.read_text(encoding="utf8"))
-        declarations = list(re.finditer(r"\bexport\s+(component|global|enum|struct)\s+([\w-]+)", text))
-        for index, match in enumerate(declarations):
-            end = declarations[index+1].start() if index+1 < len(declarations) else len(text)
-            block = text[match.end():end]
-            key = path.relative_to(old).as_posix() + "#" + match[2]
-            exports[key] = dict(kind=match[1], declarations=re.findall(
-                r"(?m)^[ \t]*((?:(?:in|out|in-out)\s+property\s*<[^>]+>\s*[\w-]+|(?:pure\s+)?callback\s+[\w-]+(?:\([^)]*\))?))", block))
-
 pilots = {
     "Button": ("button", ["click"], ["children", "icon"], ["activation", "focus-visible"]),
     "Input": ("textbox", ["change"], ["contentBefore", "contentAfter"], ["editing", "composition", "undo"]),
@@ -67,7 +48,7 @@ for c in react["components"]:
     pilot = key in pilots
     repro = {"Button":"examples/button/App.ruvue","Input":"examples/editor/App.ruvue",
              "Select":"examples/popup/App.ruvue"}.get(key)
-    rows[key] = dict(export=key, package=c["source"], referenceContract=reference_contract(c), legacy=links[key], migration="unverified",
+    rows[key] = dict(export=key, package=c["source"], referenceContract=reference_contract(c), migration="unverified",
         variants={"default":dict(parity="open" if pilot else "unassessed",
         contract=dict(candidateProps=props, events=events, slots=slots, role=role),
         states=["rest","hover","press","focus","disabled"] if pilot else [],
@@ -239,8 +220,8 @@ requirements = {
 }
 data = dict(primitives={"Icon":dict(migration="partial",slots=["default"],evidence=foundation_reports,
     reproduction="examples/foundations/App.ruvue",blocker="glyph coverage and accessible naming")},requirements=requirements, reference=react["package"], version=react["version"], components=rows,
-    legacyExports=exports, themes=list(json.loads((catalog/"themes.json").read_text())["themes"]),
+    themes=list(json.loads((catalog/"themes.json").read_text())["themes"]),
     icons={p.as_posix():digest(p) for p in sorted(Path("crates/rufluent/icons").rglob("*.svg"))},
     rights=["LICENSE","crates/rufluent/icons/LICENSE.txt",*[p.as_posix() for p in sorted(Path("licenses").glob("*.txt"))]])
 (catalog/"inventory.json").write_text(json.dumps(data, indent=2, ensure_ascii=False)+"\n", encoding="utf8", newline="\n")
-print(len(rows),len(exports),len(data["icons"]))
+print(len(rows),len(data["icons"]))

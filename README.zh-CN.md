@@ -15,10 +15,6 @@ cargo run --locked -p rufluent-gallery
 
 [试点验收](docs/m10-acceptance.zh-CN.md) · [表单与基础组件](docs/m10-7.zh-CN.md) · [性能测试](docs/performance.zh-CN.md)
 
-## 旧版入口
-
-Slint 已冻结。可在[快照目录](legacy/slint/README.zh-CN.md)按旧说明使用，也可检出 [c83f75d](https://github.com/zz-ai-creator/Rufluent/tree/c83f75d1b8cdda27f7704ea913a2a5af52687e8e) 恢复原目录。当前工作区没有 Slint 依赖和旧路径适配层。
-
 ## 许可
 
 适用代码遵循 [Ru Attribution License 1.0](LICENSE)。对外分发的 GUI 按许可展示 #Rufluent，两库同时适用时展示 #Ruvue #Rufluent。[历史授权和第三方声明](licenses)继续有效。分发[微软图标](https://github.com/microsoft/fluentui-system-icons/tree/acc9fdaa5aa29883ff9acf9b5c944c18d2eb7331/assets)时保留[许可](crates/rufluent/icons/LICENSE.txt)。

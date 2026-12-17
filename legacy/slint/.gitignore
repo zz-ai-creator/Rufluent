@@ -1,6 +1,0 @@
-/target
-/.local/
-**/target/
-**/__pycache__/
-/.private/
-**/node_modules/

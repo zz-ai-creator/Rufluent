@@ -15,10 +15,6 @@ The launcher checks [App.ruvue](apps/gallery/App.ruvue) with the Ruvue CLI. Set 
 
 [Pilot acceptance](docs/m10-acceptance.md) · [Forms and foundations](docs/m10-7.md) · [Performance](docs/performance.md)
 
-## Previous implementation
-
-Slint development is frozen. Use the [snapshot guide](legacy/slint/README.md) from its directory or check out [c83f75d](https://github.com/zz-ai-creator/Rufluent/tree/c83f75d1b8cdda27f7704ea913a2a5af52687e8e) for the original layout. The current workspace has no Slint dependency or path adapters.
-
 ## License
 
 [Ru Attribution License 1.0](LICENSE) applies to covered code. Display #Rufluent for externally distributed GUIs as specified there, or #Ruvue #Rufluent when both apply. [Earlier grants and third-party notices](licenses) remain in effect. Keep the [Fluent System Icons notice](crates/rufluent/icons/LICENSE.txt) with the [original assets](https://github.com/microsoft/fluentui-system-icons/tree/acc9fdaa5aa29883ff9acf9b5c944c18d2eb7331/assets).
