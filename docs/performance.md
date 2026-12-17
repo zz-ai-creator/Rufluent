@@ -26,3 +26,20 @@ Run `python tools/performance.py` to recompute both traces. Chrome 159.0.8154.59
 | 2 | 160.76 | 9.94 / 10.60 | 13.88 / 14.37 | 17.68 / 22.41 | 121.80 |
 | 3 | 161.56 | 10.14 / 15.55 | 13.87 / 14.70 | 17.95 / 18.56 | 121.89 |
 | 4 | 169.90 | 9.90 / 15.43 | 14.06 / 24.01 | 17.96 / 25.12 | 118.55 |
+
+## Paint diagnostics
+
+Run from the workspace root with Python and Pillow. Replace CLI and RUVIS with the executable and renderer source directory. Use a separate run per engine.
+
+```sh
+python tools/performance_fixtures.py
+python tools/performance_fixtures.py --check
+python tools/performance_visual.py CLI RUVIS quickjs
+python tools/performance_report.py quickjs
+```
+
+The generated variants live under `.local/m10/performance`. The baseline restores the Button blob from 6a2fd2c and control uses current sources with local imports. Both must match the real app exactly at all ten RGB captures. The other variants isolate transparent fill, transparent stroke, square corners, clipping, transparent text and empty text respectively. Transparent ink may still require shaping and rasterization. Only the editor and row boxes are invariant, not the empty glyph run.
+
+Each run checks the editor, every updated row and both ends after recovery, including the ordered button payloads and retained input. Raw steps and PNGs remain in the visual output directory. The report lists pixel counts in reference frame order. These checkpoints measure correctness only. They do not measure frame latency or prove scrolling during the stall.
+
+Run `python tools/performance_candidate.py CLI RUVIS quickjs` with a candidate build after capturing the reference. This checks all ten RGB frames against the saved original application and saves any pixel differences. Use `v8` throughout for the second engine.

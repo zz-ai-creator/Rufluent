@@ -4,6 +4,7 @@ from pathlib import Path
 import sys
 
 from check_pilot import regressions
+from performance_checks import issues as performance_issues
 from evidence import digest
 from lifetime import dynamic_issues
 from keyboard import matches, scenarios
@@ -692,6 +693,13 @@ for engine in ("quickjs","v8"):
                 failures.append("Invalid context replay "+name)
 for probe in ("curved-stroke","check-stroke","round-fill"):
     verify_files(probe,read(probe)["sources"])
+for engine in ("quickjs", "v8"):
+    try:
+        base = read("performance-geometry-" + engine)
+        candidate = read("performance-candidate-" + engine)
+        failures.extend(f"performance {engine}: {issue}" for issue in performance_issues(engine, base, candidate))
+    except (KeyError, OSError, ValueError, TypeError) as error:
+        failures.append(f"performance {engine}: {error}")
 for msg in failures:
     print("INVALID", msg)
 for msg in open_cases:

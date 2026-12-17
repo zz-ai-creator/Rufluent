@@ -1,0 +1,84 @@
+"""Generate isolated paint diagnostics without modifying the measured application."""
+from pathlib import Path
+import hashlib
+import json
+import re
+import sys
+
+ROOT = Path(".local/m10/performance")
+APP = Path("examples/performance/App.ruvue")
+COMPONENTS = Path("crates/rufluent/components")
+FILES = [APP, *(COMPONENTS / (name + ".ruvue") for name in ("Theme", "Input", "FieldSurface", "Button"))]
+VARIANTS = ("baseline", "control", "no-fill", "no-border", "square", "clip", "no-ink", "no-text")
+
+
+def sha(data):
+    return hashlib.sha256(data).hexdigest()
+
+
+def button(source, variant):
+    # The workload uses secondary enabled buttons. Keep all geometry and event handlers.
+    if variant == "baseline":
+        data = source.replace(".action { max-width: 100%; color: var(--ink, #242424);", ".action { max-width: 100%;").encode()
+        blob = b"blob %d" % len(data) + bytes([0]) + data
+        if hashlib.sha1(blob).hexdigest() != "da27c918f50ce3b044f9ebbc8c72009c3a52b506":
+            raise ValueError("Different Button from 6a2fd2c")
+        return data.decode()
+    lines = []
+    for line in source.splitlines(keepends=True):
+        if line.startswith((".action {", ".action:hover {", ".action:active {")):
+            if variant == "no-fill":
+                line = re.sub(r"background: [^;]+;", "background: transparent;", line)
+            elif variant == "no-border":
+                line = re.sub(r"border-color: [^;]+;", "border-color: transparent;", line)
+                line = line.replace("border: 1px solid #d1d1d1", "border: 1px solid transparent")
+            elif variant == "square":
+                line = line.replace("border-radius: 4px", "border-radius: 0px")
+            elif variant == "clip" and line.startswith(".action {"):
+                line = line.replace(".action {", ".action { overflow: hidden;")
+        if variant == "no-ink" and line.startswith(".label {"):
+            line = line.replace(".label {", ".label { color: transparent;")
+        if variant == "no-text":
+            line = line.replace('<Text class="label">{{ label }}</Text>', '<Text class="label">{{ "" }}</Text>')
+        lines.append(line)
+    result = "".join(lines)
+    if variant != "control" and result == source:
+        raise ValueError("Unapplied diagnostic: " + variant)
+    return result
+
+
+def generate(check=False):
+    sources = {p.name: p.read_bytes() for p in FILES}
+    manifest = {"sources": {str(p.as_posix()): sha(sources[p.name]) for p in FILES}, "variants": {}}
+    app = sources["App.ruvue"].decode().replace("../../crates/rufluent/components/", "./")
+    assert len(re.findall(r'\{ id: "\d+", title: "Row \d+" \}', app)) == 100
+    assert "height: 32px" in app and "height: 600px" in app and "overflow-y: auto" in app
+    for variant in VARIANTS:
+        directory = ROOT / variant
+        files = dict(sources)
+        files["App.ruvue"] = app.encode()
+        files["Button.ruvue"] = button(sources["Button.ruvue"].decode(), variant).encode()
+        if variant == "control":
+            assert files["Button.ruvue"] == sources["Button.ruvue"]
+        if not check:
+            directory.mkdir(parents=True, exist_ok=True)
+        for name, data in files.items():
+            path = directory / name
+            if check:
+                if path.read_bytes() != data:
+                    raise ValueError(f"Diagnostic source drift: {path}")
+            elif not path.exists() or path.read_bytes() != data:
+                path.write_bytes(data)
+        manifest["variants"][variant] = {name: sha(data) for name, data in files.items()}
+    target = ROOT / "manifest.json"
+    encoded = (json.dumps(manifest, indent=2) + "\n").encode()
+    if check:
+        if target.read_bytes() != encoded:
+            raise ValueError("Stale diagnostic manifest")
+    else:
+        target.write_bytes(encoded)
+    return manifest
+
+
+if __name__ == "__main__":
+    print(json.dumps(generate("--check" in sys.argv)["sources"], indent=2))

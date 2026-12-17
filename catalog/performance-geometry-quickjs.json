@@ -1,0 +1,224 @@
+{
+  "engine": "quickjs",
+  "cli": "8345c717103b99cbd0374da6978593389cddc3a0fde76a8627a578abf84dfd69",
+  "inputs": {
+    "sources": {
+      "examples/performance/App.ruvue": "1f8e0f0e6fbac0960544e5f4dfe46f7ac692ee3f1f9cde84b05c06babf12485e",
+      "crates/rufluent/components/Theme.ruvue": "9722f7d9752969c9ee2a418fa242b703df13e8fd1b1ecc86a7dc30f2956e384b",
+      "crates/rufluent/components/Input.ruvue": "2ec8b5b975c9e64ac11b4ee2ec4fc6b6619f1fc8af6fd02378cafac5891161a9",
+      "crates/rufluent/components/FieldSurface.ruvue": "777a67d627dfb0fa4e96da77c597162730f625aba445b43e0be06e73212b8b07",
+      "crates/rufluent/components/Button.ruvue": "ff75ab57140535c14de947781f0b04c62da8b95303c06ca4a6ce94cb8ce08527"
+    },
+    "variants": {
+      "baseline": {
+        "App.ruvue": "7db1b506064b9f1f166d0dbbcc47d46d42280186c3f1af8b8b2316a7a6e69816",
+        "Theme.ruvue": "9722f7d9752969c9ee2a418fa242b703df13e8fd1b1ecc86a7dc30f2956e384b",
+        "Input.ruvue": "2ec8b5b975c9e64ac11b4ee2ec4fc6b6619f1fc8af6fd02378cafac5891161a9",
+        "FieldSurface.ruvue": "777a67d627dfb0fa4e96da77c597162730f625aba445b43e0be06e73212b8b07",
+        "Button.ruvue": "ff75ab57140535c14de947781f0b04c62da8b95303c06ca4a6ce94cb8ce08527"
+      },
+      "control": {
+        "App.ruvue": "7db1b506064b9f1f166d0dbbcc47d46d42280186c3f1af8b8b2316a7a6e69816",
+        "Theme.ruvue": "9722f7d9752969c9ee2a418fa242b703df13e8fd1b1ecc86a7dc30f2956e384b",
+        "Input.ruvue": "2ec8b5b975c9e64ac11b4ee2ec4fc6b6619f1fc8af6fd02378cafac5891161a9",
+        "FieldSurface.ruvue": "777a67d627dfb0fa4e96da77c597162730f625aba445b43e0be06e73212b8b07",
+        "Button.ruvue": "ff75ab57140535c14de947781f0b04c62da8b95303c06ca4a6ce94cb8ce08527"
+      },
+      "no-fill": {
+        "App.ruvue": "7db1b506064b9f1f166d0dbbcc47d46d42280186c3f1af8b8b2316a7a6e69816",
+        "Theme.ruvue": "9722f7d9752969c9ee2a418fa242b703df13e8fd1b1ecc86a7dc30f2956e384b",
+        "Input.ruvue": "2ec8b5b975c9e64ac11b4ee2ec4fc6b6619f1fc8af6fd02378cafac5891161a9",
+        "FieldSurface.ruvue": "777a67d627dfb0fa4e96da77c597162730f625aba445b43e0be06e73212b8b07",
+        "Button.ruvue": "b78f61dddaa68db1c23fc8124802712ccf2d2427257133ba0c7c8743e1867224"
+      },
+      "no-border": {
+        "App.ruvue": "7db1b506064b9f1f166d0dbbcc47d46d42280186c3f1af8b8b2316a7a6e69816",
+        "Theme.ruvue": "9722f7d9752969c9ee2a418fa242b703df13e8fd1b1ecc86a7dc30f2956e384b",
+        "Input.ruvue": "2ec8b5b975c9e64ac11b4ee2ec4fc6b6619f1fc8af6fd02378cafac5891161a9",
+        "FieldSurface.ruvue": "777a67d627dfb0fa4e96da77c597162730f625aba445b43e0be06e73212b8b07",
+        "Button.ruvue": "46e293ab16269cbb00b35ed1bdad21fe227ee56a8f001386752b6829aee787cb"
+      },
+      "square": {
+        "App.ruvue": "7db1b506064b9f1f166d0dbbcc47d46d42280186c3f1af8b8b2316a7a6e69816",
+        "Theme.ruvue": "9722f7d9752969c9ee2a418fa242b703df13e8fd1b1ecc86a7dc30f2956e384b",
+        "Input.ruvue": "2ec8b5b975c9e64ac11b4ee2ec4fc6b6619f1fc8af6fd02378cafac5891161a9",
+        "FieldSurface.ruvue": "777a67d627dfb0fa4e96da77c597162730f625aba445b43e0be06e73212b8b07",
+        "Button.ruvue": "e14d366bb4122c31f2118cc6c97cef7f8a6bb951a110135f806b15d17cb65d76"
+      },
+      "clip": {
+        "App.ruvue": "7db1b506064b9f1f166d0dbbcc47d46d42280186c3f1af8b8b2316a7a6e69816",
+        "Theme.ruvue": "9722f7d9752969c9ee2a418fa242b703df13e8fd1b1ecc86a7dc30f2956e384b",
+        "Input.ruvue": "2ec8b5b975c9e64ac11b4ee2ec4fc6b6619f1fc8af6fd02378cafac5891161a9",
+        "FieldSurface.ruvue": "777a67d627dfb0fa4e96da77c597162730f625aba445b43e0be06e73212b8b07",
+        "Button.ruvue": "3d15eb9d135e574a8324fbbb8e261dd21c54a4da0613839fb856db9f605a31d2"
+      },
+      "no-ink": {
+        "App.ruvue": "7db1b506064b9f1f166d0dbbcc47d46d42280186c3f1af8b8b2316a7a6e69816",
+        "Theme.ruvue": "9722f7d9752969c9ee2a418fa242b703df13e8fd1b1ecc86a7dc30f2956e384b",
+        "Input.ruvue": "2ec8b5b975c9e64ac11b4ee2ec4fc6b6619f1fc8af6fd02378cafac5891161a9",
+        "FieldSurface.ruvue": "777a67d627dfb0fa4e96da77c597162730f625aba445b43e0be06e73212b8b07",
+        "Button.ruvue": "c4eadc45f28dcd36bae0d2f10a951312f8e23e5e66ef4588c23e45ac5f09b3bc"
+      },
+      "no-text": {
+        "App.ruvue": "7db1b506064b9f1f166d0dbbcc47d46d42280186c3f1af8b8b2316a7a6e69816",
+        "Theme.ruvue": "9722f7d9752969c9ee2a418fa242b703df13e8fd1b1ecc86a7dc30f2956e384b",
+        "Input.ruvue": "2ec8b5b975c9e64ac11b4ee2ec4fc6b6619f1fc8af6fd02378cafac5891161a9",
+        "FieldSurface.ruvue": "777a67d627dfb0fa4e96da77c597162730f625aba445b43e0be06e73212b8b07",
+        "Button.ruvue": "6f20271bb3b2f1a1baf25485b6a2a89714d2848c1c84c4d77b25bbf37da8697d"
+      }
+    }
+  },
+  "boxesPerRun": 103,
+  "reference": {
+    "start": {
+      "rgb": "1d5ab11e2092ce01eefc63ee979f1d883b504a06d6f10ff217151cd7bfc9853a",
+      "changed": 0
+    },
+    "edit": {
+      "rgb": "b5c30f6d456ab786b6ce8cda177113d28af6f771fc944a414db0a47b307e759a",
+      "changed": 0
+    },
+    "batch": {
+      "rgb": "cf8d719c0e41302f9270e7c65042cfee74b125ccd9cf38452e32c3e075b39320",
+      "changed": 0
+    },
+    "scroll-544": {
+      "rgb": "0d5d16b54df571ecc96d45f82fd708c14c49401e6f5795b752e2fe84f62b944a",
+      "changed": 0
+    },
+    "scroll-1088": {
+      "rgb": "5bc67e360120d28a96fa9997bdce672a199ed6a0583b15a310b80e2136c74a1b",
+      "changed": 0
+    },
+    "scroll-1632": {
+      "rgb": "259b211f4a148050d80dd56f74c09d70bf92863c4e320581e2fe683f7f0522d9",
+      "changed": 0
+    },
+    "scroll-2176": {
+      "rgb": "502be45259578cb43ed3031b4124cc8dcb28ec64a8fcc7bfc3a75af99a9961a2",
+      "changed": 0
+    },
+    "scroll-2632": {
+      "rgb": "0a2274c42f80da554f9d60513e7fbc62fb89834125a223bb57b50d82f34aa17f",
+      "changed": 0
+    },
+    "recovery": {
+      "rgb": "e41805d187221f8684a4f3e9628f3a090fb2e3bd58c90a2f07ef55b30345ad31",
+      "changed": 0
+    },
+    "return": {
+      "rgb": "6da05fbc3197d018f3373fd5e05acdda0e2389e260c1a85a074b741a86d09b98",
+      "changed": 0
+    }
+  },
+  "changedPixelsByFrame": {
+    "app": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "baseline": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "control": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "no-fill": [
+      280,
+      280,
+      264,
+      280,
+      280,
+      280,
+      280,
+      280,
+      264,
+      280
+    ],
+    "no-border": [
+      29346,
+      29346,
+      27698,
+      29346,
+      29346,
+      29346,
+      29346,
+      29346,
+      27698,
+      29346
+    ],
+    "square": [
+      840,
+      840,
+      836,
+      840,
+      840,
+      840,
+      840,
+      840,
+      836,
+      840
+    ],
+    "clip": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "no-ink": [
+      6343,
+      6343,
+      6452,
+      6472,
+      6494,
+      6565,
+      6482,
+      6640,
+      6576,
+      6343
+    ],
+    "no-text": [
+      6343,
+      6343,
+      6452,
+      6472,
+      6494,
+      6565,
+      6482,
+      6640,
+      6576,
+      6343
+    ]
+  }
+}
