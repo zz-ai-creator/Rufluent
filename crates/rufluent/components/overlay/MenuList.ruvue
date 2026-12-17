@@ -1,11 +1,20 @@
 <script setup lang="ts">
+const props = withDefaults(defineProps<{ checkedName?: string }>(), { checkedName: "" })
+const checkedItems = defineModel<string[]>('checkedItems', { default: [] })
 const values = new Map()
 const emit = defineEmits<{ checkedValueChange: [name: string, checkedItems: string[]] }>()
 function contains(name: string, value: string) {
+  if (props.checkedName && props.checkedName === name) return checkedItems.value.includes(value)
   return values.has(name) && values.get(name).has(value)
 }
 function select(name: string, value: string, exclusive: boolean) {
   const checked = exclusive || !contains(name, value)
+  if (props.checkedName && props.checkedName === name) {
+    const next = exclusive ? [value] : checked ? [...checkedItems.value, value] : checkedItems.value.filter(item => item !== value)
+    checkedItems.value = [...next]
+    emit('checkedValueChange', name, next)
+    return
+  }
   if (exclusive || !values.has(name)) values.set(name, new Set())
   if (checked) values.get(name).add(value)
   else values.get(name).delete(value)

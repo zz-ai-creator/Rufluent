@@ -11,5 +11,5 @@ const value = ref("")
   </Window>
 </template>
 <style scoped>
-.entry { height: 32px; }
+.entry { flex-grow: 1; height: 32px; }
 </style>

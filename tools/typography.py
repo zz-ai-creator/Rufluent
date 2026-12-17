@@ -8,13 +8,16 @@ from PIL import Image, ImageChops
 from evidence import digest
 import preview
 
-cli,renderer,engine = sys.argv[1:]
-root = Path(".local/m10/typography")
+cli,renderer,engine = sys.argv[1:4]
+suite = sys.argv[4] if len(sys.argv)>4 else "typography"
+assert suite in ("text","typography")
+samples = suite=="text"
+root = Path(".local/m10")/suite
 ref = json.loads((root/"reference.json").read_text())
-entry = Path("examples/typography/App.ruvue")
-files = [entry,entry.with_name("Presets.ruvue"),Path("tools/typography.py"),Path("tools/preview.py"),
+entry = Path("examples")/suite/"App.ruvue"
+files = [entry,entry.with_name("Samples.ruvue" if samples else "Presets.ruvue"),Path("tools/typography.py"),Path("tools/preview.py"),
          Path("catalog/themes.json"),Path("tools/presets.py"),Path("crates/rufluent/components/Theme.ruvue"),
-         *sorted(Path("crates/rufluent/components/typography").glob("*.ruvue")),
+         *([Path("crates/rufluent/components/foundations/Text.ruvue")] if samples else sorted(Path("crates/rufluent/components/typography").glob("*.ruvue"))),
          *[Path("tools/reference")/n for n in ("typography.cjs","typography.jsx","stable.cjs","package-lock.json")]]
 report = dict(engine=engine,cliSha256=digest(Path(cli)),browser=ref["browser"],version=ref["version"],
               sources={p.as_posix():digest(p) for p in files},cases={},issues=[])
@@ -24,7 +27,7 @@ for key,case in ref["cases"].items():
     theme,ratio = key.split("-")
     scale = int(ratio)
     web = root/(key+".png")
-    if case["hashes"]!=[digest(web)]*5 or len(case["rows"])!=17:
+    if case["hashes"]!=[digest(web)]*5 or len(case["rows"])!=(14 if samples else 17):
         raise ValueError("Unstable or incomplete Web capture")
     def run(action,*args):
         cmd = [cli,action,str(entry),"--backend","ruvis","--ruvis-path",renderer,
@@ -67,6 +70,6 @@ for key,case in ref["cases"].items():
         if delta>1 or error>1:
             report["issues"].append([key,row["text"],delta,error])
     report["cases"][key] = dict(frames=case["hashes"],native=digest(native),styles=steps[1:],rows=rows)
-Path(f"catalog/typography-{engine}.json").write_text(json.dumps(report,indent=2)+"\n",newline="\n")
+Path(f"catalog/{suite}-{engine}.json").write_text(json.dumps(report,indent=2)+"\n",newline="\n")
 print(engine,report["issues"])
 sys.exit(int(bool(report["issues"])))

@@ -5,6 +5,7 @@ import sys
 
 from check_pilot import regressions
 from evidence import digest
+from lifetime import dynamic_issues
 from keyboard import matches, scenarios
 
 catalog = Path("catalog")
@@ -225,20 +226,111 @@ for engine in ("quickjs","v8"):
             if any(b["error"]>1 for b in row["boxes"].values()) or len(row["samples"])!=3 or any(
                     a!=b for a,b in row["samples"]):
                 open_cases.append(engine+": Field geometry or fill "+key)
-    typography = read("typography-"+engine)
-    verify_files("typography-"+engine,typography["sources"])
-    presets = {name[0].upper()+name[1:] for name in read("themes")["typography"]}
-    if (typography["engine"]!=engine or typography["version"]!="9.75.0" or len(presets)!=17
-            or set(typography["cases"])!={"light-1","light-2","dark-1","dark-2"}):
-        failures.append(engine+": unexpected typography matrix")
-    for key,case in typography["cases"].items():
-        if (len(case["frames"])!=5 or len(set(case["frames"]))!=1 or len(case["rows"])!=17
-                or {step["assertStyle"]["label"] for step in case["styles"]}!=presets
-                or {row["reference"]["text"] for row in case["rows"]}!=presets):
-            failures.append(engine+": incomplete typography evidence "+key)
-        for row in case["rows"]:
-            if max(row["inkError"],row["edgeError"])>1:
-                open_cases.append(engine+": typography "+key+" "+row["reference"]["text"])
+    for suite in ("typography","text"):
+        typography = read(suite+"-"+engine)
+        verify_files(suite+"-"+engine,typography["sources"])
+        presets = {name[0].upper()+name[1:] for name in read("themes")["typography"]}
+        if suite=="text":
+            presets = {f"Size {n}" for n in range(100,1001,100)} | {"regular","medium","semibold","bold"}
+        count = 14 if suite=="text" else 17
+        if (typography["engine"]!=engine or typography["version"]!="9.75.0" or len(presets)!=count
+                or set(typography["cases"])!={"light-1","light-2","dark-1","dark-2"}):
+            failures.append(engine+": unexpected "+suite+" matrix")
+        for key,case in typography["cases"].items():
+            if (len(case["frames"])!=5 or len(set(case["frames"]))!=1 or len(case["rows"])!=count
+                    or {step["assertStyle"]["label"] for step in case["styles"]}!=presets
+                    or {row["reference"]["text"] for row in case["rows"]}!=presets):
+                failures.append(engine+": incomplete "+suite+" evidence "+key)
+            for row in case["rows"]:
+                if max(row["inkError"],row["edgeError"])>1:
+                    open_cases.append(engine+": "+suite+" "+key+" "+row["reference"]["text"])
+    relations=read("relations-"+engine)
+    verify_files("relations-"+engine,relations["sources"])
+    web=read("relations-react")
+    if (relations["engine"]!=engine or relations["version"]!="9.75.0"
+            or set(relations["cases"])!={"dynamic","tab","outside","sibling","escape"}):
+        failures.append(engine+": missing relationship cases")
+    for name,count in (("dynamic",7),("tab",5),("outside",5),("sibling",5),("escape",6)):
+        samples=relations["cases"][name]
+        refs=web["cases"][name]
+        if len(samples)!=count or len(refs)!=count:
+            failures.append(engine+": incomplete relationship trace "+name)
+        if name!="dynamic":
+            pointer=name in ("outside","sibling")
+            levels=["root"] if pointer else ["child","root"]
+            expected_focus="Actions" if name in ("escape","outside") else "After"
+            if refs[-1]["depth"]!=0 or refs[-1]["focus"]!=expected_focus or refs[-1]["closed"]!=levels:
+                failures.append(name+": changed React dismissal reference")
+            for ref in refs:
+                expected_triggers=[{"label":"Actions","expanded":"true" if ref["depth"] else None,"popup":"menu"},
+                                   {"label":"More","expanded":"true" if ref["depth"]==2 else "false","popup":"menu"}
+                                   if ref["depth"] else None]
+                if ref["triggers"]!=expected_triggers:
+                    failures.append(name+": inconsistent React trigger attributes")
+                notifications=ref["notifications"]
+                if [n["level"] for n in notifications]!=ref["closed"] or any(
+                    (n["reason"],n["event"])!=(("clickOutside","click") if pointer else ("menuPopoverKeyDown","keydown"))
+                    for n in notifications):
+                    failures.append(name+": unexpected React close cause")
+        for sample,ref in zip(samples,refs):
+            if sample["action"]!=ref["action"]:
+                failures.append(engine+": unexpected relationship action "+name)
+            if not sample["ok"] or sample.get("closed")!=ref.get("closed"):
+                open_cases.append(engine+": relationship trace "+name+" "+sample["action"])
+            if name!="dynamic" and sample["ok"]:
+                expected=[dict(label=t["label"],expanded=t["expanded"]=="true",popup=t["popup"]=="menu")
+                          for t in ref["triggers"] if t]
+                if sample["visible"]!=[ref["depth"]>=1,ref["depth"]>=2] or sample["focus"]!=ref["focus"]:
+                    open_cases.append(engine+": menu focus or visibility "+name+" "+sample["action"])
+                if sample["triggers"]!=expected:
+                    open_cases.append(engine+": menu trigger state "+name+" "+sample["action"])
+    try:
+        observed=dynamic_issues(relations["cases"]["dynamic"],web["cases"]["dynamic"],relations["dynamicSteps"])
+        if observed!=[issue for issue in relations["issues"] if issue[0]=="dynamic"]:
+            failures.append(engine+": missing Field lifetime differences")
+        if observed:
+            open_cases.append(engine+": dynamic Field differences "+str(len(observed)))
+    except (KeyError,ValueError) as error:
+        failures.append(engine+": invalid Field lifetime evidence "+str(error))
+    links=read("field-links-"+engine)
+    verify_files("field-links-"+engine,links["sources"])
+    refs=read("field-links-react")["rows"]
+    if set(links["cases"])!={"light-1","light-2","dark-1","dark-2"} or links["engine"]!=engine:
+        failures.append(engine+": incomplete field link matrix")
+    for key,controls in links["cases"].items():
+        if len(controls)!=2 or len({n["elementId"] for n in controls if n["elementId"]})!=2:
+            failures.append(engine+": missing independent controls "+key)
+        for control,ref in zip(controls,refs):
+            if any(control[k]!=ref[k] for k in ("required","invalid","description")):
+                open_cases.append(engine+": Field associations "+key)
+    reference=read("menu-advanced-react")
+    for mode in ("local","controlled","locked","nested"):
+        name=f"menu-{mode}-{engine}"
+        menu=read(name)
+        verify_files(name,menu["sources"])
+        keys={mode+"-"+suffix for suffix in ("light-1","light-2","dark-1","dark-2")}
+        if set(menu["cases"])!=keys or menu["engine"]!=engine or menu["version"]!="9.75.0":
+            failures.append(name+": incomplete matrix")
+        for key,states in menu["cases"].items():
+            expected=reference["cases"][key]
+            if len(states)!=len(expected) or len(states)!=(9 if mode=="nested" else 5):
+                failures.append(name+": missing states "+key)
+            for actual,ref in zip(states,expected):
+                if actual["action"]!=ref["action"]:
+                    failures.append(name+": incorrect trace "+key)
+                if actual.get("failure") or actual["events"]!=ref["events"]:
+                    open_cases.append(name+": interaction "+key)
+                if "frames" in ref and not actual.get("failure"):
+                    if len(ref["frames"])!=5 or len(set(ref["frames"]))!=1 or not actual.get("native"):
+                        failures.append(name+": missing frame evidence "+key)
+                    if mode=="nested":
+                        for item in ("More","Save"):
+                            for edge in ("outer","edge","fill"):
+                                a,b=actual[item+"-"+edge]
+                                if a!=b and not menu["issues"]:
+                                    failures.append(name+": missing focus differences")
+        if menu["issues"]:
+            open_cases.append(name+": differences "+str(len(menu["issues"])))
     groups = read("groups-"+engine)
     verify_files("groups-"+engine,groups["sources"])
     if (groups["engine"]!=engine or groups["version"]!="9.75.0"

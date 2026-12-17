@@ -1,12 +1,12 @@
 {
   "engine": "v8",
-  "cliSha256": "559761b193165ec5f445ec01d0b5c7c022377e333476be566543d53a79ca971c",
+  "cliSha256": "d984ecbea29e342e5d620df023cc307ee1082d5b498df94bd73ebc321853f778",
   "browser": "159.0.8154.59",
   "version": "9.75.0",
   "sources": {
     "examples/typography/App.ruvue": "61dcd40d4c5a28a670990f3eb67bad54b45bfcf95f96eb51c89e4d8fe3d0a95b",
     "examples/typography/Presets.ruvue": "ec60b02677b332ce8f71aff3b2ad208adf3dd3d91ef38560140a620e4632b7ca",
-    "tools/typography.py": "ad869a567a4ec2350ce1013d9abda558e77f6f9968a4106c7d80e465dfacc3da",
+    "tools/typography.py": "b4fff3bc6ddbad5300d48d66eecdec97c08ed97ee8f79569f10683efc095d2f8",
     "tools/preview.py": "77d19d5823b1c66f26911b0f5eb45f061332560c4773998e5d6f829a4b676243",
     "catalog/themes.json": "f4485812bc860e8f1d04ff650aca74d7f5d2cde2422b655111c907104ac71496",
     "tools/presets.py": "0e20277722320f200a5e2dfbe2fe9e051930a84663447acc56cce96c8b7fa04d",
@@ -28,8 +28,8 @@
     "crates/rufluent/components/typography/Title1.ruvue": "0bf69193456d2c6463a99ad18b396884787a2e2ac4c34e98184d3319a1639272",
     "crates/rufluent/components/typography/Title2.ruvue": "f2ba2d1ad199c2f8f6f7fb72be7e1da5a58b3027eb142abd6096810170a54f92",
     "crates/rufluent/components/typography/Title3.ruvue": "c40e4b858b2e40e2701532e6da0b59500c59d864e36cdcb6da6d42a86c61d4f8",
-    "tools/reference/typography.cjs": "248735b40de4480e7ef5dd5f020caba0f24f1aa2f3bdf12ac79366b5e785758f",
-    "tools/reference/typography.jsx": "cb951671cf97ecb18bcce4dee027110558fa2473a6bb7d6a2b0ac7c485fa62d0",
+    "tools/reference/typography.cjs": "b7f75e1e704be4f45350eca358fcd4e0ff372e126155b2c3aeab0d3ebeb94f8d",
+    "tools/reference/typography.jsx": "f5d2a5752d5c0544cd216273ac2e2cc75f0897a83e8e5f1f909d9a8a1209fb6d",
     "tools/reference/stable.cjs": "c8ad7ca241ac44693449bdefa43a9a9eed466e94f1b415799598702ef31a607c",
     "tools/reference/package-lock.json": "a3e002df9d629a3cf0c1761b0410df6fec4904d21507d502060c96c027c85a1c"
   },
@@ -42,7 +42,7 @@
         "8153e68e7f6e781921c73188500ac494d9b94af5ea45780a3b885641cd90e003",
         "8153e68e7f6e781921c73188500ac494d9b94af5ea45780a3b885641cd90e003"
       ],
-      "native": "4ea8abcf42172793437324beb6214eefaffd8821c494762f29bd00d55a083a42",
+      "native": "6192cd75962a77cc11adf340dd3f3909dfb9461732ec4558aaa52d202cccf781",
       "styles": [
         {
           "assertStyle": {
@@ -241,7 +241,7 @@
           },
           "native": {
             "height": 20.0,
-            "width": 81.0,
+            "width": 80.0,
             "x": 16.0,
             "y": 42.0
           },
@@ -259,7 +259,7 @@
               20
             ]
           ],
-          "edgeError": 0.6875,
+          "edgeError": 0.3125,
           "inkError": 0.0
         },
         {
@@ -281,7 +281,7 @@
           },
           "native": {
             "height": 20.0,
-            "width": 100.0,
+            "width": 99.0,
             "x": 16.0,
             "y": 68.0
           },
@@ -299,7 +299,7 @@
               20
             ]
           ],
-          "edgeError": 0.90625,
+          "edgeError": 0.09375,
           "inkError": 0.0
         },
         {
@@ -321,7 +321,7 @@
           },
           "native": {
             "height": 22.0,
-            "width": 45.0,
+            "width": 44.0,
             "x": 16.0,
             "y": 94.0
           },
@@ -339,7 +339,7 @@
               23
             ]
           ],
-          "edgeError": 0.65625,
+          "edgeError": 0.34375,
           "inkError": 0.0
         },
         {
@@ -441,7 +441,7 @@
           },
           "native": {
             "height": 16.0,
-            "width": 101.0,
+            "width": 100.0,
             "x": 16.0,
             "y": 166.0
           },
@@ -455,12 +455,12 @@
             [
               16,
               6,
-              117,
+              116,
               18
             ]
           ],
-          "edgeError": 0.90625,
-          "inkError": 0.0
+          "edgeError": 0.09375,
+          "inkError": 1.0
         },
         {
           "reference": {
@@ -521,7 +521,7 @@
           },
           "native": {
             "height": 14.0,
-            "width": 72.0,
+            "width": 71.0,
             "x": 16.0,
             "y": 208.0
           },
@@ -539,7 +539,7 @@
               15
             ]
           ],
-          "edgeError": 0.734375,
+          "edgeError": 0.265625,
           "inkError": 0.0
         },
         {
@@ -561,7 +561,7 @@
           },
           "native": {
             "height": 28.0,
-            "width": 79.0,
+            "width": 78.0,
             "x": 16.0,
             "y": 228.0
           },
@@ -579,7 +579,7 @@
               24
             ]
           ],
-          "edgeError": 0.8125,
+          "edgeError": 0.1875,
           "inkError": 0.0
         },
         {
@@ -641,7 +641,7 @@
           },
           "native": {
             "height": 22.0,
-            "width": 134.0,
+            "width": 133.0,
             "x": 16.0,
             "y": 290.0
           },
@@ -655,12 +655,12 @@
             [
               16,
               7,
-              150,
+              149,
               23
             ]
           ],
-          "edgeError": 0.53125,
-          "inkError": 0.0
+          "edgeError": 0.46875,
+          "inkError": 1.0
         },
         {
           "reference": {
@@ -872,7 +872,7 @@
         "c411ff2823e7268be38615999d96dcaff301e225aab4fabe8309d19d1e9346ce",
         "c411ff2823e7268be38615999d96dcaff301e225aab4fabe8309d19d1e9346ce"
       ],
-      "native": "f8fe35ddc7b3f741e49f8e8d9a829476c4d9ff1e271b0940bde02964cd37032c",
+      "native": "d0e96a627142e425370a08d85360c20c2c0b0c69d7ae3c758d8d4e092ae67e37",
       "styles": [
         {
           "assertStyle": {
@@ -1071,7 +1071,7 @@
           },
           "native": {
             "height": 20.0,
-            "width": 81.0,
+            "width": 80.0,
             "x": 16.0,
             "y": 42.0
           },
@@ -1089,7 +1089,7 @@
               40
             ]
           ],
-          "edgeError": 0.6875,
+          "edgeError": 0.3125,
           "inkError": 0.0
         },
         {
@@ -1111,7 +1111,7 @@
           },
           "native": {
             "height": 20.0,
-            "width": 100.0,
+            "width": 99.0,
             "x": 16.0,
             "y": 68.0
           },
@@ -1129,7 +1129,7 @@
               40
             ]
           ],
-          "edgeError": 0.90625,
+          "edgeError": 0.09375,
           "inkError": 0.0
         },
         {
@@ -1151,7 +1151,7 @@
           },
           "native": {
             "height": 22.0,
-            "width": 45.0,
+            "width": 44.0,
             "x": 16.0,
             "y": 94.0
           },
@@ -1169,7 +1169,7 @@
               45
             ]
           ],
-          "edgeError": 0.65625,
+          "edgeError": 0.34375,
           "inkError": 0.0
         },
         {
@@ -1271,7 +1271,7 @@
           },
           "native": {
             "height": 16.0,
-            "width": 101.0,
+            "width": 100.0,
             "x": 16.0,
             "y": 166.0
           },
@@ -1289,7 +1289,7 @@
               36
             ]
           ],
-          "edgeError": 0.90625,
+          "edgeError": 0.09375,
           "inkError": 0.0
         },
         {
@@ -1351,7 +1351,7 @@
           },
           "native": {
             "height": 14.0,
-            "width": 72.0,
+            "width": 71.0,
             "x": 16.0,
             "y": 208.0
           },
@@ -1369,7 +1369,7 @@
               31
             ]
           ],
-          "edgeError": 0.734375,
+          "edgeError": 0.265625,
           "inkError": 0.0
         },
         {
@@ -1391,7 +1391,7 @@
           },
           "native": {
             "height": 28.0,
-            "width": 79.0,
+            "width": 78.0,
             "x": 16.0,
             "y": 228.0
           },
@@ -1409,7 +1409,7 @@
               48
             ]
           ],
-          "edgeError": 0.8125,
+          "edgeError": 0.1875,
           "inkError": 0.0
         },
         {
@@ -1471,7 +1471,7 @@
           },
           "native": {
             "height": 22.0,
-            "width": 134.0,
+            "width": 133.0,
             "x": 16.0,
             "y": 290.0
           },
@@ -1485,12 +1485,12 @@
             [
               33,
               14,
-              299,
+              298,
               45
             ]
           ],
-          "edgeError": 0.53125,
-          "inkError": 0.0
+          "edgeError": 0.46875,
+          "inkError": 0.5
         },
         {
           "reference": {
@@ -1702,7 +1702,7 @@
         "b5ec1921dd267f09059f2e1cc1dc67fdece0cc1b371ac918632899476c2ea9ec",
         "b5ec1921dd267f09059f2e1cc1dc67fdece0cc1b371ac918632899476c2ea9ec"
       ],
-      "native": "7ec6534d73052991f00ad6475f53f0c347e7463847bc52881789c8c53fe767b5",
+      "native": "d77538d5e7492b082d0ad8f2d66fc02fe6d8cdd7d33f257b4ea2230442384cd7",
       "styles": [
         {
           "assertStyle": {
@@ -1901,7 +1901,7 @@
           },
           "native": {
             "height": 20.0,
-            "width": 81.0,
+            "width": 80.0,
             "x": 16.0,
             "y": 42.0
           },
@@ -1919,7 +1919,7 @@
               20
             ]
           ],
-          "edgeError": 0.6875,
+          "edgeError": 0.3125,
           "inkError": 0.0
         },
         {
@@ -1941,7 +1941,7 @@
           },
           "native": {
             "height": 20.0,
-            "width": 100.0,
+            "width": 99.0,
             "x": 16.0,
             "y": 68.0
           },
@@ -1955,12 +1955,12 @@
             [
               17,
               7,
-              116,
+              115,
               20
             ]
           ],
-          "edgeError": 0.90625,
-          "inkError": 0.0
+          "edgeError": 0.09375,
+          "inkError": 1.0
         },
         {
           "reference": {
@@ -1981,7 +1981,7 @@
           },
           "native": {
             "height": 22.0,
-            "width": 45.0,
+            "width": 44.0,
             "x": 16.0,
             "y": 94.0
           },
@@ -1999,7 +1999,7 @@
               23
             ]
           ],
-          "edgeError": 0.65625,
+          "edgeError": 0.34375,
           "inkError": 0.0
         },
         {
@@ -2101,7 +2101,7 @@
           },
           "native": {
             "height": 16.0,
-            "width": 101.0,
+            "width": 100.0,
             "x": 16.0,
             "y": 166.0
           },
@@ -2115,12 +2115,12 @@
             [
               16,
               6,
-              117,
+              116,
               18
             ]
           ],
-          "edgeError": 0.90625,
-          "inkError": 0.0
+          "edgeError": 0.09375,
+          "inkError": 1.0
         },
         {
           "reference": {
@@ -2181,7 +2181,7 @@
           },
           "native": {
             "height": 14.0,
-            "width": 72.0,
+            "width": 71.0,
             "x": 16.0,
             "y": 208.0
           },
@@ -2199,7 +2199,7 @@
               15
             ]
           ],
-          "edgeError": 0.734375,
+          "edgeError": 0.265625,
           "inkError": 0.0
         },
         {
@@ -2221,7 +2221,7 @@
           },
           "native": {
             "height": 28.0,
-            "width": 79.0,
+            "width": 78.0,
             "x": 16.0,
             "y": 228.0
           },
@@ -2239,7 +2239,7 @@
               24
             ]
           ],
-          "edgeError": 0.8125,
+          "edgeError": 0.1875,
           "inkError": 0.0
         },
         {
@@ -2301,7 +2301,7 @@
           },
           "native": {
             "height": 22.0,
-            "width": 134.0,
+            "width": 133.0,
             "x": 16.0,
             "y": 290.0
           },
@@ -2315,12 +2315,12 @@
             [
               16,
               7,
-              150,
+              149,
               23
             ]
           ],
-          "edgeError": 0.53125,
-          "inkError": 0.0
+          "edgeError": 0.46875,
+          "inkError": 1.0
         },
         {
           "reference": {
@@ -2532,7 +2532,7 @@
         "daf524e38400812d928f36a4134ca5324c701076d4dc5273d80bef8adf41b008",
         "daf524e38400812d928f36a4134ca5324c701076d4dc5273d80bef8adf41b008"
       ],
-      "native": "44e71312a97e93dc79f6f07dfed87a7403b484edf430bb7bef60a6b289533661",
+      "native": "96a1ded1db56b06b8bca64f080134fb809ffc6a6458468c05e59d36e545bea2c",
       "styles": [
         {
           "assertStyle": {
@@ -2731,7 +2731,7 @@
           },
           "native": {
             "height": 20.0,
-            "width": 81.0,
+            "width": 80.0,
             "x": 16.0,
             "y": 42.0
           },
@@ -2749,7 +2749,7 @@
               40
             ]
           ],
-          "edgeError": 0.6875,
+          "edgeError": 0.3125,
           "inkError": 0.0
         },
         {
@@ -2771,7 +2771,7 @@
           },
           "native": {
             "height": 20.0,
-            "width": 100.0,
+            "width": 99.0,
             "x": 16.0,
             "y": 68.0
           },
@@ -2785,12 +2785,12 @@
             [
               34,
               13,
-              231,
+              230,
               40
             ]
           ],
-          "edgeError": 0.90625,
-          "inkError": 0.0
+          "edgeError": 0.09375,
+          "inkError": 0.5
         },
         {
           "reference": {
@@ -2811,7 +2811,7 @@
           },
           "native": {
             "height": 22.0,
-            "width": 45.0,
+            "width": 44.0,
             "x": 16.0,
             "y": 94.0
           },
@@ -2829,7 +2829,7 @@
               45
             ]
           ],
-          "edgeError": 0.65625,
+          "edgeError": 0.34375,
           "inkError": 0.0
         },
         {
@@ -2931,7 +2931,7 @@
           },
           "native": {
             "height": 16.0,
-            "width": 101.0,
+            "width": 100.0,
             "x": 16.0,
             "y": 166.0
           },
@@ -2949,7 +2949,7 @@
               36
             ]
           ],
-          "edgeError": 0.90625,
+          "edgeError": 0.09375,
           "inkError": 0.0
         },
         {
@@ -3011,7 +3011,7 @@
           },
           "native": {
             "height": 14.0,
-            "width": 72.0,
+            "width": 71.0,
             "x": 16.0,
             "y": 208.0
           },
@@ -3029,7 +3029,7 @@
               31
             ]
           ],
-          "edgeError": 0.734375,
+          "edgeError": 0.265625,
           "inkError": 0.0
         },
         {
@@ -3051,7 +3051,7 @@
           },
           "native": {
             "height": 28.0,
-            "width": 79.0,
+            "width": 78.0,
             "x": 16.0,
             "y": 228.0
           },
@@ -3069,7 +3069,7 @@
               48
             ]
           ],
-          "edgeError": 0.8125,
+          "edgeError": 0.1875,
           "inkError": 0.0
         },
         {
@@ -3131,7 +3131,7 @@
           },
           "native": {
             "height": 22.0,
-            "width": 134.0,
+            "width": 133.0,
             "x": 16.0,
             "y": 290.0
           },
@@ -3145,12 +3145,12 @@
             [
               33,
               14,
-              299,
+              298,
               45
             ]
           ],
-          "edgeError": 0.53125,
-          "inkError": 0.0
+          "edgeError": 0.46875,
+          "inkError": 0.5
         },
         {
           "reference": {

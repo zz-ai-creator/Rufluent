@@ -13,7 +13,7 @@ cargo run --locked -p rufluent-gallery
 
 启动器通过 Ruvue CLI 检查 [App.ruvue](apps/gallery/App.ruvue)。RUVUE 指向 CLI，RUVIS 指向 Ruvis 源码目录。追加 `-- render` 可输出预览。参见[试点与验证](docs/m10.zh-CN.md)、[组件源码](crates/rufluent/components)、[按钮示例](examples/button/App.ruvue)、[差距清单](catalog/inventory.json)和[实测数据](catalog/pilot.json)。
 
-[试点验收](docs/m10-acceptance.zh-CN.md) · [表单与基础组件](docs/m10-7.zh-CN.md)
+[试点验收](docs/m10-acceptance.zh-CN.md) · [表单与基础组件](docs/m10-7.zh-CN.md) · [性能测试](docs/performance.zh-CN.md)
 
 ## 旧版入口
 

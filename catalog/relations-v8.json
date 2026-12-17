@@ -1,0 +1,675 @@
+{
+  "cliSha256": "9f7f5a485942ef689b47e1fdfd689ebe0849c3c9fe83076fcc0445c78167ffbd",
+  "engine": "v8",
+  "version": "9.75.0",
+  "cases": {
+    "dynamic": [
+      {
+        "action": "rest",
+        "ok": true,
+        "step": 0,
+        "semantics": {
+          "checked": false,
+          "controls": null,
+          "describedBy": "rv-1-message rv-1-hint",
+          "description": "Select access Local only",
+          "disabled": false,
+          "elementId": "rv-1-control",
+          "expanded": null,
+          "focusVisible": false,
+          "focused": false,
+          "hasPopup": false,
+          "hover": false,
+          "invalid": true,
+          "labelFor": null,
+          "labelledBy": null,
+          "name": "Access",
+          "placeholder": null,
+          "pressed": false,
+          "readOnly": false,
+          "required": true,
+          "role": "Checkbox",
+          "value": null
+        }
+      },
+      {
+        "action": "Feedback",
+        "ok": true,
+        "step": 2,
+        "semantics": {
+          "checked": false,
+          "controls": null,
+          "describedBy": null,
+          "description": null,
+          "disabled": false,
+          "elementId": "rv-1-control",
+          "expanded": null,
+          "focusVisible": false,
+          "focused": false,
+          "hasPopup": false,
+          "hover": false,
+          "invalid": false,
+          "labelFor": null,
+          "labelledBy": null,
+          "name": "Access",
+          "placeholder": null,
+          "pressed": false,
+          "readOnly": false,
+          "required": false,
+          "role": "Checkbox",
+          "value": null
+        }
+      },
+      {
+        "action": "Mount",
+        "ok": true,
+        "step": 4
+      },
+      {
+        "action": "Mount",
+        "ok": true,
+        "step": 6,
+        "semantics": {
+          "checked": false,
+          "controls": null,
+          "describedBy": null,
+          "description": null,
+          "disabled": false,
+          "elementId": "rv-2-control",
+          "expanded": null,
+          "focusVisible": false,
+          "focused": false,
+          "hasPopup": false,
+          "hover": false,
+          "invalid": false,
+          "labelFor": null,
+          "labelledBy": null,
+          "name": "Access",
+          "placeholder": null,
+          "pressed": false,
+          "readOnly": false,
+          "required": false,
+          "role": "Checkbox",
+          "value": null
+        }
+      },
+      {
+        "action": "Feedback",
+        "ok": true,
+        "step": 8,
+        "semantics": {
+          "checked": false,
+          "controls": null,
+          "describedBy": "rv-2-message rv-2-hint",
+          "description": "Select access Local only",
+          "disabled": false,
+          "elementId": "rv-2-control",
+          "expanded": null,
+          "focusVisible": false,
+          "focused": false,
+          "hasPopup": false,
+          "hover": false,
+          "invalid": true,
+          "labelFor": null,
+          "labelledBy": null,
+          "name": "Access",
+          "placeholder": null,
+          "pressed": false,
+          "readOnly": false,
+          "required": true,
+          "role": "Checkbox",
+          "value": null
+        }
+      },
+      {
+        "action": "Mount",
+        "ok": true,
+        "step": 10
+      },
+      {
+        "action": "Mount",
+        "ok": true,
+        "step": 12,
+        "semantics": {
+          "checked": false,
+          "controls": null,
+          "describedBy": "rv-3-message rv-3-hint",
+          "description": "Select access Local only",
+          "disabled": false,
+          "elementId": "rv-3-control",
+          "expanded": null,
+          "focusVisible": false,
+          "focused": false,
+          "hasPopup": false,
+          "hover": false,
+          "invalid": true,
+          "labelFor": null,
+          "labelledBy": null,
+          "name": "Access",
+          "placeholder": null,
+          "pressed": false,
+          "readOnly": false,
+          "required": true,
+          "role": "Checkbox",
+          "value": null
+        }
+      }
+    ],
+    "escape": [
+      {
+        "action": "Tab",
+        "ok": true,
+        "closed": [],
+        "focus": "Actions",
+        "triggers": [
+          {
+            "label": "Actions",
+            "expanded": false,
+            "popup": true
+          }
+        ],
+        "visible": [
+          false,
+          false
+        ]
+      },
+      {
+        "action": "Enter",
+        "ok": true,
+        "closed": [],
+        "focus": "Copy",
+        "triggers": [
+          {
+            "label": "Actions",
+            "expanded": true,
+            "popup": true
+          },
+          {
+            "label": "More",
+            "expanded": false,
+            "popup": true
+          }
+        ],
+        "visible": [
+          true,
+          false
+        ]
+      },
+      {
+        "action": "ArrowDown",
+        "ok": true,
+        "closed": [],
+        "focus": "More",
+        "triggers": [
+          {
+            "label": "Actions",
+            "expanded": true,
+            "popup": true
+          },
+          {
+            "label": "More",
+            "expanded": false,
+            "popup": true
+          }
+        ],
+        "visible": [
+          true,
+          false
+        ]
+      },
+      {
+        "action": "ArrowRight",
+        "ok": true,
+        "closed": [],
+        "focus": "Save",
+        "triggers": [
+          {
+            "label": "Actions",
+            "expanded": true,
+            "popup": true
+          },
+          {
+            "label": "More",
+            "expanded": true,
+            "popup": true
+          }
+        ],
+        "visible": [
+          true,
+          true
+        ]
+      },
+      {
+        "action": "Escape",
+        "ok": true,
+        "closed": [
+          "child"
+        ],
+        "focus": "More",
+        "triggers": [
+          {
+            "label": "Actions",
+            "expanded": true,
+            "popup": true
+          },
+          {
+            "label": "More",
+            "expanded": false,
+            "popup": true
+          }
+        ],
+        "visible": [
+          true,
+          false
+        ]
+      },
+      {
+        "action": "Escape",
+        "ok": true,
+        "closed": [
+          "child",
+          "root"
+        ],
+        "focus": "Actions",
+        "triggers": [
+          {
+            "label": "Actions",
+            "expanded": false,
+            "popup": true
+          }
+        ],
+        "visible": [
+          false,
+          false
+        ]
+      }
+    ],
+    "tab": [
+      {
+        "action": "Tab",
+        "ok": true,
+        "closed": [],
+        "focus": "Actions",
+        "triggers": [
+          {
+            "label": "Actions",
+            "expanded": false,
+            "popup": true
+          }
+        ],
+        "visible": [
+          false,
+          false
+        ]
+      },
+      {
+        "action": "Enter",
+        "ok": true,
+        "closed": [],
+        "focus": "Copy",
+        "triggers": [
+          {
+            "label": "Actions",
+            "expanded": true,
+            "popup": true
+          },
+          {
+            "label": "More",
+            "expanded": false,
+            "popup": true
+          }
+        ],
+        "visible": [
+          true,
+          false
+        ]
+      },
+      {
+        "action": "ArrowDown",
+        "ok": true,
+        "closed": [],
+        "focus": "More",
+        "triggers": [
+          {
+            "label": "Actions",
+            "expanded": true,
+            "popup": true
+          },
+          {
+            "label": "More",
+            "expanded": false,
+            "popup": true
+          }
+        ],
+        "visible": [
+          true,
+          false
+        ]
+      },
+      {
+        "action": "ArrowRight",
+        "ok": true,
+        "closed": [],
+        "focus": "Save",
+        "triggers": [
+          {
+            "label": "Actions",
+            "expanded": true,
+            "popup": true
+          },
+          {
+            "label": "More",
+            "expanded": true,
+            "popup": true
+          }
+        ],
+        "visible": [
+          true,
+          true
+        ]
+      },
+      {
+        "action": "Tab",
+        "ok": true,
+        "closed": [
+          "child",
+          "root"
+        ],
+        "focus": "After",
+        "triggers": [
+          {
+            "label": "Actions",
+            "expanded": false,
+            "popup": true
+          }
+        ],
+        "visible": [
+          false,
+          false
+        ]
+      }
+    ],
+    "outside": [
+      {
+        "action": "Tab",
+        "ok": true,
+        "closed": [],
+        "focus": "Actions",
+        "triggers": [
+          {
+            "label": "Actions",
+            "expanded": false,
+            "popup": true
+          }
+        ],
+        "visible": [
+          false,
+          false
+        ]
+      },
+      {
+        "action": "Enter",
+        "ok": true,
+        "closed": [],
+        "focus": "Copy",
+        "triggers": [
+          {
+            "label": "Actions",
+            "expanded": true,
+            "popup": true
+          },
+          {
+            "label": "More",
+            "expanded": false,
+            "popup": true
+          }
+        ],
+        "visible": [
+          true,
+          false
+        ]
+      },
+      {
+        "action": "ArrowDown",
+        "ok": true,
+        "closed": [],
+        "focus": "More",
+        "triggers": [
+          {
+            "label": "Actions",
+            "expanded": true,
+            "popup": true
+          },
+          {
+            "label": "More",
+            "expanded": false,
+            "popup": true
+          }
+        ],
+        "visible": [
+          true,
+          false
+        ]
+      },
+      {
+        "action": "ArrowRight",
+        "ok": true,
+        "closed": [],
+        "focus": "Save",
+        "triggers": [
+          {
+            "label": "Actions",
+            "expanded": true,
+            "popup": true
+          },
+          {
+            "label": "More",
+            "expanded": true,
+            "popup": true
+          }
+        ],
+        "visible": [
+          true,
+          true
+        ]
+      },
+      {
+        "action": "outside",
+        "ok": true,
+        "closed": [
+          "child",
+          "root"
+        ],
+        "focus": "Actions",
+        "triggers": [
+          {
+            "label": "Actions",
+            "expanded": false,
+            "popup": true
+          }
+        ],
+        "visible": [
+          false,
+          false
+        ]
+      }
+    ],
+    "sibling": [
+      {
+        "action": "Tab",
+        "ok": true,
+        "closed": [],
+        "focus": "Actions",
+        "triggers": [
+          {
+            "label": "Actions",
+            "expanded": false,
+            "popup": true
+          }
+        ],
+        "visible": [
+          false,
+          false
+        ]
+      },
+      {
+        "action": "Enter",
+        "ok": true,
+        "closed": [],
+        "focus": "Copy",
+        "triggers": [
+          {
+            "label": "Actions",
+            "expanded": true,
+            "popup": true
+          },
+          {
+            "label": "More",
+            "expanded": false,
+            "popup": true
+          }
+        ],
+        "visible": [
+          true,
+          false
+        ]
+      },
+      {
+        "action": "ArrowDown",
+        "ok": true,
+        "closed": [],
+        "focus": "More",
+        "triggers": [
+          {
+            "label": "Actions",
+            "expanded": true,
+            "popup": true
+          },
+          {
+            "label": "More",
+            "expanded": false,
+            "popup": true
+          }
+        ],
+        "visible": [
+          true,
+          false
+        ]
+      },
+      {
+        "action": "ArrowRight",
+        "ok": true,
+        "closed": [],
+        "focus": "Save",
+        "triggers": [
+          {
+            "label": "Actions",
+            "expanded": true,
+            "popup": true
+          },
+          {
+            "label": "More",
+            "expanded": true,
+            "popup": true
+          }
+        ],
+        "visible": [
+          true,
+          true
+        ]
+      },
+      {
+        "action": "sibling",
+        "ok": true,
+        "closed": [
+          "child",
+          "root"
+        ],
+        "focus": "After",
+        "triggers": [
+          {
+            "label": "Actions",
+            "expanded": false,
+            "popup": true
+          }
+        ],
+        "visible": [
+          false,
+          false
+        ]
+      }
+    ]
+  },
+  "issues": [
+    [
+      "outside",
+      4,
+      "closed",
+      [
+        "root"
+      ],
+      [
+        "child",
+        "root"
+      ]
+    ],
+    [
+      "sibling",
+      4,
+      "closed",
+      [
+        "root"
+      ],
+      [
+        "child",
+        "root"
+      ]
+    ]
+  ],
+  "sources": {
+    "catalog/relations-react.json": "b2edce2ae77da8ce2caed091d40db44185794e1afb76556269f279c8d8360dfb",
+    "crates/rufluent/components/Button.ruvue": "ff75ab57140535c14de947781f0b04c62da8b95303c06ca4a6ce94cb8ce08527",
+    "crates/rufluent/components/forms/Checkbox.ruvue": "fc20b74776805b72a5798cb29e640c811929376adaa28861ef63de003b3088c6",
+    "crates/rufluent/components/forms/Field.ruvue": "b71b0bb2f45326fd47795369d96d034560952ec4e6eb99ae67c6803ccd42b96d",
+    "crates/rufluent/components/forms/Label.ruvue": "7ee0985d1bd238bf8b1d2bfb79b5109c1d85e46c63ab49d3527b5ffa8434e848",
+    "crates/rufluent/components/overlay/Menu.ruvue": "3a592c46f5d5c746e287048e3f4225ed536977c8c87ba4a06e4e15b912af48fa",
+    "crates/rufluent/components/overlay/MenuDivider.ruvue": "96f4b2afcb4f725cf70d7183c15c6bf4bdb739816dd32871caa1b59e54a2b8d4",
+    "crates/rufluent/components/overlay/MenuGroup.ruvue": "4763e14b413ef68380f82f727c233f47fa56f6cf31192d732445bb40e22ee733",
+    "crates/rufluent/components/overlay/MenuGroupHeader.ruvue": "b1814223a3122915f231a96a2d2c57bc5f0daa87696983c30411cedddc0bcaaa",
+    "crates/rufluent/components/overlay/MenuItem.ruvue": "b953c8fde76caaa2d9df38849b0b6cc7aad23a808510fb807b3194730cb38c74",
+    "crates/rufluent/components/overlay/MenuItemCheckbox.ruvue": "64fe3191ea54cfbefc09fd45e47dbe4d8b723a57ddc125e3d2c1d77a06cc7808",
+    "crates/rufluent/components/overlay/MenuItemRadio.ruvue": "a829f7c45afc6660e089bbafca36c519313e72e00e00ab00564ac8ce227da580",
+    "crates/rufluent/components/overlay/MenuItemSurface.ruvue": "a5f3eceea3da98f4f587870937ba778638a544baaf9dfa977995fadb339b03ca",
+    "crates/rufluent/components/overlay/MenuItemSwitch.ruvue": "03192783e50593c6ea60ae684e952a2278c26cc660d913c9374d1aeaa9e5e53d",
+    "crates/rufluent/components/overlay/MenuList.ruvue": "a6619445d785deaff39d98f53d8647dc59bc5aeeb06c24fe09b3c2aa70aba1d1",
+    "crates/rufluent/components/overlay/MenuPopover.ruvue": "a4788d11a3f88a4ea415faecdd0936e6000a2e2bbe573b55b97efb1eb9f2e1bf",
+    "crates/rufluent/components/overlay/MenuSubTrigger.ruvue": "1d60b4cb44b875c724994898ac154a1081ecf5e2c8275c9b20148066d36ae192",
+    "crates/rufluent/components/overlay/MenuTrigger.ruvue": "8de456058111d8359c3dc45d4a61121e74062e2262a34abef1936e8045b5e697",
+    "crates/rufluent/components/Theme.ruvue": "9722f7d9752969c9ee2a418fa242b703df13e8fd1b1ecc86a7dc30f2956e384b",
+    "examples/field-links/Dynamic.ruvue": "d10813345bdc84c1f760fbc0aace2cdc9a0432527482c678d393d41c6a7aa8fb",
+    "examples/relations/App.ruvue": "d1dc80b7287fcaa000b76071e83aef0f36715c29ae7e5340e0f48af6ef3d5ed6",
+    "examples/relations/Stack.ruvue": "3ad3cd8cd1de361f3757666e0330a2cc23e76499a891fa547c3ee3b6dbfa14e5",
+    "tools/lifetime.py": "a583cc1edf7cfa6551f6b1be9eee74d3db32ceac025b862600643adb9fe37772",
+    "tools/preview.py": "77d19d5823b1c66f26911b0f5eb45f061332560c4773998e5d6f829a4b676243",
+    "tools/reference/package-lock.json": "a3e002df9d629a3cf0c1761b0410df6fec4904d21507d502060c96c027c85a1c",
+    "tools/reference/relations.cjs": "3df413d21cf7c989d5f453b5e52da23bd13629b9e6f08dc1dee5999c64b50434",
+    "tools/reference/relations.jsx": "23344e74a4cdd1e283a47aed19a2177563828324cf60898be532040c62b02728",
+    "tools/reference/stable.cjs": "c8ad7ca241ac44693449bdefa43a9a9eed466e94f1b415799598702ef31a607c",
+    "tools/relations.py": "5d9b4fdc2e9dd89ece95437f4526cf5b867f85f57cc1685665686092bd907a38"
+  },
+  "dynamicSteps": [
+    "inspect",
+    "click",
+    "inspect",
+    "click",
+    "assertHidden",
+    "click",
+    "inspect",
+    "click",
+    "inspect",
+    "click",
+    "assertHidden",
+    "click",
+    "inspect"
+  ]
+}

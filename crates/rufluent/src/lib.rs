@@ -27,6 +27,7 @@ pub const BREADCRUMB_DIVIDER: &str =
     include_str!("../components/navigation/BreadcrumbDivider.ruvue");
 pub const BREADCRUMB_BUTTON: &str = include_str!("../components/navigation/BreadcrumbButton.ruvue");
 pub const MENU: &str = include_str!("../components/overlay/Menu.ruvue");
+pub const MENU_SUB_TRIGGER: &str = include_str!("../components/overlay/MenuSubTrigger.ruvue");
 pub const MENU_TRIGGER: &str = include_str!("../components/overlay/MenuTrigger.ruvue");
 pub const MENU_ITEM_CHECKBOX: &str = include_str!("../components/overlay/MenuItemCheckbox.ruvue");
 pub const MENU_ITEM_RADIO: &str = include_str!("../components/overlay/MenuItemRadio.ruvue");

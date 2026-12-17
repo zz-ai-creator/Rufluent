@@ -1,0 +1,24 @@
+<script setup>
+import Typography from '../../crates/rufluent/components/foundations/Text.ruvue'
+</script>
+<template>
+  <div class="stack">
+    <Typography :size="100"><Text>Size 100</Text></Typography>
+    <Typography :size="200"><Text>Size 200</Text></Typography>
+    <Typography :size="300"><Text>Size 300</Text></Typography>
+    <Typography :size="400"><Text>Size 400</Text></Typography>
+    <Typography :size="500"><Text>Size 500</Text></Typography>
+    <Typography :size="600"><Text>Size 600</Text></Typography>
+    <Typography :size="700"><Text>Size 700</Text></Typography>
+    <Typography :size="800"><Text>Size 800</Text></Typography>
+    <Typography :size="900"><Text>Size 900</Text></Typography>
+    <Typography :size="1000"><Text>Size 1000</Text></Typography>
+    <Typography weight="regular"><Text>regular</Text></Typography>
+    <Typography weight="medium"><Text>medium</Text></Typography>
+    <Typography weight="semibold"><Text>semibold</Text></Typography>
+    <Typography weight="bold"><Text>bold</Text></Typography>
+  </div>
+</template>
+<style scoped>
+.stack { padding: 16px; gap: 6px; flex-direction: column; align-items: flex-start; }
+</style>

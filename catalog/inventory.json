@@ -3345,7 +3345,7 @@
           "states": [],
           "capabilities": [],
           "owner": "Rufluent",
-          "blocker": "required semantics and accessible descriptions",
+          "blocker": "explicit required overrides and custom indicators",
           "implementation": {
             "props": [
               "label",
@@ -3354,7 +3354,8 @@
               "shape",
               "size",
               "labelPosition",
-              "required"
+              "required",
+              "ariaDescribedBy"
             ],
             "model": "boolean",
             "events": [
@@ -3368,6 +3369,8 @@
           "evidence": [
             "catalog/choices-quickjs.json",
             "catalog/choices-v8.json",
+            "catalog/field-links-quickjs.json",
+            "catalog/field-links-v8.json",
             "catalog/checkbox-binary-quickjs.json",
             "catalog/checkbox-binary-v8.json",
             "catalog/checkbox-mixed-quickjs.json",
@@ -5435,7 +5438,7 @@
           "states": [],
           "capabilities": [],
           "owner": "Rufluent",
-          "blocker": "automatic input binding, alert role and description relationships",
+          "blocker": "automatic Input binding and alert role",
           "implementation": {
             "props": [
               "controlId",
@@ -5455,7 +5458,9 @@
           "reproduction": "examples/field/App.ruvue",
           "evidence": [
             "catalog/field-quickjs.json",
-            "catalog/field-v8.json"
+            "catalog/field-v8.json",
+            "catalog/field-links-quickjs.json",
+            "catalog/field-links-v8.json"
           ]
         }
       }
@@ -6943,7 +6948,7 @@
           "states": [],
           "capabilities": [],
           "owner": "Rufluent",
-          "blocker": "intrinsic popover sizing, trigger composition and shadow",
+          "blocker": "intrinsic popover sizing, trigger composition and nested focus painting",
           "implementation": {
             "props": [],
             "slots": [
@@ -6957,7 +6962,15 @@
           "reproduction": "examples/menu/App.ruvue",
           "evidence": [
             "catalog/menu-quickjs.json",
-            "catalog/menu-v8.json"
+            "catalog/menu-v8.json",
+            "catalog/menu-local-quickjs.json",
+            "catalog/menu-local-v8.json",
+            "catalog/menu-controlled-quickjs.json",
+            "catalog/menu-controlled-v8.json",
+            "catalog/menu-locked-quickjs.json",
+            "catalog/menu-locked-v8.json",
+            "catalog/menu-nested-quickjs.json",
+            "catalog/menu-nested-v8.json"
           ]
         }
       }
@@ -7275,14 +7288,15 @@
           "states": [],
           "capabilities": [],
           "owner": "Rufluent",
-          "blocker": "intrinsic popover sizing, trigger composition and shadow",
+          "blocker": "intrinsic popover sizing, trigger composition and nested focus painting",
           "implementation": {
             "props": [
               "label",
               "disabled"
             ],
             "slots": [
-              "default"
+              "default",
+              "icon"
             ],
             "events": [
               "activate"
@@ -7291,7 +7305,15 @@
           "reproduction": "examples/menu/App.ruvue",
           "evidence": [
             "catalog/menu-quickjs.json",
-            "catalog/menu-v8.json"
+            "catalog/menu-v8.json",
+            "catalog/menu-local-quickjs.json",
+            "catalog/menu-local-v8.json",
+            "catalog/menu-controlled-quickjs.json",
+            "catalog/menu-controlled-v8.json",
+            "catalog/menu-locked-quickjs.json",
+            "catalog/menu-locked-v8.json",
+            "catalog/menu-nested-quickjs.json",
+            "catalog/menu-nested-v8.json"
           ]
         }
       }
@@ -7367,7 +7389,7 @@
           "states": [],
           "capabilities": [],
           "owner": "Rufluent",
-          "blocker": "controlled checkedValues, custom indicators and nested menus",
+          "blocker": "controlled checkedValues across multiple groups and custom indicators",
           "implementation": {
             "props": [
               "label",
@@ -7518,7 +7540,7 @@
           "states": [],
           "capabilities": [],
           "owner": "Rufluent",
-          "blocker": "controlled checkedValues, custom indicators and nested menus",
+          "blocker": "controlled checkedValues across multiple groups and custom indicators",
           "implementation": {
             "props": [
               "label",
@@ -7600,7 +7622,7 @@
           "states": [],
           "capabilities": [],
           "owner": "Rufluent",
-          "blocker": "controlled checkedValues, custom indicators and nested menus",
+          "blocker": "controlled checkedValues across multiple groups and custom indicators",
           "implementation": {
             "props": [
               "label",
@@ -7672,12 +7694,17 @@
           "states": [],
           "capabilities": [],
           "owner": "Rufluent",
-          "blocker": "intrinsic popover sizing, trigger composition and shadow",
+          "blocker": "intrinsic popover sizing, trigger composition and nested focus painting",
           "implementation": {
-            "props": [],
+            "props": [
+              "checkedName"
+            ],
             "slots": [
               "default"
             ],
+            "namedModels": {
+              "checkedItems": "string[]"
+            },
             "events": [
               "checkedValueChange"
             ]
@@ -7685,7 +7712,15 @@
           "reproduction": "examples/menu/App.ruvue",
           "evidence": [
             "catalog/menu-quickjs.json",
-            "catalog/menu-v8.json"
+            "catalog/menu-v8.json",
+            "catalog/menu-local-quickjs.json",
+            "catalog/menu-local-v8.json",
+            "catalog/menu-controlled-quickjs.json",
+            "catalog/menu-controlled-v8.json",
+            "catalog/menu-locked-quickjs.json",
+            "catalog/menu-locked-v8.json",
+            "catalog/menu-nested-quickjs.json",
+            "catalog/menu-nested-v8.json"
           ]
         }
       }
@@ -7755,7 +7790,7 @@
           "states": [],
           "capabilities": [],
           "owner": "Rufluent",
-          "blocker": "intrinsic popover sizing, trigger composition and shadow",
+          "blocker": "intrinsic popover sizing, trigger composition and nested focus painting",
           "implementation": {
             "props": [],
             "slots": [
@@ -7765,7 +7800,15 @@
           "reproduction": "examples/menu/App.ruvue",
           "evidence": [
             "catalog/menu-quickjs.json",
-            "catalog/menu-v8.json"
+            "catalog/menu-v8.json",
+            "catalog/menu-local-quickjs.json",
+            "catalog/menu-local-v8.json",
+            "catalog/menu-controlled-quickjs.json",
+            "catalog/menu-controlled-v8.json",
+            "catalog/menu-locked-quickjs.json",
+            "catalog/menu-locked-v8.json",
+            "catalog/menu-nested-quickjs.json",
+            "catalog/menu-nested-v8.json"
           ]
         }
       }
@@ -7876,7 +7919,7 @@
           "states": [],
           "capabilities": [],
           "owner": "Rufluent",
-          "blocker": "intrinsic popover sizing, trigger composition and shadow",
+          "blocker": "intrinsic popover sizing, trigger composition and nested focus painting",
           "implementation": {
             "props": [
               "label",
@@ -7890,7 +7933,15 @@
           "reproduction": "examples/menu/App.ruvue",
           "evidence": [
             "catalog/menu-quickjs.json",
-            "catalog/menu-v8.json"
+            "catalog/menu-v8.json",
+            "catalog/menu-local-quickjs.json",
+            "catalog/menu-local-v8.json",
+            "catalog/menu-controlled-quickjs.json",
+            "catalog/menu-controlled-v8.json",
+            "catalog/menu-locked-quickjs.json",
+            "catalog/menu-locked-v8.json",
+            "catalog/menu-nested-quickjs.json",
+            "catalog/menu-nested-v8.json"
           ]
         }
       }

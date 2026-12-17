@@ -1,0 +1,483 @@
+{
+  "version": "9.75.0",
+  "browser": "159.0.8154.59",
+  "cases": {
+    "dynamic": [
+      {
+        "action": "rest",
+        "visible": true,
+        "required": true,
+        "invalid": true,
+        "description": "Select access Local only",
+        "id": "field-_r_1___control"
+      },
+      {
+        "action": "Feedback",
+        "visible": true,
+        "required": false,
+        "invalid": false,
+        "description": "",
+        "id": "field-_r_1___control"
+      },
+      {
+        "action": "Mount",
+        "visible": false
+      },
+      {
+        "action": "Mount",
+        "visible": true,
+        "required": false,
+        "invalid": false,
+        "description": "",
+        "id": "field-_r_3___control"
+      },
+      {
+        "action": "Feedback",
+        "visible": true,
+        "required": true,
+        "invalid": true,
+        "description": "Select access Local only",
+        "id": "field-_r_3___control"
+      },
+      {
+        "action": "Mount",
+        "visible": false
+      },
+      {
+        "action": "Mount",
+        "visible": true,
+        "required": true,
+        "invalid": true,
+        "description": "Select access Local only",
+        "id": "field-_r_5___control"
+      }
+    ],
+    "escape": [
+      {
+        "action": "Tab",
+        "triggers": [
+          {
+            "label": "Actions",
+            "expanded": null,
+            "popup": "menu"
+          },
+          null
+        ],
+        "focus": "Actions",
+        "depth": 0,
+        "closed": [],
+        "notifications": []
+      },
+      {
+        "action": "Enter",
+        "triggers": [
+          {
+            "label": "Actions",
+            "expanded": "true",
+            "popup": "menu"
+          },
+          {
+            "label": "More",
+            "expanded": "false",
+            "popup": "menu"
+          }
+        ],
+        "focus": "Copy",
+        "depth": 1,
+        "closed": [],
+        "notifications": []
+      },
+      {
+        "action": "ArrowDown",
+        "triggers": [
+          {
+            "label": "Actions",
+            "expanded": "true",
+            "popup": "menu"
+          },
+          {
+            "label": "More",
+            "expanded": "false",
+            "popup": "menu"
+          }
+        ],
+        "focus": "More",
+        "depth": 1,
+        "closed": [],
+        "notifications": []
+      },
+      {
+        "action": "ArrowRight",
+        "triggers": [
+          {
+            "label": "Actions",
+            "expanded": "true",
+            "popup": "menu"
+          },
+          {
+            "label": "More",
+            "expanded": "true",
+            "popup": "menu"
+          }
+        ],
+        "focus": "Save",
+        "depth": 2,
+        "closed": [],
+        "notifications": []
+      },
+      {
+        "action": "Escape",
+        "triggers": [
+          {
+            "label": "Actions",
+            "expanded": "true",
+            "popup": "menu"
+          },
+          {
+            "label": "More",
+            "expanded": "false",
+            "popup": "menu"
+          }
+        ],
+        "focus": "More",
+        "depth": 1,
+        "closed": [
+          "child"
+        ],
+        "notifications": [
+          {
+            "level": "child",
+            "reason": "menuPopoverKeyDown",
+            "event": "keydown"
+          }
+        ]
+      },
+      {
+        "action": "Escape",
+        "triggers": [
+          {
+            "label": "Actions",
+            "expanded": null,
+            "popup": "menu"
+          },
+          null
+        ],
+        "focus": "Actions",
+        "depth": 0,
+        "closed": [
+          "child",
+          "root"
+        ],
+        "notifications": [
+          {
+            "level": "child",
+            "reason": "menuPopoverKeyDown",
+            "event": "keydown"
+          },
+          {
+            "level": "root",
+            "reason": "menuPopoverKeyDown",
+            "event": "keydown"
+          }
+        ]
+      }
+    ],
+    "tab": [
+      {
+        "action": "Tab",
+        "triggers": [
+          {
+            "label": "Actions",
+            "expanded": null,
+            "popup": "menu"
+          },
+          null
+        ],
+        "focus": "Actions",
+        "depth": 0,
+        "closed": [],
+        "notifications": []
+      },
+      {
+        "action": "Enter",
+        "triggers": [
+          {
+            "label": "Actions",
+            "expanded": "true",
+            "popup": "menu"
+          },
+          {
+            "label": "More",
+            "expanded": "false",
+            "popup": "menu"
+          }
+        ],
+        "focus": "Copy",
+        "depth": 1,
+        "closed": [],
+        "notifications": []
+      },
+      {
+        "action": "ArrowDown",
+        "triggers": [
+          {
+            "label": "Actions",
+            "expanded": "true",
+            "popup": "menu"
+          },
+          {
+            "label": "More",
+            "expanded": "false",
+            "popup": "menu"
+          }
+        ],
+        "focus": "More",
+        "depth": 1,
+        "closed": [],
+        "notifications": []
+      },
+      {
+        "action": "ArrowRight",
+        "triggers": [
+          {
+            "label": "Actions",
+            "expanded": "true",
+            "popup": "menu"
+          },
+          {
+            "label": "More",
+            "expanded": "true",
+            "popup": "menu"
+          }
+        ],
+        "focus": "Save",
+        "depth": 2,
+        "closed": [],
+        "notifications": []
+      },
+      {
+        "action": "Tab",
+        "triggers": [
+          {
+            "label": "Actions",
+            "expanded": null,
+            "popup": "menu"
+          },
+          null
+        ],
+        "focus": "After",
+        "depth": 0,
+        "closed": [
+          "child",
+          "root"
+        ],
+        "notifications": [
+          {
+            "level": "child",
+            "reason": "menuPopoverKeyDown",
+            "event": "keydown"
+          },
+          {
+            "level": "root",
+            "reason": "menuPopoverKeyDown",
+            "event": "keydown"
+          }
+        ]
+      }
+    ],
+    "outside": [
+      {
+        "action": "Tab",
+        "triggers": [
+          {
+            "label": "Actions",
+            "expanded": null,
+            "popup": "menu"
+          },
+          null
+        ],
+        "focus": "Actions",
+        "depth": 0,
+        "closed": [],
+        "notifications": []
+      },
+      {
+        "action": "Enter",
+        "triggers": [
+          {
+            "label": "Actions",
+            "expanded": "true",
+            "popup": "menu"
+          },
+          {
+            "label": "More",
+            "expanded": "false",
+            "popup": "menu"
+          }
+        ],
+        "focus": "Copy",
+        "depth": 1,
+        "closed": [],
+        "notifications": []
+      },
+      {
+        "action": "ArrowDown",
+        "triggers": [
+          {
+            "label": "Actions",
+            "expanded": "true",
+            "popup": "menu"
+          },
+          {
+            "label": "More",
+            "expanded": "false",
+            "popup": "menu"
+          }
+        ],
+        "focus": "More",
+        "depth": 1,
+        "closed": [],
+        "notifications": []
+      },
+      {
+        "action": "ArrowRight",
+        "triggers": [
+          {
+            "label": "Actions",
+            "expanded": "true",
+            "popup": "menu"
+          },
+          {
+            "label": "More",
+            "expanded": "true",
+            "popup": "menu"
+          }
+        ],
+        "focus": "Save",
+        "depth": 2,
+        "closed": [],
+        "notifications": []
+      },
+      {
+        "action": "outside",
+        "triggers": [
+          {
+            "label": "Actions",
+            "expanded": null,
+            "popup": "menu"
+          },
+          null
+        ],
+        "focus": "Actions",
+        "depth": 0,
+        "closed": [
+          "root"
+        ],
+        "notifications": [
+          {
+            "level": "root",
+            "reason": "clickOutside",
+            "event": "click"
+          }
+        ]
+      }
+    ],
+    "sibling": [
+      {
+        "action": "Tab",
+        "triggers": [
+          {
+            "label": "Actions",
+            "expanded": null,
+            "popup": "menu"
+          },
+          null
+        ],
+        "focus": "Actions",
+        "depth": 0,
+        "closed": [],
+        "notifications": []
+      },
+      {
+        "action": "Enter",
+        "triggers": [
+          {
+            "label": "Actions",
+            "expanded": "true",
+            "popup": "menu"
+          },
+          {
+            "label": "More",
+            "expanded": "false",
+            "popup": "menu"
+          }
+        ],
+        "focus": "Copy",
+        "depth": 1,
+        "closed": [],
+        "notifications": []
+      },
+      {
+        "action": "ArrowDown",
+        "triggers": [
+          {
+            "label": "Actions",
+            "expanded": "true",
+            "popup": "menu"
+          },
+          {
+            "label": "More",
+            "expanded": "false",
+            "popup": "menu"
+          }
+        ],
+        "focus": "More",
+        "depth": 1,
+        "closed": [],
+        "notifications": []
+      },
+      {
+        "action": "ArrowRight",
+        "triggers": [
+          {
+            "label": "Actions",
+            "expanded": "true",
+            "popup": "menu"
+          },
+          {
+            "label": "More",
+            "expanded": "true",
+            "popup": "menu"
+          }
+        ],
+        "focus": "Save",
+        "depth": 2,
+        "closed": [],
+        "notifications": []
+      },
+      {
+        "action": "sibling",
+        "triggers": [
+          {
+            "label": "Actions",
+            "expanded": null,
+            "popup": "menu"
+          },
+          null
+        ],
+        "focus": "After",
+        "depth": 0,
+        "closed": [
+          "root"
+        ],
+        "notifications": [
+          {
+            "level": "root",
+            "reason": "clickOutside",
+            "event": "click"
+          }
+        ]
+      }
+    ]
+  }
+}

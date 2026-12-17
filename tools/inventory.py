@@ -118,15 +118,16 @@ rows["Switch"]["variants"]["default"].update(
     parity="open", implementation=dict(props=["label","disabled","size"],model="boolean"),
     reproduction="examples/probes/switch/App.ruvue", blocker="disabledFocusable, label positions and external focus outline",
     evidence=["catalog/switch-quickjs.json","catalog/switch-v8.json"])
-for key,model,gaps in (("Checkbox","boolean","required semantics and accessible descriptions"),
+for key,model,gaps in (("Checkbox","boolean","explicit required overrides and custom indicators"),
                        ("Radio","string","group validation, accessible descriptions")):
     rows[key]["migration"] = "partial"
     rows[key]["variants"]["default"].update(
-        parity="open",implementation=dict(props=["label","disabled"]+(["value"] if key=="Radio" else ["id","shape","size","labelPosition","required"]),
+        parity="open",implementation=dict(props=["label","disabled"]+(["value"] if key=="Radio" else ["id","shape","size","labelPosition","required","ariaDescribedBy"]),
                                            model=model,events=["change"]),
         reproduction="examples/choices/App.ruvue",blocker=gaps,
         evidence=["catalog/choices-quickjs.json","catalog/choices-v8.json"])
 check = rows["Checkbox"]["variants"]["default"]
+check["evidence"].extend([f"catalog/field-links-{engine}.json" for engine in ("quickjs","v8")])
 check["implementation"]["namedModels"] = {"mixed":"boolean"}
 check["evidence"].extend([f"catalog/checkbox-{mode}-{engine}.json"
                           for mode in ("binary","mixed") for engine in ("quickjs","v8")])
@@ -134,8 +135,8 @@ rows["Field"]["migration"] = "partial"
 rows["Field"]["variants"]["default"].update(
     parity="open", implementation=dict(props=["controlId","label","size","orientation","required","hint",
         "validationMessage","validationState"],slots=["default","validationMessageIcon"]),
-    reproduction="examples/field/App.ruvue", blocker="automatic input binding, alert role and description relationships",
-    evidence=["catalog/field-quickjs.json","catalog/field-v8.json"])
+    reproduction="examples/field/App.ruvue", blocker="automatic Input binding and alert role",
+    evidence=["catalog/field-quickjs.json","catalog/field-v8.json","catalog/field-links-quickjs.json","catalog/field-links-v8.json"])
 rows["ProgressBar"]["migration"] = "partial"
 rows["ProgressBar"]["variants"]["default"].update(
     parity="open",implementation=dict(props=["ariaLabel","value","max","shape","thickness","color"]),
@@ -197,13 +198,13 @@ for key in ("Menu","MenuTrigger","MenuList","MenuPopover","MenuItem"):
     if key=="MenuTrigger":
         impl.update(props=["label","id","disabled"])
     if key=="MenuList":
-        impl.update(events=["checkedValueChange"])
+        impl.update(props=["checkedName"],namedModels={"checkedItems":"string[]"},events=["checkedValueChange"])
     if key=="MenuItem":
-        impl.update(props=["label","disabled"],events=["activate"])
+        impl.update(props=["label","disabled"],slots=["default","icon"],events=["activate"])
     rows[key]["variants"]["default"].update(
         parity="open",implementation=impl,reproduction="examples/menu/App.ruvue",
-        blocker="intrinsic popover sizing, trigger composition and shadow",
-        evidence=["catalog/menu-quickjs.json","catalog/menu-v8.json"])
+        blocker="intrinsic popover sizing, trigger composition and nested focus painting",
+        evidence=["catalog/menu-quickjs.json","catalog/menu-v8.json"] + [f"catalog/menu-{mode}-{engine}.json" for mode in ("local","controlled","locked","nested") for engine in ("quickjs","v8")])
 for key in ("MenuGroup","MenuGroupHeader","MenuDivider"):
     rows[key]["migration"] = "partial"
     rows[key]["variants"]["default"].update(
@@ -216,7 +217,7 @@ for key in ("MenuItemCheckbox","MenuItemRadio","MenuItemSwitch"):
     rows[key]["variants"]["default"].update(
         parity="open",implementation=dict(props=["label","name","value","disabled"],slots=["default"],events=["activate"]),
         reproduction="examples/menu-choices/App.ruvue",
-        blocker="controlled checkedValues, custom indicators and nested menus",
+        blocker="controlled checkedValues across multiple groups and custom indicators",
         evidence=["catalog/menu-choices-quickjs.json","catalog/menu-choices-v8.json"])
 assert len(rows) == len(react["components"])
 def digest(path):

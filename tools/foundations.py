@@ -62,7 +62,8 @@ for key,case in ref["cases"].items():
     for name,index,row in zip(("body","heading","icon","divider","badge","circle","square"),children,case["rows"],strict=True):
         actual = nodes[index]["bounds"]
         if row["text"]:
-            if nodes[index+1]["text"]!=row["text"]:
+            end = next((i for i in children if i > index),len(nodes))
+            if [node["text"] for node in nodes[index:end] if node["text"]]!=[row["text"]]:
                 raise ValueError("Incorrect text")
             color = bytes(map(int,re.findall(r"\d+",row["color"]))).hex()
             steps.append({"assertStyle":dict(label=row["text"],color="#"+color,

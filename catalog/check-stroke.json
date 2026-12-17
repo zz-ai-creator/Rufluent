@@ -18,17 +18,17 @@
       ]
     }
   },
-  "cliSha256": "56a9587153ebe29fa693fa7af051a32db257f9b0222b31b1f25fc492b4ee3262",
+  "cliSha256": "9f7f5a485942ef689b47e1fdfd689ebe0849c3c9fe83076fcc0445c78167ffbd",
   "sources": {
     "examples/probes/CheckStroke.ruvue": "39fdaefd08aabc08f19cacff393dabfac657362f5b1e5c80bb6511868a3c9402",
-    "crates/rufluent/components/forms/Checkbox.ruvue": "95d6ae17b2658ecfdf05d9d14fe21624fe5c8b01f30fb3875dc54d935941e59a",
+    "crates/rufluent/components/forms/Checkbox.ruvue": "fc20b74776805b72a5798cb29e640c811929376adaa28861ef63de003b3088c6",
     "tools/reference/check-stroke.cjs": "50c1774c30786ae99aacc3e600aca8efaf6f4f8b9ea5c93d3c2f294c0de835c2",
     "tools/reference/stable.cjs": "c8ad7ca241ac44693449bdefa43a9a9eed466e94f1b415799598702ef31a607c",
     "tools/check_stroke.py": "002ec603a0c46b9263cf18f12b55969eb4c554c364382ca8cfe6d808fdb5f84f"
   },
   "cases": {
     "1": {
-      "native": "e5e0f6b1d52e0f25ec705513e777905adb40a7e52153674ac81df20aa2f6e0ef",
+      "native": "30d21fcc84686b59fe6fdb51a9f28c642f9db037513f2c91e098b3788127a075",
       "samples": [
         {
           "center": [
@@ -38,8 +38,8 @@
               255
             ],
             [
-              255,
-              255,
+              254,
+              254,
               255
             ]
           ],
@@ -65,8 +65,8 @@
             ],
             [
               36,
-              36,
-              36
+              37,
+              37
             ]
           ],
           "fill": [
@@ -83,10 +83,10 @@
           ]
         }
       ],
-      "changedPixels": 50
+      "changedPixels": 42
     },
     "2": {
-      "native": "8112c6447255baaafd75d11c7b2d3773b4d5b7c8fb64c4706d0448fc152655e2",
+      "native": "e6684fe822e121089a98db918a7bcd046f703483476a52e5049565a6f87e46a8",
       "samples": [
         {
           "center": [
@@ -96,9 +96,9 @@
               255
             ],
             [
-              255,
-              255,
-              255
+              252,
+              253,
+              254
             ]
           ],
           "fill": [
@@ -122,9 +122,9 @@
               37
             ],
             [
-              36,
-              36,
-              36
+              37,
+              38,
+              39
             ]
           ],
           "fill": [
@@ -141,7 +141,7 @@
           ]
         }
       ],
-      "changedPixels": 108
+      "changedPixels": 114
     }
   }
 }

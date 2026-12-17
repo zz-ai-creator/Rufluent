@@ -1,9 +1,11 @@
 <script setup lang="ts">
-const props = withDefaults(defineProps<{ label: string; id?: string; disabled?: boolean; shape?: string; size?: string; labelPosition?: string; required?: boolean }>(), { id: "", disabled: false, shape: "square", size: "medium", labelPosition: "after", required: false })
+const props = withDefaults(defineProps<{ label: string; id?: string; ariaDescribedBy?: string; disabled?: boolean; shape?: string; size?: string; labelPosition?: string; required?: boolean }>(), { id: "", ariaDescribedBy: "", disabled: false, shape: "square", size: "medium", labelPosition: "after", required: false })
 const model = defineModel<boolean>({ default: false })
 const mixed = defineModel<boolean>('mixed', { default: false })
-const field = inject('rufluent.Field', { props: { controlId: "", required: false } })
-const controlId = computed<string>(() => props.id || field.props.controlId)
+const field = inject('rufluent.Field', { props: { required: false }, error: { value: false }, target: { value: "" }, description: { value: "" } })
+const controlId = computed<string>(() => props.id || field.target.value)
+const describedBy = computed<string>(() => [field.description.value, props.ariaDescribedBy].filter(Boolean).join(' '))
+const invalid = computed<boolean>(() => field.error.value)
 const mandatory = computed<boolean>(() => props.required || field.props.required)
 const checked = computed<boolean>(() => model.value && !mixed.value)
 const state = computed<string>(() => mixed.value ? "mixed" : checked.value ? "true" : "false")
@@ -26,7 +28,7 @@ function activate() {
 }
 </script>
 <template>
-  <div class="choice" :class="{ before: before }" role="checkbox" :id="controlId" :aria-label="label" :aria-checked="state" :disabled="disabled" @click="activate">
+  <div class="choice" :class="{ before: before }" role="checkbox" :id="controlId" :aria-required="mandatory" :aria-invalid="invalid" :aria-describedby="describedBy" :aria-label="label" :aria-checked="state" :disabled="disabled" @click="activate">
     <div class="indicator" :class="{ selected: checked, partial: mixed, locked: disabled, large: large, circular: circular }">
       <svg v-if="check12" class="mark" viewBox="0 0 12 12"><path fill="currentColor" d="M9.76 3.2c.3.29.32.76.04 1.06l-4.25 4.5a.75.75 0 0 1-1.08.02L2.22 6.53a.75.75 0 0 1 1.06-1.06l1.7 1.7L8.7 3.24a.75.75 0 0 1 1.06-.04"/></svg>
       <svg v-if="check16" class="markLarge" viewBox="0 0 16 16"><path fill="currentColor" d="M14.05 3.49c.28.3.27.77-.04 1.06l-7.93 7.47A.85.85 0 0 1 4.9 12L2.22 9.28a.75.75 0 1 1 1.06-1.06l2.24 2.27 7.47-7.04a.75.75 0 0 1 1.06.04"/></svg>

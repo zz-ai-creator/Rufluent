@@ -24,9 +24,9 @@ function activate() {
   </div>
 </template>
 <style scoped>
-.option { border-radius: 2px; }
+.option { max-width: 290px; min-height: 32px; flex-shrink: 0; border-radius: 2px; }
 .option:focus-visible { outline: none; box-shadow: 0 0 0 2px var(--focusStroke); }
-.track { flex: none; width: 40px; height: 20px; border-width: 1px; border-radius: 10000px; border-color: var(--bottomStroke); color: var(--bottomStroke); margin-right: 4px; }
+.track { flex: none; margin-right: 4px; width: 40px; height: 20px; border-width: 1px; border-radius: 10000px; border-color: var(--bottomStroke); color: var(--bottomStroke); }
 .track:hover { color: var(--bottomHover); border-color: var(--bottomHover); }
 .track:active { color: light-dark(#4d4d4d,#b3b3b3); border-color: light-dark(#4d4d4d,#b3b3b3); }
 .checked { background: var(--accent); border-color: transparent; color: light-dark(#ffffff,#242424); justify-content: flex-end; }

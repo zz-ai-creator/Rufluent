@@ -1,0 +1,10 @@
+[
+  {"inspect":"Access"},
+  {"inspect":"Notify"},
+  {"assertSemantics":{"label":"Access","required":true,"invalid":true,"description":"Select access Local only Details"}},
+  {"assertSemantics":{"label":"Notify","required":false,"invalid":false,"description":"Optional"}},
+  {"click":"Permissions"},
+  {"assertSemantics":{"label":"Access","focused":true,"checked":true}},
+  {"click":"Options"},
+  {"assertSemantics":{"label":"Notify","focused":true,"checked":true}}
+]

@@ -1,0 +1,43 @@
+<script setup lang="ts">
+import Menu from '../../crates/rufluent/components/overlay/Menu.ruvue'
+import MenuTrigger from '../../crates/rufluent/components/overlay/MenuTrigger.ruvue'
+import MenuPopover from '../../crates/rufluent/components/overlay/MenuPopover.ruvue'
+import MenuList from '../../crates/rufluent/components/overlay/MenuList.ruvue'
+import MenuItem from '../../crates/rufluent/components/overlay/MenuItem.ruvue'
+import MenuSubTrigger from '../../crates/rufluent/components/overlay/MenuSubTrigger.ruvue'
+import Button from '../../crates/rufluent/components/Button.ruvue'
+const opened = ref(false)
+const sub = ref(false)
+const emit = defineEmits<{ closed: [level: string] }>()
+function childClosed() { emit('closed', "child") }
+function rootClosed() { sub.value = false; emit('closed', "root") }
+function reset() { sub.value = false }
+</script>
+<template>
+  <div class="row">
+    <Menu v-model="opened" @openChange="reset">
+      <MenuTrigger label="Actions"/>
+      <dialog class="host" popover="auto" v-model="opened" width="138px" height="76px" gap="0px" @close="rootClosed">
+        <MenuPopover>
+          <MenuList>
+            <MenuItem label="Copy"/>
+            <MenuSubTrigger label="More" v-model="sub"/>
+            <dialog class="host" popover="auto" v-model="sub" width="138px" height="76px" gap="0px" @close="childClosed">
+              <MenuPopover>
+                <MenuList>
+                  <MenuItem label="Save"/>
+                  <MenuItem label="Print"/>
+                </MenuList>
+              </MenuPopover>
+            </dialog>
+          </MenuList>
+        </MenuPopover>
+      </dialog>
+    </Menu>
+    <Button label="After"/>
+  </div>
+</template>
+<style scoped>
+.host { overflow: visible; }
+.row { flex-direction: row; gap: 16px; padding: 16px; align-items: flex-start; }
+</style>

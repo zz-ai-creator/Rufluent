@@ -1,6 +1,6 @@
 {
   "engine": "v8",
-  "cliSha256": "f1e1996d044588788e898aa14dff469880e8a3f1778a98f07c6a7fa53f04e3cb",
+  "cliSha256": "d984ecbea29e342e5d620df023cc307ee1082d5b498df94bd73ebc321853f778",
   "browser": "159.0.8154.59",
   "version": "9.75.0",
   "sources": {
@@ -10,10 +10,10 @@
     "crates/rufluent/components/foundations/Badge.ruvue": "0ea86832c21e3a3cb3d4a2ee333a51724aecd8e80ba07b194ee99452c6d16158",
     "crates/rufluent/components/foundations/Divider.ruvue": "119acd23541799a68610b26f28135002538fc2260ac98dddfe2c145f8d0e00f6",
     "crates/rufluent/components/foundations/Icon.ruvue": "bb97659374aef6fdef42ce8cee1444d0c5edb63f0ac742e08c3043310aaf7733",
-    "crates/rufluent/components/foundations/Text.ruvue": "72650ecf7fd7fd7aa0840bf75f90d87b0e10f32db755b123a126e46e4a10c3a6",
+    "crates/rufluent/components/foundations/Text.ruvue": "f0f0c9c43f261ba0cb9dad851da9aa9cb3156961fc2f5afbb40c5ac1c4367617",
     "crates/rufluent/icons/Arrow.ruvue": "65c258acfccc0a85fbcbecb0d19c751644e44cb1034f3a67b185e3ae26cc4be3",
     "crates/rufluent/components/Theme.ruvue": "9722f7d9752969c9ee2a418fa242b703df13e8fd1b1ecc86a7dc30f2956e384b",
-    "tools/foundations.py": "4a45987e69ad501407cbe3180f84cdfd7b3514186cbf9cfd31276a70a2f20087",
+    "tools/foundations.py": "de8a758c6e4751485de20704f2b284375da1ac8973c03dfd2008fe0dad0a23af",
     "tools/preview.py": "77d19d5823b1c66f26911b0f5eb45f061332560c4773998e5d6f829a4b676243",
     "tools/reference/foundations.cjs": "dde866621dcc6695c034dadd0efb84b31ae0ada510da4338b8d2a1da668af9e4",
     "tools/reference/foundations.jsx": "1df009087f54e30d2c47e71daa385bf2558365cbefed7557ca6804ec29b8c1fb",
@@ -71,7 +71,7 @@
         "5dc68d28d18f63415d6a70a5e2431984575b5e6d13b6f3d1302a3f808f983bfb",
         "5dc68d28d18f63415d6a70a5e2431984575b5e6d13b6f3d1302a3f808f983bfb"
       ],
-      "nativeSha256": "e5f51bfbd592c756d53eefa50bed6de19e913dc7d7a01b36e5f7db8824ed4d26",
+      "nativeSha256": "c82650f19a61378adb4332c204ae89e82e89f228e13535e6dd2e934c78731314",
       "rows": [
         {
           "name": "body",
@@ -93,11 +93,11 @@
           },
           "native": {
             "height": 20.0,
-            "width": 32.0,
+            "width": 31.0,
             "x": 16.0,
             "y": 16.0
           },
-          "edgeError": 0.75,
+          "edgeError": 0.25,
           "ink": [
             [
               17,
@@ -108,13 +108,13 @@
             [
               17,
               5,
-              48,
+              47,
               18
             ]
           ],
-          "inkError": 0.0,
+          "inkError": 1.0,
           "samples": [],
-          "changedPixels": 188
+          "changedPixels": 1
         },
         {
           "name": "heading",
@@ -136,11 +136,11 @@
           },
           "native": {
             "height": 22.0,
-            "width": 62.0,
+            "width": 61.0,
             "x": 16.0,
             "y": 48.0
           },
-          "edgeError": 0.578125,
+          "edgeError": 0.421875,
           "ink": [
             [
               17,
@@ -150,14 +150,14 @@
             ],
             [
               17,
-              4,
+              5,
               77,
               21
             ]
           ],
-          "inkError": 1.0,
+          "inkError": 0.0,
           "samples": [],
-          "changedPixels": 385
+          "changedPixels": 0
         },
         {
           "name": "icon",
@@ -192,15 +192,15 @@
               14
             ],
             [
-              20,
+              19,
               7,
               32,
               14
             ]
           ],
-          "inkError": 1.0,
+          "inkError": 0.0,
           "samples": [],
-          "changedPixels": 46
+          "changedPixels": 44
         },
         {
           "name": "divider",
@@ -308,7 +308,7 @@
               189
             ]
           ],
-          "changedPixels": 157
+          "changedPixels": 0
         },
         {
           "name": "circle",
@@ -362,7 +362,7 @@
               230
             ]
           ],
-          "changedPixels": 267
+          "changedPixels": 271
         },
         {
           "name": "square",
@@ -416,7 +416,7 @@
               230
             ]
           ],
-          "changedPixels": 165
+          "changedPixels": 169
         }
       ]
     },
@@ -470,7 +470,7 @@
         "9d0b13b6b2f18e115ebc8a1d5897d02d1cbf75a0b847aff98bf289f5cd76ddce",
         "9d0b13b6b2f18e115ebc8a1d5897d02d1cbf75a0b847aff98bf289f5cd76ddce"
       ],
-      "nativeSha256": "f0a5a1d6e05e8b532fc4f4c9f8d592e137f3124b44ec48b90831afdc4751f55d",
+      "nativeSha256": "f872fa5f9e34cdf747386ae14d1d277dc4193f61ea44a62751b0d030b1f87adf",
       "rows": [
         {
           "name": "body",
@@ -492,11 +492,11 @@
           },
           "native": {
             "height": 20.0,
-            "width": 32.0,
+            "width": 31.0,
             "x": 16.0,
             "y": 16.0
           },
-          "edgeError": 0.75,
+          "edgeError": 0.25,
           "ink": [
             [
               34,
@@ -507,13 +507,13 @@
             [
               34,
               9,
-              95,
+              94,
               36
             ]
           ],
-          "inkError": 0.0,
+          "inkError": 0.5,
           "samples": [],
-          "changedPixels": 470
+          "changedPixels": 2
         },
         {
           "name": "heading",
@@ -535,11 +535,11 @@
           },
           "native": {
             "height": 22.0,
-            "width": 62.0,
+            "width": 61.0,
             "x": 16.0,
             "y": 48.0
           },
-          "edgeError": 0.578125,
+          "edgeError": 0.421875,
           "ink": [
             [
               34,
@@ -556,7 +556,7 @@
           ],
           "inkError": 0.0,
           "samples": [],
-          "changedPixels": 800
+          "changedPixels": 0
         },
         {
           "name": "icon",
@@ -591,13 +591,13 @@
               28
             ],
             [
-              40,
-              15,
+              39,
+              14,
               64,
               28
             ]
           ],
-          "inkError": 0.5,
+          "inkError": 0.0,
           "samples": [],
           "changedPixels": 94
         },
@@ -707,7 +707,7 @@
               189
             ]
           ],
-          "changedPixels": 360
+          "changedPixels": 0
         },
         {
           "name": "circle",
@@ -761,7 +761,7 @@
               230
             ]
           ],
-          "changedPixels": 749
+          "changedPixels": 735
         },
         {
           "name": "square",
@@ -815,7 +815,7 @@
               230
             ]
           ],
-          "changedPixels": 543
+          "changedPixels": 553
         }
       ]
     },
@@ -869,7 +869,7 @@
         "81c9522455340453afa6425915a9e4f07cadf4ac666980a6b59b18f7a1469c7e",
         "81c9522455340453afa6425915a9e4f07cadf4ac666980a6b59b18f7a1469c7e"
       ],
-      "nativeSha256": "7d1e4a15d7c2afb21ca24fde2f71758780878cc404f9807ed5a5ada2565b4584",
+      "nativeSha256": "b1863ed1b5132bcb8464c4e6ed0b22d555f2aa5f87dc9ebfaf501e702c8f8ff2",
       "rows": [
         {
           "name": "body",
@@ -891,11 +891,11 @@
           },
           "native": {
             "height": 20.0,
-            "width": 32.0,
+            "width": 31.0,
             "x": 16.0,
             "y": 16.0
           },
-          "edgeError": 0.75,
+          "edgeError": 0.25,
           "ink": [
             [
               17,
@@ -906,13 +906,13 @@
             [
               17,
               5,
-              48,
+              47,
               18
             ]
           ],
-          "inkError": 0.0,
+          "inkError": 1.0,
           "samples": [],
-          "changedPixels": 188
+          "changedPixels": 1
         },
         {
           "name": "heading",
@@ -934,11 +934,11 @@
           },
           "native": {
             "height": 22.0,
-            "width": 62.0,
+            "width": 61.0,
             "x": 16.0,
             "y": 48.0
           },
-          "edgeError": 0.578125,
+          "edgeError": 0.421875,
           "ink": [
             [
               17,
@@ -948,14 +948,14 @@
             ],
             [
               17,
-              4,
+              5,
               77,
               21
             ]
           ],
-          "inkError": 1.0,
+          "inkError": 0.0,
           "samples": [],
-          "changedPixels": 385
+          "changedPixels": 0
         },
         {
           "name": "icon",
@@ -990,15 +990,15 @@
               14
             ],
             [
-              20,
+              19,
               7,
               32,
               14
             ]
           ],
-          "inkError": 1.0,
+          "inkError": 0.0,
           "samples": [],
-          "changedPixels": 46
+          "changedPixels": 44
         },
         {
           "name": "divider",
@@ -1106,7 +1106,7 @@
               163
             ]
           ],
-          "changedPixels": 181
+          "changedPixels": 0
         },
         {
           "name": "circle",
@@ -1160,7 +1160,7 @@
               51
             ]
           ],
-          "changedPixels": 236
+          "changedPixels": 241
         },
         {
           "name": "square",
@@ -1214,7 +1214,7 @@
               51
             ]
           ],
-          "changedPixels": 180
+          "changedPixels": 173
         }
       ]
     },
@@ -1268,7 +1268,7 @@
         "77408c7201f6dee40ddefdcf1d83590159d4c9a0ac024f1ed44306459abaa2b3",
         "77408c7201f6dee40ddefdcf1d83590159d4c9a0ac024f1ed44306459abaa2b3"
       ],
-      "nativeSha256": "ed4dd5290a5d730dad5fe849e2159a8425086cf4d090d63e5ff9d613de2f46df",
+      "nativeSha256": "d4723024556b43215ba631726beb3870f10a9b06db4ed6ff4a6c0743b8b40ebb",
       "rows": [
         {
           "name": "body",
@@ -1290,11 +1290,11 @@
           },
           "native": {
             "height": 20.0,
-            "width": 32.0,
+            "width": 31.0,
             "x": 16.0,
             "y": 16.0
           },
-          "edgeError": 0.75,
+          "edgeError": 0.25,
           "ink": [
             [
               34,
@@ -1305,13 +1305,13 @@
             [
               34,
               9,
-              95,
+              94,
               36
             ]
           ],
-          "inkError": 0.0,
+          "inkError": 0.5,
           "samples": [],
-          "changedPixels": 482
+          "changedPixels": 2
         },
         {
           "name": "heading",
@@ -1333,11 +1333,11 @@
           },
           "native": {
             "height": 22.0,
-            "width": 62.0,
+            "width": 61.0,
             "x": 16.0,
             "y": 48.0
           },
-          "edgeError": 0.578125,
+          "edgeError": 0.421875,
           "ink": [
             [
               34,
@@ -1354,7 +1354,7 @@
           ],
           "inkError": 0.0,
           "samples": [],
-          "changedPixels": 803
+          "changedPixels": 0
         },
         {
           "name": "icon",
@@ -1389,15 +1389,15 @@
               28
             ],
             [
-              40,
-              15,
+              39,
+              14,
               64,
               28
             ]
           ],
-          "inkError": 0.5,
+          "inkError": 0.0,
           "samples": [],
-          "changedPixels": 94
+          "changedPixels": 93
         },
         {
           "name": "divider",
@@ -1505,7 +1505,7 @@
               163
             ]
           ],
-          "changedPixels": 400
+          "changedPixels": 0
         },
         {
           "name": "circle",
@@ -1559,7 +1559,7 @@
               51
             ]
           ],
-          "changedPixels": 650
+          "changedPixels": 691
         },
         {
           "name": "square",
@@ -1613,7 +1613,7 @@
               51
             ]
           ],
-          "changedPixels": 558
+          "changedPixels": 559
         }
       ]
     }

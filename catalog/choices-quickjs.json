@@ -1,13 +1,13 @@
 {
   "engine": "quickjs",
-  "cliSha256": "d984ecbea29e342e5d620df023cc307ee1082d5b498df94bd73ebc321853f778",
+  "cliSha256": "9f7f5a485942ef689b47e1fdfd689ebe0849c3c9fe83076fcc0445c78167ffbd",
   "sources": {
     "examples/choices/App.ruvue": "8f6b8a72b701c535235ea5d9b73c1f5fbe7e0a17d0fffb6016a3f5c47f1e93b0",
     "examples/choices/Choices.ruvue": "670f629e298f2cf3cbe571104ad37dd2e14ce6448e1eb9ddfbd8bff6144352bb",
     "tools/choices.py": "16d81ef4f4b92c313fdf757c7cf8d0eede5273b2d1e7afd2e388084aa42923bc",
     "tools/preview.py": "77d19d5823b1c66f26911b0f5eb45f061332560c4773998e5d6f829a4b676243",
     "crates/rufluent/components/Theme.ruvue": "9722f7d9752969c9ee2a418fa242b703df13e8fd1b1ecc86a7dc30f2956e384b",
-    "crates/rufluent/components/forms/Checkbox.ruvue": "95d6ae17b2658ecfdf05d9d14fe21624fe5c8b01f30fb3875dc54d935941e59a",
+    "crates/rufluent/components/forms/Checkbox.ruvue": "fc20b74776805b72a5798cb29e640c811929376adaa28861ef63de003b3088c6",
     "crates/rufluent/components/forms/Radio.ruvue": "121332b1d4bbdb44abb768ef3def2e087f4078426f2069922700f8c8bf0a3a0a",
     "tools/reference/choices.jsx": "cea2a15ab176e147b6b15dfe613cc79f776b7db4ea4a4fece0df062c6d2b63ce",
     "tools/reference/choices.cjs": "4af708aade2e3ce3ca29b21886610fe3acc277bb5d5fcd5324d501eba345d44b",

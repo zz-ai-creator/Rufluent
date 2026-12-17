@@ -1,0 +1,21 @@
+<script setup lang="ts">
+import Theme from '../../crates/rufluent/components/Theme.ruvue'
+import MenuList from '../../crates/rufluent/components/overlay/MenuList.ruvue'
+import MenuItemCheckbox from '../../crates/rufluent/components/overlay/MenuItemCheckbox.ruvue'
+const items = ref<string[]>(["Grid"])
+</script>
+<template>
+  <Window width="400px" height="360px">
+    <Theme>
+      <div class="panel">
+        <MenuList checkedName="View" v-model:checkedItems="items">
+          <MenuItemCheckbox name="View" value="Grid" label="Grid"/>
+          <MenuItemCheckbox name="View" value="Guides" label="Guides"/>
+        </MenuList>
+      </div>
+    </Theme>
+  </Window>
+</template>
+<style scoped>
+.panel { flex-direction: column; padding: 16px; }
+</style>

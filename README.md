@@ -13,7 +13,7 @@ cargo run --locked -p rufluent-gallery
 
 The launcher checks [App.ruvue](apps/gallery/App.ruvue) with the Ruvue CLI. Set RUVUE to the CLI path and RUVIS to the Ruvis checkout. Pass `-- render` to capture a preview. See the [pilot guide](docs/m10.md) for headless execution, [component sources](crates/rufluent/components), [standalone Button](examples/button/App.ruvue), [inventory](catalog/inventory.json) and [measurements](catalog/pilot.json).
 
-[Pilot acceptance](docs/m10-acceptance.md) · [Forms and foundations](docs/m10-7.md)
+[Pilot acceptance](docs/m10-acceptance.md) · [Forms and foundations](docs/m10-7.md) · [Performance](docs/performance.md)
 
 ## Previous implementation
 

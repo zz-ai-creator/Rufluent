@@ -1,0 +1,39 @@
+{
+  "version": "9.75.0",
+  "browser": "159.0.8154.59",
+  "frames": [
+    "ad35a47dd0fa02542b825cf077252b19b1b83404438f0d9ca3cbba74ee6086bd",
+    "ad35a47dd0fa02542b825cf077252b19b1b83404438f0d9ca3cbba74ee6086bd",
+    "ad35a47dd0fa02542b825cf077252b19b1b83404438f0d9ca3cbba74ee6086bd",
+    "ad35a47dd0fa02542b825cf077252b19b1b83404438f0d9ca3cbba74ee6086bd",
+    "ad35a47dd0fa02542b825cf077252b19b1b83404438f0d9ca3cbba74ee6086bd"
+  ],
+  "rows": [
+    {
+      "id": "field-_r_1___control",
+      "required": true,
+      "invalid": true,
+      "description": "Select access Local only Details",
+      "ids": [
+        "field-_r_1___validationMessage",
+        "field-_r_1___hint",
+        "extra"
+      ],
+      "associated": true,
+      "focused": true,
+      "checked": true
+    },
+    {
+      "id": "field-_r_3___control",
+      "required": false,
+      "invalid": false,
+      "description": "Optional",
+      "ids": [
+        "field-_r_3___hint"
+      ],
+      "associated": true,
+      "focused": true,
+      "checked": true
+    }
+  ]
+}

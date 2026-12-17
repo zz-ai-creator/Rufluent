@@ -1,15 +1,35 @@
 <script setup lang="ts">
 const props = withDefaults(defineProps<{ size?: number; weight?: string }>(), { size: 300, weight: "regular" })
-const small = computed<boolean>(() => props.size === 200)
-const large = computed<boolean>(() => props.size === 400)
-const strong = computed<boolean>(() => props.weight === "semibold")
+const size100 = computed<boolean>(() => props.size === 100)
+const size200 = computed<boolean>(() => props.size === 200)
+const size400 = computed<boolean>(() => props.size === 400)
+const size500 = computed<boolean>(() => props.size === 500)
+const size600 = computed<boolean>(() => props.size === 600)
+const size700 = computed<boolean>(() => props.size === 700)
+const size800 = computed<boolean>(() => props.size === 800)
+const size900 = computed<boolean>(() => props.size === 900)
+const size1000 = computed<boolean>(() => props.size === 1000)
+const medium = computed<boolean>(() => props.weight === "medium")
+const semibold = computed<boolean>(() => props.weight === "semibold")
+const bold = computed<boolean>(() => props.weight === "bold")
 </script>
 <template>
-  <div class="body" :class="{ small: small, large: large, strong: strong }"><slot/></div>
+  <div class="body" :class="{ size100: size100, size200: size200, size400: size400, size500: size500, size600: size600 }">
+    <div :class="{ size700: size700, size800: size800, size900: size900, size1000: size1000, medium: medium, semibold: semibold, bold: bold }"><slot/></div>
+  </div>
 </template>
 <style scoped>
-.body { font-size: 14px; line-height: 20px; }
-.small { font-size: 12px; line-height: 16px; }
-.large { font-size: 16px; line-height: 22px; }
-.strong { font-weight: 600; }
+.body { font-size: 14px; line-height: 20px; font-weight: 400; }
+.size100 { font-size: 10px; line-height: 14px; }
+.size200 { font-size: 12px; line-height: 16px; }
+.size400 { font-size: 16px; line-height: 22px; }
+.size500 { font-size: 20px; line-height: 28px; }
+.size600 { font-size: 24px; line-height: 32px; }
+.size700 { font-size: 28px; line-height: 36px; }
+.size800 { font-size: 32px; line-height: 40px; }
+.size900 { font-size: 40px; line-height: 52px; }
+.size1000 { font-size: 68px; line-height: 92px; }
+.medium { font-weight: 500; }
+.semibold { font-weight: 600; }
+.bold { font-weight: 700; }
 </style>

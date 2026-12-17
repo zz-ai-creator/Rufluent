@@ -1,0 +1,39 @@
+<script setup lang="ts">
+import Menu from '../../crates/rufluent/components/overlay/Menu.ruvue'
+import MenuTrigger from '../../crates/rufluent/components/overlay/MenuTrigger.ruvue'
+import MenuPopover from '../../crates/rufluent/components/overlay/MenuPopover.ruvue'
+import MenuList from '../../crates/rufluent/components/overlay/MenuList.ruvue'
+import MenuItem from '../../crates/rufluent/components/overlay/MenuItem.ruvue'
+import MenuSubTrigger from '../../crates/rufluent/components/overlay/MenuSubTrigger.ruvue'
+import Arrow from '../../crates/rufluent/icons/Arrow.ruvue'
+const opened = ref(false)
+const sub = ref(false)
+function reset() { sub.value = false }
+</script>
+<template>
+  <div class="row">
+    <Menu v-model="opened" @openChange="reset">
+      <MenuTrigger label="Actions"/>
+      <dialog class="host" popover="auto" v-model="opened" width="138px" height="76px" gap="0px" @close="reset">
+        <MenuPopover>
+          <MenuList>
+            <MenuItem label="Copy"><template #icon><Arrow/></template></MenuItem>
+            <MenuSubTrigger label="More" v-model="sub"/>
+            <dialog class="host" popover="auto" v-model="sub" width="138px" height="76px" gap="0px">
+              <MenuPopover>
+                <MenuList>
+                  <MenuItem label="Save"/>
+                  <MenuItem label="Print"/>
+                </MenuList>
+              </MenuPopover>
+            </dialog>
+          </MenuList>
+        </MenuPopover>
+      </dialog>
+    </Menu>
+  </div>
+</template>
+<style scoped>
+.host { overflow: visible; }
+.row { padding: 16px; align-items: flex-start; }
+</style>

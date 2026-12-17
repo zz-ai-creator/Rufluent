@@ -1,6 +1,6 @@
 {
   "engine": "v8",
-  "cliSha256": "56a9587153ebe29fa693fa7af051a32db257f9b0222b31b1f25fc492b4ee3262",
+  "cliSha256": "b8ecda8db66d1402789814cec8ca8dd3d28c07e031f938227991a399a50cb958",
   "sources": {
     "examples/field/App.ruvue": "c6599c09886177d533241f3977a9bc3d4c7f9fdf3646d007862672960710eac8",
     "examples/field/Entry.ruvue": "6afd5c13241621bb38b33722260e15d33172987e3ad95347808d858b0e86cabc",
@@ -10,7 +10,7 @@
     "tools/preview.py": "77d19d5823b1c66f26911b0f5eb45f061332560c4773998e5d6f829a4b676243",
     "crates/rufluent/components/Theme.ruvue": "9722f7d9752969c9ee2a418fa242b703df13e8fd1b1ecc86a7dc30f2956e384b",
     "crates/rufluent/components/FieldSurface.ruvue": "777a67d627dfb0fa4e96da77c597162730f625aba445b43e0be06e73212b8b07",
-    "crates/rufluent/components/forms/Field.ruvue": "9d6f8598d798cdc6c04a15494cbd44288e9a862e22a0dfbf024e1bed31f4d652",
+    "crates/rufluent/components/forms/Field.ruvue": "b71b0bb2f45326fd47795369d96d034560952ec4e6eb99ae67c6803ccd42b96d",
     "crates/rufluent/components/forms/Label.ruvue": "7ee0985d1bd238bf8b1d2bfb79b5109c1d85e46c63ab49d3527b5ffa8434e848",
     "tools/reference/field.jsx": "e0cd89850a481333dafdd6da3d41a742b7ab0aae5bf3c9ed64c15c78ca1cff12",
     "tools/reference/field.cjs": "c79b217dd866d8ce6f8f21c2998592e32a2d95a871f7dc7dbe09b48e12fc7cfd",
@@ -28,7 +28,7 @@
         "b193d7004180159fe97659675bd0522737baf8f99ba004225dd079f692419295",
         "b193d7004180159fe97659675bd0522737baf8f99ba004225dd079f692419295"
       ],
-      "native": "cc7036bb773d1e7fde2ccc669c21b4d2be84996ae54005368b80fb9e93616f0f",
+      "native": "9df96e63b4474b971c7feedae9add4c579364dcf45ab4061c1538518d171f6fd",
       "steps": [
         {
           "assertStyle": {
@@ -193,7 +193,7 @@
           "key": "ArrowRight"
         }
       ],
-      "edited": "590ba1bb16bf5d7dabbb3e8e96a1ef6db20c3af131df075fc939c2a6028fe05b",
+      "edited": "b483962c96de50c28f0fb8f91c47fde184547d1f620e4d0cc61ee2109af79b95",
       "events": [
         {
           "args": [
@@ -663,7 +663,7 @@
               ]
             ]
           ],
-          "changedPixels": 340
+          "changedPixels": 342
         },
         {
           "reference": {
@@ -939,7 +939,7 @@
         "bf29548cc5dcbf8487ab29867ed6197272af1e7dc235c3ff3352450679257c2f",
         "bf29548cc5dcbf8487ab29867ed6197272af1e7dc235c3ff3352450679257c2f"
       ],
-      "native": "b6f202ab04dd926e77bd7b7276e54bbd2c51072476bbc22600d3ce89e009ece8",
+      "native": "570fd103fbbeb02a226efe51296e6739008742477e68e2464d0294da80a8ab43",
       "steps": [
         {
           "assertStyle": {
@@ -1104,7 +1104,7 @@
           "key": "ArrowRight"
         }
       ],
-      "edited": "11cd07ffe1c86b4d678c1f509ed2a97aa66c2564a6f637ad8006822cd340852b",
+      "edited": "de25709a9c7b54fa74d533aea9c15ebb84b58d3e1346f8b9b4eee80f066513ea",
       "events": [
         {
           "args": [
@@ -1574,7 +1574,7 @@
               ]
             ]
           ],
-          "changedPixels": 798
+          "changedPixels": 801
         },
         {
           "reference": {
@@ -1715,7 +1715,7 @@
               ]
             ]
           ],
-          "changedPixels": 563
+          "changedPixels": 585
         },
         {
           "reference": {
@@ -1850,7 +1850,7 @@
         "97a3ac788b914ae01b73131c388b1bf0a5d59bcde1f64c9a68dd8ca9dc5d6271",
         "97a3ac788b914ae01b73131c388b1bf0a5d59bcde1f64c9a68dd8ca9dc5d6271"
       ],
-      "native": "9877dcf200185ddcf7c062611f1884c589131d8de2e790ccc76a4ac6bc6c9634",
+      "native": "b4a81c1e056f0b264fde6d0cda0d848b513f95c7a51636557bf555977e8d50ca",
       "steps": [
         {
           "assertStyle": {
@@ -2015,7 +2015,7 @@
           "key": "ArrowRight"
         }
       ],
-      "edited": "d927d25cc597a88bd20cc9b66496bd4e009a5c3ca2b636d4437d270437e8dc53",
+      "edited": "61f4fd050b50f17a4ea1d00c40cf0d37c4ac4c193673a3637f51bd1461f6cbd5",
       "events": [
         {
           "args": [
@@ -2485,7 +2485,7 @@
               ]
             ]
           ],
-          "changedPixels": 354
+          "changedPixels": 357
         },
         {
           "reference": {
@@ -2761,7 +2761,7 @@
         "fcbe895cb664b519ed44a040b60b65566f5c7a4172e8512669804a984fac388d",
         "fcbe895cb664b519ed44a040b60b65566f5c7a4172e8512669804a984fac388d"
       ],
-      "native": "0a684d6f2cb18b8e5c5324c62d3a0e4faf51c7c64a36874e2236879c299bc1e5",
+      "native": "d47d4b0ff00e2b4b201344cb2994ca4bbc7373dcaab7dec9228f835ae8500bb6",
       "steps": [
         {
           "assertStyle": {
@@ -2926,7 +2926,7 @@
           "key": "ArrowRight"
         }
       ],
-      "edited": "b3bd37efeef9b5c0ce37d8f62345d48d37a26b0364eb4e9c576e1915d1e3f0af",
+      "edited": "7fa1ba7671856b5dfd5e3bd93177c33a9289474786dedb48a8bfc43b22c3e185",
       "events": [
         {
           "args": [
@@ -3255,7 +3255,7 @@
               ]
             ]
           ],
-          "changedPixels": 1464
+          "changedPixels": 1462
         },
         {
           "reference": {
@@ -3396,7 +3396,7 @@
               ]
             ]
           ],
-          "changedPixels": 810
+          "changedPixels": 816
         },
         {
           "reference": {
@@ -3537,7 +3537,7 @@
               ]
             ]
           ],
-          "changedPixels": 600
+          "changedPixels": 621
         },
         {
           "reference": {
@@ -3672,7 +3672,7 @@
         "a47533894024c0717c7bba95f5752046eeca94acdaa8f0776cfe5d569d81e63e",
         "a47533894024c0717c7bba95f5752046eeca94acdaa8f0776cfe5d569d81e63e"
       ],
-      "native": "8817b1a11171fbed03ff83b1ed7af5ad587cf7244c435f6882993f06144d1893",
+      "native": "3c4558da32f2ec7b0e0c7a5685676d4d8d39b4c7ee0b11a63e95554b88a033a3",
       "steps": [
         {
           "assertStyle": {
@@ -3837,7 +3837,7 @@
           "key": "ArrowRight"
         }
       ],
-      "edited": "4f7acd26d7f80fe9c0acfd10ca49e60aee49136c882e6dd3bbf8a14aca59e48e",
+      "edited": "3aead96ddb9be6661d39e7b4da26bc6682c7129a312b26a6ecb2244e9de4e685",
       "events": [
         {
           "args": [
@@ -4307,7 +4307,7 @@
               ]
             ]
           ],
-          "changedPixels": 438
+          "changedPixels": 440
         },
         {
           "reference": {
@@ -4583,7 +4583,7 @@
         "4cc1b256615964217fa282382654534155b3958bab988e5622025e732cd937d5",
         "4cc1b256615964217fa282382654534155b3958bab988e5622025e732cd937d5"
       ],
-      "native": "580ac604c025c56d48179b44b871620aca901342c052abe5528c197265a0cda2",
+      "native": "5d695dd6076c8d924c29bae2a762943fb1c5210b250cf466fd4b7aa78691a99a",
       "steps": [
         {
           "assertStyle": {
@@ -4748,7 +4748,7 @@
           "key": "ArrowRight"
         }
       ],
-      "edited": "f3e344fed14482d677de050894de13a5adc4af2c591f675e94fc75c4d43002c3",
+      "edited": "9715811b5102a2fdc1c01620272e33c81cf43cfb24467640d3a2532656124c09",
       "events": [
         {
           "args": [
@@ -5218,7 +5218,7 @@
               ]
             ]
           ],
-          "changedPixels": 1364
+          "changedPixels": 1367
         },
         {
           "reference": {
@@ -5359,7 +5359,7 @@
               ]
             ]
           ],
-          "changedPixels": 981
+          "changedPixels": 1003
         },
         {
           "reference": {
@@ -5494,7 +5494,7 @@
         "bcd60e17a72e3344fc2704dc7f2f4f0051433709cd3f58f69070acb8be3235fe",
         "bcd60e17a72e3344fc2704dc7f2f4f0051433709cd3f58f69070acb8be3235fe"
       ],
-      "native": "10f1e8535bd3571aca2d320dff5a04f902dc071b38b9511fe62179d2a9838f30",
+      "native": "5b45a882c08fbc1ace7779e1af63ebba85a258a034f70b69deb8894cb2508b66",
       "steps": [
         {
           "assertStyle": {
@@ -5659,7 +5659,7 @@
           "key": "ArrowRight"
         }
       ],
-      "edited": "57ed67d3c48b2f825aad629c9c5988ca59a00ba47b5798dad403bd08b4ad5400",
+      "edited": "6c045ead142b45373521e404ed2cda370bd7613ee165d66ebd25d697b2e8819c",
       "events": [
         {
           "args": [
@@ -6129,7 +6129,7 @@
               ]
             ]
           ],
-          "changedPixels": 434
+          "changedPixels": 437
         },
         {
           "reference": {
@@ -6405,7 +6405,7 @@
         "c67b76d01ac255497640cb91be2235d23ecc7de3e727b12ff9222ed1ecc954ed",
         "c67b76d01ac255497640cb91be2235d23ecc7de3e727b12ff9222ed1ecc954ed"
       ],
-      "native": "e9f160e64aed29289dbef11d4366286af3420d3b347c3d32ee01dbd31571122f",
+      "native": "401aeef74a88651f181af459cf8926c12dcc10ca9eee03c378930a7ec3bdb6d9",
       "steps": [
         {
           "assertStyle": {
@@ -6570,7 +6570,7 @@
           "key": "ArrowRight"
         }
       ],
-      "edited": "308b708da0f11f6150f98e9cecfb16af7491a6b737a13a73aabe1a82475e13a3",
+      "edited": "9dd92b4c3448f143d18ca52238d4b5306a5c1a281f983480cccc980e509c5259",
       "events": [
         {
           "args": [
@@ -6899,7 +6899,7 @@
               ]
             ]
           ],
-          "changedPixels": 2197
+          "changedPixels": 2195
         },
         {
           "reference": {
@@ -7040,7 +7040,7 @@
               ]
             ]
           ],
-          "changedPixels": 1387
+          "changedPixels": 1393
         },
         {
           "reference": {
@@ -7181,7 +7181,7 @@
               ]
             ]
           ],
-          "changedPixels": 991
+          "changedPixels": 1012
         },
         {
           "reference": {

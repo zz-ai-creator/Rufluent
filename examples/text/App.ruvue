@@ -1,0 +1,7 @@
+<script setup>
+import Theme from '../../crates/rufluent/components/Theme.ruvue'
+import Samples from './Samples.ruvue'
+</script>
+<template>
+  <Window width="400px" height="640px"><Theme><Samples/></Theme></Window>
+</template>

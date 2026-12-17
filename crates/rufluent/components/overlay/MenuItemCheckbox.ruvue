@@ -24,8 +24,8 @@ function activate() {
   </div>
 </template>
 <style scoped>
-.option { border-radius: 2px; }
+.option { max-width: 290px; min-height: 32px; flex-shrink: 0; border-radius: 2px; }
 .option:focus-visible { outline: none; box-shadow: 0 0 0 2px var(--focusStroke); }
-.check { width: 16px; height: 16px; margin-right: 4px; flex: none; }
+.check { width: 16px; height: 16px; flex: none; }
 .glyph { width: 16px; height: 16px; }
 </style>

@@ -1,0 +1,23 @@
+<script setup lang="ts">
+import Theme from '../../crates/rufluent/components/Theme.ruvue'
+import Field from '../../crates/rufluent/components/forms/Field.ruvue'
+import Checkbox from '../../crates/rufluent/components/forms/Checkbox.ruvue'
+import Button from '../../crates/rufluent/components/Button.ruvue'
+const mounted = ref(true)
+const show = ref(true)
+const message = computed<string>(() => show.value ? "Select access" : "")
+const hint = computed<string>(() => show.value ? "Local only" : "")
+function toggle() { show.value = !show.value }
+function mount() { mounted.value = !mounted.value }
+</script>
+<template>
+  <Window width="360px" height="360px">
+    <Theme>
+      <Button label="Feedback" @pressed="toggle"/>
+      <Button label="Mount" @pressed="mount"/>
+      <Field v-if="mounted" label="Permissions" :required="show" :hint="hint" :validationMessage="message">
+        <Checkbox label="Access"/>
+      </Field>
+    </Theme>
+  </Window>
+</template>
