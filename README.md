@@ -10,10 +10,10 @@ Explore [Web, Teams, Teams v2.1 and high contrast](examples/themes/App.ruvue). T
 
 ```sh
 cargo test --workspace --locked
-cargo run --locked -p rufluent-gallery -- run
+cargo run --locked -p rufluent-gallery
 ```
 
-The launcher checks [App.ruvue](apps/gallery/src/App.ruvue) with the Ruvue CLI. Set RUVUE to the CLI path and RUVIS to the Ruvis checkout. Pass `-- render` to capture a preview. See the [pilot guide](docs/m10.md) for headless execution, [component sources](crates/rufluent/components), [standalone RButton](examples/button/App.ruvue), [inventory](catalog/inventory.json) and [measurements](catalog/pilot.json).
+The Gallery builds [App.ruvue](apps/gallery/src/App.ruvue) with ruvue-build and starts it through `ruvue::run!()`. Cargo fetches the pinned Ruvue revision and its Ruvis dependency automatically. See the [pilot guide](docs/m10.md) for headless execution, [component sources](crates/rufluent/components), [standalone RButton](examples/button/App.ruvue), [inventory](catalog/inventory.json) and [measurements](catalog/pilot.json).
 
 [Pilot acceptance](docs/m10-acceptance.md) · [Forms and foundations](docs/m10-7.md) · [Performance](docs/performance.md)
 

@@ -6,7 +6,13 @@
 
 ## 从工作区运行
 
-使用支持 M11 的 Ruvue CLI 和匹配的 Ruvis 源码。后端位于默认搜索路径以外时，追加 `--ruvis-path PATH`。Rust 启动器支持 RUVUE 和 RUVIS 环境变量。
+Cargo 从同一 Git 提交获取 ruvue 和 ruvue-build，并自动解析 Ruvis。图库通过构建脚本直接编译，无需安装 CLI。
+
+```sh
+cargo run --locked -p rufluent-gallery
+```
+
+以下可选 CLI 测试仍需 Ruvis 源码。
 
 ```sh
 ruvue metadata --workspace --json
@@ -29,7 +35,7 @@ kit = { package = "rufluent", path = "../Rufluent/crates/rufluent" }
 entry = "src/App.ruvue"
 ```
 
-在 `ruvue new` 创建的项目中，增删或重命名组件依赖后运行 `ruvue sync`，再运行 `cargo check`。该命令仅更新未手动修改的起始文件 `src/lib.rs`，按当前平台的 Cargo 解析结果为直接导出组件的依赖生成匿名导入。自定义 Rust 入口请手动添加 `use kit as _;`。 基础控件可独立使用。需要统一页面布局、字体和颜色时可包裹 `RTheme`。
+Cargo 原生构建自动生成组件依赖的 Rust 引用。基础控件可独立使用。需要统一页面布局、字体和颜色时可包裹 `RTheme`。
 
 ```vue
 <script setup lang="ts">

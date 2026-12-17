@@ -6,7 +6,13 @@ The [library manifest](../crates/rufluent/Cargo.toml) publishes component names 
 
 ## Run from the workspace
 
-Use an M11-capable Ruvue CLI with a matching Ruvis checkout. Add `--ruvis-path PATH` when the backend is outside the default search path. The optional Rust launcher accepts the RUVUE and RUVIS environment variables.
+Cargo fetches ruvue and ruvue-build from the same pinned Git revision and resolves Ruvis transitively. The build script compiles the application directly without the CLI.
+
+```sh
+cargo run --locked -p rufluent-gallery
+```
+
+The optional CLI preview and scenario tests below still need a Ruvis checkout.
 
 ```sh
 ruvue metadata --workspace --json
@@ -29,7 +35,7 @@ kit = { package = "rufluent", path = "../Rufluent/crates/rufluent" }
 entry = "src/App.ruvue"
 ```
 
-After adding, removing or renaming component dependencies in a project created with `ruvue new`, run `ruvue sync` before `cargo check`. This updates only the unmodified starter `src/lib.rs` with anonymous imports for direct component packages resolved for the current host. For custom Rust targets, add `use kit as _;` manually.Basic controls work independently. Wrap the page in `RTheme` for shared layout, typography and colors.
+The Cargo build generates Rust imports for component packages. Basic controls work independently. Wrap the page in `RTheme` for shared layout, typography and colors.
 
 ```vue
 <script setup lang="ts">

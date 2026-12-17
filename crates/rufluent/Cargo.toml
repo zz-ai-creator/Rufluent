@@ -1,5 +1,6 @@
 [package]
 name = "rufluent"
+links = "ruvue_rufluent"
 description = "Fluent UI components and theme data for Ruvue"
 version.workspace = true
 edition.workspace = true
