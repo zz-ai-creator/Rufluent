@@ -1,0 +1,10 @@
+<script setup>
+function ignore() {}
+</script>
+<template>
+  <Window width="240px" height="80px">
+    <div role="navigation" aria-label="Breadcrumb">
+      <div aria-current="page" aria-disabled="true" aria-label="Draft" @click="ignore"><Text>Draft</Text></div>
+    </div>
+  </Window>
+</template>

@@ -1,0 +1,23 @@
+<script setup>
+import Theme from '../../crates/rufluent/components/Theme.ruvue'
+import Button from '../../crates/rufluent/components/Button.ruvue'
+</script>
+<template>
+  <Window width="180px" height="400px">
+    <Theme>
+      <div class="stack">
+        <Button appearance="primary" label="Save" ariaLabel="Primary"/>
+        <Button appearance="secondary" label="Save" ariaLabel="Secondary"/>
+        <Button appearance="outline" label="Save" ariaLabel="Outline"/>
+        <Button appearance="subtle" label="Save" ariaLabel="Subtle"/>
+        <Button appearance="transparent" label="Save" ariaLabel="Transparent"/>
+        <Button shape="square" label="Save" ariaLabel="Square"/>
+        <Button shape="circular" label="Save" ariaLabel="Circular"/>
+        <Button appearance="primary" disabled label="Save" ariaLabel="Disabled"/>
+      </div>
+    </Theme>
+  </Window>
+</template>
+<style scoped>
+.stack { padding: 16px; gap: 16px; flex-direction: column; align-items: flex-start; }
+</style>

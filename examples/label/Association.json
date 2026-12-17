@@ -1,0 +1,6 @@
+[
+  {"clickAt":[15,10]},
+  {"assertFocused":"Name"},
+  {"key":"a"},
+  {"assertValue":{"label":"Name","value":"a"}}
+]

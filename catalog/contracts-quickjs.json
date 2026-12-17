@@ -1,0 +1,296 @@
+{
+  "cliSha256": "f1e1996d044588788e898aa14dff469880e8a3f1778a98f07c6a7fa53f04e3cb",
+  "engine": "quickjs",
+  "cases": {
+    "button/test": {
+      "emissions": [
+        {
+          "args": [
+            "Save"
+          ],
+          "key": "",
+          "name": "pressed",
+          "sequence": 1,
+          "site": 1
+        },
+        {
+          "args": [
+            "Add"
+          ],
+          "key": "",
+          "name": "pressed",
+          "sequence": 2,
+          "site": 2
+        },
+        {
+          "args": [
+            "Add"
+          ],
+          "key": "",
+          "name": "pressed",
+          "sequence": 3,
+          "site": 2
+        }
+      ],
+      "assertions": 6,
+      "steps": 10,
+      "firstFailure": null
+    },
+    "fields/test": {
+      "emissions": [
+        {
+          "args": [
+            "Alexa"
+          ],
+          "key": "",
+          "name": "update:modelValue",
+          "sequence": 1,
+          "site": 1
+        },
+        {
+          "args": [
+            "Manual"
+          ],
+          "key": "",
+          "name": "update:modelValue",
+          "sequence": 2,
+          "site": 3
+        },
+        {
+          "args": [
+            "Manual"
+          ],
+          "key": "",
+          "name": "change",
+          "sequence": 3,
+          "site": 3
+        },
+        {
+          "args": [
+            "Auto"
+          ],
+          "key": "",
+          "name": "update:modelValue",
+          "sequence": 4,
+          "site": 3
+        },
+        {
+          "args": [
+            "Auto"
+          ],
+          "key": "",
+          "name": "change",
+          "sequence": 5,
+          "site": 3
+        }
+      ],
+      "assertions": 18,
+      "steps": 27,
+      "firstFailure": null
+    },
+    "instances/test": {
+      "emissions": [
+        {
+          "args": [
+            "Ax"
+          ],
+          "key": "",
+          "name": "update:modelValue",
+          "sequence": 1,
+          "site": 1
+        },
+        {
+          "args": [
+            "By"
+          ],
+          "key": "",
+          "name": "update:modelValue",
+          "sequence": 2,
+          "site": 3
+        },
+        {
+          "args": [
+            "Manual"
+          ],
+          "key": "",
+          "name": "update:modelValue",
+          "sequence": 3,
+          "site": 8
+        },
+        {
+          "args": [
+            "Manual"
+          ],
+          "key": "",
+          "name": "change",
+          "sequence": 4,
+          "site": 8
+        },
+        {
+          "args": [
+            "Manual"
+          ],
+          "key": "",
+          "name": "update:modelValue",
+          "sequence": 5,
+          "site": 5
+        },
+        {
+          "args": [
+            "Manual"
+          ],
+          "key": "",
+          "name": "change",
+          "sequence": 6,
+          "site": 5
+        },
+        {
+          "args": [
+            "Auto"
+          ],
+          "key": "",
+          "name": "update:modelValue",
+          "sequence": 7,
+          "site": 8
+        },
+        {
+          "args": [
+            "Auto"
+          ],
+          "key": "",
+          "name": "change",
+          "sequence": 8,
+          "site": 8
+        }
+      ],
+      "assertions": 13,
+      "steps": 26,
+      "firstFailure": null
+    },
+    "model/test": {
+      "emissions": [
+        {
+          "args": [
+            "Manual"
+          ],
+          "key": "",
+          "name": "update:modelValue",
+          "sequence": 1,
+          "site": 1
+        },
+        {
+          "args": [
+            "Manual"
+          ],
+          "key": "",
+          "name": "change",
+          "sequence": 2,
+          "site": 1
+        }
+      ],
+      "assertions": 4,
+      "steps": 5,
+      "firstFailure": null
+    },
+    "updates/test": {
+      "emissions": [
+        {
+          "args": [
+            "Alexa"
+          ],
+          "key": "",
+          "name": "update:modelValue",
+          "sequence": 1,
+          "site": 1
+        },
+        {
+          "args": [
+            "Alexab"
+          ],
+          "key": "",
+          "name": "update:modelValue",
+          "sequence": 2,
+          "site": 1
+        }
+      ],
+      "assertions": 3,
+      "steps": 6,
+      "firstFailure": null
+    },
+    "fields/updates": {
+      "emissions": [
+        {
+          "args": [
+            "Alexa"
+          ],
+          "key": "",
+          "name": "update:modelValue",
+          "sequence": 1,
+          "site": 1
+        },
+        {
+          "args": [
+            "Manual"
+          ],
+          "key": "",
+          "name": "update:modelValue",
+          "sequence": 2,
+          "site": 3
+        },
+        {
+          "args": [
+            "Manual"
+          ],
+          "key": "",
+          "name": "change",
+          "sequence": 3,
+          "site": 3
+        },
+        {
+          "args": [
+            "Auto"
+          ],
+          "key": "",
+          "name": "update:modelValue",
+          "sequence": 4,
+          "site": 3
+        },
+        {
+          "args": [
+            "Auto"
+          ],
+          "key": "",
+          "name": "change",
+          "sequence": 5,
+          "site": 3
+        }
+      ],
+      "assertions": 16,
+      "steps": 25,
+      "firstFailure": null
+    }
+  },
+  "sources": {
+    "crates/rufluent/components/Button.ruvue": "ff75ab57140535c14de947781f0b04c62da8b95303c06ca4a6ce94cb8ce08527",
+    "crates/rufluent/components/FieldSurface.ruvue": "777a67d627dfb0fa4e96da77c597162730f625aba445b43e0be06e73212b8b07",
+    "crates/rufluent/components/Input.ruvue": "2ec8b5b975c9e64ac11b4ee2ec4fc6b6619f1fc8af6fd02378cafac5891161a9",
+    "crates/rufluent/components/Select.ruvue": "95fd51b2f019ee69f78e3cda8381c98cc858e514c052038302fac8b892e779a6",
+    "crates/rufluent/components/Theme.ruvue": "9722f7d9752969c9ee2a418fa242b703df13e8fd1b1ecc86a7dc30f2956e384b",
+    "crates/rufluent/icons/ChevronDown.ruvue": "e489a87e57521a5b1bee71c52071b368b27afd571e09f110974f9a7cf72d9202",
+    "examples/button/App.ruvue": "b687033975fbc915c2fcc25ef096ccc9f3a9d57a4c2c60e98b5682375aab34b1",
+    "examples/button/test.json": "0b9f3863fa601ecbc4294eaa716e68192359c5e409f7c71e0c5925a84ea2869d",
+    "examples/fields/App.ruvue": "8f9d19c12b1322549ce85ce13862c2bfe52e3f711db8d40434da7b73b2ff5d02",
+    "examples/fields/test.json": "1844d211ccde13a8c22c27693315a06471312740157c879892ce501df7cb0328",
+    "examples/fields/updates.json": "1538e4799b16d89951bd1442f5aeffc5a313fb7a8b3e3c1a106d65c0f24b15bf",
+    "examples/instances/App.ruvue": "13c198a1e589d11b9598abb379a0b6dfbaef4da72a2f4aaf122680327976b99a",
+    "examples/instances/test.json": "4edbb2298eff4cc9c3ce924a8f82af0634e89ad2a1ebc85acefffa3d97d94134",
+    "examples/model/App.ruvue": "aa0ea86a2060e1090aa8dd37fc8a300e707f8b60d1071239c524eb9d81cf1789",
+    "examples/model/Choice.ruvue": "60bc4df6aa070cc8d06b816cfc7c516c6abab59b03a6d2e73806ee9f6bda2f00",
+    "examples/model/test.json": "9f6256ef177fea756d22e43b3e07f09d97d9d5fd18699afbc62b1c38d295e046",
+    "examples/updates/App.ruvue": "2f9046552cbe72460ab4fc710746cc69a0982bc88120913e9b5da57741e94c64",
+    "examples/updates/Entry.ruvue": "48f2d36141a5028ee76b766c9535e4f2a383648a722726e5de6cba91f3d3a662",
+    "examples/updates/test.json": "66e059025272270c7cb4987046d33e118c2f43039d84ba9cd02b6a512303cbad",
+    "tools/contracts.py": "f2d5cf7acbf680a892306be02320e1473d4acfe3a11eb1b4d438f955f03b77ea",
+    "tools/preview.py": "77d19d5823b1c66f26911b0f5eb45f061332560c4773998e5d6f829a4b676243"
+  }
+}

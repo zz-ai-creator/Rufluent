@@ -1,0 +1,19 @@
+<script setup lang="ts">
+const props = defineProps<{ disabled: boolean }>()
+</script>
+<template>
+  <div class="item" :class="{ muted: disabled }">
+    <slot name="checkmark"/>
+    <div class="content"><slot/></div>
+    <slot name="switchIndicator"/>
+  </div>
+</template>
+<style scoped>
+.item { flex: 1 1 auto; min-width: 128px; min-height: 32px; padding: 6px; border-radius: 4px; align-items: center; flex-direction: row; background: var(--surface); color: var(--mutedInk); line-height: 20px; }
+.item:hover { background: var(--hover); color: var(--mutedHover); }
+.item:active { background: var(--pressed); color: var(--mutedPressed); }
+.muted:hover { background: var(--surface); color: var(--disabledInk); }
+.muted:active { background: var(--surface); color: var(--disabledInk); }
+.muted { background: var(--surface); color: var(--disabledInk); }
+.content { flex: 1 1 auto; padding: 0 2px; }
+</style>

@@ -1,0 +1,11 @@
+<script setup lang="ts">
+const props = defineProps<{ value: string; label: string }>()
+const model = defineModel<string>()
+function select(value: string) { model.value = value }
+const group = inject('selection', { model, select })
+const checked = computed<boolean>(() => group.model.value === props.value)
+function choose() { group.select(props.value) }
+</script>
+<template>
+  <div role="radio" :aria-label="label" :aria-checked="checked" @click="choose"><Text>{{ label }}</Text></div>
+</template>

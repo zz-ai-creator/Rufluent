@@ -1,0 +1,20 @@
+<script setup lang="ts">
+const props = withDefaults(defineProps<{ collapsible?: boolean; multiple?: boolean }>(), { collapsible: false, multiple: false })
+const model = defineModel<string[]>({ default: [] })
+const emit = defineEmits<{ toggle: [value: string, openItems: string[]] }>()
+function toggle(value: string) {
+  const current = model.value
+  const open = current.includes(value)
+  if (open && !props.collapsible && (!props.multiple || current.length === 1)) return
+  const next = open ? current.filter(item => item !== value) : props.multiple ? [...current, value].sort() : [value]
+  model.value = [...next]
+  emit('toggle', value, [...next])
+}
+provide('rufluent.Accordion', { props, model, toggle })
+</script>
+<template>
+  <div class="accordion"><slot/></div>
+</template>
+<style scoped>
+.accordion { flex-direction: column; }
+</style>

@@ -1,0 +1,22 @@
+<script setup>
+import Field from '../../crates/rufluent/components/forms/Field.ruvue'
+import Entry from './Entry.ruvue'
+const name = ref("")
+const account = ref("")
+const alias = ref("")
+const domain = ref("")
+const note = ref("")
+const props = withDefaults(defineProps<{ orientation?: string }>(), { orientation: "vertical" })
+</script>
+<template>
+  <div class="stack">
+    <Field :orientation="orientation" controlId="name" label="Name" hint="Public name" required><Entry v-model="name" controlId="name" name="Name"/></Field>
+    <Field :orientation="orientation" controlId="account" label="Account" validationMessage="Already taken" hint="Use letters"><Entry v-model="account" controlId="account" name="Account" invalid/></Field>
+    <Field :orientation="orientation" controlId="alias" label="Alias" validationState="warning" validationMessage="Check spelling"><Entry v-model="alias" controlId="alias" name="Alias"/></Field>
+    <Field :orientation="orientation" controlId="domain" label="Domain" validationState="success" validationMessage="Available"><Entry v-model="domain" controlId="domain" name="Domain"/></Field>
+    <Field :orientation="orientation" controlId="note" label="Note" validationState="none" validationMessage="Optional"><Entry v-model="note" controlId="note" name="Note"/></Field>
+  </div>
+</template>
+<style scoped>
+.stack { flex-direction: column; gap: 12px; padding: 16px; }
+</style>

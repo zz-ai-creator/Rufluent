@@ -1,0 +1,41 @@
+<script setup>
+import Breadcrumb from '../../crates/rufluent/components/navigation/Breadcrumb.ruvue'
+import BreadcrumbItem from '../../crates/rufluent/components/navigation/BreadcrumbItem.ruvue'
+import BreadcrumbButton from '../../crates/rufluent/components/navigation/BreadcrumbButton.ruvue'
+import BreadcrumbDivider from '../../crates/rufluent/components/navigation/BreadcrumbDivider.ruvue'
+</script>
+<template>
+  <div class="stack">
+    <Breadcrumb>
+      <BreadcrumbItem><BreadcrumbButton label="Home" ariaLabel="Home 0"/></BreadcrumbItem>
+      <BreadcrumbDivider/>
+      <BreadcrumbItem><BreadcrumbButton label="Files" ariaLabel="Files 0"/></BreadcrumbItem>
+      <BreadcrumbDivider/>
+      <BreadcrumbItem><BreadcrumbButton label="Draft" ariaLabel="Draft 0" current/></BreadcrumbItem>
+    </Breadcrumb>
+    <Breadcrumb>
+      <BreadcrumbItem><BreadcrumbButton label="Home" ariaLabel="Home 1" size="small"/></BreadcrumbItem>
+      <BreadcrumbDivider size="small"/>
+      <BreadcrumbItem><BreadcrumbButton label="Files" ariaLabel="Files 1" size="small"/></BreadcrumbItem>
+      <BreadcrumbDivider size="small"/>
+      <BreadcrumbItem><BreadcrumbButton label="Draft" ariaLabel="Draft 1" size="small" current/></BreadcrumbItem>
+    </Breadcrumb>
+    <Breadcrumb>
+      <BreadcrumbItem><BreadcrumbButton label="Home" ariaLabel="Home 2" size="large"/></BreadcrumbItem>
+      <BreadcrumbDivider size="large"/>
+      <BreadcrumbItem><BreadcrumbButton label="Files" ariaLabel="Files 2" size="large"/></BreadcrumbItem>
+      <BreadcrumbDivider size="large"/>
+      <BreadcrumbItem><BreadcrumbButton label="Draft" ariaLabel="Draft 2" size="large" current/></BreadcrumbItem>
+    </Breadcrumb>
+    <Breadcrumb rtl>
+      <BreadcrumbItem><BreadcrumbButton label="Home" ariaLabel="Home 3"/></BreadcrumbItem>
+      <BreadcrumbDivider rtl/>
+      <BreadcrumbItem><BreadcrumbButton label="Files" ariaLabel="Files 3"/></BreadcrumbItem>
+      <BreadcrumbDivider rtl/>
+      <BreadcrumbItem><BreadcrumbButton label="Draft" ariaLabel="Draft 3" current/></BreadcrumbItem>
+    </Breadcrumb>
+  </div>
+</template>
+<style scoped>
+.stack { flex-direction: column; align-items: flex-start; gap: 16px; padding: 16px; }
+</style>

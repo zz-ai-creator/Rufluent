@@ -1,0 +1,25 @@
+<script setup>
+import Theme from '../../crates/rufluent/components/Theme.ruvue'
+import Toggle from '../../crates/rufluent/components/forms/Switch.ruvue'
+const read = ref(false)
+const write = ref(true)
+const sync = ref(false)
+const share = ref(true)
+const compact = ref(false)
+</script>
+<template>
+  <Window width="240px" height="240px">
+    <Theme>
+      <div class="stack">
+        <Toggle v-model="read" label="Read"/>
+        <Toggle v-model="write" label="Write"/>
+        <Toggle v-model="sync" label="Sync" disabled/>
+        <Toggle v-model="share" label="Share" disabled/>
+        <Toggle v-model="compact" label="Compact" size="small"/>
+      </div>
+    </Theme>
+  </Window>
+</template>
+<style scoped>
+.stack { padding: 16px; flex-direction: column; gap: 8px; align-items: flex-start; }
+</style>

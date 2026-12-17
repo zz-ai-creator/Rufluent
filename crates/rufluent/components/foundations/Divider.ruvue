@@ -1,0 +1,7 @@
+<template>
+  <div class="divider"><div class="line"/></div>
+</template>
+<style scoped>
+.divider { flex: 1 1 auto; align-self: stretch; align-items: center; min-height: 1px; }
+.line { flex: 1 1 auto; height: 1px; --dividerStroke: light-dark(#e0e0e0, #525252); background: var(--dividerStroke); }
+</style>

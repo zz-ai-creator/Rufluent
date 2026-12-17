@@ -1,0 +1,9 @@
+<script setup lang="ts">
+import Theme from '../../crates/rufluent/components/Theme.ruvue'
+import Sections from './Sections.ruvue'
+const primary = ref<string[]>([])
+const optional = ref<string[]>([])
+</script>
+<template>
+  <Window width="360px" height="360px"><Theme><Sections v-model:primary="primary" v-model:optional="optional" multiple/></Theme></Window>
+</template>

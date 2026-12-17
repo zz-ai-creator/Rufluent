@@ -1,0 +1,579 @@
+{
+  "engine": "quickjs",
+  "reference": "9.75.0",
+  "browser": "159.0.8154.59",
+  "sources": {
+    "crates/rufluent/components/Button.ruvue": "ff75ab57140535c14de947781f0b04c62da8b95303c06ca4a6ce94cb8ce08527",
+    "crates/rufluent/components/FieldSurface.ruvue": "777a67d627dfb0fa4e96da77c597162730f625aba445b43e0be06e73212b8b07",
+    "crates/rufluent/components/Input.ruvue": "2ec8b5b975c9e64ac11b4ee2ec4fc6b6619f1fc8af6fd02378cafac5891161a9",
+    "crates/rufluent/components/Select.ruvue": "95fd51b2f019ee69f78e3cda8381c98cc858e514c052038302fac8b892e779a6",
+    "crates/rufluent/components/Theme.ruvue": "9722f7d9752969c9ee2a418fa242b703df13e8fd1b1ecc86a7dc30f2956e384b",
+    "crates/rufluent/icons/ChevronDown.ruvue": "e489a87e57521a5b1bee71c52071b368b27afd571e09f110974f9a7cf72d9202",
+    "examples/events/actions.json": "42751e00d6398946601859d11f71124e41fe3ea50bd440c0ba479bb94a761dbb",
+    "examples/events/App.ruvue": "0034a746e24e73aac73da229c8e79238c2811751a2ffea5cd61a88aaf64c79d8",
+    "examples/probes/activation.rs": "861dbf9777e41a5d10b494df348c0752d61e429fd45af272d6c3739622ae5810",
+    "tools/preview.py": "77d19d5823b1c66f26911b0f5eb45f061332560c4773998e5d6f829a4b676243",
+    "tools/reference/events.cjs": "fda4e9ac67f0d2cfacad113655824021733ed03058052a8850321a4bf64599e5",
+    "tools/reference/events.jsx": "a9a815a6d4c80f941c0e4af94c46ed128916439d7c4efdd6ee9d0fd541318553",
+    "tools/reference/package-lock.json": "a3e002df9d629a3cf0c1761b0410df6fec4904d21507d502060c96c027c85a1c"
+  },
+  "cases": {
+    "activate": {
+      "react": [
+        {
+          "action": {
+            "press": "Save"
+          },
+          "value": "",
+          "events": [],
+          "focus": "Save"
+        },
+        {
+          "action": {
+            "release": "Save"
+          },
+          "value": "",
+          "events": [
+            "Save"
+          ],
+          "focus": "Save"
+        },
+        {
+          "action": {
+            "press": "Send"
+          },
+          "value": "",
+          "events": [
+            "Save"
+          ],
+          "focus": "Send"
+        },
+        {
+          "action": {
+            "release": "Send"
+          },
+          "value": "",
+          "events": [
+            "Save",
+            "Send"
+          ],
+          "focus": "Send"
+        }
+      ],
+      "checks": {
+        "value": null,
+        "events": null
+      }
+    },
+    "cancel": {
+      "react": [
+        {
+          "action": {
+            "press": "Save"
+          },
+          "value": "",
+          "events": [],
+          "focus": "Save"
+        },
+        {
+          "action": {
+            "hover": "Send"
+          },
+          "value": "",
+          "events": [],
+          "focus": "Save"
+        },
+        {
+          "action": {
+            "release": "Send"
+          },
+          "value": "",
+          "events": [],
+          "focus": "Save"
+        }
+      ],
+      "checks": {
+        "value": null,
+        "events": null
+      }
+    },
+    "return": {
+      "react": [
+        {
+          "action": {
+            "press": "Send"
+          },
+          "value": "",
+          "events": [],
+          "focus": "Send"
+        },
+        {
+          "action": {
+            "hover": "Save"
+          },
+          "value": "",
+          "events": [],
+          "focus": "Send"
+        },
+        {
+          "action": {
+            "hover": "Send"
+          },
+          "value": "",
+          "events": [],
+          "focus": "Send"
+        },
+        {
+          "action": {
+            "release": "Send"
+          },
+          "value": "",
+          "events": [
+            "Send"
+          ],
+          "focus": "Send"
+        }
+      ],
+      "checks": {
+        "value": null,
+        "events": null
+      }
+    },
+    "disabled": {
+      "react": [
+        {
+          "action": {
+            "press": "Locked"
+          },
+          "value": "",
+          "events": [],
+          "focus": null
+        },
+        {
+          "action": {
+            "release": "Locked"
+          },
+          "value": "",
+          "events": [],
+          "focus": null
+        }
+      ],
+      "checks": {
+        "value": null,
+        "events": null
+      }
+    },
+    "keyboard": {
+      "react": [
+        {
+          "action": {
+            "key": "Tab"
+          },
+          "value": "",
+          "events": [],
+          "focus": "Save"
+        },
+        {
+          "action": {
+            "key": "Enter"
+          },
+          "value": "",
+          "events": [
+            "Save"
+          ],
+          "focus": "Save"
+        },
+        {
+          "action": {
+            "key": "Space"
+          },
+          "value": "",
+          "events": [
+            "Save",
+            "Save"
+          ],
+          "focus": "Save"
+        },
+        {
+          "action": {
+            "key": "Tab"
+          },
+          "value": "",
+          "events": [
+            "Save",
+            "Save"
+          ],
+          "focus": "Send"
+        },
+        {
+          "action": {
+            "key": "Enter"
+          },
+          "value": "",
+          "events": [
+            "Save",
+            "Save",
+            "Send"
+          ],
+          "focus": "Send"
+        },
+        {
+          "action": {
+            "key": "Space"
+          },
+          "value": "",
+          "events": [
+            "Save",
+            "Save",
+            "Send",
+            "Send"
+          ],
+          "focus": "Send"
+        }
+      ],
+      "checks": {
+        "value": null,
+        "events": null
+      }
+    },
+    "typing": {
+      "react": [
+        {
+          "action": {
+            "click": "Name"
+          },
+          "value": "",
+          "events": [],
+          "focus": "Name"
+        },
+        {
+          "action": {
+            "key": "a"
+          },
+          "value": "a",
+          "events": [
+            "[a]"
+          ],
+          "focus": "Name"
+        },
+        {
+          "action": {
+            "key": "b"
+          },
+          "value": "ab",
+          "events": [
+            "[a]",
+            "[ab]"
+          ],
+          "focus": "Name"
+        },
+        {
+          "action": {
+            "key": "Backspace"
+          },
+          "value": "a",
+          "events": [
+            "[a]",
+            "[ab]",
+            "[a]"
+          ],
+          "focus": "Name"
+        }
+      ],
+      "checks": {
+        "value": null,
+        "events": null
+      }
+    },
+    "navigation": {
+      "react": [
+        {
+          "action": {
+            "click": "Name"
+          },
+          "value": "",
+          "events": [],
+          "focus": "Name"
+        },
+        {
+          "action": {
+            "key": "a"
+          },
+          "value": "a",
+          "events": [
+            "[a]"
+          ],
+          "focus": "Name"
+        },
+        {
+          "action": {
+            "key": "b"
+          },
+          "value": "ab",
+          "events": [
+            "[a]",
+            "[ab]"
+          ],
+          "focus": "Name"
+        },
+        {
+          "action": {
+            "key": "ArrowLeft"
+          },
+          "value": "ab",
+          "events": [
+            "[a]",
+            "[ab]"
+          ],
+          "focus": "Name"
+        },
+        {
+          "action": {
+            "key": "x"
+          },
+          "value": "axb",
+          "events": [
+            "[a]",
+            "[ab]",
+            "[axb]"
+          ],
+          "focus": "Name"
+        },
+        {
+          "action": {
+            "key": "ArrowRight"
+          },
+          "value": "axb",
+          "events": [
+            "[a]",
+            "[ab]",
+            "[axb]"
+          ],
+          "focus": "Name"
+        },
+        {
+          "action": {
+            "key": "Backspace"
+          },
+          "value": "ax",
+          "events": [
+            "[a]",
+            "[ab]",
+            "[axb]",
+            "[ax]"
+          ],
+          "focus": "Name"
+        }
+      ],
+      "checks": {
+        "value": null,
+        "events": null
+      }
+    },
+    "unicode": {
+      "react": [
+        {
+          "action": {
+            "click": "Name"
+          },
+          "value": "",
+          "events": [],
+          "focus": "Name"
+        },
+        {
+          "action": {
+            "key": "文"
+          },
+          "value": "文",
+          "events": [
+            "[文]"
+          ],
+          "focus": "Name"
+        },
+        {
+          "action": {
+            "key": "あ"
+          },
+          "value": "文あ",
+          "events": [
+            "[文]",
+            "[文あ]"
+          ],
+          "focus": "Name"
+        },
+        {
+          "action": {
+            "key": "한"
+          },
+          "value": "文あ한",
+          "events": [
+            "[文]",
+            "[文あ]",
+            "[文あ한]"
+          ],
+          "focus": "Name"
+        },
+        {
+          "action": {
+            "key": "Backspace"
+          },
+          "value": "文あ",
+          "events": [
+            "[文]",
+            "[文あ]",
+            "[文あ한]",
+            "[文あ]"
+          ],
+          "focus": "Name"
+        }
+      ],
+      "checks": {
+        "value": null,
+        "events": null
+      }
+    },
+    "empty": {
+      "react": [
+        {
+          "action": {
+            "click": "Name"
+          },
+          "value": "",
+          "events": [],
+          "focus": "Name"
+        },
+        {
+          "action": {
+            "key": "Backspace"
+          },
+          "value": "",
+          "events": [],
+          "focus": "Name"
+        },
+        {
+          "action": {
+            "key": "ArrowLeft"
+          },
+          "value": "",
+          "events": [],
+          "focus": "Name"
+        },
+        {
+          "action": {
+            "key": "ArrowRight"
+          },
+          "value": "",
+          "events": [],
+          "focus": "Name"
+        }
+      ],
+      "checks": {
+        "value": null,
+        "events": null
+      }
+    },
+    "undo": {
+      "react": [
+        {
+          "action": {
+            "click": "Name"
+          },
+          "value": "",
+          "events": [],
+          "focus": "Name"
+        },
+        {
+          "action": {
+            "key": "a"
+          },
+          "value": "a",
+          "events": [
+            "[a]"
+          ],
+          "focus": "Name"
+        },
+        {
+          "action": {
+            "key": "Control+z"
+          },
+          "value": "",
+          "events": [
+            "[a]",
+            "[]"
+          ],
+          "focus": "Name"
+        }
+      ],
+      "checks": {
+        "value": null,
+        "events": null
+      }
+    }
+  },
+  "movement": [
+    {
+      "browser": {
+        "dx": 0,
+        "back": false,
+        "events": [
+          "Save"
+        ]
+      },
+      "nativeActivated": true,
+      "matches": true
+    },
+    {
+      "browser": {
+        "dx": 3,
+        "back": false,
+        "events": [
+          "Save"
+        ]
+      },
+      "nativeActivated": true,
+      "matches": true
+    },
+    {
+      "browser": {
+        "dx": 4,
+        "back": false,
+        "events": [
+          "Save"
+        ]
+      },
+      "nativeActivated": true,
+      "matches": true
+    },
+    {
+      "browser": {
+        "dx": 16,
+        "back": false,
+        "events": [
+          "Save"
+        ]
+      },
+      "nativeActivated": true,
+      "matches": true
+    },
+    {
+      "browser": {
+        "dx": 64,
+        "back": false,
+        "events": []
+      },
+      "nativeActivated": false,
+      "matches": true
+    },
+    {
+      "browser": {
+        "dx": 64,
+        "back": true,
+        "events": [
+          "Save"
+        ]
+      },
+      "nativeActivated": true,
+      "matches": true
+    }
+  ]
+}

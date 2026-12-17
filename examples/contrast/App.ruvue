@@ -1,0 +1,28 @@
+<script setup lang="ts">
+import HighContrast from '../../crates/rufluent/themes/HighContrast.ruvue'
+import Button from '../../crates/rufluent/components/Button.ruvue'
+import Input from '../../crates/rufluent/components/Input.ruvue'
+import Select from '../../crates/rufluent/components/Select.ruvue'
+const name = ref("Alex")
+const mode = ref("Auto")
+const lockedName = ref("Alex")
+const lockedMode = ref("Auto")
+</script>
+<template>
+  <Window width="360px" height="328px">
+    <HighContrast>
+      <div class="stack">
+        <Button label="Save"/>
+        <div class="field"><Input ariaLabel="Name" v-model="name"/></div>
+        <div class="field"><Select ariaLabel="Mode" v-model="mode"/></div>
+        <Button label="Save" ariaLabel="Locked" disabled/>
+        <div class="field"><Input ariaLabel="Locked name" v-model="lockedName" disabled/></div>
+        <div class="field"><Select ariaLabel="Locked mode" v-model="lockedMode" disabled/></div>
+      </div>
+    </HighContrast>
+  </Window>
+</template>
+<style scoped>
+.stack { flex-direction: column; align-items: flex-start; padding: 16px; gap: 16px; }
+.field { width: 200px; flex-direction: column; }
+</style>

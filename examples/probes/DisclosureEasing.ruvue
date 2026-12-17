@@ -1,0 +1,16 @@
+<script setup>
+const open = ref(false)
+function toggle() { open.value = !open.value }
+</script>
+<template>
+  <Window width="260px" height="120px" class="stack">
+    <div aria-label="Details" @click="toggle"><Text>Details</Text></div>
+    <div class="panel" :class="{ open: open }"><Text>Content</Text></div>
+    <div aria-label="Next" @click="toggle"><Text>Next</Text></div>
+  </Window>
+</template>
+<style scoped>
+.stack { flex-direction: column; }
+.panel { height: 0px; min-height: 0px; opacity: 0; overflow: hidden; transition: height 200ms cubic-bezier(0.8,0,0.2,1), opacity 200ms cubic-bezier(0.8,0,0.2,1); }
+.open { height: auto; opacity: 1; }
+</style>

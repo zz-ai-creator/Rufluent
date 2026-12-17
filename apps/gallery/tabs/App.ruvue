@@ -1,0 +1,7 @@
+<script setup>
+import Theme from '../../../crates/rufluent/components/Theme.ruvue'
+import Tabs from '../../../examples/tabs/Tabs.ruvue'
+</script>
+<template>
+  <Window title="Tabs" width="420px" height="360px"><Theme><Tabs/></Theme></Window>
+</template>

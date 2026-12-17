@@ -1,0 +1,7313 @@
+{
+  "engine": "quickjs",
+  "cliSha256": "56a9587153ebe29fa693fa7af051a32db257f9b0222b31b1f25fc492b4ee3262",
+  "sources": {
+    "examples/field/App.ruvue": "c6599c09886177d533241f3977a9bc3d4c7f9fdf3646d007862672960710eac8",
+    "examples/field/Entry.ruvue": "6afd5c13241621bb38b33722260e15d33172987e3ad95347808d858b0e86cabc",
+    "examples/field/Fields.ruvue": "8e68a105a4ef9d413f86d5d14afed03c9206b0682c18ec13e763e540a92e1d0d",
+    "examples/field/Horizontal.ruvue": "1044685c0d4db539c77b0ba143c83efcd4d87ba2cf39d32fc0f15bbe05e31470",
+    "tools/field.py": "53f45f4a189d0b386f6333c5428bd770dfbef1efb124b51a5630a3d424b04c58",
+    "tools/preview.py": "77d19d5823b1c66f26911b0f5eb45f061332560c4773998e5d6f829a4b676243",
+    "crates/rufluent/components/Theme.ruvue": "9722f7d9752969c9ee2a418fa242b703df13e8fd1b1ecc86a7dc30f2956e384b",
+    "crates/rufluent/components/FieldSurface.ruvue": "777a67d627dfb0fa4e96da77c597162730f625aba445b43e0be06e73212b8b07",
+    "crates/rufluent/components/forms/Field.ruvue": "9d6f8598d798cdc6c04a15494cbd44288e9a862e22a0dfbf024e1bed31f4d652",
+    "crates/rufluent/components/forms/Label.ruvue": "7ee0985d1bd238bf8b1d2bfb79b5109c1d85e46c63ab49d3527b5ffa8434e848",
+    "tools/reference/field.jsx": "e0cd89850a481333dafdd6da3d41a742b7ab0aae5bf3c9ed64c15c78ca1cff12",
+    "tools/reference/field.cjs": "c79b217dd866d8ce6f8f21c2998592e32a2d95a871f7dc7dbe09b48e12fc7cfd",
+    "tools/reference/stable.cjs": "c8ad7ca241ac44693449bdefa43a9a9eed466e94f1b415799598702ef31a607c",
+    "tools/reference/package-lock.json": "a3e002df9d629a3cf0c1761b0410df6fec4904d21507d502060c96c027c85a1c"
+  },
+  "version": "9.75.0",
+  "browser": "159.0.8154.59",
+  "cases": {
+    "light-1-vertical": {
+      "frames": [
+        "b193d7004180159fe97659675bd0522737baf8f99ba004225dd079f692419295",
+        "b193d7004180159fe97659675bd0522737baf8f99ba004225dd079f692419295",
+        "b193d7004180159fe97659675bd0522737baf8f99ba004225dd079f692419295",
+        "b193d7004180159fe97659675bd0522737baf8f99ba004225dd079f692419295",
+        "b193d7004180159fe97659675bd0522737baf8f99ba004225dd079f692419295"
+      ],
+      "native": "cc7036bb773d1e7fde2ccc669c21b4d2be84996ae54005368b80fb9e93616f0f",
+      "steps": [
+        {
+          "assertStyle": {
+            "label": "Public name",
+            "color": "#616161",
+            "fontSize": 12
+          }
+        },
+        {
+          "clipboard": ""
+        },
+        {
+          "clickAt": [
+            20,
+            26
+          ]
+        },
+        {
+          "type": "A"
+        },
+        {
+          "key": "Control+a"
+        },
+        {
+          "key": "Control+c"
+        },
+        {
+          "assertClipboard": "A"
+        },
+        {
+          "key": "ArrowRight"
+        },
+        {
+          "assertStyle": {
+            "label": "Already taken",
+            "color": "#bc2f32",
+            "fontSize": 12
+          }
+        },
+        {
+          "assertStyle": {
+            "label": "Use letters",
+            "color": "#616161",
+            "fontSize": 12
+          }
+        },
+        {
+          "clipboard": ""
+        },
+        {
+          "clickAt": [
+            20,
+            114
+          ]
+        },
+        {
+          "type": "B"
+        },
+        {
+          "key": "Control+a"
+        },
+        {
+          "key": "Control+c"
+        },
+        {
+          "assertClipboard": "B"
+        },
+        {
+          "key": "ArrowRight"
+        },
+        {
+          "assertStyle": {
+            "label": "Check spelling",
+            "color": "#616161",
+            "fontSize": 12
+          }
+        },
+        {
+          "clipboard": ""
+        },
+        {
+          "clickAt": [
+            20,
+            220
+          ]
+        },
+        {
+          "type": "C"
+        },
+        {
+          "key": "Control+a"
+        },
+        {
+          "key": "Control+c"
+        },
+        {
+          "assertClipboard": "C"
+        },
+        {
+          "key": "ArrowRight"
+        },
+        {
+          "assertStyle": {
+            "label": "Available",
+            "color": "#616161",
+            "fontSize": 12
+          }
+        },
+        {
+          "clipboard": ""
+        },
+        {
+          "clickAt": [
+            20,
+            308
+          ]
+        },
+        {
+          "type": "D"
+        },
+        {
+          "key": "Control+a"
+        },
+        {
+          "key": "Control+c"
+        },
+        {
+          "assertClipboard": "D"
+        },
+        {
+          "key": "ArrowRight"
+        },
+        {
+          "assertStyle": {
+            "label": "Optional",
+            "color": "#616161",
+            "fontSize": 12
+          }
+        },
+        {
+          "clipboard": ""
+        },
+        {
+          "clickAt": [
+            20,
+            396
+          ]
+        },
+        {
+          "type": "E"
+        },
+        {
+          "key": "Control+a"
+        },
+        {
+          "key": "Control+c"
+        },
+        {
+          "assertClipboard": "E"
+        },
+        {
+          "key": "ArrowRight"
+        }
+      ],
+      "edited": "590ba1bb16bf5d7dabbb3e8e96a1ef6db20c3af131df075fc939c2a6028fe05b",
+      "events": [
+        {
+          "args": [
+            "A"
+          ],
+          "key": "",
+          "name": "update:modelValue",
+          "sequence": 1,
+          "site": 2
+        },
+        {
+          "args": [
+            "B"
+          ],
+          "key": "",
+          "name": "update:modelValue",
+          "sequence": 2,
+          "site": 6
+        },
+        {
+          "args": [
+            "C"
+          ],
+          "key": "",
+          "name": "update:modelValue",
+          "sequence": 3,
+          "site": 10
+        },
+        {
+          "args": [
+            "D"
+          ],
+          "key": "",
+          "name": "update:modelValue",
+          "sequence": 4,
+          "site": 14
+        },
+        {
+          "args": [
+            "E"
+          ],
+          "key": "",
+          "name": "update:modelValue",
+          "sequence": 5,
+          "site": 18
+        }
+      ],
+      "rows": [
+        {
+          "reference": {
+            "root": {
+              "x": 16,
+              "y": 16,
+              "width": 208,
+              "height": 76,
+              "color": "rgb(36, 36, 36)",
+              "fontSize": "14px",
+              "lineHeight": "20px",
+              "text": "Name*Public name"
+            },
+            "label": {
+              "x": 16,
+              "y": 16,
+              "width": 46.828125,
+              "height": 24,
+              "color": "rgb(36, 36, 36)",
+              "fontSize": "14px",
+              "lineHeight": "20px",
+              "text": "Name*"
+            },
+            "control": {
+              "x": 16,
+              "y": 42,
+              "width": 208,
+              "height": 32,
+              "color": "rgb(36, 36, 36)",
+              "fontSize": "14px",
+              "lineHeight": "20px",
+              "text": ""
+            },
+            "message": null,
+            "icon": null,
+            "hint": {
+              "x": 16,
+              "y": 76,
+              "width": 208,
+              "height": 16,
+              "color": "rgb(97, 97, 97)",
+              "fontSize": "12px",
+              "lineHeight": "16px",
+              "text": "Public name"
+            }
+          },
+          "boxes": {
+            "root": {
+              "actual": {
+                "height": 76.0,
+                "width": 208.0,
+                "x": 16.0,
+                "y": 16.0
+              },
+              "error": 0.0
+            },
+            "label": {
+              "actual": {
+                "height": 24.0,
+                "width": 47.0,
+                "x": 16.0,
+                "y": 16.0
+              },
+              "error": 0.171875
+            },
+            "control": {
+              "actual": {
+                "height": 32.0,
+                "width": 208.0,
+                "x": 16.0,
+                "y": 42.0
+              },
+              "error": 0.0
+            },
+            "hint": {
+              "actual": {
+                "height": 16.0,
+                "width": 208.0,
+                "x": 16.0,
+                "y": 76.0
+              },
+              "error": 0.0
+            }
+          },
+          "samples": [
+            [
+              [
+                209,
+                209,
+                209
+              ],
+              [
+                209,
+                209,
+                209
+              ]
+            ],
+            [
+              [
+                255,
+                255,
+                255
+              ],
+              [
+                255,
+                255,
+                255
+              ]
+            ],
+            [
+              [
+                97,
+                97,
+                97
+              ],
+              [
+                97,
+                97,
+                97
+              ]
+            ]
+          ],
+          "changedPixels": 251
+        },
+        {
+          "reference": {
+            "root": {
+              "x": 16,
+              "y": 104,
+              "width": 208,
+              "height": 94,
+              "color": "rgb(36, 36, 36)",
+              "fontSize": "14px",
+              "lineHeight": "20px",
+              "text": "AccountAlready takenUse letters"
+            },
+            "label": {
+              "x": 16,
+              "y": 104,
+              "width": 50.765625,
+              "height": 24,
+              "color": "rgb(36, 36, 36)",
+              "fontSize": "14px",
+              "lineHeight": "20px",
+              "text": "Account"
+            },
+            "control": {
+              "x": 16,
+              "y": 130,
+              "width": 208,
+              "height": 32,
+              "color": "rgb(36, 36, 36)",
+              "fontSize": "14px",
+              "lineHeight": "20px",
+              "text": ""
+            },
+            "message": {
+              "x": 16,
+              "y": 164,
+              "width": 208,
+              "height": 16,
+              "color": "rgb(188, 47, 50)",
+              "fontSize": "12px",
+              "lineHeight": "16px",
+              "text": "Already taken"
+            },
+            "icon": {
+              "x": 16,
+              "y": 166,
+              "width": 12,
+              "height": 12,
+              "color": "rgb(188, 47, 50)",
+              "fontSize": "12px",
+              "lineHeight": "0px",
+              "text": ""
+            },
+            "hint": {
+              "x": 16,
+              "y": 182,
+              "width": 208,
+              "height": 16,
+              "color": "rgb(97, 97, 97)",
+              "fontSize": "12px",
+              "lineHeight": "16px",
+              "text": "Use letters"
+            }
+          },
+          "boxes": {
+            "root": {
+              "actual": {
+                "height": 94.0,
+                "width": 208.0,
+                "x": 16.0,
+                "y": 104.0
+              },
+              "error": 0.0
+            },
+            "label": {
+              "actual": {
+                "height": 24.0,
+                "width": 51.0,
+                "x": 16.0,
+                "y": 104.0
+              },
+              "error": 0.234375
+            },
+            "control": {
+              "actual": {
+                "height": 32.0,
+                "width": 208.0,
+                "x": 16.0,
+                "y": 130.0
+              },
+              "error": 0.0
+            },
+            "hint": {
+              "actual": {
+                "height": 16.0,
+                "width": 208.0,
+                "x": 16.0,
+                "y": 182.0
+              },
+              "error": 0.0
+            },
+            "message": {
+              "actual": {
+                "height": 16.0,
+                "width": 208.0,
+                "x": 16.0,
+                "y": 164.0
+              },
+              "error": 0.0
+            },
+            "icon": {
+              "actual": {
+                "height": 12.0,
+                "width": 12.0,
+                "x": 16.0,
+                "y": 166.0
+              },
+              "error": 0.0
+            }
+          },
+          "samples": [
+            [
+              [
+                209,
+                52,
+                56
+              ],
+              [
+                209,
+                52,
+                56
+              ]
+            ],
+            [
+              [
+                255,
+                255,
+                255
+              ],
+              [
+                255,
+                255,
+                255
+              ]
+            ],
+            [
+              [
+                209,
+                52,
+                56
+              ],
+              [
+                209,
+                52,
+                56
+              ]
+            ]
+          ],
+          "changedPixels": 327
+        },
+        {
+          "reference": {
+            "root": {
+              "x": 16,
+              "y": 210,
+              "width": 208,
+              "height": 76,
+              "color": "rgb(36, 36, 36)",
+              "fontSize": "14px",
+              "lineHeight": "20px",
+              "text": "AliasCheck spelling"
+            },
+            "label": {
+              "x": 16,
+              "y": 210,
+              "width": 28.875,
+              "height": 24,
+              "color": "rgb(36, 36, 36)",
+              "fontSize": "14px",
+              "lineHeight": "20px",
+              "text": "Alias"
+            },
+            "control": {
+              "x": 16,
+              "y": 236,
+              "width": 208,
+              "height": 32,
+              "color": "rgb(36, 36, 36)",
+              "fontSize": "14px",
+              "lineHeight": "20px",
+              "text": ""
+            },
+            "message": {
+              "x": 16,
+              "y": 270,
+              "width": 208,
+              "height": 16,
+              "color": "rgb(97, 97, 97)",
+              "fontSize": "12px",
+              "lineHeight": "16px",
+              "text": "Check spelling"
+            },
+            "icon": {
+              "x": 16,
+              "y": 272,
+              "width": 12,
+              "height": 12,
+              "color": "rgb(196, 53, 1)",
+              "fontSize": "12px",
+              "lineHeight": "0px",
+              "text": ""
+            },
+            "hint": null
+          },
+          "boxes": {
+            "root": {
+              "actual": {
+                "height": 76.0,
+                "width": 208.0,
+                "x": 16.0,
+                "y": 210.0
+              },
+              "error": 0.0
+            },
+            "label": {
+              "actual": {
+                "height": 24.0,
+                "width": 29.0,
+                "x": 16.0,
+                "y": 210.0
+              },
+              "error": 0.125
+            },
+            "control": {
+              "actual": {
+                "height": 32.0,
+                "width": 208.0,
+                "x": 16.0,
+                "y": 236.0
+              },
+              "error": 0.0
+            },
+            "message": {
+              "actual": {
+                "height": 16.0,
+                "width": 208.0,
+                "x": 16.0,
+                "y": 270.0
+              },
+              "error": 0.0
+            },
+            "icon": {
+              "actual": {
+                "height": 12.0,
+                "width": 12.0,
+                "x": 16.0,
+                "y": 272.0
+              },
+              "error": 0.0
+            }
+          },
+          "samples": [
+            [
+              [
+                209,
+                209,
+                209
+              ],
+              [
+                209,
+                209,
+                209
+              ]
+            ],
+            [
+              [
+                255,
+                255,
+                255
+              ],
+              [
+                255,
+                255,
+                255
+              ]
+            ],
+            [
+              [
+                97,
+                97,
+                97
+              ],
+              [
+                97,
+                97,
+                97
+              ]
+            ]
+          ],
+          "changedPixels": 340
+        },
+        {
+          "reference": {
+            "root": {
+              "x": 16,
+              "y": 298,
+              "width": 208,
+              "height": 76,
+              "color": "rgb(36, 36, 36)",
+              "fontSize": "14px",
+              "lineHeight": "20px",
+              "text": "DomainAvailable"
+            },
+            "label": {
+              "x": 16,
+              "y": 298,
+              "width": 48.515625,
+              "height": 24,
+              "color": "rgb(36, 36, 36)",
+              "fontSize": "14px",
+              "lineHeight": "20px",
+              "text": "Domain"
+            },
+            "control": {
+              "x": 16,
+              "y": 324,
+              "width": 208,
+              "height": 32,
+              "color": "rgb(36, 36, 36)",
+              "fontSize": "14px",
+              "lineHeight": "20px",
+              "text": ""
+            },
+            "message": {
+              "x": 16,
+              "y": 358,
+              "width": 208,
+              "height": 16,
+              "color": "rgb(97, 97, 97)",
+              "fontSize": "12px",
+              "lineHeight": "16px",
+              "text": "Available"
+            },
+            "icon": {
+              "x": 16,
+              "y": 360,
+              "width": 12,
+              "height": 12,
+              "color": "rgb(14, 112, 14)",
+              "fontSize": "12px",
+              "lineHeight": "0px",
+              "text": ""
+            },
+            "hint": null
+          },
+          "boxes": {
+            "root": {
+              "actual": {
+                "height": 76.0,
+                "width": 208.0,
+                "x": 16.0,
+                "y": 298.0
+              },
+              "error": 0.0
+            },
+            "label": {
+              "actual": {
+                "height": 24.0,
+                "width": 49.0,
+                "x": 16.0,
+                "y": 298.0
+              },
+              "error": 0.484375
+            },
+            "control": {
+              "actual": {
+                "height": 32.0,
+                "width": 208.0,
+                "x": 16.0,
+                "y": 324.0
+              },
+              "error": 0.0
+            },
+            "message": {
+              "actual": {
+                "height": 16.0,
+                "width": 208.0,
+                "x": 16.0,
+                "y": 358.0
+              },
+              "error": 0.0
+            },
+            "icon": {
+              "actual": {
+                "height": 12.0,
+                "width": 12.0,
+                "x": 16.0,
+                "y": 360.0
+              },
+              "error": 0.0
+            }
+          },
+          "samples": [
+            [
+              [
+                209,
+                209,
+                209
+              ],
+              [
+                209,
+                209,
+                209
+              ]
+            ],
+            [
+              [
+                255,
+                255,
+                255
+              ],
+              [
+                255,
+                255,
+                255
+              ]
+            ],
+            [
+              [
+                97,
+                97,
+                97
+              ],
+              [
+                97,
+                97,
+                97
+              ]
+            ]
+          ],
+          "changedPixels": 258
+        },
+        {
+          "reference": {
+            "root": {
+              "x": 16,
+              "y": 386,
+              "width": 208,
+              "height": 76,
+              "color": "rgb(36, 36, 36)",
+              "fontSize": "14px",
+              "lineHeight": "20px",
+              "text": "NoteOptional"
+            },
+            "label": {
+              "x": 16,
+              "y": 386,
+              "width": 30.75,
+              "height": 24,
+              "color": "rgb(36, 36, 36)",
+              "fontSize": "14px",
+              "lineHeight": "20px",
+              "text": "Note"
+            },
+            "control": {
+              "x": 16,
+              "y": 412,
+              "width": 208,
+              "height": 32,
+              "color": "rgb(36, 36, 36)",
+              "fontSize": "14px",
+              "lineHeight": "20px",
+              "text": ""
+            },
+            "message": {
+              "x": 16,
+              "y": 446,
+              "width": 208,
+              "height": 16,
+              "color": "rgb(97, 97, 97)",
+              "fontSize": "12px",
+              "lineHeight": "16px",
+              "text": "Optional"
+            },
+            "icon": null,
+            "hint": null
+          },
+          "boxes": {
+            "root": {
+              "actual": {
+                "height": 76.0,
+                "width": 208.0,
+                "x": 16.0,
+                "y": 386.0
+              },
+              "error": 0.0
+            },
+            "label": {
+              "actual": {
+                "height": 24.0,
+                "width": 31.0,
+                "x": 16.0,
+                "y": 386.0
+              },
+              "error": 0.25
+            },
+            "control": {
+              "actual": {
+                "height": 32.0,
+                "width": 208.0,
+                "x": 16.0,
+                "y": 412.0
+              },
+              "error": 0.0
+            },
+            "message": {
+              "actual": {
+                "height": 16.0,
+                "width": 208.0,
+                "x": 16.0,
+                "y": 446.0
+              },
+              "error": 0.0
+            }
+          },
+          "samples": [
+            [
+              [
+                209,
+                209,
+                209
+              ],
+              [
+                209,
+                209,
+                209
+              ]
+            ],
+            [
+              [
+                255,
+                255,
+                255
+              ],
+              [
+                255,
+                255,
+                255
+              ]
+            ],
+            [
+              [
+                97,
+                97,
+                97
+              ],
+              [
+                97,
+                97,
+                97
+              ]
+            ]
+          ],
+          "changedPixels": 220
+        }
+      ]
+    },
+    "light-2-vertical": {
+      "frames": [
+        "bf29548cc5dcbf8487ab29867ed6197272af1e7dc235c3ff3352450679257c2f",
+        "bf29548cc5dcbf8487ab29867ed6197272af1e7dc235c3ff3352450679257c2f",
+        "bf29548cc5dcbf8487ab29867ed6197272af1e7dc235c3ff3352450679257c2f",
+        "bf29548cc5dcbf8487ab29867ed6197272af1e7dc235c3ff3352450679257c2f",
+        "bf29548cc5dcbf8487ab29867ed6197272af1e7dc235c3ff3352450679257c2f"
+      ],
+      "native": "b6f202ab04dd926e77bd7b7276e54bbd2c51072476bbc22600d3ce89e009ece8",
+      "steps": [
+        {
+          "assertStyle": {
+            "label": "Public name",
+            "color": "#616161",
+            "fontSize": 12
+          }
+        },
+        {
+          "clipboard": ""
+        },
+        {
+          "clickAt": [
+            20,
+            26
+          ]
+        },
+        {
+          "type": "A"
+        },
+        {
+          "key": "Control+a"
+        },
+        {
+          "key": "Control+c"
+        },
+        {
+          "assertClipboard": "A"
+        },
+        {
+          "key": "ArrowRight"
+        },
+        {
+          "assertStyle": {
+            "label": "Already taken",
+            "color": "#bc2f32",
+            "fontSize": 12
+          }
+        },
+        {
+          "assertStyle": {
+            "label": "Use letters",
+            "color": "#616161",
+            "fontSize": 12
+          }
+        },
+        {
+          "clipboard": ""
+        },
+        {
+          "clickAt": [
+            20,
+            114
+          ]
+        },
+        {
+          "type": "B"
+        },
+        {
+          "key": "Control+a"
+        },
+        {
+          "key": "Control+c"
+        },
+        {
+          "assertClipboard": "B"
+        },
+        {
+          "key": "ArrowRight"
+        },
+        {
+          "assertStyle": {
+            "label": "Check spelling",
+            "color": "#616161",
+            "fontSize": 12
+          }
+        },
+        {
+          "clipboard": ""
+        },
+        {
+          "clickAt": [
+            20,
+            220
+          ]
+        },
+        {
+          "type": "C"
+        },
+        {
+          "key": "Control+a"
+        },
+        {
+          "key": "Control+c"
+        },
+        {
+          "assertClipboard": "C"
+        },
+        {
+          "key": "ArrowRight"
+        },
+        {
+          "assertStyle": {
+            "label": "Available",
+            "color": "#616161",
+            "fontSize": 12
+          }
+        },
+        {
+          "clipboard": ""
+        },
+        {
+          "clickAt": [
+            20,
+            308
+          ]
+        },
+        {
+          "type": "D"
+        },
+        {
+          "key": "Control+a"
+        },
+        {
+          "key": "Control+c"
+        },
+        {
+          "assertClipboard": "D"
+        },
+        {
+          "key": "ArrowRight"
+        },
+        {
+          "assertStyle": {
+            "label": "Optional",
+            "color": "#616161",
+            "fontSize": 12
+          }
+        },
+        {
+          "clipboard": ""
+        },
+        {
+          "clickAt": [
+            20,
+            396
+          ]
+        },
+        {
+          "type": "E"
+        },
+        {
+          "key": "Control+a"
+        },
+        {
+          "key": "Control+c"
+        },
+        {
+          "assertClipboard": "E"
+        },
+        {
+          "key": "ArrowRight"
+        }
+      ],
+      "edited": "11cd07ffe1c86b4d678c1f509ed2a97aa66c2564a6f637ad8006822cd340852b",
+      "events": [
+        {
+          "args": [
+            "A"
+          ],
+          "key": "",
+          "name": "update:modelValue",
+          "sequence": 1,
+          "site": 2
+        },
+        {
+          "args": [
+            "B"
+          ],
+          "key": "",
+          "name": "update:modelValue",
+          "sequence": 2,
+          "site": 6
+        },
+        {
+          "args": [
+            "C"
+          ],
+          "key": "",
+          "name": "update:modelValue",
+          "sequence": 3,
+          "site": 10
+        },
+        {
+          "args": [
+            "D"
+          ],
+          "key": "",
+          "name": "update:modelValue",
+          "sequence": 4,
+          "site": 14
+        },
+        {
+          "args": [
+            "E"
+          ],
+          "key": "",
+          "name": "update:modelValue",
+          "sequence": 5,
+          "site": 18
+        }
+      ],
+      "rows": [
+        {
+          "reference": {
+            "root": {
+              "x": 16,
+              "y": 16,
+              "width": 208,
+              "height": 76,
+              "color": "rgb(36, 36, 36)",
+              "fontSize": "14px",
+              "lineHeight": "20px",
+              "text": "Name*Public name"
+            },
+            "label": {
+              "x": 16,
+              "y": 16,
+              "width": 46.828125,
+              "height": 24,
+              "color": "rgb(36, 36, 36)",
+              "fontSize": "14px",
+              "lineHeight": "20px",
+              "text": "Name*"
+            },
+            "control": {
+              "x": 16,
+              "y": 42,
+              "width": 208,
+              "height": 32,
+              "color": "rgb(36, 36, 36)",
+              "fontSize": "14px",
+              "lineHeight": "20px",
+              "text": ""
+            },
+            "message": null,
+            "icon": null,
+            "hint": {
+              "x": 16,
+              "y": 76,
+              "width": 208,
+              "height": 16,
+              "color": "rgb(97, 97, 97)",
+              "fontSize": "12px",
+              "lineHeight": "16px",
+              "text": "Public name"
+            }
+          },
+          "boxes": {
+            "root": {
+              "actual": {
+                "height": 76.0,
+                "width": 208.0,
+                "x": 16.0,
+                "y": 16.0
+              },
+              "error": 0.0
+            },
+            "label": {
+              "actual": {
+                "height": 24.0,
+                "width": 47.0,
+                "x": 16.0,
+                "y": 16.0
+              },
+              "error": 0.171875
+            },
+            "control": {
+              "actual": {
+                "height": 32.0,
+                "width": 208.0,
+                "x": 16.0,
+                "y": 42.0
+              },
+              "error": 0.0
+            },
+            "hint": {
+              "actual": {
+                "height": 16.0,
+                "width": 208.0,
+                "x": 16.0,
+                "y": 76.0
+              },
+              "error": 0.0
+            }
+          },
+          "samples": [
+            [
+              [
+                209,
+                209,
+                209
+              ],
+              [
+                209,
+                209,
+                209
+              ]
+            ],
+            [
+              [
+                255,
+                255,
+                255
+              ],
+              [
+                255,
+                255,
+                255
+              ]
+            ],
+            [
+              [
+                97,
+                97,
+                97
+              ],
+              [
+                97,
+                97,
+                97
+              ]
+            ]
+          ],
+          "changedPixels": 632
+        },
+        {
+          "reference": {
+            "root": {
+              "x": 16,
+              "y": 104,
+              "width": 208,
+              "height": 94,
+              "color": "rgb(36, 36, 36)",
+              "fontSize": "14px",
+              "lineHeight": "20px",
+              "text": "AccountAlready takenUse letters"
+            },
+            "label": {
+              "x": 16,
+              "y": 104,
+              "width": 50.765625,
+              "height": 24,
+              "color": "rgb(36, 36, 36)",
+              "fontSize": "14px",
+              "lineHeight": "20px",
+              "text": "Account"
+            },
+            "control": {
+              "x": 16,
+              "y": 130,
+              "width": 208,
+              "height": 32,
+              "color": "rgb(36, 36, 36)",
+              "fontSize": "14px",
+              "lineHeight": "20px",
+              "text": ""
+            },
+            "message": {
+              "x": 16,
+              "y": 164,
+              "width": 208,
+              "height": 16,
+              "color": "rgb(188, 47, 50)",
+              "fontSize": "12px",
+              "lineHeight": "16px",
+              "text": "Already taken"
+            },
+            "icon": {
+              "x": 16,
+              "y": 166,
+              "width": 12,
+              "height": 12,
+              "color": "rgb(188, 47, 50)",
+              "fontSize": "12px",
+              "lineHeight": "0px",
+              "text": ""
+            },
+            "hint": {
+              "x": 16,
+              "y": 182,
+              "width": 208,
+              "height": 16,
+              "color": "rgb(97, 97, 97)",
+              "fontSize": "12px",
+              "lineHeight": "16px",
+              "text": "Use letters"
+            }
+          },
+          "boxes": {
+            "root": {
+              "actual": {
+                "height": 94.0,
+                "width": 208.0,
+                "x": 16.0,
+                "y": 104.0
+              },
+              "error": 0.0
+            },
+            "label": {
+              "actual": {
+                "height": 24.0,
+                "width": 51.0,
+                "x": 16.0,
+                "y": 104.0
+              },
+              "error": 0.234375
+            },
+            "control": {
+              "actual": {
+                "height": 32.0,
+                "width": 208.0,
+                "x": 16.0,
+                "y": 130.0
+              },
+              "error": 0.0
+            },
+            "hint": {
+              "actual": {
+                "height": 16.0,
+                "width": 208.0,
+                "x": 16.0,
+                "y": 182.0
+              },
+              "error": 0.0
+            },
+            "message": {
+              "actual": {
+                "height": 16.0,
+                "width": 208.0,
+                "x": 16.0,
+                "y": 164.0
+              },
+              "error": 0.0
+            },
+            "icon": {
+              "actual": {
+                "height": 12.0,
+                "width": 12.0,
+                "x": 16.0,
+                "y": 166.0
+              },
+              "error": 0.0
+            }
+          },
+          "samples": [
+            [
+              [
+                209,
+                52,
+                56
+              ],
+              [
+                209,
+                52,
+                56
+              ]
+            ],
+            [
+              [
+                255,
+                255,
+                255
+              ],
+              [
+                255,
+                255,
+                255
+              ]
+            ],
+            [
+              [
+                209,
+                52,
+                56
+              ],
+              [
+                209,
+                52,
+                56
+              ]
+            ]
+          ],
+          "changedPixels": 854
+        },
+        {
+          "reference": {
+            "root": {
+              "x": 16,
+              "y": 210,
+              "width": 208,
+              "height": 76,
+              "color": "rgb(36, 36, 36)",
+              "fontSize": "14px",
+              "lineHeight": "20px",
+              "text": "AliasCheck spelling"
+            },
+            "label": {
+              "x": 16,
+              "y": 210,
+              "width": 28.875,
+              "height": 24,
+              "color": "rgb(36, 36, 36)",
+              "fontSize": "14px",
+              "lineHeight": "20px",
+              "text": "Alias"
+            },
+            "control": {
+              "x": 16,
+              "y": 236,
+              "width": 208,
+              "height": 32,
+              "color": "rgb(36, 36, 36)",
+              "fontSize": "14px",
+              "lineHeight": "20px",
+              "text": ""
+            },
+            "message": {
+              "x": 16,
+              "y": 270,
+              "width": 208,
+              "height": 16,
+              "color": "rgb(97, 97, 97)",
+              "fontSize": "12px",
+              "lineHeight": "16px",
+              "text": "Check spelling"
+            },
+            "icon": {
+              "x": 16,
+              "y": 272,
+              "width": 12,
+              "height": 12,
+              "color": "rgb(196, 53, 1)",
+              "fontSize": "12px",
+              "lineHeight": "0px",
+              "text": ""
+            },
+            "hint": null
+          },
+          "boxes": {
+            "root": {
+              "actual": {
+                "height": 76.0,
+                "width": 208.0,
+                "x": 16.0,
+                "y": 210.0
+              },
+              "error": 0.0
+            },
+            "label": {
+              "actual": {
+                "height": 24.0,
+                "width": 29.0,
+                "x": 16.0,
+                "y": 210.0
+              },
+              "error": 0.125
+            },
+            "control": {
+              "actual": {
+                "height": 32.0,
+                "width": 208.0,
+                "x": 16.0,
+                "y": 236.0
+              },
+              "error": 0.0
+            },
+            "message": {
+              "actual": {
+                "height": 16.0,
+                "width": 208.0,
+                "x": 16.0,
+                "y": 270.0
+              },
+              "error": 0.0
+            },
+            "icon": {
+              "actual": {
+                "height": 12.0,
+                "width": 12.0,
+                "x": 16.0,
+                "y": 272.0
+              },
+              "error": 0.0
+            }
+          },
+          "samples": [
+            [
+              [
+                209,
+                209,
+                209
+              ],
+              [
+                209,
+                209,
+                209
+              ]
+            ],
+            [
+              [
+                255,
+                255,
+                255
+              ],
+              [
+                255,
+                255,
+                255
+              ]
+            ],
+            [
+              [
+                97,
+                97,
+                97
+              ],
+              [
+                97,
+                97,
+                97
+              ]
+            ]
+          ],
+          "changedPixels": 798
+        },
+        {
+          "reference": {
+            "root": {
+              "x": 16,
+              "y": 298,
+              "width": 208,
+              "height": 76,
+              "color": "rgb(36, 36, 36)",
+              "fontSize": "14px",
+              "lineHeight": "20px",
+              "text": "DomainAvailable"
+            },
+            "label": {
+              "x": 16,
+              "y": 298,
+              "width": 48.515625,
+              "height": 24,
+              "color": "rgb(36, 36, 36)",
+              "fontSize": "14px",
+              "lineHeight": "20px",
+              "text": "Domain"
+            },
+            "control": {
+              "x": 16,
+              "y": 324,
+              "width": 208,
+              "height": 32,
+              "color": "rgb(36, 36, 36)",
+              "fontSize": "14px",
+              "lineHeight": "20px",
+              "text": ""
+            },
+            "message": {
+              "x": 16,
+              "y": 358,
+              "width": 208,
+              "height": 16,
+              "color": "rgb(97, 97, 97)",
+              "fontSize": "12px",
+              "lineHeight": "16px",
+              "text": "Available"
+            },
+            "icon": {
+              "x": 16,
+              "y": 360,
+              "width": 12,
+              "height": 12,
+              "color": "rgb(14, 112, 14)",
+              "fontSize": "12px",
+              "lineHeight": "0px",
+              "text": ""
+            },
+            "hint": null
+          },
+          "boxes": {
+            "root": {
+              "actual": {
+                "height": 76.0,
+                "width": 208.0,
+                "x": 16.0,
+                "y": 298.0
+              },
+              "error": 0.0
+            },
+            "label": {
+              "actual": {
+                "height": 24.0,
+                "width": 49.0,
+                "x": 16.0,
+                "y": 298.0
+              },
+              "error": 0.484375
+            },
+            "control": {
+              "actual": {
+                "height": 32.0,
+                "width": 208.0,
+                "x": 16.0,
+                "y": 324.0
+              },
+              "error": 0.0
+            },
+            "message": {
+              "actual": {
+                "height": 16.0,
+                "width": 208.0,
+                "x": 16.0,
+                "y": 358.0
+              },
+              "error": 0.0
+            },
+            "icon": {
+              "actual": {
+                "height": 12.0,
+                "width": 12.0,
+                "x": 16.0,
+                "y": 360.0
+              },
+              "error": 0.0
+            }
+          },
+          "samples": [
+            [
+              [
+                209,
+                209,
+                209
+              ],
+              [
+                209,
+                209,
+                209
+              ]
+            ],
+            [
+              [
+                255,
+                255,
+                255
+              ],
+              [
+                255,
+                255,
+                255
+              ]
+            ],
+            [
+              [
+                97,
+                97,
+                97
+              ],
+              [
+                97,
+                97,
+                97
+              ]
+            ]
+          ],
+          "changedPixels": 563
+        },
+        {
+          "reference": {
+            "root": {
+              "x": 16,
+              "y": 386,
+              "width": 208,
+              "height": 76,
+              "color": "rgb(36, 36, 36)",
+              "fontSize": "14px",
+              "lineHeight": "20px",
+              "text": "NoteOptional"
+            },
+            "label": {
+              "x": 16,
+              "y": 386,
+              "width": 30.75,
+              "height": 24,
+              "color": "rgb(36, 36, 36)",
+              "fontSize": "14px",
+              "lineHeight": "20px",
+              "text": "Note"
+            },
+            "control": {
+              "x": 16,
+              "y": 412,
+              "width": 208,
+              "height": 32,
+              "color": "rgb(36, 36, 36)",
+              "fontSize": "14px",
+              "lineHeight": "20px",
+              "text": ""
+            },
+            "message": {
+              "x": 16,
+              "y": 446,
+              "width": 208,
+              "height": 16,
+              "color": "rgb(97, 97, 97)",
+              "fontSize": "12px",
+              "lineHeight": "16px",
+              "text": "Optional"
+            },
+            "icon": null,
+            "hint": null
+          },
+          "boxes": {
+            "root": {
+              "actual": {
+                "height": 76.0,
+                "width": 208.0,
+                "x": 16.0,
+                "y": 386.0
+              },
+              "error": 0.0
+            },
+            "label": {
+              "actual": {
+                "height": 24.0,
+                "width": 31.0,
+                "x": 16.0,
+                "y": 386.0
+              },
+              "error": 0.25
+            },
+            "control": {
+              "actual": {
+                "height": 32.0,
+                "width": 208.0,
+                "x": 16.0,
+                "y": 412.0
+              },
+              "error": 0.0
+            },
+            "message": {
+              "actual": {
+                "height": 16.0,
+                "width": 208.0,
+                "x": 16.0,
+                "y": 446.0
+              },
+              "error": 0.0
+            }
+          },
+          "samples": [
+            [
+              [
+                209,
+                209,
+                209
+              ],
+              [
+                209,
+                209,
+                209
+              ]
+            ],
+            [
+              [
+                255,
+                255,
+                255
+              ],
+              [
+                255,
+                255,
+                255
+              ]
+            ],
+            [
+              [
+                97,
+                97,
+                97
+              ],
+              [
+                97,
+                97,
+                97
+              ]
+            ]
+          ],
+          "changedPixels": 475
+        }
+      ]
+    },
+    "dark-1-vertical": {
+      "frames": [
+        "97a3ac788b914ae01b73131c388b1bf0a5d59bcde1f64c9a68dd8ca9dc5d6271",
+        "97a3ac788b914ae01b73131c388b1bf0a5d59bcde1f64c9a68dd8ca9dc5d6271",
+        "97a3ac788b914ae01b73131c388b1bf0a5d59bcde1f64c9a68dd8ca9dc5d6271",
+        "97a3ac788b914ae01b73131c388b1bf0a5d59bcde1f64c9a68dd8ca9dc5d6271",
+        "97a3ac788b914ae01b73131c388b1bf0a5d59bcde1f64c9a68dd8ca9dc5d6271"
+      ],
+      "native": "9877dcf200185ddcf7c062611f1884c589131d8de2e790ccc76a4ac6bc6c9634",
+      "steps": [
+        {
+          "assertStyle": {
+            "label": "Public name",
+            "color": "#adadad",
+            "fontSize": 12
+          }
+        },
+        {
+          "clipboard": ""
+        },
+        {
+          "clickAt": [
+            20,
+            26
+          ]
+        },
+        {
+          "type": "A"
+        },
+        {
+          "key": "Control+a"
+        },
+        {
+          "key": "Control+c"
+        },
+        {
+          "assertClipboard": "A"
+        },
+        {
+          "key": "ArrowRight"
+        },
+        {
+          "assertStyle": {
+            "label": "Already taken",
+            "color": "#e37d80",
+            "fontSize": 12
+          }
+        },
+        {
+          "assertStyle": {
+            "label": "Use letters",
+            "color": "#adadad",
+            "fontSize": 12
+          }
+        },
+        {
+          "clipboard": ""
+        },
+        {
+          "clickAt": [
+            20,
+            114
+          ]
+        },
+        {
+          "type": "B"
+        },
+        {
+          "key": "Control+a"
+        },
+        {
+          "key": "Control+c"
+        },
+        {
+          "assertClipboard": "B"
+        },
+        {
+          "key": "ArrowRight"
+        },
+        {
+          "assertStyle": {
+            "label": "Check spelling",
+            "color": "#adadad",
+            "fontSize": 12
+          }
+        },
+        {
+          "clipboard": ""
+        },
+        {
+          "clickAt": [
+            20,
+            220
+          ]
+        },
+        {
+          "type": "C"
+        },
+        {
+          "key": "Control+a"
+        },
+        {
+          "key": "Control+c"
+        },
+        {
+          "assertClipboard": "C"
+        },
+        {
+          "key": "ArrowRight"
+        },
+        {
+          "assertStyle": {
+            "label": "Available",
+            "color": "#adadad",
+            "fontSize": 12
+          }
+        },
+        {
+          "clipboard": ""
+        },
+        {
+          "clickAt": [
+            20,
+            308
+          ]
+        },
+        {
+          "type": "D"
+        },
+        {
+          "key": "Control+a"
+        },
+        {
+          "key": "Control+c"
+        },
+        {
+          "assertClipboard": "D"
+        },
+        {
+          "key": "ArrowRight"
+        },
+        {
+          "assertStyle": {
+            "label": "Optional",
+            "color": "#adadad",
+            "fontSize": 12
+          }
+        },
+        {
+          "clipboard": ""
+        },
+        {
+          "clickAt": [
+            20,
+            396
+          ]
+        },
+        {
+          "type": "E"
+        },
+        {
+          "key": "Control+a"
+        },
+        {
+          "key": "Control+c"
+        },
+        {
+          "assertClipboard": "E"
+        },
+        {
+          "key": "ArrowRight"
+        }
+      ],
+      "edited": "d927d25cc597a88bd20cc9b66496bd4e009a5c3ca2b636d4437d270437e8dc53",
+      "events": [
+        {
+          "args": [
+            "A"
+          ],
+          "key": "",
+          "name": "update:modelValue",
+          "sequence": 1,
+          "site": 2
+        },
+        {
+          "args": [
+            "B"
+          ],
+          "key": "",
+          "name": "update:modelValue",
+          "sequence": 2,
+          "site": 6
+        },
+        {
+          "args": [
+            "C"
+          ],
+          "key": "",
+          "name": "update:modelValue",
+          "sequence": 3,
+          "site": 10
+        },
+        {
+          "args": [
+            "D"
+          ],
+          "key": "",
+          "name": "update:modelValue",
+          "sequence": 4,
+          "site": 14
+        },
+        {
+          "args": [
+            "E"
+          ],
+          "key": "",
+          "name": "update:modelValue",
+          "sequence": 5,
+          "site": 18
+        }
+      ],
+      "rows": [
+        {
+          "reference": {
+            "root": {
+              "x": 16,
+              "y": 16,
+              "width": 208,
+              "height": 76,
+              "color": "rgb(255, 255, 255)",
+              "fontSize": "14px",
+              "lineHeight": "20px",
+              "text": "Name*Public name"
+            },
+            "label": {
+              "x": 16,
+              "y": 16,
+              "width": 46.828125,
+              "height": 24,
+              "color": "rgb(255, 255, 255)",
+              "fontSize": "14px",
+              "lineHeight": "20px",
+              "text": "Name*"
+            },
+            "control": {
+              "x": 16,
+              "y": 42,
+              "width": 208,
+              "height": 32,
+              "color": "rgb(255, 255, 255)",
+              "fontSize": "14px",
+              "lineHeight": "20px",
+              "text": ""
+            },
+            "message": null,
+            "icon": null,
+            "hint": {
+              "x": 16,
+              "y": 76,
+              "width": 208,
+              "height": 16,
+              "color": "rgb(173, 173, 173)",
+              "fontSize": "12px",
+              "lineHeight": "16px",
+              "text": "Public name"
+            }
+          },
+          "boxes": {
+            "root": {
+              "actual": {
+                "height": 76.0,
+                "width": 208.0,
+                "x": 16.0,
+                "y": 16.0
+              },
+              "error": 0.0
+            },
+            "label": {
+              "actual": {
+                "height": 24.0,
+                "width": 47.0,
+                "x": 16.0,
+                "y": 16.0
+              },
+              "error": 0.171875
+            },
+            "control": {
+              "actual": {
+                "height": 32.0,
+                "width": 208.0,
+                "x": 16.0,
+                "y": 42.0
+              },
+              "error": 0.0
+            },
+            "hint": {
+              "actual": {
+                "height": 16.0,
+                "width": 208.0,
+                "x": 16.0,
+                "y": 76.0
+              },
+              "error": 0.0
+            }
+          },
+          "samples": [
+            [
+              [
+                102,
+                102,
+                102
+              ],
+              [
+                102,
+                102,
+                102
+              ]
+            ],
+            [
+              [
+                41,
+                41,
+                41
+              ],
+              [
+                41,
+                41,
+                41
+              ]
+            ],
+            [
+              [
+                173,
+                173,
+                173
+              ],
+              [
+                173,
+                173,
+                173
+              ]
+            ]
+          ],
+          "changedPixels": 278
+        },
+        {
+          "reference": {
+            "root": {
+              "x": 16,
+              "y": 104,
+              "width": 208,
+              "height": 94,
+              "color": "rgb(255, 255, 255)",
+              "fontSize": "14px",
+              "lineHeight": "20px",
+              "text": "AccountAlready takenUse letters"
+            },
+            "label": {
+              "x": 16,
+              "y": 104,
+              "width": 50.765625,
+              "height": 24,
+              "color": "rgb(255, 255, 255)",
+              "fontSize": "14px",
+              "lineHeight": "20px",
+              "text": "Account"
+            },
+            "control": {
+              "x": 16,
+              "y": 130,
+              "width": 208,
+              "height": 32,
+              "color": "rgb(255, 255, 255)",
+              "fontSize": "14px",
+              "lineHeight": "20px",
+              "text": ""
+            },
+            "message": {
+              "x": 16,
+              "y": 164,
+              "width": 208,
+              "height": 16,
+              "color": "rgb(227, 125, 128)",
+              "fontSize": "12px",
+              "lineHeight": "16px",
+              "text": "Already taken"
+            },
+            "icon": {
+              "x": 16,
+              "y": 166,
+              "width": 12,
+              "height": 12,
+              "color": "rgb(227, 125, 128)",
+              "fontSize": "12px",
+              "lineHeight": "0px",
+              "text": ""
+            },
+            "hint": {
+              "x": 16,
+              "y": 182,
+              "width": 208,
+              "height": 16,
+              "color": "rgb(173, 173, 173)",
+              "fontSize": "12px",
+              "lineHeight": "16px",
+              "text": "Use letters"
+            }
+          },
+          "boxes": {
+            "root": {
+              "actual": {
+                "height": 94.0,
+                "width": 208.0,
+                "x": 16.0,
+                "y": 104.0
+              },
+              "error": 0.0
+            },
+            "label": {
+              "actual": {
+                "height": 24.0,
+                "width": 51.0,
+                "x": 16.0,
+                "y": 104.0
+              },
+              "error": 0.234375
+            },
+            "control": {
+              "actual": {
+                "height": 32.0,
+                "width": 208.0,
+                "x": 16.0,
+                "y": 130.0
+              },
+              "error": 0.0
+            },
+            "hint": {
+              "actual": {
+                "height": 16.0,
+                "width": 208.0,
+                "x": 16.0,
+                "y": 182.0
+              },
+              "error": 0.0
+            },
+            "message": {
+              "actual": {
+                "height": 16.0,
+                "width": 208.0,
+                "x": 16.0,
+                "y": 164.0
+              },
+              "error": 0.0
+            },
+            "icon": {
+              "actual": {
+                "height": 12.0,
+                "width": 12.0,
+                "x": 16.0,
+                "y": 166.0
+              },
+              "error": 0.0
+            }
+          },
+          "samples": [
+            [
+              [
+                227,
+                125,
+                128
+              ],
+              [
+                227,
+                125,
+                128
+              ]
+            ],
+            [
+              [
+                41,
+                41,
+                41
+              ],
+              [
+                41,
+                41,
+                41
+              ]
+            ],
+            [
+              [
+                227,
+                125,
+                128
+              ],
+              [
+                227,
+                125,
+                128
+              ]
+            ]
+          ],
+          "changedPixels": 582
+        },
+        {
+          "reference": {
+            "root": {
+              "x": 16,
+              "y": 210,
+              "width": 208,
+              "height": 76,
+              "color": "rgb(255, 255, 255)",
+              "fontSize": "14px",
+              "lineHeight": "20px",
+              "text": "AliasCheck spelling"
+            },
+            "label": {
+              "x": 16,
+              "y": 210,
+              "width": 28.875,
+              "height": 24,
+              "color": "rgb(255, 255, 255)",
+              "fontSize": "14px",
+              "lineHeight": "20px",
+              "text": "Alias"
+            },
+            "control": {
+              "x": 16,
+              "y": 236,
+              "width": 208,
+              "height": 32,
+              "color": "rgb(255, 255, 255)",
+              "fontSize": "14px",
+              "lineHeight": "20px",
+              "text": ""
+            },
+            "message": {
+              "x": 16,
+              "y": 270,
+              "width": 208,
+              "height": 16,
+              "color": "rgb(173, 173, 173)",
+              "fontSize": "12px",
+              "lineHeight": "16px",
+              "text": "Check spelling"
+            },
+            "icon": {
+              "x": 16,
+              "y": 272,
+              "width": 12,
+              "height": 12,
+              "color": "rgb(233, 131, 94)",
+              "fontSize": "12px",
+              "lineHeight": "0px",
+              "text": ""
+            },
+            "hint": null
+          },
+          "boxes": {
+            "root": {
+              "actual": {
+                "height": 76.0,
+                "width": 208.0,
+                "x": 16.0,
+                "y": 210.0
+              },
+              "error": 0.0
+            },
+            "label": {
+              "actual": {
+                "height": 24.0,
+                "width": 29.0,
+                "x": 16.0,
+                "y": 210.0
+              },
+              "error": 0.125
+            },
+            "control": {
+              "actual": {
+                "height": 32.0,
+                "width": 208.0,
+                "x": 16.0,
+                "y": 236.0
+              },
+              "error": 0.0
+            },
+            "message": {
+              "actual": {
+                "height": 16.0,
+                "width": 208.0,
+                "x": 16.0,
+                "y": 270.0
+              },
+              "error": 0.0
+            },
+            "icon": {
+              "actual": {
+                "height": 12.0,
+                "width": 12.0,
+                "x": 16.0,
+                "y": 272.0
+              },
+              "error": 0.0
+            }
+          },
+          "samples": [
+            [
+              [
+                102,
+                102,
+                102
+              ],
+              [
+                102,
+                102,
+                102
+              ]
+            ],
+            [
+              [
+                41,
+                41,
+                41
+              ],
+              [
+                41,
+                41,
+                41
+              ]
+            ],
+            [
+              [
+                173,
+                173,
+                173
+              ],
+              [
+                173,
+                173,
+                173
+              ]
+            ]
+          ],
+          "changedPixels": 354
+        },
+        {
+          "reference": {
+            "root": {
+              "x": 16,
+              "y": 298,
+              "width": 208,
+              "height": 76,
+              "color": "rgb(255, 255, 255)",
+              "fontSize": "14px",
+              "lineHeight": "20px",
+              "text": "DomainAvailable"
+            },
+            "label": {
+              "x": 16,
+              "y": 298,
+              "width": 48.515625,
+              "height": 24,
+              "color": "rgb(255, 255, 255)",
+              "fontSize": "14px",
+              "lineHeight": "20px",
+              "text": "Domain"
+            },
+            "control": {
+              "x": 16,
+              "y": 324,
+              "width": 208,
+              "height": 32,
+              "color": "rgb(255, 255, 255)",
+              "fontSize": "14px",
+              "lineHeight": "20px",
+              "text": ""
+            },
+            "message": {
+              "x": 16,
+              "y": 358,
+              "width": 208,
+              "height": 16,
+              "color": "rgb(173, 173, 173)",
+              "fontSize": "12px",
+              "lineHeight": "16px",
+              "text": "Available"
+            },
+            "icon": {
+              "x": 16,
+              "y": 360,
+              "width": 12,
+              "height": 12,
+              "color": "rgb(84, 176, 84)",
+              "fontSize": "12px",
+              "lineHeight": "0px",
+              "text": ""
+            },
+            "hint": null
+          },
+          "boxes": {
+            "root": {
+              "actual": {
+                "height": 76.0,
+                "width": 208.0,
+                "x": 16.0,
+                "y": 298.0
+              },
+              "error": 0.0
+            },
+            "label": {
+              "actual": {
+                "height": 24.0,
+                "width": 49.0,
+                "x": 16.0,
+                "y": 298.0
+              },
+              "error": 0.484375
+            },
+            "control": {
+              "actual": {
+                "height": 32.0,
+                "width": 208.0,
+                "x": 16.0,
+                "y": 324.0
+              },
+              "error": 0.0
+            },
+            "message": {
+              "actual": {
+                "height": 16.0,
+                "width": 208.0,
+                "x": 16.0,
+                "y": 358.0
+              },
+              "error": 0.0
+            },
+            "icon": {
+              "actual": {
+                "height": 12.0,
+                "width": 12.0,
+                "x": 16.0,
+                "y": 360.0
+              },
+              "error": 0.0
+            }
+          },
+          "samples": [
+            [
+              [
+                102,
+                102,
+                102
+              ],
+              [
+                102,
+                102,
+                102
+              ]
+            ],
+            [
+              [
+                41,
+                41,
+                41
+              ],
+              [
+                41,
+                41,
+                41
+              ]
+            ],
+            [
+              [
+                173,
+                173,
+                173
+              ],
+              [
+                173,
+                173,
+                173
+              ]
+            ]
+          ],
+          "changedPixels": 258
+        },
+        {
+          "reference": {
+            "root": {
+              "x": 16,
+              "y": 386,
+              "width": 208,
+              "height": 76,
+              "color": "rgb(255, 255, 255)",
+              "fontSize": "14px",
+              "lineHeight": "20px",
+              "text": "NoteOptional"
+            },
+            "label": {
+              "x": 16,
+              "y": 386,
+              "width": 30.75,
+              "height": 24,
+              "color": "rgb(255, 255, 255)",
+              "fontSize": "14px",
+              "lineHeight": "20px",
+              "text": "Note"
+            },
+            "control": {
+              "x": 16,
+              "y": 412,
+              "width": 208,
+              "height": 32,
+              "color": "rgb(255, 255, 255)",
+              "fontSize": "14px",
+              "lineHeight": "20px",
+              "text": ""
+            },
+            "message": {
+              "x": 16,
+              "y": 446,
+              "width": 208,
+              "height": 16,
+              "color": "rgb(173, 173, 173)",
+              "fontSize": "12px",
+              "lineHeight": "16px",
+              "text": "Optional"
+            },
+            "icon": null,
+            "hint": null
+          },
+          "boxes": {
+            "root": {
+              "actual": {
+                "height": 76.0,
+                "width": 208.0,
+                "x": 16.0,
+                "y": 386.0
+              },
+              "error": 0.0
+            },
+            "label": {
+              "actual": {
+                "height": 24.0,
+                "width": 31.0,
+                "x": 16.0,
+                "y": 386.0
+              },
+              "error": 0.25
+            },
+            "control": {
+              "actual": {
+                "height": 32.0,
+                "width": 208.0,
+                "x": 16.0,
+                "y": 412.0
+              },
+              "error": 0.0
+            },
+            "message": {
+              "actual": {
+                "height": 16.0,
+                "width": 208.0,
+                "x": 16.0,
+                "y": 446.0
+              },
+              "error": 0.0
+            }
+          },
+          "samples": [
+            [
+              [
+                102,
+                102,
+                102
+              ],
+              [
+                102,
+                102,
+                102
+              ]
+            ],
+            [
+              [
+                41,
+                41,
+                41
+              ],
+              [
+                41,
+                41,
+                41
+              ]
+            ],
+            [
+              [
+                173,
+                173,
+                173
+              ],
+              [
+                173,
+                173,
+                173
+              ]
+            ]
+          ],
+          "changedPixels": 203
+        }
+      ]
+    },
+    "dark-2-vertical": {
+      "frames": [
+        "fcbe895cb664b519ed44a040b60b65566f5c7a4172e8512669804a984fac388d",
+        "fcbe895cb664b519ed44a040b60b65566f5c7a4172e8512669804a984fac388d",
+        "fcbe895cb664b519ed44a040b60b65566f5c7a4172e8512669804a984fac388d",
+        "fcbe895cb664b519ed44a040b60b65566f5c7a4172e8512669804a984fac388d",
+        "fcbe895cb664b519ed44a040b60b65566f5c7a4172e8512669804a984fac388d"
+      ],
+      "native": "0a684d6f2cb18b8e5c5324c62d3a0e4faf51c7c64a36874e2236879c299bc1e5",
+      "steps": [
+        {
+          "assertStyle": {
+            "label": "Public name",
+            "color": "#adadad",
+            "fontSize": 12
+          }
+        },
+        {
+          "clipboard": ""
+        },
+        {
+          "clickAt": [
+            20,
+            26
+          ]
+        },
+        {
+          "type": "A"
+        },
+        {
+          "key": "Control+a"
+        },
+        {
+          "key": "Control+c"
+        },
+        {
+          "assertClipboard": "A"
+        },
+        {
+          "key": "ArrowRight"
+        },
+        {
+          "assertStyle": {
+            "label": "Already taken",
+            "color": "#e37d80",
+            "fontSize": 12
+          }
+        },
+        {
+          "assertStyle": {
+            "label": "Use letters",
+            "color": "#adadad",
+            "fontSize": 12
+          }
+        },
+        {
+          "clipboard": ""
+        },
+        {
+          "clickAt": [
+            20,
+            114
+          ]
+        },
+        {
+          "type": "B"
+        },
+        {
+          "key": "Control+a"
+        },
+        {
+          "key": "Control+c"
+        },
+        {
+          "assertClipboard": "B"
+        },
+        {
+          "key": "ArrowRight"
+        },
+        {
+          "assertStyle": {
+            "label": "Check spelling",
+            "color": "#adadad",
+            "fontSize": 12
+          }
+        },
+        {
+          "clipboard": ""
+        },
+        {
+          "clickAt": [
+            20,
+            220
+          ]
+        },
+        {
+          "type": "C"
+        },
+        {
+          "key": "Control+a"
+        },
+        {
+          "key": "Control+c"
+        },
+        {
+          "assertClipboard": "C"
+        },
+        {
+          "key": "ArrowRight"
+        },
+        {
+          "assertStyle": {
+            "label": "Available",
+            "color": "#adadad",
+            "fontSize": 12
+          }
+        },
+        {
+          "clipboard": ""
+        },
+        {
+          "clickAt": [
+            20,
+            308
+          ]
+        },
+        {
+          "type": "D"
+        },
+        {
+          "key": "Control+a"
+        },
+        {
+          "key": "Control+c"
+        },
+        {
+          "assertClipboard": "D"
+        },
+        {
+          "key": "ArrowRight"
+        },
+        {
+          "assertStyle": {
+            "label": "Optional",
+            "color": "#adadad",
+            "fontSize": 12
+          }
+        },
+        {
+          "clipboard": ""
+        },
+        {
+          "clickAt": [
+            20,
+            396
+          ]
+        },
+        {
+          "type": "E"
+        },
+        {
+          "key": "Control+a"
+        },
+        {
+          "key": "Control+c"
+        },
+        {
+          "assertClipboard": "E"
+        },
+        {
+          "key": "ArrowRight"
+        }
+      ],
+      "edited": "b3bd37efeef9b5c0ce37d8f62345d48d37a26b0364eb4e9c576e1915d1e3f0af",
+      "events": [
+        {
+          "args": [
+            "A"
+          ],
+          "key": "",
+          "name": "update:modelValue",
+          "sequence": 1,
+          "site": 2
+        },
+        {
+          "args": [
+            "B"
+          ],
+          "key": "",
+          "name": "update:modelValue",
+          "sequence": 2,
+          "site": 6
+        },
+        {
+          "args": [
+            "C"
+          ],
+          "key": "",
+          "name": "update:modelValue",
+          "sequence": 3,
+          "site": 10
+        },
+        {
+          "args": [
+            "D"
+          ],
+          "key": "",
+          "name": "update:modelValue",
+          "sequence": 4,
+          "site": 14
+        },
+        {
+          "args": [
+            "E"
+          ],
+          "key": "",
+          "name": "update:modelValue",
+          "sequence": 5,
+          "site": 18
+        }
+      ],
+      "rows": [
+        {
+          "reference": {
+            "root": {
+              "x": 16,
+              "y": 16,
+              "width": 208,
+              "height": 76,
+              "color": "rgb(255, 255, 255)",
+              "fontSize": "14px",
+              "lineHeight": "20px",
+              "text": "Name*Public name"
+            },
+            "label": {
+              "x": 16,
+              "y": 16,
+              "width": 46.828125,
+              "height": 24,
+              "color": "rgb(255, 255, 255)",
+              "fontSize": "14px",
+              "lineHeight": "20px",
+              "text": "Name*"
+            },
+            "control": {
+              "x": 16,
+              "y": 42,
+              "width": 208,
+              "height": 32,
+              "color": "rgb(255, 255, 255)",
+              "fontSize": "14px",
+              "lineHeight": "20px",
+              "text": ""
+            },
+            "message": null,
+            "icon": null,
+            "hint": {
+              "x": 16,
+              "y": 76,
+              "width": 208,
+              "height": 16,
+              "color": "rgb(173, 173, 173)",
+              "fontSize": "12px",
+              "lineHeight": "16px",
+              "text": "Public name"
+            }
+          },
+          "boxes": {
+            "root": {
+              "actual": {
+                "height": 76.0,
+                "width": 208.0,
+                "x": 16.0,
+                "y": 16.0
+              },
+              "error": 0.0
+            },
+            "label": {
+              "actual": {
+                "height": 24.0,
+                "width": 47.0,
+                "x": 16.0,
+                "y": 16.0
+              },
+              "error": 0.171875
+            },
+            "control": {
+              "actual": {
+                "height": 32.0,
+                "width": 208.0,
+                "x": 16.0,
+                "y": 42.0
+              },
+              "error": 0.0
+            },
+            "hint": {
+              "actual": {
+                "height": 16.0,
+                "width": 208.0,
+                "x": 16.0,
+                "y": 76.0
+              },
+              "error": 0.0
+            }
+          },
+          "samples": [
+            [
+              [
+                102,
+                102,
+                102
+              ],
+              [
+                102,
+                102,
+                102
+              ]
+            ],
+            [
+              [
+                41,
+                41,
+                41
+              ],
+              [
+                41,
+                41,
+                41
+              ]
+            ],
+            [
+              [
+                173,
+                173,
+                173
+              ],
+              [
+                173,
+                173,
+                173
+              ]
+            ]
+          ],
+          "changedPixels": 676
+        },
+        {
+          "reference": {
+            "root": {
+              "x": 16,
+              "y": 104,
+              "width": 208,
+              "height": 94,
+              "color": "rgb(255, 255, 255)",
+              "fontSize": "14px",
+              "lineHeight": "20px",
+              "text": "AccountAlready takenUse letters"
+            },
+            "label": {
+              "x": 16,
+              "y": 104,
+              "width": 50.765625,
+              "height": 24,
+              "color": "rgb(255, 255, 255)",
+              "fontSize": "14px",
+              "lineHeight": "20px",
+              "text": "Account"
+            },
+            "control": {
+              "x": 16,
+              "y": 130,
+              "width": 208,
+              "height": 32,
+              "color": "rgb(255, 255, 255)",
+              "fontSize": "14px",
+              "lineHeight": "20px",
+              "text": ""
+            },
+            "message": {
+              "x": 16,
+              "y": 164,
+              "width": 208,
+              "height": 16,
+              "color": "rgb(227, 125, 128)",
+              "fontSize": "12px",
+              "lineHeight": "16px",
+              "text": "Already taken"
+            },
+            "icon": {
+              "x": 16,
+              "y": 166,
+              "width": 12,
+              "height": 12,
+              "color": "rgb(227, 125, 128)",
+              "fontSize": "12px",
+              "lineHeight": "0px",
+              "text": ""
+            },
+            "hint": {
+              "x": 16,
+              "y": 182,
+              "width": 208,
+              "height": 16,
+              "color": "rgb(173, 173, 173)",
+              "fontSize": "12px",
+              "lineHeight": "16px",
+              "text": "Use letters"
+            }
+          },
+          "boxes": {
+            "root": {
+              "actual": {
+                "height": 94.0,
+                "width": 208.0,
+                "x": 16.0,
+                "y": 104.0
+              },
+              "error": 0.0
+            },
+            "label": {
+              "actual": {
+                "height": 24.0,
+                "width": 51.0,
+                "x": 16.0,
+                "y": 104.0
+              },
+              "error": 0.234375
+            },
+            "control": {
+              "actual": {
+                "height": 32.0,
+                "width": 208.0,
+                "x": 16.0,
+                "y": 130.0
+              },
+              "error": 0.0
+            },
+            "hint": {
+              "actual": {
+                "height": 16.0,
+                "width": 208.0,
+                "x": 16.0,
+                "y": 182.0
+              },
+              "error": 0.0
+            },
+            "message": {
+              "actual": {
+                "height": 16.0,
+                "width": 208.0,
+                "x": 16.0,
+                "y": 164.0
+              },
+              "error": 0.0
+            },
+            "icon": {
+              "actual": {
+                "height": 12.0,
+                "width": 12.0,
+                "x": 16.0,
+                "y": 166.0
+              },
+              "error": 0.0
+            }
+          },
+          "samples": [
+            [
+              [
+                227,
+                125,
+                128
+              ],
+              [
+                227,
+                125,
+                128
+              ]
+            ],
+            [
+              [
+                41,
+                41,
+                41
+              ],
+              [
+                41,
+                41,
+                41
+              ]
+            ],
+            [
+              [
+                227,
+                125,
+                128
+              ],
+              [
+                227,
+                125,
+                128
+              ]
+            ]
+          ],
+          "changedPixels": 1464
+        },
+        {
+          "reference": {
+            "root": {
+              "x": 16,
+              "y": 210,
+              "width": 208,
+              "height": 76,
+              "color": "rgb(255, 255, 255)",
+              "fontSize": "14px",
+              "lineHeight": "20px",
+              "text": "AliasCheck spelling"
+            },
+            "label": {
+              "x": 16,
+              "y": 210,
+              "width": 28.875,
+              "height": 24,
+              "color": "rgb(255, 255, 255)",
+              "fontSize": "14px",
+              "lineHeight": "20px",
+              "text": "Alias"
+            },
+            "control": {
+              "x": 16,
+              "y": 236,
+              "width": 208,
+              "height": 32,
+              "color": "rgb(255, 255, 255)",
+              "fontSize": "14px",
+              "lineHeight": "20px",
+              "text": ""
+            },
+            "message": {
+              "x": 16,
+              "y": 270,
+              "width": 208,
+              "height": 16,
+              "color": "rgb(173, 173, 173)",
+              "fontSize": "12px",
+              "lineHeight": "16px",
+              "text": "Check spelling"
+            },
+            "icon": {
+              "x": 16,
+              "y": 272,
+              "width": 12,
+              "height": 12,
+              "color": "rgb(233, 131, 94)",
+              "fontSize": "12px",
+              "lineHeight": "0px",
+              "text": ""
+            },
+            "hint": null
+          },
+          "boxes": {
+            "root": {
+              "actual": {
+                "height": 76.0,
+                "width": 208.0,
+                "x": 16.0,
+                "y": 210.0
+              },
+              "error": 0.0
+            },
+            "label": {
+              "actual": {
+                "height": 24.0,
+                "width": 29.0,
+                "x": 16.0,
+                "y": 210.0
+              },
+              "error": 0.125
+            },
+            "control": {
+              "actual": {
+                "height": 32.0,
+                "width": 208.0,
+                "x": 16.0,
+                "y": 236.0
+              },
+              "error": 0.0
+            },
+            "message": {
+              "actual": {
+                "height": 16.0,
+                "width": 208.0,
+                "x": 16.0,
+                "y": 270.0
+              },
+              "error": 0.0
+            },
+            "icon": {
+              "actual": {
+                "height": 12.0,
+                "width": 12.0,
+                "x": 16.0,
+                "y": 272.0
+              },
+              "error": 0.0
+            }
+          },
+          "samples": [
+            [
+              [
+                102,
+                102,
+                102
+              ],
+              [
+                102,
+                102,
+                102
+              ]
+            ],
+            [
+              [
+                41,
+                41,
+                41
+              ],
+              [
+                41,
+                41,
+                41
+              ]
+            ],
+            [
+              [
+                173,
+                173,
+                173
+              ],
+              [
+                173,
+                173,
+                173
+              ]
+            ]
+          ],
+          "changedPixels": 810
+        },
+        {
+          "reference": {
+            "root": {
+              "x": 16,
+              "y": 298,
+              "width": 208,
+              "height": 76,
+              "color": "rgb(255, 255, 255)",
+              "fontSize": "14px",
+              "lineHeight": "20px",
+              "text": "DomainAvailable"
+            },
+            "label": {
+              "x": 16,
+              "y": 298,
+              "width": 48.515625,
+              "height": 24,
+              "color": "rgb(255, 255, 255)",
+              "fontSize": "14px",
+              "lineHeight": "20px",
+              "text": "Domain"
+            },
+            "control": {
+              "x": 16,
+              "y": 324,
+              "width": 208,
+              "height": 32,
+              "color": "rgb(255, 255, 255)",
+              "fontSize": "14px",
+              "lineHeight": "20px",
+              "text": ""
+            },
+            "message": {
+              "x": 16,
+              "y": 358,
+              "width": 208,
+              "height": 16,
+              "color": "rgb(173, 173, 173)",
+              "fontSize": "12px",
+              "lineHeight": "16px",
+              "text": "Available"
+            },
+            "icon": {
+              "x": 16,
+              "y": 360,
+              "width": 12,
+              "height": 12,
+              "color": "rgb(84, 176, 84)",
+              "fontSize": "12px",
+              "lineHeight": "0px",
+              "text": ""
+            },
+            "hint": null
+          },
+          "boxes": {
+            "root": {
+              "actual": {
+                "height": 76.0,
+                "width": 208.0,
+                "x": 16.0,
+                "y": 298.0
+              },
+              "error": 0.0
+            },
+            "label": {
+              "actual": {
+                "height": 24.0,
+                "width": 49.0,
+                "x": 16.0,
+                "y": 298.0
+              },
+              "error": 0.484375
+            },
+            "control": {
+              "actual": {
+                "height": 32.0,
+                "width": 208.0,
+                "x": 16.0,
+                "y": 324.0
+              },
+              "error": 0.0
+            },
+            "message": {
+              "actual": {
+                "height": 16.0,
+                "width": 208.0,
+                "x": 16.0,
+                "y": 358.0
+              },
+              "error": 0.0
+            },
+            "icon": {
+              "actual": {
+                "height": 12.0,
+                "width": 12.0,
+                "x": 16.0,
+                "y": 360.0
+              },
+              "error": 0.0
+            }
+          },
+          "samples": [
+            [
+              [
+                102,
+                102,
+                102
+              ],
+              [
+                102,
+                102,
+                102
+              ]
+            ],
+            [
+              [
+                41,
+                41,
+                41
+              ],
+              [
+                41,
+                41,
+                41
+              ]
+            ],
+            [
+              [
+                173,
+                173,
+                173
+              ],
+              [
+                173,
+                173,
+                173
+              ]
+            ]
+          ],
+          "changedPixels": 600
+        },
+        {
+          "reference": {
+            "root": {
+              "x": 16,
+              "y": 386,
+              "width": 208,
+              "height": 76,
+              "color": "rgb(255, 255, 255)",
+              "fontSize": "14px",
+              "lineHeight": "20px",
+              "text": "NoteOptional"
+            },
+            "label": {
+              "x": 16,
+              "y": 386,
+              "width": 30.75,
+              "height": 24,
+              "color": "rgb(255, 255, 255)",
+              "fontSize": "14px",
+              "lineHeight": "20px",
+              "text": "Note"
+            },
+            "control": {
+              "x": 16,
+              "y": 412,
+              "width": 208,
+              "height": 32,
+              "color": "rgb(255, 255, 255)",
+              "fontSize": "14px",
+              "lineHeight": "20px",
+              "text": ""
+            },
+            "message": {
+              "x": 16,
+              "y": 446,
+              "width": 208,
+              "height": 16,
+              "color": "rgb(173, 173, 173)",
+              "fontSize": "12px",
+              "lineHeight": "16px",
+              "text": "Optional"
+            },
+            "icon": null,
+            "hint": null
+          },
+          "boxes": {
+            "root": {
+              "actual": {
+                "height": 76.0,
+                "width": 208.0,
+                "x": 16.0,
+                "y": 386.0
+              },
+              "error": 0.0
+            },
+            "label": {
+              "actual": {
+                "height": 24.0,
+                "width": 31.0,
+                "x": 16.0,
+                "y": 386.0
+              },
+              "error": 0.25
+            },
+            "control": {
+              "actual": {
+                "height": 32.0,
+                "width": 208.0,
+                "x": 16.0,
+                "y": 412.0
+              },
+              "error": 0.0
+            },
+            "message": {
+              "actual": {
+                "height": 16.0,
+                "width": 208.0,
+                "x": 16.0,
+                "y": 446.0
+              },
+              "error": 0.0
+            }
+          },
+          "samples": [
+            [
+              [
+                102,
+                102,
+                102
+              ],
+              [
+                102,
+                102,
+                102
+              ]
+            ],
+            [
+              [
+                41,
+                41,
+                41
+              ],
+              [
+                41,
+                41,
+                41
+              ]
+            ],
+            [
+              [
+                173,
+                173,
+                173
+              ],
+              [
+                173,
+                173,
+                173
+              ]
+            ]
+          ],
+          "changedPixels": 497
+        }
+      ]
+    },
+    "light-1-horizontal": {
+      "frames": [
+        "a47533894024c0717c7bba95f5752046eeca94acdaa8f0776cfe5d569d81e63e",
+        "a47533894024c0717c7bba95f5752046eeca94acdaa8f0776cfe5d569d81e63e",
+        "a47533894024c0717c7bba95f5752046eeca94acdaa8f0776cfe5d569d81e63e",
+        "a47533894024c0717c7bba95f5752046eeca94acdaa8f0776cfe5d569d81e63e",
+        "a47533894024c0717c7bba95f5752046eeca94acdaa8f0776cfe5d569d81e63e"
+      ],
+      "native": "8817b1a11171fbed03ff83b1ed7af5ad587cf7244c435f6882993f06144d1893",
+      "steps": [
+        {
+          "assertStyle": {
+            "label": "Public name",
+            "color": "#616161",
+            "fontSize": 12
+          }
+        },
+        {
+          "clipboard": ""
+        },
+        {
+          "clickAt": [
+            20,
+            26
+          ]
+        },
+        {
+          "type": "A"
+        },
+        {
+          "key": "Control+a"
+        },
+        {
+          "key": "Control+c"
+        },
+        {
+          "assertClipboard": "A"
+        },
+        {
+          "key": "ArrowRight"
+        },
+        {
+          "assertStyle": {
+            "label": "Already taken",
+            "color": "#bc2f32",
+            "fontSize": 12
+          }
+        },
+        {
+          "assertStyle": {
+            "label": "Use letters",
+            "color": "#616161",
+            "fontSize": 12
+          }
+        },
+        {
+          "clipboard": ""
+        },
+        {
+          "clickAt": [
+            20,
+            88
+          ]
+        },
+        {
+          "type": "B"
+        },
+        {
+          "key": "Control+a"
+        },
+        {
+          "key": "Control+c"
+        },
+        {
+          "assertClipboard": "B"
+        },
+        {
+          "key": "ArrowRight"
+        },
+        {
+          "assertStyle": {
+            "label": "Check spelling",
+            "color": "#616161",
+            "fontSize": 12
+          }
+        },
+        {
+          "clipboard": ""
+        },
+        {
+          "clickAt": [
+            20,
+            168
+          ]
+        },
+        {
+          "type": "C"
+        },
+        {
+          "key": "Control+a"
+        },
+        {
+          "key": "Control+c"
+        },
+        {
+          "assertClipboard": "C"
+        },
+        {
+          "key": "ArrowRight"
+        },
+        {
+          "assertStyle": {
+            "label": "Available",
+            "color": "#616161",
+            "fontSize": 12
+          }
+        },
+        {
+          "clipboard": ""
+        },
+        {
+          "clickAt": [
+            20,
+            230
+          ]
+        },
+        {
+          "type": "D"
+        },
+        {
+          "key": "Control+a"
+        },
+        {
+          "key": "Control+c"
+        },
+        {
+          "assertClipboard": "D"
+        },
+        {
+          "key": "ArrowRight"
+        },
+        {
+          "assertStyle": {
+            "label": "Optional",
+            "color": "#616161",
+            "fontSize": 12
+          }
+        },
+        {
+          "clipboard": ""
+        },
+        {
+          "clickAt": [
+            20,
+            292
+          ]
+        },
+        {
+          "type": "E"
+        },
+        {
+          "key": "Control+a"
+        },
+        {
+          "key": "Control+c"
+        },
+        {
+          "assertClipboard": "E"
+        },
+        {
+          "key": "ArrowRight"
+        }
+      ],
+      "edited": "4f7acd26d7f80fe9c0acfd10ca49e60aee49136c882e6dd3bbf8a14aca59e48e",
+      "events": [
+        {
+          "args": [
+            "A"
+          ],
+          "key": "",
+          "name": "update:modelValue",
+          "sequence": 1,
+          "site": 2
+        },
+        {
+          "args": [
+            "B"
+          ],
+          "key": "",
+          "name": "update:modelValue",
+          "sequence": 2,
+          "site": 6
+        },
+        {
+          "args": [
+            "C"
+          ],
+          "key": "",
+          "name": "update:modelValue",
+          "sequence": 3,
+          "site": 10
+        },
+        {
+          "args": [
+            "D"
+          ],
+          "key": "",
+          "name": "update:modelValue",
+          "sequence": 4,
+          "site": 14
+        },
+        {
+          "args": [
+            "E"
+          ],
+          "key": "",
+          "name": "update:modelValue",
+          "sequence": 5,
+          "site": 18
+        }
+      ],
+      "rows": [
+        {
+          "reference": {
+            "root": {
+              "x": 16,
+              "y": 16,
+              "width": 328,
+              "height": 50,
+              "color": "rgb(36, 36, 36)",
+              "fontSize": "14px",
+              "lineHeight": "20px",
+              "text": "Name*Public name"
+            },
+            "label": {
+              "x": 16,
+              "y": 16,
+              "width": 46.828125,
+              "height": 32,
+              "color": "rgb(36, 36, 36)",
+              "fontSize": "14px",
+              "lineHeight": "20px",
+              "text": "Name*"
+            },
+            "control": {
+              "x": 124.234375,
+              "y": 16,
+              "width": 219.765625,
+              "height": 32,
+              "color": "rgb(36, 36, 36)",
+              "fontSize": "14px",
+              "lineHeight": "20px",
+              "text": ""
+            },
+            "message": null,
+            "icon": null,
+            "hint": {
+              "x": 124.234375,
+              "y": 50,
+              "width": 219.765625,
+              "height": 16,
+              "color": "rgb(97, 97, 97)",
+              "fontSize": "12px",
+              "lineHeight": "16px",
+              "text": "Public name"
+            }
+          },
+          "boxes": {
+            "root": {
+              "actual": {
+                "height": 50.0,
+                "width": 328.0,
+                "x": 16.0,
+                "y": 16.0
+              },
+              "error": 0.0
+            },
+            "label": {
+              "actual": {
+                "height": 32.0,
+                "width": 47.0,
+                "x": 16.0,
+                "y": 16.0
+              },
+              "error": 0.171875
+            },
+            "control": {
+              "actual": {
+                "height": 32.0,
+                "width": 220.0,
+                "x": 124.0,
+                "y": 16.0
+              },
+              "error": 0.234375
+            },
+            "hint": {
+              "actual": {
+                "height": 16.0,
+                "width": 220.0,
+                "x": 124.0,
+                "y": 50.0
+              },
+              "error": 0.234375
+            }
+          },
+          "samples": [
+            [
+              [
+                209,
+                209,
+                209
+              ],
+              [
+                209,
+                209,
+                209
+              ]
+            ],
+            [
+              [
+                255,
+                255,
+                255
+              ],
+              [
+                255,
+                255,
+                255
+              ]
+            ],
+            [
+              [
+                97,
+                97,
+                97
+              ],
+              [
+                97,
+                97,
+                97
+              ]
+            ]
+          ],
+          "changedPixels": 336
+        },
+        {
+          "reference": {
+            "root": {
+              "x": 16,
+              "y": 78,
+              "width": 328,
+              "height": 68,
+              "color": "rgb(36, 36, 36)",
+              "fontSize": "14px",
+              "lineHeight": "20px",
+              "text": "AccountAlready takenUse letters"
+            },
+            "label": {
+              "x": 16,
+              "y": 78,
+              "width": 50.765625,
+              "height": 32,
+              "color": "rgb(36, 36, 36)",
+              "fontSize": "14px",
+              "lineHeight": "20px",
+              "text": "Account"
+            },
+            "control": {
+              "x": 124.234375,
+              "y": 78,
+              "width": 219.765625,
+              "height": 32,
+              "color": "rgb(36, 36, 36)",
+              "fontSize": "14px",
+              "lineHeight": "20px",
+              "text": ""
+            },
+            "message": {
+              "x": 124.234375,
+              "y": 112,
+              "width": 219.765625,
+              "height": 16,
+              "color": "rgb(188, 47, 50)",
+              "fontSize": "12px",
+              "lineHeight": "16px",
+              "text": "Already taken"
+            },
+            "icon": {
+              "x": 124.234375,
+              "y": 114,
+              "width": 12,
+              "height": 12,
+              "color": "rgb(188, 47, 50)",
+              "fontSize": "12px",
+              "lineHeight": "0px",
+              "text": ""
+            },
+            "hint": {
+              "x": 124.234375,
+              "y": 130,
+              "width": 219.765625,
+              "height": 16,
+              "color": "rgb(97, 97, 97)",
+              "fontSize": "12px",
+              "lineHeight": "16px",
+              "text": "Use letters"
+            }
+          },
+          "boxes": {
+            "root": {
+              "actual": {
+                "height": 68.0,
+                "width": 328.0,
+                "x": 16.0,
+                "y": 78.0
+              },
+              "error": 0.0
+            },
+            "label": {
+              "actual": {
+                "height": 32.0,
+                "width": 51.0,
+                "x": 16.0,
+                "y": 78.0
+              },
+              "error": 0.234375
+            },
+            "control": {
+              "actual": {
+                "height": 32.0,
+                "width": 220.0,
+                "x": 124.0,
+                "y": 78.0
+              },
+              "error": 0.234375
+            },
+            "hint": {
+              "actual": {
+                "height": 16.0,
+                "width": 220.0,
+                "x": 124.0,
+                "y": 130.0
+              },
+              "error": 0.234375
+            },
+            "message": {
+              "actual": {
+                "height": 16.0,
+                "width": 220.0,
+                "x": 124.0,
+                "y": 112.0
+              },
+              "error": 0.234375
+            },
+            "icon": {
+              "actual": {
+                "height": 12.0,
+                "width": 12.0,
+                "x": 124.0,
+                "y": 114.0
+              },
+              "error": 0.234375
+            }
+          },
+          "samples": [
+            [
+              [
+                209,
+                52,
+                56
+              ],
+              [
+                209,
+                52,
+                56
+              ]
+            ],
+            [
+              [
+                255,
+                255,
+                255
+              ],
+              [
+                255,
+                255,
+                255
+              ]
+            ],
+            [
+              [
+                209,
+                52,
+                56
+              ],
+              [
+                209,
+                52,
+                56
+              ]
+            ]
+          ],
+          "changedPixels": 673
+        },
+        {
+          "reference": {
+            "root": {
+              "x": 16,
+              "y": 158,
+              "width": 328,
+              "height": 50,
+              "color": "rgb(36, 36, 36)",
+              "fontSize": "14px",
+              "lineHeight": "20px",
+              "text": "AliasCheck spelling"
+            },
+            "label": {
+              "x": 16,
+              "y": 158,
+              "width": 28.875,
+              "height": 32,
+              "color": "rgb(36, 36, 36)",
+              "fontSize": "14px",
+              "lineHeight": "20px",
+              "text": "Alias"
+            },
+            "control": {
+              "x": 124.234375,
+              "y": 158,
+              "width": 219.765625,
+              "height": 32,
+              "color": "rgb(36, 36, 36)",
+              "fontSize": "14px",
+              "lineHeight": "20px",
+              "text": ""
+            },
+            "message": {
+              "x": 124.234375,
+              "y": 192,
+              "width": 219.765625,
+              "height": 16,
+              "color": "rgb(97, 97, 97)",
+              "fontSize": "12px",
+              "lineHeight": "16px",
+              "text": "Check spelling"
+            },
+            "icon": {
+              "x": 124.234375,
+              "y": 194,
+              "width": 12,
+              "height": 12,
+              "color": "rgb(196, 53, 1)",
+              "fontSize": "12px",
+              "lineHeight": "0px",
+              "text": ""
+            },
+            "hint": null
+          },
+          "boxes": {
+            "root": {
+              "actual": {
+                "height": 50.0,
+                "width": 328.0,
+                "x": 16.0,
+                "y": 158.0
+              },
+              "error": 0.0
+            },
+            "label": {
+              "actual": {
+                "height": 32.0,
+                "width": 29.0,
+                "x": 16.0,
+                "y": 158.0
+              },
+              "error": 0.125
+            },
+            "control": {
+              "actual": {
+                "height": 32.0,
+                "width": 220.0,
+                "x": 124.0,
+                "y": 158.0
+              },
+              "error": 0.234375
+            },
+            "message": {
+              "actual": {
+                "height": 16.0,
+                "width": 220.0,
+                "x": 124.0,
+                "y": 192.0
+              },
+              "error": 0.234375
+            },
+            "icon": {
+              "actual": {
+                "height": 12.0,
+                "width": 12.0,
+                "x": 124.0,
+                "y": 194.0
+              },
+              "error": 0.234375
+            }
+          },
+          "samples": [
+            [
+              [
+                209,
+                209,
+                209
+              ],
+              [
+                209,
+                209,
+                209
+              ]
+            ],
+            [
+              [
+                255,
+                255,
+                255
+              ],
+              [
+                255,
+                255,
+                255
+              ]
+            ],
+            [
+              [
+                97,
+                97,
+                97
+              ],
+              [
+                97,
+                97,
+                97
+              ]
+            ]
+          ],
+          "changedPixels": 438
+        },
+        {
+          "reference": {
+            "root": {
+              "x": 16,
+              "y": 220,
+              "width": 328,
+              "height": 50,
+              "color": "rgb(36, 36, 36)",
+              "fontSize": "14px",
+              "lineHeight": "20px",
+              "text": "DomainAvailable"
+            },
+            "label": {
+              "x": 16,
+              "y": 220,
+              "width": 48.515625,
+              "height": 32,
+              "color": "rgb(36, 36, 36)",
+              "fontSize": "14px",
+              "lineHeight": "20px",
+              "text": "Domain"
+            },
+            "control": {
+              "x": 124.234375,
+              "y": 220,
+              "width": 219.765625,
+              "height": 32,
+              "color": "rgb(36, 36, 36)",
+              "fontSize": "14px",
+              "lineHeight": "20px",
+              "text": ""
+            },
+            "message": {
+              "x": 124.234375,
+              "y": 254,
+              "width": 219.765625,
+              "height": 16,
+              "color": "rgb(97, 97, 97)",
+              "fontSize": "12px",
+              "lineHeight": "16px",
+              "text": "Available"
+            },
+            "icon": {
+              "x": 124.234375,
+              "y": 256,
+              "width": 12,
+              "height": 12,
+              "color": "rgb(14, 112, 14)",
+              "fontSize": "12px",
+              "lineHeight": "0px",
+              "text": ""
+            },
+            "hint": null
+          },
+          "boxes": {
+            "root": {
+              "actual": {
+                "height": 50.0,
+                "width": 328.0,
+                "x": 16.0,
+                "y": 220.0
+              },
+              "error": 0.0
+            },
+            "label": {
+              "actual": {
+                "height": 32.0,
+                "width": 49.0,
+                "x": 16.0,
+                "y": 220.0
+              },
+              "error": 0.484375
+            },
+            "control": {
+              "actual": {
+                "height": 32.0,
+                "width": 220.0,
+                "x": 124.0,
+                "y": 220.0
+              },
+              "error": 0.234375
+            },
+            "message": {
+              "actual": {
+                "height": 16.0,
+                "width": 220.0,
+                "x": 124.0,
+                "y": 254.0
+              },
+              "error": 0.234375
+            },
+            "icon": {
+              "actual": {
+                "height": 12.0,
+                "width": 12.0,
+                "x": 124.0,
+                "y": 256.0
+              },
+              "error": 0.234375
+            }
+          },
+          "samples": [
+            [
+              [
+                209,
+                209,
+                209
+              ],
+              [
+                209,
+                209,
+                209
+              ]
+            ],
+            [
+              [
+                255,
+                255,
+                255
+              ],
+              [
+                255,
+                255,
+                255
+              ]
+            ],
+            [
+              [
+                97,
+                97,
+                97
+              ],
+              [
+                97,
+                97,
+                97
+              ]
+            ]
+          ],
+          "changedPixels": 302
+        },
+        {
+          "reference": {
+            "root": {
+              "x": 16,
+              "y": 282,
+              "width": 328,
+              "height": 50,
+              "color": "rgb(36, 36, 36)",
+              "fontSize": "14px",
+              "lineHeight": "20px",
+              "text": "NoteOptional"
+            },
+            "label": {
+              "x": 16,
+              "y": 282,
+              "width": 30.75,
+              "height": 32,
+              "color": "rgb(36, 36, 36)",
+              "fontSize": "14px",
+              "lineHeight": "20px",
+              "text": "Note"
+            },
+            "control": {
+              "x": 124.234375,
+              "y": 282,
+              "width": 219.765625,
+              "height": 32,
+              "color": "rgb(36, 36, 36)",
+              "fontSize": "14px",
+              "lineHeight": "20px",
+              "text": ""
+            },
+            "message": {
+              "x": 124.234375,
+              "y": 316,
+              "width": 219.765625,
+              "height": 16,
+              "color": "rgb(97, 97, 97)",
+              "fontSize": "12px",
+              "lineHeight": "16px",
+              "text": "Optional"
+            },
+            "icon": null,
+            "hint": null
+          },
+          "boxes": {
+            "root": {
+              "actual": {
+                "height": 50.0,
+                "width": 328.0,
+                "x": 16.0,
+                "y": 282.0
+              },
+              "error": 0.0
+            },
+            "label": {
+              "actual": {
+                "height": 32.0,
+                "width": 31.0,
+                "x": 16.0,
+                "y": 282.0
+              },
+              "error": 0.25
+            },
+            "control": {
+              "actual": {
+                "height": 32.0,
+                "width": 220.0,
+                "x": 124.0,
+                "y": 282.0
+              },
+              "error": 0.234375
+            },
+            "message": {
+              "actual": {
+                "height": 16.0,
+                "width": 220.0,
+                "x": 124.0,
+                "y": 316.0
+              },
+              "error": 0.234375
+            }
+          },
+          "samples": [
+            [
+              [
+                209,
+                209,
+                209
+              ],
+              [
+                209,
+                209,
+                209
+              ]
+            ],
+            [
+              [
+                255,
+                255,
+                255
+              ],
+              [
+                255,
+                255,
+                255
+              ]
+            ],
+            [
+              [
+                97,
+                97,
+                97
+              ],
+              [
+                97,
+                97,
+                97
+              ]
+            ]
+          ],
+          "changedPixels": 268
+        }
+      ]
+    },
+    "light-2-horizontal": {
+      "frames": [
+        "4cc1b256615964217fa282382654534155b3958bab988e5622025e732cd937d5",
+        "4cc1b256615964217fa282382654534155b3958bab988e5622025e732cd937d5",
+        "4cc1b256615964217fa282382654534155b3958bab988e5622025e732cd937d5",
+        "4cc1b256615964217fa282382654534155b3958bab988e5622025e732cd937d5",
+        "4cc1b256615964217fa282382654534155b3958bab988e5622025e732cd937d5"
+      ],
+      "native": "580ac604c025c56d48179b44b871620aca901342c052abe5528c197265a0cda2",
+      "steps": [
+        {
+          "assertStyle": {
+            "label": "Public name",
+            "color": "#616161",
+            "fontSize": 12
+          }
+        },
+        {
+          "clipboard": ""
+        },
+        {
+          "clickAt": [
+            20,
+            26
+          ]
+        },
+        {
+          "type": "A"
+        },
+        {
+          "key": "Control+a"
+        },
+        {
+          "key": "Control+c"
+        },
+        {
+          "assertClipboard": "A"
+        },
+        {
+          "key": "ArrowRight"
+        },
+        {
+          "assertStyle": {
+            "label": "Already taken",
+            "color": "#bc2f32",
+            "fontSize": 12
+          }
+        },
+        {
+          "assertStyle": {
+            "label": "Use letters",
+            "color": "#616161",
+            "fontSize": 12
+          }
+        },
+        {
+          "clipboard": ""
+        },
+        {
+          "clickAt": [
+            20,
+            88
+          ]
+        },
+        {
+          "type": "B"
+        },
+        {
+          "key": "Control+a"
+        },
+        {
+          "key": "Control+c"
+        },
+        {
+          "assertClipboard": "B"
+        },
+        {
+          "key": "ArrowRight"
+        },
+        {
+          "assertStyle": {
+            "label": "Check spelling",
+            "color": "#616161",
+            "fontSize": 12
+          }
+        },
+        {
+          "clipboard": ""
+        },
+        {
+          "clickAt": [
+            20,
+            168
+          ]
+        },
+        {
+          "type": "C"
+        },
+        {
+          "key": "Control+a"
+        },
+        {
+          "key": "Control+c"
+        },
+        {
+          "assertClipboard": "C"
+        },
+        {
+          "key": "ArrowRight"
+        },
+        {
+          "assertStyle": {
+            "label": "Available",
+            "color": "#616161",
+            "fontSize": 12
+          }
+        },
+        {
+          "clipboard": ""
+        },
+        {
+          "clickAt": [
+            20,
+            230
+          ]
+        },
+        {
+          "type": "D"
+        },
+        {
+          "key": "Control+a"
+        },
+        {
+          "key": "Control+c"
+        },
+        {
+          "assertClipboard": "D"
+        },
+        {
+          "key": "ArrowRight"
+        },
+        {
+          "assertStyle": {
+            "label": "Optional",
+            "color": "#616161",
+            "fontSize": 12
+          }
+        },
+        {
+          "clipboard": ""
+        },
+        {
+          "clickAt": [
+            20,
+            292
+          ]
+        },
+        {
+          "type": "E"
+        },
+        {
+          "key": "Control+a"
+        },
+        {
+          "key": "Control+c"
+        },
+        {
+          "assertClipboard": "E"
+        },
+        {
+          "key": "ArrowRight"
+        }
+      ],
+      "edited": "f3e344fed14482d677de050894de13a5adc4af2c591f675e94fc75c4d43002c3",
+      "events": [
+        {
+          "args": [
+            "A"
+          ],
+          "key": "",
+          "name": "update:modelValue",
+          "sequence": 1,
+          "site": 2
+        },
+        {
+          "args": [
+            "B"
+          ],
+          "key": "",
+          "name": "update:modelValue",
+          "sequence": 2,
+          "site": 6
+        },
+        {
+          "args": [
+            "C"
+          ],
+          "key": "",
+          "name": "update:modelValue",
+          "sequence": 3,
+          "site": 10
+        },
+        {
+          "args": [
+            "D"
+          ],
+          "key": "",
+          "name": "update:modelValue",
+          "sequence": 4,
+          "site": 14
+        },
+        {
+          "args": [
+            "E"
+          ],
+          "key": "",
+          "name": "update:modelValue",
+          "sequence": 5,
+          "site": 18
+        }
+      ],
+      "rows": [
+        {
+          "reference": {
+            "root": {
+              "x": 16,
+              "y": 16,
+              "width": 328,
+              "height": 50,
+              "color": "rgb(36, 36, 36)",
+              "fontSize": "14px",
+              "lineHeight": "20px",
+              "text": "Name*Public name"
+            },
+            "label": {
+              "x": 16,
+              "y": 16,
+              "width": 46.828125,
+              "height": 32,
+              "color": "rgb(36, 36, 36)",
+              "fontSize": "14px",
+              "lineHeight": "20px",
+              "text": "Name*"
+            },
+            "control": {
+              "x": 124.234375,
+              "y": 16,
+              "width": 219.765625,
+              "height": 32,
+              "color": "rgb(36, 36, 36)",
+              "fontSize": "14px",
+              "lineHeight": "20px",
+              "text": ""
+            },
+            "message": null,
+            "icon": null,
+            "hint": {
+              "x": 124.234375,
+              "y": 50,
+              "width": 219.765625,
+              "height": 16,
+              "color": "rgb(97, 97, 97)",
+              "fontSize": "12px",
+              "lineHeight": "16px",
+              "text": "Public name"
+            }
+          },
+          "boxes": {
+            "root": {
+              "actual": {
+                "height": 50.0,
+                "width": 328.0,
+                "x": 16.0,
+                "y": 16.0
+              },
+              "error": 0.0
+            },
+            "label": {
+              "actual": {
+                "height": 32.0,
+                "width": 47.0,
+                "x": 16.0,
+                "y": 16.0
+              },
+              "error": 0.171875
+            },
+            "control": {
+              "actual": {
+                "height": 32.0,
+                "width": 220.0,
+                "x": 124.0,
+                "y": 16.0
+              },
+              "error": 0.234375
+            },
+            "hint": {
+              "actual": {
+                "height": 16.0,
+                "width": 220.0,
+                "x": 124.0,
+                "y": 50.0
+              },
+              "error": 0.234375
+            }
+          },
+          "samples": [
+            [
+              [
+                209,
+                209,
+                209
+              ],
+              [
+                209,
+                209,
+                209
+              ]
+            ],
+            [
+              [
+                255,
+                255,
+                255
+              ],
+              [
+                255,
+                255,
+                255
+              ]
+            ],
+            [
+              [
+                97,
+                97,
+                97
+              ],
+              [
+                97,
+                97,
+                97
+              ]
+            ]
+          ],
+          "changedPixels": 1050
+        },
+        {
+          "reference": {
+            "root": {
+              "x": 16,
+              "y": 78,
+              "width": 328,
+              "height": 68,
+              "color": "rgb(36, 36, 36)",
+              "fontSize": "14px",
+              "lineHeight": "20px",
+              "text": "AccountAlready takenUse letters"
+            },
+            "label": {
+              "x": 16,
+              "y": 78,
+              "width": 50.765625,
+              "height": 32,
+              "color": "rgb(36, 36, 36)",
+              "fontSize": "14px",
+              "lineHeight": "20px",
+              "text": "Account"
+            },
+            "control": {
+              "x": 124.234375,
+              "y": 78,
+              "width": 219.765625,
+              "height": 32,
+              "color": "rgb(36, 36, 36)",
+              "fontSize": "14px",
+              "lineHeight": "20px",
+              "text": ""
+            },
+            "message": {
+              "x": 124.234375,
+              "y": 112,
+              "width": 219.765625,
+              "height": 16,
+              "color": "rgb(188, 47, 50)",
+              "fontSize": "12px",
+              "lineHeight": "16px",
+              "text": "Already taken"
+            },
+            "icon": {
+              "x": 124.234375,
+              "y": 114,
+              "width": 12,
+              "height": 12,
+              "color": "rgb(188, 47, 50)",
+              "fontSize": "12px",
+              "lineHeight": "0px",
+              "text": ""
+            },
+            "hint": {
+              "x": 124.234375,
+              "y": 130,
+              "width": 219.765625,
+              "height": 16,
+              "color": "rgb(97, 97, 97)",
+              "fontSize": "12px",
+              "lineHeight": "16px",
+              "text": "Use letters"
+            }
+          },
+          "boxes": {
+            "root": {
+              "actual": {
+                "height": 68.0,
+                "width": 328.0,
+                "x": 16.0,
+                "y": 78.0
+              },
+              "error": 0.0
+            },
+            "label": {
+              "actual": {
+                "height": 32.0,
+                "width": 51.0,
+                "x": 16.0,
+                "y": 78.0
+              },
+              "error": 0.234375
+            },
+            "control": {
+              "actual": {
+                "height": 32.0,
+                "width": 220.0,
+                "x": 124.0,
+                "y": 78.0
+              },
+              "error": 0.234375
+            },
+            "hint": {
+              "actual": {
+                "height": 16.0,
+                "width": 220.0,
+                "x": 124.0,
+                "y": 130.0
+              },
+              "error": 0.234375
+            },
+            "message": {
+              "actual": {
+                "height": 16.0,
+                "width": 220.0,
+                "x": 124.0,
+                "y": 112.0
+              },
+              "error": 0.234375
+            },
+            "icon": {
+              "actual": {
+                "height": 12.0,
+                "width": 12.0,
+                "x": 124.0,
+                "y": 114.0
+              },
+              "error": 0.234375
+            }
+          },
+          "samples": [
+            [
+              [
+                209,
+                52,
+                56
+              ],
+              [
+                209,
+                52,
+                56
+              ]
+            ],
+            [
+              [
+                255,
+                255,
+                255
+              ],
+              [
+                255,
+                255,
+                255
+              ]
+            ],
+            [
+              [
+                209,
+                52,
+                56
+              ],
+              [
+                209,
+                52,
+                56
+              ]
+            ]
+          ],
+          "changedPixels": 2151
+        },
+        {
+          "reference": {
+            "root": {
+              "x": 16,
+              "y": 158,
+              "width": 328,
+              "height": 50,
+              "color": "rgb(36, 36, 36)",
+              "fontSize": "14px",
+              "lineHeight": "20px",
+              "text": "AliasCheck spelling"
+            },
+            "label": {
+              "x": 16,
+              "y": 158,
+              "width": 28.875,
+              "height": 32,
+              "color": "rgb(36, 36, 36)",
+              "fontSize": "14px",
+              "lineHeight": "20px",
+              "text": "Alias"
+            },
+            "control": {
+              "x": 124.234375,
+              "y": 158,
+              "width": 219.765625,
+              "height": 32,
+              "color": "rgb(36, 36, 36)",
+              "fontSize": "14px",
+              "lineHeight": "20px",
+              "text": ""
+            },
+            "message": {
+              "x": 124.234375,
+              "y": 192,
+              "width": 219.765625,
+              "height": 16,
+              "color": "rgb(97, 97, 97)",
+              "fontSize": "12px",
+              "lineHeight": "16px",
+              "text": "Check spelling"
+            },
+            "icon": {
+              "x": 124.234375,
+              "y": 194,
+              "width": 12,
+              "height": 12,
+              "color": "rgb(196, 53, 1)",
+              "fontSize": "12px",
+              "lineHeight": "0px",
+              "text": ""
+            },
+            "hint": null
+          },
+          "boxes": {
+            "root": {
+              "actual": {
+                "height": 50.0,
+                "width": 328.0,
+                "x": 16.0,
+                "y": 158.0
+              },
+              "error": 0.0
+            },
+            "label": {
+              "actual": {
+                "height": 32.0,
+                "width": 29.0,
+                "x": 16.0,
+                "y": 158.0
+              },
+              "error": 0.125
+            },
+            "control": {
+              "actual": {
+                "height": 32.0,
+                "width": 220.0,
+                "x": 124.0,
+                "y": 158.0
+              },
+              "error": 0.234375
+            },
+            "message": {
+              "actual": {
+                "height": 16.0,
+                "width": 220.0,
+                "x": 124.0,
+                "y": 192.0
+              },
+              "error": 0.234375
+            },
+            "icon": {
+              "actual": {
+                "height": 12.0,
+                "width": 12.0,
+                "x": 124.0,
+                "y": 194.0
+              },
+              "error": 0.234375
+            }
+          },
+          "samples": [
+            [
+              [
+                209,
+                209,
+                209
+              ],
+              [
+                209,
+                209,
+                209
+              ]
+            ],
+            [
+              [
+                255,
+                255,
+                255
+              ],
+              [
+                255,
+                255,
+                255
+              ]
+            ],
+            [
+              [
+                97,
+                97,
+                97
+              ],
+              [
+                97,
+                97,
+                97
+              ]
+            ]
+          ],
+          "changedPixels": 1364
+        },
+        {
+          "reference": {
+            "root": {
+              "x": 16,
+              "y": 220,
+              "width": 328,
+              "height": 50,
+              "color": "rgb(36, 36, 36)",
+              "fontSize": "14px",
+              "lineHeight": "20px",
+              "text": "DomainAvailable"
+            },
+            "label": {
+              "x": 16,
+              "y": 220,
+              "width": 48.515625,
+              "height": 32,
+              "color": "rgb(36, 36, 36)",
+              "fontSize": "14px",
+              "lineHeight": "20px",
+              "text": "Domain"
+            },
+            "control": {
+              "x": 124.234375,
+              "y": 220,
+              "width": 219.765625,
+              "height": 32,
+              "color": "rgb(36, 36, 36)",
+              "fontSize": "14px",
+              "lineHeight": "20px",
+              "text": ""
+            },
+            "message": {
+              "x": 124.234375,
+              "y": 254,
+              "width": 219.765625,
+              "height": 16,
+              "color": "rgb(97, 97, 97)",
+              "fontSize": "12px",
+              "lineHeight": "16px",
+              "text": "Available"
+            },
+            "icon": {
+              "x": 124.234375,
+              "y": 256,
+              "width": 12,
+              "height": 12,
+              "color": "rgb(14, 112, 14)",
+              "fontSize": "12px",
+              "lineHeight": "0px",
+              "text": ""
+            },
+            "hint": null
+          },
+          "boxes": {
+            "root": {
+              "actual": {
+                "height": 50.0,
+                "width": 328.0,
+                "x": 16.0,
+                "y": 220.0
+              },
+              "error": 0.0
+            },
+            "label": {
+              "actual": {
+                "height": 32.0,
+                "width": 49.0,
+                "x": 16.0,
+                "y": 220.0
+              },
+              "error": 0.484375
+            },
+            "control": {
+              "actual": {
+                "height": 32.0,
+                "width": 220.0,
+                "x": 124.0,
+                "y": 220.0
+              },
+              "error": 0.234375
+            },
+            "message": {
+              "actual": {
+                "height": 16.0,
+                "width": 220.0,
+                "x": 124.0,
+                "y": 254.0
+              },
+              "error": 0.234375
+            },
+            "icon": {
+              "actual": {
+                "height": 12.0,
+                "width": 12.0,
+                "x": 124.0,
+                "y": 256.0
+              },
+              "error": 0.234375
+            }
+          },
+          "samples": [
+            [
+              [
+                209,
+                209,
+                209
+              ],
+              [
+                209,
+                209,
+                209
+              ]
+            ],
+            [
+              [
+                255,
+                255,
+                255
+              ],
+              [
+                255,
+                255,
+                255
+              ]
+            ],
+            [
+              [
+                97,
+                97,
+                97
+              ],
+              [
+                97,
+                97,
+                97
+              ]
+            ]
+          ],
+          "changedPixels": 981
+        },
+        {
+          "reference": {
+            "root": {
+              "x": 16,
+              "y": 282,
+              "width": 328,
+              "height": 50,
+              "color": "rgb(36, 36, 36)",
+              "fontSize": "14px",
+              "lineHeight": "20px",
+              "text": "NoteOptional"
+            },
+            "label": {
+              "x": 16,
+              "y": 282,
+              "width": 30.75,
+              "height": 32,
+              "color": "rgb(36, 36, 36)",
+              "fontSize": "14px",
+              "lineHeight": "20px",
+              "text": "Note"
+            },
+            "control": {
+              "x": 124.234375,
+              "y": 282,
+              "width": 219.765625,
+              "height": 32,
+              "color": "rgb(36, 36, 36)",
+              "fontSize": "14px",
+              "lineHeight": "20px",
+              "text": ""
+            },
+            "message": {
+              "x": 124.234375,
+              "y": 316,
+              "width": 219.765625,
+              "height": 16,
+              "color": "rgb(97, 97, 97)",
+              "fontSize": "12px",
+              "lineHeight": "16px",
+              "text": "Optional"
+            },
+            "icon": null,
+            "hint": null
+          },
+          "boxes": {
+            "root": {
+              "actual": {
+                "height": 50.0,
+                "width": 328.0,
+                "x": 16.0,
+                "y": 282.0
+              },
+              "error": 0.0
+            },
+            "label": {
+              "actual": {
+                "height": 32.0,
+                "width": 31.0,
+                "x": 16.0,
+                "y": 282.0
+              },
+              "error": 0.25
+            },
+            "control": {
+              "actual": {
+                "height": 32.0,
+                "width": 220.0,
+                "x": 124.0,
+                "y": 282.0
+              },
+              "error": 0.234375
+            },
+            "message": {
+              "actual": {
+                "height": 16.0,
+                "width": 220.0,
+                "x": 124.0,
+                "y": 316.0
+              },
+              "error": 0.234375
+            }
+          },
+          "samples": [
+            [
+              [
+                209,
+                209,
+                209
+              ],
+              [
+                209,
+                209,
+                209
+              ]
+            ],
+            [
+              [
+                255,
+                255,
+                255
+              ],
+              [
+                255,
+                255,
+                255
+              ]
+            ],
+            [
+              [
+                97,
+                97,
+                97
+              ],
+              [
+                97,
+                97,
+                97
+              ]
+            ]
+          ],
+          "changedPixels": 814
+        }
+      ]
+    },
+    "dark-1-horizontal": {
+      "frames": [
+        "bcd60e17a72e3344fc2704dc7f2f4f0051433709cd3f58f69070acb8be3235fe",
+        "bcd60e17a72e3344fc2704dc7f2f4f0051433709cd3f58f69070acb8be3235fe",
+        "bcd60e17a72e3344fc2704dc7f2f4f0051433709cd3f58f69070acb8be3235fe",
+        "bcd60e17a72e3344fc2704dc7f2f4f0051433709cd3f58f69070acb8be3235fe",
+        "bcd60e17a72e3344fc2704dc7f2f4f0051433709cd3f58f69070acb8be3235fe"
+      ],
+      "native": "10f1e8535bd3571aca2d320dff5a04f902dc071b38b9511fe62179d2a9838f30",
+      "steps": [
+        {
+          "assertStyle": {
+            "label": "Public name",
+            "color": "#adadad",
+            "fontSize": 12
+          }
+        },
+        {
+          "clipboard": ""
+        },
+        {
+          "clickAt": [
+            20,
+            26
+          ]
+        },
+        {
+          "type": "A"
+        },
+        {
+          "key": "Control+a"
+        },
+        {
+          "key": "Control+c"
+        },
+        {
+          "assertClipboard": "A"
+        },
+        {
+          "key": "ArrowRight"
+        },
+        {
+          "assertStyle": {
+            "label": "Already taken",
+            "color": "#e37d80",
+            "fontSize": 12
+          }
+        },
+        {
+          "assertStyle": {
+            "label": "Use letters",
+            "color": "#adadad",
+            "fontSize": 12
+          }
+        },
+        {
+          "clipboard": ""
+        },
+        {
+          "clickAt": [
+            20,
+            88
+          ]
+        },
+        {
+          "type": "B"
+        },
+        {
+          "key": "Control+a"
+        },
+        {
+          "key": "Control+c"
+        },
+        {
+          "assertClipboard": "B"
+        },
+        {
+          "key": "ArrowRight"
+        },
+        {
+          "assertStyle": {
+            "label": "Check spelling",
+            "color": "#adadad",
+            "fontSize": 12
+          }
+        },
+        {
+          "clipboard": ""
+        },
+        {
+          "clickAt": [
+            20,
+            168
+          ]
+        },
+        {
+          "type": "C"
+        },
+        {
+          "key": "Control+a"
+        },
+        {
+          "key": "Control+c"
+        },
+        {
+          "assertClipboard": "C"
+        },
+        {
+          "key": "ArrowRight"
+        },
+        {
+          "assertStyle": {
+            "label": "Available",
+            "color": "#adadad",
+            "fontSize": 12
+          }
+        },
+        {
+          "clipboard": ""
+        },
+        {
+          "clickAt": [
+            20,
+            230
+          ]
+        },
+        {
+          "type": "D"
+        },
+        {
+          "key": "Control+a"
+        },
+        {
+          "key": "Control+c"
+        },
+        {
+          "assertClipboard": "D"
+        },
+        {
+          "key": "ArrowRight"
+        },
+        {
+          "assertStyle": {
+            "label": "Optional",
+            "color": "#adadad",
+            "fontSize": 12
+          }
+        },
+        {
+          "clipboard": ""
+        },
+        {
+          "clickAt": [
+            20,
+            292
+          ]
+        },
+        {
+          "type": "E"
+        },
+        {
+          "key": "Control+a"
+        },
+        {
+          "key": "Control+c"
+        },
+        {
+          "assertClipboard": "E"
+        },
+        {
+          "key": "ArrowRight"
+        }
+      ],
+      "edited": "57ed67d3c48b2f825aad629c9c5988ca59a00ba47b5798dad403bd08b4ad5400",
+      "events": [
+        {
+          "args": [
+            "A"
+          ],
+          "key": "",
+          "name": "update:modelValue",
+          "sequence": 1,
+          "site": 2
+        },
+        {
+          "args": [
+            "B"
+          ],
+          "key": "",
+          "name": "update:modelValue",
+          "sequence": 2,
+          "site": 6
+        },
+        {
+          "args": [
+            "C"
+          ],
+          "key": "",
+          "name": "update:modelValue",
+          "sequence": 3,
+          "site": 10
+        },
+        {
+          "args": [
+            "D"
+          ],
+          "key": "",
+          "name": "update:modelValue",
+          "sequence": 4,
+          "site": 14
+        },
+        {
+          "args": [
+            "E"
+          ],
+          "key": "",
+          "name": "update:modelValue",
+          "sequence": 5,
+          "site": 18
+        }
+      ],
+      "rows": [
+        {
+          "reference": {
+            "root": {
+              "x": 16,
+              "y": 16,
+              "width": 328,
+              "height": 50,
+              "color": "rgb(255, 255, 255)",
+              "fontSize": "14px",
+              "lineHeight": "20px",
+              "text": "Name*Public name"
+            },
+            "label": {
+              "x": 16,
+              "y": 16,
+              "width": 46.828125,
+              "height": 32,
+              "color": "rgb(255, 255, 255)",
+              "fontSize": "14px",
+              "lineHeight": "20px",
+              "text": "Name*"
+            },
+            "control": {
+              "x": 124.234375,
+              "y": 16,
+              "width": 219.765625,
+              "height": 32,
+              "color": "rgb(255, 255, 255)",
+              "fontSize": "14px",
+              "lineHeight": "20px",
+              "text": ""
+            },
+            "message": null,
+            "icon": null,
+            "hint": {
+              "x": 124.234375,
+              "y": 50,
+              "width": 219.765625,
+              "height": 16,
+              "color": "rgb(173, 173, 173)",
+              "fontSize": "12px",
+              "lineHeight": "16px",
+              "text": "Public name"
+            }
+          },
+          "boxes": {
+            "root": {
+              "actual": {
+                "height": 50.0,
+                "width": 328.0,
+                "x": 16.0,
+                "y": 16.0
+              },
+              "error": 0.0
+            },
+            "label": {
+              "actual": {
+                "height": 32.0,
+                "width": 47.0,
+                "x": 16.0,
+                "y": 16.0
+              },
+              "error": 0.171875
+            },
+            "control": {
+              "actual": {
+                "height": 32.0,
+                "width": 220.0,
+                "x": 124.0,
+                "y": 16.0
+              },
+              "error": 0.234375
+            },
+            "hint": {
+              "actual": {
+                "height": 16.0,
+                "width": 220.0,
+                "x": 124.0,
+                "y": 50.0
+              },
+              "error": 0.234375
+            }
+          },
+          "samples": [
+            [
+              [
+                102,
+                102,
+                102
+              ],
+              [
+                102,
+                102,
+                102
+              ]
+            ],
+            [
+              [
+                41,
+                41,
+                41
+              ],
+              [
+                41,
+                41,
+                41
+              ]
+            ],
+            [
+              [
+                173,
+                173,
+                173
+              ],
+              [
+                173,
+                173,
+                173
+              ]
+            ]
+          ],
+          "changedPixels": 348
+        },
+        {
+          "reference": {
+            "root": {
+              "x": 16,
+              "y": 78,
+              "width": 328,
+              "height": 68,
+              "color": "rgb(255, 255, 255)",
+              "fontSize": "14px",
+              "lineHeight": "20px",
+              "text": "AccountAlready takenUse letters"
+            },
+            "label": {
+              "x": 16,
+              "y": 78,
+              "width": 50.765625,
+              "height": 32,
+              "color": "rgb(255, 255, 255)",
+              "fontSize": "14px",
+              "lineHeight": "20px",
+              "text": "Account"
+            },
+            "control": {
+              "x": 124.234375,
+              "y": 78,
+              "width": 219.765625,
+              "height": 32,
+              "color": "rgb(255, 255, 255)",
+              "fontSize": "14px",
+              "lineHeight": "20px",
+              "text": ""
+            },
+            "message": {
+              "x": 124.234375,
+              "y": 112,
+              "width": 219.765625,
+              "height": 16,
+              "color": "rgb(227, 125, 128)",
+              "fontSize": "12px",
+              "lineHeight": "16px",
+              "text": "Already taken"
+            },
+            "icon": {
+              "x": 124.234375,
+              "y": 114,
+              "width": 12,
+              "height": 12,
+              "color": "rgb(227, 125, 128)",
+              "fontSize": "12px",
+              "lineHeight": "0px",
+              "text": ""
+            },
+            "hint": {
+              "x": 124.234375,
+              "y": 130,
+              "width": 219.765625,
+              "height": 16,
+              "color": "rgb(173, 173, 173)",
+              "fontSize": "12px",
+              "lineHeight": "16px",
+              "text": "Use letters"
+            }
+          },
+          "boxes": {
+            "root": {
+              "actual": {
+                "height": 68.0,
+                "width": 328.0,
+                "x": 16.0,
+                "y": 78.0
+              },
+              "error": 0.0
+            },
+            "label": {
+              "actual": {
+                "height": 32.0,
+                "width": 51.0,
+                "x": 16.0,
+                "y": 78.0
+              },
+              "error": 0.234375
+            },
+            "control": {
+              "actual": {
+                "height": 32.0,
+                "width": 220.0,
+                "x": 124.0,
+                "y": 78.0
+              },
+              "error": 0.234375
+            },
+            "hint": {
+              "actual": {
+                "height": 16.0,
+                "width": 220.0,
+                "x": 124.0,
+                "y": 130.0
+              },
+              "error": 0.234375
+            },
+            "message": {
+              "actual": {
+                "height": 16.0,
+                "width": 220.0,
+                "x": 124.0,
+                "y": 112.0
+              },
+              "error": 0.234375
+            },
+            "icon": {
+              "actual": {
+                "height": 12.0,
+                "width": 12.0,
+                "x": 124.0,
+                "y": 114.0
+              },
+              "error": 0.234375
+            }
+          },
+          "samples": [
+            [
+              [
+                227,
+                125,
+                128
+              ],
+              [
+                227,
+                125,
+                128
+              ]
+            ],
+            [
+              [
+                41,
+                41,
+                41
+              ],
+              [
+                41,
+                41,
+                41
+              ]
+            ],
+            [
+              [
+                227,
+                125,
+                128
+              ],
+              [
+                227,
+                125,
+                128
+              ]
+            ]
+          ],
+          "changedPixels": 678
+        },
+        {
+          "reference": {
+            "root": {
+              "x": 16,
+              "y": 158,
+              "width": 328,
+              "height": 50,
+              "color": "rgb(255, 255, 255)",
+              "fontSize": "14px",
+              "lineHeight": "20px",
+              "text": "AliasCheck spelling"
+            },
+            "label": {
+              "x": 16,
+              "y": 158,
+              "width": 28.875,
+              "height": 32,
+              "color": "rgb(255, 255, 255)",
+              "fontSize": "14px",
+              "lineHeight": "20px",
+              "text": "Alias"
+            },
+            "control": {
+              "x": 124.234375,
+              "y": 158,
+              "width": 219.765625,
+              "height": 32,
+              "color": "rgb(255, 255, 255)",
+              "fontSize": "14px",
+              "lineHeight": "20px",
+              "text": ""
+            },
+            "message": {
+              "x": 124.234375,
+              "y": 192,
+              "width": 219.765625,
+              "height": 16,
+              "color": "rgb(173, 173, 173)",
+              "fontSize": "12px",
+              "lineHeight": "16px",
+              "text": "Check spelling"
+            },
+            "icon": {
+              "x": 124.234375,
+              "y": 194,
+              "width": 12,
+              "height": 12,
+              "color": "rgb(233, 131, 94)",
+              "fontSize": "12px",
+              "lineHeight": "0px",
+              "text": ""
+            },
+            "hint": null
+          },
+          "boxes": {
+            "root": {
+              "actual": {
+                "height": 50.0,
+                "width": 328.0,
+                "x": 16.0,
+                "y": 158.0
+              },
+              "error": 0.0
+            },
+            "label": {
+              "actual": {
+                "height": 32.0,
+                "width": 29.0,
+                "x": 16.0,
+                "y": 158.0
+              },
+              "error": 0.125
+            },
+            "control": {
+              "actual": {
+                "height": 32.0,
+                "width": 220.0,
+                "x": 124.0,
+                "y": 158.0
+              },
+              "error": 0.234375
+            },
+            "message": {
+              "actual": {
+                "height": 16.0,
+                "width": 220.0,
+                "x": 124.0,
+                "y": 192.0
+              },
+              "error": 0.234375
+            },
+            "icon": {
+              "actual": {
+                "height": 12.0,
+                "width": 12.0,
+                "x": 124.0,
+                "y": 194.0
+              },
+              "error": 0.234375
+            }
+          },
+          "samples": [
+            [
+              [
+                102,
+                102,
+                102
+              ],
+              [
+                102,
+                102,
+                102
+              ]
+            ],
+            [
+              [
+                41,
+                41,
+                41
+              ],
+              [
+                41,
+                41,
+                41
+              ]
+            ],
+            [
+              [
+                173,
+                173,
+                173
+              ],
+              [
+                173,
+                173,
+                173
+              ]
+            ]
+          ],
+          "changedPixels": 434
+        },
+        {
+          "reference": {
+            "root": {
+              "x": 16,
+              "y": 220,
+              "width": 328,
+              "height": 50,
+              "color": "rgb(255, 255, 255)",
+              "fontSize": "14px",
+              "lineHeight": "20px",
+              "text": "DomainAvailable"
+            },
+            "label": {
+              "x": 16,
+              "y": 220,
+              "width": 48.515625,
+              "height": 32,
+              "color": "rgb(255, 255, 255)",
+              "fontSize": "14px",
+              "lineHeight": "20px",
+              "text": "Domain"
+            },
+            "control": {
+              "x": 124.234375,
+              "y": 220,
+              "width": 219.765625,
+              "height": 32,
+              "color": "rgb(255, 255, 255)",
+              "fontSize": "14px",
+              "lineHeight": "20px",
+              "text": ""
+            },
+            "message": {
+              "x": 124.234375,
+              "y": 254,
+              "width": 219.765625,
+              "height": 16,
+              "color": "rgb(173, 173, 173)",
+              "fontSize": "12px",
+              "lineHeight": "16px",
+              "text": "Available"
+            },
+            "icon": {
+              "x": 124.234375,
+              "y": 256,
+              "width": 12,
+              "height": 12,
+              "color": "rgb(84, 176, 84)",
+              "fontSize": "12px",
+              "lineHeight": "0px",
+              "text": ""
+            },
+            "hint": null
+          },
+          "boxes": {
+            "root": {
+              "actual": {
+                "height": 50.0,
+                "width": 328.0,
+                "x": 16.0,
+                "y": 220.0
+              },
+              "error": 0.0
+            },
+            "label": {
+              "actual": {
+                "height": 32.0,
+                "width": 49.0,
+                "x": 16.0,
+                "y": 220.0
+              },
+              "error": 0.484375
+            },
+            "control": {
+              "actual": {
+                "height": 32.0,
+                "width": 220.0,
+                "x": 124.0,
+                "y": 220.0
+              },
+              "error": 0.234375
+            },
+            "message": {
+              "actual": {
+                "height": 16.0,
+                "width": 220.0,
+                "x": 124.0,
+                "y": 254.0
+              },
+              "error": 0.234375
+            },
+            "icon": {
+              "actual": {
+                "height": 12.0,
+                "width": 12.0,
+                "x": 124.0,
+                "y": 256.0
+              },
+              "error": 0.234375
+            }
+          },
+          "samples": [
+            [
+              [
+                102,
+                102,
+                102
+              ],
+              [
+                102,
+                102,
+                102
+              ]
+            ],
+            [
+              [
+                41,
+                41,
+                41
+              ],
+              [
+                41,
+                41,
+                41
+              ]
+            ],
+            [
+              [
+                173,
+                173,
+                173
+              ],
+              [
+                173,
+                173,
+                173
+              ]
+            ]
+          ],
+          "changedPixels": 303
+        },
+        {
+          "reference": {
+            "root": {
+              "x": 16,
+              "y": 282,
+              "width": 328,
+              "height": 50,
+              "color": "rgb(255, 255, 255)",
+              "fontSize": "14px",
+              "lineHeight": "20px",
+              "text": "NoteOptional"
+            },
+            "label": {
+              "x": 16,
+              "y": 282,
+              "width": 30.75,
+              "height": 32,
+              "color": "rgb(255, 255, 255)",
+              "fontSize": "14px",
+              "lineHeight": "20px",
+              "text": "Note"
+            },
+            "control": {
+              "x": 124.234375,
+              "y": 282,
+              "width": 219.765625,
+              "height": 32,
+              "color": "rgb(255, 255, 255)",
+              "fontSize": "14px",
+              "lineHeight": "20px",
+              "text": ""
+            },
+            "message": {
+              "x": 124.234375,
+              "y": 316,
+              "width": 219.765625,
+              "height": 16,
+              "color": "rgb(173, 173, 173)",
+              "fontSize": "12px",
+              "lineHeight": "16px",
+              "text": "Optional"
+            },
+            "icon": null,
+            "hint": null
+          },
+          "boxes": {
+            "root": {
+              "actual": {
+                "height": 50.0,
+                "width": 328.0,
+                "x": 16.0,
+                "y": 282.0
+              },
+              "error": 0.0
+            },
+            "label": {
+              "actual": {
+                "height": 32.0,
+                "width": 31.0,
+                "x": 16.0,
+                "y": 282.0
+              },
+              "error": 0.25
+            },
+            "control": {
+              "actual": {
+                "height": 32.0,
+                "width": 220.0,
+                "x": 124.0,
+                "y": 282.0
+              },
+              "error": 0.234375
+            },
+            "message": {
+              "actual": {
+                "height": 16.0,
+                "width": 220.0,
+                "x": 124.0,
+                "y": 316.0
+              },
+              "error": 0.234375
+            }
+          },
+          "samples": [
+            [
+              [
+                102,
+                102,
+                102
+              ],
+              [
+                102,
+                102,
+                102
+              ]
+            ],
+            [
+              [
+                41,
+                41,
+                41
+              ],
+              [
+                41,
+                41,
+                41
+              ]
+            ],
+            [
+              [
+                173,
+                173,
+                173
+              ],
+              [
+                173,
+                173,
+                173
+              ]
+            ]
+          ],
+          "changedPixels": 268
+        }
+      ]
+    },
+    "dark-2-horizontal": {
+      "frames": [
+        "c67b76d01ac255497640cb91be2235d23ecc7de3e727b12ff9222ed1ecc954ed",
+        "c67b76d01ac255497640cb91be2235d23ecc7de3e727b12ff9222ed1ecc954ed",
+        "c67b76d01ac255497640cb91be2235d23ecc7de3e727b12ff9222ed1ecc954ed",
+        "c67b76d01ac255497640cb91be2235d23ecc7de3e727b12ff9222ed1ecc954ed",
+        "c67b76d01ac255497640cb91be2235d23ecc7de3e727b12ff9222ed1ecc954ed"
+      ],
+      "native": "e9f160e64aed29289dbef11d4366286af3420d3b347c3d32ee01dbd31571122f",
+      "steps": [
+        {
+          "assertStyle": {
+            "label": "Public name",
+            "color": "#adadad",
+            "fontSize": 12
+          }
+        },
+        {
+          "clipboard": ""
+        },
+        {
+          "clickAt": [
+            20,
+            26
+          ]
+        },
+        {
+          "type": "A"
+        },
+        {
+          "key": "Control+a"
+        },
+        {
+          "key": "Control+c"
+        },
+        {
+          "assertClipboard": "A"
+        },
+        {
+          "key": "ArrowRight"
+        },
+        {
+          "assertStyle": {
+            "label": "Already taken",
+            "color": "#e37d80",
+            "fontSize": 12
+          }
+        },
+        {
+          "assertStyle": {
+            "label": "Use letters",
+            "color": "#adadad",
+            "fontSize": 12
+          }
+        },
+        {
+          "clipboard": ""
+        },
+        {
+          "clickAt": [
+            20,
+            88
+          ]
+        },
+        {
+          "type": "B"
+        },
+        {
+          "key": "Control+a"
+        },
+        {
+          "key": "Control+c"
+        },
+        {
+          "assertClipboard": "B"
+        },
+        {
+          "key": "ArrowRight"
+        },
+        {
+          "assertStyle": {
+            "label": "Check spelling",
+            "color": "#adadad",
+            "fontSize": 12
+          }
+        },
+        {
+          "clipboard": ""
+        },
+        {
+          "clickAt": [
+            20,
+            168
+          ]
+        },
+        {
+          "type": "C"
+        },
+        {
+          "key": "Control+a"
+        },
+        {
+          "key": "Control+c"
+        },
+        {
+          "assertClipboard": "C"
+        },
+        {
+          "key": "ArrowRight"
+        },
+        {
+          "assertStyle": {
+            "label": "Available",
+            "color": "#adadad",
+            "fontSize": 12
+          }
+        },
+        {
+          "clipboard": ""
+        },
+        {
+          "clickAt": [
+            20,
+            230
+          ]
+        },
+        {
+          "type": "D"
+        },
+        {
+          "key": "Control+a"
+        },
+        {
+          "key": "Control+c"
+        },
+        {
+          "assertClipboard": "D"
+        },
+        {
+          "key": "ArrowRight"
+        },
+        {
+          "assertStyle": {
+            "label": "Optional",
+            "color": "#adadad",
+            "fontSize": 12
+          }
+        },
+        {
+          "clipboard": ""
+        },
+        {
+          "clickAt": [
+            20,
+            292
+          ]
+        },
+        {
+          "type": "E"
+        },
+        {
+          "key": "Control+a"
+        },
+        {
+          "key": "Control+c"
+        },
+        {
+          "assertClipboard": "E"
+        },
+        {
+          "key": "ArrowRight"
+        }
+      ],
+      "edited": "308b708da0f11f6150f98e9cecfb16af7491a6b737a13a73aabe1a82475e13a3",
+      "events": [
+        {
+          "args": [
+            "A"
+          ],
+          "key": "",
+          "name": "update:modelValue",
+          "sequence": 1,
+          "site": 2
+        },
+        {
+          "args": [
+            "B"
+          ],
+          "key": "",
+          "name": "update:modelValue",
+          "sequence": 2,
+          "site": 6
+        },
+        {
+          "args": [
+            "C"
+          ],
+          "key": "",
+          "name": "update:modelValue",
+          "sequence": 3,
+          "site": 10
+        },
+        {
+          "args": [
+            "D"
+          ],
+          "key": "",
+          "name": "update:modelValue",
+          "sequence": 4,
+          "site": 14
+        },
+        {
+          "args": [
+            "E"
+          ],
+          "key": "",
+          "name": "update:modelValue",
+          "sequence": 5,
+          "site": 18
+        }
+      ],
+      "rows": [
+        {
+          "reference": {
+            "root": {
+              "x": 16,
+              "y": 16,
+              "width": 328,
+              "height": 50,
+              "color": "rgb(255, 255, 255)",
+              "fontSize": "14px",
+              "lineHeight": "20px",
+              "text": "Name*Public name"
+            },
+            "label": {
+              "x": 16,
+              "y": 16,
+              "width": 46.828125,
+              "height": 32,
+              "color": "rgb(255, 255, 255)",
+              "fontSize": "14px",
+              "lineHeight": "20px",
+              "text": "Name*"
+            },
+            "control": {
+              "x": 124.234375,
+              "y": 16,
+              "width": 219.765625,
+              "height": 32,
+              "color": "rgb(255, 255, 255)",
+              "fontSize": "14px",
+              "lineHeight": "20px",
+              "text": ""
+            },
+            "message": null,
+            "icon": null,
+            "hint": {
+              "x": 124.234375,
+              "y": 50,
+              "width": 219.765625,
+              "height": 16,
+              "color": "rgb(173, 173, 173)",
+              "fontSize": "12px",
+              "lineHeight": "16px",
+              "text": "Public name"
+            }
+          },
+          "boxes": {
+            "root": {
+              "actual": {
+                "height": 50.0,
+                "width": 328.0,
+                "x": 16.0,
+                "y": 16.0
+              },
+              "error": 0.0
+            },
+            "label": {
+              "actual": {
+                "height": 32.0,
+                "width": 47.0,
+                "x": 16.0,
+                "y": 16.0
+              },
+              "error": 0.171875
+            },
+            "control": {
+              "actual": {
+                "height": 32.0,
+                "width": 220.0,
+                "x": 124.0,
+                "y": 16.0
+              },
+              "error": 0.234375
+            },
+            "hint": {
+              "actual": {
+                "height": 16.0,
+                "width": 220.0,
+                "x": 124.0,
+                "y": 50.0
+              },
+              "error": 0.234375
+            }
+          },
+          "samples": [
+            [
+              [
+                102,
+                102,
+                102
+              ],
+              [
+                102,
+                102,
+                102
+              ]
+            ],
+            [
+              [
+                41,
+                41,
+                41
+              ],
+              [
+                41,
+                41,
+                41
+              ]
+            ],
+            [
+              [
+                173,
+                173,
+                173
+              ],
+              [
+                173,
+                173,
+                173
+              ]
+            ]
+          ],
+          "changedPixels": 1076
+        },
+        {
+          "reference": {
+            "root": {
+              "x": 16,
+              "y": 78,
+              "width": 328,
+              "height": 68,
+              "color": "rgb(255, 255, 255)",
+              "fontSize": "14px",
+              "lineHeight": "20px",
+              "text": "AccountAlready takenUse letters"
+            },
+            "label": {
+              "x": 16,
+              "y": 78,
+              "width": 50.765625,
+              "height": 32,
+              "color": "rgb(255, 255, 255)",
+              "fontSize": "14px",
+              "lineHeight": "20px",
+              "text": "Account"
+            },
+            "control": {
+              "x": 124.234375,
+              "y": 78,
+              "width": 219.765625,
+              "height": 32,
+              "color": "rgb(255, 255, 255)",
+              "fontSize": "14px",
+              "lineHeight": "20px",
+              "text": ""
+            },
+            "message": {
+              "x": 124.234375,
+              "y": 112,
+              "width": 219.765625,
+              "height": 16,
+              "color": "rgb(227, 125, 128)",
+              "fontSize": "12px",
+              "lineHeight": "16px",
+              "text": "Already taken"
+            },
+            "icon": {
+              "x": 124.234375,
+              "y": 114,
+              "width": 12,
+              "height": 12,
+              "color": "rgb(227, 125, 128)",
+              "fontSize": "12px",
+              "lineHeight": "0px",
+              "text": ""
+            },
+            "hint": {
+              "x": 124.234375,
+              "y": 130,
+              "width": 219.765625,
+              "height": 16,
+              "color": "rgb(173, 173, 173)",
+              "fontSize": "12px",
+              "lineHeight": "16px",
+              "text": "Use letters"
+            }
+          },
+          "boxes": {
+            "root": {
+              "actual": {
+                "height": 68.0,
+                "width": 328.0,
+                "x": 16.0,
+                "y": 78.0
+              },
+              "error": 0.0
+            },
+            "label": {
+              "actual": {
+                "height": 32.0,
+                "width": 51.0,
+                "x": 16.0,
+                "y": 78.0
+              },
+              "error": 0.234375
+            },
+            "control": {
+              "actual": {
+                "height": 32.0,
+                "width": 220.0,
+                "x": 124.0,
+                "y": 78.0
+              },
+              "error": 0.234375
+            },
+            "hint": {
+              "actual": {
+                "height": 16.0,
+                "width": 220.0,
+                "x": 124.0,
+                "y": 130.0
+              },
+              "error": 0.234375
+            },
+            "message": {
+              "actual": {
+                "height": 16.0,
+                "width": 220.0,
+                "x": 124.0,
+                "y": 112.0
+              },
+              "error": 0.234375
+            },
+            "icon": {
+              "actual": {
+                "height": 12.0,
+                "width": 12.0,
+                "x": 124.0,
+                "y": 114.0
+              },
+              "error": 0.234375
+            }
+          },
+          "samples": [
+            [
+              [
+                227,
+                125,
+                128
+              ],
+              [
+                227,
+                125,
+                128
+              ]
+            ],
+            [
+              [
+                41,
+                41,
+                41
+              ],
+              [
+                41,
+                41,
+                41
+              ]
+            ],
+            [
+              [
+                227,
+                125,
+                128
+              ],
+              [
+                227,
+                125,
+                128
+              ]
+            ]
+          ],
+          "changedPixels": 2197
+        },
+        {
+          "reference": {
+            "root": {
+              "x": 16,
+              "y": 158,
+              "width": 328,
+              "height": 50,
+              "color": "rgb(255, 255, 255)",
+              "fontSize": "14px",
+              "lineHeight": "20px",
+              "text": "AliasCheck spelling"
+            },
+            "label": {
+              "x": 16,
+              "y": 158,
+              "width": 28.875,
+              "height": 32,
+              "color": "rgb(255, 255, 255)",
+              "fontSize": "14px",
+              "lineHeight": "20px",
+              "text": "Alias"
+            },
+            "control": {
+              "x": 124.234375,
+              "y": 158,
+              "width": 219.765625,
+              "height": 32,
+              "color": "rgb(255, 255, 255)",
+              "fontSize": "14px",
+              "lineHeight": "20px",
+              "text": ""
+            },
+            "message": {
+              "x": 124.234375,
+              "y": 192,
+              "width": 219.765625,
+              "height": 16,
+              "color": "rgb(173, 173, 173)",
+              "fontSize": "12px",
+              "lineHeight": "16px",
+              "text": "Check spelling"
+            },
+            "icon": {
+              "x": 124.234375,
+              "y": 194,
+              "width": 12,
+              "height": 12,
+              "color": "rgb(233, 131, 94)",
+              "fontSize": "12px",
+              "lineHeight": "0px",
+              "text": ""
+            },
+            "hint": null
+          },
+          "boxes": {
+            "root": {
+              "actual": {
+                "height": 50.0,
+                "width": 328.0,
+                "x": 16.0,
+                "y": 158.0
+              },
+              "error": 0.0
+            },
+            "label": {
+              "actual": {
+                "height": 32.0,
+                "width": 29.0,
+                "x": 16.0,
+                "y": 158.0
+              },
+              "error": 0.125
+            },
+            "control": {
+              "actual": {
+                "height": 32.0,
+                "width": 220.0,
+                "x": 124.0,
+                "y": 158.0
+              },
+              "error": 0.234375
+            },
+            "message": {
+              "actual": {
+                "height": 16.0,
+                "width": 220.0,
+                "x": 124.0,
+                "y": 192.0
+              },
+              "error": 0.234375
+            },
+            "icon": {
+              "actual": {
+                "height": 12.0,
+                "width": 12.0,
+                "x": 124.0,
+                "y": 194.0
+              },
+              "error": 0.234375
+            }
+          },
+          "samples": [
+            [
+              [
+                102,
+                102,
+                102
+              ],
+              [
+                102,
+                102,
+                102
+              ]
+            ],
+            [
+              [
+                41,
+                41,
+                41
+              ],
+              [
+                41,
+                41,
+                41
+              ]
+            ],
+            [
+              [
+                173,
+                173,
+                173
+              ],
+              [
+                173,
+                173,
+                173
+              ]
+            ]
+          ],
+          "changedPixels": 1387
+        },
+        {
+          "reference": {
+            "root": {
+              "x": 16,
+              "y": 220,
+              "width": 328,
+              "height": 50,
+              "color": "rgb(255, 255, 255)",
+              "fontSize": "14px",
+              "lineHeight": "20px",
+              "text": "DomainAvailable"
+            },
+            "label": {
+              "x": 16,
+              "y": 220,
+              "width": 48.515625,
+              "height": 32,
+              "color": "rgb(255, 255, 255)",
+              "fontSize": "14px",
+              "lineHeight": "20px",
+              "text": "Domain"
+            },
+            "control": {
+              "x": 124.234375,
+              "y": 220,
+              "width": 219.765625,
+              "height": 32,
+              "color": "rgb(255, 255, 255)",
+              "fontSize": "14px",
+              "lineHeight": "20px",
+              "text": ""
+            },
+            "message": {
+              "x": 124.234375,
+              "y": 254,
+              "width": 219.765625,
+              "height": 16,
+              "color": "rgb(173, 173, 173)",
+              "fontSize": "12px",
+              "lineHeight": "16px",
+              "text": "Available"
+            },
+            "icon": {
+              "x": 124.234375,
+              "y": 256,
+              "width": 12,
+              "height": 12,
+              "color": "rgb(84, 176, 84)",
+              "fontSize": "12px",
+              "lineHeight": "0px",
+              "text": ""
+            },
+            "hint": null
+          },
+          "boxes": {
+            "root": {
+              "actual": {
+                "height": 50.0,
+                "width": 328.0,
+                "x": 16.0,
+                "y": 220.0
+              },
+              "error": 0.0
+            },
+            "label": {
+              "actual": {
+                "height": 32.0,
+                "width": 49.0,
+                "x": 16.0,
+                "y": 220.0
+              },
+              "error": 0.484375
+            },
+            "control": {
+              "actual": {
+                "height": 32.0,
+                "width": 220.0,
+                "x": 124.0,
+                "y": 220.0
+              },
+              "error": 0.234375
+            },
+            "message": {
+              "actual": {
+                "height": 16.0,
+                "width": 220.0,
+                "x": 124.0,
+                "y": 254.0
+              },
+              "error": 0.234375
+            },
+            "icon": {
+              "actual": {
+                "height": 12.0,
+                "width": 12.0,
+                "x": 124.0,
+                "y": 256.0
+              },
+              "error": 0.234375
+            }
+          },
+          "samples": [
+            [
+              [
+                102,
+                102,
+                102
+              ],
+              [
+                102,
+                102,
+                102
+              ]
+            ],
+            [
+              [
+                41,
+                41,
+                41
+              ],
+              [
+                41,
+                41,
+                41
+              ]
+            ],
+            [
+              [
+                173,
+                173,
+                173
+              ],
+              [
+                173,
+                173,
+                173
+              ]
+            ]
+          ],
+          "changedPixels": 991
+        },
+        {
+          "reference": {
+            "root": {
+              "x": 16,
+              "y": 282,
+              "width": 328,
+              "height": 50,
+              "color": "rgb(255, 255, 255)",
+              "fontSize": "14px",
+              "lineHeight": "20px",
+              "text": "NoteOptional"
+            },
+            "label": {
+              "x": 16,
+              "y": 282,
+              "width": 30.75,
+              "height": 32,
+              "color": "rgb(255, 255, 255)",
+              "fontSize": "14px",
+              "lineHeight": "20px",
+              "text": "Note"
+            },
+            "control": {
+              "x": 124.234375,
+              "y": 282,
+              "width": 219.765625,
+              "height": 32,
+              "color": "rgb(255, 255, 255)",
+              "fontSize": "14px",
+              "lineHeight": "20px",
+              "text": ""
+            },
+            "message": {
+              "x": 124.234375,
+              "y": 316,
+              "width": 219.765625,
+              "height": 16,
+              "color": "rgb(173, 173, 173)",
+              "fontSize": "12px",
+              "lineHeight": "16px",
+              "text": "Optional"
+            },
+            "icon": null,
+            "hint": null
+          },
+          "boxes": {
+            "root": {
+              "actual": {
+                "height": 50.0,
+                "width": 328.0,
+                "x": 16.0,
+                "y": 282.0
+              },
+              "error": 0.0
+            },
+            "label": {
+              "actual": {
+                "height": 32.0,
+                "width": 31.0,
+                "x": 16.0,
+                "y": 282.0
+              },
+              "error": 0.25
+            },
+            "control": {
+              "actual": {
+                "height": 32.0,
+                "width": 220.0,
+                "x": 124.0,
+                "y": 282.0
+              },
+              "error": 0.234375
+            },
+            "message": {
+              "actual": {
+                "height": 16.0,
+                "width": 220.0,
+                "x": 124.0,
+                "y": 316.0
+              },
+              "error": 0.234375
+            }
+          },
+          "samples": [
+            [
+              [
+                102,
+                102,
+                102
+              ],
+              [
+                102,
+                102,
+                102
+              ]
+            ],
+            [
+              [
+                41,
+                41,
+                41
+              ],
+              [
+                41,
+                41,
+                41
+              ]
+            ],
+            [
+              [
+                173,
+                173,
+                173
+              ],
+              [
+                173,
+                173,
+                173
+              ]
+            ]
+          ],
+          "changedPixels": 831
+        }
+      ]
+    }
+  },
+  "issues": []
+}

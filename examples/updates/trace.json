@@ -1,0 +1,8 @@
+[
+  {"click":"Name"},
+  {"assertVisible":"Ready"},
+  {"key":"a"},
+  {"screenshot":"target/edit-first.png"},
+  {"key":"b"},
+  {"screenshot":"target/edit-second.png"}
+]

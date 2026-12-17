@@ -1,0 +1,11 @@
+<script setup>
+const value = ref("Auto")
+</script>
+<template>
+  <Window width="240px" height="80px">
+    <select accessible-label="Mode" v-model="value">
+      <option>Auto</option>
+      <option>Manual</option>
+    </select>
+  </Window>
+</template>

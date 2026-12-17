@@ -1,0 +1,147 @@
+{
+  "reference": {
+    "browser": "159.0.8154.59",
+    "frames": {
+      "1": [
+        "cc7b962a28a5758f44c42d707aa4ffd2b851f01bf1a63c63ade86f9c494b0952",
+        "cc7b962a28a5758f44c42d707aa4ffd2b851f01bf1a63c63ade86f9c494b0952",
+        "cc7b962a28a5758f44c42d707aa4ffd2b851f01bf1a63c63ade86f9c494b0952",
+        "cc7b962a28a5758f44c42d707aa4ffd2b851f01bf1a63c63ade86f9c494b0952",
+        "cc7b962a28a5758f44c42d707aa4ffd2b851f01bf1a63c63ade86f9c494b0952"
+      ],
+      "2": [
+        "bee36f5523779803b86104c92ebc04456fbf9586b70e76c8504f483cea3856a4",
+        "bee36f5523779803b86104c92ebc04456fbf9586b70e76c8504f483cea3856a4",
+        "bee36f5523779803b86104c92ebc04456fbf9586b70e76c8504f483cea3856a4",
+        "bee36f5523779803b86104c92ebc04456fbf9586b70e76c8504f483cea3856a4",
+        "bee36f5523779803b86104c92ebc04456fbf9586b70e76c8504f483cea3856a4"
+      ]
+    }
+  },
+  "cliSha256": "56a9587153ebe29fa693fa7af051a32db257f9b0222b31b1f25fc492b4ee3262",
+  "sources": {
+    "examples/probes/CheckStroke.ruvue": "39fdaefd08aabc08f19cacff393dabfac657362f5b1e5c80bb6511868a3c9402",
+    "crates/rufluent/components/forms/Checkbox.ruvue": "95d6ae17b2658ecfdf05d9d14fe21624fe5c8b01f30fb3875dc54d935941e59a",
+    "tools/reference/check-stroke.cjs": "50c1774c30786ae99aacc3e600aca8efaf6f4f8b9ea5c93d3c2f294c0de835c2",
+    "tools/reference/stable.cjs": "c8ad7ca241ac44693449bdefa43a9a9eed466e94f1b415799598702ef31a607c",
+    "tools/check_stroke.py": "002ec603a0c46b9263cf18f12b55969eb4c554c364382ca8cfe6d808fdb5f84f"
+  },
+  "cases": {
+    "1": {
+      "native": "e5e0f6b1d52e0f25ec705513e777905adb40a7e52153674ac81df20aa2f6e0ef",
+      "samples": [
+        {
+          "center": [
+            [
+              254,
+              254,
+              255
+            ],
+            [
+              255,
+              255,
+              255
+            ]
+          ],
+          "fill": [
+            [
+              15,
+              108,
+              189
+            ],
+            [
+              15,
+              108,
+              189
+            ]
+          ]
+        },
+        {
+          "center": [
+            [
+              36,
+              37,
+              37
+            ],
+            [
+              36,
+              36,
+              36
+            ]
+          ],
+          "fill": [
+            [
+              71,
+              158,
+              245
+            ],
+            [
+              71,
+              158,
+              245
+            ]
+          ]
+        }
+      ],
+      "changedPixels": 50
+    },
+    "2": {
+      "native": "8112c6447255baaafd75d11c7b2d3773b4d5b7c8fb64c4706d0448fc152655e2",
+      "samples": [
+        {
+          "center": [
+            [
+              254,
+              254,
+              255
+            ],
+            [
+              255,
+              255,
+              255
+            ]
+          ],
+          "fill": [
+            [
+              15,
+              108,
+              189
+            ],
+            [
+              15,
+              108,
+              189
+            ]
+          ]
+        },
+        {
+          "center": [
+            [
+              36,
+              37,
+              37
+            ],
+            [
+              36,
+              36,
+              36
+            ]
+          ],
+          "fill": [
+            [
+              71,
+              158,
+              245
+            ],
+            [
+              71,
+              158,
+              245
+            ]
+          ]
+        }
+      ],
+      "changedPixels": 108
+    }
+  }
+}

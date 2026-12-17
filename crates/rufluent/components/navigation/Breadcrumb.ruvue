@@ -1,0 +1,10 @@
+<script setup lang="ts">
+const props = withDefaults(defineProps<{ rtl?: boolean }>(), { rtl: false })
+</script>
+<template>
+  <div class="list" :class="{ reverse: rtl }"><slot/></div>
+</template>
+<style scoped>
+.list { flex-direction: row; align-items: center; }
+.reverse { flex-direction: row-reverse; }
+</style>

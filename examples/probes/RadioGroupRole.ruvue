@@ -1,0 +1,11 @@
+<script setup>
+const picked = ref(false)
+function select() { picked.value = true }
+</script>
+<template>
+  <Window width="240px" height="120px">
+    <div role="radiogroup" aria-label="Delivery">
+      <div role="radio" aria-label="Daily" :aria-checked="picked" @click="select"><Text>Daily</Text></div>
+    </div>
+  </Window>
+</template>

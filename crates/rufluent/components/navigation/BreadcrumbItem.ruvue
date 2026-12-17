@@ -1,0 +1,6 @@
+<template>
+  <div class="item"><slot/></div>
+</template>
+<style scoped>
+.item { flex-direction: row; align-items: center; color: var(--mutedInk); white-space: nowrap; }
+</style>

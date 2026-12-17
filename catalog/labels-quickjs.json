@@ -1,0 +1,1565 @@
+{
+  "engine": "quickjs",
+  "cliSha256": "f1e1996d044588788e898aa14dff469880e8a3f1778a98f07c6a7fa53f04e3cb",
+  "browser": "159.0.8154.59",
+  "version": "9.75.0",
+  "sources": {
+    "examples/label/App.ruvue": "9877f20673cda7a2618937d8825a25dcce5f60d1f217b2e17c31882acd453f3a",
+    "examples/label/Labels.ruvue": "5e88526708d90f64f8a67726aed3eb820530645e22e9773640698afc5edcd6ed",
+    "crates/rufluent/components/forms/Label.ruvue": "7ee0985d1bd238bf8b1d2bfb79b5109c1d85e46c63ab49d3527b5ffa8434e848",
+    "crates/rufluent/components/Theme.ruvue": "9722f7d9752969c9ee2a418fa242b703df13e8fd1b1ecc86a7dc30f2956e384b",
+    "tools/labels.py": "52542624e426323ec5a2aa55b540a269a0284f9373baec16ff853f31656efd6f",
+    "tools/preview.py": "77d19d5823b1c66f26911b0f5eb45f061332560c4773998e5d6f829a4b676243",
+    "tools/reference/labels.cjs": "b9421992ddee5a470447f3bece9480c02f31650807cbf839744691965649f56b",
+    "tools/reference/labels.jsx": "c90a48d87316ab75b0d326ce693f576740028a6db45c5fac7bea9f314e2ae14c",
+    "tools/reference/stable.cjs": "c8ad7ca241ac44693449bdefa43a9a9eed466e94f1b415799598702ef31a607c",
+    "tools/reference/package-lock.json": "a3e002df9d629a3cf0c1761b0410df6fec4904d21507d502060c96c027c85a1c"
+  },
+  "cases": {
+    "light-1": {
+      "styles": [
+        {
+          "assertStyle": {
+            "label": "Small",
+            "color": "#242424",
+            "fontSize": 12,
+            "fontWeight": 400
+          }
+        },
+        {
+          "assertStyle": {
+            "label": "Medium",
+            "color": "#242424",
+            "fontSize": 14,
+            "fontWeight": 400
+          }
+        },
+        {
+          "assertStyle": {
+            "label": "Large",
+            "color": "#242424",
+            "fontSize": 16,
+            "fontWeight": 600
+          }
+        },
+        {
+          "assertStyle": {
+            "label": "Semibold",
+            "color": "#242424",
+            "fontSize": 14,
+            "fontWeight": 600
+          }
+        },
+        {
+          "assertStyle": {
+            "label": "Required",
+            "color": "#242424",
+            "fontSize": 14,
+            "fontWeight": 400
+          }
+        },
+        {
+          "assertStyle": {
+            "label": "*",
+            "color": "#d13438",
+            "fontSize": 14,
+            "fontWeight": 400
+          }
+        },
+        {
+          "assertStyle": {
+            "label": "Disabled",
+            "color": "#bdbdbd",
+            "fontSize": 14,
+            "fontWeight": 400
+          }
+        },
+        {
+          "assertStyle": {
+            "label": "+",
+            "color": "#bdbdbd",
+            "fontSize": 14,
+            "fontWeight": 400
+          }
+        },
+        {
+          "assertStyle": {
+            "label": "Custom",
+            "color": "#242424",
+            "fontSize": 14,
+            "fontWeight": 400
+          }
+        },
+        {
+          "assertStyle": {
+            "label": "!",
+            "color": "#d13438",
+            "fontSize": 14,
+            "fontWeight": 400
+          }
+        }
+      ],
+      "frames": [
+        "f942c3b85bbc5afcf1d8017761a22458dd830d31c84fc3a79e615dcf89303a53",
+        "f942c3b85bbc5afcf1d8017761a22458dd830d31c84fc3a79e615dcf89303a53",
+        "f942c3b85bbc5afcf1d8017761a22458dd830d31c84fc3a79e615dcf89303a53",
+        "f942c3b85bbc5afcf1d8017761a22458dd830d31c84fc3a79e615dcf89303a53",
+        "f942c3b85bbc5afcf1d8017761a22458dd830d31c84fc3a79e615dcf89303a53"
+      ],
+      "nativeSha256": "dd2972c160766afe07b7fcccbe874d4ee2f255d3445512591dc7634373ce8e5b",
+      "rows": [
+        {
+          "reference": {
+            "x": 16,
+            "y": 16,
+            "width": 28.640625,
+            "height": 16,
+            "color": "rgb(36, 36, 36)",
+            "fontSize": "12px",
+            "lineHeight": "16px",
+            "fontWeight": "400",
+            "paddingLeft": "0px",
+            "text": "Small",
+            "marker": null
+          },
+          "native": {
+            "height": 16.0,
+            "width": 29.0,
+            "x": 16.0,
+            "y": 16.0
+          },
+          "edgeError": 0.359375,
+          "ink": [
+            [
+              16,
+              4,
+              44,
+              13
+            ],
+            [
+              16,
+              4,
+              44,
+              13
+            ]
+          ],
+          "inkError": 0.0
+        },
+        {
+          "reference": {
+            "x": 16,
+            "y": 40,
+            "width": 51.515625,
+            "height": 20,
+            "color": "rgb(36, 36, 36)",
+            "fontSize": "14px",
+            "lineHeight": "20px",
+            "fontWeight": "400",
+            "paddingLeft": "0px",
+            "text": "Medium",
+            "marker": null
+          },
+          "native": {
+            "height": 20.0,
+            "width": 52.0,
+            "x": 16.0,
+            "y": 40.0
+          },
+          "edgeError": 0.484375,
+          "ink": [
+            [
+              17,
+              5,
+              67,
+              15
+            ],
+            [
+              17,
+              5,
+              67,
+              15
+            ]
+          ],
+          "inkError": 0.0
+        },
+        {
+          "reference": {
+            "x": 16,
+            "y": 68,
+            "width": 40.09375,
+            "height": 22,
+            "color": "rgb(36, 36, 36)",
+            "fontSize": "16px",
+            "lineHeight": "22px",
+            "fontWeight": "600",
+            "paddingLeft": "0px",
+            "text": "Large",
+            "marker": null
+          },
+          "native": {
+            "height": 22.0,
+            "width": 41.0,
+            "x": 16.0,
+            "y": 68.0
+          },
+          "edgeError": 0.90625,
+          "ink": [
+            [
+              17,
+              6,
+              56,
+              21
+            ],
+            [
+              17,
+              6,
+              56,
+              21
+            ]
+          ],
+          "inkError": 0.0
+        },
+        {
+          "reference": {
+            "x": 16,
+            "y": 98,
+            "width": 60.015625,
+            "height": 20,
+            "color": "rgb(36, 36, 36)",
+            "fontSize": "14px",
+            "lineHeight": "20px",
+            "fontWeight": "600",
+            "paddingLeft": "0px",
+            "text": "Semibold",
+            "marker": null
+          },
+          "native": {
+            "height": 20.0,
+            "width": 61.0,
+            "x": 16.0,
+            "y": 98.0
+          },
+          "edgeError": 0.984375,
+          "ink": [
+            [
+              16,
+              5,
+              75,
+              15
+            ],
+            [
+              16,
+              5,
+              75,
+              15
+            ]
+          ],
+          "inkError": 0.0
+        },
+        {
+          "reference": {
+            "x": 16,
+            "y": 126,
+            "width": 65.125,
+            "height": 20,
+            "color": "rgb(36, 36, 36)",
+            "fontSize": "14px",
+            "lineHeight": "20px",
+            "fontWeight": "400",
+            "paddingLeft": "0px",
+            "text": "Required*",
+            "marker": {
+              "x": 71.28125,
+              "y": 126,
+              "width": 9.84375,
+              "height": 19,
+              "color": "rgb(209, 52, 56)",
+              "fontSize": "14px",
+              "lineHeight": "20px",
+              "fontWeight": "400",
+              "paddingLeft": "4px",
+              "text": "*"
+            }
+          },
+          "native": {
+            "height": 20.0,
+            "width": 66.0,
+            "x": 16.0,
+            "y": 126.0
+          },
+          "edgeError": 0.875,
+          "ink": [
+            [
+              17,
+              5,
+              81,
+              18
+            ],
+            [
+              17,
+              5,
+              81,
+              18
+            ]
+          ],
+          "inkError": 0.0
+        },
+        {
+          "reference": {
+            "x": 16,
+            "y": 154,
+            "width": 67.046875,
+            "height": 20,
+            "color": "rgb(189, 189, 189)",
+            "fontSize": "14px",
+            "lineHeight": "20px",
+            "fontWeight": "400",
+            "paddingLeft": "0px",
+            "text": "Disabled+",
+            "marker": {
+              "x": 69.46875,
+              "y": 154,
+              "width": 13.578125,
+              "height": 19,
+              "color": "rgb(189, 189, 189)",
+              "fontSize": "14px",
+              "lineHeight": "20px",
+              "fontWeight": "400",
+              "paddingLeft": "4px",
+              "text": "+"
+            }
+          },
+          "native": {
+            "height": 20.0,
+            "width": 68.0,
+            "x": 16.0,
+            "y": 154.0
+          },
+          "edgeError": 0.953125,
+          "ink": [
+            [
+              17,
+              5,
+              82,
+              15
+            ],
+            [
+              17,
+              5,
+              82,
+              15
+            ]
+          ],
+          "inkError": 0.0
+        },
+        {
+          "reference": {
+            "x": 16,
+            "y": 182,
+            "width": 55.53125,
+            "height": 20,
+            "color": "rgb(36, 36, 36)",
+            "fontSize": "14px",
+            "lineHeight": "20px",
+            "fontWeight": "400",
+            "paddingLeft": "0px",
+            "text": "Custom!",
+            "marker": {
+              "x": 63.546875,
+              "y": 182,
+              "width": 7.984375,
+              "height": 19,
+              "color": "rgb(209, 52, 56)",
+              "fontSize": "14px",
+              "lineHeight": "20px",
+              "fontWeight": "400",
+              "paddingLeft": "4px",
+              "text": "!"
+            }
+          },
+          "native": {
+            "height": 20.0,
+            "width": 56.0,
+            "x": 16.0,
+            "y": 182.0
+          },
+          "edgeError": 0.46875,
+          "ink": [
+            [
+              16,
+              5,
+              70,
+              15
+            ],
+            [
+              16,
+              5,
+              71,
+              15
+            ]
+          ],
+          "inkError": 1.0
+        }
+      ]
+    },
+    "light-2": {
+      "styles": [
+        {
+          "assertStyle": {
+            "label": "Small",
+            "color": "#242424",
+            "fontSize": 12,
+            "fontWeight": 400
+          }
+        },
+        {
+          "assertStyle": {
+            "label": "Medium",
+            "color": "#242424",
+            "fontSize": 14,
+            "fontWeight": 400
+          }
+        },
+        {
+          "assertStyle": {
+            "label": "Large",
+            "color": "#242424",
+            "fontSize": 16,
+            "fontWeight": 600
+          }
+        },
+        {
+          "assertStyle": {
+            "label": "Semibold",
+            "color": "#242424",
+            "fontSize": 14,
+            "fontWeight": 600
+          }
+        },
+        {
+          "assertStyle": {
+            "label": "Required",
+            "color": "#242424",
+            "fontSize": 14,
+            "fontWeight": 400
+          }
+        },
+        {
+          "assertStyle": {
+            "label": "*",
+            "color": "#d13438",
+            "fontSize": 14,
+            "fontWeight": 400
+          }
+        },
+        {
+          "assertStyle": {
+            "label": "Disabled",
+            "color": "#bdbdbd",
+            "fontSize": 14,
+            "fontWeight": 400
+          }
+        },
+        {
+          "assertStyle": {
+            "label": "+",
+            "color": "#bdbdbd",
+            "fontSize": 14,
+            "fontWeight": 400
+          }
+        },
+        {
+          "assertStyle": {
+            "label": "Custom",
+            "color": "#242424",
+            "fontSize": 14,
+            "fontWeight": 400
+          }
+        },
+        {
+          "assertStyle": {
+            "label": "!",
+            "color": "#d13438",
+            "fontSize": 14,
+            "fontWeight": 400
+          }
+        }
+      ],
+      "frames": [
+        "e08df833217b401c29333b1b22e341665ad31314d5df9041b914fb7b71c92355",
+        "e08df833217b401c29333b1b22e341665ad31314d5df9041b914fb7b71c92355",
+        "e08df833217b401c29333b1b22e341665ad31314d5df9041b914fb7b71c92355",
+        "e08df833217b401c29333b1b22e341665ad31314d5df9041b914fb7b71c92355",
+        "e08df833217b401c29333b1b22e341665ad31314d5df9041b914fb7b71c92355"
+      ],
+      "nativeSha256": "01bc7038f6f9d2e895babd176e2fd4cb1bb3c30a98c66c8d37f852bf1cef5df6",
+      "rows": [
+        {
+          "reference": {
+            "x": 16,
+            "y": 16,
+            "width": 28.640625,
+            "height": 16,
+            "color": "rgb(36, 36, 36)",
+            "fontSize": "12px",
+            "lineHeight": "16px",
+            "fontWeight": "400",
+            "paddingLeft": "0px",
+            "text": "Small",
+            "marker": null
+          },
+          "native": {
+            "height": 16.0,
+            "width": 29.0,
+            "x": 16.0,
+            "y": 16.0
+          },
+          "edgeError": 0.359375,
+          "ink": [
+            [
+              33,
+              8,
+              88,
+              26
+            ],
+            [
+              33,
+              8,
+              88,
+              26
+            ]
+          ],
+          "inkError": 0.0
+        },
+        {
+          "reference": {
+            "x": 16,
+            "y": 40,
+            "width": 51.515625,
+            "height": 20,
+            "color": "rgb(36, 36, 36)",
+            "fontSize": "14px",
+            "lineHeight": "20px",
+            "fontWeight": "400",
+            "paddingLeft": "0px",
+            "text": "Medium",
+            "marker": null
+          },
+          "native": {
+            "height": 20.0,
+            "width": 52.0,
+            "x": 16.0,
+            "y": 40.0
+          },
+          "edgeError": 0.484375,
+          "ink": [
+            [
+              34,
+              9,
+              134,
+              30
+            ],
+            [
+              34,
+              9,
+              134,
+              30
+            ]
+          ],
+          "inkError": 0.0
+        },
+        {
+          "reference": {
+            "x": 16,
+            "y": 68,
+            "width": 40.09375,
+            "height": 22,
+            "color": "rgb(36, 36, 36)",
+            "fontSize": "16px",
+            "lineHeight": "22px",
+            "fontWeight": "600",
+            "paddingLeft": "0px",
+            "text": "Large",
+            "marker": null
+          },
+          "native": {
+            "height": 22.0,
+            "width": 41.0,
+            "x": 16.0,
+            "y": 68.0
+          },
+          "edgeError": 0.90625,
+          "ink": [
+            [
+              34,
+              11,
+              112,
+              41
+            ],
+            [
+              34,
+              11,
+              112,
+              41
+            ]
+          ],
+          "inkError": 0.0
+        },
+        {
+          "reference": {
+            "x": 16,
+            "y": 98,
+            "width": 60.015625,
+            "height": 20,
+            "color": "rgb(36, 36, 36)",
+            "fontSize": "14px",
+            "lineHeight": "20px",
+            "fontWeight": "600",
+            "paddingLeft": "0px",
+            "text": "Semibold",
+            "marker": null
+          },
+          "native": {
+            "height": 20.0,
+            "width": 61.0,
+            "x": 16.0,
+            "y": 98.0
+          },
+          "edgeError": 0.984375,
+          "ink": [
+            [
+              33,
+              9,
+              151,
+              30
+            ],
+            [
+              33,
+              9,
+              150,
+              30
+            ]
+          ],
+          "inkError": 0.5
+        },
+        {
+          "reference": {
+            "x": 16,
+            "y": 126,
+            "width": 65.125,
+            "height": 20,
+            "color": "rgb(36, 36, 36)",
+            "fontSize": "14px",
+            "lineHeight": "20px",
+            "fontWeight": "400",
+            "paddingLeft": "0px",
+            "text": "Required*",
+            "marker": {
+              "x": 71.28125,
+              "y": 126,
+              "width": 9.84375,
+              "height": 19,
+              "color": "rgb(209, 52, 56)",
+              "fontSize": "14px",
+              "lineHeight": "20px",
+              "fontWeight": "400",
+              "paddingLeft": "4px",
+              "text": "*"
+            }
+          },
+          "native": {
+            "height": 20.0,
+            "width": 66.0,
+            "x": 16.0,
+            "y": 126.0
+          },
+          "edgeError": 0.875,
+          "ink": [
+            [
+              34,
+              9,
+              161,
+              36
+            ],
+            [
+              34,
+              9,
+              163,
+              36
+            ]
+          ],
+          "inkError": 1.0
+        },
+        {
+          "reference": {
+            "x": 16,
+            "y": 154,
+            "width": 67.046875,
+            "height": 20,
+            "color": "rgb(189, 189, 189)",
+            "fontSize": "14px",
+            "lineHeight": "20px",
+            "fontWeight": "400",
+            "paddingLeft": "0px",
+            "text": "Disabled+",
+            "marker": {
+              "x": 69.46875,
+              "y": 154,
+              "width": 13.578125,
+              "height": 19,
+              "color": "rgb(189, 189, 189)",
+              "fontSize": "14px",
+              "lineHeight": "20px",
+              "fontWeight": "400",
+              "paddingLeft": "4px",
+              "text": "+"
+            }
+          },
+          "native": {
+            "height": 20.0,
+            "width": 68.0,
+            "x": 16.0,
+            "y": 154.0
+          },
+          "edgeError": 0.953125,
+          "ink": [
+            [
+              34,
+              9,
+              163,
+              30
+            ],
+            [
+              35,
+              9,
+              164,
+              30
+            ]
+          ],
+          "inkError": 0.5
+        },
+        {
+          "reference": {
+            "x": 16,
+            "y": 182,
+            "width": 55.53125,
+            "height": 20,
+            "color": "rgb(36, 36, 36)",
+            "fontSize": "14px",
+            "lineHeight": "20px",
+            "fontWeight": "400",
+            "paddingLeft": "0px",
+            "text": "Custom!",
+            "marker": {
+              "x": 63.546875,
+              "y": 182,
+              "width": 7.984375,
+              "height": 19,
+              "color": "rgb(209, 52, 56)",
+              "fontSize": "14px",
+              "lineHeight": "20px",
+              "fontWeight": "400",
+              "paddingLeft": "4px",
+              "text": "!"
+            }
+          },
+          "native": {
+            "height": 20.0,
+            "width": 56.0,
+            "x": 16.0,
+            "y": 182.0
+          },
+          "edgeError": 0.46875,
+          "ink": [
+            [
+              33,
+              10,
+              141,
+              30
+            ],
+            [
+              33,
+              10,
+              142,
+              30
+            ]
+          ],
+          "inkError": 0.5
+        }
+      ]
+    },
+    "dark-1": {
+      "styles": [
+        {
+          "assertStyle": {
+            "label": "Small",
+            "color": "#ffffff",
+            "fontSize": 12,
+            "fontWeight": 400
+          }
+        },
+        {
+          "assertStyle": {
+            "label": "Medium",
+            "color": "#ffffff",
+            "fontSize": 14,
+            "fontWeight": 400
+          }
+        },
+        {
+          "assertStyle": {
+            "label": "Large",
+            "color": "#ffffff",
+            "fontSize": 16,
+            "fontWeight": 600
+          }
+        },
+        {
+          "assertStyle": {
+            "label": "Semibold",
+            "color": "#ffffff",
+            "fontSize": 14,
+            "fontWeight": 600
+          }
+        },
+        {
+          "assertStyle": {
+            "label": "Required",
+            "color": "#ffffff",
+            "fontSize": 14,
+            "fontWeight": 400
+          }
+        },
+        {
+          "assertStyle": {
+            "label": "*",
+            "color": "#e37d80",
+            "fontSize": 14,
+            "fontWeight": 400
+          }
+        },
+        {
+          "assertStyle": {
+            "label": "Disabled",
+            "color": "#5c5c5c",
+            "fontSize": 14,
+            "fontWeight": 400
+          }
+        },
+        {
+          "assertStyle": {
+            "label": "+",
+            "color": "#5c5c5c",
+            "fontSize": 14,
+            "fontWeight": 400
+          }
+        },
+        {
+          "assertStyle": {
+            "label": "Custom",
+            "color": "#ffffff",
+            "fontSize": 14,
+            "fontWeight": 400
+          }
+        },
+        {
+          "assertStyle": {
+            "label": "!",
+            "color": "#e37d80",
+            "fontSize": 14,
+            "fontWeight": 400
+          }
+        }
+      ],
+      "frames": [
+        "461fc26d7fcb87c1a07cc926b0a0a09b71c9480b721c01eda23c99abf4cef07b",
+        "461fc26d7fcb87c1a07cc926b0a0a09b71c9480b721c01eda23c99abf4cef07b",
+        "461fc26d7fcb87c1a07cc926b0a0a09b71c9480b721c01eda23c99abf4cef07b",
+        "461fc26d7fcb87c1a07cc926b0a0a09b71c9480b721c01eda23c99abf4cef07b",
+        "461fc26d7fcb87c1a07cc926b0a0a09b71c9480b721c01eda23c99abf4cef07b"
+      ],
+      "nativeSha256": "933ec31b021019710f387f9e5f624b150afd0b5a3317f9fe625146769719c977",
+      "rows": [
+        {
+          "reference": {
+            "x": 16,
+            "y": 16,
+            "width": 28.640625,
+            "height": 16,
+            "color": "rgb(255, 255, 255)",
+            "fontSize": "12px",
+            "lineHeight": "16px",
+            "fontWeight": "400",
+            "paddingLeft": "0px",
+            "text": "Small",
+            "marker": null
+          },
+          "native": {
+            "height": 16.0,
+            "width": 29.0,
+            "x": 16.0,
+            "y": 16.0
+          },
+          "edgeError": 0.359375,
+          "ink": [
+            [
+              16,
+              4,
+              44,
+              13
+            ],
+            [
+              16,
+              4,
+              44,
+              13
+            ]
+          ],
+          "inkError": 0.0
+        },
+        {
+          "reference": {
+            "x": 16,
+            "y": 40,
+            "width": 51.515625,
+            "height": 20,
+            "color": "rgb(255, 255, 255)",
+            "fontSize": "14px",
+            "lineHeight": "20px",
+            "fontWeight": "400",
+            "paddingLeft": "0px",
+            "text": "Medium",
+            "marker": null
+          },
+          "native": {
+            "height": 20.0,
+            "width": 52.0,
+            "x": 16.0,
+            "y": 40.0
+          },
+          "edgeError": 0.484375,
+          "ink": [
+            [
+              17,
+              5,
+              67,
+              15
+            ],
+            [
+              17,
+              5,
+              67,
+              15
+            ]
+          ],
+          "inkError": 0.0
+        },
+        {
+          "reference": {
+            "x": 16,
+            "y": 68,
+            "width": 40.09375,
+            "height": 22,
+            "color": "rgb(255, 255, 255)",
+            "fontSize": "16px",
+            "lineHeight": "22px",
+            "fontWeight": "600",
+            "paddingLeft": "0px",
+            "text": "Large",
+            "marker": null
+          },
+          "native": {
+            "height": 22.0,
+            "width": 41.0,
+            "x": 16.0,
+            "y": 68.0
+          },
+          "edgeError": 0.90625,
+          "ink": [
+            [
+              17,
+              6,
+              56,
+              21
+            ],
+            [
+              17,
+              6,
+              56,
+              21
+            ]
+          ],
+          "inkError": 0.0
+        },
+        {
+          "reference": {
+            "x": 16,
+            "y": 98,
+            "width": 60.015625,
+            "height": 20,
+            "color": "rgb(255, 255, 255)",
+            "fontSize": "14px",
+            "lineHeight": "20px",
+            "fontWeight": "600",
+            "paddingLeft": "0px",
+            "text": "Semibold",
+            "marker": null
+          },
+          "native": {
+            "height": 20.0,
+            "width": 61.0,
+            "x": 16.0,
+            "y": 98.0
+          },
+          "edgeError": 0.984375,
+          "ink": [
+            [
+              16,
+              5,
+              76,
+              15
+            ],
+            [
+              16,
+              5,
+              75,
+              15
+            ]
+          ],
+          "inkError": 1.0
+        },
+        {
+          "reference": {
+            "x": 16,
+            "y": 126,
+            "width": 65.125,
+            "height": 20,
+            "color": "rgb(255, 255, 255)",
+            "fontSize": "14px",
+            "lineHeight": "20px",
+            "fontWeight": "400",
+            "paddingLeft": "0px",
+            "text": "Required*",
+            "marker": {
+              "x": 71.28125,
+              "y": 126,
+              "width": 9.84375,
+              "height": 19,
+              "color": "rgb(227, 125, 128)",
+              "fontSize": "14px",
+              "lineHeight": "20px",
+              "fontWeight": "400",
+              "paddingLeft": "4px",
+              "text": "*"
+            }
+          },
+          "native": {
+            "height": 20.0,
+            "width": 66.0,
+            "x": 16.0,
+            "y": 126.0
+          },
+          "edgeError": 0.875,
+          "ink": [
+            [
+              17,
+              5,
+              81,
+              18
+            ],
+            [
+              17,
+              5,
+              81,
+              18
+            ]
+          ],
+          "inkError": 0.0
+        },
+        {
+          "reference": {
+            "x": 16,
+            "y": 154,
+            "width": 67.046875,
+            "height": 20,
+            "color": "rgb(92, 92, 92)",
+            "fontSize": "14px",
+            "lineHeight": "20px",
+            "fontWeight": "400",
+            "paddingLeft": "0px",
+            "text": "Disabled+",
+            "marker": {
+              "x": 69.46875,
+              "y": 154,
+              "width": 13.578125,
+              "height": 19,
+              "color": "rgb(92, 92, 92)",
+              "fontSize": "14px",
+              "lineHeight": "20px",
+              "fontWeight": "400",
+              "paddingLeft": "4px",
+              "text": "+"
+            }
+          },
+          "native": {
+            "height": 20.0,
+            "width": 68.0,
+            "x": 16.0,
+            "y": 154.0
+          },
+          "edgeError": 0.953125,
+          "ink": [
+            [
+              18,
+              5,
+              81,
+              15
+            ],
+            [
+              17,
+              5,
+              82,
+              15
+            ]
+          ],
+          "inkError": 1.0
+        },
+        {
+          "reference": {
+            "x": 16,
+            "y": 182,
+            "width": 55.53125,
+            "height": 20,
+            "color": "rgb(255, 255, 255)",
+            "fontSize": "14px",
+            "lineHeight": "20px",
+            "fontWeight": "400",
+            "paddingLeft": "0px",
+            "text": "Custom!",
+            "marker": {
+              "x": 63.546875,
+              "y": 182,
+              "width": 7.984375,
+              "height": 19,
+              "color": "rgb(227, 125, 128)",
+              "fontSize": "14px",
+              "lineHeight": "20px",
+              "fontWeight": "400",
+              "paddingLeft": "4px",
+              "text": "!"
+            }
+          },
+          "native": {
+            "height": 20.0,
+            "width": 56.0,
+            "x": 16.0,
+            "y": 182.0
+          },
+          "edgeError": 0.46875,
+          "ink": [
+            [
+              16,
+              5,
+              71,
+              15
+            ],
+            [
+              16,
+              5,
+              71,
+              15
+            ]
+          ],
+          "inkError": 0.0
+        }
+      ]
+    },
+    "dark-2": {
+      "styles": [
+        {
+          "assertStyle": {
+            "label": "Small",
+            "color": "#ffffff",
+            "fontSize": 12,
+            "fontWeight": 400
+          }
+        },
+        {
+          "assertStyle": {
+            "label": "Medium",
+            "color": "#ffffff",
+            "fontSize": 14,
+            "fontWeight": 400
+          }
+        },
+        {
+          "assertStyle": {
+            "label": "Large",
+            "color": "#ffffff",
+            "fontSize": 16,
+            "fontWeight": 600
+          }
+        },
+        {
+          "assertStyle": {
+            "label": "Semibold",
+            "color": "#ffffff",
+            "fontSize": 14,
+            "fontWeight": 600
+          }
+        },
+        {
+          "assertStyle": {
+            "label": "Required",
+            "color": "#ffffff",
+            "fontSize": 14,
+            "fontWeight": 400
+          }
+        },
+        {
+          "assertStyle": {
+            "label": "*",
+            "color": "#e37d80",
+            "fontSize": 14,
+            "fontWeight": 400
+          }
+        },
+        {
+          "assertStyle": {
+            "label": "Disabled",
+            "color": "#5c5c5c",
+            "fontSize": 14,
+            "fontWeight": 400
+          }
+        },
+        {
+          "assertStyle": {
+            "label": "+",
+            "color": "#5c5c5c",
+            "fontSize": 14,
+            "fontWeight": 400
+          }
+        },
+        {
+          "assertStyle": {
+            "label": "Custom",
+            "color": "#ffffff",
+            "fontSize": 14,
+            "fontWeight": 400
+          }
+        },
+        {
+          "assertStyle": {
+            "label": "!",
+            "color": "#e37d80",
+            "fontSize": 14,
+            "fontWeight": 400
+          }
+        }
+      ],
+      "frames": [
+        "795185ba92b520d8e83aaec57bcdd62a3e50fc8facca18490a3f7f7b455642f4",
+        "795185ba92b520d8e83aaec57bcdd62a3e50fc8facca18490a3f7f7b455642f4",
+        "795185ba92b520d8e83aaec57bcdd62a3e50fc8facca18490a3f7f7b455642f4",
+        "795185ba92b520d8e83aaec57bcdd62a3e50fc8facca18490a3f7f7b455642f4",
+        "795185ba92b520d8e83aaec57bcdd62a3e50fc8facca18490a3f7f7b455642f4"
+      ],
+      "nativeSha256": "1405c65e2c79072cf5bde21a71cefbadcc69b364aed54e61d678b056c5d45922",
+      "rows": [
+        {
+          "reference": {
+            "x": 16,
+            "y": 16,
+            "width": 28.640625,
+            "height": 16,
+            "color": "rgb(255, 255, 255)",
+            "fontSize": "12px",
+            "lineHeight": "16px",
+            "fontWeight": "400",
+            "paddingLeft": "0px",
+            "text": "Small",
+            "marker": null
+          },
+          "native": {
+            "height": 16.0,
+            "width": 29.0,
+            "x": 16.0,
+            "y": 16.0
+          },
+          "edgeError": 0.359375,
+          "ink": [
+            [
+              33,
+              8,
+              88,
+              26
+            ],
+            [
+              33,
+              8,
+              88,
+              26
+            ]
+          ],
+          "inkError": 0.0
+        },
+        {
+          "reference": {
+            "x": 16,
+            "y": 40,
+            "width": 51.515625,
+            "height": 20,
+            "color": "rgb(255, 255, 255)",
+            "fontSize": "14px",
+            "lineHeight": "20px",
+            "fontWeight": "400",
+            "paddingLeft": "0px",
+            "text": "Medium",
+            "marker": null
+          },
+          "native": {
+            "height": 20.0,
+            "width": 52.0,
+            "x": 16.0,
+            "y": 40.0
+          },
+          "edgeError": 0.484375,
+          "ink": [
+            [
+              34,
+              9,
+              134,
+              30
+            ],
+            [
+              34,
+              9,
+              134,
+              30
+            ]
+          ],
+          "inkError": 0.0
+        },
+        {
+          "reference": {
+            "x": 16,
+            "y": 68,
+            "width": 40.09375,
+            "height": 22,
+            "color": "rgb(255, 255, 255)",
+            "fontSize": "16px",
+            "lineHeight": "22px",
+            "fontWeight": "600",
+            "paddingLeft": "0px",
+            "text": "Large",
+            "marker": null
+          },
+          "native": {
+            "height": 22.0,
+            "width": 41.0,
+            "x": 16.0,
+            "y": 68.0
+          },
+          "edgeError": 0.90625,
+          "ink": [
+            [
+              34,
+              11,
+              112,
+              41
+            ],
+            [
+              34,
+              11,
+              112,
+              41
+            ]
+          ],
+          "inkError": 0.0
+        },
+        {
+          "reference": {
+            "x": 16,
+            "y": 98,
+            "width": 60.015625,
+            "height": 20,
+            "color": "rgb(255, 255, 255)",
+            "fontSize": "14px",
+            "lineHeight": "20px",
+            "fontWeight": "600",
+            "paddingLeft": "0px",
+            "text": "Semibold",
+            "marker": null
+          },
+          "native": {
+            "height": 20.0,
+            "width": 61.0,
+            "x": 16.0,
+            "y": 98.0
+          },
+          "edgeError": 0.984375,
+          "ink": [
+            [
+              33,
+              9,
+              151,
+              30
+            ],
+            [
+              33,
+              9,
+              150,
+              30
+            ]
+          ],
+          "inkError": 0.5
+        },
+        {
+          "reference": {
+            "x": 16,
+            "y": 126,
+            "width": 65.125,
+            "height": 20,
+            "color": "rgb(255, 255, 255)",
+            "fontSize": "14px",
+            "lineHeight": "20px",
+            "fontWeight": "400",
+            "paddingLeft": "0px",
+            "text": "Required*",
+            "marker": {
+              "x": 71.28125,
+              "y": 126,
+              "width": 9.84375,
+              "height": 19,
+              "color": "rgb(227, 125, 128)",
+              "fontSize": "14px",
+              "lineHeight": "20px",
+              "fontWeight": "400",
+              "paddingLeft": "4px",
+              "text": "*"
+            }
+          },
+          "native": {
+            "height": 20.0,
+            "width": 66.0,
+            "x": 16.0,
+            "y": 126.0
+          },
+          "edgeError": 0.875,
+          "ink": [
+            [
+              34,
+              9,
+              162,
+              36
+            ],
+            [
+              34,
+              9,
+              163,
+              36
+            ]
+          ],
+          "inkError": 0.5
+        },
+        {
+          "reference": {
+            "x": 16,
+            "y": 154,
+            "width": 67.046875,
+            "height": 20,
+            "color": "rgb(92, 92, 92)",
+            "fontSize": "14px",
+            "lineHeight": "20px",
+            "fontWeight": "400",
+            "paddingLeft": "0px",
+            "text": "Disabled+",
+            "marker": {
+              "x": 69.46875,
+              "y": 154,
+              "width": 13.578125,
+              "height": 19,
+              "color": "rgb(92, 92, 92)",
+              "fontSize": "14px",
+              "lineHeight": "20px",
+              "fontWeight": "400",
+              "paddingLeft": "4px",
+              "text": "+"
+            }
+          },
+          "native": {
+            "height": 20.0,
+            "width": 68.0,
+            "x": 16.0,
+            "y": 154.0
+          },
+          "edgeError": 0.953125,
+          "ink": [
+            [
+              35,
+              9,
+              163,
+              30
+            ],
+            [
+              35,
+              9,
+              164,
+              30
+            ]
+          ],
+          "inkError": 0.5
+        },
+        {
+          "reference": {
+            "x": 16,
+            "y": 182,
+            "width": 55.53125,
+            "height": 20,
+            "color": "rgb(255, 255, 255)",
+            "fontSize": "14px",
+            "lineHeight": "20px",
+            "fontWeight": "400",
+            "paddingLeft": "0px",
+            "text": "Custom!",
+            "marker": {
+              "x": 63.546875,
+              "y": 182,
+              "width": 7.984375,
+              "height": 19,
+              "color": "rgb(227, 125, 128)",
+              "fontSize": "14px",
+              "lineHeight": "20px",
+              "fontWeight": "400",
+              "paddingLeft": "4px",
+              "text": "!"
+            }
+          },
+          "native": {
+            "height": 20.0,
+            "width": 56.0,
+            "x": 16.0,
+            "y": 182.0
+          },
+          "edgeError": 0.46875,
+          "ink": [
+            [
+              33,
+              10,
+              141,
+              30
+            ],
+            [
+              33,
+              10,
+              142,
+              30
+            ]
+          ],
+          "inkError": 0.5
+        }
+      ]
+    }
+  },
+  "issues": []
+}

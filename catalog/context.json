@@ -1,0 +1,248 @@
+{
+  "cliSha256": "56a9587153ebe29fa693fa7af051a32db257f9b0222b31b1f25fc492b4ee3262",
+  "sources": {
+    "tools/context.py": "d37bd82745639981684df69911c6fb4a838048a1dab8fa738b56b117118e089c",
+    "tools/preview.py": "77d19d5823b1c66f26911b0f5eb45f061332560c4773998e5d6f829a4b676243",
+    "examples/probes/context/App.ruvue": "276397910438cdc897e38214a7b5c99f3878ef0c9bc1be29b874886b587a36b7",
+    "examples/probes/context/Choice.ruvue": "0b53503b5b1f62c08c2acc546118a9eec38732eeadc14b551323bec7398040c8",
+    "examples/probes/context/Group.ruvue": "5156f5c242f3eb58a73b221ad80af5936ae6cef33e9aefb27e0cadb8b3cf1df5",
+    "examples/probes/RadioHome.ruvue": "1dd90254a1109132ce6d2f6d1e03a9e8bc0b8f0f1bd0a705630c1aa0e612ca3c",
+    "examples/probes/context/test.json": "53ad1daea96f067f5e598d4906407f60c2956050fe19f7d484371c88dd02a4c9",
+    "examples/probes/RadioHome.json": "e92ced626403bfe7a4f554586ac9ed1c57d46d5f80d5fca0bd742c93a7dfe6a4",
+    "examples/probes/RadioEnd.json": "545a3f8cd052e87a2e2d4863d03043f94063ca7ceac35f86c03c18281380c45a"
+  },
+  "cases": {
+    "context/test-quickjs-1": {
+      "steps": 29,
+      "events": [
+        {
+          "args": [
+            "a"
+          ],
+          "key": "",
+          "name": "update:modelValue",
+          "sequence": 1,
+          "site": 4
+        },
+        {
+          "args": [
+            "a"
+          ],
+          "key": "",
+          "name": "change",
+          "sequence": 2,
+          "site": 4
+        },
+        {
+          "args": [
+            "b"
+          ],
+          "key": "",
+          "name": "update:modelValue",
+          "sequence": 3,
+          "site": 6
+        },
+        {
+          "args": [
+            "b"
+          ],
+          "key": "",
+          "name": "change",
+          "sequence": 4,
+          "site": 6
+        },
+        {
+          "args": [
+            "a"
+          ],
+          "key": "",
+          "name": "update:modelValue",
+          "sequence": 5,
+          "site": 7
+        }
+      ]
+    },
+    "context/test-quickjs-2": {
+      "steps": 29,
+      "events": [
+        {
+          "args": [
+            "a"
+          ],
+          "key": "",
+          "name": "update:modelValue",
+          "sequence": 1,
+          "site": 4
+        },
+        {
+          "args": [
+            "a"
+          ],
+          "key": "",
+          "name": "change",
+          "sequence": 2,
+          "site": 4
+        },
+        {
+          "args": [
+            "b"
+          ],
+          "key": "",
+          "name": "update:modelValue",
+          "sequence": 3,
+          "site": 6
+        },
+        {
+          "args": [
+            "b"
+          ],
+          "key": "",
+          "name": "change",
+          "sequence": 4,
+          "site": 6
+        },
+        {
+          "args": [
+            "a"
+          ],
+          "key": "",
+          "name": "update:modelValue",
+          "sequence": 5,
+          "site": 7
+        }
+      ]
+    },
+    "context/test-v8-1": {
+      "steps": 29,
+      "events": [
+        {
+          "args": [
+            "a"
+          ],
+          "key": "",
+          "name": "update:modelValue",
+          "sequence": 1,
+          "site": 4
+        },
+        {
+          "args": [
+            "a"
+          ],
+          "key": "",
+          "name": "change",
+          "sequence": 2,
+          "site": 4
+        },
+        {
+          "args": [
+            "b"
+          ],
+          "key": "",
+          "name": "update:modelValue",
+          "sequence": 3,
+          "site": 6
+        },
+        {
+          "args": [
+            "b"
+          ],
+          "key": "",
+          "name": "change",
+          "sequence": 4,
+          "site": 6
+        },
+        {
+          "args": [
+            "a"
+          ],
+          "key": "",
+          "name": "update:modelValue",
+          "sequence": 5,
+          "site": 7
+        }
+      ]
+    },
+    "context/test-v8-2": {
+      "steps": 29,
+      "events": [
+        {
+          "args": [
+            "a"
+          ],
+          "key": "",
+          "name": "update:modelValue",
+          "sequence": 1,
+          "site": 4
+        },
+        {
+          "args": [
+            "a"
+          ],
+          "key": "",
+          "name": "change",
+          "sequence": 2,
+          "site": 4
+        },
+        {
+          "args": [
+            "b"
+          ],
+          "key": "",
+          "name": "update:modelValue",
+          "sequence": 3,
+          "site": 6
+        },
+        {
+          "args": [
+            "b"
+          ],
+          "key": "",
+          "name": "change",
+          "sequence": 4,
+          "site": 6
+        },
+        {
+          "args": [
+            "a"
+          ],
+          "key": "",
+          "name": "update:modelValue",
+          "sequence": 5,
+          "site": 7
+        }
+      ]
+    },
+    "RadioHome-quickjs-1": {
+      "steps": 5,
+      "events": []
+    },
+    "RadioEnd-quickjs-1": {
+      "steps": 5,
+      "events": []
+    },
+    "RadioHome-quickjs-2": {
+      "steps": 5,
+      "events": []
+    },
+    "RadioEnd-quickjs-2": {
+      "steps": 5,
+      "events": []
+    },
+    "RadioHome-v8-1": {
+      "steps": 5,
+      "events": []
+    },
+    "RadioEnd-v8-1": {
+      "steps": 5,
+      "events": []
+    },
+    "RadioHome-v8-2": {
+      "steps": 5,
+      "events": []
+    },
+    "RadioEnd-v8-2": {
+      "steps": 5,
+      "events": []
+    }
+  }
+}

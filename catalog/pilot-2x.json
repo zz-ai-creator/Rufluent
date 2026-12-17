@@ -1,0 +1,3398 @@
+{
+  "reference": "9.75.0",
+  "sources": {
+    "react": {
+      "tools/reference/package.json": "ef4bf4e02550b8f4ad9cc4db4362d10c8112b575bc7221df10bda1cad90dca95",
+      "tools/reference/package-lock.json": "a3e002df9d629a3cf0c1761b0410df6fec4904d21507d502060c96c027c85a1c",
+      "tools/reference/app.jsx": "a7cfa0381646236748a595631669665d1efde92b1df1e51a7ed6e679b07500a4",
+      "tools/reference/capture.cjs": "d3bac4a7ef88d7e0f0c25454d764a6d1a5d410df62861783daca746297c10810",
+      "tools/reference/stable.cjs": "c8ad7ca241ac44693449bdefa43a9a9eed466e94f1b415799598702ef31a607c"
+    },
+    "native": {
+      "apps/gallery/App.ruvue": "a5df2eaef2958837fba644a95702eed64c7eaf87387e6c606c2a8a206972b8dd",
+      "apps/gallery/Disabled.ruvue": "952c52572d7df4ac39a6f8f8bc4b8d65ab57761f613331c1d6a4d1a381beee0f",
+      "apps/gallery/Pilot.ruvue": "7df926bedc84968aae605206376d7389e6e2f282d2c8eb0de2ea7a101c5e5963",
+      "crates/rufluent/components/Button.ruvue": "ff75ab57140535c14de947781f0b04c62da8b95303c06ca4a6ce94cb8ce08527",
+      "crates/rufluent/components/FieldSurface.ruvue": "777a67d627dfb0fa4e96da77c597162730f625aba445b43e0be06e73212b8b07",
+      "crates/rufluent/components/Input.ruvue": "2ec8b5b975c9e64ac11b4ee2ec4fc6b6619f1fc8af6fd02378cafac5891161a9",
+      "crates/rufluent/components/Select.ruvue": "95fd51b2f019ee69f78e3cda8381c98cc858e514c052038302fac8b892e779a6",
+      "crates/rufluent/components/Theme.ruvue": "9722f7d9752969c9ee2a418fa242b703df13e8fd1b1ecc86a7dc30f2956e384b",
+      "crates/rufluent/icons/ChevronDown.ruvue": "e489a87e57521a5b1bee71c52071b368b27afd571e09f110974f9a7cf72d9202",
+      "tools/native.py": "9575c342f4c9438bfd03765715db83ff1e344b2eb6e134d0bdc57080f3829dff",
+      "tools/preview.py": "77d19d5823b1c66f26911b0f5eb45f061332560c4773998e5d6f829a4b676243"
+    }
+  },
+  "lock": "a3e002df9d629a3cf0c1761b0410df6fec4904d21507d502060c96c027c85a1c",
+  "gate": {
+    "edgeTolerance": 1,
+    "solidColorTolerance": 0,
+    "behavior": "exact",
+    "issues": [],
+    "status": "passed",
+    "scope": "Geometry, semantics, edge and fill samples, focus thickness and selection background"
+  },
+  "viewport": [
+    360,
+    200
+  ],
+  "scale": 2,
+  "themes": {
+    "light": {
+      "browser": "159.0.8154.59",
+      "frames": {
+        "rest": [
+          "2bf62e130bfee37ab44525376501935c78141e6f2cdef0f4c3151ca4fc2157d4",
+          "2bf62e130bfee37ab44525376501935c78141e6f2cdef0f4c3151ca4fc2157d4",
+          "2bf62e130bfee37ab44525376501935c78141e6f2cdef0f4c3151ca4fc2157d4",
+          "2bf62e130bfee37ab44525376501935c78141e6f2cdef0f4c3151ca4fc2157d4",
+          "2bf62e130bfee37ab44525376501935c78141e6f2cdef0f4c3151ca4fc2157d4"
+        ],
+        "button-focus": [
+          "a0482bacbafb489000f351dddfa05e6719f78235b5e18888aaab8c9db23bd43f",
+          "a0482bacbafb489000f351dddfa05e6719f78235b5e18888aaab8c9db23bd43f",
+          "a0482bacbafb489000f351dddfa05e6719f78235b5e18888aaab8c9db23bd43f",
+          "a0482bacbafb489000f351dddfa05e6719f78235b5e18888aaab8c9db23bd43f",
+          "a0482bacbafb489000f351dddfa05e6719f78235b5e18888aaab8c9db23bd43f"
+        ],
+        "input-focus": [
+          "cdc3c5f37156b23a57f33ded2dd84103d54c818ae6e34bbb71a5d4cc746ec828",
+          "cdc3c5f37156b23a57f33ded2dd84103d54c818ae6e34bbb71a5d4cc746ec828",
+          "cdc3c5f37156b23a57f33ded2dd84103d54c818ae6e34bbb71a5d4cc746ec828",
+          "cdc3c5f37156b23a57f33ded2dd84103d54c818ae6e34bbb71a5d4cc746ec828",
+          "cdc3c5f37156b23a57f33ded2dd84103d54c818ae6e34bbb71a5d4cc746ec828"
+        ],
+        "select-focus": [
+          "6bc670a6d4c244514ade475259bb92754bab3089d2619edb983759e4021289db",
+          "6bc670a6d4c244514ade475259bb92754bab3089d2619edb983759e4021289db",
+          "6bc670a6d4c244514ade475259bb92754bab3089d2619edb983759e4021289db",
+          "6bc670a6d4c244514ade475259bb92754bab3089d2619edb983759e4021289db",
+          "6bc670a6d4c244514ade475259bb92754bab3089d2619edb983759e4021289db"
+        ],
+        "button-hover": [
+          "1dd90b9fc487b73013f859f4e6b261f0b70ca47ab8288c052fdc452c8c3a7fe5",
+          "1dd90b9fc487b73013f859f4e6b261f0b70ca47ab8288c052fdc452c8c3a7fe5",
+          "1dd90b9fc487b73013f859f4e6b261f0b70ca47ab8288c052fdc452c8c3a7fe5",
+          "1dd90b9fc487b73013f859f4e6b261f0b70ca47ab8288c052fdc452c8c3a7fe5",
+          "1dd90b9fc487b73013f859f4e6b261f0b70ca47ab8288c052fdc452c8c3a7fe5"
+        ],
+        "button-press": [
+          "987929dc29e7f2c4741766ddfdc7d1d00767f6155a47877d9bcc6f018ef89235",
+          "987929dc29e7f2c4741766ddfdc7d1d00767f6155a47877d9bcc6f018ef89235",
+          "987929dc29e7f2c4741766ddfdc7d1d00767f6155a47877d9bcc6f018ef89235",
+          "987929dc29e7f2c4741766ddfdc7d1d00767f6155a47877d9bcc6f018ef89235",
+          "987929dc29e7f2c4741766ddfdc7d1d00767f6155a47877d9bcc6f018ef89235"
+        ],
+        "input-hover": [
+          "0ce36f106b483f7fb10de99695d05d595866ddb3a5a856fd70ddc78af4335095",
+          "0ce36f106b483f7fb10de99695d05d595866ddb3a5a856fd70ddc78af4335095",
+          "0ce36f106b483f7fb10de99695d05d595866ddb3a5a856fd70ddc78af4335095",
+          "0ce36f106b483f7fb10de99695d05d595866ddb3a5a856fd70ddc78af4335095",
+          "0ce36f106b483f7fb10de99695d05d595866ddb3a5a856fd70ddc78af4335095"
+        ],
+        "input-press": [
+          "7b1ddf878a80c6e234cb2ddedf1ddb708478256da14028644b1ce63e7fd286b5",
+          "7b1ddf878a80c6e234cb2ddedf1ddb708478256da14028644b1ce63e7fd286b5",
+          "7b1ddf878a80c6e234cb2ddedf1ddb708478256da14028644b1ce63e7fd286b5",
+          "7b1ddf878a80c6e234cb2ddedf1ddb708478256da14028644b1ce63e7fd286b5",
+          "7b1ddf878a80c6e234cb2ddedf1ddb708478256da14028644b1ce63e7fd286b5"
+        ],
+        "select-hover": [
+          "d7ab1cac13d03c7cf07f48fbf89f9a9beaa4441c01d7e0348b6a202679842164",
+          "d7ab1cac13d03c7cf07f48fbf89f9a9beaa4441c01d7e0348b6a202679842164",
+          "d7ab1cac13d03c7cf07f48fbf89f9a9beaa4441c01d7e0348b6a202679842164",
+          "d7ab1cac13d03c7cf07f48fbf89f9a9beaa4441c01d7e0348b6a202679842164",
+          "d7ab1cac13d03c7cf07f48fbf89f9a9beaa4441c01d7e0348b6a202679842164"
+        ],
+        "select-press": [
+          "79d331eb79139547541b5e68a4fc3e237a7347fe86ce6befe8ec5772c3bce5fb",
+          "79d331eb79139547541b5e68a4fc3e237a7347fe86ce6befe8ec5772c3bce5fb",
+          "79d331eb79139547541b5e68a4fc3e237a7347fe86ce6befe8ec5772c3bce5fb",
+          "79d331eb79139547541b5e68a4fc3e237a7347fe86ce6befe8ec5772c3bce5fb",
+          "79d331eb79139547541b5e68a4fc3e237a7347fe86ce6befe8ec5772c3bce5fb"
+        ],
+        "changed": [
+          "890c9d04de1294b08082a9c0b5918d8463d2b71426b6d1a598f144f301cff870",
+          "890c9d04de1294b08082a9c0b5918d8463d2b71426b6d1a598f144f301cff870",
+          "890c9d04de1294b08082a9c0b5918d8463d2b71426b6d1a598f144f301cff870",
+          "890c9d04de1294b08082a9c0b5918d8463d2b71426b6d1a598f144f301cff870",
+          "890c9d04de1294b08082a9c0b5918d8463d2b71426b6d1a598f144f301cff870"
+        ],
+        "disabled": [
+          "430514681b97793e1d4473ff42251fec2c4ec63876a3e6166330f8dfe3a8be8e",
+          "430514681b97793e1d4473ff42251fec2c4ec63876a3e6166330f8dfe3a8be8e",
+          "430514681b97793e1d4473ff42251fec2c4ec63876a3e6166330f8dfe3a8be8e",
+          "430514681b97793e1d4473ff42251fec2c4ec63876a3e6166330f8dfe3a8be8e",
+          "430514681b97793e1d4473ff42251fec2c4ec63876a3e6166330f8dfe3a8be8e"
+        ]
+      },
+      "events": [
+        "save",
+        [
+          "change",
+          "Ada"
+        ],
+        [
+          "change",
+          "Manual"
+        ]
+      ],
+      "browserFonts": {
+        "button": [
+          "Segoe UI Semibold"
+        ],
+        "input": [
+          "Segoe UI"
+        ],
+        "select": [
+          "Segoe UI"
+        ]
+      },
+      "browserAccessibility": {
+        "button": {
+          "role": "button",
+          "name": "Save"
+        },
+        "input": {
+          "role": "textbox",
+          "name": "Name",
+          "value": "Alex"
+        },
+        "select": {
+          "role": "combobox",
+          "name": "Mode",
+          "value": "Auto"
+        }
+      },
+      "locale": "zh-CN",
+      "direction": "ltr",
+      "platform": "win32",
+      "scenarios": {
+        "tree": 0,
+        "focus": 0,
+        "button": 0,
+        "input": 0,
+        "select": 0,
+        "disabled": 0,
+        "selection": 0,
+        "edit": 0
+      },
+      "boxes": {
+        "button": {
+          "reference": {
+            "height": 32,
+            "width": 96,
+            "x": 16,
+            "y": 16
+          },
+          "native": {
+            "height": 32.0,
+            "width": 96.0,
+            "x": 16.0,
+            "y": 16.0
+          },
+          "edgeError": 0.0,
+          "nativeRole": "Button",
+          "label": "Save",
+          "nativeValue": null,
+          "referenceValue": ""
+        },
+        "input": {
+          "reference": {
+            "height": 32,
+            "width": 200,
+            "x": 16,
+            "y": 64
+          },
+          "native": {
+            "height": 32.0,
+            "width": 200.0,
+            "x": 16.0,
+            "y": 64.0
+          },
+          "edgeError": 0.0,
+          "nativeRole": "TextInput",
+          "label": "Name",
+          "nativeValue": "Alex",
+          "referenceValue": "Alex"
+        },
+        "select": {
+          "reference": {
+            "height": 32,
+            "width": 200,
+            "x": 16,
+            "y": 112
+          },
+          "native": {
+            "height": 32.0,
+            "width": 200.0,
+            "x": 16.0,
+            "y": 112.0
+          },
+          "edgeError": 0.0,
+          "nativeRole": "Select",
+          "label": "Mode",
+          "nativeValue": "Auto",
+          "referenceValue": "Auto"
+        }
+      },
+      "states": {
+        "rest": {
+          "button": {
+            "changedPixels": 397,
+            "fill": [
+              [
+                255,
+                255,
+                255
+              ],
+              [
+                255,
+                255,
+                255
+              ]
+            ],
+            "top": [
+              [
+                209,
+                209,
+                209
+              ],
+              [
+                209,
+                209,
+                209
+              ]
+            ],
+            "bottom": [
+              [
+                209,
+                209,
+                209
+              ],
+              [
+                209,
+                209,
+                209
+              ]
+            ]
+          },
+          "input": {
+            "changedPixels": 610,
+            "fill": [
+              [
+                255,
+                255,
+                255
+              ],
+              [
+                255,
+                255,
+                255
+              ]
+            ],
+            "top": [
+              [
+                209,
+                209,
+                209
+              ],
+              [
+                209,
+                209,
+                209
+              ]
+            ],
+            "bottom": [
+              [
+                97,
+                97,
+                97
+              ],
+              [
+                97,
+                97,
+                97
+              ]
+            ]
+          },
+          "select": {
+            "changedPixels": 522,
+            "fill": [
+              [
+                255,
+                255,
+                255
+              ],
+              [
+                255,
+                255,
+                255
+              ]
+            ],
+            "top": [
+              [
+                209,
+                209,
+                209
+              ],
+              [
+                209,
+                209,
+                209
+              ]
+            ],
+            "bottom": [
+              [
+                97,
+                97,
+                97
+              ],
+              [
+                97,
+                97,
+                97
+              ]
+            ]
+          }
+        },
+        "button-focus": {
+          "button": {
+            "changedPixels": 457,
+            "fill": [
+              [
+                255,
+                255,
+                255
+              ],
+              [
+                255,
+                255,
+                255
+              ]
+            ],
+            "top": [
+              [
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0
+              ]
+            ],
+            "bottom": [
+              [
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0
+              ]
+            ]
+          },
+          "input": {
+            "changedPixels": 610,
+            "fill": [
+              [
+                255,
+                255,
+                255
+              ],
+              [
+                255,
+                255,
+                255
+              ]
+            ],
+            "top": [
+              [
+                209,
+                209,
+                209
+              ],
+              [
+                209,
+                209,
+                209
+              ]
+            ],
+            "bottom": [
+              [
+                97,
+                97,
+                97
+              ],
+              [
+                97,
+                97,
+                97
+              ]
+            ]
+          },
+          "select": {
+            "changedPixels": 522,
+            "fill": [
+              [
+                255,
+                255,
+                255
+              ],
+              [
+                255,
+                255,
+                255
+              ]
+            ],
+            "top": [
+              [
+                209,
+                209,
+                209
+              ],
+              [
+                209,
+                209,
+                209
+              ]
+            ],
+            "bottom": [
+              [
+                97,
+                97,
+                97
+              ],
+              [
+                97,
+                97,
+                97
+              ]
+            ]
+          }
+        },
+        "input-focus": {
+          "button": {
+            "changedPixels": 397,
+            "fill": [
+              [
+                255,
+                255,
+                255
+              ],
+              [
+                255,
+                255,
+                255
+              ]
+            ],
+            "top": [
+              [
+                209,
+                209,
+                209
+              ],
+              [
+                209,
+                209,
+                209
+              ]
+            ],
+            "bottom": [
+              [
+                209,
+                209,
+                209
+              ],
+              [
+                209,
+                209,
+                209
+              ]
+            ]
+          },
+          "input": {
+            "changedPixels": 612,
+            "fill": [
+              [
+                255,
+                255,
+                255
+              ],
+              [
+                255,
+                255,
+                255
+              ]
+            ],
+            "top": [
+              [
+                179,
+                179,
+                179
+              ],
+              [
+                179,
+                179,
+                179
+              ]
+            ],
+            "bottom": [
+              [
+                15,
+                108,
+                189
+              ],
+              [
+                15,
+                108,
+                189
+              ]
+            ]
+          },
+          "select": {
+            "changedPixels": 522,
+            "fill": [
+              [
+                255,
+                255,
+                255
+              ],
+              [
+                255,
+                255,
+                255
+              ]
+            ],
+            "top": [
+              [
+                209,
+                209,
+                209
+              ],
+              [
+                209,
+                209,
+                209
+              ]
+            ],
+            "bottom": [
+              [
+                97,
+                97,
+                97
+              ],
+              [
+                97,
+                97,
+                97
+              ]
+            ]
+          }
+        },
+        "select-focus": {
+          "button": {
+            "changedPixels": 397,
+            "fill": [
+              [
+                255,
+                255,
+                255
+              ],
+              [
+                255,
+                255,
+                255
+              ]
+            ],
+            "top": [
+              [
+                209,
+                209,
+                209
+              ],
+              [
+                209,
+                209,
+                209
+              ]
+            ],
+            "bottom": [
+              [
+                209,
+                209,
+                209
+              ],
+              [
+                209,
+                209,
+                209
+              ]
+            ]
+          },
+          "input": {
+            "changedPixels": 610,
+            "fill": [
+              [
+                255,
+                255,
+                255
+              ],
+              [
+                255,
+                255,
+                255
+              ]
+            ],
+            "top": [
+              [
+                209,
+                209,
+                209
+              ],
+              [
+                209,
+                209,
+                209
+              ]
+            ],
+            "bottom": [
+              [
+                97,
+                97,
+                97
+              ],
+              [
+                97,
+                97,
+                97
+              ]
+            ]
+          },
+          "select": {
+            "changedPixels": 526,
+            "fill": [
+              [
+                255,
+                255,
+                255
+              ],
+              [
+                255,
+                255,
+                255
+              ]
+            ],
+            "top": [
+              [
+                209,
+                209,
+                209
+              ],
+              [
+                209,
+                209,
+                209
+              ]
+            ],
+            "bottom": [
+              [
+                15,
+                108,
+                189
+              ],
+              [
+                15,
+                108,
+                189
+              ]
+            ]
+          }
+        },
+        "button-hover": {
+          "button": {
+            "changedPixels": 417,
+            "fill": [
+              [
+                245,
+                245,
+                245
+              ],
+              [
+                245,
+                245,
+                245
+              ]
+            ],
+            "top": [
+              [
+                199,
+                199,
+                199
+              ],
+              [
+                199,
+                199,
+                199
+              ]
+            ],
+            "bottom": [
+              [
+                199,
+                199,
+                199
+              ],
+              [
+                199,
+                199,
+                199
+              ]
+            ]
+          },
+          "input": {
+            "changedPixels": 610,
+            "fill": [
+              [
+                255,
+                255,
+                255
+              ],
+              [
+                255,
+                255,
+                255
+              ]
+            ],
+            "top": [
+              [
+                209,
+                209,
+                209
+              ],
+              [
+                209,
+                209,
+                209
+              ]
+            ],
+            "bottom": [
+              [
+                97,
+                97,
+                97
+              ],
+              [
+                97,
+                97,
+                97
+              ]
+            ]
+          },
+          "select": {
+            "changedPixels": 522,
+            "fill": [
+              [
+                255,
+                255,
+                255
+              ],
+              [
+                255,
+                255,
+                255
+              ]
+            ],
+            "top": [
+              [
+                209,
+                209,
+                209
+              ],
+              [
+                209,
+                209,
+                209
+              ]
+            ],
+            "bottom": [
+              [
+                97,
+                97,
+                97
+              ],
+              [
+                97,
+                97,
+                97
+              ]
+            ]
+          }
+        },
+        "button-press": {
+          "button": {
+            "changedPixels": 417,
+            "fill": [
+              [
+                224,
+                224,
+                224
+              ],
+              [
+                224,
+                224,
+                224
+              ]
+            ],
+            "top": [
+              [
+                179,
+                179,
+                179
+              ],
+              [
+                179,
+                179,
+                179
+              ]
+            ],
+            "bottom": [
+              [
+                179,
+                179,
+                179
+              ],
+              [
+                179,
+                179,
+                179
+              ]
+            ]
+          },
+          "input": {
+            "changedPixels": 610,
+            "fill": [
+              [
+                255,
+                255,
+                255
+              ],
+              [
+                255,
+                255,
+                255
+              ]
+            ],
+            "top": [
+              [
+                209,
+                209,
+                209
+              ],
+              [
+                209,
+                209,
+                209
+              ]
+            ],
+            "bottom": [
+              [
+                97,
+                97,
+                97
+              ],
+              [
+                97,
+                97,
+                97
+              ]
+            ]
+          },
+          "select": {
+            "changedPixels": 522,
+            "fill": [
+              [
+                255,
+                255,
+                255
+              ],
+              [
+                255,
+                255,
+                255
+              ]
+            ],
+            "top": [
+              [
+                209,
+                209,
+                209
+              ],
+              [
+                209,
+                209,
+                209
+              ]
+            ],
+            "bottom": [
+              [
+                97,
+                97,
+                97
+              ],
+              [
+                97,
+                97,
+                97
+              ]
+            ]
+          }
+        },
+        "input-hover": {
+          "button": {
+            "changedPixels": 397,
+            "fill": [
+              [
+                255,
+                255,
+                255
+              ],
+              [
+                255,
+                255,
+                255
+              ]
+            ],
+            "top": [
+              [
+                209,
+                209,
+                209
+              ],
+              [
+                209,
+                209,
+                209
+              ]
+            ],
+            "bottom": [
+              [
+                209,
+                209,
+                209
+              ],
+              [
+                209,
+                209,
+                209
+              ]
+            ]
+          },
+          "input": {
+            "changedPixels": 606,
+            "fill": [
+              [
+                255,
+                255,
+                255
+              ],
+              [
+                255,
+                255,
+                255
+              ]
+            ],
+            "top": [
+              [
+                199,
+                199,
+                199
+              ],
+              [
+                199,
+                199,
+                199
+              ]
+            ],
+            "bottom": [
+              [
+                87,
+                87,
+                87
+              ],
+              [
+                87,
+                87,
+                87
+              ]
+            ]
+          },
+          "select": {
+            "changedPixels": 522,
+            "fill": [
+              [
+                255,
+                255,
+                255
+              ],
+              [
+                255,
+                255,
+                255
+              ]
+            ],
+            "top": [
+              [
+                209,
+                209,
+                209
+              ],
+              [
+                209,
+                209,
+                209
+              ]
+            ],
+            "bottom": [
+              [
+                97,
+                97,
+                97
+              ],
+              [
+                97,
+                97,
+                97
+              ]
+            ]
+          }
+        },
+        "input-press": {
+          "button": {
+            "changedPixels": 397,
+            "fill": [
+              [
+                255,
+                255,
+                255
+              ],
+              [
+                255,
+                255,
+                255
+              ]
+            ],
+            "top": [
+              [
+                209,
+                209,
+                209
+              ],
+              [
+                209,
+                209,
+                209
+              ]
+            ],
+            "bottom": [
+              [
+                209,
+                209,
+                209
+              ],
+              [
+                209,
+                209,
+                209
+              ]
+            ]
+          },
+          "input": {
+            "changedPixels": 2159,
+            "fill": [
+              [
+                255,
+                255,
+                255
+              ],
+              [
+                255,
+                255,
+                255
+              ]
+            ],
+            "top": [
+              [
+                179,
+                179,
+                179
+              ],
+              [
+                179,
+                179,
+                179
+              ]
+            ],
+            "bottom": [
+              [
+                15,
+                84,
+                140
+              ],
+              [
+                15,
+                84,
+                140
+              ]
+            ]
+          },
+          "select": {
+            "changedPixels": 522,
+            "fill": [
+              [
+                255,
+                255,
+                255
+              ],
+              [
+                255,
+                255,
+                255
+              ]
+            ],
+            "top": [
+              [
+                209,
+                209,
+                209
+              ],
+              [
+                209,
+                209,
+                209
+              ]
+            ],
+            "bottom": [
+              [
+                97,
+                97,
+                97
+              ],
+              [
+                97,
+                97,
+                97
+              ]
+            ]
+          }
+        },
+        "select-hover": {
+          "button": {
+            "changedPixels": 397,
+            "fill": [
+              [
+                255,
+                255,
+                255
+              ],
+              [
+                255,
+                255,
+                255
+              ]
+            ],
+            "top": [
+              [
+                209,
+                209,
+                209
+              ],
+              [
+                209,
+                209,
+                209
+              ]
+            ],
+            "bottom": [
+              [
+                209,
+                209,
+                209
+              ],
+              [
+                209,
+                209,
+                209
+              ]
+            ]
+          },
+          "input": {
+            "changedPixels": 610,
+            "fill": [
+              [
+                255,
+                255,
+                255
+              ],
+              [
+                255,
+                255,
+                255
+              ]
+            ],
+            "top": [
+              [
+                209,
+                209,
+                209
+              ],
+              [
+                209,
+                209,
+                209
+              ]
+            ],
+            "bottom": [
+              [
+                97,
+                97,
+                97
+              ],
+              [
+                97,
+                97,
+                97
+              ]
+            ]
+          },
+          "select": {
+            "changedPixels": 522,
+            "fill": [
+              [
+                255,
+                255,
+                255
+              ],
+              [
+                255,
+                255,
+                255
+              ]
+            ],
+            "top": [
+              [
+                199,
+                199,
+                199
+              ],
+              [
+                199,
+                199,
+                199
+              ]
+            ],
+            "bottom": [
+              [
+                97,
+                97,
+                97
+              ],
+              [
+                97,
+                97,
+                97
+              ]
+            ]
+          }
+        },
+        "select-press": {
+          "button": {
+            "changedPixels": 397,
+            "fill": [
+              [
+                255,
+                255,
+                255
+              ],
+              [
+                255,
+                255,
+                255
+              ]
+            ],
+            "top": [
+              [
+                209,
+                209,
+                209
+              ],
+              [
+                209,
+                209,
+                209
+              ]
+            ],
+            "bottom": [
+              [
+                209,
+                209,
+                209
+              ],
+              [
+                209,
+                209,
+                209
+              ]
+            ]
+          },
+          "input": {
+            "changedPixels": 610,
+            "fill": [
+              [
+                255,
+                255,
+                255
+              ],
+              [
+                255,
+                255,
+                255
+              ]
+            ],
+            "top": [
+              [
+                209,
+                209,
+                209
+              ],
+              [
+                209,
+                209,
+                209
+              ]
+            ],
+            "bottom": [
+              [
+                97,
+                97,
+                97
+              ],
+              [
+                97,
+                97,
+                97
+              ]
+            ]
+          },
+          "select": {
+            "changedPixels": 526,
+            "fill": [
+              [
+                255,
+                255,
+                255
+              ],
+              [
+                255,
+                255,
+                255
+              ]
+            ],
+            "top": [
+              [
+                179,
+                179,
+                179
+              ],
+              [
+                179,
+                179,
+                179
+              ]
+            ],
+            "bottom": [
+              [
+                15,
+                108,
+                189
+              ],
+              [
+                15,
+                108,
+                189
+              ]
+            ]
+          }
+        },
+        "disabled": {
+          "button": {
+            "changedPixels": 431,
+            "fill": [
+              [
+                240,
+                240,
+                240
+              ],
+              [
+                240,
+                240,
+                240
+              ]
+            ],
+            "top": [
+              [
+                224,
+                224,
+                224
+              ],
+              [
+                224,
+                224,
+                224
+              ]
+            ],
+            "bottom": [
+              [
+                224,
+                224,
+                224
+              ],
+              [
+                224,
+                224,
+                224
+              ]
+            ]
+          },
+          "input": {
+            "changedPixels": 586,
+            "fill": [
+              [
+                255,
+                255,
+                255
+              ],
+              [
+                255,
+                255,
+                255
+              ]
+            ],
+            "top": [
+              [
+                224,
+                224,
+                224
+              ],
+              [
+                224,
+                224,
+                224
+              ]
+            ],
+            "bottom": [
+              [
+                224,
+                224,
+                224
+              ],
+              [
+                224,
+                224,
+                224
+              ]
+            ]
+          },
+          "select": {
+            "changedPixels": 497,
+            "fill": [
+              [
+                255,
+                255,
+                255
+              ],
+              [
+                255,
+                255,
+                255
+              ]
+            ],
+            "top": [
+              [
+                233,
+                233,
+                233
+              ],
+              [
+                233,
+                233,
+                233
+              ]
+            ],
+            "bottom": [
+              [
+                233,
+                233,
+                233
+              ],
+              [
+                233,
+                233,
+                233
+              ]
+            ]
+          }
+        }
+      },
+      "regions": {
+        "rest": {
+          "counts": {
+            "button.caption": 377,
+            "button.corner": 20,
+            "input.corner": 50,
+            "input.text": 560,
+            "select.corner": 50,
+            "select.icon": 94,
+            "select.text": 378
+          },
+          "changed": 1529
+        },
+        "button-focus": {
+          "counts": {
+            "button.caption": 377,
+            "button.corner": 80,
+            "input.corner": 50,
+            "input.text": 560,
+            "select.corner": 50,
+            "select.icon": 94,
+            "select.text": 378
+          },
+          "changed": 1589,
+          "focusWidth": [
+            [
+              2.0,
+              2.0
+            ],
+            [
+              2.0,
+              2.0
+            ],
+            [
+              2.0,
+              2.0
+            ],
+            [
+              2.0,
+              2.0
+            ]
+          ]
+        },
+        "input-focus": {
+          "counts": {
+            "button.caption": 377,
+            "button.corner": 20,
+            "input.corner": 46,
+            "input.selection": 566,
+            "select.corner": 50,
+            "select.icon": 94,
+            "select.text": 378
+          },
+          "changed": 1531,
+          "selectionBackground": [
+            [
+              51,
+              103,
+              209
+            ],
+            [
+              51,
+              103,
+              209
+            ]
+          ]
+        },
+        "select-focus": {
+          "counts": {
+            "button.caption": 377,
+            "button.corner": 20,
+            "input.corner": 50,
+            "input.text": 560,
+            "select.corner": 54,
+            "select.icon": 94,
+            "select.text": 378
+          },
+          "changed": 1533,
+          "straightEdgeMismatch": 0
+        },
+        "button-hover": {
+          "counts": {
+            "button.caption": 377,
+            "button.corner": 40,
+            "input.corner": 50,
+            "input.text": 560,
+            "select.corner": 50,
+            "select.icon": 94,
+            "select.text": 378
+          },
+          "changed": 1549
+        },
+        "button-press": {
+          "counts": {
+            "button.caption": 377,
+            "button.corner": 40,
+            "input.corner": 50,
+            "input.text": 560,
+            "select.corner": 50,
+            "select.icon": 94,
+            "select.text": 378
+          },
+          "changed": 1549
+        },
+        "input-hover": {
+          "counts": {
+            "button.caption": 377,
+            "button.corner": 20,
+            "input.corner": 46,
+            "input.text": 560,
+            "select.corner": 50,
+            "select.icon": 94,
+            "select.text": 378
+          },
+          "changed": 1525
+        },
+        "input-press": {
+          "counts": {
+            "button.caption": 377,
+            "button.corner": 20,
+            "input.corner": 46,
+            "input.text": 2113,
+            "select.corner": 50,
+            "select.icon": 94,
+            "select.text": 378
+          },
+          "changed": 3078
+        },
+        "select-hover": {
+          "counts": {
+            "button.caption": 377,
+            "button.corner": 20,
+            "input.corner": 50,
+            "input.text": 560,
+            "select.corner": 50,
+            "select.icon": 94,
+            "select.text": 378
+          },
+          "changed": 1529
+        },
+        "select-press": {
+          "counts": {
+            "button.caption": 377,
+            "button.corner": 20,
+            "input.corner": 50,
+            "input.text": 560,
+            "select.corner": 54,
+            "select.icon": 94,
+            "select.text": 378
+          },
+          "changed": 1533,
+          "straightEdgeMismatch": 0
+        },
+        "disabled": {
+          "counts": {
+            "button.caption": 383,
+            "button.corner": 48,
+            "input.corner": 20,
+            "input.text": 566,
+            "select.corner": 28,
+            "select.icon": 116,
+            "select.text": 353
+          },
+          "changed": 1514
+        }
+      }
+    },
+    "dark": {
+      "browser": "159.0.8154.59",
+      "frames": {
+        "rest": [
+          "c2872f2a68fad4226327a2d8f82f58427f26e8255bcda7de96fee4a51e9038ad",
+          "c2872f2a68fad4226327a2d8f82f58427f26e8255bcda7de96fee4a51e9038ad",
+          "c2872f2a68fad4226327a2d8f82f58427f26e8255bcda7de96fee4a51e9038ad",
+          "c2872f2a68fad4226327a2d8f82f58427f26e8255bcda7de96fee4a51e9038ad",
+          "c2872f2a68fad4226327a2d8f82f58427f26e8255bcda7de96fee4a51e9038ad"
+        ],
+        "button-focus": [
+          "411ce707a34e3b582b3a6fcf8c9c839fe3051e02dcb5c95b6d8132ebfc0e14a5",
+          "411ce707a34e3b582b3a6fcf8c9c839fe3051e02dcb5c95b6d8132ebfc0e14a5",
+          "411ce707a34e3b582b3a6fcf8c9c839fe3051e02dcb5c95b6d8132ebfc0e14a5",
+          "411ce707a34e3b582b3a6fcf8c9c839fe3051e02dcb5c95b6d8132ebfc0e14a5",
+          "411ce707a34e3b582b3a6fcf8c9c839fe3051e02dcb5c95b6d8132ebfc0e14a5"
+        ],
+        "input-focus": [
+          "52d21a58576117bd88e5a6651c18771b93ac7302f18a934b8449fccca696e1d1",
+          "52d21a58576117bd88e5a6651c18771b93ac7302f18a934b8449fccca696e1d1",
+          "52d21a58576117bd88e5a6651c18771b93ac7302f18a934b8449fccca696e1d1",
+          "52d21a58576117bd88e5a6651c18771b93ac7302f18a934b8449fccca696e1d1",
+          "52d21a58576117bd88e5a6651c18771b93ac7302f18a934b8449fccca696e1d1"
+        ],
+        "select-focus": [
+          "10e711fe6f39f11278a22622e92b6901d6d657f6f9722d91941699184de37272",
+          "10e711fe6f39f11278a22622e92b6901d6d657f6f9722d91941699184de37272",
+          "10e711fe6f39f11278a22622e92b6901d6d657f6f9722d91941699184de37272",
+          "10e711fe6f39f11278a22622e92b6901d6d657f6f9722d91941699184de37272",
+          "10e711fe6f39f11278a22622e92b6901d6d657f6f9722d91941699184de37272"
+        ],
+        "button-hover": [
+          "6113e92af23ebcfc8157b637d2e8a9cd436d5c0f351a05892cf04249bd9340c4",
+          "6113e92af23ebcfc8157b637d2e8a9cd436d5c0f351a05892cf04249bd9340c4",
+          "6113e92af23ebcfc8157b637d2e8a9cd436d5c0f351a05892cf04249bd9340c4",
+          "6113e92af23ebcfc8157b637d2e8a9cd436d5c0f351a05892cf04249bd9340c4",
+          "6113e92af23ebcfc8157b637d2e8a9cd436d5c0f351a05892cf04249bd9340c4"
+        ],
+        "button-press": [
+          "5bcda55515770341bf6352f2851ec0e84ae443e72f5c14eb9374940660c9f8fb",
+          "5bcda55515770341bf6352f2851ec0e84ae443e72f5c14eb9374940660c9f8fb",
+          "5bcda55515770341bf6352f2851ec0e84ae443e72f5c14eb9374940660c9f8fb",
+          "5bcda55515770341bf6352f2851ec0e84ae443e72f5c14eb9374940660c9f8fb",
+          "5bcda55515770341bf6352f2851ec0e84ae443e72f5c14eb9374940660c9f8fb"
+        ],
+        "input-hover": [
+          "c4a6b42c1d24ae6571861e48da146c8339dc620060c95c39b2e5cd92b2119ecf",
+          "c4a6b42c1d24ae6571861e48da146c8339dc620060c95c39b2e5cd92b2119ecf",
+          "c4a6b42c1d24ae6571861e48da146c8339dc620060c95c39b2e5cd92b2119ecf",
+          "c4a6b42c1d24ae6571861e48da146c8339dc620060c95c39b2e5cd92b2119ecf",
+          "c4a6b42c1d24ae6571861e48da146c8339dc620060c95c39b2e5cd92b2119ecf"
+        ],
+        "input-press": [
+          "db8ff8f840e45fa4f591b390527f36b2592d70467f02f6aa7c9006817b0c7329",
+          "db8ff8f840e45fa4f591b390527f36b2592d70467f02f6aa7c9006817b0c7329",
+          "db8ff8f840e45fa4f591b390527f36b2592d70467f02f6aa7c9006817b0c7329",
+          "db8ff8f840e45fa4f591b390527f36b2592d70467f02f6aa7c9006817b0c7329",
+          "db8ff8f840e45fa4f591b390527f36b2592d70467f02f6aa7c9006817b0c7329"
+        ],
+        "select-hover": [
+          "a89d73ffe81daec36fe8b60f189e223ad448dbda86318fb04f378a03b72d154a",
+          "a89d73ffe81daec36fe8b60f189e223ad448dbda86318fb04f378a03b72d154a",
+          "a89d73ffe81daec36fe8b60f189e223ad448dbda86318fb04f378a03b72d154a",
+          "a89d73ffe81daec36fe8b60f189e223ad448dbda86318fb04f378a03b72d154a",
+          "a89d73ffe81daec36fe8b60f189e223ad448dbda86318fb04f378a03b72d154a"
+        ],
+        "select-press": [
+          "8a70548e94767f7bce342709a88433d1b0b8a66bbf9bd2149e7ea5c1db96b593",
+          "8a70548e94767f7bce342709a88433d1b0b8a66bbf9bd2149e7ea5c1db96b593",
+          "8a70548e94767f7bce342709a88433d1b0b8a66bbf9bd2149e7ea5c1db96b593",
+          "8a70548e94767f7bce342709a88433d1b0b8a66bbf9bd2149e7ea5c1db96b593",
+          "8a70548e94767f7bce342709a88433d1b0b8a66bbf9bd2149e7ea5c1db96b593"
+        ],
+        "changed": [
+          "9bb930f0477abf9c2c529befc3f11d251b52f5ddb411b16530a897a175d93fe8",
+          "9bb930f0477abf9c2c529befc3f11d251b52f5ddb411b16530a897a175d93fe8",
+          "9bb930f0477abf9c2c529befc3f11d251b52f5ddb411b16530a897a175d93fe8",
+          "9bb930f0477abf9c2c529befc3f11d251b52f5ddb411b16530a897a175d93fe8",
+          "9bb930f0477abf9c2c529befc3f11d251b52f5ddb411b16530a897a175d93fe8"
+        ],
+        "disabled": [
+          "b40e4fa27f34c270f90ed845c0098fd1797214a661df2fc172e5a3e52b7d2817",
+          "b40e4fa27f34c270f90ed845c0098fd1797214a661df2fc172e5a3e52b7d2817",
+          "b40e4fa27f34c270f90ed845c0098fd1797214a661df2fc172e5a3e52b7d2817",
+          "b40e4fa27f34c270f90ed845c0098fd1797214a661df2fc172e5a3e52b7d2817",
+          "b40e4fa27f34c270f90ed845c0098fd1797214a661df2fc172e5a3e52b7d2817"
+        ]
+      },
+      "events": [
+        "save",
+        [
+          "change",
+          "Ada"
+        ],
+        [
+          "change",
+          "Manual"
+        ]
+      ],
+      "browserFonts": {
+        "button": [
+          "Segoe UI Semibold"
+        ],
+        "input": [
+          "Segoe UI"
+        ],
+        "select": [
+          "Segoe UI"
+        ]
+      },
+      "browserAccessibility": {
+        "button": {
+          "role": "button",
+          "name": "Save"
+        },
+        "input": {
+          "role": "textbox",
+          "name": "Name",
+          "value": "Alex"
+        },
+        "select": {
+          "role": "combobox",
+          "name": "Mode",
+          "value": "Auto"
+        }
+      },
+      "locale": "zh-CN",
+      "direction": "ltr",
+      "platform": "win32",
+      "scenarios": {
+        "tree": 0,
+        "focus": 0,
+        "button": 0,
+        "input": 0,
+        "select": 0,
+        "disabled": 0,
+        "selection": 0,
+        "edit": 0
+      },
+      "boxes": {
+        "button": {
+          "reference": {
+            "height": 32,
+            "width": 96,
+            "x": 16,
+            "y": 16
+          },
+          "native": {
+            "height": 32.0,
+            "width": 96.0,
+            "x": 16.0,
+            "y": 16.0
+          },
+          "edgeError": 0.0,
+          "nativeRole": "Button",
+          "label": "Save",
+          "nativeValue": null,
+          "referenceValue": ""
+        },
+        "input": {
+          "reference": {
+            "height": 32,
+            "width": 200,
+            "x": 16,
+            "y": 64
+          },
+          "native": {
+            "height": 32.0,
+            "width": 200.0,
+            "x": 16.0,
+            "y": 64.0
+          },
+          "edgeError": 0.0,
+          "nativeRole": "TextInput",
+          "label": "Name",
+          "nativeValue": "Alex",
+          "referenceValue": "Alex"
+        },
+        "select": {
+          "reference": {
+            "height": 32,
+            "width": 200,
+            "x": 16,
+            "y": 112
+          },
+          "native": {
+            "height": 32.0,
+            "width": 200.0,
+            "x": 16.0,
+            "y": 112.0
+          },
+          "edgeError": 0.0,
+          "nativeRole": "Select",
+          "label": "Mode",
+          "nativeValue": "Auto",
+          "referenceValue": "Auto"
+        }
+      },
+      "states": {
+        "rest": {
+          "button": {
+            "changedPixels": 396,
+            "fill": [
+              [
+                41,
+                41,
+                41
+              ],
+              [
+                41,
+                41,
+                41
+              ]
+            ],
+            "top": [
+              [
+                102,
+                102,
+                102
+              ],
+              [
+                102,
+                102,
+                102
+              ]
+            ],
+            "bottom": [
+              [
+                102,
+                102,
+                102
+              ],
+              [
+                102,
+                102,
+                102
+              ]
+            ]
+          },
+          "input": {
+            "changedPixels": 618,
+            "fill": [
+              [
+                41,
+                41,
+                41
+              ],
+              [
+                41,
+                41,
+                41
+              ]
+            ],
+            "top": [
+              [
+                102,
+                102,
+                102
+              ],
+              [
+                102,
+                102,
+                102
+              ]
+            ],
+            "bottom": [
+              [
+                173,
+                173,
+                173
+              ],
+              [
+                173,
+                173,
+                173
+              ]
+            ]
+          },
+          "select": {
+            "changedPixels": 521,
+            "fill": [
+              [
+                41,
+                41,
+                41
+              ],
+              [
+                41,
+                41,
+                41
+              ]
+            ],
+            "top": [
+              [
+                102,
+                102,
+                102
+              ],
+              [
+                102,
+                102,
+                102
+              ]
+            ],
+            "bottom": [
+              [
+                173,
+                173,
+                173
+              ],
+              [
+                173,
+                173,
+                173
+              ]
+            ]
+          }
+        },
+        "button-focus": {
+          "button": {
+            "changedPixels": 460,
+            "fill": [
+              [
+                41,
+                41,
+                41
+              ],
+              [
+                41,
+                41,
+                41
+              ]
+            ],
+            "top": [
+              [
+                255,
+                255,
+                255
+              ],
+              [
+                255,
+                255,
+                255
+              ]
+            ],
+            "bottom": [
+              [
+                255,
+                255,
+                255
+              ],
+              [
+                255,
+                255,
+                255
+              ]
+            ]
+          },
+          "input": {
+            "changedPixels": 618,
+            "fill": [
+              [
+                41,
+                41,
+                41
+              ],
+              [
+                41,
+                41,
+                41
+              ]
+            ],
+            "top": [
+              [
+                102,
+                102,
+                102
+              ],
+              [
+                102,
+                102,
+                102
+              ]
+            ],
+            "bottom": [
+              [
+                173,
+                173,
+                173
+              ],
+              [
+                173,
+                173,
+                173
+              ]
+            ]
+          },
+          "select": {
+            "changedPixels": 521,
+            "fill": [
+              [
+                41,
+                41,
+                41
+              ],
+              [
+                41,
+                41,
+                41
+              ]
+            ],
+            "top": [
+              [
+                102,
+                102,
+                102
+              ],
+              [
+                102,
+                102,
+                102
+              ]
+            ],
+            "bottom": [
+              [
+                173,
+                173,
+                173
+              ],
+              [
+                173,
+                173,
+                173
+              ]
+            ]
+          }
+        },
+        "input-focus": {
+          "button": {
+            "changedPixels": 396,
+            "fill": [
+              [
+                41,
+                41,
+                41
+              ],
+              [
+                41,
+                41,
+                41
+              ]
+            ],
+            "top": [
+              [
+                102,
+                102,
+                102
+              ],
+              [
+                102,
+                102,
+                102
+              ]
+            ],
+            "bottom": [
+              [
+                102,
+                102,
+                102
+              ],
+              [
+                102,
+                102,
+                102
+              ]
+            ]
+          },
+          "input": {
+            "changedPixels": 620,
+            "fill": [
+              [
+                41,
+                41,
+                41
+              ],
+              [
+                41,
+                41,
+                41
+              ]
+            ],
+            "top": [
+              [
+                107,
+                107,
+                107
+              ],
+              [
+                107,
+                107,
+                107
+              ]
+            ],
+            "bottom": [
+              [
+                71,
+                158,
+                245
+              ],
+              [
+                71,
+                158,
+                245
+              ]
+            ]
+          },
+          "select": {
+            "changedPixels": 521,
+            "fill": [
+              [
+                41,
+                41,
+                41
+              ],
+              [
+                41,
+                41,
+                41
+              ]
+            ],
+            "top": [
+              [
+                102,
+                102,
+                102
+              ],
+              [
+                102,
+                102,
+                102
+              ]
+            ],
+            "bottom": [
+              [
+                173,
+                173,
+                173
+              ],
+              [
+                173,
+                173,
+                173
+              ]
+            ]
+          }
+        },
+        "select-focus": {
+          "button": {
+            "changedPixels": 396,
+            "fill": [
+              [
+                41,
+                41,
+                41
+              ],
+              [
+                41,
+                41,
+                41
+              ]
+            ],
+            "top": [
+              [
+                102,
+                102,
+                102
+              ],
+              [
+                102,
+                102,
+                102
+              ]
+            ],
+            "bottom": [
+              [
+                102,
+                102,
+                102
+              ],
+              [
+                102,
+                102,
+                102
+              ]
+            ]
+          },
+          "input": {
+            "changedPixels": 618,
+            "fill": [
+              [
+                41,
+                41,
+                41
+              ],
+              [
+                41,
+                41,
+                41
+              ]
+            ],
+            "top": [
+              [
+                102,
+                102,
+                102
+              ],
+              [
+                102,
+                102,
+                102
+              ]
+            ],
+            "bottom": [
+              [
+                173,
+                173,
+                173
+              ],
+              [
+                173,
+                173,
+                173
+              ]
+            ]
+          },
+          "select": {
+            "changedPixels": 525,
+            "fill": [
+              [
+                41,
+                41,
+                41
+              ],
+              [
+                41,
+                41,
+                41
+              ]
+            ],
+            "top": [
+              [
+                102,
+                102,
+                102
+              ],
+              [
+                102,
+                102,
+                102
+              ]
+            ],
+            "bottom": [
+              [
+                71,
+                158,
+                245
+              ],
+              [
+                71,
+                158,
+                245
+              ]
+            ]
+          }
+        },
+        "button-hover": {
+          "button": {
+            "changedPixels": 440,
+            "fill": [
+              [
+                61,
+                61,
+                61
+              ],
+              [
+                61,
+                61,
+                61
+              ]
+            ],
+            "top": [
+              [
+                117,
+                117,
+                117
+              ],
+              [
+                117,
+                117,
+                117
+              ]
+            ],
+            "bottom": [
+              [
+                117,
+                117,
+                117
+              ],
+              [
+                117,
+                117,
+                117
+              ]
+            ]
+          },
+          "input": {
+            "changedPixels": 618,
+            "fill": [
+              [
+                41,
+                41,
+                41
+              ],
+              [
+                41,
+                41,
+                41
+              ]
+            ],
+            "top": [
+              [
+                102,
+                102,
+                102
+              ],
+              [
+                102,
+                102,
+                102
+              ]
+            ],
+            "bottom": [
+              [
+                173,
+                173,
+                173
+              ],
+              [
+                173,
+                173,
+                173
+              ]
+            ]
+          },
+          "select": {
+            "changedPixels": 521,
+            "fill": [
+              [
+                41,
+                41,
+                41
+              ],
+              [
+                41,
+                41,
+                41
+              ]
+            ],
+            "top": [
+              [
+                102,
+                102,
+                102
+              ],
+              [
+                102,
+                102,
+                102
+              ]
+            ],
+            "bottom": [
+              [
+                173,
+                173,
+                173
+              ],
+              [
+                173,
+                173,
+                173
+              ]
+            ]
+          }
+        },
+        "button-press": {
+          "button": {
+            "changedPixels": 428,
+            "fill": [
+              [
+                31,
+                31,
+                31
+              ],
+              [
+                31,
+                31,
+                31
+              ]
+            ],
+            "top": [
+              [
+                107,
+                107,
+                107
+              ],
+              [
+                107,
+                107,
+                107
+              ]
+            ],
+            "bottom": [
+              [
+                107,
+                107,
+                107
+              ],
+              [
+                107,
+                107,
+                107
+              ]
+            ]
+          },
+          "input": {
+            "changedPixels": 618,
+            "fill": [
+              [
+                41,
+                41,
+                41
+              ],
+              [
+                41,
+                41,
+                41
+              ]
+            ],
+            "top": [
+              [
+                102,
+                102,
+                102
+              ],
+              [
+                102,
+                102,
+                102
+              ]
+            ],
+            "bottom": [
+              [
+                173,
+                173,
+                173
+              ],
+              [
+                173,
+                173,
+                173
+              ]
+            ]
+          },
+          "select": {
+            "changedPixels": 521,
+            "fill": [
+              [
+                41,
+                41,
+                41
+              ],
+              [
+                41,
+                41,
+                41
+              ]
+            ],
+            "top": [
+              [
+                102,
+                102,
+                102
+              ],
+              [
+                102,
+                102,
+                102
+              ]
+            ],
+            "bottom": [
+              [
+                173,
+                173,
+                173
+              ],
+              [
+                173,
+                173,
+                173
+              ]
+            ]
+          }
+        },
+        "input-hover": {
+          "button": {
+            "changedPixels": 396,
+            "fill": [
+              [
+                41,
+                41,
+                41
+              ],
+              [
+                41,
+                41,
+                41
+              ]
+            ],
+            "top": [
+              [
+                102,
+                102,
+                102
+              ],
+              [
+                102,
+                102,
+                102
+              ]
+            ],
+            "bottom": [
+              [
+                102,
+                102,
+                102
+              ],
+              [
+                102,
+                102,
+                102
+              ]
+            ]
+          },
+          "input": {
+            "changedPixels": 626,
+            "fill": [
+              [
+                41,
+                41,
+                41
+              ],
+              [
+                41,
+                41,
+                41
+              ]
+            ],
+            "top": [
+              [
+                117,
+                117,
+                117
+              ],
+              [
+                117,
+                117,
+                117
+              ]
+            ],
+            "bottom": [
+              [
+                189,
+                189,
+                189
+              ],
+              [
+                189,
+                189,
+                189
+              ]
+            ]
+          },
+          "select": {
+            "changedPixels": 521,
+            "fill": [
+              [
+                41,
+                41,
+                41
+              ],
+              [
+                41,
+                41,
+                41
+              ]
+            ],
+            "top": [
+              [
+                102,
+                102,
+                102
+              ],
+              [
+                102,
+                102,
+                102
+              ]
+            ],
+            "bottom": [
+              [
+                173,
+                173,
+                173
+              ],
+              [
+                173,
+                173,
+                173
+              ]
+            ]
+          }
+        },
+        "input-press": {
+          "button": {
+            "changedPixels": 396,
+            "fill": [
+              [
+                41,
+                41,
+                41
+              ],
+              [
+                41,
+                41,
+                41
+              ]
+            ],
+            "top": [
+              [
+                102,
+                102,
+                102
+              ],
+              [
+                102,
+                102,
+                102
+              ]
+            ],
+            "bottom": [
+              [
+                102,
+                102,
+                102
+              ],
+              [
+                102,
+                102,
+                102
+              ]
+            ]
+          },
+          "input": {
+            "changedPixels": 2176,
+            "fill": [
+              [
+                41,
+                41,
+                41
+              ],
+              [
+                41,
+                41,
+                41
+              ]
+            ],
+            "top": [
+              [
+                107,
+                107,
+                107
+              ],
+              [
+                107,
+                107,
+                107
+              ]
+            ],
+            "bottom": [
+              [
+                40,
+                134,
+                222
+              ],
+              [
+                40,
+                134,
+                222
+              ]
+            ]
+          },
+          "select": {
+            "changedPixels": 521,
+            "fill": [
+              [
+                41,
+                41,
+                41
+              ],
+              [
+                41,
+                41,
+                41
+              ]
+            ],
+            "top": [
+              [
+                102,
+                102,
+                102
+              ],
+              [
+                102,
+                102,
+                102
+              ]
+            ],
+            "bottom": [
+              [
+                173,
+                173,
+                173
+              ],
+              [
+                173,
+                173,
+                173
+              ]
+            ]
+          }
+        },
+        "select-hover": {
+          "button": {
+            "changedPixels": 396,
+            "fill": [
+              [
+                41,
+                41,
+                41
+              ],
+              [
+                41,
+                41,
+                41
+              ]
+            ],
+            "top": [
+              [
+                102,
+                102,
+                102
+              ],
+              [
+                102,
+                102,
+                102
+              ]
+            ],
+            "bottom": [
+              [
+                102,
+                102,
+                102
+              ],
+              [
+                102,
+                102,
+                102
+              ]
+            ]
+          },
+          "input": {
+            "changedPixels": 618,
+            "fill": [
+              [
+                41,
+                41,
+                41
+              ],
+              [
+                41,
+                41,
+                41
+              ]
+            ],
+            "top": [
+              [
+                102,
+                102,
+                102
+              ],
+              [
+                102,
+                102,
+                102
+              ]
+            ],
+            "bottom": [
+              [
+                173,
+                173,
+                173
+              ],
+              [
+                173,
+                173,
+                173
+              ]
+            ]
+          },
+          "select": {
+            "changedPixels": 533,
+            "fill": [
+              [
+                41,
+                41,
+                41
+              ],
+              [
+                41,
+                41,
+                41
+              ]
+            ],
+            "top": [
+              [
+                117,
+                117,
+                117
+              ],
+              [
+                117,
+                117,
+                117
+              ]
+            ],
+            "bottom": [
+              [
+                173,
+                173,
+                173
+              ],
+              [
+                173,
+                173,
+                173
+              ]
+            ]
+          }
+        },
+        "select-press": {
+          "button": {
+            "changedPixels": 396,
+            "fill": [
+              [
+                41,
+                41,
+                41
+              ],
+              [
+                41,
+                41,
+                41
+              ]
+            ],
+            "top": [
+              [
+                102,
+                102,
+                102
+              ],
+              [
+                102,
+                102,
+                102
+              ]
+            ],
+            "bottom": [
+              [
+                102,
+                102,
+                102
+              ],
+              [
+                102,
+                102,
+                102
+              ]
+            ]
+          },
+          "input": {
+            "changedPixels": 618,
+            "fill": [
+              [
+                41,
+                41,
+                41
+              ],
+              [
+                41,
+                41,
+                41
+              ]
+            ],
+            "top": [
+              [
+                102,
+                102,
+                102
+              ],
+              [
+                102,
+                102,
+                102
+              ]
+            ],
+            "bottom": [
+              [
+                173,
+                173,
+                173
+              ],
+              [
+                173,
+                173,
+                173
+              ]
+            ]
+          },
+          "select": {
+            "changedPixels": 531,
+            "fill": [
+              [
+                41,
+                41,
+                41
+              ],
+              [
+                41,
+                41,
+                41
+              ]
+            ],
+            "top": [
+              [
+                107,
+                107,
+                107
+              ],
+              [
+                107,
+                107,
+                107
+              ]
+            ],
+            "bottom": [
+              [
+                71,
+                158,
+                245
+              ],
+              [
+                71,
+                158,
+                245
+              ]
+            ]
+          }
+        },
+        "disabled": {
+          "button": {
+            "changedPixels": 419,
+            "fill": [
+              [
+                20,
+                20,
+                20
+              ],
+              [
+                20,
+                20,
+                20
+              ]
+            ],
+            "top": [
+              [
+                66,
+                66,
+                66
+              ],
+              [
+                66,
+                66,
+                66
+              ]
+            ],
+            "bottom": [
+              [
+                66,
+                66,
+                66
+              ],
+              [
+                66,
+                66,
+                66
+              ]
+            ]
+          },
+          "input": {
+            "changedPixels": 565,
+            "fill": [
+              [
+                41,
+                41,
+                41
+              ],
+              [
+                41,
+                41,
+                41
+              ]
+            ],
+            "top": [
+              [
+                66,
+                66,
+                66
+              ],
+              [
+                66,
+                66,
+                66
+              ]
+            ],
+            "bottom": [
+              [
+                66,
+                66,
+                66
+              ],
+              [
+                66,
+                66,
+                66
+              ]
+            ]
+          },
+          "select": {
+            "changedPixels": 484,
+            "fill": [
+              [
+                41,
+                41,
+                41
+              ],
+              [
+                41,
+                41,
+                41
+              ]
+            ],
+            "top": [
+              [
+                58,
+                58,
+                58
+              ],
+              [
+                58,
+                58,
+                58
+              ]
+            ],
+            "bottom": [
+              [
+                58,
+                58,
+                58
+              ],
+              [
+                58,
+                58,
+                58
+              ]
+            ]
+          }
+        }
+      },
+      "regions": {
+        "rest": {
+          "counts": {
+            "button.caption": 380,
+            "button.corner": 16,
+            "input.corner": 50,
+            "input.text": 568,
+            "select.corner": 50,
+            "select.icon": 94,
+            "select.text": 377
+          },
+          "changed": 1535
+        },
+        "button-focus": {
+          "counts": {
+            "button.caption": 380,
+            "button.corner": 80,
+            "input.corner": 50,
+            "input.text": 568,
+            "select.corner": 50,
+            "select.icon": 94,
+            "select.text": 377
+          },
+          "changed": 1599,
+          "focusWidth": [
+            [
+              2.0,
+              2.0
+            ],
+            [
+              2.0,
+              2.0
+            ],
+            [
+              2.0,
+              2.0
+            ],
+            [
+              2.0,
+              2.0
+            ]
+          ]
+        },
+        "input-focus": {
+          "counts": {
+            "button.caption": 380,
+            "button.corner": 16,
+            "input.corner": 52,
+            "input.selection": 568,
+            "select.corner": 50,
+            "select.icon": 94,
+            "select.text": 377
+          },
+          "changed": 1537,
+          "selectionBackground": [
+            [
+              8,
+              60,
+              166
+            ],
+            [
+              8,
+              60,
+              166
+            ]
+          ]
+        },
+        "select-focus": {
+          "counts": {
+            "button.caption": 380,
+            "button.corner": 16,
+            "input.corner": 50,
+            "input.text": 568,
+            "select.corner": 54,
+            "select.icon": 94,
+            "select.text": 377
+          },
+          "changed": 1539,
+          "straightEdgeMismatch": 0
+        },
+        "button-hover": {
+          "counts": {
+            "button.caption": 380,
+            "button.corner": 60,
+            "input.corner": 50,
+            "input.text": 568,
+            "select.corner": 50,
+            "select.icon": 94,
+            "select.text": 377
+          },
+          "changed": 1579
+        },
+        "button-press": {
+          "counts": {
+            "button.caption": 380,
+            "button.corner": 48,
+            "input.corner": 50,
+            "input.text": 568,
+            "select.corner": 50,
+            "select.icon": 94,
+            "select.text": 377
+          },
+          "changed": 1567
+        },
+        "input-hover": {
+          "counts": {
+            "button.caption": 380,
+            "button.corner": 16,
+            "input.corner": 58,
+            "input.text": 568,
+            "select.corner": 50,
+            "select.icon": 94,
+            "select.text": 377
+          },
+          "changed": 1543
+        },
+        "input-press": {
+          "counts": {
+            "button.caption": 380,
+            "button.corner": 16,
+            "input.corner": 52,
+            "input.text": 2124,
+            "select.corner": 50,
+            "select.icon": 94,
+            "select.text": 377
+          },
+          "changed": 3093
+        },
+        "select-hover": {
+          "counts": {
+            "button.caption": 380,
+            "button.corner": 16,
+            "input.corner": 50,
+            "input.text": 568,
+            "select.corner": 62,
+            "select.icon": 94,
+            "select.text": 377
+          },
+          "changed": 1547
+        },
+        "select-press": {
+          "counts": {
+            "button.caption": 380,
+            "button.corner": 16,
+            "input.corner": 50,
+            "input.text": 568,
+            "select.corner": 60,
+            "select.icon": 94,
+            "select.text": 377
+          },
+          "changed": 1545,
+          "straightEdgeMismatch": 0
+        },
+        "disabled": {
+          "counts": {
+            "button.caption": 375,
+            "button.corner": 44,
+            "input.corner": 8,
+            "input.text": 557,
+            "select.corner": 28,
+            "select.icon": 116,
+            "select.text": 340
+          },
+          "changed": 1468
+        }
+      }
+    }
+  },
+  "analysis": {
+    "tools/compare.py": "fb2c40148c0c69a0ac4810fae37a36c1a74d8c25486549941c11a1d7eba00fbd",
+    "tools/regions.py": "a6a3435b4184aab37b03276f989e11ebb8fdbd7a8fcf8765285c0ca3efd1b4ea",
+    "tools/field_geometry.py": "af1d3708f486b8e7168582d622a3a8755f2367c2a5cd848173135a3eec465eff"
+  }
+}

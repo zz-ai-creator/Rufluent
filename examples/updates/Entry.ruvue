@@ -1,0 +1,9 @@
+<script setup lang="ts">
+const value = defineModel<string>({ required: true })
+</script>
+<template>
+  <input class="field" v-model="value" accessible-label="Name"/>
+</template>
+<style scoped>
+.field { height: 32px; }
+</style>

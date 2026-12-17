@@ -1,0 +1,6 @@
+<template>
+  <div class="header"><slot/></div>
+</template>
+<style scoped>
+.header { flex-direction: row; align-items: center; height: 32px; padding: 0 8px; font-size: 12px; font-weight: 600; line-height: 20px; color: light-dark(#616161, #adadad); }
+</style>

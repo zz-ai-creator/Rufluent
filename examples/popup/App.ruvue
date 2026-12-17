@@ -1,0 +1,23 @@
+<script setup lang="ts">
+import Theme from '../../crates/rufluent/components/Theme.ruvue'
+import Select from '../../crates/rufluent/components/Select.ruvue'
+import Button from '../../crates/rufluent/components/Button.ruvue'
+const mode = ref("Auto")
+const count = ref(0)
+const status = computed<string>(() => "Clicks " + count.value)
+function press(label: string) { count.value++ }
+</script>
+<template>
+  <Window width="360px" height="280px">
+    <Theme>
+      <div class="stack">
+        <Select ariaLabel="Mode" v-model="mode"/>
+        <Button label="After" @pressed="press"/>
+        <Text :text="status"/>
+      </div>
+    </Theme>
+  </Window>
+</template>
+<style scoped>
+.stack { flex-direction: column; padding: 16px; gap: 88px; }
+</style>

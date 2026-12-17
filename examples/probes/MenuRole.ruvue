@@ -1,0 +1,9 @@
+<script setup>
+const count = ref(0)
+function execute() { count.value++ }
+</script>
+<template>
+  <Window width="240px" height="120px">
+    <div role="menuitem" aria-label="Copy" @click="execute"><Text>Copy</Text></div>
+  </Window>
+</template>

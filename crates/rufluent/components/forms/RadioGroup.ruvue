@@ -1,0 +1,19 @@
+<script setup lang="ts">
+const props = withDefaults(defineProps<{ ariaLabel: string; layout?: string }>(), { layout: "vertical" })
+const vertical = computed<boolean>(() => props.layout === "vertical")
+const model = defineModel<string>()
+const emit = defineEmits<{ change: [value: string] }>()
+const orientation = computed<string>(() => vertical.value ? "vertical" : "horizontal")
+function select(value: string) {
+  if (value !== model.value) model.value = value
+  emit('change', value)
+}
+provide('rufluent.RadioGroup', { model, select, props })
+</script>
+<template>
+  <div role="radiogroup" :aria-label="ariaLabel" :aria-orientation="orientation" class="group" :class="{ column: vertical }"><slot/></div>
+</template>
+<style scoped>
+.group { flex-direction: row; align-items: flex-start; }
+.column { flex-direction: column; }
+</style>

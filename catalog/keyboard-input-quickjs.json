@@ -1,0 +1,606 @@
+{
+  "engine": "quickjs",
+  "browser": "159.0.8154.59",
+  "version": "9.75.0",
+  "sources": {
+    "crates/rufluent/components/Button.ruvue": "ff75ab57140535c14de947781f0b04c62da8b95303c06ca4a6ce94cb8ce08527",
+    "crates/rufluent/components/FieldSurface.ruvue": "777a67d627dfb0fa4e96da77c597162730f625aba445b43e0be06e73212b8b07",
+    "crates/rufluent/components/Input.ruvue": "2ec8b5b975c9e64ac11b4ee2ec4fc6b6619f1fc8af6fd02378cafac5891161a9",
+    "crates/rufluent/components/Select.ruvue": "95fd51b2f019ee69f78e3cda8381c98cc858e514c052038302fac8b892e779a6",
+    "crates/rufluent/components/Theme.ruvue": "9722f7d9752969c9ee2a418fa242b703df13e8fd1b1ecc86a7dc30f2956e384b",
+    "crates/rufluent/icons/ChevronDown.ruvue": "e489a87e57521a5b1bee71c52071b368b27afd571e09f110974f9a7cf72d9202",
+    "examples/events/App.ruvue": "0034a746e24e73aac73da229c8e79238c2811751a2ffea5cd61a88aaf64c79d8",
+    "examples/events/keyboard.json": "a310fb594ab66cc6bd91538a6ed48b02ca83f0dc4e829443ceddec5bde757f8e",
+    "tools/keyboard.py": "42961d15ec5c58e6b1cc1ca50c633e4166512446b75bda0f9e2b44e86ea94dd4",
+    "tools/preview.py": "77d19d5823b1c66f26911b0f5eb45f061332560c4773998e5d6f829a4b676243",
+    "tools/reference/app.jsx": "a7cfa0381646236748a595631669665d1efde92b1df1e51a7ed6e679b07500a4",
+    "tools/reference/events.jsx": "a9a815a6d4c80f941c0e4af94c46ed128916439d7c4efdd6ee9d0fd541318553",
+    "tools/reference/keyboard.cjs": "06e699fcea1b301e07e7d7514dd3ebe1a606de6c9c8c4c16077eb959da5dcf66",
+    "tools/reference/package-lock.json": "a3e002df9d629a3cf0c1761b0410df6fec4904d21507d502060c96c027c85a1c"
+  },
+  "nativeFocusVerified": true,
+  "cliSha256": "f1e1996d044588788e898aa14dff469880e8a3f1778a98f07c6a7fa53f04e3cb",
+  "cases": {
+    "history": {
+      "react": [
+        {
+          "key": "a",
+          "value": "a",
+          "events": [
+            "[a]"
+          ],
+          "focus": "Name",
+          "open": false
+        },
+        {
+          "key": "Control+z",
+          "value": "",
+          "events": [
+            "[a]",
+            "[]"
+          ],
+          "focus": "Name",
+          "open": false
+        },
+        {
+          "key": "Control+y",
+          "value": "a",
+          "events": [
+            "[a]",
+            "[]",
+            "[a]"
+          ],
+          "focus": "Name",
+          "open": false
+        }
+      ],
+      "checks": {
+        "value": {
+          "firstFailure": null,
+          "emissions": [
+            {
+              "args": [
+                "a"
+              ],
+              "key": "",
+              "name": "update:modelValue",
+              "sequence": 1,
+              "site": 4
+            },
+            {
+              "args": [
+                ""
+              ],
+              "key": "",
+              "name": "update:modelValue",
+              "sequence": 2,
+              "site": 4
+            },
+            {
+              "args": [
+                "a"
+              ],
+              "key": "",
+              "name": "update:modelValue",
+              "sequence": 3,
+              "site": 4
+            }
+          ]
+        },
+        "events": {
+          "firstFailure": null,
+          "emissions": [
+            {
+              "args": [
+                "a"
+              ],
+              "key": "",
+              "name": "update:modelValue",
+              "sequence": 1,
+              "site": 4
+            },
+            {
+              "args": [
+                ""
+              ],
+              "key": "",
+              "name": "update:modelValue",
+              "sequence": 2,
+              "site": 4
+            },
+            {
+              "args": [
+                "a"
+              ],
+              "key": "",
+              "name": "update:modelValue",
+              "sequence": 3,
+              "site": 4
+            }
+          ]
+        }
+      }
+    },
+    "replace": {
+      "react": [
+        {
+          "key": "a",
+          "value": "a",
+          "events": [
+            "[a]"
+          ],
+          "focus": "Name",
+          "open": false
+        },
+        {
+          "key": "b",
+          "value": "ab",
+          "events": [
+            "[a]",
+            "[ab]"
+          ],
+          "focus": "Name",
+          "open": false
+        },
+        {
+          "key": "Control+a",
+          "value": "ab",
+          "events": [
+            "[a]",
+            "[ab]"
+          ],
+          "focus": "Name",
+          "open": false
+        },
+        {
+          "key": "x",
+          "value": "x",
+          "events": [
+            "[a]",
+            "[ab]",
+            "[x]"
+          ],
+          "focus": "Name",
+          "open": false
+        },
+        {
+          "key": "Control+z",
+          "value": "ab",
+          "events": [
+            "[a]",
+            "[ab]",
+            "[x]",
+            "[ab]"
+          ],
+          "focus": "Name",
+          "open": false
+        },
+        {
+          "key": "Control+y",
+          "value": "x",
+          "events": [
+            "[a]",
+            "[ab]",
+            "[x]",
+            "[ab]",
+            "[x]"
+          ],
+          "focus": "Name",
+          "open": false
+        }
+      ],
+      "checks": {
+        "value": {
+          "firstFailure": null,
+          "emissions": [
+            {
+              "args": [
+                "a"
+              ],
+              "key": "",
+              "name": "update:modelValue",
+              "sequence": 1,
+              "site": 4
+            },
+            {
+              "args": [
+                "ab"
+              ],
+              "key": "",
+              "name": "update:modelValue",
+              "sequence": 2,
+              "site": 4
+            },
+            {
+              "args": [
+                "x"
+              ],
+              "key": "",
+              "name": "update:modelValue",
+              "sequence": 3,
+              "site": 4
+            },
+            {
+              "args": [
+                "ab"
+              ],
+              "key": "",
+              "name": "update:modelValue",
+              "sequence": 4,
+              "site": 4
+            },
+            {
+              "args": [
+                "x"
+              ],
+              "key": "",
+              "name": "update:modelValue",
+              "sequence": 5,
+              "site": 4
+            }
+          ]
+        },
+        "events": {
+          "firstFailure": null,
+          "emissions": [
+            {
+              "args": [
+                "a"
+              ],
+              "key": "",
+              "name": "update:modelValue",
+              "sequence": 1,
+              "site": 4
+            },
+            {
+              "args": [
+                "ab"
+              ],
+              "key": "",
+              "name": "update:modelValue",
+              "sequence": 2,
+              "site": 4
+            },
+            {
+              "args": [
+                "x"
+              ],
+              "key": "",
+              "name": "update:modelValue",
+              "sequence": 3,
+              "site": 4
+            },
+            {
+              "args": [
+                "ab"
+              ],
+              "key": "",
+              "name": "update:modelValue",
+              "sequence": 4,
+              "site": 4
+            },
+            {
+              "args": [
+                "x"
+              ],
+              "key": "",
+              "name": "update:modelValue",
+              "sequence": 5,
+              "site": 4
+            }
+          ]
+        }
+      }
+    },
+    "delete": {
+      "react": [
+        {
+          "key": "a",
+          "value": "a",
+          "events": [
+            "[a]"
+          ],
+          "focus": "Name",
+          "open": false
+        },
+        {
+          "key": "b",
+          "value": "ab",
+          "events": [
+            "[a]",
+            "[ab]"
+          ],
+          "focus": "Name",
+          "open": false
+        },
+        {
+          "key": "Home",
+          "value": "ab",
+          "events": [
+            "[a]",
+            "[ab]"
+          ],
+          "focus": "Name",
+          "open": false
+        },
+        {
+          "key": "Delete",
+          "value": "b",
+          "events": [
+            "[a]",
+            "[ab]",
+            "[b]"
+          ],
+          "focus": "Name",
+          "open": false
+        },
+        {
+          "key": "End",
+          "value": "b",
+          "events": [
+            "[a]",
+            "[ab]",
+            "[b]"
+          ],
+          "focus": "Name",
+          "open": false
+        },
+        {
+          "key": "Backspace",
+          "value": "",
+          "events": [
+            "[a]",
+            "[ab]",
+            "[b]",
+            "[]"
+          ],
+          "focus": "Name",
+          "open": false
+        }
+      ],
+      "checks": {
+        "value": {
+          "firstFailure": null,
+          "emissions": [
+            {
+              "args": [
+                "a"
+              ],
+              "key": "",
+              "name": "update:modelValue",
+              "sequence": 1,
+              "site": 4
+            },
+            {
+              "args": [
+                "ab"
+              ],
+              "key": "",
+              "name": "update:modelValue",
+              "sequence": 2,
+              "site": 4
+            },
+            {
+              "args": [
+                "b"
+              ],
+              "key": "",
+              "name": "update:modelValue",
+              "sequence": 3,
+              "site": 4
+            },
+            {
+              "args": [
+                ""
+              ],
+              "key": "",
+              "name": "update:modelValue",
+              "sequence": 4,
+              "site": 4
+            }
+          ]
+        },
+        "events": {
+          "firstFailure": null,
+          "emissions": [
+            {
+              "args": [
+                "a"
+              ],
+              "key": "",
+              "name": "update:modelValue",
+              "sequence": 1,
+              "site": 4
+            },
+            {
+              "args": [
+                "ab"
+              ],
+              "key": "",
+              "name": "update:modelValue",
+              "sequence": 2,
+              "site": 4
+            },
+            {
+              "args": [
+                "b"
+              ],
+              "key": "",
+              "name": "update:modelValue",
+              "sequence": 3,
+              "site": 4
+            },
+            {
+              "args": [
+                ""
+              ],
+              "key": "",
+              "name": "update:modelValue",
+              "sequence": 4,
+              "site": 4
+            }
+          ]
+        }
+      }
+    },
+    "selection": {
+      "react": [
+        {
+          "key": "a",
+          "value": "a",
+          "events": [
+            "[a]"
+          ],
+          "focus": "Name",
+          "open": false
+        },
+        {
+          "key": "b",
+          "value": "ab",
+          "events": [
+            "[a]",
+            "[ab]"
+          ],
+          "focus": "Name",
+          "open": false
+        },
+        {
+          "key": "Shift+ArrowLeft",
+          "value": "ab",
+          "events": [
+            "[a]",
+            "[ab]"
+          ],
+          "focus": "Name",
+          "open": false
+        },
+        {
+          "key": "x",
+          "value": "ax",
+          "events": [
+            "[a]",
+            "[ab]",
+            "[ax]"
+          ],
+          "focus": "Name",
+          "open": false
+        }
+      ],
+      "checks": {
+        "value": {
+          "firstFailure": null,
+          "emissions": [
+            {
+              "args": [
+                "a"
+              ],
+              "key": "",
+              "name": "update:modelValue",
+              "sequence": 1,
+              "site": 4
+            },
+            {
+              "args": [
+                "ab"
+              ],
+              "key": "",
+              "name": "update:modelValue",
+              "sequence": 2,
+              "site": 4
+            },
+            {
+              "args": [
+                "ax"
+              ],
+              "key": "",
+              "name": "update:modelValue",
+              "sequence": 3,
+              "site": 4
+            }
+          ]
+        },
+        "events": {
+          "firstFailure": null,
+          "emissions": [
+            {
+              "args": [
+                "a"
+              ],
+              "key": "",
+              "name": "update:modelValue",
+              "sequence": 1,
+              "site": 4
+            },
+            {
+              "args": [
+                "ab"
+              ],
+              "key": "",
+              "name": "update:modelValue",
+              "sequence": 2,
+              "site": 4
+            },
+            {
+              "args": [
+                "ax"
+              ],
+              "key": "",
+              "name": "update:modelValue",
+              "sequence": 3,
+              "site": 4
+            }
+          ]
+        }
+      }
+    },
+    "noChange": {
+      "react": [
+        {
+          "key": "Control+z",
+          "value": "",
+          "events": [],
+          "focus": "Name",
+          "open": false
+        },
+        {
+          "key": "Control+y",
+          "value": "",
+          "events": [],
+          "focus": "Name",
+          "open": false
+        },
+        {
+          "key": "ArrowUp",
+          "value": "",
+          "events": [],
+          "focus": "Name",
+          "open": false
+        },
+        {
+          "key": "ArrowDown",
+          "value": "",
+          "events": [],
+          "focus": "Name",
+          "open": false
+        },
+        {
+          "key": "Delete",
+          "value": "",
+          "events": [],
+          "focus": "Name",
+          "open": false
+        }
+      ],
+      "checks": {
+        "value": {
+          "firstFailure": null,
+          "emissions": []
+        },
+        "events": {
+          "firstFailure": null,
+          "emissions": []
+        }
+      }
+    }
+  }
+}

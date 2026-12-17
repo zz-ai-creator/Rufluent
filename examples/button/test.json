@@ -1,0 +1,12 @@
+[
+  {"assertVisible":"+"},
+  {"assertVisible":"Create"},
+  {"assertDisabled":"Locked"},
+  {"click":"Save"},
+  {"assertVisible":"Saved 1"},
+  {"key":"Tab"},
+  {"key":"Enter"},
+  {"assertVisible":"Saved 2"},
+  {"click":"Add"},
+  {"assertVisible":"Saved 3"}
+]

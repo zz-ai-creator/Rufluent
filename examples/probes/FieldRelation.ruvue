@@ -1,0 +1,15 @@
+<script setup>
+const value = ref("")
+</script>
+<template>
+  <Window width="240px" height="160px">
+    <div>
+      <label for="name"><Text>Name</Text></label>
+      <input v-model="value" id="name" class="entry" aria-label="Name" aria-required="true" aria-describedby="hint"/>
+      <Text id="hint">Public name</Text>
+    </div>
+  </Window>
+</template>
+<style scoped>
+.entry { height: 32px; }
+</style>

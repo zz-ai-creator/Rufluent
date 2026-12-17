@@ -1,0 +1,16 @@
+<script setup lang="ts">
+const props = withDefaults(defineProps<{ align?: string; wrap?: boolean; block?: boolean }>(), { align: "start", wrap: true, block: false })
+const center = computed<boolean>(() => props.align === "center")
+const end = computed<boolean>(() => props.align === "end")
+const nowrap = computed<boolean>(() => !props.wrap)
+</script>
+<template>
+  <div class="preset" :class="{ center: center, end: end, nowrap: nowrap, block: block }"><slot/></div>
+</template>
+<style scoped>
+.preset { font-size: 10px; line-height: 14px; font-weight: 600; white-space: normal; }
+.block { width: 100%; flex-direction: column; }
+.center { text-align: center; }
+.end { text-align: right; }
+.nowrap { white-space: nowrap; }
+</style>

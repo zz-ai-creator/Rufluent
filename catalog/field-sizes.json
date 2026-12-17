@@ -1,0 +1,399 @@
+{
+  "reference": "edf2107ca63d7427c556b5cfafa849238e970e01c5cd2191345290dcada7d142",
+  "results": {
+    "light-1-smallPlain-input": {
+      "expected": [
+        328,
+        24
+      ],
+      "actual": [
+        328.0,
+        24.0
+      ],
+      "maxError": 0.0,
+      "changedPixels": 153
+    },
+    "light-1-mediumPlain-input": {
+      "expected": [
+        328,
+        32
+      ],
+      "actual": [
+        328.0,
+        32.0
+      ],
+      "maxError": 0.0,
+      "changedPixels": 223
+    },
+    "light-1-largePlain-input": {
+      "expected": [
+        328,
+        40
+      ],
+      "actual": [
+        328.0,
+        40.0
+      ],
+      "maxError": 0.0,
+      "changedPixels": 259
+    },
+    "light-1-invalid-input": {
+      "expected": [
+        328,
+        32
+      ],
+      "actual": [
+        328.0,
+        32.0
+      ],
+      "maxError": 0.0,
+      "changedPixels": 344
+    },
+    "light-1-smallPlain-select": {
+      "expected": [
+        328,
+        24
+      ],
+      "actual": [
+        328.0,
+        24.0
+      ],
+      "maxError": 0.0,
+      "changedPixels": 177
+    },
+    "light-1-mediumPlain-select": {
+      "expected": [
+        328,
+        32
+      ],
+      "actual": [
+        328.0,
+        32.0
+      ],
+      "maxError": 0.0,
+      "changedPixels": 228
+    },
+    "light-1-largePlain-select": {
+      "expected": [
+        328,
+        40
+      ],
+      "actual": [
+        328.0,
+        40.0
+      ],
+      "maxError": 0.0,
+      "changedPixels": 259
+    },
+    "light-1-invalid-select": {
+      "expected": [
+        328,
+        32
+      ],
+      "actual": [
+        328.0,
+        32.0
+      ],
+      "maxError": 0.0,
+      "changedPixels": 218
+    },
+    "light-2-smallPlain-input": {
+      "expected": [
+        328,
+        24
+      ],
+      "actual": [
+        328.0,
+        24.0
+      ],
+      "maxError": 0.0,
+      "changedPixels": 371
+    },
+    "light-2-mediumPlain-input": {
+      "expected": [
+        328,
+        32
+      ],
+      "actual": [
+        328.0,
+        32.0
+      ],
+      "maxError": 0.0,
+      "changedPixels": 702
+    },
+    "light-2-largePlain-input": {
+      "expected": [
+        328,
+        40
+      ],
+      "actual": [
+        328.0,
+        40.0
+      ],
+      "maxError": 0.0,
+      "changedPixels": 836
+    },
+    "light-2-invalid-input": {
+      "expected": [
+        328,
+        32
+      ],
+      "actual": [
+        328.0,
+        32.0
+      ],
+      "maxError": 0.0,
+      "changedPixels": 1083
+    },
+    "light-2-smallPlain-select": {
+      "expected": [
+        328,
+        24
+      ],
+      "actual": [
+        328.0,
+        24.0
+      ],
+      "maxError": 0.0,
+      "changedPixels": 459
+    },
+    "light-2-mediumPlain-select": {
+      "expected": [
+        328,
+        32
+      ],
+      "actual": [
+        328.0,
+        32.0
+      ],
+      "maxError": 0.0,
+      "changedPixels": 522
+    },
+    "light-2-largePlain-select": {
+      "expected": [
+        328,
+        40
+      ],
+      "actual": [
+        328.0,
+        40.0
+      ],
+      "maxError": 0.0,
+      "changedPixels": 586
+    },
+    "light-2-invalid-select": {
+      "expected": [
+        328,
+        32
+      ],
+      "actual": [
+        328.0,
+        32.0
+      ],
+      "maxError": 0.0,
+      "changedPixels": 492
+    },
+    "dark-1-smallPlain-input": {
+      "expected": [
+        328,
+        24
+      ],
+      "actual": [
+        328.0,
+        24.0
+      ],
+      "maxError": 0.0,
+      "changedPixels": 153
+    },
+    "dark-1-mediumPlain-input": {
+      "expected": [
+        328,
+        32
+      ],
+      "actual": [
+        328.0,
+        32.0
+      ],
+      "maxError": 0.0,
+      "changedPixels": 223
+    },
+    "dark-1-largePlain-input": {
+      "expected": [
+        328,
+        40
+      ],
+      "actual": [
+        328.0,
+        40.0
+      ],
+      "maxError": 0.0,
+      "changedPixels": 259
+    },
+    "dark-1-invalid-input": {
+      "expected": [
+        328,
+        32
+      ],
+      "actual": [
+        328.0,
+        32.0
+      ],
+      "maxError": 0.0,
+      "changedPixels": 348
+    },
+    "dark-1-smallPlain-select": {
+      "expected": [
+        328,
+        24
+      ],
+      "actual": [
+        328.0,
+        24.0
+      ],
+      "maxError": 0.0,
+      "changedPixels": 177
+    },
+    "dark-1-mediumPlain-select": {
+      "expected": [
+        328,
+        32
+      ],
+      "actual": [
+        328.0,
+        32.0
+      ],
+      "maxError": 0.0,
+      "changedPixels": 225
+    },
+    "dark-1-largePlain-select": {
+      "expected": [
+        328,
+        40
+      ],
+      "actual": [
+        328.0,
+        40.0
+      ],
+      "maxError": 0.0,
+      "changedPixels": 258
+    },
+    "dark-1-invalid-select": {
+      "expected": [
+        328,
+        32
+      ],
+      "actual": [
+        328.0,
+        32.0
+      ],
+      "maxError": 0.0,
+      "changedPixels": 219
+    },
+    "dark-2-smallPlain-input": {
+      "expected": [
+        328,
+        24
+      ],
+      "actual": [
+        328.0,
+        24.0
+      ],
+      "maxError": 0.0,
+      "changedPixels": 379
+    },
+    "dark-2-mediumPlain-input": {
+      "expected": [
+        328,
+        32
+      ],
+      "actual": [
+        328.0,
+        32.0
+      ],
+      "maxError": 0.0,
+      "changedPixels": 705
+    },
+    "dark-2-largePlain-input": {
+      "expected": [
+        328,
+        40
+      ],
+      "actual": [
+        328.0,
+        40.0
+      ],
+      "maxError": 0.0,
+      "changedPixels": 839
+    },
+    "dark-2-invalid-input": {
+      "expected": [
+        328,
+        32
+      ],
+      "actual": [
+        328.0,
+        32.0
+      ],
+      "maxError": 0.0,
+      "changedPixels": 1115
+    },
+    "dark-2-smallPlain-select": {
+      "expected": [
+        328,
+        24
+      ],
+      "actual": [
+        328.0,
+        24.0
+      ],
+      "maxError": 0.0,
+      "changedPixels": 464
+    },
+    "dark-2-mediumPlain-select": {
+      "expected": [
+        328,
+        32
+      ],
+      "actual": [
+        328.0,
+        32.0
+      ],
+      "maxError": 0.0,
+      "changedPixels": 521
+    },
+    "dark-2-largePlain-select": {
+      "expected": [
+        328,
+        40
+      ],
+      "actual": [
+        328.0,
+        40.0
+      ],
+      "maxError": 0.0,
+      "changedPixels": 592
+    },
+    "dark-2-invalid-select": {
+      "expected": [
+        328,
+        32
+      ],
+      "actual": [
+        328.0,
+        32.0
+      ],
+      "maxError": 0.0,
+      "changedPixels": 511
+    }
+  },
+  "sources": {
+    "examples/sizes/Fields.ruvue": "53351e57b0bcf24cc254c603f394c6f90f023692b02a8c895f84a7f9374bb036",
+    "tools/preview.py": "77d19d5823b1c66f26911b0f5eb45f061332560c4773998e5d6f829a4b676243",
+    "crates/rufluent/icons/ChevronDown.ruvue": "e489a87e57521a5b1bee71c52071b368b27afd571e09f110974f9a7cf72d9202",
+    "crates/rufluent/components/Button.ruvue": "ff75ab57140535c14de947781f0b04c62da8b95303c06ca4a6ce94cb8ce08527",
+    "crates/rufluent/components/FieldSurface.ruvue": "777a67d627dfb0fa4e96da77c597162730f625aba445b43e0be06e73212b8b07",
+    "crates/rufluent/components/Input.ruvue": "2ec8b5b975c9e64ac11b4ee2ec4fc6b6619f1fc8af6fd02378cafac5891161a9",
+    "crates/rufluent/components/Select.ruvue": "95fd51b2f019ee69f78e3cda8381c98cc858e514c052038302fac8b892e779a6",
+    "crates/rufluent/components/Theme.ruvue": "9722f7d9752969c9ee2a418fa242b703df13e8fd1b1ecc86a7dc30f2956e384b"
+  }
+}

@@ -1,0 +1,20 @@
+<script setup>
+const value = ref("Alex")
+</script>
+<template>
+  <Window width="240px" height="80px" class="page">
+    <div class="field">
+      <input class="editor" v-model="value" accessible-label="Name"/>
+      <div class="line"/>
+    </div>
+  </Window>
+</template>
+<style scoped>
+.page { padding: 16px; }
+.field { width: 200px; height: 32px; flex-direction: column; }
+.editor { flex: 1 1 auto; }
+.line { height: 2px; background: #616161; }
+.field:hover .line { background: #575757; }
+.field:focus-within .line { background: #0f6cbd; }
+.field:active .line { background: #0f548c; }
+</style>

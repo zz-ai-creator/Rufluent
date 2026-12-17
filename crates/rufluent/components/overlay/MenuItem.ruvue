@@ -1,0 +1,20 @@
+<script setup lang="ts">
+import MenuItemSurface from './MenuItemSurface.ruvue'
+const menu = inject('rufluent.Menu', null)
+const props = withDefaults(defineProps<{ label: string; disabled?: boolean }>(), { disabled: false })
+const emit = defineEmits<{ activate: [label: string] }>()
+function activate() {
+  if (props.disabled) return
+  if (menu) menu.close()
+  emit('activate', props.label)
+}
+</script>
+<template>
+  <div class="option" role="menuitem" :aria-label="label" :aria-disabled="disabled" @click="activate">
+    <MenuItemSurface :disabled="disabled"><slot><Text>{{ label }}</Text></slot></MenuItemSurface>
+  </div>
+</template>
+<style scoped>
+.option { border-radius: 2px; }
+.option:focus-visible { outline: none; box-shadow: 0 0 0 2px var(--focusStroke); }
+</style>

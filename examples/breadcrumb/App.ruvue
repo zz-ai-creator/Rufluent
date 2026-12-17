@@ -1,0 +1,7 @@
+<script setup>
+import Theme from '../../crates/rufluent/components/Theme.ruvue'
+import Trails from './Trails.ruvue'
+</script>
+<template>
+  <Window width="360px" height="240px"><Theme><Trails/></Theme></Window>
+</template>

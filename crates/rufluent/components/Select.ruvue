@@ -1,0 +1,79 @@
+<script setup lang="ts">
+import ChevronDown from '../icons/ChevronDown.ruvue'
+import FieldSurface from './FieldSurface.ruvue'
+const props = withDefaults(defineProps<{ ariaLabel: string; disabled?: boolean; size?: string; invalid?: boolean; appearance?: string }>(), { disabled: false, size: "medium", invalid: false, appearance: "outline" })
+const small = computed<boolean>(() => props.size === "small")
+const large = computed<boolean>(() => props.size === "large")
+const value = defineModel<string>()
+const selected = computed<string>(() => value.value)
+const emit = defineEmits<{ change: [value: string] }>()
+const opened = ref(false)
+const pending = ref("")
+const autoActive = computed<boolean>(() => pending.value === "Auto")
+const manualActive = computed<boolean>(() => pending.value === "Manual")
+function open() {
+    if (props.disabled || opened.value) return
+    pending.value = value.value
+    opened.value = true
+}
+function close() {
+    if (opened.value) commit(pending.value)
+}
+function toggle() {
+    if (!opened.value) open()
+    else close()
+}
+function navigate(option: string) {
+    if (props.disabled) return
+    if (!opened.value) commit(option)
+    else pending.value = option
+}
+function next() { navigate("Manual") }
+function previous() { navigate("Auto") }
+const expanded = computed<boolean>(() => !props.disabled && opened.value)
+function commitPending() { commit(pending.value) }
+function commit(next: string) {
+    opened.value = false
+    if (props.disabled || next === value.value) return
+    value.value = next
+    emit('change', next)
+}
+function choose() { commit("Manual") }
+function reset() { commit("Auto") }
+</script>
+<template>
+  <div class="picker">
+    <div class="control" role="combobox" :aria-label="ariaLabel" :aria-expanded="expanded" :aria-valuetext="selected" :aria-invalid="invalid" :disabled="disabled" @click="toggle"
+         @keydown.arrow-down.prevent="next" @keydown.arrow-right.prevent="next"
+         @keydown.arrow-up.prevent="previous" @keydown.arrow-left.prevent="previous"
+         @keydown.home.prevent="previous" @keydown.end.prevent="next"
+         @keydown.escape.prevent="close" @keydown.enter.prevent="toggle"
+         @keydown.space.prevent="open" @keydown.tab="close">
+      <FieldSurface :appearance="appearance" :size="size" :invalid="invalid" :disabled="disabled">
+        <div class="trigger" :class="{ small: small, large: large }">
+          <Text :text="selected"/>
+          <slot name="icon"><ChevronDown :small="small" :large="large" :disabled="disabled"/></slot>
+        </div>
+      </FieldSurface>
+      <div class="indicator"/>
+    </div>
+    <dialog popover="auto" v-model="opened" width="100%" height="64px" class="choices" @close="commitPending">
+      <div class="option" :class="{ active: autoActive }" role="option" :aria-selected="autoActive" aria-label="Automatic" @click="reset"><Text>Auto</Text></div>
+      <div class="option" :class="{ active: manualActive }" role="option" :aria-selected="manualActive" aria-label="Manual" @click="choose"><Text>Manual</Text></div>
+    </dialog>
+  </div>
+</template>
+<style scoped>
+.control { flex-direction: column; }
+.control:focus-visible { outline: none; }
+.control:disabled { opacity: 0.7; }
+.indicator { flex: none; height: 2px; margin: -2px 3px 0 3px; background: #00000000; }
+.control:focus .indicator { background: var(--accent); }
+.trigger { width: 100%; align-items: center; flex-direction: row; justify-content: space-between; padding: 0 9px 0 12px; }
+.small { padding: 0 5px 0 8px; }
+.large { padding: 0 11px 0 18px; }
+.choices { flex-direction: column; background: var(--surface); }
+.active { background: var(--brand); color: var(--onBrand); }
+.option { height: 32px; padding: 0 12px; align-items: center; }
+.picker { flex-direction: column; }
+</style>

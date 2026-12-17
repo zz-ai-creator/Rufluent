@@ -1,0 +1,2295 @@
+{
+  "cliSha256": "f1e1996d044588788e898aa14dff469880e8a3f1778a98f07c6a7fa53f04e3cb",
+  "reference": "9.75.0",
+  "browser": "159.0.8154.59",
+  "sources": {
+    "crates/rufluent/components/Button.ruvue": "ff75ab57140535c14de947781f0b04c62da8b95303c06ca4a6ce94cb8ce08527",
+    "crates/rufluent/components/FieldSurface.ruvue": "777a67d627dfb0fa4e96da77c597162730f625aba445b43e0be06e73212b8b07",
+    "crates/rufluent/components/Input.ruvue": "2ec8b5b975c9e64ac11b4ee2ec4fc6b6619f1fc8af6fd02378cafac5891161a9",
+    "crates/rufluent/components/Select.ruvue": "95fd51b2f019ee69f78e3cda8381c98cc858e514c052038302fac8b892e779a6",
+    "crates/rufluent/components/Theme.ruvue": "9722f7d9752969c9ee2a418fa242b703df13e8fd1b1ecc86a7dc30f2956e384b",
+    "crates/rufluent/icons/ChevronDown.ruvue": "e489a87e57521a5b1bee71c52071b368b27afd571e09f110974f9a7cf72d9202",
+    "examples/fields/App.ruvue": "8f9d19c12b1322549ce85ce13862c2bfe52e3f711db8d40434da7b73b2ff5d02",
+    "examples/fields/keys.json": "2bd8dd690081af79c71af81f5b73643e36def3bfdaefe17331ffb22de1bdf9ba",
+    "tools/keys.py": "b3c21bfab05f42ac0620634bdca325e7ba410d5a4e0c4ab5c8a93be8e436348e",
+    "tools/preview.py": "77d19d5823b1c66f26911b0f5eb45f061332560c4773998e5d6f829a4b676243",
+    "tools/reference/app.jsx": "a7cfa0381646236748a595631669665d1efde92b1df1e51a7ed6e679b07500a4",
+    "tools/reference/keys.cjs": "e534cde90f6d01f76918ab7349c3cedf2fb437aed93d7f19e556597855f3de10",
+    "tools/reference/package-lock.json": "a3e002df9d629a3cf0c1761b0410df6fec4904d21507d502060c96c027c85a1c"
+  },
+  "cases": {
+    "next": {
+      "emissions": [
+        {
+          "args": [
+            "Manual"
+          ],
+          "key": "",
+          "name": "update:modelValue",
+          "sequence": 1,
+          "site": 3
+        },
+        {
+          "args": [
+            "Manual"
+          ],
+          "key": "",
+          "name": "change",
+          "sequence": 2,
+          "site": 3
+        }
+      ],
+      "reference": {
+        "keys": [
+          "Tab",
+          "Tab",
+          "ArrowDown"
+        ],
+        "trace": [
+          {
+            "focus": "INPUT",
+            "value": "Auto",
+            "open": false,
+            "events": []
+          },
+          {
+            "focus": "SELECT",
+            "value": "Auto",
+            "open": false,
+            "events": []
+          },
+          {
+            "focus": "SELECT",
+            "value": "Manual",
+            "open": false,
+            "events": [
+              [
+                "change",
+                "Manual"
+              ]
+            ]
+          }
+        ]
+      },
+      "nativeSteps": [
+        {
+          "key": "Tab"
+        },
+        {
+          "assertVisible": "Alex / Auto"
+        },
+        {
+          "assertSemantics": {
+            "label": "Mode",
+            "role": "Select",
+            "expanded": false,
+            "value": "Auto"
+          }
+        },
+        {
+          "assertVisible": "Changes 0 / None"
+        },
+        {
+          "assertHidden": "Automatic"
+        },
+        {
+          "assertFocused": "Name"
+        },
+        {
+          "key": "Tab"
+        },
+        {
+          "assertVisible": "Alex / Auto"
+        },
+        {
+          "assertSemantics": {
+            "label": "Mode",
+            "role": "Select",
+            "expanded": false,
+            "value": "Auto"
+          }
+        },
+        {
+          "assertVisible": "Changes 0 / None"
+        },
+        {
+          "assertHidden": "Automatic"
+        },
+        {
+          "assertFocused": "Mode"
+        },
+        {
+          "key": "ArrowDown"
+        },
+        {
+          "assertVisible": "Alex / Manual"
+        },
+        {
+          "assertSemantics": {
+            "label": "Mode",
+            "role": "Select",
+            "expanded": false,
+            "value": "Manual"
+          }
+        },
+        {
+          "assertVisible": "Changes 1 / Manual"
+        },
+        {
+          "assertHidden": "Automatic"
+        },
+        {
+          "assertFocused": "Mode"
+        }
+      ],
+      "firstFailure": null,
+      "nativeFocusVerified": true
+    },
+    "previous": {
+      "emissions": [
+        {
+          "args": [
+            "Manual"
+          ],
+          "key": "",
+          "name": "update:modelValue",
+          "sequence": 1,
+          "site": 3
+        },
+        {
+          "args": [
+            "Manual"
+          ],
+          "key": "",
+          "name": "change",
+          "sequence": 2,
+          "site": 3
+        },
+        {
+          "args": [
+            "Auto"
+          ],
+          "key": "",
+          "name": "update:modelValue",
+          "sequence": 3,
+          "site": 3
+        },
+        {
+          "args": [
+            "Auto"
+          ],
+          "key": "",
+          "name": "change",
+          "sequence": 4,
+          "site": 3
+        }
+      ],
+      "reference": {
+        "keys": [
+          "Tab",
+          "Tab",
+          "ArrowDown",
+          "ArrowUp"
+        ],
+        "trace": [
+          {
+            "focus": "INPUT",
+            "value": "Auto",
+            "open": false,
+            "events": []
+          },
+          {
+            "focus": "SELECT",
+            "value": "Auto",
+            "open": false,
+            "events": []
+          },
+          {
+            "focus": "SELECT",
+            "value": "Manual",
+            "open": false,
+            "events": [
+              [
+                "change",
+                "Manual"
+              ]
+            ]
+          },
+          {
+            "focus": "SELECT",
+            "value": "Auto",
+            "open": false,
+            "events": [
+              [
+                "change",
+                "Manual"
+              ],
+              [
+                "change",
+                "Auto"
+              ]
+            ]
+          }
+        ]
+      },
+      "nativeSteps": [
+        {
+          "key": "Tab"
+        },
+        {
+          "assertVisible": "Alex / Auto"
+        },
+        {
+          "assertSemantics": {
+            "label": "Mode",
+            "role": "Select",
+            "expanded": false,
+            "value": "Auto"
+          }
+        },
+        {
+          "assertVisible": "Changes 0 / None"
+        },
+        {
+          "assertHidden": "Automatic"
+        },
+        {
+          "assertFocused": "Name"
+        },
+        {
+          "key": "Tab"
+        },
+        {
+          "assertVisible": "Alex / Auto"
+        },
+        {
+          "assertSemantics": {
+            "label": "Mode",
+            "role": "Select",
+            "expanded": false,
+            "value": "Auto"
+          }
+        },
+        {
+          "assertVisible": "Changes 0 / None"
+        },
+        {
+          "assertHidden": "Automatic"
+        },
+        {
+          "assertFocused": "Mode"
+        },
+        {
+          "key": "ArrowDown"
+        },
+        {
+          "assertVisible": "Alex / Manual"
+        },
+        {
+          "assertSemantics": {
+            "label": "Mode",
+            "role": "Select",
+            "expanded": false,
+            "value": "Manual"
+          }
+        },
+        {
+          "assertVisible": "Changes 1 / Manual"
+        },
+        {
+          "assertHidden": "Automatic"
+        },
+        {
+          "assertFocused": "Mode"
+        },
+        {
+          "key": "ArrowUp"
+        },
+        {
+          "assertVisible": "Alex / Auto"
+        },
+        {
+          "assertSemantics": {
+            "label": "Mode",
+            "role": "Select",
+            "expanded": false,
+            "value": "Auto"
+          }
+        },
+        {
+          "assertVisible": "Changes 2 / Auto"
+        },
+        {
+          "assertHidden": "Automatic"
+        },
+        {
+          "assertFocused": "Mode"
+        }
+      ],
+      "firstFailure": null,
+      "nativeFocusVerified": true
+    },
+    "dismiss": {
+      "emissions": [],
+      "reference": {
+        "keys": [
+          "Tab",
+          "Tab",
+          "Space",
+          "Escape"
+        ],
+        "trace": [
+          {
+            "focus": "INPUT",
+            "value": "Auto",
+            "open": false,
+            "events": []
+          },
+          {
+            "focus": "SELECT",
+            "value": "Auto",
+            "open": false,
+            "events": []
+          },
+          {
+            "focus": "SELECT",
+            "value": "Auto",
+            "open": true,
+            "events": []
+          },
+          {
+            "focus": "SELECT",
+            "value": "Auto",
+            "open": false,
+            "events": []
+          }
+        ]
+      },
+      "nativeSteps": [
+        {
+          "key": "Tab"
+        },
+        {
+          "assertVisible": "Alex / Auto"
+        },
+        {
+          "assertSemantics": {
+            "label": "Mode",
+            "role": "Select",
+            "expanded": false,
+            "value": "Auto"
+          }
+        },
+        {
+          "assertVisible": "Changes 0 / None"
+        },
+        {
+          "assertHidden": "Automatic"
+        },
+        {
+          "assertFocused": "Name"
+        },
+        {
+          "key": "Tab"
+        },
+        {
+          "assertVisible": "Alex / Auto"
+        },
+        {
+          "assertSemantics": {
+            "label": "Mode",
+            "role": "Select",
+            "expanded": false,
+            "value": "Auto"
+          }
+        },
+        {
+          "assertVisible": "Changes 0 / None"
+        },
+        {
+          "assertHidden": "Automatic"
+        },
+        {
+          "assertFocused": "Mode"
+        },
+        {
+          "key": "Space"
+        },
+        {
+          "assertVisible": "Alex / Auto"
+        },
+        {
+          "assertSemantics": {
+            "label": "Mode",
+            "role": "Select",
+            "expanded": true,
+            "value": "Auto"
+          }
+        },
+        {
+          "assertVisible": "Changes 0 / None"
+        },
+        {
+          "assertVisible": "Automatic"
+        },
+        {
+          "assertFocused": "Mode"
+        },
+        {
+          "key": "Escape"
+        },
+        {
+          "assertVisible": "Alex / Auto"
+        },
+        {
+          "assertSemantics": {
+            "label": "Mode",
+            "role": "Select",
+            "expanded": false,
+            "value": "Auto"
+          }
+        },
+        {
+          "assertVisible": "Changes 0 / None"
+        },
+        {
+          "assertHidden": "Automatic"
+        },
+        {
+          "assertFocused": "Mode"
+        }
+      ],
+      "firstFailure": null,
+      "nativeFocusVerified": true
+    },
+    "boundary": {
+      "emissions": [
+        {
+          "args": [
+            "Manual"
+          ],
+          "key": "",
+          "name": "update:modelValue",
+          "sequence": 1,
+          "site": 3
+        },
+        {
+          "args": [
+            "Manual"
+          ],
+          "key": "",
+          "name": "change",
+          "sequence": 2,
+          "site": 3
+        }
+      ],
+      "reference": {
+        "keys": [
+          "Tab",
+          "Tab",
+          "ArrowDown",
+          "ArrowDown"
+        ],
+        "trace": [
+          {
+            "focus": "INPUT",
+            "value": "Auto",
+            "open": false,
+            "events": []
+          },
+          {
+            "focus": "SELECT",
+            "value": "Auto",
+            "open": false,
+            "events": []
+          },
+          {
+            "focus": "SELECT",
+            "value": "Manual",
+            "open": false,
+            "events": [
+              [
+                "change",
+                "Manual"
+              ]
+            ]
+          },
+          {
+            "focus": "SELECT",
+            "value": "Manual",
+            "open": false,
+            "events": [
+              [
+                "change",
+                "Manual"
+              ]
+            ]
+          }
+        ]
+      },
+      "nativeSteps": [
+        {
+          "key": "Tab"
+        },
+        {
+          "assertVisible": "Alex / Auto"
+        },
+        {
+          "assertSemantics": {
+            "label": "Mode",
+            "role": "Select",
+            "expanded": false,
+            "value": "Auto"
+          }
+        },
+        {
+          "assertVisible": "Changes 0 / None"
+        },
+        {
+          "assertHidden": "Automatic"
+        },
+        {
+          "assertFocused": "Name"
+        },
+        {
+          "key": "Tab"
+        },
+        {
+          "assertVisible": "Alex / Auto"
+        },
+        {
+          "assertSemantics": {
+            "label": "Mode",
+            "role": "Select",
+            "expanded": false,
+            "value": "Auto"
+          }
+        },
+        {
+          "assertVisible": "Changes 0 / None"
+        },
+        {
+          "assertHidden": "Automatic"
+        },
+        {
+          "assertFocused": "Mode"
+        },
+        {
+          "key": "ArrowDown"
+        },
+        {
+          "assertVisible": "Alex / Manual"
+        },
+        {
+          "assertSemantics": {
+            "label": "Mode",
+            "role": "Select",
+            "expanded": false,
+            "value": "Manual"
+          }
+        },
+        {
+          "assertVisible": "Changes 1 / Manual"
+        },
+        {
+          "assertHidden": "Automatic"
+        },
+        {
+          "assertFocused": "Mode"
+        },
+        {
+          "key": "ArrowDown"
+        },
+        {
+          "assertVisible": "Alex / Manual"
+        },
+        {
+          "assertSemantics": {
+            "label": "Mode",
+            "role": "Select",
+            "expanded": false,
+            "value": "Manual"
+          }
+        },
+        {
+          "assertVisible": "Changes 1 / Manual"
+        },
+        {
+          "assertHidden": "Automatic"
+        },
+        {
+          "assertFocused": "Mode"
+        }
+      ],
+      "firstFailure": null,
+      "nativeFocusVerified": true
+    },
+    "edges": {
+      "emissions": [
+        {
+          "args": [
+            "Manual"
+          ],
+          "key": "",
+          "name": "update:modelValue",
+          "sequence": 1,
+          "site": 3
+        },
+        {
+          "args": [
+            "Manual"
+          ],
+          "key": "",
+          "name": "change",
+          "sequence": 2,
+          "site": 3
+        },
+        {
+          "args": [
+            "Auto"
+          ],
+          "key": "",
+          "name": "update:modelValue",
+          "sequence": 3,
+          "site": 3
+        },
+        {
+          "args": [
+            "Auto"
+          ],
+          "key": "",
+          "name": "change",
+          "sequence": 4,
+          "site": 3
+        }
+      ],
+      "reference": {
+        "keys": [
+          "Tab",
+          "Tab",
+          "End",
+          "End",
+          "Home",
+          "Home"
+        ],
+        "trace": [
+          {
+            "focus": "INPUT",
+            "value": "Auto",
+            "open": false,
+            "events": []
+          },
+          {
+            "focus": "SELECT",
+            "value": "Auto",
+            "open": false,
+            "events": []
+          },
+          {
+            "focus": "SELECT",
+            "value": "Manual",
+            "open": false,
+            "events": [
+              [
+                "change",
+                "Manual"
+              ]
+            ]
+          },
+          {
+            "focus": "SELECT",
+            "value": "Manual",
+            "open": false,
+            "events": [
+              [
+                "change",
+                "Manual"
+              ]
+            ]
+          },
+          {
+            "focus": "SELECT",
+            "value": "Auto",
+            "open": false,
+            "events": [
+              [
+                "change",
+                "Manual"
+              ],
+              [
+                "change",
+                "Auto"
+              ]
+            ]
+          },
+          {
+            "focus": "SELECT",
+            "value": "Auto",
+            "open": false,
+            "events": [
+              [
+                "change",
+                "Manual"
+              ],
+              [
+                "change",
+                "Auto"
+              ]
+            ]
+          }
+        ]
+      },
+      "nativeSteps": [
+        {
+          "key": "Tab"
+        },
+        {
+          "assertVisible": "Alex / Auto"
+        },
+        {
+          "assertSemantics": {
+            "label": "Mode",
+            "role": "Select",
+            "expanded": false,
+            "value": "Auto"
+          }
+        },
+        {
+          "assertVisible": "Changes 0 / None"
+        },
+        {
+          "assertHidden": "Automatic"
+        },
+        {
+          "assertFocused": "Name"
+        },
+        {
+          "key": "Tab"
+        },
+        {
+          "assertVisible": "Alex / Auto"
+        },
+        {
+          "assertSemantics": {
+            "label": "Mode",
+            "role": "Select",
+            "expanded": false,
+            "value": "Auto"
+          }
+        },
+        {
+          "assertVisible": "Changes 0 / None"
+        },
+        {
+          "assertHidden": "Automatic"
+        },
+        {
+          "assertFocused": "Mode"
+        },
+        {
+          "key": "End"
+        },
+        {
+          "assertVisible": "Alex / Manual"
+        },
+        {
+          "assertSemantics": {
+            "label": "Mode",
+            "role": "Select",
+            "expanded": false,
+            "value": "Manual"
+          }
+        },
+        {
+          "assertVisible": "Changes 1 / Manual"
+        },
+        {
+          "assertHidden": "Automatic"
+        },
+        {
+          "assertFocused": "Mode"
+        },
+        {
+          "key": "End"
+        },
+        {
+          "assertVisible": "Alex / Manual"
+        },
+        {
+          "assertSemantics": {
+            "label": "Mode",
+            "role": "Select",
+            "expanded": false,
+            "value": "Manual"
+          }
+        },
+        {
+          "assertVisible": "Changes 1 / Manual"
+        },
+        {
+          "assertHidden": "Automatic"
+        },
+        {
+          "assertFocused": "Mode"
+        },
+        {
+          "key": "Home"
+        },
+        {
+          "assertVisible": "Alex / Auto"
+        },
+        {
+          "assertSemantics": {
+            "label": "Mode",
+            "role": "Select",
+            "expanded": false,
+            "value": "Auto"
+          }
+        },
+        {
+          "assertVisible": "Changes 2 / Auto"
+        },
+        {
+          "assertHidden": "Automatic"
+        },
+        {
+          "assertFocused": "Mode"
+        },
+        {
+          "key": "Home"
+        },
+        {
+          "assertVisible": "Alex / Auto"
+        },
+        {
+          "assertSemantics": {
+            "label": "Mode",
+            "role": "Select",
+            "expanded": false,
+            "value": "Auto"
+          }
+        },
+        {
+          "assertVisible": "Changes 2 / Auto"
+        },
+        {
+          "assertHidden": "Automatic"
+        },
+        {
+          "assertFocused": "Mode"
+        }
+      ],
+      "firstFailure": null,
+      "nativeFocusVerified": true
+    },
+    "horizontal": {
+      "emissions": [
+        {
+          "args": [
+            "Manual"
+          ],
+          "key": "",
+          "name": "update:modelValue",
+          "sequence": 1,
+          "site": 3
+        },
+        {
+          "args": [
+            "Manual"
+          ],
+          "key": "",
+          "name": "change",
+          "sequence": 2,
+          "site": 3
+        },
+        {
+          "args": [
+            "Auto"
+          ],
+          "key": "",
+          "name": "update:modelValue",
+          "sequence": 3,
+          "site": 3
+        },
+        {
+          "args": [
+            "Auto"
+          ],
+          "key": "",
+          "name": "change",
+          "sequence": 4,
+          "site": 3
+        }
+      ],
+      "reference": {
+        "keys": [
+          "Tab",
+          "Tab",
+          "ArrowRight",
+          "ArrowLeft"
+        ],
+        "trace": [
+          {
+            "focus": "INPUT",
+            "value": "Auto",
+            "open": false,
+            "events": []
+          },
+          {
+            "focus": "SELECT",
+            "value": "Auto",
+            "open": false,
+            "events": []
+          },
+          {
+            "focus": "SELECT",
+            "value": "Manual",
+            "open": false,
+            "events": [
+              [
+                "change",
+                "Manual"
+              ]
+            ]
+          },
+          {
+            "focus": "SELECT",
+            "value": "Auto",
+            "open": false,
+            "events": [
+              [
+                "change",
+                "Manual"
+              ],
+              [
+                "change",
+                "Auto"
+              ]
+            ]
+          }
+        ]
+      },
+      "nativeSteps": [
+        {
+          "key": "Tab"
+        },
+        {
+          "assertVisible": "Alex / Auto"
+        },
+        {
+          "assertSemantics": {
+            "label": "Mode",
+            "role": "Select",
+            "expanded": false,
+            "value": "Auto"
+          }
+        },
+        {
+          "assertVisible": "Changes 0 / None"
+        },
+        {
+          "assertHidden": "Automatic"
+        },
+        {
+          "assertFocused": "Name"
+        },
+        {
+          "key": "Tab"
+        },
+        {
+          "assertVisible": "Alex / Auto"
+        },
+        {
+          "assertSemantics": {
+            "label": "Mode",
+            "role": "Select",
+            "expanded": false,
+            "value": "Auto"
+          }
+        },
+        {
+          "assertVisible": "Changes 0 / None"
+        },
+        {
+          "assertHidden": "Automatic"
+        },
+        {
+          "assertFocused": "Mode"
+        },
+        {
+          "key": "ArrowRight"
+        },
+        {
+          "assertVisible": "Alex / Manual"
+        },
+        {
+          "assertSemantics": {
+            "label": "Mode",
+            "role": "Select",
+            "expanded": false,
+            "value": "Manual"
+          }
+        },
+        {
+          "assertVisible": "Changes 1 / Manual"
+        },
+        {
+          "assertHidden": "Automatic"
+        },
+        {
+          "assertFocused": "Mode"
+        },
+        {
+          "key": "ArrowLeft"
+        },
+        {
+          "assertVisible": "Alex / Auto"
+        },
+        {
+          "assertSemantics": {
+            "label": "Mode",
+            "role": "Select",
+            "expanded": false,
+            "value": "Auto"
+          }
+        },
+        {
+          "assertVisible": "Changes 2 / Auto"
+        },
+        {
+          "assertHidden": "Automatic"
+        },
+        {
+          "assertFocused": "Mode"
+        }
+      ],
+      "firstFailure": null,
+      "nativeFocusVerified": true
+    },
+    "openEscape": {
+      "emissions": [
+        {
+          "args": [
+            "Manual"
+          ],
+          "key": "",
+          "name": "update:modelValue",
+          "sequence": 1,
+          "site": 3
+        },
+        {
+          "args": [
+            "Manual"
+          ],
+          "key": "",
+          "name": "change",
+          "sequence": 2,
+          "site": 3
+        }
+      ],
+      "reference": {
+        "keys": [
+          "Tab",
+          "Tab",
+          "Space",
+          "ArrowDown",
+          "Escape"
+        ],
+        "trace": [
+          {
+            "focus": "INPUT",
+            "value": "Auto",
+            "open": false,
+            "events": []
+          },
+          {
+            "focus": "SELECT",
+            "value": "Auto",
+            "open": false,
+            "events": []
+          },
+          {
+            "focus": "SELECT",
+            "value": "Auto",
+            "open": true,
+            "events": []
+          },
+          {
+            "focus": "SELECT",
+            "value": "Auto",
+            "open": true,
+            "events": []
+          },
+          {
+            "focus": "SELECT",
+            "value": "Manual",
+            "open": false,
+            "events": [
+              [
+                "change",
+                "Manual"
+              ]
+            ]
+          }
+        ]
+      },
+      "nativeSteps": [
+        {
+          "key": "Tab"
+        },
+        {
+          "assertVisible": "Alex / Auto"
+        },
+        {
+          "assertSemantics": {
+            "label": "Mode",
+            "role": "Select",
+            "expanded": false,
+            "value": "Auto"
+          }
+        },
+        {
+          "assertVisible": "Changes 0 / None"
+        },
+        {
+          "assertHidden": "Automatic"
+        },
+        {
+          "assertFocused": "Name"
+        },
+        {
+          "key": "Tab"
+        },
+        {
+          "assertVisible": "Alex / Auto"
+        },
+        {
+          "assertSemantics": {
+            "label": "Mode",
+            "role": "Select",
+            "expanded": false,
+            "value": "Auto"
+          }
+        },
+        {
+          "assertVisible": "Changes 0 / None"
+        },
+        {
+          "assertHidden": "Automatic"
+        },
+        {
+          "assertFocused": "Mode"
+        },
+        {
+          "key": "Space"
+        },
+        {
+          "assertVisible": "Alex / Auto"
+        },
+        {
+          "assertSemantics": {
+            "label": "Mode",
+            "role": "Select",
+            "expanded": true,
+            "value": "Auto"
+          }
+        },
+        {
+          "assertVisible": "Changes 0 / None"
+        },
+        {
+          "assertVisible": "Automatic"
+        },
+        {
+          "assertFocused": "Mode"
+        },
+        {
+          "key": "ArrowDown"
+        },
+        {
+          "assertVisible": "Alex / Auto"
+        },
+        {
+          "assertSemantics": {
+            "label": "Mode",
+            "role": "Select",
+            "expanded": true,
+            "value": "Auto"
+          }
+        },
+        {
+          "assertVisible": "Changes 0 / None"
+        },
+        {
+          "assertVisible": "Automatic"
+        },
+        {
+          "assertFocused": "Mode"
+        },
+        {
+          "key": "Escape"
+        },
+        {
+          "assertVisible": "Alex / Manual"
+        },
+        {
+          "assertSemantics": {
+            "label": "Mode",
+            "role": "Select",
+            "expanded": false,
+            "value": "Manual"
+          }
+        },
+        {
+          "assertVisible": "Changes 1 / Manual"
+        },
+        {
+          "assertHidden": "Automatic"
+        },
+        {
+          "assertFocused": "Mode"
+        }
+      ],
+      "firstFailure": null,
+      "nativeFocusVerified": true
+    },
+    "openEnter": {
+      "emissions": [
+        {
+          "args": [
+            "Manual"
+          ],
+          "key": "",
+          "name": "update:modelValue",
+          "sequence": 1,
+          "site": 3
+        },
+        {
+          "args": [
+            "Manual"
+          ],
+          "key": "",
+          "name": "change",
+          "sequence": 2,
+          "site": 3
+        }
+      ],
+      "reference": {
+        "keys": [
+          "Tab",
+          "Tab",
+          "Enter",
+          "ArrowDown",
+          "Enter"
+        ],
+        "trace": [
+          {
+            "focus": "INPUT",
+            "value": "Auto",
+            "open": false,
+            "events": []
+          },
+          {
+            "focus": "SELECT",
+            "value": "Auto",
+            "open": false,
+            "events": []
+          },
+          {
+            "focus": "SELECT",
+            "value": "Auto",
+            "open": true,
+            "events": []
+          },
+          {
+            "focus": "SELECT",
+            "value": "Auto",
+            "open": true,
+            "events": []
+          },
+          {
+            "focus": "SELECT",
+            "value": "Manual",
+            "open": false,
+            "events": [
+              [
+                "change",
+                "Manual"
+              ]
+            ]
+          }
+        ]
+      },
+      "nativeSteps": [
+        {
+          "key": "Tab"
+        },
+        {
+          "assertVisible": "Alex / Auto"
+        },
+        {
+          "assertSemantics": {
+            "label": "Mode",
+            "role": "Select",
+            "expanded": false,
+            "value": "Auto"
+          }
+        },
+        {
+          "assertVisible": "Changes 0 / None"
+        },
+        {
+          "assertHidden": "Automatic"
+        },
+        {
+          "assertFocused": "Name"
+        },
+        {
+          "key": "Tab"
+        },
+        {
+          "assertVisible": "Alex / Auto"
+        },
+        {
+          "assertSemantics": {
+            "label": "Mode",
+            "role": "Select",
+            "expanded": false,
+            "value": "Auto"
+          }
+        },
+        {
+          "assertVisible": "Changes 0 / None"
+        },
+        {
+          "assertHidden": "Automatic"
+        },
+        {
+          "assertFocused": "Mode"
+        },
+        {
+          "key": "Enter"
+        },
+        {
+          "assertVisible": "Alex / Auto"
+        },
+        {
+          "assertSemantics": {
+            "label": "Mode",
+            "role": "Select",
+            "expanded": true,
+            "value": "Auto"
+          }
+        },
+        {
+          "assertVisible": "Changes 0 / None"
+        },
+        {
+          "assertVisible": "Automatic"
+        },
+        {
+          "assertFocused": "Mode"
+        },
+        {
+          "key": "ArrowDown"
+        },
+        {
+          "assertVisible": "Alex / Auto"
+        },
+        {
+          "assertSemantics": {
+            "label": "Mode",
+            "role": "Select",
+            "expanded": true,
+            "value": "Auto"
+          }
+        },
+        {
+          "assertVisible": "Changes 0 / None"
+        },
+        {
+          "assertVisible": "Automatic"
+        },
+        {
+          "assertFocused": "Mode"
+        },
+        {
+          "key": "Enter"
+        },
+        {
+          "assertVisible": "Alex / Manual"
+        },
+        {
+          "assertSemantics": {
+            "label": "Mode",
+            "role": "Select",
+            "expanded": false,
+            "value": "Manual"
+          }
+        },
+        {
+          "assertVisible": "Changes 1 / Manual"
+        },
+        {
+          "assertHidden": "Automatic"
+        },
+        {
+          "assertFocused": "Mode"
+        }
+      ],
+      "firstFailure": null,
+      "nativeFocusVerified": true
+    },
+    "openRestore": {
+      "emissions": [],
+      "reference": {
+        "keys": [
+          "Tab",
+          "Tab",
+          "Space",
+          "End",
+          "Home",
+          "Enter"
+        ],
+        "trace": [
+          {
+            "focus": "INPUT",
+            "value": "Auto",
+            "open": false,
+            "events": []
+          },
+          {
+            "focus": "SELECT",
+            "value": "Auto",
+            "open": false,
+            "events": []
+          },
+          {
+            "focus": "SELECT",
+            "value": "Auto",
+            "open": true,
+            "events": []
+          },
+          {
+            "focus": "SELECT",
+            "value": "Auto",
+            "open": true,
+            "events": []
+          },
+          {
+            "focus": "SELECT",
+            "value": "Auto",
+            "open": true,
+            "events": []
+          },
+          {
+            "focus": "SELECT",
+            "value": "Auto",
+            "open": false,
+            "events": []
+          }
+        ]
+      },
+      "nativeSteps": [
+        {
+          "key": "Tab"
+        },
+        {
+          "assertVisible": "Alex / Auto"
+        },
+        {
+          "assertSemantics": {
+            "label": "Mode",
+            "role": "Select",
+            "expanded": false,
+            "value": "Auto"
+          }
+        },
+        {
+          "assertVisible": "Changes 0 / None"
+        },
+        {
+          "assertHidden": "Automatic"
+        },
+        {
+          "assertFocused": "Name"
+        },
+        {
+          "key": "Tab"
+        },
+        {
+          "assertVisible": "Alex / Auto"
+        },
+        {
+          "assertSemantics": {
+            "label": "Mode",
+            "role": "Select",
+            "expanded": false,
+            "value": "Auto"
+          }
+        },
+        {
+          "assertVisible": "Changes 0 / None"
+        },
+        {
+          "assertHidden": "Automatic"
+        },
+        {
+          "assertFocused": "Mode"
+        },
+        {
+          "key": "Space"
+        },
+        {
+          "assertVisible": "Alex / Auto"
+        },
+        {
+          "assertSemantics": {
+            "label": "Mode",
+            "role": "Select",
+            "expanded": true,
+            "value": "Auto"
+          }
+        },
+        {
+          "assertVisible": "Changes 0 / None"
+        },
+        {
+          "assertVisible": "Automatic"
+        },
+        {
+          "assertFocused": "Mode"
+        },
+        {
+          "key": "End"
+        },
+        {
+          "assertVisible": "Alex / Auto"
+        },
+        {
+          "assertSemantics": {
+            "label": "Mode",
+            "role": "Select",
+            "expanded": true,
+            "value": "Auto"
+          }
+        },
+        {
+          "assertVisible": "Changes 0 / None"
+        },
+        {
+          "assertVisible": "Automatic"
+        },
+        {
+          "assertFocused": "Mode"
+        },
+        {
+          "key": "Home"
+        },
+        {
+          "assertVisible": "Alex / Auto"
+        },
+        {
+          "assertSemantics": {
+            "label": "Mode",
+            "role": "Select",
+            "expanded": true,
+            "value": "Auto"
+          }
+        },
+        {
+          "assertVisible": "Changes 0 / None"
+        },
+        {
+          "assertVisible": "Automatic"
+        },
+        {
+          "assertFocused": "Mode"
+        },
+        {
+          "key": "Enter"
+        },
+        {
+          "assertVisible": "Alex / Auto"
+        },
+        {
+          "assertSemantics": {
+            "label": "Mode",
+            "role": "Select",
+            "expanded": false,
+            "value": "Auto"
+          }
+        },
+        {
+          "assertVisible": "Changes 0 / None"
+        },
+        {
+          "assertHidden": "Automatic"
+        },
+        {
+          "assertFocused": "Mode"
+        }
+      ],
+      "firstFailure": null,
+      "nativeFocusVerified": true
+    },
+    "openReverse": {
+      "emissions": [
+        {
+          "args": [
+            "Manual"
+          ],
+          "key": "",
+          "name": "update:modelValue",
+          "sequence": 1,
+          "site": 3
+        },
+        {
+          "args": [
+            "Manual"
+          ],
+          "key": "",
+          "name": "change",
+          "sequence": 2,
+          "site": 3
+        },
+        {
+          "args": [
+            "Auto"
+          ],
+          "key": "",
+          "name": "update:modelValue",
+          "sequence": 3,
+          "site": 3
+        },
+        {
+          "args": [
+            "Auto"
+          ],
+          "key": "",
+          "name": "change",
+          "sequence": 4,
+          "site": 3
+        }
+      ],
+      "reference": {
+        "keys": [
+          "Tab",
+          "Tab",
+          "End",
+          "Space",
+          "ArrowUp",
+          "Escape"
+        ],
+        "trace": [
+          {
+            "focus": "INPUT",
+            "value": "Auto",
+            "open": false,
+            "events": []
+          },
+          {
+            "focus": "SELECT",
+            "value": "Auto",
+            "open": false,
+            "events": []
+          },
+          {
+            "focus": "SELECT",
+            "value": "Manual",
+            "open": false,
+            "events": [
+              [
+                "change",
+                "Manual"
+              ]
+            ]
+          },
+          {
+            "focus": "SELECT",
+            "value": "Manual",
+            "open": true,
+            "events": [
+              [
+                "change",
+                "Manual"
+              ]
+            ]
+          },
+          {
+            "focus": "SELECT",
+            "value": "Manual",
+            "open": true,
+            "events": [
+              [
+                "change",
+                "Manual"
+              ]
+            ]
+          },
+          {
+            "focus": "SELECT",
+            "value": "Auto",
+            "open": false,
+            "events": [
+              [
+                "change",
+                "Manual"
+              ],
+              [
+                "change",
+                "Auto"
+              ]
+            ]
+          }
+        ]
+      },
+      "nativeSteps": [
+        {
+          "key": "Tab"
+        },
+        {
+          "assertVisible": "Alex / Auto"
+        },
+        {
+          "assertSemantics": {
+            "label": "Mode",
+            "role": "Select",
+            "expanded": false,
+            "value": "Auto"
+          }
+        },
+        {
+          "assertVisible": "Changes 0 / None"
+        },
+        {
+          "assertHidden": "Automatic"
+        },
+        {
+          "assertFocused": "Name"
+        },
+        {
+          "key": "Tab"
+        },
+        {
+          "assertVisible": "Alex / Auto"
+        },
+        {
+          "assertSemantics": {
+            "label": "Mode",
+            "role": "Select",
+            "expanded": false,
+            "value": "Auto"
+          }
+        },
+        {
+          "assertVisible": "Changes 0 / None"
+        },
+        {
+          "assertHidden": "Automatic"
+        },
+        {
+          "assertFocused": "Mode"
+        },
+        {
+          "key": "End"
+        },
+        {
+          "assertVisible": "Alex / Manual"
+        },
+        {
+          "assertSemantics": {
+            "label": "Mode",
+            "role": "Select",
+            "expanded": false,
+            "value": "Manual"
+          }
+        },
+        {
+          "assertVisible": "Changes 1 / Manual"
+        },
+        {
+          "assertHidden": "Automatic"
+        },
+        {
+          "assertFocused": "Mode"
+        },
+        {
+          "key": "Space"
+        },
+        {
+          "assertVisible": "Alex / Manual"
+        },
+        {
+          "assertSemantics": {
+            "label": "Mode",
+            "role": "Select",
+            "expanded": true,
+            "value": "Manual"
+          }
+        },
+        {
+          "assertVisible": "Changes 1 / Manual"
+        },
+        {
+          "assertVisible": "Automatic"
+        },
+        {
+          "assertFocused": "Mode"
+        },
+        {
+          "key": "ArrowUp"
+        },
+        {
+          "assertVisible": "Alex / Manual"
+        },
+        {
+          "assertSemantics": {
+            "label": "Mode",
+            "role": "Select",
+            "expanded": true,
+            "value": "Manual"
+          }
+        },
+        {
+          "assertVisible": "Changes 1 / Manual"
+        },
+        {
+          "assertVisible": "Automatic"
+        },
+        {
+          "assertFocused": "Mode"
+        },
+        {
+          "key": "Escape"
+        },
+        {
+          "assertVisible": "Alex / Auto"
+        },
+        {
+          "assertSemantics": {
+            "label": "Mode",
+            "role": "Select",
+            "expanded": false,
+            "value": "Auto"
+          }
+        },
+        {
+          "assertVisible": "Changes 2 / Auto"
+        },
+        {
+          "assertHidden": "Automatic"
+        },
+        {
+          "assertFocused": "Mode"
+        }
+      ],
+      "firstFailure": null,
+      "nativeFocusVerified": true
+    },
+    "openSpace": {
+      "emissions": [
+        {
+          "args": [
+            "Manual"
+          ],
+          "key": "",
+          "name": "update:modelValue",
+          "sequence": 1,
+          "site": 3
+        },
+        {
+          "args": [
+            "Manual"
+          ],
+          "key": "",
+          "name": "change",
+          "sequence": 2,
+          "site": 3
+        }
+      ],
+      "reference": {
+        "keys": [
+          "Tab",
+          "Tab",
+          "Space",
+          "End",
+          "Space",
+          "Escape"
+        ],
+        "trace": [
+          {
+            "focus": "INPUT",
+            "value": "Auto",
+            "open": false,
+            "events": []
+          },
+          {
+            "focus": "SELECT",
+            "value": "Auto",
+            "open": false,
+            "events": []
+          },
+          {
+            "focus": "SELECT",
+            "value": "Auto",
+            "open": true,
+            "events": []
+          },
+          {
+            "focus": "SELECT",
+            "value": "Auto",
+            "open": true,
+            "events": []
+          },
+          {
+            "focus": "SELECT",
+            "value": "Auto",
+            "open": true,
+            "events": []
+          },
+          {
+            "focus": "SELECT",
+            "value": "Manual",
+            "open": false,
+            "events": [
+              [
+                "change",
+                "Manual"
+              ]
+            ]
+          }
+        ]
+      },
+      "nativeSteps": [
+        {
+          "key": "Tab"
+        },
+        {
+          "assertVisible": "Alex / Auto"
+        },
+        {
+          "assertSemantics": {
+            "label": "Mode",
+            "role": "Select",
+            "expanded": false,
+            "value": "Auto"
+          }
+        },
+        {
+          "assertVisible": "Changes 0 / None"
+        },
+        {
+          "assertHidden": "Automatic"
+        },
+        {
+          "assertFocused": "Name"
+        },
+        {
+          "key": "Tab"
+        },
+        {
+          "assertVisible": "Alex / Auto"
+        },
+        {
+          "assertSemantics": {
+            "label": "Mode",
+            "role": "Select",
+            "expanded": false,
+            "value": "Auto"
+          }
+        },
+        {
+          "assertVisible": "Changes 0 / None"
+        },
+        {
+          "assertHidden": "Automatic"
+        },
+        {
+          "assertFocused": "Mode"
+        },
+        {
+          "key": "Space"
+        },
+        {
+          "assertVisible": "Alex / Auto"
+        },
+        {
+          "assertSemantics": {
+            "label": "Mode",
+            "role": "Select",
+            "expanded": true,
+            "value": "Auto"
+          }
+        },
+        {
+          "assertVisible": "Changes 0 / None"
+        },
+        {
+          "assertVisible": "Automatic"
+        },
+        {
+          "assertFocused": "Mode"
+        },
+        {
+          "key": "End"
+        },
+        {
+          "assertVisible": "Alex / Auto"
+        },
+        {
+          "assertSemantics": {
+            "label": "Mode",
+            "role": "Select",
+            "expanded": true,
+            "value": "Auto"
+          }
+        },
+        {
+          "assertVisible": "Changes 0 / None"
+        },
+        {
+          "assertVisible": "Automatic"
+        },
+        {
+          "assertFocused": "Mode"
+        },
+        {
+          "key": "Space"
+        },
+        {
+          "assertVisible": "Alex / Auto"
+        },
+        {
+          "assertSemantics": {
+            "label": "Mode",
+            "role": "Select",
+            "expanded": true,
+            "value": "Auto"
+          }
+        },
+        {
+          "assertVisible": "Changes 0 / None"
+        },
+        {
+          "assertVisible": "Automatic"
+        },
+        {
+          "assertFocused": "Mode"
+        },
+        {
+          "key": "Escape"
+        },
+        {
+          "assertVisible": "Alex / Manual"
+        },
+        {
+          "assertSemantics": {
+            "label": "Mode",
+            "role": "Select",
+            "expanded": false,
+            "value": "Manual"
+          }
+        },
+        {
+          "assertVisible": "Changes 1 / Manual"
+        },
+        {
+          "assertHidden": "Automatic"
+        },
+        {
+          "assertFocused": "Mode"
+        }
+      ],
+      "firstFailure": null,
+      "nativeFocusVerified": true
+    },
+    "openTab": {
+      "emissions": [
+        {
+          "args": [
+            "Manual"
+          ],
+          "key": "",
+          "name": "update:modelValue",
+          "sequence": 1,
+          "site": 3
+        },
+        {
+          "args": [
+            "Manual"
+          ],
+          "key": "",
+          "name": "change",
+          "sequence": 2,
+          "site": 3
+        }
+      ],
+      "reference": {
+        "keys": [
+          "Tab",
+          "Tab",
+          "Space",
+          "ArrowDown",
+          "Tab"
+        ],
+        "trace": [
+          {
+            "focus": "INPUT",
+            "value": "Auto",
+            "open": false,
+            "events": []
+          },
+          {
+            "focus": "SELECT",
+            "value": "Auto",
+            "open": false,
+            "events": []
+          },
+          {
+            "focus": "SELECT",
+            "value": "Auto",
+            "open": true,
+            "events": []
+          },
+          {
+            "focus": "SELECT",
+            "value": "Auto",
+            "open": true,
+            "events": []
+          },
+          {
+            "focus": "SELECT",
+            "value": "Manual",
+            "open": false,
+            "events": [
+              [
+                "change",
+                "Manual"
+              ]
+            ]
+          }
+        ]
+      },
+      "nativeSteps": [
+        {
+          "key": "Tab"
+        },
+        {
+          "assertVisible": "Alex / Auto"
+        },
+        {
+          "assertSemantics": {
+            "label": "Mode",
+            "role": "Select",
+            "expanded": false,
+            "value": "Auto"
+          }
+        },
+        {
+          "assertVisible": "Changes 0 / None"
+        },
+        {
+          "assertHidden": "Automatic"
+        },
+        {
+          "assertFocused": "Name"
+        },
+        {
+          "key": "Tab"
+        },
+        {
+          "assertVisible": "Alex / Auto"
+        },
+        {
+          "assertSemantics": {
+            "label": "Mode",
+            "role": "Select",
+            "expanded": false,
+            "value": "Auto"
+          }
+        },
+        {
+          "assertVisible": "Changes 0 / None"
+        },
+        {
+          "assertHidden": "Automatic"
+        },
+        {
+          "assertFocused": "Mode"
+        },
+        {
+          "key": "Space"
+        },
+        {
+          "assertVisible": "Alex / Auto"
+        },
+        {
+          "assertSemantics": {
+            "label": "Mode",
+            "role": "Select",
+            "expanded": true,
+            "value": "Auto"
+          }
+        },
+        {
+          "assertVisible": "Changes 0 / None"
+        },
+        {
+          "assertVisible": "Automatic"
+        },
+        {
+          "assertFocused": "Mode"
+        },
+        {
+          "key": "ArrowDown"
+        },
+        {
+          "assertVisible": "Alex / Auto"
+        },
+        {
+          "assertSemantics": {
+            "label": "Mode",
+            "role": "Select",
+            "expanded": true,
+            "value": "Auto"
+          }
+        },
+        {
+          "assertVisible": "Changes 0 / None"
+        },
+        {
+          "assertVisible": "Automatic"
+        },
+        {
+          "assertFocused": "Mode"
+        },
+        {
+          "key": "Tab"
+        },
+        {
+          "assertVisible": "Alex / Manual"
+        },
+        {
+          "assertSemantics": {
+            "label": "Mode",
+            "role": "Select",
+            "expanded": false,
+            "value": "Manual"
+          }
+        },
+        {
+          "assertVisible": "Changes 1 / Manual"
+        },
+        {
+          "assertHidden": "Automatic"
+        },
+        {
+          "assertFocused": "Mode"
+        }
+      ],
+      "firstFailure": null,
+      "nativeFocusVerified": true
+    }
+  }
+}

@@ -1,0 +1,1622 @@
+{
+  "engine": "quickjs",
+  "cliSha256": "f1e1996d044588788e898aa14dff469880e8a3f1778a98f07c6a7fa53f04e3cb",
+  "browser": "159.0.8154.59",
+  "version": "9.75.0",
+  "sources": {
+    "examples/foundations/App.ruvue": "f0cb9bad94c89dde20641231aaeb133b3f5e5f49492fc33357561bef5f1d0ca7",
+    "examples/foundations/Content.ruvue": "2161becbdec40663e01a888171ff86120599f63847ba3159cd78ed7862890965",
+    "crates/rufluent/components/foundations/Avatar.ruvue": "5795cb6b69ce22185f55163f303392d3d8157682f7c25ccdcae4de6515936268",
+    "crates/rufluent/components/foundations/Badge.ruvue": "0ea86832c21e3a3cb3d4a2ee333a51724aecd8e80ba07b194ee99452c6d16158",
+    "crates/rufluent/components/foundations/Divider.ruvue": "119acd23541799a68610b26f28135002538fc2260ac98dddfe2c145f8d0e00f6",
+    "crates/rufluent/components/foundations/Icon.ruvue": "bb97659374aef6fdef42ce8cee1444d0c5edb63f0ac742e08c3043310aaf7733",
+    "crates/rufluent/components/foundations/Text.ruvue": "72650ecf7fd7fd7aa0840bf75f90d87b0e10f32db755b123a126e46e4a10c3a6",
+    "crates/rufluent/icons/Arrow.ruvue": "65c258acfccc0a85fbcbecb0d19c751644e44cb1034f3a67b185e3ae26cc4be3",
+    "crates/rufluent/components/Theme.ruvue": "9722f7d9752969c9ee2a418fa242b703df13e8fd1b1ecc86a7dc30f2956e384b",
+    "tools/foundations.py": "4a45987e69ad501407cbe3180f84cdfd7b3514186cbf9cfd31276a70a2f20087",
+    "tools/preview.py": "77d19d5823b1c66f26911b0f5eb45f061332560c4773998e5d6f829a4b676243",
+    "tools/reference/foundations.cjs": "dde866621dcc6695c034dadd0efb84b31ae0ada510da4338b8d2a1da668af9e4",
+    "tools/reference/foundations.jsx": "1df009087f54e30d2c47e71daa385bf2558365cbefed7557ca6804ec29b8c1fb",
+    "tools/reference/stable.cjs": "c8ad7ca241ac44693449bdefa43a9a9eed466e94f1b415799598702ef31a607c",
+    "tools/reference/package-lock.json": "a3e002df9d629a3cf0c1761b0410df6fec4904d21507d502060c96c027c85a1c"
+  },
+  "cases": {
+    "light-1": {
+      "styles": [
+        {
+          "assertStyle": {
+            "label": "Body",
+            "color": "#242424",
+            "fontSize": 14,
+            "fontWeight": 400
+          }
+        },
+        {
+          "assertStyle": {
+            "label": "Heading",
+            "color": "#242424",
+            "fontSize": 16,
+            "fontWeight": 600
+          }
+        },
+        {
+          "assertStyle": {
+            "label": "New",
+            "color": "#ffffff",
+            "fontSize": 12,
+            "fontWeight": 600
+          }
+        },
+        {
+          "assertStyle": {
+            "label": "AM",
+            "color": "#242424",
+            "fontSize": 14,
+            "fontWeight": 600
+          }
+        },
+        {
+          "assertStyle": {
+            "label": "AM",
+            "color": "#242424",
+            "fontSize": 14,
+            "fontWeight": 600
+          }
+        }
+      ],
+      "frames": [
+        "5dc68d28d18f63415d6a70a5e2431984575b5e6d13b6f3d1302a3f808f983bfb",
+        "5dc68d28d18f63415d6a70a5e2431984575b5e6d13b6f3d1302a3f808f983bfb",
+        "5dc68d28d18f63415d6a70a5e2431984575b5e6d13b6f3d1302a3f808f983bfb",
+        "5dc68d28d18f63415d6a70a5e2431984575b5e6d13b6f3d1302a3f808f983bfb",
+        "5dc68d28d18f63415d6a70a5e2431984575b5e6d13b6f3d1302a3f808f983bfb"
+      ],
+      "nativeSha256": "e5f51bfbd592c756d53eefa50bed6de19e913dc7d7a01b36e5f7db8824ed4d26",
+      "rows": [
+        {
+          "name": "body",
+          "reference": {
+            "x": 16,
+            "y": 16,
+            "width": 31.25,
+            "height": 20,
+            "color": "rgb(36, 36, 36)",
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "fontSize": "14px",
+            "lineHeight": "20px",
+            "fontWeight": "400",
+            "borderRadius": "0px",
+            "padding": "0px",
+            "border": "0px none rgb(36, 36, 36)",
+            "line": "0px none rgb(36, 36, 36)",
+            "text": "Body"
+          },
+          "native": {
+            "height": 20.0,
+            "width": 32.0,
+            "x": 16.0,
+            "y": 16.0
+          },
+          "edgeError": 0.75,
+          "ink": [
+            [
+              17,
+              5,
+              48,
+              18
+            ],
+            [
+              17,
+              5,
+              48,
+              18
+            ]
+          ],
+          "inkError": 0.0,
+          "samples": [],
+          "changedPixels": 188
+        },
+        {
+          "name": "heading",
+          "reference": {
+            "x": 16,
+            "y": 48,
+            "width": 61.421875,
+            "height": 22,
+            "color": "rgb(36, 36, 36)",
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "fontSize": "16px",
+            "lineHeight": "22px",
+            "fontWeight": "600",
+            "borderRadius": "0px",
+            "padding": "0px",
+            "border": "0px none rgb(36, 36, 36)",
+            "line": "0px none rgb(36, 36, 36)",
+            "text": "Heading"
+          },
+          "native": {
+            "height": 22.0,
+            "width": 62.0,
+            "x": 16.0,
+            "y": 48.0
+          },
+          "edgeError": 0.578125,
+          "ink": [
+            [
+              17,
+              5,
+              77,
+              21
+            ],
+            [
+              17,
+              4,
+              77,
+              21
+            ]
+          ],
+          "inkError": 1.0,
+          "samples": [],
+          "changedPixels": 385
+        },
+        {
+          "name": "icon",
+          "reference": {
+            "x": 16,
+            "y": 82,
+            "width": 20,
+            "height": 20,
+            "color": "rgb(36, 36, 36)",
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "fontSize": "20px",
+            "lineHeight": "0px",
+            "fontWeight": "400",
+            "borderRadius": "0px",
+            "padding": "0px",
+            "border": "0px none rgb(36, 36, 36)",
+            "line": "0px none rgb(36, 36, 36)",
+            "text": ""
+          },
+          "native": {
+            "height": 20.0,
+            "width": 20.0,
+            "x": 16.0,
+            "y": 82.0
+          },
+          "edgeError": 0.0,
+          "ink": [
+            [
+              19,
+              7,
+              32,
+              14
+            ],
+            [
+              20,
+              7,
+              32,
+              14
+            ]
+          ],
+          "inkError": 1.0,
+          "samples": [],
+          "changedPixels": 46
+        },
+        {
+          "name": "divider",
+          "reference": {
+            "x": 16,
+            "y": 114,
+            "width": 208,
+            "height": 102,
+            "color": "rgb(66, 66, 66)",
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "fontSize": "12px",
+            "lineHeight": "16px",
+            "fontWeight": "400",
+            "borderRadius": "0px",
+            "padding": "0px",
+            "border": "0px none rgb(66, 66, 66)",
+            "line": "1px solid rgb(224, 224, 224)",
+            "text": ""
+          },
+          "native": {
+            "height": 102.0,
+            "width": 208.0,
+            "x": 16.0,
+            "y": 114.0
+          },
+          "edgeError": 0.0,
+          "ink": [
+            [
+              16,
+              51,
+              224,
+              52
+            ],
+            [
+              16,
+              51,
+              224,
+              52
+            ]
+          ],
+          "inkError": 0.0,
+          "samples": [
+            [
+              224,
+              224,
+              224
+            ],
+            [
+              224,
+              224,
+              224
+            ]
+          ],
+          "changedPixels": 0
+        },
+        {
+          "name": "badge",
+          "reference": {
+            "x": 16,
+            "y": 228,
+            "width": 36.65625,
+            "height": 20,
+            "color": "rgb(255, 255, 255)",
+            "backgroundColor": "rgb(15, 108, 189)",
+            "fontSize": "12px",
+            "lineHeight": "16px",
+            "fontWeight": "600",
+            "borderRadius": "10000px",
+            "padding": "0px 6px",
+            "border": "0px none rgba(0, 0, 0, 0)",
+            "line": "0px none rgb(255, 255, 255)",
+            "text": "New"
+          },
+          "native": {
+            "height": 20.0,
+            "width": 37.0,
+            "x": 16.0,
+            "y": 228.0
+          },
+          "edgeError": 0.34375,
+          "ink": [
+            [
+              16,
+              0,
+              53,
+              20
+            ],
+            [
+              16,
+              0,
+              53,
+              20
+            ]
+          ],
+          "inkError": 0.0,
+          "samples": [
+            [
+              15,
+              108,
+              189
+            ],
+            [
+              15,
+              108,
+              189
+            ]
+          ],
+          "changedPixels": 157
+        },
+        {
+          "name": "circle",
+          "reference": {
+            "x": 16,
+            "y": 260,
+            "width": 32,
+            "height": 32,
+            "color": "rgb(36, 36, 36)",
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "fontSize": "14px",
+            "lineHeight": "20px",
+            "fontWeight": "600",
+            "borderRadius": "10000px",
+            "padding": "0px",
+            "border": "0px none rgb(36, 36, 36)",
+            "line": "3px solid rgb(36, 36, 36)",
+            "text": "AM"
+          },
+          "native": {
+            "height": 32.0,
+            "width": 32.0,
+            "x": 16.0,
+            "y": 260.0
+          },
+          "edgeError": 0.0,
+          "ink": [
+            [
+              15,
+              0,
+              48,
+              32
+            ],
+            [
+              16,
+              0,
+              48,
+              32
+            ]
+          ],
+          "inkError": 1.0,
+          "samples": [
+            [
+              230,
+              230,
+              230
+            ],
+            [
+              230,
+              230,
+              230
+            ]
+          ],
+          "changedPixels": 267
+        },
+        {
+          "name": "square",
+          "reference": {
+            "x": 16,
+            "y": 304,
+            "width": 40,
+            "height": 40,
+            "color": "rgb(36, 36, 36)",
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "fontSize": "14px",
+            "lineHeight": "20px",
+            "fontWeight": "600",
+            "borderRadius": "4px",
+            "padding": "0px",
+            "border": "0px none rgb(36, 36, 36)",
+            "line": "3px solid rgb(36, 36, 36)",
+            "text": "AM"
+          },
+          "native": {
+            "height": 40.0,
+            "width": 40.0,
+            "x": 16.0,
+            "y": 304.0
+          },
+          "edgeError": 0.0,
+          "ink": [
+            [
+              16,
+              0,
+              56,
+              40
+            ],
+            [
+              16,
+              0,
+              56,
+              40
+            ]
+          ],
+          "inkError": 0.0,
+          "samples": [
+            [
+              230,
+              230,
+              230
+            ],
+            [
+              230,
+              230,
+              230
+            ]
+          ],
+          "changedPixels": 165
+        }
+      ]
+    },
+    "light-2": {
+      "styles": [
+        {
+          "assertStyle": {
+            "label": "Body",
+            "color": "#242424",
+            "fontSize": 14,
+            "fontWeight": 400
+          }
+        },
+        {
+          "assertStyle": {
+            "label": "Heading",
+            "color": "#242424",
+            "fontSize": 16,
+            "fontWeight": 600
+          }
+        },
+        {
+          "assertStyle": {
+            "label": "New",
+            "color": "#ffffff",
+            "fontSize": 12,
+            "fontWeight": 600
+          }
+        },
+        {
+          "assertStyle": {
+            "label": "AM",
+            "color": "#242424",
+            "fontSize": 14,
+            "fontWeight": 600
+          }
+        },
+        {
+          "assertStyle": {
+            "label": "AM",
+            "color": "#242424",
+            "fontSize": 14,
+            "fontWeight": 600
+          }
+        }
+      ],
+      "frames": [
+        "9d0b13b6b2f18e115ebc8a1d5897d02d1cbf75a0b847aff98bf289f5cd76ddce",
+        "9d0b13b6b2f18e115ebc8a1d5897d02d1cbf75a0b847aff98bf289f5cd76ddce",
+        "9d0b13b6b2f18e115ebc8a1d5897d02d1cbf75a0b847aff98bf289f5cd76ddce",
+        "9d0b13b6b2f18e115ebc8a1d5897d02d1cbf75a0b847aff98bf289f5cd76ddce",
+        "9d0b13b6b2f18e115ebc8a1d5897d02d1cbf75a0b847aff98bf289f5cd76ddce"
+      ],
+      "nativeSha256": "f0a5a1d6e05e8b532fc4f4c9f8d592e137f3124b44ec48b90831afdc4751f55d",
+      "rows": [
+        {
+          "name": "body",
+          "reference": {
+            "x": 16,
+            "y": 16,
+            "width": 31.25,
+            "height": 20,
+            "color": "rgb(36, 36, 36)",
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "fontSize": "14px",
+            "lineHeight": "20px",
+            "fontWeight": "400",
+            "borderRadius": "0px",
+            "padding": "0px",
+            "border": "0px none rgb(36, 36, 36)",
+            "line": "0px none rgb(36, 36, 36)",
+            "text": "Body"
+          },
+          "native": {
+            "height": 20.0,
+            "width": 32.0,
+            "x": 16.0,
+            "y": 16.0
+          },
+          "edgeError": 0.75,
+          "ink": [
+            [
+              34,
+              9,
+              95,
+              36
+            ],
+            [
+              34,
+              9,
+              95,
+              36
+            ]
+          ],
+          "inkError": 0.0,
+          "samples": [],
+          "changedPixels": 470
+        },
+        {
+          "name": "heading",
+          "reference": {
+            "x": 16,
+            "y": 48,
+            "width": 61.421875,
+            "height": 22,
+            "color": "rgb(36, 36, 36)",
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "fontSize": "16px",
+            "lineHeight": "22px",
+            "fontWeight": "600",
+            "borderRadius": "0px",
+            "padding": "0px",
+            "border": "0px none rgb(36, 36, 36)",
+            "line": "0px none rgb(36, 36, 36)",
+            "text": "Heading"
+          },
+          "native": {
+            "height": 22.0,
+            "width": 62.0,
+            "x": 16.0,
+            "y": 48.0
+          },
+          "edgeError": 0.578125,
+          "ink": [
+            [
+              34,
+              10,
+              153,
+              41
+            ],
+            [
+              34,
+              10,
+              153,
+              41
+            ]
+          ],
+          "inkError": 0.0,
+          "samples": [],
+          "changedPixels": 800
+        },
+        {
+          "name": "icon",
+          "reference": {
+            "x": 16,
+            "y": 82,
+            "width": 20,
+            "height": 20,
+            "color": "rgb(36, 36, 36)",
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "fontSize": "20px",
+            "lineHeight": "0px",
+            "fontWeight": "400",
+            "borderRadius": "0px",
+            "padding": "0px",
+            "border": "0px none rgb(36, 36, 36)",
+            "line": "0px none rgb(36, 36, 36)",
+            "text": ""
+          },
+          "native": {
+            "height": 20.0,
+            "width": 20.0,
+            "x": 16.0,
+            "y": 82.0
+          },
+          "edgeError": 0.0,
+          "ink": [
+            [
+              39,
+              14,
+              64,
+              28
+            ],
+            [
+              40,
+              15,
+              64,
+              28
+            ]
+          ],
+          "inkError": 0.5,
+          "samples": [],
+          "changedPixels": 94
+        },
+        {
+          "name": "divider",
+          "reference": {
+            "x": 16,
+            "y": 114,
+            "width": 208,
+            "height": 102,
+            "color": "rgb(66, 66, 66)",
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "fontSize": "12px",
+            "lineHeight": "16px",
+            "fontWeight": "400",
+            "borderRadius": "0px",
+            "padding": "0px",
+            "border": "0px none rgb(66, 66, 66)",
+            "line": "1px solid rgb(224, 224, 224)",
+            "text": ""
+          },
+          "native": {
+            "height": 102.0,
+            "width": 208.0,
+            "x": 16.0,
+            "y": 114.0
+          },
+          "edgeError": 0.0,
+          "ink": [
+            [
+              32,
+              102,
+              448,
+              104
+            ],
+            [
+              32,
+              102,
+              448,
+              104
+            ]
+          ],
+          "inkError": 0.0,
+          "samples": [
+            [
+              224,
+              224,
+              224
+            ],
+            [
+              224,
+              224,
+              224
+            ]
+          ],
+          "changedPixels": 0
+        },
+        {
+          "name": "badge",
+          "reference": {
+            "x": 16,
+            "y": 228,
+            "width": 36.65625,
+            "height": 20,
+            "color": "rgb(255, 255, 255)",
+            "backgroundColor": "rgb(15, 108, 189)",
+            "fontSize": "12px",
+            "lineHeight": "16px",
+            "fontWeight": "600",
+            "borderRadius": "10000px",
+            "padding": "0px 6px",
+            "border": "0px none rgba(0, 0, 0, 0)",
+            "line": "0px none rgb(255, 255, 255)",
+            "text": "New"
+          },
+          "native": {
+            "height": 20.0,
+            "width": 37.0,
+            "x": 16.0,
+            "y": 228.0
+          },
+          "edgeError": 0.34375,
+          "ink": [
+            [
+              32,
+              0,
+              106,
+              40
+            ],
+            [
+              32,
+              0,
+              106,
+              40
+            ]
+          ],
+          "inkError": 0.0,
+          "samples": [
+            [
+              15,
+              108,
+              189
+            ],
+            [
+              15,
+              108,
+              189
+            ]
+          ],
+          "changedPixels": 360
+        },
+        {
+          "name": "circle",
+          "reference": {
+            "x": 16,
+            "y": 260,
+            "width": 32,
+            "height": 32,
+            "color": "rgb(36, 36, 36)",
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "fontSize": "14px",
+            "lineHeight": "20px",
+            "fontWeight": "600",
+            "borderRadius": "10000px",
+            "padding": "0px",
+            "border": "0px none rgb(36, 36, 36)",
+            "line": "3px solid rgb(36, 36, 36)",
+            "text": "AM"
+          },
+          "native": {
+            "height": 32.0,
+            "width": 32.0,
+            "x": 16.0,
+            "y": 260.0
+          },
+          "edgeError": 0.0,
+          "ink": [
+            [
+              31,
+              0,
+              96,
+              64
+            ],
+            [
+              32,
+              0,
+              96,
+              64
+            ]
+          ],
+          "inkError": 0.5,
+          "samples": [
+            [
+              230,
+              230,
+              230
+            ],
+            [
+              230,
+              230,
+              230
+            ]
+          ],
+          "changedPixels": 749
+        },
+        {
+          "name": "square",
+          "reference": {
+            "x": 16,
+            "y": 304,
+            "width": 40,
+            "height": 40,
+            "color": "rgb(36, 36, 36)",
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "fontSize": "14px",
+            "lineHeight": "20px",
+            "fontWeight": "600",
+            "borderRadius": "4px",
+            "padding": "0px",
+            "border": "0px none rgb(36, 36, 36)",
+            "line": "3px solid rgb(36, 36, 36)",
+            "text": "AM"
+          },
+          "native": {
+            "height": 40.0,
+            "width": 40.0,
+            "x": 16.0,
+            "y": 304.0
+          },
+          "edgeError": 0.0,
+          "ink": [
+            [
+              32,
+              0,
+              112,
+              80
+            ],
+            [
+              32,
+              0,
+              112,
+              80
+            ]
+          ],
+          "inkError": 0.0,
+          "samples": [
+            [
+              230,
+              230,
+              230
+            ],
+            [
+              230,
+              230,
+              230
+            ]
+          ],
+          "changedPixels": 543
+        }
+      ]
+    },
+    "dark-1": {
+      "styles": [
+        {
+          "assertStyle": {
+            "label": "Body",
+            "color": "#ffffff",
+            "fontSize": 14,
+            "fontWeight": 400
+          }
+        },
+        {
+          "assertStyle": {
+            "label": "Heading",
+            "color": "#ffffff",
+            "fontSize": 16,
+            "fontWeight": 600
+          }
+        },
+        {
+          "assertStyle": {
+            "label": "New",
+            "color": "#ffffff",
+            "fontSize": 12,
+            "fontWeight": 600
+          }
+        },
+        {
+          "assertStyle": {
+            "label": "AM",
+            "color": "#ffffff",
+            "fontSize": 14,
+            "fontWeight": 600
+          }
+        },
+        {
+          "assertStyle": {
+            "label": "AM",
+            "color": "#ffffff",
+            "fontSize": 14,
+            "fontWeight": 600
+          }
+        }
+      ],
+      "frames": [
+        "81c9522455340453afa6425915a9e4f07cadf4ac666980a6b59b18f7a1469c7e",
+        "81c9522455340453afa6425915a9e4f07cadf4ac666980a6b59b18f7a1469c7e",
+        "81c9522455340453afa6425915a9e4f07cadf4ac666980a6b59b18f7a1469c7e",
+        "81c9522455340453afa6425915a9e4f07cadf4ac666980a6b59b18f7a1469c7e",
+        "81c9522455340453afa6425915a9e4f07cadf4ac666980a6b59b18f7a1469c7e"
+      ],
+      "nativeSha256": "7d1e4a15d7c2afb21ca24fde2f71758780878cc404f9807ed5a5ada2565b4584",
+      "rows": [
+        {
+          "name": "body",
+          "reference": {
+            "x": 16,
+            "y": 16,
+            "width": 31.25,
+            "height": 20,
+            "color": "rgb(255, 255, 255)",
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "fontSize": "14px",
+            "lineHeight": "20px",
+            "fontWeight": "400",
+            "borderRadius": "0px",
+            "padding": "0px",
+            "border": "0px none rgb(255, 255, 255)",
+            "line": "0px none rgb(255, 255, 255)",
+            "text": "Body"
+          },
+          "native": {
+            "height": 20.0,
+            "width": 32.0,
+            "x": 16.0,
+            "y": 16.0
+          },
+          "edgeError": 0.75,
+          "ink": [
+            [
+              17,
+              5,
+              48,
+              18
+            ],
+            [
+              17,
+              5,
+              48,
+              18
+            ]
+          ],
+          "inkError": 0.0,
+          "samples": [],
+          "changedPixels": 188
+        },
+        {
+          "name": "heading",
+          "reference": {
+            "x": 16,
+            "y": 48,
+            "width": 61.421875,
+            "height": 22,
+            "color": "rgb(255, 255, 255)",
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "fontSize": "16px",
+            "lineHeight": "22px",
+            "fontWeight": "600",
+            "borderRadius": "0px",
+            "padding": "0px",
+            "border": "0px none rgb(255, 255, 255)",
+            "line": "0px none rgb(255, 255, 255)",
+            "text": "Heading"
+          },
+          "native": {
+            "height": 22.0,
+            "width": 62.0,
+            "x": 16.0,
+            "y": 48.0
+          },
+          "edgeError": 0.578125,
+          "ink": [
+            [
+              17,
+              5,
+              77,
+              21
+            ],
+            [
+              17,
+              4,
+              77,
+              21
+            ]
+          ],
+          "inkError": 1.0,
+          "samples": [],
+          "changedPixels": 385
+        },
+        {
+          "name": "icon",
+          "reference": {
+            "x": 16,
+            "y": 82,
+            "width": 20,
+            "height": 20,
+            "color": "rgb(255, 255, 255)",
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "fontSize": "20px",
+            "lineHeight": "0px",
+            "fontWeight": "400",
+            "borderRadius": "0px",
+            "padding": "0px",
+            "border": "0px none rgb(255, 255, 255)",
+            "line": "0px none rgb(255, 255, 255)",
+            "text": ""
+          },
+          "native": {
+            "height": 20.0,
+            "width": 20.0,
+            "x": 16.0,
+            "y": 82.0
+          },
+          "edgeError": 0.0,
+          "ink": [
+            [
+              19,
+              7,
+              32,
+              14
+            ],
+            [
+              20,
+              7,
+              32,
+              14
+            ]
+          ],
+          "inkError": 1.0,
+          "samples": [],
+          "changedPixels": 46
+        },
+        {
+          "name": "divider",
+          "reference": {
+            "x": 16,
+            "y": 114,
+            "width": 208,
+            "height": 102,
+            "color": "rgb(214, 214, 214)",
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "fontSize": "12px",
+            "lineHeight": "16px",
+            "fontWeight": "400",
+            "borderRadius": "0px",
+            "padding": "0px",
+            "border": "0px none rgb(214, 214, 214)",
+            "line": "1px solid rgb(82, 82, 82)",
+            "text": ""
+          },
+          "native": {
+            "height": 102.0,
+            "width": 208.0,
+            "x": 16.0,
+            "y": 114.0
+          },
+          "edgeError": 0.0,
+          "ink": [
+            [
+              16,
+              51,
+              224,
+              52
+            ],
+            [
+              16,
+              51,
+              224,
+              52
+            ]
+          ],
+          "inkError": 0.0,
+          "samples": [
+            [
+              82,
+              82,
+              82
+            ],
+            [
+              82,
+              82,
+              82
+            ]
+          ],
+          "changedPixels": 0
+        },
+        {
+          "name": "badge",
+          "reference": {
+            "x": 16,
+            "y": 228,
+            "width": 36.65625,
+            "height": 20,
+            "color": "rgb(255, 255, 255)",
+            "backgroundColor": "rgb(17, 94, 163)",
+            "fontSize": "12px",
+            "lineHeight": "16px",
+            "fontWeight": "600",
+            "borderRadius": "10000px",
+            "padding": "0px 6px",
+            "border": "0px none rgba(0, 0, 0, 0)",
+            "line": "0px none rgb(255, 255, 255)",
+            "text": "New"
+          },
+          "native": {
+            "height": 20.0,
+            "width": 37.0,
+            "x": 16.0,
+            "y": 228.0
+          },
+          "edgeError": 0.34375,
+          "ink": [
+            [
+              16,
+              0,
+              53,
+              20
+            ],
+            [
+              16,
+              0,
+              53,
+              20
+            ]
+          ],
+          "inkError": 0.0,
+          "samples": [
+            [
+              17,
+              94,
+              163
+            ],
+            [
+              17,
+              94,
+              163
+            ]
+          ],
+          "changedPixels": 181
+        },
+        {
+          "name": "circle",
+          "reference": {
+            "x": 16,
+            "y": 260,
+            "width": 32,
+            "height": 32,
+            "color": "rgb(255, 255, 255)",
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "fontSize": "14px",
+            "lineHeight": "20px",
+            "fontWeight": "600",
+            "borderRadius": "10000px",
+            "padding": "0px",
+            "border": "0px none rgb(255, 255, 255)",
+            "line": "3px solid rgb(255, 255, 255)",
+            "text": "AM"
+          },
+          "native": {
+            "height": 32.0,
+            "width": 32.0,
+            "x": 16.0,
+            "y": 260.0
+          },
+          "edgeError": 0.0,
+          "ink": [
+            [
+              16,
+              0,
+              48,
+              32
+            ],
+            [
+              16,
+              0,
+              48,
+              32
+            ]
+          ],
+          "inkError": 0.0,
+          "samples": [
+            [
+              51,
+              51,
+              51
+            ],
+            [
+              51,
+              51,
+              51
+            ]
+          ],
+          "changedPixels": 236
+        },
+        {
+          "name": "square",
+          "reference": {
+            "x": 16,
+            "y": 304,
+            "width": 40,
+            "height": 40,
+            "color": "rgb(255, 255, 255)",
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "fontSize": "14px",
+            "lineHeight": "20px",
+            "fontWeight": "600",
+            "borderRadius": "4px",
+            "padding": "0px",
+            "border": "0px none rgb(255, 255, 255)",
+            "line": "3px solid rgb(255, 255, 255)",
+            "text": "AM"
+          },
+          "native": {
+            "height": 40.0,
+            "width": 40.0,
+            "x": 16.0,
+            "y": 304.0
+          },
+          "edgeError": 0.0,
+          "ink": [
+            [
+              16,
+              0,
+              56,
+              40
+            ],
+            [
+              16,
+              0,
+              56,
+              40
+            ]
+          ],
+          "inkError": 0.0,
+          "samples": [
+            [
+              51,
+              51,
+              51
+            ],
+            [
+              51,
+              51,
+              51
+            ]
+          ],
+          "changedPixels": 180
+        }
+      ]
+    },
+    "dark-2": {
+      "styles": [
+        {
+          "assertStyle": {
+            "label": "Body",
+            "color": "#ffffff",
+            "fontSize": 14,
+            "fontWeight": 400
+          }
+        },
+        {
+          "assertStyle": {
+            "label": "Heading",
+            "color": "#ffffff",
+            "fontSize": 16,
+            "fontWeight": 600
+          }
+        },
+        {
+          "assertStyle": {
+            "label": "New",
+            "color": "#ffffff",
+            "fontSize": 12,
+            "fontWeight": 600
+          }
+        },
+        {
+          "assertStyle": {
+            "label": "AM",
+            "color": "#ffffff",
+            "fontSize": 14,
+            "fontWeight": 600
+          }
+        },
+        {
+          "assertStyle": {
+            "label": "AM",
+            "color": "#ffffff",
+            "fontSize": 14,
+            "fontWeight": 600
+          }
+        }
+      ],
+      "frames": [
+        "77408c7201f6dee40ddefdcf1d83590159d4c9a0ac024f1ed44306459abaa2b3",
+        "77408c7201f6dee40ddefdcf1d83590159d4c9a0ac024f1ed44306459abaa2b3",
+        "77408c7201f6dee40ddefdcf1d83590159d4c9a0ac024f1ed44306459abaa2b3",
+        "77408c7201f6dee40ddefdcf1d83590159d4c9a0ac024f1ed44306459abaa2b3",
+        "77408c7201f6dee40ddefdcf1d83590159d4c9a0ac024f1ed44306459abaa2b3"
+      ],
+      "nativeSha256": "ed4dd5290a5d730dad5fe849e2159a8425086cf4d090d63e5ff9d613de2f46df",
+      "rows": [
+        {
+          "name": "body",
+          "reference": {
+            "x": 16,
+            "y": 16,
+            "width": 31.25,
+            "height": 20,
+            "color": "rgb(255, 255, 255)",
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "fontSize": "14px",
+            "lineHeight": "20px",
+            "fontWeight": "400",
+            "borderRadius": "0px",
+            "padding": "0px",
+            "border": "0px none rgb(255, 255, 255)",
+            "line": "0px none rgb(255, 255, 255)",
+            "text": "Body"
+          },
+          "native": {
+            "height": 20.0,
+            "width": 32.0,
+            "x": 16.0,
+            "y": 16.0
+          },
+          "edgeError": 0.75,
+          "ink": [
+            [
+              34,
+              9,
+              95,
+              36
+            ],
+            [
+              34,
+              9,
+              95,
+              36
+            ]
+          ],
+          "inkError": 0.0,
+          "samples": [],
+          "changedPixels": 482
+        },
+        {
+          "name": "heading",
+          "reference": {
+            "x": 16,
+            "y": 48,
+            "width": 61.421875,
+            "height": 22,
+            "color": "rgb(255, 255, 255)",
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "fontSize": "16px",
+            "lineHeight": "22px",
+            "fontWeight": "600",
+            "borderRadius": "0px",
+            "padding": "0px",
+            "border": "0px none rgb(255, 255, 255)",
+            "line": "0px none rgb(255, 255, 255)",
+            "text": "Heading"
+          },
+          "native": {
+            "height": 22.0,
+            "width": 62.0,
+            "x": 16.0,
+            "y": 48.0
+          },
+          "edgeError": 0.578125,
+          "ink": [
+            [
+              34,
+              10,
+              153,
+              41
+            ],
+            [
+              34,
+              10,
+              153,
+              41
+            ]
+          ],
+          "inkError": 0.0,
+          "samples": [],
+          "changedPixels": 803
+        },
+        {
+          "name": "icon",
+          "reference": {
+            "x": 16,
+            "y": 82,
+            "width": 20,
+            "height": 20,
+            "color": "rgb(255, 255, 255)",
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "fontSize": "20px",
+            "lineHeight": "0px",
+            "fontWeight": "400",
+            "borderRadius": "0px",
+            "padding": "0px",
+            "border": "0px none rgb(255, 255, 255)",
+            "line": "0px none rgb(255, 255, 255)",
+            "text": ""
+          },
+          "native": {
+            "height": 20.0,
+            "width": 20.0,
+            "x": 16.0,
+            "y": 82.0
+          },
+          "edgeError": 0.0,
+          "ink": [
+            [
+              39,
+              14,
+              64,
+              28
+            ],
+            [
+              40,
+              15,
+              64,
+              28
+            ]
+          ],
+          "inkError": 0.5,
+          "samples": [],
+          "changedPixels": 94
+        },
+        {
+          "name": "divider",
+          "reference": {
+            "x": 16,
+            "y": 114,
+            "width": 208,
+            "height": 102,
+            "color": "rgb(214, 214, 214)",
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "fontSize": "12px",
+            "lineHeight": "16px",
+            "fontWeight": "400",
+            "borderRadius": "0px",
+            "padding": "0px",
+            "border": "0px none rgb(214, 214, 214)",
+            "line": "1px solid rgb(82, 82, 82)",
+            "text": ""
+          },
+          "native": {
+            "height": 102.0,
+            "width": 208.0,
+            "x": 16.0,
+            "y": 114.0
+          },
+          "edgeError": 0.0,
+          "ink": [
+            [
+              32,
+              102,
+              448,
+              104
+            ],
+            [
+              32,
+              102,
+              448,
+              104
+            ]
+          ],
+          "inkError": 0.0,
+          "samples": [
+            [
+              82,
+              82,
+              82
+            ],
+            [
+              82,
+              82,
+              82
+            ]
+          ],
+          "changedPixels": 0
+        },
+        {
+          "name": "badge",
+          "reference": {
+            "x": 16,
+            "y": 228,
+            "width": 36.65625,
+            "height": 20,
+            "color": "rgb(255, 255, 255)",
+            "backgroundColor": "rgb(17, 94, 163)",
+            "fontSize": "12px",
+            "lineHeight": "16px",
+            "fontWeight": "600",
+            "borderRadius": "10000px",
+            "padding": "0px 6px",
+            "border": "0px none rgba(0, 0, 0, 0)",
+            "line": "0px none rgb(255, 255, 255)",
+            "text": "New"
+          },
+          "native": {
+            "height": 20.0,
+            "width": 37.0,
+            "x": 16.0,
+            "y": 228.0
+          },
+          "edgeError": 0.34375,
+          "ink": [
+            [
+              32,
+              0,
+              106,
+              40
+            ],
+            [
+              32,
+              0,
+              106,
+              40
+            ]
+          ],
+          "inkError": 0.0,
+          "samples": [
+            [
+              17,
+              94,
+              163
+            ],
+            [
+              17,
+              94,
+              163
+            ]
+          ],
+          "changedPixels": 400
+        },
+        {
+          "name": "circle",
+          "reference": {
+            "x": 16,
+            "y": 260,
+            "width": 32,
+            "height": 32,
+            "color": "rgb(255, 255, 255)",
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "fontSize": "14px",
+            "lineHeight": "20px",
+            "fontWeight": "600",
+            "borderRadius": "10000px",
+            "padding": "0px",
+            "border": "0px none rgb(255, 255, 255)",
+            "line": "3px solid rgb(255, 255, 255)",
+            "text": "AM"
+          },
+          "native": {
+            "height": 32.0,
+            "width": 32.0,
+            "x": 16.0,
+            "y": 260.0
+          },
+          "edgeError": 0.0,
+          "ink": [
+            [
+              32,
+              0,
+              96,
+              64
+            ],
+            [
+              32,
+              0,
+              96,
+              64
+            ]
+          ],
+          "inkError": 0.0,
+          "samples": [
+            [
+              51,
+              51,
+              51
+            ],
+            [
+              51,
+              51,
+              51
+            ]
+          ],
+          "changedPixels": 650
+        },
+        {
+          "name": "square",
+          "reference": {
+            "x": 16,
+            "y": 304,
+            "width": 40,
+            "height": 40,
+            "color": "rgb(255, 255, 255)",
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "fontSize": "14px",
+            "lineHeight": "20px",
+            "fontWeight": "600",
+            "borderRadius": "4px",
+            "padding": "0px",
+            "border": "0px none rgb(255, 255, 255)",
+            "line": "3px solid rgb(255, 255, 255)",
+            "text": "AM"
+          },
+          "native": {
+            "height": 40.0,
+            "width": 40.0,
+            "x": 16.0,
+            "y": 304.0
+          },
+          "edgeError": 0.0,
+          "ink": [
+            [
+              32,
+              0,
+              112,
+              80
+            ],
+            [
+              32,
+              0,
+              112,
+              80
+            ]
+          ],
+          "inkError": 0.0,
+          "samples": [
+            [
+              51,
+              51,
+              51
+            ],
+            [
+              51,
+              51,
+              51
+            ]
+          ],
+          "changedPixels": 558
+        }
+      ]
+    }
+  },
+  "issues": []
+}

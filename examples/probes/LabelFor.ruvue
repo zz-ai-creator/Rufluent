@@ -1,0 +1,13 @@
+<script setup>
+const name = ref("")
+</script>
+<template>
+  <Window width="240px" height="120px" class="column">
+    <label for="name"><Text>Name</Text></label>
+    <input id="name" class="entry" v-model="name" aria-label="Name"/>
+  </Window>
+</template>
+<style scoped>
+.column { flex-direction: column; }
+.entry { height: 32px; }
+</style>

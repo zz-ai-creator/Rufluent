@@ -1,0 +1,6 @@
+<script setup>
+import Content from './Content.ruvue'
+</script>
+<template>
+  <Window title="Foundations" width="240px" height="360px"><Content/></Window>
+</template>

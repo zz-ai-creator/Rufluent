@@ -1,0 +1,16 @@
+<script setup lang="ts">
+import Input from '../../crates/rufluent/components/Input.ruvue'
+const props = defineProps<{ label: string }>()
+const value = ref("Alex")
+const name = computed<string>(() => props.label + " name")
+</script>
+<template>
+  <div class="stack">
+    <slot/>
+    <div class="field"><Input :ariaLabel="name" v-model="value"/></div>
+  </div>
+</template>
+<style scoped>
+.stack { padding: 16px; gap: 16px; flex-direction: column; align-items: flex-start; }
+.field { width: 100%; flex-direction: column; }
+</style>

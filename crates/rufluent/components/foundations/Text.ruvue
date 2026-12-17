@@ -1,0 +1,15 @@
+<script setup lang="ts">
+const props = withDefaults(defineProps<{ size?: number; weight?: string }>(), { size: 300, weight: "regular" })
+const small = computed<boolean>(() => props.size === 200)
+const large = computed<boolean>(() => props.size === 400)
+const strong = computed<boolean>(() => props.weight === "semibold")
+</script>
+<template>
+  <div class="body" :class="{ small: small, large: large, strong: strong }"><slot/></div>
+</template>
+<style scoped>
+.body { font-size: 14px; line-height: 20px; }
+.small { font-size: 12px; line-height: 16px; }
+.large { font-size: 16px; line-height: 22px; }
+.strong { font-weight: 600; }
+</style>

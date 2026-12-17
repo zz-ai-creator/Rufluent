@@ -1,0 +1,10 @@
+<template>
+  <div class="row" :class="{ leading: !!$slots.before }">
+    <slot name="before"/>
+    <Text>42</Text>
+  </div>
+</template>
+<style scoped>
+.row { padding: 0 12px; }
+.leading { padding: 0 10px; gap: 2px; }
+</style>

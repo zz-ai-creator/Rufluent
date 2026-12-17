@@ -1,0 +1,17 @@
+<script setup>
+import Label from '../../crates/rufluent/components/forms/Label.ruvue'
+</script>
+<template>
+  <div class="labels">
+    <Label size="small"><Text>Small</Text></Label>
+    <Label><Text>Medium</Text></Label>
+    <Label size="large"><Text>Large</Text></Label>
+    <Label weight="semibold"><Text>Semibold</Text></Label>
+    <Label required><Text>Required</Text></Label>
+    <Label disabled required><Text>Disabled</Text><template #required><Text>+</Text></template></Label>
+    <Label required><Text>Custom</Text><template #required><Text>!</Text></template></Label>
+  </div>
+</template>
+<style scoped>
+.labels { padding: 16px; gap: 8px; flex-direction: column; align-items: flex-start; }
+</style>

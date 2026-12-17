@@ -1,0 +1,23 @@
+<script setup lang="ts">
+import Theme from '../../crates/rufluent/components/Theme.ruvue'
+import Input from '../../crates/rufluent/components/Input.ruvue'
+const plain = ref("Alex")
+const fixed = ref("Alex")
+const blank = ref("")
+const invalid = ref("Alex")
+</script>
+<template>
+  <Window width="360px" height="220px">
+    <Theme>
+      <div class="form">
+        <Input ariaLabel="Name" placeholder="Enter a name" v-model="plain"/>
+        <Input ariaLabel="Locked" placeholder="Enter a name" readOnly v-model="fixed"/>
+        <Input ariaLabel="Empty" placeholder="Enter a name" v-model="blank"/>
+        <Input ariaLabel="Invalid" placeholder="Enter a name" invalid v-model="invalid"/>
+      </div>
+    </Theme>
+  </Window>
+</template>
+<style scoped>
+.form { flex-direction: column; padding: 16px; gap: 16px; }
+</style>

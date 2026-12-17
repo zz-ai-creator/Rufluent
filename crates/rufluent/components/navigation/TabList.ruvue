@@ -1,0 +1,18 @@
+<script setup lang="ts">
+const props = withDefaults(defineProps<{ ariaLabel: string; size?: string; vertical?: boolean }>(), { vertical: false, size: "medium" })
+const model = defineModel<string>()
+const emit = defineEmits<{ tabSelect: [value: string] }>()
+const orientation = computed<string>(() => props.vertical ? "vertical" : "horizontal")
+function select(value: string) {
+  if (value !== model.value) model.value = value
+  emit('tabSelect', value)
+}
+provide('rufluent.TabList', { model, select, props })
+</script>
+<template>
+  <div role="tablist" :aria-label="ariaLabel" :aria-orientation="orientation" class="list" :class="{ vertical: vertical }"><slot/></div>
+</template>
+<style scoped>
+.list { flex-direction: row; flex-shrink: 0; align-items: stretch; flex-wrap: nowrap; }
+.vertical { flex-direction: column; }
+</style>

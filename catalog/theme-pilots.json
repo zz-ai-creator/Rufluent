@@ -1,0 +1,1505 @@
+{
+  "sources": {
+    "catalog/themes.json": "f4485812bc860e8f1d04ff650aca74d7f5d2cde2422b655111c907104ac71496",
+    "crates/rufluent/components/Button.ruvue": "ff75ab57140535c14de947781f0b04c62da8b95303c06ca4a6ce94cb8ce08527",
+    "crates/rufluent/components/FieldSurface.ruvue": "777a67d627dfb0fa4e96da77c597162730f625aba445b43e0be06e73212b8b07",
+    "crates/rufluent/components/Input.ruvue": "2ec8b5b975c9e64ac11b4ee2ec4fc6b6619f1fc8af6fd02378cafac5891161a9",
+    "crates/rufluent/components/Select.ruvue": "95fd51b2f019ee69f78e3cda8381c98cc858e514c052038302fac8b892e779a6",
+    "crates/rufluent/components/Theme.ruvue": "9722f7d9752969c9ee2a418fa242b703df13e8fd1b1ecc86a7dc30f2956e384b",
+    "crates/rufluent/icons/ChevronDown.ruvue": "e489a87e57521a5b1bee71c52071b368b27afd571e09f110974f9a7cf72d9202",
+    "crates/rufluent/themes/HighContrast.ruvue": "a4f4d8f36b18cc4e3579b918ad9342387dfb222981eee88250fce24fd14eca55",
+    "crates/rufluent/themes/Teams.ruvue": "81a3e751ebc43de0493334ab54416b695f69fc9766725849668b5b45a32159e1",
+    "crates/rufluent/themes/TeamsV21.ruvue": "9590f4f809787020a96615815bed130f6ae8a96b3731e0fe0baeeb0043300d3b",
+    "crates/rufluent/themes/typography.tsv": "bcfb54e3c5a6fe79bb1d52e5c156c62ecc14d5732fff79051682d15477b87d4e",
+    "crates/rufluent/themes/values.tsv": "4f623d0f221372a14b5d5ef9ee6784538d205b4741479e13ec3cdf5c651b4069",
+    "examples/themes/App.ruvue": "c9ec378031977bbc8269499f146e7855e73a78b8a612278b6bd16d04bf8fc03b",
+    "examples/themes/Sample.ruvue": "a7b258a924c1bf8232f45eaea1ac88674a9dab11fe998498528176d0202c66ea",
+    "tools/preview.py": "77d19d5823b1c66f26911b0f5eb45f061332560c4773998e5d6f829a4b676243",
+    "tools/reference/package-lock.json": "a3e002df9d629a3cf0c1761b0410df6fec4904d21507d502060c96c027c85a1c",
+    "tools/reference/themes.cjs": "44a98ea36c935bd7379a5bdb4e393709f10a98a23210e2f18fbbf4ba7c31ca78",
+    "tools/reference/themes.jsx": "50258c003fd540169d55d461a5b79053f9afb483cf02f61fd469a52effd0d370",
+    "tools/themes.py": "e61d00603ade08799bbda75e3b17600c5bcd1a8b10f9c2f6794cfb3c5699e623"
+  },
+  "cases": {
+    "light1": {
+      "Web": {
+        "peakContrast": [
+          5.384,
+          5.384
+        ],
+        "maxError": 0.0,
+        "samples": {
+          "canvas": [
+            [
+              255,
+              255,
+              255
+            ],
+            [
+              255,
+              255,
+              255
+            ]
+          ],
+          "fill": [
+            [
+              15,
+              108,
+              189
+            ],
+            [
+              15,
+              108,
+              189
+            ]
+          ],
+          "bottom": [
+            [
+              15,
+              108,
+              189
+            ],
+            [
+              15,
+              108,
+              189
+            ]
+          ]
+        },
+        "changedPixels": 230
+      },
+      "Web name": {
+        "peakContrast": [
+          15.523,
+          15.523
+        ],
+        "maxError": 0.0,
+        "samples": {
+          "canvas": [
+            [
+              255,
+              255,
+              255
+            ],
+            [
+              255,
+              255,
+              255
+            ]
+          ],
+          "fill": [
+            [
+              255,
+              255,
+              255
+            ],
+            [
+              255,
+              255,
+              255
+            ]
+          ],
+          "bottom": [
+            [
+              97,
+              97,
+              97
+            ],
+            [
+              97,
+              97,
+              97
+            ]
+          ]
+        },
+        "changedPixels": 209
+      },
+      "Teams": {
+        "peakContrast": [
+          5.376,
+          5.376
+        ],
+        "maxError": 0.0,
+        "samples": {
+          "canvas": [
+            [
+              255,
+              255,
+              255
+            ],
+            [
+              255,
+              255,
+              255
+            ]
+          ],
+          "fill": [
+            [
+              91,
+              95,
+              199
+            ],
+            [
+              91,
+              95,
+              199
+            ]
+          ],
+          "bottom": [
+            [
+              91,
+              95,
+              199
+            ],
+            [
+              91,
+              95,
+              199
+            ]
+          ]
+        },
+        "changedPixels": 257
+      },
+      "Teams name": {
+        "peakContrast": [
+          15.523,
+          15.523
+        ],
+        "maxError": 0.0,
+        "samples": {
+          "canvas": [
+            [
+              255,
+              255,
+              255
+            ],
+            [
+              255,
+              255,
+              255
+            ]
+          ],
+          "fill": [
+            [
+              255,
+              255,
+              255
+            ],
+            [
+              255,
+              255,
+              255
+            ]
+          ],
+          "bottom": [
+            [
+              97,
+              97,
+              97
+            ],
+            [
+              97,
+              97,
+              97
+            ]
+          ]
+        },
+        "changedPixels": 209
+      },
+      "Teams v2.1": {
+        "peakContrast": [
+          5.377,
+          5.377
+        ],
+        "maxError": 0.0,
+        "samples": {
+          "canvas": [
+            [
+              255,
+              255,
+              255
+            ],
+            [
+              255,
+              255,
+              255
+            ]
+          ],
+          "fill": [
+            [
+              101,
+              76,
+              245
+            ],
+            [
+              101,
+              76,
+              245
+            ]
+          ],
+          "bottom": [
+            [
+              101,
+              76,
+              245
+            ],
+            [
+              101,
+              76,
+              245
+            ]
+          ]
+        },
+        "changedPixels": 374
+      },
+      "Teams v2.1 name": {
+        "peakContrast": [
+          15.523,
+          15.523
+        ],
+        "maxError": 0.0,
+        "samples": {
+          "canvas": [
+            [
+              255,
+              255,
+              255
+            ],
+            [
+              255,
+              255,
+              255
+            ]
+          ],
+          "fill": [
+            [
+              255,
+              255,
+              255
+            ],
+            [
+              255,
+              255,
+              255
+            ]
+          ],
+          "bottom": [
+            [
+              97,
+              97,
+              97
+            ],
+            [
+              97,
+              97,
+              97
+            ]
+          ]
+        },
+        "changedPixels": 209
+      },
+      "High contrast": {
+        "peakContrast": [
+          21.0,
+          21.0
+        ],
+        "maxError": 0.859375,
+        "samples": {
+          "canvas": [
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0
+            ]
+          ],
+          "fill": [
+            [
+              255,
+              255,
+              255
+            ],
+            [
+              255,
+              255,
+              255
+            ]
+          ],
+          "bottom": [
+            [
+              255,
+              255,
+              255
+            ],
+            [
+              255,
+              255,
+              255
+            ]
+          ]
+        },
+        "changedPixels": 570
+      },
+      "High contrast name": {
+        "peakContrast": [
+          21.0,
+          21.0
+        ],
+        "maxError": 0.0,
+        "samples": {
+          "canvas": [
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0
+            ]
+          ],
+          "fill": [
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0
+            ]
+          ],
+          "bottom": [
+            [
+              255,
+              255,
+              255
+            ],
+            [
+              255,
+              255,
+              255
+            ]
+          ]
+        },
+        "changedPixels": 183
+      }
+    },
+    "light2": {
+      "Web": {
+        "peakContrast": [
+          5.384,
+          5.384
+        ],
+        "maxError": 0.0,
+        "samples": {
+          "canvas": [
+            [
+              255,
+              255,
+              255
+            ],
+            [
+              255,
+              255,
+              255
+            ]
+          ],
+          "fill": [
+            [
+              15,
+              108,
+              189
+            ],
+            [
+              15,
+              108,
+              189
+            ]
+          ],
+          "bottom": [
+            [
+              15,
+              108,
+              189
+            ],
+            [
+              15,
+              108,
+              189
+            ]
+          ]
+        },
+        "changedPixels": 458
+      },
+      "Web name": {
+        "peakContrast": [
+          15.523,
+          15.523
+        ],
+        "maxError": 0.0,
+        "samples": {
+          "canvas": [
+            [
+              255,
+              255,
+              255
+            ],
+            [
+              255,
+              255,
+              255
+            ]
+          ],
+          "fill": [
+            [
+              255,
+              255,
+              255
+            ],
+            [
+              255,
+              255,
+              255
+            ]
+          ],
+          "bottom": [
+            [
+              97,
+              97,
+              97
+            ],
+            [
+              97,
+              97,
+              97
+            ]
+          ]
+        },
+        "changedPixels": 610
+      },
+      "Teams": {
+        "peakContrast": [
+          5.376,
+          5.376
+        ],
+        "maxError": 0.0,
+        "samples": {
+          "canvas": [
+            [
+              255,
+              255,
+              255
+            ],
+            [
+              255,
+              255,
+              255
+            ]
+          ],
+          "fill": [
+            [
+              91,
+              95,
+              199
+            ],
+            [
+              91,
+              95,
+              199
+            ]
+          ],
+          "bottom": [
+            [
+              91,
+              95,
+              199
+            ],
+            [
+              91,
+              95,
+              199
+            ]
+          ]
+        },
+        "changedPixels": 550
+      },
+      "Teams name": {
+        "peakContrast": [
+          15.523,
+          15.523
+        ],
+        "maxError": 0.0,
+        "samples": {
+          "canvas": [
+            [
+              255,
+              255,
+              255
+            ],
+            [
+              255,
+              255,
+              255
+            ]
+          ],
+          "fill": [
+            [
+              255,
+              255,
+              255
+            ],
+            [
+              255,
+              255,
+              255
+            ]
+          ],
+          "bottom": [
+            [
+              97,
+              97,
+              97
+            ],
+            [
+              97,
+              97,
+              97
+            ]
+          ]
+        },
+        "changedPixels": 610
+      },
+      "Teams v2.1": {
+        "peakContrast": [
+          5.377,
+          5.377
+        ],
+        "maxError": 0.0,
+        "samples": {
+          "canvas": [
+            [
+              255,
+              255,
+              255
+            ],
+            [
+              255,
+              255,
+              255
+            ]
+          ],
+          "fill": [
+            [
+              101,
+              76,
+              245
+            ],
+            [
+              101,
+              76,
+              245
+            ]
+          ],
+          "bottom": [
+            [
+              101,
+              76,
+              245
+            ],
+            [
+              101,
+              76,
+              245
+            ]
+          ]
+        },
+        "changedPixels": 828
+      },
+      "Teams v2.1 name": {
+        "peakContrast": [
+          15.523,
+          15.523
+        ],
+        "maxError": 0.0,
+        "samples": {
+          "canvas": [
+            [
+              255,
+              255,
+              255
+            ],
+            [
+              255,
+              255,
+              255
+            ]
+          ],
+          "fill": [
+            [
+              255,
+              255,
+              255
+            ],
+            [
+              255,
+              255,
+              255
+            ]
+          ],
+          "bottom": [
+            [
+              97,
+              97,
+              97
+            ],
+            [
+              97,
+              97,
+              97
+            ]
+          ]
+        },
+        "changedPixels": 610
+      },
+      "High contrast": {
+        "peakContrast": [
+          21.0,
+          21.0
+        ],
+        "maxError": 0.859375,
+        "samples": {
+          "canvas": [
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0
+            ]
+          ],
+          "fill": [
+            [
+              255,
+              255,
+              255
+            ],
+            [
+              255,
+              255,
+              255
+            ]
+          ],
+          "bottom": [
+            [
+              255,
+              255,
+              255
+            ],
+            [
+              255,
+              255,
+              255
+            ]
+          ]
+        },
+        "changedPixels": 1425
+      },
+      "High contrast name": {
+        "peakContrast": [
+          21.0,
+          21.0
+        ],
+        "maxError": 0.0,
+        "samples": {
+          "canvas": [
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0
+            ]
+          ],
+          "fill": [
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0
+            ]
+          ],
+          "bottom": [
+            [
+              255,
+              255,
+              255
+            ],
+            [
+              255,
+              255,
+              255
+            ]
+          ]
+        },
+        "changedPixels": 568
+      }
+    },
+    "dark1": {
+      "Web": {
+        "peakContrast": [
+          6.659,
+          6.659
+        ],
+        "maxError": 0.0,
+        "samples": {
+          "canvas": [
+            [
+              41,
+              41,
+              41
+            ],
+            [
+              41,
+              41,
+              41
+            ]
+          ],
+          "fill": [
+            [
+              17,
+              94,
+              163
+            ],
+            [
+              17,
+              94,
+              163
+            ]
+          ],
+          "bottom": [
+            [
+              17,
+              94,
+              163
+            ],
+            [
+              17,
+              94,
+              163
+            ]
+          ]
+        },
+        "changedPixels": 230
+      },
+      "Web name": {
+        "peakContrast": [
+          14.548,
+          14.548
+        ],
+        "maxError": 0.0,
+        "samples": {
+          "canvas": [
+            [
+              41,
+              41,
+              41
+            ],
+            [
+              41,
+              41,
+              41
+            ]
+          ],
+          "fill": [
+            [
+              41,
+              41,
+              41
+            ],
+            [
+              41,
+              41,
+              41
+            ]
+          ],
+          "bottom": [
+            [
+              173,
+              173,
+              173
+            ],
+            [
+              173,
+              173,
+              173
+            ]
+          ]
+        },
+        "changedPixels": 209
+      },
+      "Teams": {
+        "peakContrast": [
+          6.599,
+          6.599
+        ],
+        "maxError": 0.0,
+        "samples": {
+          "canvas": [
+            [
+              41,
+              41,
+              41
+            ],
+            [
+              41,
+              41,
+              41
+            ]
+          ],
+          "fill": [
+            [
+              79,
+              82,
+              178
+            ],
+            [
+              79,
+              82,
+              178
+            ]
+          ],
+          "bottom": [
+            [
+              79,
+              82,
+              178
+            ],
+            [
+              79,
+              82,
+              178
+            ]
+          ]
+        },
+        "changedPixels": 257
+      },
+      "Teams name": {
+        "peakContrast": [
+          14.548,
+          14.548
+        ],
+        "maxError": 0.0,
+        "samples": {
+          "canvas": [
+            [
+              41,
+              41,
+              41
+            ],
+            [
+              41,
+              41,
+              41
+            ]
+          ],
+          "fill": [
+            [
+              41,
+              41,
+              41
+            ],
+            [
+              41,
+              41,
+              41
+            ]
+          ],
+          "bottom": [
+            [
+              173,
+              173,
+              173
+            ],
+            [
+              173,
+              173,
+              173
+            ]
+          ]
+        },
+        "changedPixels": 209
+      },
+      "Teams v2.1": {
+        "peakContrast": [
+          6.581,
+          6.581
+        ],
+        "maxError": 0.0,
+        "samples": {
+          "canvas": [
+            [
+              41,
+              41,
+              41
+            ],
+            [
+              41,
+              41,
+              41
+            ]
+          ],
+          "fill": [
+            [
+              90,
+              64,
+              219
+            ],
+            [
+              90,
+              64,
+              219
+            ]
+          ],
+          "bottom": [
+            [
+              90,
+              64,
+              219
+            ],
+            [
+              90,
+              64,
+              219
+            ]
+          ]
+        },
+        "changedPixels": 375
+      },
+      "Teams v2.1 name": {
+        "peakContrast": [
+          14.548,
+          14.548
+        ],
+        "maxError": 0.0,
+        "samples": {
+          "canvas": [
+            [
+              41,
+              41,
+              41
+            ],
+            [
+              41,
+              41,
+              41
+            ]
+          ],
+          "fill": [
+            [
+              41,
+              41,
+              41
+            ],
+            [
+              41,
+              41,
+              41
+            ]
+          ],
+          "bottom": [
+            [
+              173,
+              173,
+              173
+            ],
+            [
+              173,
+              173,
+              173
+            ]
+          ]
+        },
+        "changedPixels": 209
+      },
+      "High contrast": {
+        "peakContrast": [
+          21.0,
+          21.0
+        ],
+        "maxError": 0.859375,
+        "samples": {
+          "canvas": [
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0
+            ]
+          ],
+          "fill": [
+            [
+              255,
+              255,
+              255
+            ],
+            [
+              255,
+              255,
+              255
+            ]
+          ],
+          "bottom": [
+            [
+              255,
+              255,
+              255
+            ],
+            [
+              255,
+              255,
+              255
+            ]
+          ]
+        },
+        "changedPixels": 570
+      },
+      "High contrast name": {
+        "peakContrast": [
+          21.0,
+          21.0
+        ],
+        "maxError": 0.0,
+        "samples": {
+          "canvas": [
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0
+            ]
+          ],
+          "fill": [
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0
+            ]
+          ],
+          "bottom": [
+            [
+              255,
+              255,
+              255
+            ],
+            [
+              255,
+              255,
+              255
+            ]
+          ]
+        },
+        "changedPixels": 183
+      }
+    },
+    "dark2": {
+      "Web": {
+        "peakContrast": [
+          6.659,
+          6.659
+        ],
+        "maxError": 0.0,
+        "samples": {
+          "canvas": [
+            [
+              41,
+              41,
+              41
+            ],
+            [
+              41,
+              41,
+              41
+            ]
+          ],
+          "fill": [
+            [
+              17,
+              94,
+              163
+            ],
+            [
+              17,
+              94,
+              163
+            ]
+          ],
+          "bottom": [
+            [
+              17,
+              94,
+              163
+            ],
+            [
+              17,
+              94,
+              163
+            ]
+          ]
+        },
+        "changedPixels": 458
+      },
+      "Web name": {
+        "peakContrast": [
+          14.548,
+          14.548
+        ],
+        "maxError": 0.0,
+        "samples": {
+          "canvas": [
+            [
+              41,
+              41,
+              41
+            ],
+            [
+              41,
+              41,
+              41
+            ]
+          ],
+          "fill": [
+            [
+              41,
+              41,
+              41
+            ],
+            [
+              41,
+              41,
+              41
+            ]
+          ],
+          "bottom": [
+            [
+              173,
+              173,
+              173
+            ],
+            [
+              173,
+              173,
+              173
+            ]
+          ]
+        },
+        "changedPixels": 618
+      },
+      "Teams": {
+        "peakContrast": [
+          6.599,
+          6.599
+        ],
+        "maxError": 0.0,
+        "samples": {
+          "canvas": [
+            [
+              41,
+              41,
+              41
+            ],
+            [
+              41,
+              41,
+              41
+            ]
+          ],
+          "fill": [
+            [
+              79,
+              82,
+              178
+            ],
+            [
+              79,
+              82,
+              178
+            ]
+          ],
+          "bottom": [
+            [
+              79,
+              82,
+              178
+            ],
+            [
+              79,
+              82,
+              178
+            ]
+          ]
+        },
+        "changedPixels": 550
+      },
+      "Teams name": {
+        "peakContrast": [
+          14.548,
+          14.548
+        ],
+        "maxError": 0.0,
+        "samples": {
+          "canvas": [
+            [
+              41,
+              41,
+              41
+            ],
+            [
+              41,
+              41,
+              41
+            ]
+          ],
+          "fill": [
+            [
+              41,
+              41,
+              41
+            ],
+            [
+              41,
+              41,
+              41
+            ]
+          ],
+          "bottom": [
+            [
+              173,
+              173,
+              173
+            ],
+            [
+              173,
+              173,
+              173
+            ]
+          ]
+        },
+        "changedPixels": 618
+      },
+      "Teams v2.1": {
+        "peakContrast": [
+          6.581,
+          6.581
+        ],
+        "maxError": 0.0,
+        "samples": {
+          "canvas": [
+            [
+              41,
+              41,
+              41
+            ],
+            [
+              41,
+              41,
+              41
+            ]
+          ],
+          "fill": [
+            [
+              90,
+              64,
+              219
+            ],
+            [
+              90,
+              64,
+              219
+            ]
+          ],
+          "bottom": [
+            [
+              90,
+              64,
+              219
+            ],
+            [
+              90,
+              64,
+              219
+            ]
+          ]
+        },
+        "changedPixels": 831
+      },
+      "Teams v2.1 name": {
+        "peakContrast": [
+          14.548,
+          14.548
+        ],
+        "maxError": 0.0,
+        "samples": {
+          "canvas": [
+            [
+              41,
+              41,
+              41
+            ],
+            [
+              41,
+              41,
+              41
+            ]
+          ],
+          "fill": [
+            [
+              41,
+              41,
+              41
+            ],
+            [
+              41,
+              41,
+              41
+            ]
+          ],
+          "bottom": [
+            [
+              173,
+              173,
+              173
+            ],
+            [
+              173,
+              173,
+              173
+            ]
+          ]
+        },
+        "changedPixels": 618
+      },
+      "High contrast": {
+        "peakContrast": [
+          21.0,
+          21.0
+        ],
+        "maxError": 0.859375,
+        "samples": {
+          "canvas": [
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0
+            ]
+          ],
+          "fill": [
+            [
+              255,
+              255,
+              255
+            ],
+            [
+              255,
+              255,
+              255
+            ]
+          ],
+          "bottom": [
+            [
+              255,
+              255,
+              255
+            ],
+            [
+              255,
+              255,
+              255
+            ]
+          ]
+        },
+        "changedPixels": 1425
+      },
+      "High contrast name": {
+        "peakContrast": [
+          21.0,
+          21.0
+        ],
+        "maxError": 0.0,
+        "samples": {
+          "canvas": [
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0
+            ]
+          ],
+          "fill": [
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0
+            ]
+          ],
+          "bottom": [
+            [
+              255,
+              255,
+              255
+            ],
+            [
+              255,
+              255,
+              255
+            ]
+          ]
+        },
+        "changedPixels": 568
+      }
+    }
+  }
+}

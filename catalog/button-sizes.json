@@ -1,0 +1,207 @@
+{
+  "reference": "edf2107ca63d7427c556b5cfafa849238e970e01c5cd2191345290dcada7d142",
+  "results": {
+    "light-1-smallPlain-button": {
+      "expected": [
+        64,
+        24
+      ],
+      "actual": [
+        64.0,
+        24.0
+      ],
+      "maxError": 0.0,
+      "changedPixels": 144
+    },
+    "light-1-mediumPlain-button": {
+      "expected": [
+        96,
+        32
+      ],
+      "actual": [
+        96.0,
+        32.0
+      ],
+      "maxError": 0.0,
+      "changedPixels": 194
+    },
+    "light-1-largePlain-button": {
+      "expected": [
+        96,
+        40
+      ],
+      "actual": [
+        96.0,
+        40.0
+      ],
+      "maxError": 0.0,
+      "changedPixels": 221
+    },
+    "light-1-constrained-button": {
+      "expected": [
+        148,
+        72
+      ],
+      "actual": [
+        148.0,
+        72.0
+      ],
+      "maxError": 0.0,
+      "changedPixels": 1401
+    },
+    "light-2-smallPlain-button": {
+      "expected": [
+        64,
+        24
+      ],
+      "actual": [
+        64.0,
+        24.0
+      ],
+      "maxError": 0.0,
+      "changedPixels": 443
+    },
+    "light-2-mediumPlain-button": {
+      "expected": [
+        96,
+        32
+      ],
+      "actual": [
+        96.0,
+        32.0
+      ],
+      "maxError": 0.0,
+      "changedPixels": 397
+    },
+    "light-2-largePlain-button": {
+      "expected": [
+        96,
+        40
+      ],
+      "actual": [
+        96.0,
+        40.0
+      ],
+      "maxError": 0.0,
+      "changedPixels": 443
+    },
+    "light-2-constrained-button": {
+      "expected": [
+        148,
+        72
+      ],
+      "actual": [
+        148.0,
+        72.0
+      ],
+      "maxError": 0.0,
+      "changedPixels": 2886
+    },
+    "dark-1-smallPlain-button": {
+      "expected": [
+        64,
+        24
+      ],
+      "actual": [
+        64.0,
+        24.0
+      ],
+      "maxError": 0.0,
+      "changedPixels": 148
+    },
+    "dark-1-mediumPlain-button": {
+      "expected": [
+        96,
+        32
+      ],
+      "actual": [
+        96.0,
+        32.0
+      ],
+      "maxError": 0.0,
+      "changedPixels": 197
+    },
+    "dark-1-largePlain-button": {
+      "expected": [
+        96,
+        40
+      ],
+      "actual": [
+        96.0,
+        40.0
+      ],
+      "maxError": 0.0,
+      "changedPixels": 229
+    },
+    "dark-1-constrained-button": {
+      "expected": [
+        148,
+        72
+      ],
+      "actual": [
+        148.0,
+        72.0
+      ],
+      "maxError": 0.0,
+      "changedPixels": 1417
+    },
+    "dark-2-smallPlain-button": {
+      "expected": [
+        64,
+        24
+      ],
+      "actual": [
+        64.0,
+        24.0
+      ],
+      "maxError": 0.0,
+      "changedPixels": 442
+    },
+    "dark-2-mediumPlain-button": {
+      "expected": [
+        96,
+        32
+      ],
+      "actual": [
+        96.0,
+        32.0
+      ],
+      "maxError": 0.0,
+      "changedPixels": 396
+    },
+    "dark-2-largePlain-button": {
+      "expected": [
+        96,
+        40
+      ],
+      "actual": [
+        96.0,
+        40.0
+      ],
+      "maxError": 0.0,
+      "changedPixels": 447
+    },
+    "dark-2-constrained-button": {
+      "expected": [
+        148,
+        72
+      ],
+      "actual": [
+        148.0,
+        72.0
+      ],
+      "maxError": 0.0,
+      "changedPixels": 2907
+    }
+  },
+  "sources": {
+    "examples/sizes/App.ruvue": "9dfbc64db20af5e53fa5707421d730f983182c55fdfec9a9d76b85d398c1546e",
+    "tools/preview.py": "77d19d5823b1c66f26911b0f5eb45f061332560c4773998e5d6f829a4b676243",
+    "crates/rufluent/icons/ChevronDown.ruvue": "e489a87e57521a5b1bee71c52071b368b27afd571e09f110974f9a7cf72d9202",
+    "crates/rufluent/components/Button.ruvue": "ff75ab57140535c14de947781f0b04c62da8b95303c06ca4a6ce94cb8ce08527",
+    "crates/rufluent/components/FieldSurface.ruvue": "777a67d627dfb0fa4e96da77c597162730f625aba445b43e0be06e73212b8b07",
+    "crates/rufluent/components/Input.ruvue": "2ec8b5b975c9e64ac11b4ee2ec4fc6b6619f1fc8af6fd02378cafac5891161a9",
+    "crates/rufluent/components/Select.ruvue": "95fd51b2f019ee69f78e3cda8381c98cc858e514c052038302fac8b892e779a6",
+    "crates/rufluent/components/Theme.ruvue": "9722f7d9752969c9ee2a418fa242b703df13e8fd1b1ecc86a7dc30f2956e384b"
+  }
+}

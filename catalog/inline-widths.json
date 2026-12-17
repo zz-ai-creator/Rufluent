@@ -1,0 +1,378 @@
+{
+  "browser": "159.0.8154.59",
+  "cases": {
+    "1": [
+      {
+        "text": "One 1",
+        "x": 0,
+        "width": 37.1875,
+        "quickjs": {
+          "layout": {
+            "height": 20.0,
+            "width": 37.1875,
+            "x": 0.0,
+            "y": 0.0
+          },
+          "paint": {
+            "height": 20.0,
+            "width": 37.0,
+            "x": 0.0,
+            "y": 0.0
+          },
+          "delta": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "v8": {
+          "layout": {
+            "height": 20.0,
+            "width": 37.1875,
+            "x": 0.0,
+            "y": 0.0
+          },
+          "paint": {
+            "height": 20.0,
+            "width": 37.0,
+            "x": 0.0,
+            "y": 0.0
+          },
+          "delta": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        }
+      },
+      {
+        "text": "Two 1",
+        "x": 37.1875,
+        "width": 36.265625,
+        "quickjs": {
+          "layout": {
+            "height": 20.0,
+            "width": 36.265625,
+            "x": 37.1875,
+            "y": 0.0
+          },
+          "paint": {
+            "height": 20.0,
+            "width": 36.0,
+            "x": 37.0,
+            "y": 0.0
+          },
+          "delta": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "v8": {
+          "layout": {
+            "height": 20.0,
+            "width": 36.265625,
+            "x": 37.1875,
+            "y": 0.0
+          },
+          "paint": {
+            "height": 20.0,
+            "width": 36.0,
+            "x": 37.0,
+            "y": 0.0
+          },
+          "delta": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        }
+      },
+      {
+        "text": "Off 1",
+        "x": 73.453125,
+        "width": 30.703125,
+        "quickjs": {
+          "layout": {
+            "height": 20.0,
+            "width": 30.703125,
+            "x": 73.453125,
+            "y": 0.0
+          },
+          "paint": {
+            "height": 20.0,
+            "width": 31.0,
+            "x": 73.0,
+            "y": 0.0
+          },
+          "delta": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "v8": {
+          "layout": {
+            "height": 20.0,
+            "width": 30.703125,
+            "x": 73.453125,
+            "y": 0.0
+          },
+          "paint": {
+            "height": 20.0,
+            "width": 31.0,
+            "x": 73.0,
+            "y": 0.0
+          },
+          "delta": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        }
+      },
+      {
+        "text": "End 1",
+        "x": 104.15625,
+        "width": 34.640625,
+        "quickjs": {
+          "layout": {
+            "height": 20.0,
+            "width": 34.640625,
+            "x": 104.15625,
+            "y": 0.0
+          },
+          "paint": {
+            "height": 20.0,
+            "width": 35.0,
+            "x": 104.0,
+            "y": 0.0
+          },
+          "delta": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "v8": {
+          "layout": {
+            "height": 20.0,
+            "width": 34.640625,
+            "x": 104.15625,
+            "y": 0.0
+          },
+          "paint": {
+            "height": 20.0,
+            "width": 35.0,
+            "x": 104.0,
+            "y": 0.0
+          },
+          "delta": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        }
+      }
+    ],
+    "2": [
+      {
+        "text": "One 1",
+        "x": 0,
+        "width": 37.1875,
+        "quickjs": {
+          "layout": {
+            "height": 20.0,
+            "width": 37.1875,
+            "x": 0.0,
+            "y": 0.0
+          },
+          "paint": {
+            "height": 20.0,
+            "width": 37.0,
+            "x": 0.0,
+            "y": 0.0
+          },
+          "delta": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "v8": {
+          "layout": {
+            "height": 20.0,
+            "width": 37.1875,
+            "x": 0.0,
+            "y": 0.0
+          },
+          "paint": {
+            "height": 20.0,
+            "width": 37.0,
+            "x": 0.0,
+            "y": 0.0
+          },
+          "delta": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        }
+      },
+      {
+        "text": "Two 1",
+        "x": 37.1875,
+        "width": 36.265625,
+        "quickjs": {
+          "layout": {
+            "height": 20.0,
+            "width": 36.265625,
+            "x": 37.1875,
+            "y": 0.0
+          },
+          "paint": {
+            "height": 20.0,
+            "width": 36.0,
+            "x": 37.0,
+            "y": 0.0
+          },
+          "delta": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "v8": {
+          "layout": {
+            "height": 20.0,
+            "width": 36.265625,
+            "x": 37.1875,
+            "y": 0.0
+          },
+          "paint": {
+            "height": 20.0,
+            "width": 36.0,
+            "x": 37.0,
+            "y": 0.0
+          },
+          "delta": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        }
+      },
+      {
+        "text": "Off 1",
+        "x": 73.453125,
+        "width": 30.703125,
+        "quickjs": {
+          "layout": {
+            "height": 20.0,
+            "width": 30.703125,
+            "x": 73.453125,
+            "y": 0.0
+          },
+          "paint": {
+            "height": 20.0,
+            "width": 31.0,
+            "x": 73.0,
+            "y": 0.0
+          },
+          "delta": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "v8": {
+          "layout": {
+            "height": 20.0,
+            "width": 30.703125,
+            "x": 73.453125,
+            "y": 0.0
+          },
+          "paint": {
+            "height": 20.0,
+            "width": 31.0,
+            "x": 73.0,
+            "y": 0.0
+          },
+          "delta": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        }
+      },
+      {
+        "text": "End 1",
+        "x": 104.15625,
+        "width": 34.640625,
+        "quickjs": {
+          "layout": {
+            "height": 20.0,
+            "width": 34.640625,
+            "x": 104.15625,
+            "y": 0.0
+          },
+          "paint": {
+            "height": 20.0,
+            "width": 35.0,
+            "x": 104.0,
+            "y": 0.0
+          },
+          "delta": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "v8": {
+          "layout": {
+            "height": 20.0,
+            "width": 34.640625,
+            "x": 104.15625,
+            "y": 0.0
+          },
+          "paint": {
+            "height": 20.0,
+            "width": 35.0,
+            "x": 104.0,
+            "y": 0.0
+          },
+          "delta": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        }
+      }
+    ]
+  },
+  "frames": {
+    "1": [
+      "eb10b3370d031e94d5c8ad1e7d44e2bad94559532b5d00eeecfe305c006445b2",
+      "eb10b3370d031e94d5c8ad1e7d44e2bad94559532b5d00eeecfe305c006445b2",
+      "eb10b3370d031e94d5c8ad1e7d44e2bad94559532b5d00eeecfe305c006445b2",
+      "eb10b3370d031e94d5c8ad1e7d44e2bad94559532b5d00eeecfe305c006445b2",
+      "eb10b3370d031e94d5c8ad1e7d44e2bad94559532b5d00eeecfe305c006445b2"
+    ],
+    "2": [
+      "a6d9b33f34ac6b3a0e2f2ea7f5cefb353f3d22abeca4e85f7a593d64b4411b2c",
+      "a6d9b33f34ac6b3a0e2f2ea7f5cefb353f3d22abeca4e85f7a593d64b4411b2c",
+      "a6d9b33f34ac6b3a0e2f2ea7f5cefb353f3d22abeca4e85f7a593d64b4411b2c",
+      "a6d9b33f34ac6b3a0e2f2ea7f5cefb353f3d22abeca4e85f7a593d64b4411b2c",
+      "a6d9b33f34ac6b3a0e2f2ea7f5cefb353f3d22abeca4e85f7a593d64b4411b2c"
+    ]
+  },
+  "cliSha256": "56a9587153ebe29fa693fa7af051a32db257f9b0222b31b1f25fc492b4ee3262",
+  "sources": {
+    "examples/probes/InlineWidths.ruvue": "1b50966f8e03f293d1d1a84ff5e118cb7d03ea1c7cbeb1b10f0889d60ded6ee6",
+    "tools/reference/inline-widths.cjs": "a2e98f065073407219cfb3f62ca861e84f839f41ee2b1b073b98c00e8cd83234",
+    "tools/reference/stable.cjs": "c8ad7ca241ac44693449bdefa43a9a9eed466e94f1b415799598702ef31a607c",
+    "tools/inline_widths.py": "52601b5d4344e4ee06b262fed19f66a07b2606f4b546d9c948fe8d1a31a967be",
+    "tools/preview.py": "77d19d5823b1c66f26911b0f5eb45f061332560c4773998e5d6f829a4b676243"
+  },
+  "issues": []
+}

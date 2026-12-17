@@ -1,0 +1,19 @@
+<script setup lang="ts">
+import Entry from './Entry.ruvue'
+const name = ref("Alex")
+const count = ref(0)
+const log = ref("Ready")
+function edited(next: string) {
+    count.value++
+    log.value = "Edit " + count.value + " / " + next + " / " + name.value
+}
+</script>
+<template>
+  <Window width="300px" height="120px" class="page">
+    <Entry v-model="name" @update:modelValue="edited"/>
+    <Text :text="log"/>
+  </Window>
+</template>
+<style scoped>
+.page { padding: 16px; flex-direction: column; gap: 12px; }
+</style>

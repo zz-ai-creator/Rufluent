@@ -1,0 +1,39 @@
+<script setup>
+import Tab from '../../crates/rufluent/components/navigation/Tab.ruvue'
+import TabList from '../../crates/rufluent/components/navigation/TabList.ruvue'
+const medium = ref("home")
+const small = ref("home")
+const large = ref("home")
+const column = ref("home")
+</script>
+<template>
+  <div class="stack">
+    <TabList size="medium" ariaLabel="medium" v-model="medium">
+      <Tab label="Home" ariaLabel="Home 0" value="home"/>
+      <Tab label="Files" ariaLabel="Files 0" value="files"/>
+      <Tab label="Locked" ariaLabel="Locked 0" value="locked" disabled/>
+      <Tab label="Help" ariaLabel="Help 0" value="help"/>
+    </TabList>
+    <TabList size="small" ariaLabel="small" v-model="small">
+      <Tab label="Home" ariaLabel="Home 1" value="home"/>
+      <Tab label="Files" ariaLabel="Files 1" value="files"/>
+      <Tab label="Locked" ariaLabel="Locked 1" value="locked" disabled/>
+      <Tab label="Help" ariaLabel="Help 1" value="help"/>
+    </TabList>
+    <TabList size="large" ariaLabel="large" v-model="large">
+      <Tab label="Home" ariaLabel="Home 2" value="home"/>
+      <Tab label="Files" ariaLabel="Files 2" value="files"/>
+      <Tab label="Locked" ariaLabel="Locked 2" value="locked" disabled/>
+      <Tab label="Help" ariaLabel="Help 2" value="help"/>
+    </TabList>
+    <TabList vertical ariaLabel="vertical" v-model="column">
+      <Tab label="Home" ariaLabel="Home 3" value="home"/>
+      <Tab label="Files" ariaLabel="Files 3" value="files"/>
+      <Tab label="Locked" ariaLabel="Locked 3" value="locked" disabled/>
+      <Tab label="Help" ariaLabel="Help 3" value="help"/>
+    </TabList>
+  </div>
+</template>
+<style scoped>
+.stack { padding: 16px; gap: 16px; flex-direction: column; align-items: flex-start; }
+</style>

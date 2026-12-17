@@ -1,0 +1,274 @@
+{
+  "browser": "159.0.8154.59",
+  "cases": {
+    "1": [
+      {
+        "text": "After",
+        "x": 47.953125,
+        "y": 22,
+        "width": 32.09375,
+        "height": 20,
+        "mode": "normal",
+        "layout": {
+          "height": 20.0,
+          "width": 32.09375,
+          "x": 47.953125,
+          "y": 22.0
+        },
+        "paint": {
+          "height": 20.0,
+          "width": 32.0,
+          "x": 48.0,
+          "y": 22.0
+        },
+        "ink": [
+          [
+            47,
+            11,
+            81,
+            21
+          ],
+          [
+            50,
+            11,
+            78,
+            21
+          ]
+        ]
+      },
+      {
+        "text": "After",
+        "x": 47.953125,
+        "y": 70,
+        "width": 32.09375,
+        "height": 20,
+        "mode": "nowrap",
+        "layout": {
+          "height": 20.0,
+          "width": 32.09375,
+          "x": 47.953125,
+          "y": 70.0
+        },
+        "paint": {
+          "height": 20.0,
+          "width": 32.0,
+          "x": 48.0,
+          "y": 70.0
+        },
+        "ink": [
+          [
+            47,
+            11,
+            81,
+            21
+          ],
+          [
+            48,
+            11,
+            80,
+            21
+          ]
+        ]
+      },
+      {
+        "text": "After",
+        "x": 47.953125,
+        "y": 118,
+        "width": 32.09375,
+        "height": 20,
+        "mode": "default",
+        "layout": {
+          "height": 20.0,
+          "width": 32.09375,
+          "x": 47.953125,
+          "y": 118.0
+        },
+        "paint": {
+          "height": 20.0,
+          "width": 32.0,
+          "x": 48.0,
+          "y": 118.0
+        },
+        "ink": [
+          [
+            47,
+            11,
+            81,
+            21
+          ],
+          [
+            48,
+            11,
+            80,
+            21
+          ]
+        ]
+      }
+    ],
+    "2": [
+      {
+        "text": "After",
+        "x": 47.953125,
+        "y": 22,
+        "width": 32.09375,
+        "height": 20,
+        "mode": "normal",
+        "layout": {
+          "height": 20.0,
+          "width": 32.09375,
+          "x": 47.953125,
+          "y": 22.0
+        },
+        "paint": {
+          "height": 20.0,
+          "width": 32.0,
+          "x": 48.0,
+          "y": 22.0
+        },
+        "ink": [
+          [
+            96,
+            21,
+            161,
+            42
+          ],
+          [
+            101,
+            21,
+            155,
+            42
+          ]
+        ]
+      },
+      {
+        "text": "After",
+        "x": 47.953125,
+        "y": 70,
+        "width": 32.09375,
+        "height": 20,
+        "mode": "nowrap",
+        "layout": {
+          "height": 20.0,
+          "width": 32.09375,
+          "x": 47.953125,
+          "y": 70.0
+        },
+        "paint": {
+          "height": 20.0,
+          "width": 32.0,
+          "x": 48.0,
+          "y": 70.0
+        },
+        "ink": [
+          [
+            96,
+            21,
+            161,
+            42
+          ],
+          [
+            96,
+            21,
+            160,
+            42
+          ]
+        ]
+      },
+      {
+        "text": "After",
+        "x": 47.953125,
+        "y": 118,
+        "width": 32.09375,
+        "height": 20,
+        "mode": "default",
+        "layout": {
+          "height": 20.0,
+          "width": 32.09375,
+          "x": 47.953125,
+          "y": 118.0
+        },
+        "paint": {
+          "height": 20.0,
+          "width": 32.0,
+          "x": 48.0,
+          "y": 118.0
+        },
+        "ink": [
+          [
+            96,
+            21,
+            161,
+            42
+          ],
+          [
+            96,
+            21,
+            160,
+            42
+          ]
+        ]
+      }
+    ]
+  },
+  "frames": {
+    "1": [
+      "e5b221158628d21e216ae3f7b37a8d62cf21ab3c0e481d54f052d4d4201d3fc7",
+      "e5b221158628d21e216ae3f7b37a8d62cf21ab3c0e481d54f052d4d4201d3fc7",
+      "e5b221158628d21e216ae3f7b37a8d62cf21ab3c0e481d54f052d4d4201d3fc7",
+      "e5b221158628d21e216ae3f7b37a8d62cf21ab3c0e481d54f052d4d4201d3fc7",
+      "e5b221158628d21e216ae3f7b37a8d62cf21ab3c0e481d54f052d4d4201d3fc7"
+    ],
+    "2": [
+      "fe4debec232b062f14a4cf1d08978c62ea95189e99671758726aabfef66f1e46",
+      "fe4debec232b062f14a4cf1d08978c62ea95189e99671758726aabfef66f1e46",
+      "fe4debec232b062f14a4cf1d08978c62ea95189e99671758726aabfef66f1e46",
+      "fe4debec232b062f14a4cf1d08978c62ea95189e99671758726aabfef66f1e46",
+      "fe4debec232b062f14a4cf1d08978c62ea95189e99671758726aabfef66f1e46"
+    ]
+  },
+  "cliSha256": "1a7bb737102234a964e13c697bd8527c5a269499a50fd8c8d3964e1720e26191",
+  "sources": {
+    "examples/probes/AfterText.ruvue": "d7593bb2cbdbf3b68e8ccf7597f08f743b865703f73058a233ad1d50ae8213d9",
+    "tools/after_text.py": "5888b240308b622b5af2954a409fa3561e2e6264c8dea61292102ab96155bdbd",
+    "tools/reference/after-text.cjs": "b71c5041813f99de72a56450e067de97a495b02e540bd8e7dd5bdfab26d0efd4",
+    "tools/reference/stable.cjs": "c8ad7ca241ac44693449bdefa43a9a9eed466e94f1b415799598702ef31a607c"
+  },
+  "issues": [
+    [
+      1,
+      "normal",
+      [
+        [
+          47,
+          11,
+          81,
+          21
+        ],
+        [
+          50,
+          11,
+          78,
+          21
+        ]
+      ]
+    ],
+    [
+      2,
+      "normal",
+      [
+        [
+          96,
+          21,
+          161,
+          42
+        ],
+        [
+          101,
+          21,
+          155,
+          42
+        ]
+      ]
+    ]
+  ]
+}

@@ -1,0 +1,3106 @@
+{
+  "version": "9.75.0",
+  "browser": "159.0.8154.59",
+  "platform": "win32",
+  "sources": {
+    "package-lock.json": "a3e002df9d629a3cf0c1761b0410df6fec4904d21507d502060c96c027c85a1c",
+    "variants.jsx": "3fbd98b77a3d21bd871f13c689500b5ec95b42412f69d9afc3acf51e335726f1",
+    "variants.cjs": "7bd1e8ec6180f00c65f19f8d8311ff96047b3c56e1880da1e16cf0e66b1b7b05"
+  },
+  "fixtures": {
+    "smallPlain": {
+      "size": "small"
+    },
+    "mediumPlain": {
+      "size": "medium"
+    },
+    "largePlain": {
+      "size": "large"
+    },
+    "small": {
+      "size": "small",
+      "icon": true
+    },
+    "large": {
+      "size": "large",
+      "appearance": "primary",
+      "icon": true
+    },
+    "constrained": {
+      "width": 180,
+      "label": "Save the current document and continue"
+    },
+    "cjk": {
+      "label": "保存 文書 저장",
+      "mode": "自动",
+      "language": "zh-CN"
+    },
+    "rtl": {
+      "label": "حفظ",
+      "mode": "تلقائي",
+      "language": "ar",
+      "dir": "rtl"
+    },
+    "invalid": {
+      "invalid": true,
+      "affixes": true,
+      "label": "42"
+    },
+    "placeholder": {
+      "empty": true
+    },
+    "readonly": {
+      "readOnly": true
+    }
+  },
+  "results": {
+    "light-1-smallPlain": {
+      "scale": 1,
+      "theme": "light",
+      "fixture": "smallPlain",
+      "geometry": [
+        {
+          "tag": "button",
+          "x": 16,
+          "y": 16,
+          "width": 64,
+          "height": 24,
+          "fontSize": "12px",
+          "fontWeight": "400",
+          "lineHeight": "16px",
+          "direction": "ltr",
+          "invalid": null,
+          "value": ""
+        },
+        {
+          "tag": "input",
+          "x": 16,
+          "y": 56,
+          "width": 328,
+          "height": 24,
+          "fontSize": "12px",
+          "fontWeight": "400",
+          "lineHeight": "16px",
+          "direction": "ltr",
+          "invalid": null,
+          "readOnly": false,
+          "placeholder": "Enter a name",
+          "value": "Save"
+        },
+        {
+          "tag": "select",
+          "x": 16,
+          "y": 96,
+          "width": 328,
+          "height": 24,
+          "fontSize": "12px",
+          "fontWeight": "400",
+          "lineHeight": "16px",
+          "direction": "ltr",
+          "invalid": null,
+          "value": "Auto"
+        }
+      ],
+      "trace": {
+        "events": [
+          "pressed",
+          "pressed",
+          [
+            "change",
+            "x"
+          ],
+          [
+            "change",
+            "Save"
+          ],
+          [
+            "change",
+            "Manual"
+          ]
+        ],
+        "focus": "SELECT",
+        "name": "Save",
+        "mode": "Manual"
+      },
+      "image": "ea9e782963b48398766d6ca9f4e678e47ccb37246112f013a71046a836c49a96"
+    },
+    "light-1-mediumPlain": {
+      "scale": 1,
+      "theme": "light",
+      "fixture": "mediumPlain",
+      "geometry": [
+        {
+          "tag": "button",
+          "x": 16,
+          "y": 16,
+          "width": 96,
+          "height": 32,
+          "fontSize": "14px",
+          "fontWeight": "600",
+          "lineHeight": "20px",
+          "direction": "ltr",
+          "invalid": null,
+          "value": ""
+        },
+        {
+          "tag": "input",
+          "x": 16,
+          "y": 64,
+          "width": 328,
+          "height": 32,
+          "fontSize": "14px",
+          "fontWeight": "400",
+          "lineHeight": "20px",
+          "direction": "ltr",
+          "invalid": null,
+          "readOnly": false,
+          "placeholder": "Enter a name",
+          "value": "Save"
+        },
+        {
+          "tag": "select",
+          "x": 16,
+          "y": 112,
+          "width": 328,
+          "height": 32,
+          "fontSize": "14px",
+          "fontWeight": "400",
+          "lineHeight": "20px",
+          "direction": "ltr",
+          "invalid": null,
+          "value": "Auto"
+        }
+      ],
+      "trace": {
+        "events": [
+          "pressed",
+          "pressed",
+          [
+            "change",
+            "x"
+          ],
+          [
+            "change",
+            "Save"
+          ],
+          [
+            "change",
+            "Manual"
+          ]
+        ],
+        "focus": "SELECT",
+        "name": "Save",
+        "mode": "Manual"
+      },
+      "image": "095138ffe9700ca44609bb246d943c61abfeba958e700fd4a9dcc416e2475e7a"
+    },
+    "light-1-largePlain": {
+      "scale": 1,
+      "theme": "light",
+      "fixture": "largePlain",
+      "geometry": [
+        {
+          "tag": "button",
+          "x": 16,
+          "y": 16,
+          "width": 96,
+          "height": 40,
+          "fontSize": "16px",
+          "fontWeight": "600",
+          "lineHeight": "22px",
+          "direction": "ltr",
+          "invalid": null,
+          "value": ""
+        },
+        {
+          "tag": "input",
+          "x": 16,
+          "y": 72,
+          "width": 328,
+          "height": 40,
+          "fontSize": "16px",
+          "fontWeight": "400",
+          "lineHeight": "22px",
+          "direction": "ltr",
+          "invalid": null,
+          "readOnly": false,
+          "placeholder": "Enter a name",
+          "value": "Save"
+        },
+        {
+          "tag": "select",
+          "x": 16,
+          "y": 128,
+          "width": 328,
+          "height": 40,
+          "fontSize": "16px",
+          "fontWeight": "400",
+          "lineHeight": "22px",
+          "direction": "ltr",
+          "invalid": null,
+          "value": "Auto"
+        }
+      ],
+      "trace": {
+        "events": [
+          "pressed",
+          "pressed",
+          [
+            "change",
+            "x"
+          ],
+          [
+            "change",
+            "Save"
+          ],
+          [
+            "change",
+            "Manual"
+          ]
+        ],
+        "focus": "SELECT",
+        "name": "Save",
+        "mode": "Manual"
+      },
+      "image": "4a8eea396ee3ba3277a504a34904bd8d9d84ad6dd1976befde87daf64c87d0d9"
+    },
+    "light-1-small": {
+      "scale": 1,
+      "theme": "light",
+      "fixture": "small",
+      "geometry": [
+        {
+          "tag": "button",
+          "x": 16,
+          "y": 16,
+          "width": 66.515625,
+          "height": 24,
+          "fontSize": "12px",
+          "fontWeight": "400",
+          "lineHeight": "16px",
+          "direction": "ltr",
+          "invalid": null,
+          "value": ""
+        },
+        {
+          "tag": "input",
+          "x": 16,
+          "y": 56,
+          "width": 328,
+          "height": 24,
+          "fontSize": "12px",
+          "fontWeight": "400",
+          "lineHeight": "16px",
+          "direction": "ltr",
+          "invalid": null,
+          "readOnly": false,
+          "placeholder": "Enter a name",
+          "value": "Save"
+        },
+        {
+          "tag": "select",
+          "x": 16,
+          "y": 96,
+          "width": 328,
+          "height": 24,
+          "fontSize": "12px",
+          "fontWeight": "400",
+          "lineHeight": "16px",
+          "direction": "ltr",
+          "invalid": null,
+          "value": "Auto"
+        }
+      ],
+      "trace": {
+        "events": [
+          "pressed",
+          "pressed",
+          [
+            "change",
+            "x"
+          ],
+          [
+            "change",
+            "Save"
+          ],
+          [
+            "change",
+            "Manual"
+          ]
+        ],
+        "focus": "SELECT",
+        "name": "Save",
+        "mode": "Manual"
+      },
+      "image": "b11e87c47ade0086f08f3c0c3d3fceaa95cad9276327870641ab0d9b23a6af3f"
+    },
+    "light-1-large": {
+      "scale": 1,
+      "theme": "light",
+      "fixture": "large",
+      "geometry": [
+        {
+          "tag": "button",
+          "x": 16,
+          "y": 16,
+          "width": 97.5625,
+          "height": 40,
+          "fontSize": "16px",
+          "fontWeight": "600",
+          "lineHeight": "22px",
+          "direction": "ltr",
+          "invalid": null,
+          "value": ""
+        },
+        {
+          "tag": "input",
+          "x": 16,
+          "y": 72,
+          "width": 328,
+          "height": 40,
+          "fontSize": "16px",
+          "fontWeight": "400",
+          "lineHeight": "22px",
+          "direction": "ltr",
+          "invalid": null,
+          "readOnly": false,
+          "placeholder": "Enter a name",
+          "value": "Save"
+        },
+        {
+          "tag": "select",
+          "x": 16,
+          "y": 128,
+          "width": 328,
+          "height": 40,
+          "fontSize": "16px",
+          "fontWeight": "400",
+          "lineHeight": "22px",
+          "direction": "ltr",
+          "invalid": null,
+          "value": "Auto"
+        }
+      ],
+      "trace": {
+        "events": [
+          "pressed",
+          "pressed",
+          [
+            "change",
+            "x"
+          ],
+          [
+            "change",
+            "Save"
+          ],
+          [
+            "change",
+            "Manual"
+          ]
+        ],
+        "focus": "SELECT",
+        "name": "Save",
+        "mode": "Manual"
+      },
+      "image": "c930fa70ea940e38b7dd847809e0c26bfd6b41a7f2ec8b45e670f5311c9be8b2"
+    },
+    "light-1-constrained": {
+      "scale": 1,
+      "theme": "light",
+      "fixture": "constrained",
+      "geometry": [
+        {
+          "tag": "button",
+          "x": 16,
+          "y": 16,
+          "width": 148,
+          "height": 72,
+          "fontSize": "14px",
+          "fontWeight": "600",
+          "lineHeight": "20px",
+          "direction": "ltr",
+          "invalid": null,
+          "value": ""
+        },
+        {
+          "tag": "input",
+          "x": 16,
+          "y": 104,
+          "width": 148,
+          "height": 32,
+          "fontSize": "14px",
+          "fontWeight": "400",
+          "lineHeight": "20px",
+          "direction": "ltr",
+          "invalid": null,
+          "readOnly": false,
+          "placeholder": "Enter a name",
+          "value": "Save the current document and continue"
+        },
+        {
+          "tag": "select",
+          "x": 16,
+          "y": 152,
+          "width": 148,
+          "height": 32,
+          "fontSize": "14px",
+          "fontWeight": "400",
+          "lineHeight": "20px",
+          "direction": "ltr",
+          "invalid": null,
+          "value": "Auto"
+        }
+      ],
+      "trace": {
+        "events": [
+          "pressed",
+          "pressed",
+          [
+            "change",
+            "x"
+          ],
+          [
+            "change",
+            "Save the current document and continue"
+          ],
+          [
+            "change",
+            "Manual"
+          ]
+        ],
+        "focus": "SELECT",
+        "name": "Save the current document and continue",
+        "mode": "Manual"
+      },
+      "image": "041fe1e36ffb911bdbe70adb07e0267407fbb387cdd98f08c41523ec0c66d7f0"
+    },
+    "light-1-cjk": {
+      "scale": 1,
+      "theme": "light",
+      "fixture": "cjk",
+      "geometry": [
+        {
+          "tag": "button",
+          "x": 16,
+          "y": 16,
+          "width": 117.703125,
+          "height": 32,
+          "fontSize": "14px",
+          "fontWeight": "600",
+          "lineHeight": "20px",
+          "direction": "ltr",
+          "invalid": null,
+          "value": ""
+        },
+        {
+          "tag": "input",
+          "x": 16,
+          "y": 64,
+          "width": 328,
+          "height": 32,
+          "fontSize": "14px",
+          "fontWeight": "400",
+          "lineHeight": "20px",
+          "direction": "ltr",
+          "invalid": null,
+          "readOnly": false,
+          "placeholder": "Enter a name",
+          "value": "保存 文書 저장"
+        },
+        {
+          "tag": "select",
+          "x": 16,
+          "y": 112,
+          "width": 328,
+          "height": 32,
+          "fontSize": "14px",
+          "fontWeight": "400",
+          "lineHeight": "20px",
+          "direction": "ltr",
+          "invalid": null,
+          "value": "自动"
+        }
+      ],
+      "trace": {
+        "events": [
+          "pressed",
+          "pressed",
+          [
+            "change",
+            "x"
+          ],
+          [
+            "change",
+            "保存 文書 저장"
+          ],
+          [
+            "change",
+            "Manual"
+          ]
+        ],
+        "focus": "SELECT",
+        "name": "保存 文書 저장",
+        "mode": "Manual"
+      },
+      "image": "1007f87660bd885e362e9ff4266e70e60c67e272a7f63ac23f9e20329b30b978"
+    },
+    "light-1-rtl": {
+      "scale": 1,
+      "theme": "light",
+      "fixture": "rtl",
+      "geometry": [
+        {
+          "tag": "button",
+          "x": 248,
+          "y": 16,
+          "width": 96,
+          "height": 32,
+          "fontSize": "14px",
+          "fontWeight": "600",
+          "lineHeight": "20px",
+          "direction": "rtl",
+          "invalid": null,
+          "value": ""
+        },
+        {
+          "tag": "input",
+          "x": 16,
+          "y": 64,
+          "width": 328,
+          "height": 32,
+          "fontSize": "14px",
+          "fontWeight": "400",
+          "lineHeight": "20px",
+          "direction": "rtl",
+          "invalid": null,
+          "readOnly": false,
+          "placeholder": "Enter a name",
+          "value": "حفظ"
+        },
+        {
+          "tag": "select",
+          "x": 16,
+          "y": 112,
+          "width": 328,
+          "height": 32,
+          "fontSize": "14px",
+          "fontWeight": "400",
+          "lineHeight": "20px",
+          "direction": "rtl",
+          "invalid": null,
+          "value": "تلقائي"
+        }
+      ],
+      "trace": {
+        "events": [
+          "pressed",
+          "pressed",
+          [
+            "change",
+            "x"
+          ],
+          [
+            "change",
+            "حفظ"
+          ],
+          [
+            "change",
+            "Manual"
+          ]
+        ],
+        "focus": "SELECT",
+        "name": "حفظ",
+        "mode": "Manual"
+      },
+      "image": "a28e157d1e3fb2e42e2cf745889ebd3bc846658abbf3da85fdad165550f452eb"
+    },
+    "light-1-invalid": {
+      "scale": 1,
+      "theme": "light",
+      "fixture": "invalid",
+      "geometry": [
+        {
+          "tag": "button",
+          "x": 16,
+          "y": 16,
+          "width": 96,
+          "height": 32,
+          "fontSize": "14px",
+          "fontWeight": "600",
+          "lineHeight": "20px",
+          "direction": "ltr",
+          "invalid": null,
+          "value": ""
+        },
+        {
+          "tag": "input",
+          "x": 16,
+          "y": 64,
+          "width": 328,
+          "height": 32,
+          "fontSize": "14px",
+          "fontWeight": "400",
+          "lineHeight": "20px",
+          "direction": "ltr",
+          "invalid": "true",
+          "readOnly": false,
+          "placeholder": "Enter a name",
+          "value": "42"
+        },
+        {
+          "tag": "select",
+          "x": 16,
+          "y": 112,
+          "width": 328,
+          "height": 32,
+          "fontSize": "14px",
+          "fontWeight": "400",
+          "lineHeight": "20px",
+          "direction": "ltr",
+          "invalid": "true",
+          "value": "Auto"
+        }
+      ],
+      "trace": {
+        "events": [
+          "pressed",
+          "pressed",
+          [
+            "change",
+            "x"
+          ],
+          [
+            "change",
+            "42"
+          ],
+          [
+            "change",
+            "Manual"
+          ]
+        ],
+        "focus": "SELECT",
+        "name": "42",
+        "mode": "Manual"
+      },
+      "image": "853c061c2803392bf1c94d31fe838f54007fa85a048badcba70c2d96c93516cd"
+    },
+    "light-1-placeholder": {
+      "scale": 1,
+      "theme": "light",
+      "fixture": "placeholder",
+      "geometry": [
+        {
+          "tag": "button",
+          "x": 16,
+          "y": 16,
+          "width": 96,
+          "height": 32,
+          "fontSize": "14px",
+          "fontWeight": "600",
+          "lineHeight": "20px",
+          "direction": "ltr",
+          "invalid": null,
+          "value": ""
+        },
+        {
+          "tag": "input",
+          "x": 16,
+          "y": 64,
+          "width": 328,
+          "height": 32,
+          "fontSize": "14px",
+          "fontWeight": "400",
+          "lineHeight": "20px",
+          "direction": "ltr",
+          "invalid": null,
+          "readOnly": false,
+          "placeholder": "Enter a name",
+          "value": ""
+        },
+        {
+          "tag": "select",
+          "x": 16,
+          "y": 112,
+          "width": 328,
+          "height": 32,
+          "fontSize": "14px",
+          "fontWeight": "400",
+          "lineHeight": "20px",
+          "direction": "ltr",
+          "invalid": null,
+          "value": "Auto"
+        }
+      ],
+      "trace": {
+        "events": [
+          "pressed",
+          "pressed",
+          [
+            "change",
+            "x"
+          ],
+          [
+            "change",
+            ""
+          ],
+          [
+            "change",
+            "Manual"
+          ]
+        ],
+        "focus": "SELECT",
+        "name": "",
+        "mode": "Manual"
+      },
+      "image": "c1a553867e7d6f2ba796ad189d868b132113e6e5c0ec99fe2288ecefe6a04fcb"
+    },
+    "light-1-readonly": {
+      "scale": 1,
+      "theme": "light",
+      "fixture": "readonly",
+      "geometry": [
+        {
+          "tag": "button",
+          "x": 16,
+          "y": 16,
+          "width": 96,
+          "height": 32,
+          "fontSize": "14px",
+          "fontWeight": "600",
+          "lineHeight": "20px",
+          "direction": "ltr",
+          "invalid": null,
+          "value": ""
+        },
+        {
+          "tag": "input",
+          "x": 16,
+          "y": 64,
+          "width": 328,
+          "height": 32,
+          "fontSize": "14px",
+          "fontWeight": "400",
+          "lineHeight": "20px",
+          "direction": "ltr",
+          "invalid": null,
+          "readOnly": true,
+          "placeholder": "Enter a name",
+          "value": "Save"
+        },
+        {
+          "tag": "select",
+          "x": 16,
+          "y": 112,
+          "width": 328,
+          "height": 32,
+          "fontSize": "14px",
+          "fontWeight": "400",
+          "lineHeight": "20px",
+          "direction": "ltr",
+          "invalid": null,
+          "value": "Auto"
+        }
+      ],
+      "trace": {
+        "events": [
+          "pressed",
+          "pressed",
+          [
+            "change",
+            "Manual"
+          ]
+        ],
+        "focus": "SELECT",
+        "name": "Save",
+        "mode": "Manual"
+      },
+      "image": "095138ffe9700ca44609bb246d943c61abfeba958e700fd4a9dcc416e2475e7a"
+    },
+    "dark-1-smallPlain": {
+      "scale": 1,
+      "theme": "dark",
+      "fixture": "smallPlain",
+      "geometry": [
+        {
+          "tag": "button",
+          "x": 16,
+          "y": 16,
+          "width": 64,
+          "height": 24,
+          "fontSize": "12px",
+          "fontWeight": "400",
+          "lineHeight": "16px",
+          "direction": "ltr",
+          "invalid": null,
+          "value": ""
+        },
+        {
+          "tag": "input",
+          "x": 16,
+          "y": 56,
+          "width": 328,
+          "height": 24,
+          "fontSize": "12px",
+          "fontWeight": "400",
+          "lineHeight": "16px",
+          "direction": "ltr",
+          "invalid": null,
+          "readOnly": false,
+          "placeholder": "Enter a name",
+          "value": "Save"
+        },
+        {
+          "tag": "select",
+          "x": 16,
+          "y": 96,
+          "width": 328,
+          "height": 24,
+          "fontSize": "12px",
+          "fontWeight": "400",
+          "lineHeight": "16px",
+          "direction": "ltr",
+          "invalid": null,
+          "value": "Auto"
+        }
+      ],
+      "trace": {
+        "events": [
+          "pressed",
+          "pressed",
+          [
+            "change",
+            "x"
+          ],
+          [
+            "change",
+            "Save"
+          ],
+          [
+            "change",
+            "Manual"
+          ]
+        ],
+        "focus": "SELECT",
+        "name": "Save",
+        "mode": "Manual"
+      },
+      "image": "f5aebe19bf1819ab1ed4bd759c0e14e988900d280ec153748227934db34c7a2d"
+    },
+    "dark-1-mediumPlain": {
+      "scale": 1,
+      "theme": "dark",
+      "fixture": "mediumPlain",
+      "geometry": [
+        {
+          "tag": "button",
+          "x": 16,
+          "y": 16,
+          "width": 96,
+          "height": 32,
+          "fontSize": "14px",
+          "fontWeight": "600",
+          "lineHeight": "20px",
+          "direction": "ltr",
+          "invalid": null,
+          "value": ""
+        },
+        {
+          "tag": "input",
+          "x": 16,
+          "y": 64,
+          "width": 328,
+          "height": 32,
+          "fontSize": "14px",
+          "fontWeight": "400",
+          "lineHeight": "20px",
+          "direction": "ltr",
+          "invalid": null,
+          "readOnly": false,
+          "placeholder": "Enter a name",
+          "value": "Save"
+        },
+        {
+          "tag": "select",
+          "x": 16,
+          "y": 112,
+          "width": 328,
+          "height": 32,
+          "fontSize": "14px",
+          "fontWeight": "400",
+          "lineHeight": "20px",
+          "direction": "ltr",
+          "invalid": null,
+          "value": "Auto"
+        }
+      ],
+      "trace": {
+        "events": [
+          "pressed",
+          "pressed",
+          [
+            "change",
+            "x"
+          ],
+          [
+            "change",
+            "Save"
+          ],
+          [
+            "change",
+            "Manual"
+          ]
+        ],
+        "focus": "SELECT",
+        "name": "Save",
+        "mode": "Manual"
+      },
+      "image": "a9b7e484cb4962b61b1b4aee7a37fab78d0d32939e9d7145d650a7763ae7c2fb"
+    },
+    "dark-1-largePlain": {
+      "scale": 1,
+      "theme": "dark",
+      "fixture": "largePlain",
+      "geometry": [
+        {
+          "tag": "button",
+          "x": 16,
+          "y": 16,
+          "width": 96,
+          "height": 40,
+          "fontSize": "16px",
+          "fontWeight": "600",
+          "lineHeight": "22px",
+          "direction": "ltr",
+          "invalid": null,
+          "value": ""
+        },
+        {
+          "tag": "input",
+          "x": 16,
+          "y": 72,
+          "width": 328,
+          "height": 40,
+          "fontSize": "16px",
+          "fontWeight": "400",
+          "lineHeight": "22px",
+          "direction": "ltr",
+          "invalid": null,
+          "readOnly": false,
+          "placeholder": "Enter a name",
+          "value": "Save"
+        },
+        {
+          "tag": "select",
+          "x": 16,
+          "y": 128,
+          "width": 328,
+          "height": 40,
+          "fontSize": "16px",
+          "fontWeight": "400",
+          "lineHeight": "22px",
+          "direction": "ltr",
+          "invalid": null,
+          "value": "Auto"
+        }
+      ],
+      "trace": {
+        "events": [
+          "pressed",
+          "pressed",
+          [
+            "change",
+            "x"
+          ],
+          [
+            "change",
+            "Save"
+          ],
+          [
+            "change",
+            "Manual"
+          ]
+        ],
+        "focus": "SELECT",
+        "name": "Save",
+        "mode": "Manual"
+      },
+      "image": "cce7c43bc4600670ddc488f0d509f4ddeac67f691f1b4bacddfa5b395ba3aa7c"
+    },
+    "dark-1-small": {
+      "scale": 1,
+      "theme": "dark",
+      "fixture": "small",
+      "geometry": [
+        {
+          "tag": "button",
+          "x": 16,
+          "y": 16,
+          "width": 66.515625,
+          "height": 24,
+          "fontSize": "12px",
+          "fontWeight": "400",
+          "lineHeight": "16px",
+          "direction": "ltr",
+          "invalid": null,
+          "value": ""
+        },
+        {
+          "tag": "input",
+          "x": 16,
+          "y": 56,
+          "width": 328,
+          "height": 24,
+          "fontSize": "12px",
+          "fontWeight": "400",
+          "lineHeight": "16px",
+          "direction": "ltr",
+          "invalid": null,
+          "readOnly": false,
+          "placeholder": "Enter a name",
+          "value": "Save"
+        },
+        {
+          "tag": "select",
+          "x": 16,
+          "y": 96,
+          "width": 328,
+          "height": 24,
+          "fontSize": "12px",
+          "fontWeight": "400",
+          "lineHeight": "16px",
+          "direction": "ltr",
+          "invalid": null,
+          "value": "Auto"
+        }
+      ],
+      "trace": {
+        "events": [
+          "pressed",
+          "pressed",
+          [
+            "change",
+            "x"
+          ],
+          [
+            "change",
+            "Save"
+          ],
+          [
+            "change",
+            "Manual"
+          ]
+        ],
+        "focus": "SELECT",
+        "name": "Save",
+        "mode": "Manual"
+      },
+      "image": "eb325bf9e23bc0e175371db11234544553f0c0dcc95e64aaf15c6fdc3f31c96d"
+    },
+    "dark-1-large": {
+      "scale": 1,
+      "theme": "dark",
+      "fixture": "large",
+      "geometry": [
+        {
+          "tag": "button",
+          "x": 16,
+          "y": 16,
+          "width": 97.5625,
+          "height": 40,
+          "fontSize": "16px",
+          "fontWeight": "600",
+          "lineHeight": "22px",
+          "direction": "ltr",
+          "invalid": null,
+          "value": ""
+        },
+        {
+          "tag": "input",
+          "x": 16,
+          "y": 72,
+          "width": 328,
+          "height": 40,
+          "fontSize": "16px",
+          "fontWeight": "400",
+          "lineHeight": "22px",
+          "direction": "ltr",
+          "invalid": null,
+          "readOnly": false,
+          "placeholder": "Enter a name",
+          "value": "Save"
+        },
+        {
+          "tag": "select",
+          "x": 16,
+          "y": 128,
+          "width": 328,
+          "height": 40,
+          "fontSize": "16px",
+          "fontWeight": "400",
+          "lineHeight": "22px",
+          "direction": "ltr",
+          "invalid": null,
+          "value": "Auto"
+        }
+      ],
+      "trace": {
+        "events": [
+          "pressed",
+          "pressed",
+          [
+            "change",
+            "x"
+          ],
+          [
+            "change",
+            "Save"
+          ],
+          [
+            "change",
+            "Manual"
+          ]
+        ],
+        "focus": "SELECT",
+        "name": "Save",
+        "mode": "Manual"
+      },
+      "image": "8a5b7d961fd046eaa6886db6a20e7417c9d2b2248aeae191557694ed77edf62d"
+    },
+    "dark-1-constrained": {
+      "scale": 1,
+      "theme": "dark",
+      "fixture": "constrained",
+      "geometry": [
+        {
+          "tag": "button",
+          "x": 16,
+          "y": 16,
+          "width": 148,
+          "height": 72,
+          "fontSize": "14px",
+          "fontWeight": "600",
+          "lineHeight": "20px",
+          "direction": "ltr",
+          "invalid": null,
+          "value": ""
+        },
+        {
+          "tag": "input",
+          "x": 16,
+          "y": 104,
+          "width": 148,
+          "height": 32,
+          "fontSize": "14px",
+          "fontWeight": "400",
+          "lineHeight": "20px",
+          "direction": "ltr",
+          "invalid": null,
+          "readOnly": false,
+          "placeholder": "Enter a name",
+          "value": "Save the current document and continue"
+        },
+        {
+          "tag": "select",
+          "x": 16,
+          "y": 152,
+          "width": 148,
+          "height": 32,
+          "fontSize": "14px",
+          "fontWeight": "400",
+          "lineHeight": "20px",
+          "direction": "ltr",
+          "invalid": null,
+          "value": "Auto"
+        }
+      ],
+      "trace": {
+        "events": [
+          "pressed",
+          "pressed",
+          [
+            "change",
+            "x"
+          ],
+          [
+            "change",
+            "Save the current document and continue"
+          ],
+          [
+            "change",
+            "Manual"
+          ]
+        ],
+        "focus": "SELECT",
+        "name": "Save the current document and continue",
+        "mode": "Manual"
+      },
+      "image": "84964b3f62296f83efa6713401eba06fbcff4ecd2393984e011ae042052e6a78"
+    },
+    "dark-1-cjk": {
+      "scale": 1,
+      "theme": "dark",
+      "fixture": "cjk",
+      "geometry": [
+        {
+          "tag": "button",
+          "x": 16,
+          "y": 16,
+          "width": 117.703125,
+          "height": 32,
+          "fontSize": "14px",
+          "fontWeight": "600",
+          "lineHeight": "20px",
+          "direction": "ltr",
+          "invalid": null,
+          "value": ""
+        },
+        {
+          "tag": "input",
+          "x": 16,
+          "y": 64,
+          "width": 328,
+          "height": 32,
+          "fontSize": "14px",
+          "fontWeight": "400",
+          "lineHeight": "20px",
+          "direction": "ltr",
+          "invalid": null,
+          "readOnly": false,
+          "placeholder": "Enter a name",
+          "value": "保存 文書 저장"
+        },
+        {
+          "tag": "select",
+          "x": 16,
+          "y": 112,
+          "width": 328,
+          "height": 32,
+          "fontSize": "14px",
+          "fontWeight": "400",
+          "lineHeight": "20px",
+          "direction": "ltr",
+          "invalid": null,
+          "value": "自动"
+        }
+      ],
+      "trace": {
+        "events": [
+          "pressed",
+          "pressed",
+          [
+            "change",
+            "x"
+          ],
+          [
+            "change",
+            "保存 文書 저장"
+          ],
+          [
+            "change",
+            "Manual"
+          ]
+        ],
+        "focus": "SELECT",
+        "name": "保存 文書 저장",
+        "mode": "Manual"
+      },
+      "image": "20fc8fdeee9de3fceafc23195271d80cc934be124e997b165132dde1716f4570"
+    },
+    "dark-1-rtl": {
+      "scale": 1,
+      "theme": "dark",
+      "fixture": "rtl",
+      "geometry": [
+        {
+          "tag": "button",
+          "x": 248,
+          "y": 16,
+          "width": 96,
+          "height": 32,
+          "fontSize": "14px",
+          "fontWeight": "600",
+          "lineHeight": "20px",
+          "direction": "rtl",
+          "invalid": null,
+          "value": ""
+        },
+        {
+          "tag": "input",
+          "x": 16,
+          "y": 64,
+          "width": 328,
+          "height": 32,
+          "fontSize": "14px",
+          "fontWeight": "400",
+          "lineHeight": "20px",
+          "direction": "rtl",
+          "invalid": null,
+          "readOnly": false,
+          "placeholder": "Enter a name",
+          "value": "حفظ"
+        },
+        {
+          "tag": "select",
+          "x": 16,
+          "y": 112,
+          "width": 328,
+          "height": 32,
+          "fontSize": "14px",
+          "fontWeight": "400",
+          "lineHeight": "20px",
+          "direction": "rtl",
+          "invalid": null,
+          "value": "تلقائي"
+        }
+      ],
+      "trace": {
+        "events": [
+          "pressed",
+          "pressed",
+          [
+            "change",
+            "x"
+          ],
+          [
+            "change",
+            "حفظ"
+          ],
+          [
+            "change",
+            "Manual"
+          ]
+        ],
+        "focus": "SELECT",
+        "name": "حفظ",
+        "mode": "Manual"
+      },
+      "image": "1a84e854c24c017d834277f838d50c9d49b0d3c5c0afc8741a5aa812eb48bc7f"
+    },
+    "dark-1-invalid": {
+      "scale": 1,
+      "theme": "dark",
+      "fixture": "invalid",
+      "geometry": [
+        {
+          "tag": "button",
+          "x": 16,
+          "y": 16,
+          "width": 96,
+          "height": 32,
+          "fontSize": "14px",
+          "fontWeight": "600",
+          "lineHeight": "20px",
+          "direction": "ltr",
+          "invalid": null,
+          "value": ""
+        },
+        {
+          "tag": "input",
+          "x": 16,
+          "y": 64,
+          "width": 328,
+          "height": 32,
+          "fontSize": "14px",
+          "fontWeight": "400",
+          "lineHeight": "20px",
+          "direction": "ltr",
+          "invalid": "true",
+          "readOnly": false,
+          "placeholder": "Enter a name",
+          "value": "42"
+        },
+        {
+          "tag": "select",
+          "x": 16,
+          "y": 112,
+          "width": 328,
+          "height": 32,
+          "fontSize": "14px",
+          "fontWeight": "400",
+          "lineHeight": "20px",
+          "direction": "ltr",
+          "invalid": "true",
+          "value": "Auto"
+        }
+      ],
+      "trace": {
+        "events": [
+          "pressed",
+          "pressed",
+          [
+            "change",
+            "x"
+          ],
+          [
+            "change",
+            "42"
+          ],
+          [
+            "change",
+            "Manual"
+          ]
+        ],
+        "focus": "SELECT",
+        "name": "42",
+        "mode": "Manual"
+      },
+      "image": "c8d525c77f04364272a62694e036c5c9af41e9d23acc712f87b362ba63bf5042"
+    },
+    "dark-1-placeholder": {
+      "scale": 1,
+      "theme": "dark",
+      "fixture": "placeholder",
+      "geometry": [
+        {
+          "tag": "button",
+          "x": 16,
+          "y": 16,
+          "width": 96,
+          "height": 32,
+          "fontSize": "14px",
+          "fontWeight": "600",
+          "lineHeight": "20px",
+          "direction": "ltr",
+          "invalid": null,
+          "value": ""
+        },
+        {
+          "tag": "input",
+          "x": 16,
+          "y": 64,
+          "width": 328,
+          "height": 32,
+          "fontSize": "14px",
+          "fontWeight": "400",
+          "lineHeight": "20px",
+          "direction": "ltr",
+          "invalid": null,
+          "readOnly": false,
+          "placeholder": "Enter a name",
+          "value": ""
+        },
+        {
+          "tag": "select",
+          "x": 16,
+          "y": 112,
+          "width": 328,
+          "height": 32,
+          "fontSize": "14px",
+          "fontWeight": "400",
+          "lineHeight": "20px",
+          "direction": "ltr",
+          "invalid": null,
+          "value": "Auto"
+        }
+      ],
+      "trace": {
+        "events": [
+          "pressed",
+          "pressed",
+          [
+            "change",
+            "x"
+          ],
+          [
+            "change",
+            ""
+          ],
+          [
+            "change",
+            "Manual"
+          ]
+        ],
+        "focus": "SELECT",
+        "name": "",
+        "mode": "Manual"
+      },
+      "image": "f44eb3445c138edabf38876747424d7b4e0465b9ac9544b4163b7e5bdd5e49d6"
+    },
+    "dark-1-readonly": {
+      "scale": 1,
+      "theme": "dark",
+      "fixture": "readonly",
+      "geometry": [
+        {
+          "tag": "button",
+          "x": 16,
+          "y": 16,
+          "width": 96,
+          "height": 32,
+          "fontSize": "14px",
+          "fontWeight": "600",
+          "lineHeight": "20px",
+          "direction": "ltr",
+          "invalid": null,
+          "value": ""
+        },
+        {
+          "tag": "input",
+          "x": 16,
+          "y": 64,
+          "width": 328,
+          "height": 32,
+          "fontSize": "14px",
+          "fontWeight": "400",
+          "lineHeight": "20px",
+          "direction": "ltr",
+          "invalid": null,
+          "readOnly": true,
+          "placeholder": "Enter a name",
+          "value": "Save"
+        },
+        {
+          "tag": "select",
+          "x": 16,
+          "y": 112,
+          "width": 328,
+          "height": 32,
+          "fontSize": "14px",
+          "fontWeight": "400",
+          "lineHeight": "20px",
+          "direction": "ltr",
+          "invalid": null,
+          "value": "Auto"
+        }
+      ],
+      "trace": {
+        "events": [
+          "pressed",
+          "pressed",
+          [
+            "change",
+            "Manual"
+          ]
+        ],
+        "focus": "SELECT",
+        "name": "Save",
+        "mode": "Manual"
+      },
+      "image": "a9b7e484cb4962b61b1b4aee7a37fab78d0d32939e9d7145d650a7763ae7c2fb"
+    },
+    "light-2-smallPlain": {
+      "scale": 2,
+      "theme": "light",
+      "fixture": "smallPlain",
+      "geometry": [
+        {
+          "tag": "button",
+          "x": 16,
+          "y": 16,
+          "width": 64,
+          "height": 24,
+          "fontSize": "12px",
+          "fontWeight": "400",
+          "lineHeight": "16px",
+          "direction": "ltr",
+          "invalid": null,
+          "value": ""
+        },
+        {
+          "tag": "input",
+          "x": 16,
+          "y": 56,
+          "width": 328,
+          "height": 24,
+          "fontSize": "12px",
+          "fontWeight": "400",
+          "lineHeight": "16px",
+          "direction": "ltr",
+          "invalid": null,
+          "readOnly": false,
+          "placeholder": "Enter a name",
+          "value": "Save"
+        },
+        {
+          "tag": "select",
+          "x": 16,
+          "y": 96,
+          "width": 328,
+          "height": 24,
+          "fontSize": "12px",
+          "fontWeight": "400",
+          "lineHeight": "16px",
+          "direction": "ltr",
+          "invalid": null,
+          "value": "Auto"
+        }
+      ],
+      "trace": {
+        "events": [
+          "pressed",
+          "pressed",
+          [
+            "change",
+            "x"
+          ],
+          [
+            "change",
+            "Save"
+          ],
+          [
+            "change",
+            "Manual"
+          ]
+        ],
+        "focus": "SELECT",
+        "name": "Save",
+        "mode": "Manual"
+      },
+      "image": "f4fe04fedb838ebb3f59214b314fb26bf6214f43784b0a91dc3c5934e91c5141"
+    },
+    "light-2-mediumPlain": {
+      "scale": 2,
+      "theme": "light",
+      "fixture": "mediumPlain",
+      "geometry": [
+        {
+          "tag": "button",
+          "x": 16,
+          "y": 16,
+          "width": 96,
+          "height": 32,
+          "fontSize": "14px",
+          "fontWeight": "600",
+          "lineHeight": "20px",
+          "direction": "ltr",
+          "invalid": null,
+          "value": ""
+        },
+        {
+          "tag": "input",
+          "x": 16,
+          "y": 64,
+          "width": 328,
+          "height": 32,
+          "fontSize": "14px",
+          "fontWeight": "400",
+          "lineHeight": "20px",
+          "direction": "ltr",
+          "invalid": null,
+          "readOnly": false,
+          "placeholder": "Enter a name",
+          "value": "Save"
+        },
+        {
+          "tag": "select",
+          "x": 16,
+          "y": 112,
+          "width": 328,
+          "height": 32,
+          "fontSize": "14px",
+          "fontWeight": "400",
+          "lineHeight": "20px",
+          "direction": "ltr",
+          "invalid": null,
+          "value": "Auto"
+        }
+      ],
+      "trace": {
+        "events": [
+          "pressed",
+          "pressed",
+          [
+            "change",
+            "x"
+          ],
+          [
+            "change",
+            "Save"
+          ],
+          [
+            "change",
+            "Manual"
+          ]
+        ],
+        "focus": "SELECT",
+        "name": "Save",
+        "mode": "Manual"
+      },
+      "image": "b97606c96ba44433b23c5845e42d11c1f4f2ba0a2e01defecd084a9fc47ee1c4"
+    },
+    "light-2-largePlain": {
+      "scale": 2,
+      "theme": "light",
+      "fixture": "largePlain",
+      "geometry": [
+        {
+          "tag": "button",
+          "x": 16,
+          "y": 16,
+          "width": 96,
+          "height": 40,
+          "fontSize": "16px",
+          "fontWeight": "600",
+          "lineHeight": "22px",
+          "direction": "ltr",
+          "invalid": null,
+          "value": ""
+        },
+        {
+          "tag": "input",
+          "x": 16,
+          "y": 72,
+          "width": 328,
+          "height": 40,
+          "fontSize": "16px",
+          "fontWeight": "400",
+          "lineHeight": "22px",
+          "direction": "ltr",
+          "invalid": null,
+          "readOnly": false,
+          "placeholder": "Enter a name",
+          "value": "Save"
+        },
+        {
+          "tag": "select",
+          "x": 16,
+          "y": 128,
+          "width": 328,
+          "height": 40,
+          "fontSize": "16px",
+          "fontWeight": "400",
+          "lineHeight": "22px",
+          "direction": "ltr",
+          "invalid": null,
+          "value": "Auto"
+        }
+      ],
+      "trace": {
+        "events": [
+          "pressed",
+          "pressed",
+          [
+            "change",
+            "x"
+          ],
+          [
+            "change",
+            "Save"
+          ],
+          [
+            "change",
+            "Manual"
+          ]
+        ],
+        "focus": "SELECT",
+        "name": "Save",
+        "mode": "Manual"
+      },
+      "image": "ad6270c5cde8ec4d5d9d6a408f913368fde878107453d61bdb8553d45da7cd6c"
+    },
+    "light-2-small": {
+      "scale": 2,
+      "theme": "light",
+      "fixture": "small",
+      "geometry": [
+        {
+          "tag": "button",
+          "x": 16,
+          "y": 16,
+          "width": 66.515625,
+          "height": 24,
+          "fontSize": "12px",
+          "fontWeight": "400",
+          "lineHeight": "16px",
+          "direction": "ltr",
+          "invalid": null,
+          "value": ""
+        },
+        {
+          "tag": "input",
+          "x": 16,
+          "y": 56,
+          "width": 328,
+          "height": 24,
+          "fontSize": "12px",
+          "fontWeight": "400",
+          "lineHeight": "16px",
+          "direction": "ltr",
+          "invalid": null,
+          "readOnly": false,
+          "placeholder": "Enter a name",
+          "value": "Save"
+        },
+        {
+          "tag": "select",
+          "x": 16,
+          "y": 96,
+          "width": 328,
+          "height": 24,
+          "fontSize": "12px",
+          "fontWeight": "400",
+          "lineHeight": "16px",
+          "direction": "ltr",
+          "invalid": null,
+          "value": "Auto"
+        }
+      ],
+      "trace": {
+        "events": [
+          "pressed",
+          "pressed",
+          [
+            "change",
+            "x"
+          ],
+          [
+            "change",
+            "Save"
+          ],
+          [
+            "change",
+            "Manual"
+          ]
+        ],
+        "focus": "SELECT",
+        "name": "Save",
+        "mode": "Manual"
+      },
+      "image": "a6f5c430b0370506ec308ff2bd5748ce2970f2ce445268e343a8cb05d6f26d02"
+    },
+    "light-2-large": {
+      "scale": 2,
+      "theme": "light",
+      "fixture": "large",
+      "geometry": [
+        {
+          "tag": "button",
+          "x": 16,
+          "y": 16,
+          "width": 97.5625,
+          "height": 40,
+          "fontSize": "16px",
+          "fontWeight": "600",
+          "lineHeight": "22px",
+          "direction": "ltr",
+          "invalid": null,
+          "value": ""
+        },
+        {
+          "tag": "input",
+          "x": 16,
+          "y": 72,
+          "width": 328,
+          "height": 40,
+          "fontSize": "16px",
+          "fontWeight": "400",
+          "lineHeight": "22px",
+          "direction": "ltr",
+          "invalid": null,
+          "readOnly": false,
+          "placeholder": "Enter a name",
+          "value": "Save"
+        },
+        {
+          "tag": "select",
+          "x": 16,
+          "y": 128,
+          "width": 328,
+          "height": 40,
+          "fontSize": "16px",
+          "fontWeight": "400",
+          "lineHeight": "22px",
+          "direction": "ltr",
+          "invalid": null,
+          "value": "Auto"
+        }
+      ],
+      "trace": {
+        "events": [
+          "pressed",
+          "pressed",
+          [
+            "change",
+            "x"
+          ],
+          [
+            "change",
+            "Save"
+          ],
+          [
+            "change",
+            "Manual"
+          ]
+        ],
+        "focus": "SELECT",
+        "name": "Save",
+        "mode": "Manual"
+      },
+      "image": "4ce4609373a32cf8f1c86b986fa7736c3fd70264d04443382ab0dd0b92b716da"
+    },
+    "light-2-constrained": {
+      "scale": 2,
+      "theme": "light",
+      "fixture": "constrained",
+      "geometry": [
+        {
+          "tag": "button",
+          "x": 16,
+          "y": 16,
+          "width": 148,
+          "height": 72,
+          "fontSize": "14px",
+          "fontWeight": "600",
+          "lineHeight": "20px",
+          "direction": "ltr",
+          "invalid": null,
+          "value": ""
+        },
+        {
+          "tag": "input",
+          "x": 16,
+          "y": 104,
+          "width": 148,
+          "height": 32,
+          "fontSize": "14px",
+          "fontWeight": "400",
+          "lineHeight": "20px",
+          "direction": "ltr",
+          "invalid": null,
+          "readOnly": false,
+          "placeholder": "Enter a name",
+          "value": "Save the current document and continue"
+        },
+        {
+          "tag": "select",
+          "x": 16,
+          "y": 152,
+          "width": 148,
+          "height": 32,
+          "fontSize": "14px",
+          "fontWeight": "400",
+          "lineHeight": "20px",
+          "direction": "ltr",
+          "invalid": null,
+          "value": "Auto"
+        }
+      ],
+      "trace": {
+        "events": [
+          "pressed",
+          "pressed",
+          [
+            "change",
+            "x"
+          ],
+          [
+            "change",
+            "Save the current document and continue"
+          ],
+          [
+            "change",
+            "Manual"
+          ]
+        ],
+        "focus": "SELECT",
+        "name": "Save the current document and continue",
+        "mode": "Manual"
+      },
+      "image": "b97b8ce72dedfdf7c137ed5f79bde0a9d6f81a94fbc22d51ebaec911122edb72"
+    },
+    "light-2-cjk": {
+      "scale": 2,
+      "theme": "light",
+      "fixture": "cjk",
+      "geometry": [
+        {
+          "tag": "button",
+          "x": 16,
+          "y": 16,
+          "width": 117.703125,
+          "height": 32,
+          "fontSize": "14px",
+          "fontWeight": "600",
+          "lineHeight": "20px",
+          "direction": "ltr",
+          "invalid": null,
+          "value": ""
+        },
+        {
+          "tag": "input",
+          "x": 16,
+          "y": 64,
+          "width": 328,
+          "height": 32,
+          "fontSize": "14px",
+          "fontWeight": "400",
+          "lineHeight": "20px",
+          "direction": "ltr",
+          "invalid": null,
+          "readOnly": false,
+          "placeholder": "Enter a name",
+          "value": "保存 文書 저장"
+        },
+        {
+          "tag": "select",
+          "x": 16,
+          "y": 112,
+          "width": 328,
+          "height": 32,
+          "fontSize": "14px",
+          "fontWeight": "400",
+          "lineHeight": "20px",
+          "direction": "ltr",
+          "invalid": null,
+          "value": "自动"
+        }
+      ],
+      "trace": {
+        "events": [
+          "pressed",
+          "pressed",
+          [
+            "change",
+            "x"
+          ],
+          [
+            "change",
+            "保存 文書 저장"
+          ],
+          [
+            "change",
+            "Manual"
+          ]
+        ],
+        "focus": "SELECT",
+        "name": "保存 文書 저장",
+        "mode": "Manual"
+      },
+      "image": "7ffa4c565704b1f4f1fdcec4949760b7a139e13ec86c11226539ea99d2c18603"
+    },
+    "light-2-rtl": {
+      "scale": 2,
+      "theme": "light",
+      "fixture": "rtl",
+      "geometry": [
+        {
+          "tag": "button",
+          "x": 248,
+          "y": 16,
+          "width": 96,
+          "height": 32,
+          "fontSize": "14px",
+          "fontWeight": "600",
+          "lineHeight": "20px",
+          "direction": "rtl",
+          "invalid": null,
+          "value": ""
+        },
+        {
+          "tag": "input",
+          "x": 16,
+          "y": 64,
+          "width": 328,
+          "height": 32,
+          "fontSize": "14px",
+          "fontWeight": "400",
+          "lineHeight": "20px",
+          "direction": "rtl",
+          "invalid": null,
+          "readOnly": false,
+          "placeholder": "Enter a name",
+          "value": "حفظ"
+        },
+        {
+          "tag": "select",
+          "x": 16,
+          "y": 112,
+          "width": 328,
+          "height": 32,
+          "fontSize": "14px",
+          "fontWeight": "400",
+          "lineHeight": "20px",
+          "direction": "rtl",
+          "invalid": null,
+          "value": "تلقائي"
+        }
+      ],
+      "trace": {
+        "events": [
+          "pressed",
+          "pressed",
+          [
+            "change",
+            "x"
+          ],
+          [
+            "change",
+            "حفظ"
+          ],
+          [
+            "change",
+            "Manual"
+          ]
+        ],
+        "focus": "SELECT",
+        "name": "حفظ",
+        "mode": "Manual"
+      },
+      "image": "ef20e54c88f07ff5c8e6dba689713af920a6fb6d50f99d2df4ad5840fec54ee7"
+    },
+    "light-2-invalid": {
+      "scale": 2,
+      "theme": "light",
+      "fixture": "invalid",
+      "geometry": [
+        {
+          "tag": "button",
+          "x": 16,
+          "y": 16,
+          "width": 96,
+          "height": 32,
+          "fontSize": "14px",
+          "fontWeight": "600",
+          "lineHeight": "20px",
+          "direction": "ltr",
+          "invalid": null,
+          "value": ""
+        },
+        {
+          "tag": "input",
+          "x": 16,
+          "y": 64,
+          "width": 328,
+          "height": 32,
+          "fontSize": "14px",
+          "fontWeight": "400",
+          "lineHeight": "20px",
+          "direction": "ltr",
+          "invalid": "true",
+          "readOnly": false,
+          "placeholder": "Enter a name",
+          "value": "42"
+        },
+        {
+          "tag": "select",
+          "x": 16,
+          "y": 112,
+          "width": 328,
+          "height": 32,
+          "fontSize": "14px",
+          "fontWeight": "400",
+          "lineHeight": "20px",
+          "direction": "ltr",
+          "invalid": "true",
+          "value": "Auto"
+        }
+      ],
+      "trace": {
+        "events": [
+          "pressed",
+          "pressed",
+          [
+            "change",
+            "x"
+          ],
+          [
+            "change",
+            "42"
+          ],
+          [
+            "change",
+            "Manual"
+          ]
+        ],
+        "focus": "SELECT",
+        "name": "42",
+        "mode": "Manual"
+      },
+      "image": "4b33babe7d6ee3904b44093b8916dde2494ecadc5669f71341360c8c49f9956f"
+    },
+    "light-2-placeholder": {
+      "scale": 2,
+      "theme": "light",
+      "fixture": "placeholder",
+      "geometry": [
+        {
+          "tag": "button",
+          "x": 16,
+          "y": 16,
+          "width": 96,
+          "height": 32,
+          "fontSize": "14px",
+          "fontWeight": "600",
+          "lineHeight": "20px",
+          "direction": "ltr",
+          "invalid": null,
+          "value": ""
+        },
+        {
+          "tag": "input",
+          "x": 16,
+          "y": 64,
+          "width": 328,
+          "height": 32,
+          "fontSize": "14px",
+          "fontWeight": "400",
+          "lineHeight": "20px",
+          "direction": "ltr",
+          "invalid": null,
+          "readOnly": false,
+          "placeholder": "Enter a name",
+          "value": ""
+        },
+        {
+          "tag": "select",
+          "x": 16,
+          "y": 112,
+          "width": 328,
+          "height": 32,
+          "fontSize": "14px",
+          "fontWeight": "400",
+          "lineHeight": "20px",
+          "direction": "ltr",
+          "invalid": null,
+          "value": "Auto"
+        }
+      ],
+      "trace": {
+        "events": [
+          "pressed",
+          "pressed",
+          [
+            "change",
+            "x"
+          ],
+          [
+            "change",
+            ""
+          ],
+          [
+            "change",
+            "Manual"
+          ]
+        ],
+        "focus": "SELECT",
+        "name": "",
+        "mode": "Manual"
+      },
+      "image": "e90156aec80008a25415ad8df72df744b57026ea8ba4adcee29b348549a640b1"
+    },
+    "light-2-readonly": {
+      "scale": 2,
+      "theme": "light",
+      "fixture": "readonly",
+      "geometry": [
+        {
+          "tag": "button",
+          "x": 16,
+          "y": 16,
+          "width": 96,
+          "height": 32,
+          "fontSize": "14px",
+          "fontWeight": "600",
+          "lineHeight": "20px",
+          "direction": "ltr",
+          "invalid": null,
+          "value": ""
+        },
+        {
+          "tag": "input",
+          "x": 16,
+          "y": 64,
+          "width": 328,
+          "height": 32,
+          "fontSize": "14px",
+          "fontWeight": "400",
+          "lineHeight": "20px",
+          "direction": "ltr",
+          "invalid": null,
+          "readOnly": true,
+          "placeholder": "Enter a name",
+          "value": "Save"
+        },
+        {
+          "tag": "select",
+          "x": 16,
+          "y": 112,
+          "width": 328,
+          "height": 32,
+          "fontSize": "14px",
+          "fontWeight": "400",
+          "lineHeight": "20px",
+          "direction": "ltr",
+          "invalid": null,
+          "value": "Auto"
+        }
+      ],
+      "trace": {
+        "events": [
+          "pressed",
+          "pressed",
+          [
+            "change",
+            "Manual"
+          ]
+        ],
+        "focus": "SELECT",
+        "name": "Save",
+        "mode": "Manual"
+      },
+      "image": "b97606c96ba44433b23c5845e42d11c1f4f2ba0a2e01defecd084a9fc47ee1c4"
+    },
+    "dark-2-smallPlain": {
+      "scale": 2,
+      "theme": "dark",
+      "fixture": "smallPlain",
+      "geometry": [
+        {
+          "tag": "button",
+          "x": 16,
+          "y": 16,
+          "width": 64,
+          "height": 24,
+          "fontSize": "12px",
+          "fontWeight": "400",
+          "lineHeight": "16px",
+          "direction": "ltr",
+          "invalid": null,
+          "value": ""
+        },
+        {
+          "tag": "input",
+          "x": 16,
+          "y": 56,
+          "width": 328,
+          "height": 24,
+          "fontSize": "12px",
+          "fontWeight": "400",
+          "lineHeight": "16px",
+          "direction": "ltr",
+          "invalid": null,
+          "readOnly": false,
+          "placeholder": "Enter a name",
+          "value": "Save"
+        },
+        {
+          "tag": "select",
+          "x": 16,
+          "y": 96,
+          "width": 328,
+          "height": 24,
+          "fontSize": "12px",
+          "fontWeight": "400",
+          "lineHeight": "16px",
+          "direction": "ltr",
+          "invalid": null,
+          "value": "Auto"
+        }
+      ],
+      "trace": {
+        "events": [
+          "pressed",
+          "pressed",
+          [
+            "change",
+            "x"
+          ],
+          [
+            "change",
+            "Save"
+          ],
+          [
+            "change",
+            "Manual"
+          ]
+        ],
+        "focus": "SELECT",
+        "name": "Save",
+        "mode": "Manual"
+      },
+      "image": "3c56867aa918ec1fc14b6418282684869ceaaef4bf9a874b9e76c51a0f30333e"
+    },
+    "dark-2-mediumPlain": {
+      "scale": 2,
+      "theme": "dark",
+      "fixture": "mediumPlain",
+      "geometry": [
+        {
+          "tag": "button",
+          "x": 16,
+          "y": 16,
+          "width": 96,
+          "height": 32,
+          "fontSize": "14px",
+          "fontWeight": "600",
+          "lineHeight": "20px",
+          "direction": "ltr",
+          "invalid": null,
+          "value": ""
+        },
+        {
+          "tag": "input",
+          "x": 16,
+          "y": 64,
+          "width": 328,
+          "height": 32,
+          "fontSize": "14px",
+          "fontWeight": "400",
+          "lineHeight": "20px",
+          "direction": "ltr",
+          "invalid": null,
+          "readOnly": false,
+          "placeholder": "Enter a name",
+          "value": "Save"
+        },
+        {
+          "tag": "select",
+          "x": 16,
+          "y": 112,
+          "width": 328,
+          "height": 32,
+          "fontSize": "14px",
+          "fontWeight": "400",
+          "lineHeight": "20px",
+          "direction": "ltr",
+          "invalid": null,
+          "value": "Auto"
+        }
+      ],
+      "trace": {
+        "events": [
+          "pressed",
+          "pressed",
+          [
+            "change",
+            "x"
+          ],
+          [
+            "change",
+            "Save"
+          ],
+          [
+            "change",
+            "Manual"
+          ]
+        ],
+        "focus": "SELECT",
+        "name": "Save",
+        "mode": "Manual"
+      },
+      "image": "f734e486bb82f8cd01d08365e0acbfbac13d55213e473fd6122533bee474d3fa"
+    },
+    "dark-2-largePlain": {
+      "scale": 2,
+      "theme": "dark",
+      "fixture": "largePlain",
+      "geometry": [
+        {
+          "tag": "button",
+          "x": 16,
+          "y": 16,
+          "width": 96,
+          "height": 40,
+          "fontSize": "16px",
+          "fontWeight": "600",
+          "lineHeight": "22px",
+          "direction": "ltr",
+          "invalid": null,
+          "value": ""
+        },
+        {
+          "tag": "input",
+          "x": 16,
+          "y": 72,
+          "width": 328,
+          "height": 40,
+          "fontSize": "16px",
+          "fontWeight": "400",
+          "lineHeight": "22px",
+          "direction": "ltr",
+          "invalid": null,
+          "readOnly": false,
+          "placeholder": "Enter a name",
+          "value": "Save"
+        },
+        {
+          "tag": "select",
+          "x": 16,
+          "y": 128,
+          "width": 328,
+          "height": 40,
+          "fontSize": "16px",
+          "fontWeight": "400",
+          "lineHeight": "22px",
+          "direction": "ltr",
+          "invalid": null,
+          "value": "Auto"
+        }
+      ],
+      "trace": {
+        "events": [
+          "pressed",
+          "pressed",
+          [
+            "change",
+            "x"
+          ],
+          [
+            "change",
+            "Save"
+          ],
+          [
+            "change",
+            "Manual"
+          ]
+        ],
+        "focus": "SELECT",
+        "name": "Save",
+        "mode": "Manual"
+      },
+      "image": "70fe0d3a059359d0002a78e3fe4228427a6bfcd1caa75bc22e7a7253dc907578"
+    },
+    "dark-2-small": {
+      "scale": 2,
+      "theme": "dark",
+      "fixture": "small",
+      "geometry": [
+        {
+          "tag": "button",
+          "x": 16,
+          "y": 16,
+          "width": 66.515625,
+          "height": 24,
+          "fontSize": "12px",
+          "fontWeight": "400",
+          "lineHeight": "16px",
+          "direction": "ltr",
+          "invalid": null,
+          "value": ""
+        },
+        {
+          "tag": "input",
+          "x": 16,
+          "y": 56,
+          "width": 328,
+          "height": 24,
+          "fontSize": "12px",
+          "fontWeight": "400",
+          "lineHeight": "16px",
+          "direction": "ltr",
+          "invalid": null,
+          "readOnly": false,
+          "placeholder": "Enter a name",
+          "value": "Save"
+        },
+        {
+          "tag": "select",
+          "x": 16,
+          "y": 96,
+          "width": 328,
+          "height": 24,
+          "fontSize": "12px",
+          "fontWeight": "400",
+          "lineHeight": "16px",
+          "direction": "ltr",
+          "invalid": null,
+          "value": "Auto"
+        }
+      ],
+      "trace": {
+        "events": [
+          "pressed",
+          "pressed",
+          [
+            "change",
+            "x"
+          ],
+          [
+            "change",
+            "Save"
+          ],
+          [
+            "change",
+            "Manual"
+          ]
+        ],
+        "focus": "SELECT",
+        "name": "Save",
+        "mode": "Manual"
+      },
+      "image": "35c03f356a061da6765ec4a619d425f4d8eb9ff8f1ff2d3f9282fc0a13b39b34"
+    },
+    "dark-2-large": {
+      "scale": 2,
+      "theme": "dark",
+      "fixture": "large",
+      "geometry": [
+        {
+          "tag": "button",
+          "x": 16,
+          "y": 16,
+          "width": 97.5625,
+          "height": 40,
+          "fontSize": "16px",
+          "fontWeight": "600",
+          "lineHeight": "22px",
+          "direction": "ltr",
+          "invalid": null,
+          "value": ""
+        },
+        {
+          "tag": "input",
+          "x": 16,
+          "y": 72,
+          "width": 328,
+          "height": 40,
+          "fontSize": "16px",
+          "fontWeight": "400",
+          "lineHeight": "22px",
+          "direction": "ltr",
+          "invalid": null,
+          "readOnly": false,
+          "placeholder": "Enter a name",
+          "value": "Save"
+        },
+        {
+          "tag": "select",
+          "x": 16,
+          "y": 128,
+          "width": 328,
+          "height": 40,
+          "fontSize": "16px",
+          "fontWeight": "400",
+          "lineHeight": "22px",
+          "direction": "ltr",
+          "invalid": null,
+          "value": "Auto"
+        }
+      ],
+      "trace": {
+        "events": [
+          "pressed",
+          "pressed",
+          [
+            "change",
+            "x"
+          ],
+          [
+            "change",
+            "Save"
+          ],
+          [
+            "change",
+            "Manual"
+          ]
+        ],
+        "focus": "SELECT",
+        "name": "Save",
+        "mode": "Manual"
+      },
+      "image": "b25ed54ebb6443442955d6e7c88b033efc8cfb7fff25c1114bf8ca5293fff09f"
+    },
+    "dark-2-constrained": {
+      "scale": 2,
+      "theme": "dark",
+      "fixture": "constrained",
+      "geometry": [
+        {
+          "tag": "button",
+          "x": 16,
+          "y": 16,
+          "width": 148,
+          "height": 72,
+          "fontSize": "14px",
+          "fontWeight": "600",
+          "lineHeight": "20px",
+          "direction": "ltr",
+          "invalid": null,
+          "value": ""
+        },
+        {
+          "tag": "input",
+          "x": 16,
+          "y": 104,
+          "width": 148,
+          "height": 32,
+          "fontSize": "14px",
+          "fontWeight": "400",
+          "lineHeight": "20px",
+          "direction": "ltr",
+          "invalid": null,
+          "readOnly": false,
+          "placeholder": "Enter a name",
+          "value": "Save the current document and continue"
+        },
+        {
+          "tag": "select",
+          "x": 16,
+          "y": 152,
+          "width": 148,
+          "height": 32,
+          "fontSize": "14px",
+          "fontWeight": "400",
+          "lineHeight": "20px",
+          "direction": "ltr",
+          "invalid": null,
+          "value": "Auto"
+        }
+      ],
+      "trace": {
+        "events": [
+          "pressed",
+          "pressed",
+          [
+            "change",
+            "x"
+          ],
+          [
+            "change",
+            "Save the current document and continue"
+          ],
+          [
+            "change",
+            "Manual"
+          ]
+        ],
+        "focus": "SELECT",
+        "name": "Save the current document and continue",
+        "mode": "Manual"
+      },
+      "image": "596e235b2d76693577e189bc53fcb4e143aade7a3d641477d6920e0b69ebb4df"
+    },
+    "dark-2-cjk": {
+      "scale": 2,
+      "theme": "dark",
+      "fixture": "cjk",
+      "geometry": [
+        {
+          "tag": "button",
+          "x": 16,
+          "y": 16,
+          "width": 117.703125,
+          "height": 32,
+          "fontSize": "14px",
+          "fontWeight": "600",
+          "lineHeight": "20px",
+          "direction": "ltr",
+          "invalid": null,
+          "value": ""
+        },
+        {
+          "tag": "input",
+          "x": 16,
+          "y": 64,
+          "width": 328,
+          "height": 32,
+          "fontSize": "14px",
+          "fontWeight": "400",
+          "lineHeight": "20px",
+          "direction": "ltr",
+          "invalid": null,
+          "readOnly": false,
+          "placeholder": "Enter a name",
+          "value": "保存 文書 저장"
+        },
+        {
+          "tag": "select",
+          "x": 16,
+          "y": 112,
+          "width": 328,
+          "height": 32,
+          "fontSize": "14px",
+          "fontWeight": "400",
+          "lineHeight": "20px",
+          "direction": "ltr",
+          "invalid": null,
+          "value": "自动"
+        }
+      ],
+      "trace": {
+        "events": [
+          "pressed",
+          "pressed",
+          [
+            "change",
+            "x"
+          ],
+          [
+            "change",
+            "保存 文書 저장"
+          ],
+          [
+            "change",
+            "Manual"
+          ]
+        ],
+        "focus": "SELECT",
+        "name": "保存 文書 저장",
+        "mode": "Manual"
+      },
+      "image": "ed566859f3cafaab24beb3301161038808157ea5a902684e9c184f93a10967af"
+    },
+    "dark-2-rtl": {
+      "scale": 2,
+      "theme": "dark",
+      "fixture": "rtl",
+      "geometry": [
+        {
+          "tag": "button",
+          "x": 248,
+          "y": 16,
+          "width": 96,
+          "height": 32,
+          "fontSize": "14px",
+          "fontWeight": "600",
+          "lineHeight": "20px",
+          "direction": "rtl",
+          "invalid": null,
+          "value": ""
+        },
+        {
+          "tag": "input",
+          "x": 16,
+          "y": 64,
+          "width": 328,
+          "height": 32,
+          "fontSize": "14px",
+          "fontWeight": "400",
+          "lineHeight": "20px",
+          "direction": "rtl",
+          "invalid": null,
+          "readOnly": false,
+          "placeholder": "Enter a name",
+          "value": "حفظ"
+        },
+        {
+          "tag": "select",
+          "x": 16,
+          "y": 112,
+          "width": 328,
+          "height": 32,
+          "fontSize": "14px",
+          "fontWeight": "400",
+          "lineHeight": "20px",
+          "direction": "rtl",
+          "invalid": null,
+          "value": "تلقائي"
+        }
+      ],
+      "trace": {
+        "events": [
+          "pressed",
+          "pressed",
+          [
+            "change",
+            "x"
+          ],
+          [
+            "change",
+            "حفظ"
+          ],
+          [
+            "change",
+            "Manual"
+          ]
+        ],
+        "focus": "SELECT",
+        "name": "حفظ",
+        "mode": "Manual"
+      },
+      "image": "9a79bf55d7eb7d5145784a370a6b23f5524c257af3327c3786ee85ee797c850e"
+    },
+    "dark-2-invalid": {
+      "scale": 2,
+      "theme": "dark",
+      "fixture": "invalid",
+      "geometry": [
+        {
+          "tag": "button",
+          "x": 16,
+          "y": 16,
+          "width": 96,
+          "height": 32,
+          "fontSize": "14px",
+          "fontWeight": "600",
+          "lineHeight": "20px",
+          "direction": "ltr",
+          "invalid": null,
+          "value": ""
+        },
+        {
+          "tag": "input",
+          "x": 16,
+          "y": 64,
+          "width": 328,
+          "height": 32,
+          "fontSize": "14px",
+          "fontWeight": "400",
+          "lineHeight": "20px",
+          "direction": "ltr",
+          "invalid": "true",
+          "readOnly": false,
+          "placeholder": "Enter a name",
+          "value": "42"
+        },
+        {
+          "tag": "select",
+          "x": 16,
+          "y": 112,
+          "width": 328,
+          "height": 32,
+          "fontSize": "14px",
+          "fontWeight": "400",
+          "lineHeight": "20px",
+          "direction": "ltr",
+          "invalid": "true",
+          "value": "Auto"
+        }
+      ],
+      "trace": {
+        "events": [
+          "pressed",
+          "pressed",
+          [
+            "change",
+            "x"
+          ],
+          [
+            "change",
+            "42"
+          ],
+          [
+            "change",
+            "Manual"
+          ]
+        ],
+        "focus": "SELECT",
+        "name": "42",
+        "mode": "Manual"
+      },
+      "image": "387978b2286ca53c936e43a5aa517827bf443ddea64b2d56c90200aecb2ec733"
+    },
+    "dark-2-placeholder": {
+      "scale": 2,
+      "theme": "dark",
+      "fixture": "placeholder",
+      "geometry": [
+        {
+          "tag": "button",
+          "x": 16,
+          "y": 16,
+          "width": 96,
+          "height": 32,
+          "fontSize": "14px",
+          "fontWeight": "600",
+          "lineHeight": "20px",
+          "direction": "ltr",
+          "invalid": null,
+          "value": ""
+        },
+        {
+          "tag": "input",
+          "x": 16,
+          "y": 64,
+          "width": 328,
+          "height": 32,
+          "fontSize": "14px",
+          "fontWeight": "400",
+          "lineHeight": "20px",
+          "direction": "ltr",
+          "invalid": null,
+          "readOnly": false,
+          "placeholder": "Enter a name",
+          "value": ""
+        },
+        {
+          "tag": "select",
+          "x": 16,
+          "y": 112,
+          "width": 328,
+          "height": 32,
+          "fontSize": "14px",
+          "fontWeight": "400",
+          "lineHeight": "20px",
+          "direction": "ltr",
+          "invalid": null,
+          "value": "Auto"
+        }
+      ],
+      "trace": {
+        "events": [
+          "pressed",
+          "pressed",
+          [
+            "change",
+            "x"
+          ],
+          [
+            "change",
+            ""
+          ],
+          [
+            "change",
+            "Manual"
+          ]
+        ],
+        "focus": "SELECT",
+        "name": "",
+        "mode": "Manual"
+      },
+      "image": "3f9c52b140e8d9bae0106dfb143a9f525c558d09461ca477a52d91a870a0d103"
+    },
+    "dark-2-readonly": {
+      "scale": 2,
+      "theme": "dark",
+      "fixture": "readonly",
+      "geometry": [
+        {
+          "tag": "button",
+          "x": 16,
+          "y": 16,
+          "width": 96,
+          "height": 32,
+          "fontSize": "14px",
+          "fontWeight": "600",
+          "lineHeight": "20px",
+          "direction": "ltr",
+          "invalid": null,
+          "value": ""
+        },
+        {
+          "tag": "input",
+          "x": 16,
+          "y": 64,
+          "width": 328,
+          "height": 32,
+          "fontSize": "14px",
+          "fontWeight": "400",
+          "lineHeight": "20px",
+          "direction": "ltr",
+          "invalid": null,
+          "readOnly": true,
+          "placeholder": "Enter a name",
+          "value": "Save"
+        },
+        {
+          "tag": "select",
+          "x": 16,
+          "y": 112,
+          "width": 328,
+          "height": 32,
+          "fontSize": "14px",
+          "fontWeight": "400",
+          "lineHeight": "20px",
+          "direction": "ltr",
+          "invalid": null,
+          "value": "Auto"
+        }
+      ],
+      "trace": {
+        "events": [
+          "pressed",
+          "pressed",
+          [
+            "change",
+            "Manual"
+          ]
+        ],
+        "focus": "SELECT",
+        "name": "Save",
+        "mode": "Manual"
+      },
+      "image": "f734e486bb82f8cd01d08365e0acbfbac13d55213e473fd6122533bee474d3fa"
+    }
+  }
+}

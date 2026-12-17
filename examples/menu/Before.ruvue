@@ -1,0 +1,13 @@
+<script setup lang="ts">
+import Button from '../../crates/rufluent/components/Button.ruvue'
+import Theme from '../../crates/rufluent/components/Theme.ruvue'
+import Commands from './Commands.ruvue'
+</script>
+<template>
+  <Window width="360px" height="360px">
+    <Theme><div class="stack"><Button label="Before"/><Commands/></div></Theme>
+  </Window>
+</template>
+<style scoped>
+.stack { flex-direction: column; }
+</style>

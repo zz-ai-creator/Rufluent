@@ -1,0 +1,28 @@
+<script setup lang="ts">
+import Theme from '../../crates/rufluent/components/Theme.ruvue'
+import Button from '../../crates/rufluent/components/Button.ruvue'
+import Input from '../../crates/rufluent/components/Input.ruvue'
+const value = ref("")
+const history = ref("Events")
+const current = computed<string>(() => "Value[" + value.value + "]")
+function activated(label: string) { history.value += " " + label }
+function edited(next: string) { history.value += " [" + next + "]" }
+</script>
+<template>
+  <Window width="640px" height="360px">
+    <Theme>
+      <div class="stack">
+        <Button label="Save" @pressed="activated"/>
+        <Button label="Locked" disabled @pressed="activated"/>
+        <Button label="Send" @pressed="activated"/>
+        <div class="field"><Input ariaLabel="Name" v-model="value" @update:modelValue="edited"/></div>
+        <Text :text="current"/>
+        <Text :text="history"/>
+      </div>
+    </Theme>
+  </Window>
+</template>
+<style scoped>
+.stack { padding: 16px; gap: 16px; flex-direction: column; align-items: flex-start; }
+.field { width: 200px; flex-direction: column; }
+</style>

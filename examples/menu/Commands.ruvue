@@ -1,0 +1,33 @@
+<script setup lang="ts">
+import Button from '../../crates/rufluent/components/Button.ruvue'
+import Menu from '../../crates/rufluent/components/overlay/Menu.ruvue'
+import MenuTrigger from '../../crates/rufluent/components/overlay/MenuTrigger.ruvue'
+import MenuPopover from '../../crates/rufluent/components/overlay/MenuPopover.ruvue'
+import MenuList from '../../crates/rufluent/components/overlay/MenuList.ruvue'
+import MenuItem from '../../crates/rufluent/components/overlay/MenuItem.ruvue'
+const opened = ref(false)
+const emit = defineEmits<{ openChange: [open: boolean]; command: [label: string] }>()
+function dismiss() { emit('openChange', false) }
+function execute(label: string) { emit('command', label) }
+</script>
+<template>
+  <div class="row">
+    <Menu v-model="opened">
+      <MenuTrigger label="Actions" id="actions"/>
+      <dialog class="host" popover="auto" v-model="opened" width="138px" gap="0px" height="110px" @close="dismiss">
+        <MenuPopover>
+          <MenuList>
+            <MenuItem label="Copy" @activate="execute"/>
+            <MenuItem label="Paste" disabled @activate="execute"/>
+            <MenuItem label="Delete" @activate="execute"/>
+          </MenuList>
+        </MenuPopover>
+      </dialog>
+    </Menu>
+    <Button label="After"/>
+  </div>
+</template>
+<style scoped>
+.host { overflow: visible; }
+.row { flex-direction: row; gap: 16px; padding: 16px; align-items: flex-start; }
+</style>

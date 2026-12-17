@@ -1,0 +1,43 @@
+<script setup>
+import Body1 from '../../crates/rufluent/components/typography/Body1.ruvue'
+import Body1Strong from '../../crates/rufluent/components/typography/Body1Strong.ruvue'
+import Body1Stronger from '../../crates/rufluent/components/typography/Body1Stronger.ruvue'
+import Body2 from '../../crates/rufluent/components/typography/Body2.ruvue'
+import Caption1 from '../../crates/rufluent/components/typography/Caption1.ruvue'
+import Caption1Strong from '../../crates/rufluent/components/typography/Caption1Strong.ruvue'
+import Caption1Stronger from '../../crates/rufluent/components/typography/Caption1Stronger.ruvue'
+import Caption2 from '../../crates/rufluent/components/typography/Caption2.ruvue'
+import Caption2Strong from '../../crates/rufluent/components/typography/Caption2Strong.ruvue'
+import Subtitle1 from '../../crates/rufluent/components/typography/Subtitle1.ruvue'
+import Subtitle2 from '../../crates/rufluent/components/typography/Subtitle2.ruvue'
+import Subtitle2Stronger from '../../crates/rufluent/components/typography/Subtitle2Stronger.ruvue'
+import Title1 from '../../crates/rufluent/components/typography/Title1.ruvue'
+import Title2 from '../../crates/rufluent/components/typography/Title2.ruvue'
+import Title3 from '../../crates/rufluent/components/typography/Title3.ruvue'
+import LargeTitle from '../../crates/rufluent/components/typography/LargeTitle.ruvue'
+import Display from '../../crates/rufluent/components/typography/Display.ruvue'
+</script>
+<template>
+  <div class="stack">
+    <Body1><Text>Body1</Text></Body1>
+    <Body1Strong><Text>Body1Strong</Text></Body1Strong>
+    <Body1Stronger><Text>Body1Stronger</Text></Body1Stronger>
+    <Body2><Text>Body2</Text></Body2>
+    <Caption1><Text>Caption1</Text></Caption1>
+    <Caption1Strong><Text>Caption1Strong</Text></Caption1Strong>
+    <Caption1Stronger><Text>Caption1Stronger</Text></Caption1Stronger>
+    <Caption2><Text>Caption2</Text></Caption2>
+    <Caption2Strong><Text>Caption2Strong</Text></Caption2Strong>
+    <Subtitle1><Text>Subtitle1</Text></Subtitle1>
+    <Subtitle2><Text>Subtitle2</Text></Subtitle2>
+    <Subtitle2Stronger><Text>Subtitle2Stronger</Text></Subtitle2Stronger>
+    <Title1><Text>Title1</Text></Title1>
+    <Title2><Text>Title2</Text></Title2>
+    <Title3><Text>Title3</Text></Title3>
+    <LargeTitle><Text>LargeTitle</Text></LargeTitle>
+    <Display><Text>Display</Text></Display>
+  </div>
+</template>
+<style scoped>
+.stack { padding: 16px; gap: 6px; flex-direction: column; align-items: flex-start; }
+</style>

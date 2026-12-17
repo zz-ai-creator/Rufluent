@@ -1,0 +1,12 @@
+<script setup>
+import Theme from '../../../crates/rufluent/components/Theme.ruvue'
+import Labels from '../../../examples/label/Labels.ruvue'
+import Choices from '../../../examples/choices/Choices.ruvue'
+import Toggle from '../../../crates/rufluent/components/forms/Switch.ruvue'
+const enabled = ref(false)
+</script>
+<template>
+  <Window title="Forms" width="360px" height="560px">
+    <Theme><Labels/><Choices/><Toggle label="Enabled" v-model="enabled"/></Theme>
+  </Window>
+</template>

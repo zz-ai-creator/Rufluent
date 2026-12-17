@@ -1,0 +1,45 @@
+<script setup lang="ts">
+const props = withDefaults(defineProps<{ label: string; value: string; labelPosition?: string; disabled?: boolean }>(), { labelPosition: "after", disabled: false })
+const model = defineModel<string>()
+const emit = defineEmits<{ change: [value: string] }>()
+function select(value: string) {
+  model.value = value
+  emit('change', value)
+}
+const group = inject('rufluent.RadioGroup', { model, select, props: { layout: "vertical" } })
+const below = computed<boolean>(() => props.labelPosition === "below" || group.props.layout === "horizontal-stacked")
+const checked = computed<boolean>(() => group.model.value === props.value)
+function activate() {
+  if (props.disabled || checked.value) return
+  group.select(props.value)
+}
+</script>
+<template>
+  <div class="choice" :class="{ below: below }" role="radio" :aria-label="label" :aria-checked="checked" :disabled="disabled" @click="activate">
+    <div class="indicator" :class="{ selected: checked, locked: disabled }">
+      <div v-if="checked" class="dot" :class="{ dotMuted: disabled }"/>
+    </div>
+    <div class="caption" :class="{ checked: checked, muted: disabled }"><Text>{{ label }}</Text></div>
+  </div>
+</template>
+<style scoped>
+.choice { flex-direction: row; align-items: flex-start; }
+.indicator { margin: 8px; width: 16px; height: 16px; border-width: 1px; border-color: var(--bottomStroke); border-radius: 10000px; align-items: center; justify-content: center; }
+.caption { padding: 8px 8px 8px 4px; margin: -2px 0px; font-size: 14px; line-height: 20px; color: var(--bottomStroke); }
+.below { flex-direction: column; align-items: center; }
+.below .caption { padding: 4px 8px 8px 8px; margin: 0px; text-align: center; }
+.choice:hover .indicator { border-color: var(--bottomHover); }
+.choice:active .indicator { border-color: light-dark(#4d4d4d,#b3b3b3); }
+.choice:hover .caption { color: var(--mutedInk); }
+.choice:active .caption { color: var(--ink); }
+.checked { color: var(--ink); }
+.selected { border-color: var(--accent);  }
+.choice:hover .selected { border-color: light-dark(#115ea3,#62abf5);  }
+.choice:active .selected { border-color: var(--accentPressed);  }
+.dot { width: 10px; height: 10px; border-radius: 10000px; background: var(--accent); }
+.choice:hover .dot { background: light-dark(#115ea3,#62abf5); }
+.choice:active .dot { background: var(--accentPressed); }
+.dotMuted { background: var(--disabledInk); }
+.locked { border-color: var(--disabledStroke); color: var(--disabledInk); background: transparent; }
+.muted { color: var(--disabledInk); }
+</style>

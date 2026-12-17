@@ -1,0 +1,72 @@
+"""Verify every preset's resolved style, bounds and rendered ink against React."""
+import json
+from pathlib import Path
+import re
+import sys
+
+from PIL import Image, ImageChops
+from evidence import digest
+import preview
+
+cli,renderer,engine = sys.argv[1:]
+root = Path(".local/m10/typography")
+ref = json.loads((root/"reference.json").read_text())
+entry = Path("examples/typography/App.ruvue")
+files = [entry,entry.with_name("Presets.ruvue"),Path("tools/typography.py"),Path("tools/preview.py"),
+         Path("catalog/themes.json"),Path("tools/presets.py"),Path("crates/rufluent/components/Theme.ruvue"),
+         *sorted(Path("crates/rufluent/components/typography").glob("*.ruvue")),
+         *[Path("tools/reference")/n for n in ("typography.cjs","typography.jsx","stable.cjs","package-lock.json")]]
+report = dict(engine=engine,cliSha256=digest(Path(cli)),browser=ref["browser"],version=ref["version"],
+              sources={p.as_posix():digest(p) for p in files},cases={},issues=[])
+if ref["version"]!="9.75.0" or set(ref["cases"])!={"light-1","light-2","dark-1","dark-2"}:
+    raise ValueError("Unexpected typography reference")
+for key,case in ref["cases"].items():
+    theme,ratio = key.split("-")
+    scale = int(ratio)
+    web = root/(key+".png")
+    if case["hashes"]!=[digest(web)]*5 or len(case["rows"])!=17:
+        raise ValueError("Unstable or incomplete Web capture")
+    def run(action,*args):
+        cmd = [cli,action,str(entry),"--backend","ruvis","--ruvis-path",renderer,
+               "--theme",theme,"--scale",ratio,"--engine",engine,"--json",*args]
+        result = preview.run(cmd,capture_output=True,encoding="utf8",timeout=150)
+        data = json.loads(result.stdout)
+        if result.returncode or not data["ok"] or data["engine"]!=engine:
+            raise RuntimeError(data["diagnostics"])
+        return data
+    native = root/(key+"-"+engine+".png")
+    steps = [{"screenshot":native.as_posix()}]
+    for row in case["rows"]:
+        color = bytes(map(int,re.findall(r"\d+",row["color"]))).hex()
+        steps.append({"assertStyle":dict(label=row["text"],color="#"+color,
+            fontSize=int(row["fontSize"][:-2]),fontWeight=int(row["fontWeight"]))})
+    scenario = root/(key+".json")
+    scenario.write_text(json.dumps(steps))
+    trace = run("test","--scenario",str(scenario))
+    if len(trace["steps"])!=len(steps) or not all(s["ok"] for s in trace["steps"]):
+        raise ValueError("Missing style checks")
+    nodes = run("tree")["elements"]
+    images = [Image.open(path).convert("RGB") for path in (web,native)]
+    if any(im.size!=(400*scale,640*scale) for im in images):
+        raise ValueError("Incorrect viewport")
+    rows = []
+    for row in case["rows"]:
+        node, = [n for n in nodes if n["text"]==row["text"]]
+        box = node["bounds"]
+        def edges(b):
+            return b["x"],b["y"],b["x"]+b["width"],b["y"]+b["height"]
+        delta = max(abs(a-b) for a,b in zip(edges(box),edges(row)))
+        region = (0,(row["y"]-2)*scale,400*scale,(row["y"]+row["height"]+2)*scale)
+        def ink(im):
+            crop = im.crop(region)
+            bg = Image.new("RGB",crop.size,im.getpixel((0,0)))
+            return ImageChops.difference(crop,bg).convert("L").point(lambda x:255 if x>32 else 0).getbbox()
+        a,b = map(ink,images)
+        error = max(abs(x-y) for x,y in zip(a,b))/scale
+        rows.append(dict(reference=row,native=box,ink=[a,b],edgeError=delta,inkError=error))
+        if delta>1 or error>1:
+            report["issues"].append([key,row["text"],delta,error])
+    report["cases"][key] = dict(frames=case["hashes"],native=digest(native),styles=steps[1:],rows=rows)
+Path(f"catalog/typography-{engine}.json").write_text(json.dumps(report,indent=2)+"\n",newline="\n")
+print(engine,report["issues"])
+sys.exit(int(bool(report["issues"])))

@@ -1,0 +1,39 @@
+<script setup lang="ts">
+import Theme from '../../crates/rufluent/components/Theme.ruvue'
+import Button from '../../crates/rufluent/components/Button.ruvue'
+const count = ref(0)
+const status = computed<string>(() => "Count " + count.value)
+function save(label: string) { count.value++ }
+</script>
+<template>
+  <Window width="220px" height="360px">
+    <Theme>
+      <div class="stack">
+        <Button size="small" label="Save" ariaLabel="small before" @pressed="save">
+          <template #icon><Text class="icon">+</Text></template>
+        </Button>
+        <Button size="small" iconPosition="after" label="Save" ariaLabel="small after" @pressed="save">
+          <template #icon><Text class="icon">+</Text></template>
+        </Button>
+        <Button size="medium" label="Save" ariaLabel="medium before" @pressed="save">
+          <template #icon><Text class="icon">+</Text></template>
+        </Button>
+        <Button size="medium" iconPosition="after" label="Save" ariaLabel="medium after" @pressed="save">
+          <template #icon><Text class="icon">+</Text></template>
+        </Button>
+        <Button size="large" label="Save" ariaLabel="large before" @pressed="save">
+          <template #icon><Text class="largeIcon">+</Text></template>
+        </Button>
+        <Button size="large" iconPosition="after" label="Save" ariaLabel="large after" @pressed="save">
+          <template #icon><Text class="largeIcon">+</Text></template>
+        </Button>
+        <Text :text="status"/>
+      </div>
+    </Theme>
+  </Window>
+</template>
+<style scoped>
+.stack { padding: 16px; gap: 16px; flex-direction: column; align-items: flex-start; }
+.icon { width: 20px; height: 20px; font-size: 20px; line-height: 20px; text-align: center; font-weight: 400; }
+.largeIcon { width: 24px; height: 24px; font-size: 24px; line-height: 24px; text-align: center; font-weight: 400; }
+</style>

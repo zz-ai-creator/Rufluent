@@ -1,0 +1,25 @@
+<script setup>
+import Theme from '../../crates/rufluent/components/Theme.ruvue'
+import Typography from '../../crates/rufluent/components/foundations/Text.ruvue'
+import Icon from '../../crates/rufluent/components/foundations/Icon.ruvue'
+import Arrow from '../../crates/rufluent/icons/Arrow.ruvue'
+import Divider from '../../crates/rufluent/components/foundations/Divider.ruvue'
+import Avatar from '../../crates/rufluent/components/foundations/Avatar.ruvue'
+import Badge from '../../crates/rufluent/components/foundations/Badge.ruvue'
+</script>
+<template>
+  <Theme>
+    <div class="stack">
+      <Typography><Text>Body</Text></Typography>
+      <Typography :size="400" weight="semibold"><Text>Heading</Text></Typography>
+      <Icon><Arrow/></Icon>
+      <Divider/>
+      <Badge><Text>New</Text></Badge>
+      <Avatar initials="AM"/>
+      <Avatar initials="AM" :size="40" shape="square"/>
+    </div>
+  </Theme>
+</template>
+<style scoped>
+.stack { flex: 1 1 auto; flex-direction: column; align-items: flex-start; gap: 12px; padding: 16px; }
+</style>

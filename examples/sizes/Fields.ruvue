@@ -1,0 +1,35 @@
+<script setup lang="ts">
+import Theme from '../../crates/rufluent/components/Theme.ruvue'
+import Input from '../../crates/rufluent/components/Input.ruvue'
+import Select from '../../crates/rufluent/components/Select.ruvue'
+const first = ref("Save")
+const second = ref("Save")
+const third = ref("Save")
+const amount = ref("42")
+const smallMode = ref("Auto")
+const mediumMode = ref("Auto")
+const largeMode = ref("Auto")
+const invalidMode = ref("Auto")
+</script>
+<template>
+  <Window width="360px" height="440px">
+    <Theme>
+      <div class="fields">
+        <Input ariaLabel="Small Name" size="small" v-model="first"/>
+        <Select ariaLabel="Small Mode" size="small" v-model="smallMode"/>
+        <Input ariaLabel="Medium Name" v-model="second"/>
+        <Select ariaLabel="Medium Mode" v-model="mediumMode"/>
+        <Input ariaLabel="Large Name" size="large" v-model="third"/>
+        <Select ariaLabel="Large Mode" size="large" v-model="largeMode"/>
+        <Input ariaLabel="Invalid Name" invalid v-model="amount">
+          <template #contentBefore><Text>$</Text></template>
+          <template #contentAfter><Text>USD</Text></template>
+        </Input>
+        <Select ariaLabel="Invalid Mode" invalid v-model="invalidMode"/>
+      </div>
+    </Theme>
+  </Window>
+</template>
+<style scoped>
+.fields { padding: 16px; gap: 16px; flex-direction: column; }
+</style>

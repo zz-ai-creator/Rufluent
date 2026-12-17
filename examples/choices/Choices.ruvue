@@ -1,0 +1,23 @@
+<script setup>
+import Checkbox from '../../crates/rufluent/components/forms/Checkbox.ruvue'
+import Radio from '../../crates/rufluent/components/forms/Radio.ruvue'
+const read = ref(false)
+const write = ref(true)
+const locked = ref(true)
+const selected = ref("first")
+const count = ref(0)
+function record() { count.value++ }
+</script>
+<template>
+  <div class="stack">
+    <Checkbox label="Read" v-model="read" @change="record"/>
+    <Checkbox label="Write" v-model="write"/>
+    <Checkbox label="Locked" v-model="locked" disabled/>
+    <Radio label="First" value="first" v-model="selected" @change="record"/>
+    <Radio label="Second" value="second" v-model="selected" @change="record"/>
+    <Radio label="Disabled" value="third" v-model="selected" @change="record" disabled/>
+  </div>
+</template>
+<style scoped>
+.stack { padding: 16px; gap: 8px; flex-direction: column; align-items: flex-start; }
+</style>

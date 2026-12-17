@@ -1,0 +1,35 @@
+[
+  {
+    "assertSemantics": {
+      "label": "Read",
+      "role": "Checkbox",
+      "checked": false
+    }
+  },
+  {
+    "key": "Tab"
+  },
+  {
+    "assertFocused": "Read"
+  },
+  {
+    "key": "Space"
+  },
+  {
+    "assertSemantics": {
+      "label": "Read",
+      "role": "Checkbox",
+      "checked": true
+    }
+  },
+  {
+    "click": "Read"
+  },
+  {
+    "assertSemantics": {
+      "label": "Read",
+      "role": "Checkbox",
+      "checked": false
+    }
+  }
+]

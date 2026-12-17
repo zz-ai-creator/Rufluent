@@ -1,0 +1,53 @@
+<script setup lang="ts">
+const props = withDefaults(defineProps<{ label: string; ariaLabel?: string; disabled?: boolean; size?: string; appearance?: string; shape?: string; iconPosition?: string }>(), { ariaLabel: "", disabled: false, size: "medium", appearance: "secondary", shape: "rounded", iconPosition: "before" })
+const name = computed<string>(() => props.ariaLabel || props.label)
+const small = computed<boolean>(() => props.size === "small")
+const large = computed<boolean>(() => props.size === "large")
+const primary = computed<boolean>(() => props.appearance === "primary")
+const outline = computed<boolean>(() => props.appearance === "outline")
+const subtle = computed<boolean>(() => props.appearance === "subtle")
+const transparent = computed<boolean>(() => props.appearance === "transparent")
+const square = computed<boolean>(() => props.shape === "square")
+const circular = computed<boolean>(() => props.shape === "circular")
+const after = computed<boolean>(() => props.iconPosition === "after")
+const emit = defineEmits<{ pressed: [label: string] }>()
+function activate() { emit('pressed', props.label) }
+</script>
+<template>
+  <div class="action" :class="{ primary: primary, outline: outline, subtle: subtle, transparent: transparent, square: square, circular: circular }" :accessible-label="name" :disabled="disabled" @click="activate">
+    <div class="content" :class="{ small: small, large: large, after: after }">
+      <slot name="icon"/>
+      <slot><Text class="label">{{ label }}</Text></slot>
+    </div>
+  </div>
+</template>
+<style scoped>
+.action { max-width: 100%; background: var(--surface); border: 1px solid #d1d1d1; border-color: var(--stroke); border-radius: 4px; align-items: center; justify-content: center; }
+.content { align-items: center; max-width: 100%; flex-direction: row; gap: 6px; font-size: 14px; line-height: 20px; min-height: 30px; min-width: 94px; justify-content: center; padding: 5px 12px; font-weight: 600; }
+.after { flex-direction: row-reverse; }
+.label { min-width: 0px; max-width: 100%; flex-shrink: 1; white-space: normal; text-align: center; }
+.small { min-width: 62px; min-height: 22px; padding: 1px 8px; gap: 4px; font-size: 12px; line-height: 16px; font-weight: 400; }
+.large { min-height: 38px; padding: 7px 16px; font-size: 16px; line-height: 22px; }
+.action:hover { background: var(--hover); border-color: var(--hoverStroke, #c7c7c7); }
+.action:active { background: var(--pressed); border-color: var(--pressedStroke, #b3b3b3); }
+.square { border-radius: 0px; }
+.circular { border-radius: 10000px; }
+.primary { background: var(--brand, #0f6cbd); border-color: var(--brand, #0f6cbd); color: var(--onBrand, #ffffff); }
+.primary:hover { background: var(--brandHover, #115ea3); border-color: var(--brandHover, #115ea3); }
+.primary:active { background: var(--brandPressed, #0c3b5e); border-color: var(--brandPressed, #0c3b5e); }
+.outline { background: #00000000; }
+.outline:hover { background: #00000000; }
+.outline:active { background: #00000000; }
+.subtle { background: #00000000; border-color: #00000000; color: var(--mutedInk, #424242); }
+.subtle:hover { background: var(--subtleHover, #f5f5f5); border-color: #00000000; color: var(--mutedHover, #242424); }
+.subtle:active { background: var(--subtlePressed, #e0e0e0); border-color: #00000000; color: var(--mutedPressed, #242424); }
+.transparent { background: #00000000; border-color: #00000000; color: var(--mutedInk, #424242); }
+.transparent:hover { background: #00000000; border-color: #00000000; color: var(--linkHover, #0f6cbd); }
+.transparent:active { background: #00000000; border-color: #00000000; color: var(--linkPressed, #115ea3); }
+.action:focus-visible { outline: 2px solid var(--focusStroke); outline-offset: -2px; }
+.action:disabled { background: var(--disabledSurface, #f0f0f0); border-color: var(--disabledStroke, #e0e0e0); color: var(--disabledInk, #bdbdbd); }
+.primary:disabled { border-color: var(--disabledSurface, #f0f0f0); }
+.outline:disabled { background: #00000000; }
+.subtle:disabled { background: #00000000; border-color: #00000000; }
+.transparent:disabled { background: #00000000; border-color: #00000000; }
+</style>

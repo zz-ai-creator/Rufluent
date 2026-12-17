@@ -1,0 +1,6 @@
+<template>
+  <div class="icon"><slot/></div>
+</template>
+<style scoped>
+.icon { flex: none; align-items: center; justify-content: center; }
+</style>

@@ -1,0 +1,12 @@
+<script setup>
+import Entry from './SlotEntry.ruvue'
+</script>
+<template>
+  <Window width="320px" height="120px" class="page">
+    <Entry/>
+    <Entry><template #before><Text>$</Text></template></Entry>
+  </Window>
+</template>
+<style scoped>
+.page { flex-direction: column; }
+</style>

@@ -1,0 +1,6 @@
+<template>
+  <div role="separator" class="divider"/>
+</template>
+<style scoped>
+.divider { margin: 4px -5px; height: 1px; background: light-dark(#e0e0e0, #525252); }
+</style>

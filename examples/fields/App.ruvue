@@ -1,0 +1,42 @@
+<script setup lang="ts">
+import Theme from '../../crates/rufluent/components/Theme.ruvue'
+import Input from '../../crates/rufluent/components/Input.ruvue'
+import Select from '../../crates/rufluent/components/Select.ruvue'
+const name = ref("Alex")
+const mode = ref("Auto")
+const edits = ref(0)
+const editLog = ref("No edits")
+function edited(next: string) {
+    edits.value++
+    editLog.value = "Edit " + edits.value + " / " + next + " / " + name.value
+}
+const changes = ref(0)
+const last = ref("None")
+const log = computed<string>(() => "Changes " + changes.value + " / " + last.value)
+function record(next: string) {
+    changes.value++
+    last.value = next
+}
+const summary = computed<string>(() => name.value + " / " + mode.value)
+function reset() {
+    name.value = "Sam"
+    mode.value = "Auto"
+}
+</script>
+<template>
+  <Window width="320px" height="320px">
+    <Theme>
+      <div class="form">
+        <Input ariaLabel="Name" v-model="name" @update:modelValue="edited"/>
+        <Select ariaLabel="Mode" v-model="mode" @change="record"/>
+        <Text :text="summary"/>
+        <Text :text="log"/>
+        <Text :text="editLog"/>
+        <div @click="reset" accessible-label="Reset"><Text>Reset</Text></div>
+      </div>
+    </Theme>
+  </Window>
+</template>
+<style scoped>
+.form { flex-direction: column; gap: 12px; padding: 16px; }
+</style>

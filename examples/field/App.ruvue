@@ -1,0 +1,7 @@
+<script setup>
+import Theme from '../../crates/rufluent/components/Theme.ruvue'
+import Fields from './Fields.ruvue'
+</script>
+<template>
+  <Window width="240px" height="480px"><Theme><Fields/></Theme></Window>
+</template>

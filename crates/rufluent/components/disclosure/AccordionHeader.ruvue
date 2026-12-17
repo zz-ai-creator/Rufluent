@@ -1,0 +1,39 @@
+<script setup lang="ts">
+const props = withDefaults(defineProps<{ label: string; size?: string; expandIconPosition?: string }>(), { size: "medium", expandIconPosition: "start" })
+const item = inject('rufluent.AccordionItem')
+const expanded = computed<boolean>(() => item.open.value)
+const locked = computed<boolean>(() => item.locked.value)
+const controls = computed<string>(() => item.props.panelId)
+const disabled = computed<boolean>(() => item.props.disabled)
+const end = computed<boolean>(() => props.expandIconPosition === "end")
+const small = computed<boolean>(() => props.size === "small")
+const large = computed<boolean>(() => props.size === "large")
+const extra = computed<boolean>(() => props.size === "extra-large")
+const down = computed<boolean>(() => props.expandIconPosition === "end" ? !item.open.value : item.open.value)
+const up = computed<boolean>(() => props.expandIconPosition === "end" && item.open.value)
+function activate() { item.toggle() }
+</script>
+<template>
+  <div class="header" role="button" :aria-controls="controls" :aria-disabled="locked" :aria-expanded="expanded" :class="{ muted: disabled, small: small, large: large, extra: extra, end: end }" :disabled="disabled" :aria-label="label" @click="activate">
+    <div class="chevron" :class="{ down: down, up: up }">
+      <slot name="expandIcon">
+        <svg class="glyph" viewBox="0 0 20 20"><path fill="currentColor" d="M7.65 4.15c.2-.2.5-.2.7 0l5.49 5.46c.21.22.21.57 0 .78l-5.49 5.47a.5.5 0 0 1-.7-.71L12.8 10 7.65 4.85a.5.5 0 0 1 0-.7"/></svg>
+      </slot>
+    </div>
+    <div class="content"><slot name="icon"/><slot><Text>{{ label }}</Text></slot></div>
+  </div>
+</template>
+<style scoped>
+.header { flex-direction: row; align-items: center; padding: 0px 12px 0px 10px; min-height: 44px; gap: 8px; color: var(--ink); font-size: 14px; line-height: 20px; }
+.muted { color: var(--disabledInk); }
+.header:focus-visible { outline: 2px solid var(--focusStroke); outline-offset: -2px; }
+.content { flex: 1 1 auto; align-items: center; }
+.small { min-height: 32px; font-size: 12px; }
+.large { font-size: 16px; line-height: 22px; }
+.extra { font-size: 20px; line-height: 28px; }
+.end { flex-direction: row-reverse; padding: 0px 10px 0px 12px; }
+.chevron { transition: transform 200ms ease-out; width: 20px; height: 20px; flex: none; }
+.glyph { width: 20px; height: 20px; }
+.down { transform: rotate(90deg); }
+.up { transform: rotate(-90deg); }
+</style>

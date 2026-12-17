@@ -1,0 +1,19 @@
+<script setup>
+import Button from '../../crates/rufluent/components/Button.ruvue'
+import Web from '../../crates/rufluent/components/Theme.ruvue'
+import Teams from '../../crates/rufluent/themes/Teams.ruvue'
+import TeamsV21 from '../../crates/rufluent/themes/TeamsV21.ruvue'
+import HighContrast from '../../crates/rufluent/themes/HighContrast.ruvue'
+import Sample from './Sample.ruvue'
+</script>
+<template>
+  <Window class="column" width="360px" height="448px">
+    <Web><Sample label="Web"><Button label="Web" appearance="primary"/></Sample></Web>
+    <Teams><Sample label="Teams"><Button label="Teams" appearance="primary"/></Sample></Teams>
+    <TeamsV21><Sample label="Teams v2.1"><Button label="Teams v2.1" appearance="primary"/></Sample></TeamsV21>
+    <HighContrast><Sample label="High contrast"><Button label="High contrast" appearance="primary"/></Sample></HighContrast>
+  </Window>
+</template>
+<style scoped>
+.column { flex-direction: column; }
+</style>

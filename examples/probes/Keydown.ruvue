@@ -1,0 +1,12 @@
+<script setup lang="ts">
+const last = ref("Ready")
+function activate() { last.value = "Pressed" }
+function down() { last.value = "ArrowDown" }
+function dismiss() { last.value = "Escape" }
+</script>
+<template>
+  <Window width="240px" height="100px">
+    <div @click="activate" accessible-label="Mode" @keydown.arrow-down.prevent="down" @keydown.escape.prevent="dismiss"><Text>Mode</Text></div>
+    <Text :text="last"/>
+  </Window>
+</template>

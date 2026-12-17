@@ -1,0 +1,14 @@
+<template>
+  <Window width="180px" height="100px" class="canvas">
+    <div class="row" aria-label="Copy" @click="activate"><Text>Copy</Text></div>
+  </Window>
+</template>
+<script setup>
+const clicks = ref(0)
+function activate() { clicks.value++ }
+</script>
+<style scoped>
+.canvas { flex-direction: column; padding: 16px; color-scheme: light dark; --ring: light-dark(#000000,#ffffff); background: light-dark(#ffffff,#292929); }
+.row { padding: 6px; height: 32px; border-radius: 2px; }
+.row:focus-visible { outline: none; box-shadow: 0 0 0 2px var(--ring); }
+</style>

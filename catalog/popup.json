@@ -1,0 +1,119 @@
+{
+  "cliSha256": "559761b193165ec5f445ec01d0b5c7c022377e333476be566543d53a79ca971c",
+  "sources": {
+    "catalog/popup-react.json": "300f84e95ef08acf0d18a63975874c337de85b645204e88e71d2bc5b05b496dc",
+    "examples/popup/App.ruvue": "cdf7d5b245a75d633ba0cdcf827eca75783abcfb6565681d3709a7e361b33c8a",
+    "tools/popup.py": "737f7bcc21a6b6cafdbb34fd78dff69f26502a205983fd489336fe49e98f7c3c",
+    "tools/reference/popup.cjs": "b9fc12016e847e3be3994533a9c700d520bc7210e15e53f884352e2dfa775cc8",
+    "tools/reference/app.jsx": "a7cfa0381646236748a595631669665d1efde92b1df1e51a7ed6e679b07500a4",
+    "tools/reference/package-lock.json": "a3e002df9d629a3cf0c1761b0410df6fec4904d21507d502060c96c027c85a1c",
+    "tools/preview.py": "77d19d5823b1c66f26911b0f5eb45f061332560c4773998e5d6f829a4b676243",
+    "crates/rufluent/icons/ChevronDown.ruvue": "e489a87e57521a5b1bee71c52071b368b27afd571e09f110974f9a7cf72d9202",
+    "crates/rufluent/components/Button.ruvue": "ff75ab57140535c14de947781f0b04c62da8b95303c06ca4a6ce94cb8ce08527",
+    "crates/rufluent/components/FieldSurface.ruvue": "777a67d627dfb0fa4e96da77c597162730f625aba445b43e0be06e73212b8b07",
+    "crates/rufluent/components/Input.ruvue": "2ec8b5b975c9e64ac11b4ee2ec4fc6b6619f1fc8af6fd02378cafac5891161a9",
+    "crates/rufluent/components/Select.ruvue": "95fd51b2f019ee69f78e3cda8381c98cc858e514c052038302fac8b892e779a6",
+    "crates/rufluent/components/Theme.ruvue": "9722f7d9752969c9ee2a418fa242b703df13e8fd1b1ecc86a7dc30f2956e384b"
+  },
+  "cases": {
+    "outside": {
+      "emissions": [
+        {
+          "args": [
+            "After"
+          ],
+          "key": "",
+          "name": "pressed",
+          "sequence": 1,
+          "site": 4
+        },
+        {
+          "args": [
+            "After"
+          ],
+          "key": "",
+          "name": "pressed",
+          "sequence": 2,
+          "site": 4
+        }
+      ],
+      "firstFailure": null
+    },
+    "outsidePending": {
+      "emissions": [
+        {
+          "args": [
+            "Manual"
+          ],
+          "key": "",
+          "name": "update:modelValue",
+          "sequence": 1,
+          "site": 1
+        },
+        {
+          "args": [
+            "Manual"
+          ],
+          "key": "",
+          "name": "change",
+          "sequence": 2,
+          "site": 1
+        },
+        {
+          "args": [
+            "After"
+          ],
+          "key": "",
+          "name": "pressed",
+          "sequence": 3,
+          "site": 4
+        },
+        {
+          "args": [
+            "After"
+          ],
+          "key": "",
+          "name": "pressed",
+          "sequence": 4,
+          "site": 4
+        }
+      ],
+      "firstFailure": null
+    },
+    "repeat": {
+      "emissions": [],
+      "firstFailure": null
+    },
+    "dismiss": {
+      "emissions": [],
+      "firstFailure": null
+    },
+    "commit": {
+      "emissions": [
+        {
+          "args": [
+            "Manual"
+          ],
+          "key": "",
+          "name": "update:modelValue",
+          "sequence": 1,
+          "site": 1
+        },
+        {
+          "args": [
+            "Manual"
+          ],
+          "key": "",
+          "name": "change",
+          "sequence": 2,
+          "site": 1
+        }
+      ],
+      "firstFailure": null
+    },
+    "layout": {
+      "emissions": [],
+      "firstFailure": null
+    }
+  }
+}

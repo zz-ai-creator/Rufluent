@@ -1,0 +1,13 @@
+<script setup>
+import FieldSurface from '../../crates/rufluent/components/FieldSurface.ruvue'
+const props = withDefaults(defineProps<{ controlId: string; name: string; invalid?: boolean }>(), { invalid: false })
+const value = defineModel<string>()
+</script>
+<template>
+  <FieldSurface size="medium" appearance="outline" :invalid="invalid" :disabled="false">
+    <input class="entry" :id="controlId" :aria-label="name" :aria-invalid="invalid" v-model="value"/>
+  </FieldSurface>
+</template>
+<style scoped>
+.entry { flex: 1 1 auto; height: 100%; padding: 0px 12px; color: var(--ink); background: transparent; }
+</style>

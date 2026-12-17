@@ -1,0 +1,886 @@
+{
+  "sources": {
+    "examples/icons/App.ruvue": "1ade661fd6537a3296156ba66ad02a973e26250c5cadb680c37f71af45f8ea90",
+    "examples/icons/test.json": "180c25fbc9fe7d680202f3265d3f0d6239f1293e22367b4f163987ee5f37b9d6",
+    "tools/reference/icons.jsx": "85b238cfeb319609f685a10aaa90413a620df822328d27d87e58728c140bd8ec",
+    "tools/reference/icons.cjs": "a51571ff1ec77e66dd5f75c3022af07c6a8905c3422256f268a0201c2344d5ef",
+    "tools/reference/package-lock.json": "a3e002df9d629a3cf0c1761b0410df6fec4904d21507d502060c96c027c85a1c",
+    "crates/rufluent/components/Button.ruvue": "ff75ab57140535c14de947781f0b04c62da8b95303c06ca4a6ce94cb8ce08527",
+    "crates/rufluent/components/Theme.ruvue": "9722f7d9752969c9ee2a418fa242b703df13e8fd1b1ecc86a7dc30f2956e384b"
+  },
+  "results": {
+    "light1": {
+      "small before": {
+        "native": {
+          "button": [
+            16.0,
+            16.0,
+            83.0,
+            40.0
+          ],
+          "icon": [
+            25.0,
+            18.0,
+            45.0,
+            38.0
+          ],
+          "gap": 4.0,
+          "position": "before"
+        },
+        "browser": {
+          "button": [
+            16,
+            16,
+            82.515625,
+            40
+          ],
+          "icon": [
+            25,
+            18,
+            45,
+            38
+          ],
+          "gap": 4,
+          "position": "before"
+        },
+        "maxEdgeError": 0.484375,
+        "changedPixels": 183
+      },
+      "small after": {
+        "native": {
+          "button": [
+            16.0,
+            56.0,
+            83.0,
+            80.0
+          ],
+          "icon": [
+            54.0,
+            58.0,
+            74.0,
+            78.0
+          ],
+          "gap": 4.0,
+          "position": "after"
+        },
+        "browser": {
+          "button": [
+            16,
+            56,
+            82.515625,
+            80
+          ],
+          "icon": [
+            53.515625,
+            58,
+            73.515625,
+            78
+          ],
+          "gap": 4.0,
+          "position": "after"
+        },
+        "maxEdgeError": 0.484375,
+        "changedPixels": 183
+      },
+      "medium before": {
+        "native": {
+          "button": [
+            16.0,
+            96.0,
+            112.0,
+            128.0
+          ],
+          "icon": [
+            36.0,
+            102.0,
+            56.0,
+            122.0
+          ],
+          "gap": 6.0,
+          "position": "before"
+        },
+        "browser": {
+          "button": [
+            16,
+            96,
+            112,
+            128
+          ],
+          "icon": [
+            36.3125,
+            102,
+            56.3125,
+            122
+          ],
+          "gap": 6.0,
+          "position": "before"
+        },
+        "maxEdgeError": 0.3125,
+        "changedPixels": 249
+      },
+      "medium after": {
+        "native": {
+          "button": [
+            16.0,
+            144.0,
+            112.0,
+            176.0
+          ],
+          "icon": [
+            72.0,
+            150.0,
+            92.0,
+            170.0
+          ],
+          "gap": 6.0,
+          "position": "after"
+        },
+        "browser": {
+          "button": [
+            16,
+            144,
+            112,
+            176
+          ],
+          "icon": [
+            71.6875,
+            150,
+            91.6875,
+            170
+          ],
+          "gap": 6.0,
+          "position": "after"
+        },
+        "maxEdgeError": 0.3125,
+        "changedPixels": 249
+      },
+      "large before": {
+        "native": {
+          "button": [
+            16.0,
+            192.0,
+            114.0,
+            232.0
+          ],
+          "icon": [
+            33.0,
+            200.0,
+            57.0,
+            224.0
+          ],
+          "gap": 6.0,
+          "position": "before"
+        },
+        "browser": {
+          "button": [
+            16,
+            192,
+            113.5625,
+            232
+          ],
+          "icon": [
+            33,
+            200,
+            57,
+            224
+          ],
+          "gap": 6,
+          "position": "before"
+        },
+        "maxEdgeError": 0.4375,
+        "changedPixels": 285
+      },
+      "large after": {
+        "native": {
+          "button": [
+            16.0,
+            248.0,
+            114.0,
+            288.0
+          ],
+          "icon": [
+            73.0,
+            256.0,
+            97.0,
+            280.0
+          ],
+          "gap": 6.0,
+          "position": "after"
+        },
+        "browser": {
+          "button": [
+            16,
+            248,
+            113.5625,
+            288
+          ],
+          "icon": [
+            72.5625,
+            256,
+            96.5625,
+            280
+          ],
+          "gap": 6.0,
+          "position": "after"
+        },
+        "maxEdgeError": 0.4375,
+        "changedPixels": 275
+      }
+    },
+    "light2": {
+      "small before": {
+        "native": {
+          "button": [
+            16.0,
+            16.0,
+            83.0,
+            40.0
+          ],
+          "icon": [
+            25.0,
+            18.0,
+            45.0,
+            38.0
+          ],
+          "gap": 4.0,
+          "position": "before"
+        },
+        "browser": {
+          "button": [
+            16,
+            16,
+            82.515625,
+            40
+          ],
+          "icon": [
+            25,
+            18,
+            45,
+            38
+          ],
+          "gap": 4,
+          "position": "before"
+        },
+        "maxEdgeError": 0.484375,
+        "changedPixels": 463
+      },
+      "small after": {
+        "native": {
+          "button": [
+            16.0,
+            56.0,
+            83.0,
+            80.0
+          ],
+          "icon": [
+            54.0,
+            58.0,
+            74.0,
+            78.0
+          ],
+          "gap": 4.0,
+          "position": "after"
+        },
+        "browser": {
+          "button": [
+            16,
+            56,
+            82.515625,
+            80
+          ],
+          "icon": [
+            53.515625,
+            58,
+            73.515625,
+            78
+          ],
+          "gap": 4.0,
+          "position": "after"
+        },
+        "maxEdgeError": 0.484375,
+        "changedPixels": 482
+      },
+      "medium before": {
+        "native": {
+          "button": [
+            16.0,
+            96.0,
+            112.0,
+            128.0
+          ],
+          "icon": [
+            36.0,
+            102.0,
+            56.0,
+            122.0
+          ],
+          "gap": 6.0,
+          "position": "before"
+        },
+        "browser": {
+          "button": [
+            16,
+            96,
+            112,
+            128
+          ],
+          "icon": [
+            36.3125,
+            102,
+            56.3125,
+            122
+          ],
+          "gap": 6.0,
+          "position": "before"
+        },
+        "maxEdgeError": 0.3125,
+        "changedPixels": 508
+      },
+      "medium after": {
+        "native": {
+          "button": [
+            16.0,
+            144.0,
+            112.0,
+            176.0
+          ],
+          "icon": [
+            72.0,
+            150.0,
+            92.0,
+            170.0
+          ],
+          "gap": 6.0,
+          "position": "after"
+        },
+        "browser": {
+          "button": [
+            16,
+            144,
+            112,
+            176
+          ],
+          "icon": [
+            71.6875,
+            150,
+            91.6875,
+            170
+          ],
+          "gap": 6.0,
+          "position": "after"
+        },
+        "maxEdgeError": 0.3125,
+        "changedPixels": 509
+      },
+      "large before": {
+        "native": {
+          "button": [
+            16.0,
+            192.0,
+            114.0,
+            232.0
+          ],
+          "icon": [
+            33.0,
+            200.0,
+            57.0,
+            224.0
+          ],
+          "gap": 6.0,
+          "position": "before"
+        },
+        "browser": {
+          "button": [
+            16,
+            192,
+            113.5625,
+            232
+          ],
+          "icon": [
+            33,
+            200,
+            57,
+            224
+          ],
+          "gap": 6,
+          "position": "before"
+        },
+        "maxEdgeError": 0.4375,
+        "changedPixels": 585
+      },
+      "large after": {
+        "native": {
+          "button": [
+            16.0,
+            248.0,
+            114.0,
+            288.0
+          ],
+          "icon": [
+            73.0,
+            256.0,
+            97.0,
+            280.0
+          ],
+          "gap": 6.0,
+          "position": "after"
+        },
+        "browser": {
+          "button": [
+            16,
+            248,
+            113.5625,
+            288
+          ],
+          "icon": [
+            72.5625,
+            256,
+            96.5625,
+            280
+          ],
+          "gap": 6.0,
+          "position": "after"
+        },
+        "maxEdgeError": 0.4375,
+        "changedPixels": 599
+      }
+    },
+    "dark1": {
+      "small before": {
+        "native": {
+          "button": [
+            16.0,
+            16.0,
+            83.0,
+            40.0
+          ],
+          "icon": [
+            25.0,
+            18.0,
+            45.0,
+            38.0
+          ],
+          "gap": 4.0,
+          "position": "before"
+        },
+        "browser": {
+          "button": [
+            16,
+            16,
+            82.515625,
+            40
+          ],
+          "icon": [
+            25,
+            18,
+            45,
+            38
+          ],
+          "gap": 4,
+          "position": "before"
+        },
+        "maxEdgeError": 0.484375,
+        "changedPixels": 187
+      },
+      "small after": {
+        "native": {
+          "button": [
+            16.0,
+            56.0,
+            83.0,
+            80.0
+          ],
+          "icon": [
+            54.0,
+            58.0,
+            74.0,
+            78.0
+          ],
+          "gap": 4.0,
+          "position": "after"
+        },
+        "browser": {
+          "button": [
+            16,
+            56,
+            82.515625,
+            80
+          ],
+          "icon": [
+            53.515625,
+            58,
+            73.515625,
+            78
+          ],
+          "gap": 4.0,
+          "position": "after"
+        },
+        "maxEdgeError": 0.484375,
+        "changedPixels": 187
+      },
+      "medium before": {
+        "native": {
+          "button": [
+            16.0,
+            96.0,
+            112.0,
+            128.0
+          ],
+          "icon": [
+            36.0,
+            102.0,
+            56.0,
+            122.0
+          ],
+          "gap": 6.0,
+          "position": "before"
+        },
+        "browser": {
+          "button": [
+            16,
+            96,
+            112,
+            128
+          ],
+          "icon": [
+            36.3125,
+            102,
+            56.3125,
+            122
+          ],
+          "gap": 6.0,
+          "position": "before"
+        },
+        "maxEdgeError": 0.3125,
+        "changedPixels": 251
+      },
+      "medium after": {
+        "native": {
+          "button": [
+            16.0,
+            144.0,
+            112.0,
+            176.0
+          ],
+          "icon": [
+            72.0,
+            150.0,
+            92.0,
+            170.0
+          ],
+          "gap": 6.0,
+          "position": "after"
+        },
+        "browser": {
+          "button": [
+            16,
+            144,
+            112,
+            176
+          ],
+          "icon": [
+            71.6875,
+            150,
+            91.6875,
+            170
+          ],
+          "gap": 6.0,
+          "position": "after"
+        },
+        "maxEdgeError": 0.3125,
+        "changedPixels": 252
+      },
+      "large before": {
+        "native": {
+          "button": [
+            16.0,
+            192.0,
+            114.0,
+            232.0
+          ],
+          "icon": [
+            33.0,
+            200.0,
+            57.0,
+            224.0
+          ],
+          "gap": 6.0,
+          "position": "before"
+        },
+        "browser": {
+          "button": [
+            16,
+            192,
+            113.5625,
+            232
+          ],
+          "icon": [
+            33,
+            200,
+            57,
+            224
+          ],
+          "gap": 6,
+          "position": "before"
+        },
+        "maxEdgeError": 0.4375,
+        "changedPixels": 293
+      },
+      "large after": {
+        "native": {
+          "button": [
+            16.0,
+            248.0,
+            114.0,
+            288.0
+          ],
+          "icon": [
+            73.0,
+            256.0,
+            97.0,
+            280.0
+          ],
+          "gap": 6.0,
+          "position": "after"
+        },
+        "browser": {
+          "button": [
+            16,
+            248,
+            113.5625,
+            288
+          ],
+          "icon": [
+            72.5625,
+            256,
+            96.5625,
+            280
+          ],
+          "gap": 6.0,
+          "position": "after"
+        },
+        "maxEdgeError": 0.4375,
+        "changedPixels": 283
+      }
+    },
+    "dark2": {
+      "small before": {
+        "native": {
+          "button": [
+            16.0,
+            16.0,
+            83.0,
+            40.0
+          ],
+          "icon": [
+            25.0,
+            18.0,
+            45.0,
+            38.0
+          ],
+          "gap": 4.0,
+          "position": "before"
+        },
+        "browser": {
+          "button": [
+            16,
+            16,
+            82.515625,
+            40
+          ],
+          "icon": [
+            25,
+            18,
+            45,
+            38
+          ],
+          "gap": 4,
+          "position": "before"
+        },
+        "maxEdgeError": 0.484375,
+        "changedPixels": 460
+      },
+      "small after": {
+        "native": {
+          "button": [
+            16.0,
+            56.0,
+            83.0,
+            80.0
+          ],
+          "icon": [
+            54.0,
+            58.0,
+            74.0,
+            78.0
+          ],
+          "gap": 4.0,
+          "position": "after"
+        },
+        "browser": {
+          "button": [
+            16,
+            56,
+            82.515625,
+            80
+          ],
+          "icon": [
+            53.515625,
+            58,
+            73.515625,
+            78
+          ],
+          "gap": 4.0,
+          "position": "after"
+        },
+        "maxEdgeError": 0.484375,
+        "changedPixels": 480
+      },
+      "medium before": {
+        "native": {
+          "button": [
+            16.0,
+            96.0,
+            112.0,
+            128.0
+          ],
+          "icon": [
+            36.0,
+            102.0,
+            56.0,
+            122.0
+          ],
+          "gap": 6.0,
+          "position": "before"
+        },
+        "browser": {
+          "button": [
+            16,
+            96,
+            112,
+            128
+          ],
+          "icon": [
+            36.3125,
+            102,
+            56.3125,
+            122
+          ],
+          "gap": 6.0,
+          "position": "before"
+        },
+        "maxEdgeError": 0.3125,
+        "changedPixels": 508
+      },
+      "medium after": {
+        "native": {
+          "button": [
+            16.0,
+            144.0,
+            112.0,
+            176.0
+          ],
+          "icon": [
+            72.0,
+            150.0,
+            92.0,
+            170.0
+          ],
+          "gap": 6.0,
+          "position": "after"
+        },
+        "browser": {
+          "button": [
+            16,
+            144,
+            112,
+            176
+          ],
+          "icon": [
+            71.6875,
+            150,
+            91.6875,
+            170
+          ],
+          "gap": 6.0,
+          "position": "after"
+        },
+        "maxEdgeError": 0.3125,
+        "changedPixels": 509
+      },
+      "large before": {
+        "native": {
+          "button": [
+            16.0,
+            192.0,
+            114.0,
+            232.0
+          ],
+          "icon": [
+            33.0,
+            200.0,
+            57.0,
+            224.0
+          ],
+          "gap": 6.0,
+          "position": "before"
+        },
+        "browser": {
+          "button": [
+            16,
+            192,
+            113.5625,
+            232
+          ],
+          "icon": [
+            33,
+            200,
+            57,
+            224
+          ],
+          "gap": 6,
+          "position": "before"
+        },
+        "maxEdgeError": 0.4375,
+        "changedPixels": 581
+      },
+      "large after": {
+        "native": {
+          "button": [
+            16.0,
+            248.0,
+            114.0,
+            288.0
+          ],
+          "icon": [
+            73.0,
+            256.0,
+            97.0,
+            280.0
+          ],
+          "gap": 6.0,
+          "position": "after"
+        },
+        "browser": {
+          "button": [
+            16,
+            248,
+            113.5625,
+            288
+          ],
+          "icon": [
+            72.5625,
+            256,
+            96.5625,
+            280
+          ],
+          "gap": 6.0,
+          "position": "after"
+        },
+        "maxEdgeError": 0.4375,
+        "changedPixels": 595
+      }
+    }
+  },
+  "failures": []
+}

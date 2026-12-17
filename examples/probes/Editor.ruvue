@@ -1,0 +1,12 @@
+<script setup>
+const value = ref("Alex")
+</script>
+<template>
+  <Window width="240px" height="80px" class="page">
+    <input class="field" v-model="value" accessible-label="Name"/>
+  </Window>
+</template>
+<style scoped>
+.page { padding: 16px; background: #292929; }
+.field { width: 200px; height: 32px; color: #ffffff; background: #292929; border: 1px solid #666666; }
+</style>

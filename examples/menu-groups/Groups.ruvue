@@ -1,0 +1,29 @@
+<script setup lang="ts">
+import MenuList from '../../crates/rufluent/components/overlay/MenuList.ruvue'
+import MenuGroup from '../../crates/rufluent/components/overlay/MenuGroup.ruvue'
+import MenuGroupHeader from '../../crates/rufluent/components/overlay/MenuGroupHeader.ruvue'
+import MenuDivider from '../../crates/rufluent/components/overlay/MenuDivider.ruvue'
+import MenuItem from '../../crates/rufluent/components/overlay/MenuItem.ruvue'
+const emit = defineEmits<{ command: [label: string] }>()
+function execute(label: string) { emit('command',label) }
+</script>
+<template>
+  <div class="panel">
+    <MenuList>
+      <MenuGroup>
+        <MenuGroupHeader><Text>Edit</Text></MenuGroupHeader>
+        <MenuItem label="Cut" @activate="execute"/>
+        <MenuItem label="Copy" @activate="execute"/>
+      </MenuGroup>
+      <MenuDivider/>
+      <MenuGroup>
+        <MenuGroupHeader><Text>Share</Text></MenuGroupHeader>
+        <MenuItem label="Send" @activate="execute"/>
+        <MenuItem label="Print" disabled @activate="execute"/>
+      </MenuGroup>
+    </MenuList>
+  </div>
+</template>
+<style scoped>
+.panel { flex-direction: column; padding: 24px; }
+</style>

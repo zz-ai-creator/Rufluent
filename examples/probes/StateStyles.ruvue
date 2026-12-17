@@ -1,0 +1,34 @@
+<script setup>
+const a = ref(false)
+const b = ref(false)
+const c = ref(false)
+const d = ref(false)
+const e = ref(false)
+const f = ref(false)
+const g = ref(false)
+const h = ref(false)
+function toggle() { a.value = !a.value }
+</script>
+<template>
+  <Window width="180px" height="80px" class="page">
+    <div class="box" :class="{ a:a, b:b, c:c, d:d, e:e, f:f, g:g, h:h }" @click="toggle" accessible-label="Test">
+      <Text>Test</Text>
+    </div>
+  </Window>
+</template>
+<style scoped>
+.page { color-scheme: light dark; color: light-dark(#222222, #ffffff); }
+.box { height: 32px; background: light-dark(#ffffff, #292929); }
+.a { font-size: 12px; }
+.b { font-weight: 600; }
+.c { min-width: 96px; }
+.d { padding: 8px; }
+.e { border-radius: 4px; }
+.f { line-height: 22px; }
+.g { border: 1px solid #cccccc; }
+.h { margin: 2px; }
+.box:hover { background: #f5f5f5; }
+.box:active { background: #eeeeee; }
+.box:focus-visible { border-color: #000000; }
+.box:disabled { color: #aaaaaa; }
+</style>

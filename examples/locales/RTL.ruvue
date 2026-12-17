@@ -1,0 +1,23 @@
+<script setup lang="ts">
+import Theme from '../../crates/rufluent/components/Theme.ruvue'
+import Button from '../../crates/rufluent/components/Button.ruvue'
+import Input from '../../crates/rufluent/components/Input.ruvue'
+import Select from '../../crates/rufluent/components/Select.ruvue'
+const name = ref("حفظ")
+const mode = ref("تلقائي")
+</script>
+<template>
+  <Window width="360px" height="240px" lang="ar" dir="rtl">
+    <Theme>
+      <div class="stack">
+        <Button label="حفظ"/>
+        <div class="field"><Input ariaLabel="Name" v-model="name"/></div>
+        <div class="field"><Select ariaLabel="Mode" v-model="mode"/></div>
+      </div>
+    </Theme>
+  </Window>
+</template>
+<style scoped>
+.stack { flex-direction: column; align-items: flex-start; padding: 16px; gap: 16px; }
+.field { width: 100%; flex-direction: column; }
+</style>

@@ -1,0 +1,13 @@
+[package]
+name = "rufluent-gallery"
+version.workspace = true
+edition.workspace = true
+license-file.workspace = true
+repository.workspace = true
+publish.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+rufluent = { path = "../../crates/rufluent" }

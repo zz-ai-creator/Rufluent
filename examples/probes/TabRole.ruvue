@@ -1,0 +1,11 @@
+<script setup>
+const selected = ref(true)
+function select() { selected.value = true }
+</script>
+<template>
+  <Window width="220px" height="100px">
+    <div role="tablist" aria-label="Tabs">
+      <div role="tab" aria-label="Home" :aria-selected="selected" @click="select"><Text>Home</Text></div>
+    </div>
+  </Window>
+</template>

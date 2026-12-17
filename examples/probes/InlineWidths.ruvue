@@ -1,0 +1,16 @@
+<script setup>
+const first = ref("One 1")
+</script>
+<template>
+  <Window width="320px" height="80px">
+    <div class="row">
+      <Text>{{ first }}</Text>
+      <Text>Two 1</Text>
+      <Text>Off 1</Text>
+      <Text>End 1</Text>
+    </div>
+  </Window>
+</template>
+<style scoped>
+.row { flex-direction: row; align-items: flex-start; font-family: 'Segoe UI', sans-serif; font-size: 14px; line-height: 20px; }
+</style>

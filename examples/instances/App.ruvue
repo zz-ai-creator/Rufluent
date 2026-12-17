@@ -1,0 +1,36 @@
+<script setup lang="ts">
+import Theme from '../../crates/rufluent/components/Theme.ruvue'
+import Input from '../../crates/rufluent/components/Input.ruvue'
+import Select from '../../crates/rufluent/components/Select.ruvue'
+const first = ref("A")
+const second = ref("B")
+const left = ref("Auto")
+const right = ref("Auto")
+const locked = ref(false)
+const summary = computed<string>(() => first.value + " / " + second.value + " / " + left.value + " / " + right.value)
+const changes = ref("")
+const trace = computed<string>(() => "Events" + changes.value)
+function recordLeft(next: string) { changes.value += " L:" + next }
+function recordRight(next: string) { changes.value += " R:" + next }
+function toggle() { locked.value = !locked.value }
+</script>
+<template>
+  <Window width="380px" height="460px">
+    <Theme>
+      <div class="stack">
+        <Input ariaLabel="First name" v-model="first"/>
+        <Input ariaLabel="Second name" v-model="second" :disabled="locked"/>
+        <Select ariaLabel="First mode" v-model="left" @change="recordLeft"/>
+        <Select ariaLabel="Second mode" v-model="right" :disabled="locked" @change="recordRight">
+          <template #icon><Text>More</Text></template>
+        </Select>
+        <Text :text="summary"/>
+        <Text :text="trace"/>
+        <div accessible-label="Toggle" @click="toggle"><Text>Toggle</Text></div>
+      </div>
+    </Theme>
+  </Window>
+</template>
+<style scoped>
+.stack { padding: 16px; gap: 12px; flex-direction: column; }
+</style>

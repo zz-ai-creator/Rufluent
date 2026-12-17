@@ -1,0 +1,44 @@
+<script setup lang="ts">
+import Accordion from '../../crates/rufluent/components/disclosure/Accordion.ruvue'
+import AccordionItem from '../../crates/rufluent/components/disclosure/AccordionItem.ruvue'
+import AccordionHeader from '../../crates/rufluent/components/disclosure/AccordionHeader.ruvue'
+import AccordionPanel from '../../crates/rufluent/components/disclosure/AccordionPanel.ruvue'
+const props = withDefaults(defineProps<{ multiple?: boolean }>(), { multiple: false })
+const primary = defineModel<string[]>('primary')
+const optional = defineModel<string[]>('optional')
+</script>
+<template>
+  <div class="stack">
+    <Accordion :multiple="multiple" v-model="primary">
+      <AccordionItem panelId="primary-first" value="first">
+        <AccordionHeader label="General"/>
+        <AccordionPanel><Text>primary first</Text></AccordionPanel>
+      </AccordionItem>
+      <AccordionItem panelId="primary-second" value="second">
+        <AccordionHeader label="Advanced"/>
+        <AccordionPanel><Text>primary second</Text></AccordionPanel>
+      </AccordionItem>
+      <AccordionItem panelId="primary-third" value="third" disabled>
+        <AccordionHeader label="Locked"/>
+        <AccordionPanel><Text>primary third</Text></AccordionPanel>
+      </AccordionItem>
+    </Accordion>
+    <Accordion :multiple="multiple" v-model="optional" collapsible>
+      <AccordionItem panelId="optional-first" value="first">
+        <AccordionHeader label="Account" size="small" expandIconPosition="end"/>
+        <AccordionPanel><Text>optional first</Text></AccordionPanel>
+      </AccordionItem>
+      <AccordionItem panelId="optional-second" value="second">
+        <AccordionHeader label="Display" size="small" expandIconPosition="end"/>
+        <AccordionPanel><Text>optional second</Text></AccordionPanel>
+      </AccordionItem>
+      <AccordionItem panelId="optional-third" value="third" disabled>
+        <AccordionHeader label="Offline" size="small" expandIconPosition="end"/>
+        <AccordionPanel><Text>optional third</Text></AccordionPanel>
+      </AccordionItem>
+    </Accordion>
+  </div>
+</template>
+<style scoped>
+.stack { flex-direction: column; gap: 16px; padding: 16px; }
+</style>

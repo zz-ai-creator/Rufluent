@@ -1,0 +1,16 @@
+<script setup>
+import Label from '../../crates/rufluent/components/forms/Label.ruvue'
+import Theme from '../../crates/rufluent/components/Theme.ruvue'
+const name = ref("")
+</script>
+<template>
+  <Window width="240px" height="120px">
+    <Theme>
+      <label for="entry"><Label><Text>Full name</Text></Label></label>
+      <input id="entry" class="entry" v-model="name" aria-label="Name"/>
+    </Theme>
+  </Window>
+</template>
+<style scoped>
+.entry { height: 32px; }
+</style>

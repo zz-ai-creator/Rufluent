@@ -1,0 +1,9 @@
+<script setup>
+import Theme from '../../crates/rufluent/components/Theme.ruvue'
+import Labels from './Labels.ruvue'
+</script>
+<template>
+  <Window title="Label" width="240px" height="240px">
+    <Theme><Labels/></Theme>
+  </Window>
+</template>

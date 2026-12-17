@@ -1,0 +1,5818 @@
+{
+  "sources": {
+    "examples/radio-group/App.ruvue": "fc06ef354f47dc65325ba0f39da245b88125623b3da529302769913a56482437",
+    "examples/radio-group/Groups.ruvue": "cbb010e119625564e9ebc5e3822035e55d6b4af4fb4dcc44368ecb0d4e395f36",
+    "tools/radio_group.py": "ef6ce1abfc20feb6a236989091ca67eb6c0d54cb9ed1648d8f19b8d7c3b3549d",
+    "tools/preview.py": "77d19d5823b1c66f26911b0f5eb45f061332560c4773998e5d6f829a4b676243",
+    "crates/rufluent/components/Theme.ruvue": "9722f7d9752969c9ee2a418fa242b703df13e8fd1b1ecc86a7dc30f2956e384b",
+    "crates/rufluent/components/forms/Radio.ruvue": "121332b1d4bbdb44abb768ef3def2e087f4078426f2069922700f8c8bf0a3a0a",
+    "crates/rufluent/components/forms/RadioGroup.ruvue": "1f50768aecc5dd329a92266400a5661f6e0bb3100fbe901316079adf53a546b2",
+    "tools/reference/radio-group.cjs": "d7fc42ab26a8393d66083c3ef111bb6b9211726725f59e5b7a121945111f7d1a",
+    "tools/reference/radio-group.jsx": "b197411c35167188b66462de83a51a1dc734fcafa68afdeb3fc8ce13e70af7b6",
+    "tools/reference/stable.cjs": "c8ad7ca241ac44693449bdefa43a9a9eed466e94f1b415799598702ef31a607c",
+    "tools/reference/package-lock.json": "a3e002df9d629a3cf0c1761b0410df6fec4904d21507d502060c96c027c85a1c"
+  },
+  "cliSha256": "56a9587153ebe29fa693fa7af051a32db257f9b0222b31b1f25fc492b4ee3262",
+  "engine": "quickjs",
+  "version": "9.75.0",
+  "browser": "159.0.8154.59",
+  "cases": {
+    "light-1": {
+      "reference": {
+        "hashes": [
+          "c590e97aada45789d91cb67d37a70a1368edfb914448384c9fed2dbd8f5be6ff",
+          "c590e97aada45789d91cb67d37a70a1368edfb914448384c9fed2dbd8f5be6ff",
+          "c590e97aada45789d91cb67d37a70a1368edfb914448384c9fed2dbd8f5be6ff",
+          "c590e97aada45789d91cb67d37a70a1368edfb914448384c9fed2dbd8f5be6ff",
+          "c590e97aada45789d91cb67d37a70a1368edfb914448384c9fed2dbd8f5be6ff"
+        ],
+        "rows": [
+          {
+            "root": {
+              "x": 16,
+              "y": 16,
+              "width": 81.1875,
+              "height": 32
+            },
+            "indicator": {
+              "x": 24,
+              "y": 24,
+              "width": 16,
+              "height": 16
+            },
+            "caption": {
+              "x": 48,
+              "y": 14,
+              "width": 49.1875,
+              "height": 36
+            }
+          },
+          {
+            "root": {
+              "x": 16,
+              "y": 48,
+              "width": 80.265625,
+              "height": 32
+            },
+            "indicator": {
+              "x": 24,
+              "y": 56,
+              "width": 16,
+              "height": 16
+            },
+            "caption": {
+              "x": 48,
+              "y": 46,
+              "width": 48.265625,
+              "height": 36
+            }
+          },
+          {
+            "root": {
+              "x": 16,
+              "y": 80,
+              "width": 74.703125,
+              "height": 32
+            },
+            "indicator": {
+              "x": 24,
+              "y": 88,
+              "width": 16,
+              "height": 16
+            },
+            "caption": {
+              "x": 48,
+              "y": 78,
+              "width": 42.703125,
+              "height": 36
+            }
+          },
+          {
+            "root": {
+              "x": 16,
+              "y": 112,
+              "width": 78.640625,
+              "height": 32
+            },
+            "indicator": {
+              "x": 24,
+              "y": 120,
+              "width": 16,
+              "height": 16
+            },
+            "caption": {
+              "x": 48,
+              "y": 110,
+              "width": 46.640625,
+              "height": 36
+            }
+          },
+          {
+            "root": {
+              "x": 16,
+              "y": 160,
+              "width": 81.1875,
+              "height": 32
+            },
+            "indicator": {
+              "x": 24,
+              "y": 168,
+              "width": 16,
+              "height": 16
+            },
+            "caption": {
+              "x": 48,
+              "y": 158,
+              "width": 49.1875,
+              "height": 36
+            }
+          },
+          {
+            "root": {
+              "x": 97.1875,
+              "y": 160,
+              "width": 80.265625,
+              "height": 32
+            },
+            "indicator": {
+              "x": 105.1875,
+              "y": 168,
+              "width": 16,
+              "height": 16
+            },
+            "caption": {
+              "x": 129.1875,
+              "y": 158,
+              "width": 48.265625,
+              "height": 36
+            }
+          },
+          {
+            "root": {
+              "x": 177.453125,
+              "y": 160,
+              "width": 74.703125,
+              "height": 32
+            },
+            "indicator": {
+              "x": 185.453125,
+              "y": 168,
+              "width": 16,
+              "height": 16
+            },
+            "caption": {
+              "x": 209.453125,
+              "y": 158,
+              "width": 42.703125,
+              "height": 36
+            }
+          },
+          {
+            "root": {
+              "x": 252.15625,
+              "y": 160,
+              "width": 78.640625,
+              "height": 32
+            },
+            "indicator": {
+              "x": 260.15625,
+              "y": 168,
+              "width": 16,
+              "height": 16
+            },
+            "caption": {
+              "x": 284.15625,
+              "y": 158,
+              "width": 46.640625,
+              "height": 36
+            }
+          },
+          {
+            "root": {
+              "x": 16,
+              "y": 208,
+              "width": 53.1875,
+              "height": 64
+            },
+            "indicator": {
+              "x": 34.59375,
+              "y": 216,
+              "width": 16,
+              "height": 16
+            },
+            "caption": {
+              "x": 16,
+              "y": 240,
+              "width": 53.1875,
+              "height": 32
+            }
+          },
+          {
+            "root": {
+              "x": 69.1875,
+              "y": 208,
+              "width": 52.265625,
+              "height": 64
+            },
+            "indicator": {
+              "x": 87.3125,
+              "y": 216,
+              "width": 16,
+              "height": 16
+            },
+            "caption": {
+              "x": 69.1875,
+              "y": 240,
+              "width": 52.265625,
+              "height": 32
+            }
+          },
+          {
+            "root": {
+              "x": 121.453125,
+              "y": 208,
+              "width": 46.703125,
+              "height": 64
+            },
+            "indicator": {
+              "x": 136.796875,
+              "y": 216,
+              "width": 16,
+              "height": 16
+            },
+            "caption": {
+              "x": 121.453125,
+              "y": 240,
+              "width": 46.703125,
+              "height": 32
+            }
+          },
+          {
+            "root": {
+              "x": 168.15625,
+              "y": 208,
+              "width": 50.640625,
+              "height": 64
+            },
+            "indicator": {
+              "x": 185.46875,
+              "y": 216,
+              "width": 16,
+              "height": 16
+            },
+            "caption": {
+              "x": 168.15625,
+              "y": 240,
+              "width": 50.640625,
+              "height": 32
+            }
+          }
+        ],
+        "trace": [
+          {
+            "key": "Tab",
+            "focused": "Two 0",
+            "selected": [
+              "Two 0",
+              "Two 1",
+              "Two 2"
+            ],
+            "changes": []
+          },
+          {
+            "key": "ArrowDown",
+            "focused": "End 0",
+            "selected": [
+              "End 0",
+              "Two 1",
+              "Two 2"
+            ],
+            "changes": [
+              [
+                0,
+                "d"
+              ]
+            ]
+          },
+          {
+            "key": "ArrowRight",
+            "focused": "One 0",
+            "selected": [
+              "One 0",
+              "Two 1",
+              "Two 2"
+            ],
+            "changes": [
+              [
+                0,
+                "d"
+              ],
+              [
+                0,
+                "a"
+              ]
+            ]
+          },
+          {
+            "key": "ArrowLeft",
+            "focused": "End 0",
+            "selected": [
+              "End 0",
+              "Two 1",
+              "Two 2"
+            ],
+            "changes": [
+              [
+                0,
+                "d"
+              ],
+              [
+                0,
+                "a"
+              ],
+              [
+                0,
+                "d"
+              ]
+            ]
+          },
+          {
+            "key": "ArrowUp",
+            "focused": "Two 0",
+            "selected": [
+              "Two 0",
+              "Two 1",
+              "Two 2"
+            ],
+            "changes": [
+              [
+                0,
+                "d"
+              ],
+              [
+                0,
+                "a"
+              ],
+              [
+                0,
+                "d"
+              ],
+              [
+                0,
+                "b"
+              ]
+            ]
+          },
+          {
+            "key": "Tab",
+            "focused": "Two 1",
+            "selected": [
+              "Two 0",
+              "Two 1",
+              "Two 2"
+            ],
+            "changes": [
+              [
+                0,
+                "d"
+              ],
+              [
+                0,
+                "a"
+              ],
+              [
+                0,
+                "d"
+              ],
+              [
+                0,
+                "b"
+              ]
+            ]
+          },
+          {
+            "key": "Shift+Tab",
+            "focused": "Two 0",
+            "selected": [
+              "Two 0",
+              "Two 1",
+              "Two 2"
+            ],
+            "changes": [
+              [
+                0,
+                "d"
+              ],
+              [
+                0,
+                "a"
+              ],
+              [
+                0,
+                "d"
+              ],
+              [
+                0,
+                "b"
+              ]
+            ]
+          },
+          {
+            "key": "Home",
+            "focused": "Two 0",
+            "selected": [
+              "Two 0",
+              "Two 1",
+              "Two 2"
+            ],
+            "changes": [
+              [
+                0,
+                "d"
+              ],
+              [
+                0,
+                "a"
+              ],
+              [
+                0,
+                "d"
+              ],
+              [
+                0,
+                "b"
+              ]
+            ]
+          },
+          {
+            "key": "End",
+            "focused": "Two 0",
+            "selected": [
+              "Two 0",
+              "Two 1",
+              "Two 2"
+            ],
+            "changes": [
+              [
+                0,
+                "d"
+              ],
+              [
+                0,
+                "a"
+              ],
+              [
+                0,
+                "d"
+              ],
+              [
+                0,
+                "b"
+              ]
+            ]
+          },
+          {
+            "key": "Space",
+            "focused": "Two 0",
+            "selected": [
+              "Two 0",
+              "Two 1",
+              "Two 2"
+            ],
+            "changes": [
+              [
+                0,
+                "d"
+              ],
+              [
+                0,
+                "a"
+              ],
+              [
+                0,
+                "d"
+              ],
+              [
+                0,
+                "b"
+              ]
+            ]
+          }
+        ],
+        "pointer": [
+          {
+            "index": 0,
+            "selected": [
+              "One 0",
+              "Two 1",
+              "Two 2"
+            ],
+            "changes": [
+              [
+                0,
+                "a"
+              ]
+            ]
+          },
+          {
+            "index": 0,
+            "selected": [
+              "One 0",
+              "Two 1",
+              "Two 2"
+            ],
+            "changes": [
+              [
+                0,
+                "a"
+              ]
+            ]
+          },
+          {
+            "index": 2,
+            "selected": [
+              "One 0",
+              "Two 1",
+              "Two 2"
+            ],
+            "changes": [
+              [
+                0,
+                "a"
+              ]
+            ]
+          },
+          {
+            "index": 7,
+            "selected": [
+              "One 0",
+              "End 1",
+              "Two 2"
+            ],
+            "changes": [
+              [
+                0,
+                "a"
+              ],
+              [
+                1,
+                "d"
+              ]
+            ]
+          },
+          {
+            "index": 8,
+            "selected": [
+              "One 0",
+              "End 1",
+              "One 2"
+            ],
+            "changes": [
+              [
+                0,
+                "a"
+              ],
+              [
+                1,
+                "d"
+              ],
+              [
+                2,
+                "a"
+              ]
+            ]
+          },
+          {
+            "index": 9,
+            "selected": [
+              "One 0",
+              "End 1",
+              "Two 2"
+            ],
+            "changes": [
+              [
+                0,
+                "a"
+              ],
+              [
+                1,
+                "d"
+              ],
+              [
+                2,
+                "a"
+              ],
+              [
+                2,
+                "b"
+              ]
+            ]
+          }
+        ]
+      },
+      "native": "3dff6e61f0f78a166b4c19a80585c5d23a0b9c20fdf360d59b6b861963d79b12",
+      "geometry": [
+        {
+          "label": "One 0",
+          "part": "root",
+          "bounds": {
+            "height": 32.0,
+            "width": 81.1875,
+            "x": 16.0,
+            "y": 16.0
+          },
+          "paint": {
+            "height": 32.0,
+            "width": 81.0,
+            "x": 16.0,
+            "y": 16.0
+          },
+          "error": 0.0
+        },
+        {
+          "label": "One 0",
+          "part": "indicator",
+          "bounds": {
+            "height": 16.0,
+            "width": 16.0,
+            "x": 24.0,
+            "y": 24.0
+          },
+          "paint": {
+            "height": 16.0,
+            "width": 16.0,
+            "x": 24.0,
+            "y": 24.0
+          },
+          "error": 0.0
+        },
+        {
+          "label": "One 0",
+          "part": "caption",
+          "bounds": {
+            "height": 36.0,
+            "width": 49.1875,
+            "x": 48.0,
+            "y": 14.0
+          },
+          "paint": {
+            "height": 36.0,
+            "width": 49.0,
+            "x": 48.0,
+            "y": 14.0
+          },
+          "error": 0.0
+        },
+        {
+          "label": "Two 0",
+          "part": "root",
+          "bounds": {
+            "height": 32.0,
+            "width": 80.265625,
+            "x": 16.0,
+            "y": 48.0
+          },
+          "paint": {
+            "height": 32.0,
+            "width": 80.0,
+            "x": 16.0,
+            "y": 48.0
+          },
+          "error": 0.0
+        },
+        {
+          "label": "Two 0",
+          "part": "indicator",
+          "bounds": {
+            "height": 16.0,
+            "width": 16.0,
+            "x": 24.0,
+            "y": 56.0
+          },
+          "paint": {
+            "height": 16.0,
+            "width": 16.0,
+            "x": 24.0,
+            "y": 56.0
+          },
+          "error": 0.0
+        },
+        {
+          "label": "Two 0",
+          "part": "caption",
+          "bounds": {
+            "height": 36.0,
+            "width": 48.265625,
+            "x": 48.0,
+            "y": 46.0
+          },
+          "paint": {
+            "height": 36.0,
+            "width": 48.0,
+            "x": 48.0,
+            "y": 46.0
+          },
+          "error": 0.0
+        },
+        {
+          "label": "Off 0",
+          "part": "root",
+          "bounds": {
+            "height": 32.0,
+            "width": 74.703125,
+            "x": 16.0,
+            "y": 80.0
+          },
+          "paint": {
+            "height": 32.0,
+            "width": 75.0,
+            "x": 16.0,
+            "y": 80.0
+          },
+          "error": 0.0
+        },
+        {
+          "label": "Off 0",
+          "part": "indicator",
+          "bounds": {
+            "height": 16.0,
+            "width": 16.0,
+            "x": 24.0,
+            "y": 88.0
+          },
+          "paint": {
+            "height": 16.0,
+            "width": 16.0,
+            "x": 24.0,
+            "y": 88.0
+          },
+          "error": 0.0
+        },
+        {
+          "label": "Off 0",
+          "part": "caption",
+          "bounds": {
+            "height": 36.0,
+            "width": 42.703125,
+            "x": 48.0,
+            "y": 78.0
+          },
+          "paint": {
+            "height": 36.0,
+            "width": 43.0,
+            "x": 48.0,
+            "y": 78.0
+          },
+          "error": 0.0
+        },
+        {
+          "label": "End 0",
+          "part": "root",
+          "bounds": {
+            "height": 32.0,
+            "width": 78.640625,
+            "x": 16.0,
+            "y": 112.0
+          },
+          "paint": {
+            "height": 32.0,
+            "width": 79.0,
+            "x": 16.0,
+            "y": 112.0
+          },
+          "error": 0.0
+        },
+        {
+          "label": "End 0",
+          "part": "indicator",
+          "bounds": {
+            "height": 16.0,
+            "width": 16.0,
+            "x": 24.0,
+            "y": 120.0
+          },
+          "paint": {
+            "height": 16.0,
+            "width": 16.0,
+            "x": 24.0,
+            "y": 120.0
+          },
+          "error": 0.0
+        },
+        {
+          "label": "End 0",
+          "part": "caption",
+          "bounds": {
+            "height": 36.0,
+            "width": 46.640625,
+            "x": 48.0,
+            "y": 110.0
+          },
+          "paint": {
+            "height": 36.0,
+            "width": 47.0,
+            "x": 48.0,
+            "y": 110.0
+          },
+          "error": 0.0
+        },
+        {
+          "label": "One 1",
+          "part": "root",
+          "bounds": {
+            "height": 32.0,
+            "width": 81.1875,
+            "x": 16.0,
+            "y": 160.0
+          },
+          "paint": {
+            "height": 32.0,
+            "width": 81.0,
+            "x": 16.0,
+            "y": 160.0
+          },
+          "error": 0.0
+        },
+        {
+          "label": "One 1",
+          "part": "indicator",
+          "bounds": {
+            "height": 16.0,
+            "width": 16.0,
+            "x": 24.0,
+            "y": 168.0
+          },
+          "paint": {
+            "height": 16.0,
+            "width": 16.0,
+            "x": 24.0,
+            "y": 168.0
+          },
+          "error": 0.0
+        },
+        {
+          "label": "One 1",
+          "part": "caption",
+          "bounds": {
+            "height": 36.0,
+            "width": 49.1875,
+            "x": 48.0,
+            "y": 158.0
+          },
+          "paint": {
+            "height": 36.0,
+            "width": 49.0,
+            "x": 48.0,
+            "y": 158.0
+          },
+          "error": 0.0
+        },
+        {
+          "label": "Two 1",
+          "part": "root",
+          "bounds": {
+            "height": 32.0,
+            "width": 80.265625,
+            "x": 97.1875,
+            "y": 160.0
+          },
+          "paint": {
+            "height": 32.0,
+            "width": 80.0,
+            "x": 97.0,
+            "y": 160.0
+          },
+          "error": 0.0
+        },
+        {
+          "label": "Two 1",
+          "part": "indicator",
+          "bounds": {
+            "height": 16.0,
+            "width": 16.0,
+            "x": 105.1875,
+            "y": 168.0
+          },
+          "paint": {
+            "height": 16.0,
+            "width": 16.0,
+            "x": 105.0,
+            "y": 168.0
+          },
+          "error": 0.0
+        },
+        {
+          "label": "Two 1",
+          "part": "caption",
+          "bounds": {
+            "height": 36.0,
+            "width": 48.265625,
+            "x": 129.1875,
+            "y": 158.0
+          },
+          "paint": {
+            "height": 36.0,
+            "width": 48.0,
+            "x": 129.0,
+            "y": 158.0
+          },
+          "error": 0.0
+        },
+        {
+          "label": "Off 1",
+          "part": "root",
+          "bounds": {
+            "height": 32.0,
+            "width": 74.703125,
+            "x": 177.453125,
+            "y": 160.0
+          },
+          "paint": {
+            "height": 32.0,
+            "width": 75.0,
+            "x": 177.0,
+            "y": 160.0
+          },
+          "error": 0.0
+        },
+        {
+          "label": "Off 1",
+          "part": "indicator",
+          "bounds": {
+            "height": 16.0,
+            "width": 16.0,
+            "x": 185.453125,
+            "y": 168.0
+          },
+          "paint": {
+            "height": 16.0,
+            "width": 16.0,
+            "x": 185.0,
+            "y": 168.0
+          },
+          "error": 0.0
+        },
+        {
+          "label": "Off 1",
+          "part": "caption",
+          "bounds": {
+            "height": 36.0,
+            "width": 42.703125,
+            "x": 209.453125,
+            "y": 158.0
+          },
+          "paint": {
+            "height": 36.0,
+            "width": 43.0,
+            "x": 209.0,
+            "y": 158.0
+          },
+          "error": 0.0
+        },
+        {
+          "label": "End 1",
+          "part": "root",
+          "bounds": {
+            "height": 32.0,
+            "width": 78.640625,
+            "x": 252.15625,
+            "y": 160.0
+          },
+          "paint": {
+            "height": 32.0,
+            "width": 79.0,
+            "x": 252.0,
+            "y": 160.0
+          },
+          "error": 0.0
+        },
+        {
+          "label": "End 1",
+          "part": "indicator",
+          "bounds": {
+            "height": 16.0,
+            "width": 16.0,
+            "x": 260.15625,
+            "y": 168.0
+          },
+          "paint": {
+            "height": 16.0,
+            "width": 16.0,
+            "x": 260.0,
+            "y": 168.0
+          },
+          "error": 0.0
+        },
+        {
+          "label": "End 1",
+          "part": "caption",
+          "bounds": {
+            "height": 36.0,
+            "width": 46.640625,
+            "x": 284.15625,
+            "y": 158.0
+          },
+          "paint": {
+            "height": 36.0,
+            "width": 47.0,
+            "x": 284.0,
+            "y": 158.0
+          },
+          "error": 0.0
+        },
+        {
+          "label": "One 2",
+          "part": "root",
+          "bounds": {
+            "height": 64.0,
+            "width": 53.1875,
+            "x": 16.0,
+            "y": 208.0
+          },
+          "paint": {
+            "height": 64.0,
+            "width": 53.0,
+            "x": 16.0,
+            "y": 208.0
+          },
+          "error": 0.0
+        },
+        {
+          "label": "One 2",
+          "part": "indicator",
+          "bounds": {
+            "height": 16.0,
+            "width": 16.0,
+            "x": 34.59375,
+            "y": 216.0
+          },
+          "paint": {
+            "height": 16.0,
+            "width": 16.0,
+            "x": 35.0,
+            "y": 216.0
+          },
+          "error": 0.0
+        },
+        {
+          "label": "One 2",
+          "part": "caption",
+          "bounds": {
+            "height": 32.0,
+            "width": 53.1875,
+            "x": 16.0,
+            "y": 240.0
+          },
+          "paint": {
+            "height": 32.0,
+            "width": 53.0,
+            "x": 16.0,
+            "y": 240.0
+          },
+          "error": 0.0
+        },
+        {
+          "label": "Two 2",
+          "part": "root",
+          "bounds": {
+            "height": 64.0,
+            "width": 52.265625,
+            "x": 69.1875,
+            "y": 208.0
+          },
+          "paint": {
+            "height": 64.0,
+            "width": 52.0,
+            "x": 69.0,
+            "y": 208.0
+          },
+          "error": 0.0
+        },
+        {
+          "label": "Two 2",
+          "part": "indicator",
+          "bounds": {
+            "height": 16.0,
+            "width": 16.0,
+            "x": 87.3203125,
+            "y": 216.0
+          },
+          "paint": {
+            "height": 16.0,
+            "width": 16.0,
+            "x": 87.0,
+            "y": 216.0
+          },
+          "error": 0.0078125
+        },
+        {
+          "label": "Two 2",
+          "part": "caption",
+          "bounds": {
+            "height": 32.0,
+            "width": 52.265625,
+            "x": 69.1875,
+            "y": 240.0
+          },
+          "paint": {
+            "height": 32.0,
+            "width": 52.0,
+            "x": 69.0,
+            "y": 240.0
+          },
+          "error": 0.0
+        },
+        {
+          "label": "Off 2",
+          "part": "root",
+          "bounds": {
+            "height": 64.0,
+            "width": 46.703125,
+            "x": 121.453125,
+            "y": 208.0
+          },
+          "paint": {
+            "height": 64.0,
+            "width": 47.0,
+            "x": 121.0,
+            "y": 208.0
+          },
+          "error": 0.0
+        },
+        {
+          "label": "Off 2",
+          "part": "indicator",
+          "bounds": {
+            "height": 16.0,
+            "width": 16.0,
+            "x": 136.8046875,
+            "y": 216.0
+          },
+          "paint": {
+            "height": 16.0,
+            "width": 16.0,
+            "x": 137.0,
+            "y": 216.0
+          },
+          "error": 0.0078125
+        },
+        {
+          "label": "Off 2",
+          "part": "caption",
+          "bounds": {
+            "height": 32.0,
+            "width": 46.703125,
+            "x": 121.453125,
+            "y": 240.0
+          },
+          "paint": {
+            "height": 32.0,
+            "width": 47.0,
+            "x": 121.0,
+            "y": 240.0
+          },
+          "error": 0.0
+        },
+        {
+          "label": "End 2",
+          "part": "root",
+          "bounds": {
+            "height": 64.0,
+            "width": 50.640625,
+            "x": 168.15625,
+            "y": 208.0
+          },
+          "paint": {
+            "height": 64.0,
+            "width": 51.0,
+            "x": 168.0,
+            "y": 208.0
+          },
+          "error": 0.0
+        },
+        {
+          "label": "End 2",
+          "part": "indicator",
+          "bounds": {
+            "height": 16.0,
+            "width": 16.0,
+            "x": 185.4765625,
+            "y": 216.0
+          },
+          "paint": {
+            "height": 16.0,
+            "width": 16.0,
+            "x": 185.0,
+            "y": 216.0
+          },
+          "error": 0.0078125
+        },
+        {
+          "label": "End 2",
+          "part": "caption",
+          "bounds": {
+            "height": 32.0,
+            "width": 50.640625,
+            "x": 168.15625,
+            "y": 240.0
+          },
+          "paint": {
+            "height": 32.0,
+            "width": 51.0,
+            "x": 168.0,
+            "y": 240.0
+          },
+          "error": 0.0
+        }
+      ],
+      "groups": [
+        "vertical",
+        "horizontal",
+        "horizontal-stacked"
+      ],
+      "changedPixels": 1638,
+      "pointer": {
+        "firstFailure": null,
+        "events": [
+          {
+            "args": [
+              "a"
+            ],
+            "key": "",
+            "name": "update:modelValue",
+            "sequence": 1,
+            "site": 6
+          },
+          {
+            "args": [
+              "a"
+            ],
+            "key": "",
+            "name": "change",
+            "sequence": 2,
+            "site": 6
+          },
+          {
+            "args": [
+              "d"
+            ],
+            "key": "",
+            "name": "update:modelValue",
+            "sequence": 3,
+            "site": 11
+          },
+          {
+            "args": [
+              "d"
+            ],
+            "key": "",
+            "name": "change",
+            "sequence": 4,
+            "site": 11
+          },
+          {
+            "args": [
+              "a"
+            ],
+            "key": "",
+            "name": "update:modelValue",
+            "sequence": 5,
+            "site": 16
+          },
+          {
+            "args": [
+              "a"
+            ],
+            "key": "",
+            "name": "change",
+            "sequence": 6,
+            "site": 16
+          },
+          {
+            "args": [
+              "b"
+            ],
+            "key": "",
+            "name": "update:modelValue",
+            "sequence": 7,
+            "site": 16
+          },
+          {
+            "args": [
+              "b"
+            ],
+            "key": "",
+            "name": "change",
+            "sequence": 8,
+            "site": 16
+          }
+        ],
+        "steps": 90
+      },
+      "trace": {
+        "firstFailure": null,
+        "events": [
+          {
+            "args": [
+              "d"
+            ],
+            "key": "",
+            "name": "update:modelValue",
+            "sequence": 1,
+            "site": 6
+          },
+          {
+            "args": [
+              "d"
+            ],
+            "key": "",
+            "name": "change",
+            "sequence": 2,
+            "site": 6
+          },
+          {
+            "args": [
+              "a"
+            ],
+            "key": "",
+            "name": "update:modelValue",
+            "sequence": 3,
+            "site": 6
+          },
+          {
+            "args": [
+              "a"
+            ],
+            "key": "",
+            "name": "change",
+            "sequence": 4,
+            "site": 6
+          },
+          {
+            "args": [
+              "d"
+            ],
+            "key": "",
+            "name": "update:modelValue",
+            "sequence": 5,
+            "site": 6
+          },
+          {
+            "args": [
+              "d"
+            ],
+            "key": "",
+            "name": "change",
+            "sequence": 6,
+            "site": 6
+          },
+          {
+            "args": [
+              "b"
+            ],
+            "key": "",
+            "name": "update:modelValue",
+            "sequence": 7,
+            "site": 6
+          },
+          {
+            "args": [
+              "b"
+            ],
+            "key": "",
+            "name": "change",
+            "sequence": 8,
+            "site": 6
+          }
+        ],
+        "steps": 140
+      },
+      "arrows": {
+        "firstFailure": null,
+        "events": [
+          {
+            "args": [
+              "d"
+            ],
+            "key": "",
+            "name": "update:modelValue",
+            "sequence": 1,
+            "site": 6
+          },
+          {
+            "args": [
+              "d"
+            ],
+            "key": "",
+            "name": "change",
+            "sequence": 2,
+            "site": 6
+          },
+          {
+            "args": [
+              "a"
+            ],
+            "key": "",
+            "name": "update:modelValue",
+            "sequence": 3,
+            "site": 6
+          },
+          {
+            "args": [
+              "a"
+            ],
+            "key": "",
+            "name": "change",
+            "sequence": 4,
+            "site": 6
+          },
+          {
+            "args": [
+              "d"
+            ],
+            "key": "",
+            "name": "update:modelValue",
+            "sequence": 5,
+            "site": 6
+          },
+          {
+            "args": [
+              "d"
+            ],
+            "key": "",
+            "name": "change",
+            "sequence": 6,
+            "site": 6
+          },
+          {
+            "args": [
+              "b"
+            ],
+            "key": "",
+            "name": "update:modelValue",
+            "sequence": 7,
+            "site": 6
+          },
+          {
+            "args": [
+              "b"
+            ],
+            "key": "",
+            "name": "change",
+            "sequence": 8,
+            "site": 6
+          }
+        ],
+        "steps": 57
+      }
+    },
+    "light-2": {
+      "reference": {
+        "hashes": [
+          "2a298426f57982558dc5c89537c451832a0c3994953ae31d49438c3ec5c6739d",
+          "2a298426f57982558dc5c89537c451832a0c3994953ae31d49438c3ec5c6739d",
+          "2a298426f57982558dc5c89537c451832a0c3994953ae31d49438c3ec5c6739d",
+          "2a298426f57982558dc5c89537c451832a0c3994953ae31d49438c3ec5c6739d",
+          "2a298426f57982558dc5c89537c451832a0c3994953ae31d49438c3ec5c6739d"
+        ],
+        "rows": [
+          {
+            "root": {
+              "x": 16,
+              "y": 16,
+              "width": 81.1875,
+              "height": 32
+            },
+            "indicator": {
+              "x": 24,
+              "y": 24,
+              "width": 16,
+              "height": 16
+            },
+            "caption": {
+              "x": 48,
+              "y": 14,
+              "width": 49.1875,
+              "height": 36
+            }
+          },
+          {
+            "root": {
+              "x": 16,
+              "y": 48,
+              "width": 80.265625,
+              "height": 32
+            },
+            "indicator": {
+              "x": 24,
+              "y": 56,
+              "width": 16,
+              "height": 16
+            },
+            "caption": {
+              "x": 48,
+              "y": 46,
+              "width": 48.265625,
+              "height": 36
+            }
+          },
+          {
+            "root": {
+              "x": 16,
+              "y": 80,
+              "width": 74.703125,
+              "height": 32
+            },
+            "indicator": {
+              "x": 24,
+              "y": 88,
+              "width": 16,
+              "height": 16
+            },
+            "caption": {
+              "x": 48,
+              "y": 78,
+              "width": 42.703125,
+              "height": 36
+            }
+          },
+          {
+            "root": {
+              "x": 16,
+              "y": 112,
+              "width": 78.640625,
+              "height": 32
+            },
+            "indicator": {
+              "x": 24,
+              "y": 120,
+              "width": 16,
+              "height": 16
+            },
+            "caption": {
+              "x": 48,
+              "y": 110,
+              "width": 46.640625,
+              "height": 36
+            }
+          },
+          {
+            "root": {
+              "x": 16,
+              "y": 160,
+              "width": 81.1875,
+              "height": 32
+            },
+            "indicator": {
+              "x": 24,
+              "y": 168,
+              "width": 16,
+              "height": 16
+            },
+            "caption": {
+              "x": 48,
+              "y": 158,
+              "width": 49.1875,
+              "height": 36
+            }
+          },
+          {
+            "root": {
+              "x": 97.1875,
+              "y": 160,
+              "width": 80.265625,
+              "height": 32
+            },
+            "indicator": {
+              "x": 105.1875,
+              "y": 168,
+              "width": 16,
+              "height": 16
+            },
+            "caption": {
+              "x": 129.1875,
+              "y": 158,
+              "width": 48.265625,
+              "height": 36
+            }
+          },
+          {
+            "root": {
+              "x": 177.453125,
+              "y": 160,
+              "width": 74.703125,
+              "height": 32
+            },
+            "indicator": {
+              "x": 185.453125,
+              "y": 168,
+              "width": 16,
+              "height": 16
+            },
+            "caption": {
+              "x": 209.453125,
+              "y": 158,
+              "width": 42.703125,
+              "height": 36
+            }
+          },
+          {
+            "root": {
+              "x": 252.15625,
+              "y": 160,
+              "width": 78.640625,
+              "height": 32
+            },
+            "indicator": {
+              "x": 260.15625,
+              "y": 168,
+              "width": 16,
+              "height": 16
+            },
+            "caption": {
+              "x": 284.15625,
+              "y": 158,
+              "width": 46.640625,
+              "height": 36
+            }
+          },
+          {
+            "root": {
+              "x": 16,
+              "y": 208,
+              "width": 53.1875,
+              "height": 64
+            },
+            "indicator": {
+              "x": 34.59375,
+              "y": 216,
+              "width": 16,
+              "height": 16
+            },
+            "caption": {
+              "x": 16,
+              "y": 240,
+              "width": 53.1875,
+              "height": 32
+            }
+          },
+          {
+            "root": {
+              "x": 69.1875,
+              "y": 208,
+              "width": 52.265625,
+              "height": 64
+            },
+            "indicator": {
+              "x": 87.3125,
+              "y": 216,
+              "width": 16,
+              "height": 16
+            },
+            "caption": {
+              "x": 69.1875,
+              "y": 240,
+              "width": 52.265625,
+              "height": 32
+            }
+          },
+          {
+            "root": {
+              "x": 121.453125,
+              "y": 208,
+              "width": 46.703125,
+              "height": 64
+            },
+            "indicator": {
+              "x": 136.796875,
+              "y": 216,
+              "width": 16,
+              "height": 16
+            },
+            "caption": {
+              "x": 121.453125,
+              "y": 240,
+              "width": 46.703125,
+              "height": 32
+            }
+          },
+          {
+            "root": {
+              "x": 168.15625,
+              "y": 208,
+              "width": 50.640625,
+              "height": 64
+            },
+            "indicator": {
+              "x": 185.46875,
+              "y": 216,
+              "width": 16,
+              "height": 16
+            },
+            "caption": {
+              "x": 168.15625,
+              "y": 240,
+              "width": 50.640625,
+              "height": 32
+            }
+          }
+        ],
+        "trace": [
+          {
+            "key": "Tab",
+            "focused": "Two 0",
+            "selected": [
+              "Two 0",
+              "Two 1",
+              "Two 2"
+            ],
+            "changes": []
+          },
+          {
+            "key": "ArrowDown",
+            "focused": "End 0",
+            "selected": [
+              "End 0",
+              "Two 1",
+              "Two 2"
+            ],
+            "changes": [
+              [
+                0,
+                "d"
+              ]
+            ]
+          },
+          {
+            "key": "ArrowRight",
+            "focused": "One 0",
+            "selected": [
+              "One 0",
+              "Two 1",
+              "Two 2"
+            ],
+            "changes": [
+              [
+                0,
+                "d"
+              ],
+              [
+                0,
+                "a"
+              ]
+            ]
+          },
+          {
+            "key": "ArrowLeft",
+            "focused": "End 0",
+            "selected": [
+              "End 0",
+              "Two 1",
+              "Two 2"
+            ],
+            "changes": [
+              [
+                0,
+                "d"
+              ],
+              [
+                0,
+                "a"
+              ],
+              [
+                0,
+                "d"
+              ]
+            ]
+          },
+          {
+            "key": "ArrowUp",
+            "focused": "Two 0",
+            "selected": [
+              "Two 0",
+              "Two 1",
+              "Two 2"
+            ],
+            "changes": [
+              [
+                0,
+                "d"
+              ],
+              [
+                0,
+                "a"
+              ],
+              [
+                0,
+                "d"
+              ],
+              [
+                0,
+                "b"
+              ]
+            ]
+          },
+          {
+            "key": "Tab",
+            "focused": "Two 1",
+            "selected": [
+              "Two 0",
+              "Two 1",
+              "Two 2"
+            ],
+            "changes": [
+              [
+                0,
+                "d"
+              ],
+              [
+                0,
+                "a"
+              ],
+              [
+                0,
+                "d"
+              ],
+              [
+                0,
+                "b"
+              ]
+            ]
+          },
+          {
+            "key": "Shift+Tab",
+            "focused": "Two 0",
+            "selected": [
+              "Two 0",
+              "Two 1",
+              "Two 2"
+            ],
+            "changes": [
+              [
+                0,
+                "d"
+              ],
+              [
+                0,
+                "a"
+              ],
+              [
+                0,
+                "d"
+              ],
+              [
+                0,
+                "b"
+              ]
+            ]
+          },
+          {
+            "key": "Home",
+            "focused": "Two 0",
+            "selected": [
+              "Two 0",
+              "Two 1",
+              "Two 2"
+            ],
+            "changes": [
+              [
+                0,
+                "d"
+              ],
+              [
+                0,
+                "a"
+              ],
+              [
+                0,
+                "d"
+              ],
+              [
+                0,
+                "b"
+              ]
+            ]
+          },
+          {
+            "key": "End",
+            "focused": "Two 0",
+            "selected": [
+              "Two 0",
+              "Two 1",
+              "Two 2"
+            ],
+            "changes": [
+              [
+                0,
+                "d"
+              ],
+              [
+                0,
+                "a"
+              ],
+              [
+                0,
+                "d"
+              ],
+              [
+                0,
+                "b"
+              ]
+            ]
+          },
+          {
+            "key": "Space",
+            "focused": "Two 0",
+            "selected": [
+              "Two 0",
+              "Two 1",
+              "Two 2"
+            ],
+            "changes": [
+              [
+                0,
+                "d"
+              ],
+              [
+                0,
+                "a"
+              ],
+              [
+                0,
+                "d"
+              ],
+              [
+                0,
+                "b"
+              ]
+            ]
+          }
+        ],
+        "pointer": [
+          {
+            "index": 0,
+            "selected": [
+              "One 0",
+              "Two 1",
+              "Two 2"
+            ],
+            "changes": [
+              [
+                0,
+                "a"
+              ]
+            ]
+          },
+          {
+            "index": 0,
+            "selected": [
+              "One 0",
+              "Two 1",
+              "Two 2"
+            ],
+            "changes": [
+              [
+                0,
+                "a"
+              ]
+            ]
+          },
+          {
+            "index": 2,
+            "selected": [
+              "One 0",
+              "Two 1",
+              "Two 2"
+            ],
+            "changes": [
+              [
+                0,
+                "a"
+              ]
+            ]
+          },
+          {
+            "index": 7,
+            "selected": [
+              "One 0",
+              "End 1",
+              "Two 2"
+            ],
+            "changes": [
+              [
+                0,
+                "a"
+              ],
+              [
+                1,
+                "d"
+              ]
+            ]
+          },
+          {
+            "index": 8,
+            "selected": [
+              "One 0",
+              "End 1",
+              "One 2"
+            ],
+            "changes": [
+              [
+                0,
+                "a"
+              ],
+              [
+                1,
+                "d"
+              ],
+              [
+                2,
+                "a"
+              ]
+            ]
+          },
+          {
+            "index": 9,
+            "selected": [
+              "One 0",
+              "End 1",
+              "Two 2"
+            ],
+            "changes": [
+              [
+                0,
+                "a"
+              ],
+              [
+                1,
+                "d"
+              ],
+              [
+                2,
+                "a"
+              ],
+              [
+                2,
+                "b"
+              ]
+            ]
+          }
+        ]
+      },
+      "native": "a5424eeffc019bccaf621223a0a1dfe5a43a830745a95fa9e38c569be45e874a",
+      "geometry": [
+        {
+          "label": "One 0",
+          "part": "root",
+          "bounds": {
+            "height": 32.0,
+            "width": 81.1875,
+            "x": 16.0,
+            "y": 16.0
+          },
+          "paint": {
+            "height": 32.0,
+            "width": 81.0,
+            "x": 16.0,
+            "y": 16.0
+          },
+          "error": 0.0
+        },
+        {
+          "label": "One 0",
+          "part": "indicator",
+          "bounds": {
+            "height": 16.0,
+            "width": 16.0,
+            "x": 24.0,
+            "y": 24.0
+          },
+          "paint": {
+            "height": 16.0,
+            "width": 16.0,
+            "x": 24.0,
+            "y": 24.0
+          },
+          "error": 0.0
+        },
+        {
+          "label": "One 0",
+          "part": "caption",
+          "bounds": {
+            "height": 36.0,
+            "width": 49.1875,
+            "x": 48.0,
+            "y": 14.0
+          },
+          "paint": {
+            "height": 36.0,
+            "width": 49.0,
+            "x": 48.0,
+            "y": 14.0
+          },
+          "error": 0.0
+        },
+        {
+          "label": "Two 0",
+          "part": "root",
+          "bounds": {
+            "height": 32.0,
+            "width": 80.265625,
+            "x": 16.0,
+            "y": 48.0
+          },
+          "paint": {
+            "height": 32.0,
+            "width": 80.0,
+            "x": 16.0,
+            "y": 48.0
+          },
+          "error": 0.0
+        },
+        {
+          "label": "Two 0",
+          "part": "indicator",
+          "bounds": {
+            "height": 16.0,
+            "width": 16.0,
+            "x": 24.0,
+            "y": 56.0
+          },
+          "paint": {
+            "height": 16.0,
+            "width": 16.0,
+            "x": 24.0,
+            "y": 56.0
+          },
+          "error": 0.0
+        },
+        {
+          "label": "Two 0",
+          "part": "caption",
+          "bounds": {
+            "height": 36.0,
+            "width": 48.265625,
+            "x": 48.0,
+            "y": 46.0
+          },
+          "paint": {
+            "height": 36.0,
+            "width": 48.0,
+            "x": 48.0,
+            "y": 46.0
+          },
+          "error": 0.0
+        },
+        {
+          "label": "Off 0",
+          "part": "root",
+          "bounds": {
+            "height": 32.0,
+            "width": 74.703125,
+            "x": 16.0,
+            "y": 80.0
+          },
+          "paint": {
+            "height": 32.0,
+            "width": 75.0,
+            "x": 16.0,
+            "y": 80.0
+          },
+          "error": 0.0
+        },
+        {
+          "label": "Off 0",
+          "part": "indicator",
+          "bounds": {
+            "height": 16.0,
+            "width": 16.0,
+            "x": 24.0,
+            "y": 88.0
+          },
+          "paint": {
+            "height": 16.0,
+            "width": 16.0,
+            "x": 24.0,
+            "y": 88.0
+          },
+          "error": 0.0
+        },
+        {
+          "label": "Off 0",
+          "part": "caption",
+          "bounds": {
+            "height": 36.0,
+            "width": 42.703125,
+            "x": 48.0,
+            "y": 78.0
+          },
+          "paint": {
+            "height": 36.0,
+            "width": 43.0,
+            "x": 48.0,
+            "y": 78.0
+          },
+          "error": 0.0
+        },
+        {
+          "label": "End 0",
+          "part": "root",
+          "bounds": {
+            "height": 32.0,
+            "width": 78.640625,
+            "x": 16.0,
+            "y": 112.0
+          },
+          "paint": {
+            "height": 32.0,
+            "width": 79.0,
+            "x": 16.0,
+            "y": 112.0
+          },
+          "error": 0.0
+        },
+        {
+          "label": "End 0",
+          "part": "indicator",
+          "bounds": {
+            "height": 16.0,
+            "width": 16.0,
+            "x": 24.0,
+            "y": 120.0
+          },
+          "paint": {
+            "height": 16.0,
+            "width": 16.0,
+            "x": 24.0,
+            "y": 120.0
+          },
+          "error": 0.0
+        },
+        {
+          "label": "End 0",
+          "part": "caption",
+          "bounds": {
+            "height": 36.0,
+            "width": 46.640625,
+            "x": 48.0,
+            "y": 110.0
+          },
+          "paint": {
+            "height": 36.0,
+            "width": 47.0,
+            "x": 48.0,
+            "y": 110.0
+          },
+          "error": 0.0
+        },
+        {
+          "label": "One 1",
+          "part": "root",
+          "bounds": {
+            "height": 32.0,
+            "width": 81.1875,
+            "x": 16.0,
+            "y": 160.0
+          },
+          "paint": {
+            "height": 32.0,
+            "width": 81.0,
+            "x": 16.0,
+            "y": 160.0
+          },
+          "error": 0.0
+        },
+        {
+          "label": "One 1",
+          "part": "indicator",
+          "bounds": {
+            "height": 16.0,
+            "width": 16.0,
+            "x": 24.0,
+            "y": 168.0
+          },
+          "paint": {
+            "height": 16.0,
+            "width": 16.0,
+            "x": 24.0,
+            "y": 168.0
+          },
+          "error": 0.0
+        },
+        {
+          "label": "One 1",
+          "part": "caption",
+          "bounds": {
+            "height": 36.0,
+            "width": 49.1875,
+            "x": 48.0,
+            "y": 158.0
+          },
+          "paint": {
+            "height": 36.0,
+            "width": 49.0,
+            "x": 48.0,
+            "y": 158.0
+          },
+          "error": 0.0
+        },
+        {
+          "label": "Two 1",
+          "part": "root",
+          "bounds": {
+            "height": 32.0,
+            "width": 80.265625,
+            "x": 97.1875,
+            "y": 160.0
+          },
+          "paint": {
+            "height": 32.0,
+            "width": 80.0,
+            "x": 97.0,
+            "y": 160.0
+          },
+          "error": 0.0
+        },
+        {
+          "label": "Two 1",
+          "part": "indicator",
+          "bounds": {
+            "height": 16.0,
+            "width": 16.0,
+            "x": 105.1875,
+            "y": 168.0
+          },
+          "paint": {
+            "height": 16.0,
+            "width": 16.0,
+            "x": 105.0,
+            "y": 168.0
+          },
+          "error": 0.0
+        },
+        {
+          "label": "Two 1",
+          "part": "caption",
+          "bounds": {
+            "height": 36.0,
+            "width": 48.265625,
+            "x": 129.1875,
+            "y": 158.0
+          },
+          "paint": {
+            "height": 36.0,
+            "width": 48.0,
+            "x": 129.0,
+            "y": 158.0
+          },
+          "error": 0.0
+        },
+        {
+          "label": "Off 1",
+          "part": "root",
+          "bounds": {
+            "height": 32.0,
+            "width": 74.703125,
+            "x": 177.453125,
+            "y": 160.0
+          },
+          "paint": {
+            "height": 32.0,
+            "width": 75.0,
+            "x": 177.0,
+            "y": 160.0
+          },
+          "error": 0.0
+        },
+        {
+          "label": "Off 1",
+          "part": "indicator",
+          "bounds": {
+            "height": 16.0,
+            "width": 16.0,
+            "x": 185.453125,
+            "y": 168.0
+          },
+          "paint": {
+            "height": 16.0,
+            "width": 16.0,
+            "x": 185.0,
+            "y": 168.0
+          },
+          "error": 0.0
+        },
+        {
+          "label": "Off 1",
+          "part": "caption",
+          "bounds": {
+            "height": 36.0,
+            "width": 42.703125,
+            "x": 209.453125,
+            "y": 158.0
+          },
+          "paint": {
+            "height": 36.0,
+            "width": 43.0,
+            "x": 209.0,
+            "y": 158.0
+          },
+          "error": 0.0
+        },
+        {
+          "label": "End 1",
+          "part": "root",
+          "bounds": {
+            "height": 32.0,
+            "width": 78.640625,
+            "x": 252.15625,
+            "y": 160.0
+          },
+          "paint": {
+            "height": 32.0,
+            "width": 79.0,
+            "x": 252.0,
+            "y": 160.0
+          },
+          "error": 0.0
+        },
+        {
+          "label": "End 1",
+          "part": "indicator",
+          "bounds": {
+            "height": 16.0,
+            "width": 16.0,
+            "x": 260.15625,
+            "y": 168.0
+          },
+          "paint": {
+            "height": 16.0,
+            "width": 16.0,
+            "x": 260.0,
+            "y": 168.0
+          },
+          "error": 0.0
+        },
+        {
+          "label": "End 1",
+          "part": "caption",
+          "bounds": {
+            "height": 36.0,
+            "width": 46.640625,
+            "x": 284.15625,
+            "y": 158.0
+          },
+          "paint": {
+            "height": 36.0,
+            "width": 47.0,
+            "x": 284.0,
+            "y": 158.0
+          },
+          "error": 0.0
+        },
+        {
+          "label": "One 2",
+          "part": "root",
+          "bounds": {
+            "height": 64.0,
+            "width": 53.1875,
+            "x": 16.0,
+            "y": 208.0
+          },
+          "paint": {
+            "height": 64.0,
+            "width": 53.0,
+            "x": 16.0,
+            "y": 208.0
+          },
+          "error": 0.0
+        },
+        {
+          "label": "One 2",
+          "part": "indicator",
+          "bounds": {
+            "height": 16.0,
+            "width": 16.0,
+            "x": 34.59375,
+            "y": 216.0
+          },
+          "paint": {
+            "height": 16.0,
+            "width": 16.0,
+            "x": 35.0,
+            "y": 216.0
+          },
+          "error": 0.0
+        },
+        {
+          "label": "One 2",
+          "part": "caption",
+          "bounds": {
+            "height": 32.0,
+            "width": 53.1875,
+            "x": 16.0,
+            "y": 240.0
+          },
+          "paint": {
+            "height": 32.0,
+            "width": 53.0,
+            "x": 16.0,
+            "y": 240.0
+          },
+          "error": 0.0
+        },
+        {
+          "label": "Two 2",
+          "part": "root",
+          "bounds": {
+            "height": 64.0,
+            "width": 52.265625,
+            "x": 69.1875,
+            "y": 208.0
+          },
+          "paint": {
+            "height": 64.0,
+            "width": 52.0,
+            "x": 69.0,
+            "y": 208.0
+          },
+          "error": 0.0
+        },
+        {
+          "label": "Two 2",
+          "part": "indicator",
+          "bounds": {
+            "height": 16.0,
+            "width": 16.0,
+            "x": 87.3203125,
+            "y": 216.0
+          },
+          "paint": {
+            "height": 16.0,
+            "width": 16.0,
+            "x": 87.0,
+            "y": 216.0
+          },
+          "error": 0.0078125
+        },
+        {
+          "label": "Two 2",
+          "part": "caption",
+          "bounds": {
+            "height": 32.0,
+            "width": 52.265625,
+            "x": 69.1875,
+            "y": 240.0
+          },
+          "paint": {
+            "height": 32.0,
+            "width": 52.0,
+            "x": 69.0,
+            "y": 240.0
+          },
+          "error": 0.0
+        },
+        {
+          "label": "Off 2",
+          "part": "root",
+          "bounds": {
+            "height": 64.0,
+            "width": 46.703125,
+            "x": 121.453125,
+            "y": 208.0
+          },
+          "paint": {
+            "height": 64.0,
+            "width": 47.0,
+            "x": 121.0,
+            "y": 208.0
+          },
+          "error": 0.0
+        },
+        {
+          "label": "Off 2",
+          "part": "indicator",
+          "bounds": {
+            "height": 16.0,
+            "width": 16.0,
+            "x": 136.8046875,
+            "y": 216.0
+          },
+          "paint": {
+            "height": 16.0,
+            "width": 16.0,
+            "x": 137.0,
+            "y": 216.0
+          },
+          "error": 0.0078125
+        },
+        {
+          "label": "Off 2",
+          "part": "caption",
+          "bounds": {
+            "height": 32.0,
+            "width": 46.703125,
+            "x": 121.453125,
+            "y": 240.0
+          },
+          "paint": {
+            "height": 32.0,
+            "width": 47.0,
+            "x": 121.0,
+            "y": 240.0
+          },
+          "error": 0.0
+        },
+        {
+          "label": "End 2",
+          "part": "root",
+          "bounds": {
+            "height": 64.0,
+            "width": 50.640625,
+            "x": 168.15625,
+            "y": 208.0
+          },
+          "paint": {
+            "height": 64.0,
+            "width": 51.0,
+            "x": 168.0,
+            "y": 208.0
+          },
+          "error": 0.0
+        },
+        {
+          "label": "End 2",
+          "part": "indicator",
+          "bounds": {
+            "height": 16.0,
+            "width": 16.0,
+            "x": 185.4765625,
+            "y": 216.0
+          },
+          "paint": {
+            "height": 16.0,
+            "width": 16.0,
+            "x": 185.0,
+            "y": 216.0
+          },
+          "error": 0.0078125
+        },
+        {
+          "label": "End 2",
+          "part": "caption",
+          "bounds": {
+            "height": 32.0,
+            "width": 50.640625,
+            "x": 168.15625,
+            "y": 240.0
+          },
+          "paint": {
+            "height": 32.0,
+            "width": 51.0,
+            "x": 168.0,
+            "y": 240.0
+          },
+          "error": 0.0
+        }
+      ],
+      "groups": [
+        "vertical",
+        "horizontal",
+        "horizontal-stacked"
+      ],
+      "changedPixels": 4612,
+      "pointer": {
+        "firstFailure": null,
+        "events": [
+          {
+            "args": [
+              "a"
+            ],
+            "key": "",
+            "name": "update:modelValue",
+            "sequence": 1,
+            "site": 6
+          },
+          {
+            "args": [
+              "a"
+            ],
+            "key": "",
+            "name": "change",
+            "sequence": 2,
+            "site": 6
+          },
+          {
+            "args": [
+              "d"
+            ],
+            "key": "",
+            "name": "update:modelValue",
+            "sequence": 3,
+            "site": 11
+          },
+          {
+            "args": [
+              "d"
+            ],
+            "key": "",
+            "name": "change",
+            "sequence": 4,
+            "site": 11
+          },
+          {
+            "args": [
+              "a"
+            ],
+            "key": "",
+            "name": "update:modelValue",
+            "sequence": 5,
+            "site": 16
+          },
+          {
+            "args": [
+              "a"
+            ],
+            "key": "",
+            "name": "change",
+            "sequence": 6,
+            "site": 16
+          },
+          {
+            "args": [
+              "b"
+            ],
+            "key": "",
+            "name": "update:modelValue",
+            "sequence": 7,
+            "site": 16
+          },
+          {
+            "args": [
+              "b"
+            ],
+            "key": "",
+            "name": "change",
+            "sequence": 8,
+            "site": 16
+          }
+        ],
+        "steps": 90
+      },
+      "trace": {
+        "firstFailure": null,
+        "events": [
+          {
+            "args": [
+              "d"
+            ],
+            "key": "",
+            "name": "update:modelValue",
+            "sequence": 1,
+            "site": 6
+          },
+          {
+            "args": [
+              "d"
+            ],
+            "key": "",
+            "name": "change",
+            "sequence": 2,
+            "site": 6
+          },
+          {
+            "args": [
+              "a"
+            ],
+            "key": "",
+            "name": "update:modelValue",
+            "sequence": 3,
+            "site": 6
+          },
+          {
+            "args": [
+              "a"
+            ],
+            "key": "",
+            "name": "change",
+            "sequence": 4,
+            "site": 6
+          },
+          {
+            "args": [
+              "d"
+            ],
+            "key": "",
+            "name": "update:modelValue",
+            "sequence": 5,
+            "site": 6
+          },
+          {
+            "args": [
+              "d"
+            ],
+            "key": "",
+            "name": "change",
+            "sequence": 6,
+            "site": 6
+          },
+          {
+            "args": [
+              "b"
+            ],
+            "key": "",
+            "name": "update:modelValue",
+            "sequence": 7,
+            "site": 6
+          },
+          {
+            "args": [
+              "b"
+            ],
+            "key": "",
+            "name": "change",
+            "sequence": 8,
+            "site": 6
+          }
+        ],
+        "steps": 140
+      },
+      "arrows": {
+        "firstFailure": null,
+        "events": [
+          {
+            "args": [
+              "d"
+            ],
+            "key": "",
+            "name": "update:modelValue",
+            "sequence": 1,
+            "site": 6
+          },
+          {
+            "args": [
+              "d"
+            ],
+            "key": "",
+            "name": "change",
+            "sequence": 2,
+            "site": 6
+          },
+          {
+            "args": [
+              "a"
+            ],
+            "key": "",
+            "name": "update:modelValue",
+            "sequence": 3,
+            "site": 6
+          },
+          {
+            "args": [
+              "a"
+            ],
+            "key": "",
+            "name": "change",
+            "sequence": 4,
+            "site": 6
+          },
+          {
+            "args": [
+              "d"
+            ],
+            "key": "",
+            "name": "update:modelValue",
+            "sequence": 5,
+            "site": 6
+          },
+          {
+            "args": [
+              "d"
+            ],
+            "key": "",
+            "name": "change",
+            "sequence": 6,
+            "site": 6
+          },
+          {
+            "args": [
+              "b"
+            ],
+            "key": "",
+            "name": "update:modelValue",
+            "sequence": 7,
+            "site": 6
+          },
+          {
+            "args": [
+              "b"
+            ],
+            "key": "",
+            "name": "change",
+            "sequence": 8,
+            "site": 6
+          }
+        ],
+        "steps": 57
+      }
+    },
+    "dark-1": {
+      "reference": {
+        "hashes": [
+          "bc4092af2243e9ddfa3eaa1de6575b9cf632fd96280d79c10ca5da5c310ee5ba",
+          "bc4092af2243e9ddfa3eaa1de6575b9cf632fd96280d79c10ca5da5c310ee5ba",
+          "bc4092af2243e9ddfa3eaa1de6575b9cf632fd96280d79c10ca5da5c310ee5ba",
+          "bc4092af2243e9ddfa3eaa1de6575b9cf632fd96280d79c10ca5da5c310ee5ba",
+          "bc4092af2243e9ddfa3eaa1de6575b9cf632fd96280d79c10ca5da5c310ee5ba"
+        ],
+        "rows": [
+          {
+            "root": {
+              "x": 16,
+              "y": 16,
+              "width": 81.1875,
+              "height": 32
+            },
+            "indicator": {
+              "x": 24,
+              "y": 24,
+              "width": 16,
+              "height": 16
+            },
+            "caption": {
+              "x": 48,
+              "y": 14,
+              "width": 49.1875,
+              "height": 36
+            }
+          },
+          {
+            "root": {
+              "x": 16,
+              "y": 48,
+              "width": 80.265625,
+              "height": 32
+            },
+            "indicator": {
+              "x": 24,
+              "y": 56,
+              "width": 16,
+              "height": 16
+            },
+            "caption": {
+              "x": 48,
+              "y": 46,
+              "width": 48.265625,
+              "height": 36
+            }
+          },
+          {
+            "root": {
+              "x": 16,
+              "y": 80,
+              "width": 74.703125,
+              "height": 32
+            },
+            "indicator": {
+              "x": 24,
+              "y": 88,
+              "width": 16,
+              "height": 16
+            },
+            "caption": {
+              "x": 48,
+              "y": 78,
+              "width": 42.703125,
+              "height": 36
+            }
+          },
+          {
+            "root": {
+              "x": 16,
+              "y": 112,
+              "width": 78.640625,
+              "height": 32
+            },
+            "indicator": {
+              "x": 24,
+              "y": 120,
+              "width": 16,
+              "height": 16
+            },
+            "caption": {
+              "x": 48,
+              "y": 110,
+              "width": 46.640625,
+              "height": 36
+            }
+          },
+          {
+            "root": {
+              "x": 16,
+              "y": 160,
+              "width": 81.1875,
+              "height": 32
+            },
+            "indicator": {
+              "x": 24,
+              "y": 168,
+              "width": 16,
+              "height": 16
+            },
+            "caption": {
+              "x": 48,
+              "y": 158,
+              "width": 49.1875,
+              "height": 36
+            }
+          },
+          {
+            "root": {
+              "x": 97.1875,
+              "y": 160,
+              "width": 80.265625,
+              "height": 32
+            },
+            "indicator": {
+              "x": 105.1875,
+              "y": 168,
+              "width": 16,
+              "height": 16
+            },
+            "caption": {
+              "x": 129.1875,
+              "y": 158,
+              "width": 48.265625,
+              "height": 36
+            }
+          },
+          {
+            "root": {
+              "x": 177.453125,
+              "y": 160,
+              "width": 74.703125,
+              "height": 32
+            },
+            "indicator": {
+              "x": 185.453125,
+              "y": 168,
+              "width": 16,
+              "height": 16
+            },
+            "caption": {
+              "x": 209.453125,
+              "y": 158,
+              "width": 42.703125,
+              "height": 36
+            }
+          },
+          {
+            "root": {
+              "x": 252.15625,
+              "y": 160,
+              "width": 78.640625,
+              "height": 32
+            },
+            "indicator": {
+              "x": 260.15625,
+              "y": 168,
+              "width": 16,
+              "height": 16
+            },
+            "caption": {
+              "x": 284.15625,
+              "y": 158,
+              "width": 46.640625,
+              "height": 36
+            }
+          },
+          {
+            "root": {
+              "x": 16,
+              "y": 208,
+              "width": 53.1875,
+              "height": 64
+            },
+            "indicator": {
+              "x": 34.59375,
+              "y": 216,
+              "width": 16,
+              "height": 16
+            },
+            "caption": {
+              "x": 16,
+              "y": 240,
+              "width": 53.1875,
+              "height": 32
+            }
+          },
+          {
+            "root": {
+              "x": 69.1875,
+              "y": 208,
+              "width": 52.265625,
+              "height": 64
+            },
+            "indicator": {
+              "x": 87.3125,
+              "y": 216,
+              "width": 16,
+              "height": 16
+            },
+            "caption": {
+              "x": 69.1875,
+              "y": 240,
+              "width": 52.265625,
+              "height": 32
+            }
+          },
+          {
+            "root": {
+              "x": 121.453125,
+              "y": 208,
+              "width": 46.703125,
+              "height": 64
+            },
+            "indicator": {
+              "x": 136.796875,
+              "y": 216,
+              "width": 16,
+              "height": 16
+            },
+            "caption": {
+              "x": 121.453125,
+              "y": 240,
+              "width": 46.703125,
+              "height": 32
+            }
+          },
+          {
+            "root": {
+              "x": 168.15625,
+              "y": 208,
+              "width": 50.640625,
+              "height": 64
+            },
+            "indicator": {
+              "x": 185.46875,
+              "y": 216,
+              "width": 16,
+              "height": 16
+            },
+            "caption": {
+              "x": 168.15625,
+              "y": 240,
+              "width": 50.640625,
+              "height": 32
+            }
+          }
+        ],
+        "trace": [
+          {
+            "key": "Tab",
+            "focused": "Two 0",
+            "selected": [
+              "Two 0",
+              "Two 1",
+              "Two 2"
+            ],
+            "changes": []
+          },
+          {
+            "key": "ArrowDown",
+            "focused": "End 0",
+            "selected": [
+              "End 0",
+              "Two 1",
+              "Two 2"
+            ],
+            "changes": [
+              [
+                0,
+                "d"
+              ]
+            ]
+          },
+          {
+            "key": "ArrowRight",
+            "focused": "One 0",
+            "selected": [
+              "One 0",
+              "Two 1",
+              "Two 2"
+            ],
+            "changes": [
+              [
+                0,
+                "d"
+              ],
+              [
+                0,
+                "a"
+              ]
+            ]
+          },
+          {
+            "key": "ArrowLeft",
+            "focused": "End 0",
+            "selected": [
+              "End 0",
+              "Two 1",
+              "Two 2"
+            ],
+            "changes": [
+              [
+                0,
+                "d"
+              ],
+              [
+                0,
+                "a"
+              ],
+              [
+                0,
+                "d"
+              ]
+            ]
+          },
+          {
+            "key": "ArrowUp",
+            "focused": "Two 0",
+            "selected": [
+              "Two 0",
+              "Two 1",
+              "Two 2"
+            ],
+            "changes": [
+              [
+                0,
+                "d"
+              ],
+              [
+                0,
+                "a"
+              ],
+              [
+                0,
+                "d"
+              ],
+              [
+                0,
+                "b"
+              ]
+            ]
+          },
+          {
+            "key": "Tab",
+            "focused": "Two 1",
+            "selected": [
+              "Two 0",
+              "Two 1",
+              "Two 2"
+            ],
+            "changes": [
+              [
+                0,
+                "d"
+              ],
+              [
+                0,
+                "a"
+              ],
+              [
+                0,
+                "d"
+              ],
+              [
+                0,
+                "b"
+              ]
+            ]
+          },
+          {
+            "key": "Shift+Tab",
+            "focused": "Two 0",
+            "selected": [
+              "Two 0",
+              "Two 1",
+              "Two 2"
+            ],
+            "changes": [
+              [
+                0,
+                "d"
+              ],
+              [
+                0,
+                "a"
+              ],
+              [
+                0,
+                "d"
+              ],
+              [
+                0,
+                "b"
+              ]
+            ]
+          },
+          {
+            "key": "Home",
+            "focused": "Two 0",
+            "selected": [
+              "Two 0",
+              "Two 1",
+              "Two 2"
+            ],
+            "changes": [
+              [
+                0,
+                "d"
+              ],
+              [
+                0,
+                "a"
+              ],
+              [
+                0,
+                "d"
+              ],
+              [
+                0,
+                "b"
+              ]
+            ]
+          },
+          {
+            "key": "End",
+            "focused": "Two 0",
+            "selected": [
+              "Two 0",
+              "Two 1",
+              "Two 2"
+            ],
+            "changes": [
+              [
+                0,
+                "d"
+              ],
+              [
+                0,
+                "a"
+              ],
+              [
+                0,
+                "d"
+              ],
+              [
+                0,
+                "b"
+              ]
+            ]
+          },
+          {
+            "key": "Space",
+            "focused": "Two 0",
+            "selected": [
+              "Two 0",
+              "Two 1",
+              "Two 2"
+            ],
+            "changes": [
+              [
+                0,
+                "d"
+              ],
+              [
+                0,
+                "a"
+              ],
+              [
+                0,
+                "d"
+              ],
+              [
+                0,
+                "b"
+              ]
+            ]
+          }
+        ],
+        "pointer": [
+          {
+            "index": 0,
+            "selected": [
+              "One 0",
+              "Two 1",
+              "Two 2"
+            ],
+            "changes": [
+              [
+                0,
+                "a"
+              ]
+            ]
+          },
+          {
+            "index": 0,
+            "selected": [
+              "One 0",
+              "Two 1",
+              "Two 2"
+            ],
+            "changes": [
+              [
+                0,
+                "a"
+              ]
+            ]
+          },
+          {
+            "index": 2,
+            "selected": [
+              "One 0",
+              "Two 1",
+              "Two 2"
+            ],
+            "changes": [
+              [
+                0,
+                "a"
+              ]
+            ]
+          },
+          {
+            "index": 7,
+            "selected": [
+              "One 0",
+              "End 1",
+              "Two 2"
+            ],
+            "changes": [
+              [
+                0,
+                "a"
+              ],
+              [
+                1,
+                "d"
+              ]
+            ]
+          },
+          {
+            "index": 8,
+            "selected": [
+              "One 0",
+              "End 1",
+              "One 2"
+            ],
+            "changes": [
+              [
+                0,
+                "a"
+              ],
+              [
+                1,
+                "d"
+              ],
+              [
+                2,
+                "a"
+              ]
+            ]
+          },
+          {
+            "index": 9,
+            "selected": [
+              "One 0",
+              "End 1",
+              "Two 2"
+            ],
+            "changes": [
+              [
+                0,
+                "a"
+              ],
+              [
+                1,
+                "d"
+              ],
+              [
+                2,
+                "a"
+              ],
+              [
+                2,
+                "b"
+              ]
+            ]
+          }
+        ]
+      },
+      "native": "9ae62bb0baeac52be6e74d4436471b1cd3c18a305f21022a1750ae70ba12e444",
+      "geometry": [
+        {
+          "label": "One 0",
+          "part": "root",
+          "bounds": {
+            "height": 32.0,
+            "width": 81.1875,
+            "x": 16.0,
+            "y": 16.0
+          },
+          "paint": {
+            "height": 32.0,
+            "width": 81.0,
+            "x": 16.0,
+            "y": 16.0
+          },
+          "error": 0.0
+        },
+        {
+          "label": "One 0",
+          "part": "indicator",
+          "bounds": {
+            "height": 16.0,
+            "width": 16.0,
+            "x": 24.0,
+            "y": 24.0
+          },
+          "paint": {
+            "height": 16.0,
+            "width": 16.0,
+            "x": 24.0,
+            "y": 24.0
+          },
+          "error": 0.0
+        },
+        {
+          "label": "One 0",
+          "part": "caption",
+          "bounds": {
+            "height": 36.0,
+            "width": 49.1875,
+            "x": 48.0,
+            "y": 14.0
+          },
+          "paint": {
+            "height": 36.0,
+            "width": 49.0,
+            "x": 48.0,
+            "y": 14.0
+          },
+          "error": 0.0
+        },
+        {
+          "label": "Two 0",
+          "part": "root",
+          "bounds": {
+            "height": 32.0,
+            "width": 80.265625,
+            "x": 16.0,
+            "y": 48.0
+          },
+          "paint": {
+            "height": 32.0,
+            "width": 80.0,
+            "x": 16.0,
+            "y": 48.0
+          },
+          "error": 0.0
+        },
+        {
+          "label": "Two 0",
+          "part": "indicator",
+          "bounds": {
+            "height": 16.0,
+            "width": 16.0,
+            "x": 24.0,
+            "y": 56.0
+          },
+          "paint": {
+            "height": 16.0,
+            "width": 16.0,
+            "x": 24.0,
+            "y": 56.0
+          },
+          "error": 0.0
+        },
+        {
+          "label": "Two 0",
+          "part": "caption",
+          "bounds": {
+            "height": 36.0,
+            "width": 48.265625,
+            "x": 48.0,
+            "y": 46.0
+          },
+          "paint": {
+            "height": 36.0,
+            "width": 48.0,
+            "x": 48.0,
+            "y": 46.0
+          },
+          "error": 0.0
+        },
+        {
+          "label": "Off 0",
+          "part": "root",
+          "bounds": {
+            "height": 32.0,
+            "width": 74.703125,
+            "x": 16.0,
+            "y": 80.0
+          },
+          "paint": {
+            "height": 32.0,
+            "width": 75.0,
+            "x": 16.0,
+            "y": 80.0
+          },
+          "error": 0.0
+        },
+        {
+          "label": "Off 0",
+          "part": "indicator",
+          "bounds": {
+            "height": 16.0,
+            "width": 16.0,
+            "x": 24.0,
+            "y": 88.0
+          },
+          "paint": {
+            "height": 16.0,
+            "width": 16.0,
+            "x": 24.0,
+            "y": 88.0
+          },
+          "error": 0.0
+        },
+        {
+          "label": "Off 0",
+          "part": "caption",
+          "bounds": {
+            "height": 36.0,
+            "width": 42.703125,
+            "x": 48.0,
+            "y": 78.0
+          },
+          "paint": {
+            "height": 36.0,
+            "width": 43.0,
+            "x": 48.0,
+            "y": 78.0
+          },
+          "error": 0.0
+        },
+        {
+          "label": "End 0",
+          "part": "root",
+          "bounds": {
+            "height": 32.0,
+            "width": 78.640625,
+            "x": 16.0,
+            "y": 112.0
+          },
+          "paint": {
+            "height": 32.0,
+            "width": 79.0,
+            "x": 16.0,
+            "y": 112.0
+          },
+          "error": 0.0
+        },
+        {
+          "label": "End 0",
+          "part": "indicator",
+          "bounds": {
+            "height": 16.0,
+            "width": 16.0,
+            "x": 24.0,
+            "y": 120.0
+          },
+          "paint": {
+            "height": 16.0,
+            "width": 16.0,
+            "x": 24.0,
+            "y": 120.0
+          },
+          "error": 0.0
+        },
+        {
+          "label": "End 0",
+          "part": "caption",
+          "bounds": {
+            "height": 36.0,
+            "width": 46.640625,
+            "x": 48.0,
+            "y": 110.0
+          },
+          "paint": {
+            "height": 36.0,
+            "width": 47.0,
+            "x": 48.0,
+            "y": 110.0
+          },
+          "error": 0.0
+        },
+        {
+          "label": "One 1",
+          "part": "root",
+          "bounds": {
+            "height": 32.0,
+            "width": 81.1875,
+            "x": 16.0,
+            "y": 160.0
+          },
+          "paint": {
+            "height": 32.0,
+            "width": 81.0,
+            "x": 16.0,
+            "y": 160.0
+          },
+          "error": 0.0
+        },
+        {
+          "label": "One 1",
+          "part": "indicator",
+          "bounds": {
+            "height": 16.0,
+            "width": 16.0,
+            "x": 24.0,
+            "y": 168.0
+          },
+          "paint": {
+            "height": 16.0,
+            "width": 16.0,
+            "x": 24.0,
+            "y": 168.0
+          },
+          "error": 0.0
+        },
+        {
+          "label": "One 1",
+          "part": "caption",
+          "bounds": {
+            "height": 36.0,
+            "width": 49.1875,
+            "x": 48.0,
+            "y": 158.0
+          },
+          "paint": {
+            "height": 36.0,
+            "width": 49.0,
+            "x": 48.0,
+            "y": 158.0
+          },
+          "error": 0.0
+        },
+        {
+          "label": "Two 1",
+          "part": "root",
+          "bounds": {
+            "height": 32.0,
+            "width": 80.265625,
+            "x": 97.1875,
+            "y": 160.0
+          },
+          "paint": {
+            "height": 32.0,
+            "width": 80.0,
+            "x": 97.0,
+            "y": 160.0
+          },
+          "error": 0.0
+        },
+        {
+          "label": "Two 1",
+          "part": "indicator",
+          "bounds": {
+            "height": 16.0,
+            "width": 16.0,
+            "x": 105.1875,
+            "y": 168.0
+          },
+          "paint": {
+            "height": 16.0,
+            "width": 16.0,
+            "x": 105.0,
+            "y": 168.0
+          },
+          "error": 0.0
+        },
+        {
+          "label": "Two 1",
+          "part": "caption",
+          "bounds": {
+            "height": 36.0,
+            "width": 48.265625,
+            "x": 129.1875,
+            "y": 158.0
+          },
+          "paint": {
+            "height": 36.0,
+            "width": 48.0,
+            "x": 129.0,
+            "y": 158.0
+          },
+          "error": 0.0
+        },
+        {
+          "label": "Off 1",
+          "part": "root",
+          "bounds": {
+            "height": 32.0,
+            "width": 74.703125,
+            "x": 177.453125,
+            "y": 160.0
+          },
+          "paint": {
+            "height": 32.0,
+            "width": 75.0,
+            "x": 177.0,
+            "y": 160.0
+          },
+          "error": 0.0
+        },
+        {
+          "label": "Off 1",
+          "part": "indicator",
+          "bounds": {
+            "height": 16.0,
+            "width": 16.0,
+            "x": 185.453125,
+            "y": 168.0
+          },
+          "paint": {
+            "height": 16.0,
+            "width": 16.0,
+            "x": 185.0,
+            "y": 168.0
+          },
+          "error": 0.0
+        },
+        {
+          "label": "Off 1",
+          "part": "caption",
+          "bounds": {
+            "height": 36.0,
+            "width": 42.703125,
+            "x": 209.453125,
+            "y": 158.0
+          },
+          "paint": {
+            "height": 36.0,
+            "width": 43.0,
+            "x": 209.0,
+            "y": 158.0
+          },
+          "error": 0.0
+        },
+        {
+          "label": "End 1",
+          "part": "root",
+          "bounds": {
+            "height": 32.0,
+            "width": 78.640625,
+            "x": 252.15625,
+            "y": 160.0
+          },
+          "paint": {
+            "height": 32.0,
+            "width": 79.0,
+            "x": 252.0,
+            "y": 160.0
+          },
+          "error": 0.0
+        },
+        {
+          "label": "End 1",
+          "part": "indicator",
+          "bounds": {
+            "height": 16.0,
+            "width": 16.0,
+            "x": 260.15625,
+            "y": 168.0
+          },
+          "paint": {
+            "height": 16.0,
+            "width": 16.0,
+            "x": 260.0,
+            "y": 168.0
+          },
+          "error": 0.0
+        },
+        {
+          "label": "End 1",
+          "part": "caption",
+          "bounds": {
+            "height": 36.0,
+            "width": 46.640625,
+            "x": 284.15625,
+            "y": 158.0
+          },
+          "paint": {
+            "height": 36.0,
+            "width": 47.0,
+            "x": 284.0,
+            "y": 158.0
+          },
+          "error": 0.0
+        },
+        {
+          "label": "One 2",
+          "part": "root",
+          "bounds": {
+            "height": 64.0,
+            "width": 53.1875,
+            "x": 16.0,
+            "y": 208.0
+          },
+          "paint": {
+            "height": 64.0,
+            "width": 53.0,
+            "x": 16.0,
+            "y": 208.0
+          },
+          "error": 0.0
+        },
+        {
+          "label": "One 2",
+          "part": "indicator",
+          "bounds": {
+            "height": 16.0,
+            "width": 16.0,
+            "x": 34.59375,
+            "y": 216.0
+          },
+          "paint": {
+            "height": 16.0,
+            "width": 16.0,
+            "x": 35.0,
+            "y": 216.0
+          },
+          "error": 0.0
+        },
+        {
+          "label": "One 2",
+          "part": "caption",
+          "bounds": {
+            "height": 32.0,
+            "width": 53.1875,
+            "x": 16.0,
+            "y": 240.0
+          },
+          "paint": {
+            "height": 32.0,
+            "width": 53.0,
+            "x": 16.0,
+            "y": 240.0
+          },
+          "error": 0.0
+        },
+        {
+          "label": "Two 2",
+          "part": "root",
+          "bounds": {
+            "height": 64.0,
+            "width": 52.265625,
+            "x": 69.1875,
+            "y": 208.0
+          },
+          "paint": {
+            "height": 64.0,
+            "width": 52.0,
+            "x": 69.0,
+            "y": 208.0
+          },
+          "error": 0.0
+        },
+        {
+          "label": "Two 2",
+          "part": "indicator",
+          "bounds": {
+            "height": 16.0,
+            "width": 16.0,
+            "x": 87.3203125,
+            "y": 216.0
+          },
+          "paint": {
+            "height": 16.0,
+            "width": 16.0,
+            "x": 87.0,
+            "y": 216.0
+          },
+          "error": 0.0078125
+        },
+        {
+          "label": "Two 2",
+          "part": "caption",
+          "bounds": {
+            "height": 32.0,
+            "width": 52.265625,
+            "x": 69.1875,
+            "y": 240.0
+          },
+          "paint": {
+            "height": 32.0,
+            "width": 52.0,
+            "x": 69.0,
+            "y": 240.0
+          },
+          "error": 0.0
+        },
+        {
+          "label": "Off 2",
+          "part": "root",
+          "bounds": {
+            "height": 64.0,
+            "width": 46.703125,
+            "x": 121.453125,
+            "y": 208.0
+          },
+          "paint": {
+            "height": 64.0,
+            "width": 47.0,
+            "x": 121.0,
+            "y": 208.0
+          },
+          "error": 0.0
+        },
+        {
+          "label": "Off 2",
+          "part": "indicator",
+          "bounds": {
+            "height": 16.0,
+            "width": 16.0,
+            "x": 136.8046875,
+            "y": 216.0
+          },
+          "paint": {
+            "height": 16.0,
+            "width": 16.0,
+            "x": 137.0,
+            "y": 216.0
+          },
+          "error": 0.0078125
+        },
+        {
+          "label": "Off 2",
+          "part": "caption",
+          "bounds": {
+            "height": 32.0,
+            "width": 46.703125,
+            "x": 121.453125,
+            "y": 240.0
+          },
+          "paint": {
+            "height": 32.0,
+            "width": 47.0,
+            "x": 121.0,
+            "y": 240.0
+          },
+          "error": 0.0
+        },
+        {
+          "label": "End 2",
+          "part": "root",
+          "bounds": {
+            "height": 64.0,
+            "width": 50.640625,
+            "x": 168.15625,
+            "y": 208.0
+          },
+          "paint": {
+            "height": 64.0,
+            "width": 51.0,
+            "x": 168.0,
+            "y": 208.0
+          },
+          "error": 0.0
+        },
+        {
+          "label": "End 2",
+          "part": "indicator",
+          "bounds": {
+            "height": 16.0,
+            "width": 16.0,
+            "x": 185.4765625,
+            "y": 216.0
+          },
+          "paint": {
+            "height": 16.0,
+            "width": 16.0,
+            "x": 185.0,
+            "y": 216.0
+          },
+          "error": 0.0078125
+        },
+        {
+          "label": "End 2",
+          "part": "caption",
+          "bounds": {
+            "height": 32.0,
+            "width": 50.640625,
+            "x": 168.15625,
+            "y": 240.0
+          },
+          "paint": {
+            "height": 32.0,
+            "width": 51.0,
+            "x": 168.0,
+            "y": 240.0
+          },
+          "error": 0.0
+        }
+      ],
+      "groups": [
+        "vertical",
+        "horizontal",
+        "horizontal-stacked"
+      ],
+      "changedPixels": 1842,
+      "pointer": {
+        "firstFailure": null,
+        "events": [
+          {
+            "args": [
+              "a"
+            ],
+            "key": "",
+            "name": "update:modelValue",
+            "sequence": 1,
+            "site": 6
+          },
+          {
+            "args": [
+              "a"
+            ],
+            "key": "",
+            "name": "change",
+            "sequence": 2,
+            "site": 6
+          },
+          {
+            "args": [
+              "d"
+            ],
+            "key": "",
+            "name": "update:modelValue",
+            "sequence": 3,
+            "site": 11
+          },
+          {
+            "args": [
+              "d"
+            ],
+            "key": "",
+            "name": "change",
+            "sequence": 4,
+            "site": 11
+          },
+          {
+            "args": [
+              "a"
+            ],
+            "key": "",
+            "name": "update:modelValue",
+            "sequence": 5,
+            "site": 16
+          },
+          {
+            "args": [
+              "a"
+            ],
+            "key": "",
+            "name": "change",
+            "sequence": 6,
+            "site": 16
+          },
+          {
+            "args": [
+              "b"
+            ],
+            "key": "",
+            "name": "update:modelValue",
+            "sequence": 7,
+            "site": 16
+          },
+          {
+            "args": [
+              "b"
+            ],
+            "key": "",
+            "name": "change",
+            "sequence": 8,
+            "site": 16
+          }
+        ],
+        "steps": 90
+      },
+      "trace": {
+        "firstFailure": null,
+        "events": [
+          {
+            "args": [
+              "d"
+            ],
+            "key": "",
+            "name": "update:modelValue",
+            "sequence": 1,
+            "site": 6
+          },
+          {
+            "args": [
+              "d"
+            ],
+            "key": "",
+            "name": "change",
+            "sequence": 2,
+            "site": 6
+          },
+          {
+            "args": [
+              "a"
+            ],
+            "key": "",
+            "name": "update:modelValue",
+            "sequence": 3,
+            "site": 6
+          },
+          {
+            "args": [
+              "a"
+            ],
+            "key": "",
+            "name": "change",
+            "sequence": 4,
+            "site": 6
+          },
+          {
+            "args": [
+              "d"
+            ],
+            "key": "",
+            "name": "update:modelValue",
+            "sequence": 5,
+            "site": 6
+          },
+          {
+            "args": [
+              "d"
+            ],
+            "key": "",
+            "name": "change",
+            "sequence": 6,
+            "site": 6
+          },
+          {
+            "args": [
+              "b"
+            ],
+            "key": "",
+            "name": "update:modelValue",
+            "sequence": 7,
+            "site": 6
+          },
+          {
+            "args": [
+              "b"
+            ],
+            "key": "",
+            "name": "change",
+            "sequence": 8,
+            "site": 6
+          }
+        ],
+        "steps": 140
+      },
+      "arrows": {
+        "firstFailure": null,
+        "events": [
+          {
+            "args": [
+              "d"
+            ],
+            "key": "",
+            "name": "update:modelValue",
+            "sequence": 1,
+            "site": 6
+          },
+          {
+            "args": [
+              "d"
+            ],
+            "key": "",
+            "name": "change",
+            "sequence": 2,
+            "site": 6
+          },
+          {
+            "args": [
+              "a"
+            ],
+            "key": "",
+            "name": "update:modelValue",
+            "sequence": 3,
+            "site": 6
+          },
+          {
+            "args": [
+              "a"
+            ],
+            "key": "",
+            "name": "change",
+            "sequence": 4,
+            "site": 6
+          },
+          {
+            "args": [
+              "d"
+            ],
+            "key": "",
+            "name": "update:modelValue",
+            "sequence": 5,
+            "site": 6
+          },
+          {
+            "args": [
+              "d"
+            ],
+            "key": "",
+            "name": "change",
+            "sequence": 6,
+            "site": 6
+          },
+          {
+            "args": [
+              "b"
+            ],
+            "key": "",
+            "name": "update:modelValue",
+            "sequence": 7,
+            "site": 6
+          },
+          {
+            "args": [
+              "b"
+            ],
+            "key": "",
+            "name": "change",
+            "sequence": 8,
+            "site": 6
+          }
+        ],
+        "steps": 57
+      }
+    },
+    "dark-2": {
+      "reference": {
+        "hashes": [
+          "0387e3ee40369ea0703ddb0ea3b2f876b1a0222a567dbc44475f335eec88b319",
+          "0387e3ee40369ea0703ddb0ea3b2f876b1a0222a567dbc44475f335eec88b319",
+          "0387e3ee40369ea0703ddb0ea3b2f876b1a0222a567dbc44475f335eec88b319",
+          "0387e3ee40369ea0703ddb0ea3b2f876b1a0222a567dbc44475f335eec88b319",
+          "0387e3ee40369ea0703ddb0ea3b2f876b1a0222a567dbc44475f335eec88b319"
+        ],
+        "rows": [
+          {
+            "root": {
+              "x": 16,
+              "y": 16,
+              "width": 81.1875,
+              "height": 32
+            },
+            "indicator": {
+              "x": 24,
+              "y": 24,
+              "width": 16,
+              "height": 16
+            },
+            "caption": {
+              "x": 48,
+              "y": 14,
+              "width": 49.1875,
+              "height": 36
+            }
+          },
+          {
+            "root": {
+              "x": 16,
+              "y": 48,
+              "width": 80.265625,
+              "height": 32
+            },
+            "indicator": {
+              "x": 24,
+              "y": 56,
+              "width": 16,
+              "height": 16
+            },
+            "caption": {
+              "x": 48,
+              "y": 46,
+              "width": 48.265625,
+              "height": 36
+            }
+          },
+          {
+            "root": {
+              "x": 16,
+              "y": 80,
+              "width": 74.703125,
+              "height": 32
+            },
+            "indicator": {
+              "x": 24,
+              "y": 88,
+              "width": 16,
+              "height": 16
+            },
+            "caption": {
+              "x": 48,
+              "y": 78,
+              "width": 42.703125,
+              "height": 36
+            }
+          },
+          {
+            "root": {
+              "x": 16,
+              "y": 112,
+              "width": 78.640625,
+              "height": 32
+            },
+            "indicator": {
+              "x": 24,
+              "y": 120,
+              "width": 16,
+              "height": 16
+            },
+            "caption": {
+              "x": 48,
+              "y": 110,
+              "width": 46.640625,
+              "height": 36
+            }
+          },
+          {
+            "root": {
+              "x": 16,
+              "y": 160,
+              "width": 81.1875,
+              "height": 32
+            },
+            "indicator": {
+              "x": 24,
+              "y": 168,
+              "width": 16,
+              "height": 16
+            },
+            "caption": {
+              "x": 48,
+              "y": 158,
+              "width": 49.1875,
+              "height": 36
+            }
+          },
+          {
+            "root": {
+              "x": 97.1875,
+              "y": 160,
+              "width": 80.265625,
+              "height": 32
+            },
+            "indicator": {
+              "x": 105.1875,
+              "y": 168,
+              "width": 16,
+              "height": 16
+            },
+            "caption": {
+              "x": 129.1875,
+              "y": 158,
+              "width": 48.265625,
+              "height": 36
+            }
+          },
+          {
+            "root": {
+              "x": 177.453125,
+              "y": 160,
+              "width": 74.703125,
+              "height": 32
+            },
+            "indicator": {
+              "x": 185.453125,
+              "y": 168,
+              "width": 16,
+              "height": 16
+            },
+            "caption": {
+              "x": 209.453125,
+              "y": 158,
+              "width": 42.703125,
+              "height": 36
+            }
+          },
+          {
+            "root": {
+              "x": 252.15625,
+              "y": 160,
+              "width": 78.640625,
+              "height": 32
+            },
+            "indicator": {
+              "x": 260.15625,
+              "y": 168,
+              "width": 16,
+              "height": 16
+            },
+            "caption": {
+              "x": 284.15625,
+              "y": 158,
+              "width": 46.640625,
+              "height": 36
+            }
+          },
+          {
+            "root": {
+              "x": 16,
+              "y": 208,
+              "width": 53.1875,
+              "height": 64
+            },
+            "indicator": {
+              "x": 34.59375,
+              "y": 216,
+              "width": 16,
+              "height": 16
+            },
+            "caption": {
+              "x": 16,
+              "y": 240,
+              "width": 53.1875,
+              "height": 32
+            }
+          },
+          {
+            "root": {
+              "x": 69.1875,
+              "y": 208,
+              "width": 52.265625,
+              "height": 64
+            },
+            "indicator": {
+              "x": 87.3125,
+              "y": 216,
+              "width": 16,
+              "height": 16
+            },
+            "caption": {
+              "x": 69.1875,
+              "y": 240,
+              "width": 52.265625,
+              "height": 32
+            }
+          },
+          {
+            "root": {
+              "x": 121.453125,
+              "y": 208,
+              "width": 46.703125,
+              "height": 64
+            },
+            "indicator": {
+              "x": 136.796875,
+              "y": 216,
+              "width": 16,
+              "height": 16
+            },
+            "caption": {
+              "x": 121.453125,
+              "y": 240,
+              "width": 46.703125,
+              "height": 32
+            }
+          },
+          {
+            "root": {
+              "x": 168.15625,
+              "y": 208,
+              "width": 50.640625,
+              "height": 64
+            },
+            "indicator": {
+              "x": 185.46875,
+              "y": 216,
+              "width": 16,
+              "height": 16
+            },
+            "caption": {
+              "x": 168.15625,
+              "y": 240,
+              "width": 50.640625,
+              "height": 32
+            }
+          }
+        ],
+        "trace": [
+          {
+            "key": "Tab",
+            "focused": "Two 0",
+            "selected": [
+              "Two 0",
+              "Two 1",
+              "Two 2"
+            ],
+            "changes": []
+          },
+          {
+            "key": "ArrowDown",
+            "focused": "End 0",
+            "selected": [
+              "End 0",
+              "Two 1",
+              "Two 2"
+            ],
+            "changes": [
+              [
+                0,
+                "d"
+              ]
+            ]
+          },
+          {
+            "key": "ArrowRight",
+            "focused": "One 0",
+            "selected": [
+              "One 0",
+              "Two 1",
+              "Two 2"
+            ],
+            "changes": [
+              [
+                0,
+                "d"
+              ],
+              [
+                0,
+                "a"
+              ]
+            ]
+          },
+          {
+            "key": "ArrowLeft",
+            "focused": "End 0",
+            "selected": [
+              "End 0",
+              "Two 1",
+              "Two 2"
+            ],
+            "changes": [
+              [
+                0,
+                "d"
+              ],
+              [
+                0,
+                "a"
+              ],
+              [
+                0,
+                "d"
+              ]
+            ]
+          },
+          {
+            "key": "ArrowUp",
+            "focused": "Two 0",
+            "selected": [
+              "Two 0",
+              "Two 1",
+              "Two 2"
+            ],
+            "changes": [
+              [
+                0,
+                "d"
+              ],
+              [
+                0,
+                "a"
+              ],
+              [
+                0,
+                "d"
+              ],
+              [
+                0,
+                "b"
+              ]
+            ]
+          },
+          {
+            "key": "Tab",
+            "focused": "Two 1",
+            "selected": [
+              "Two 0",
+              "Two 1",
+              "Two 2"
+            ],
+            "changes": [
+              [
+                0,
+                "d"
+              ],
+              [
+                0,
+                "a"
+              ],
+              [
+                0,
+                "d"
+              ],
+              [
+                0,
+                "b"
+              ]
+            ]
+          },
+          {
+            "key": "Shift+Tab",
+            "focused": "Two 0",
+            "selected": [
+              "Two 0",
+              "Two 1",
+              "Two 2"
+            ],
+            "changes": [
+              [
+                0,
+                "d"
+              ],
+              [
+                0,
+                "a"
+              ],
+              [
+                0,
+                "d"
+              ],
+              [
+                0,
+                "b"
+              ]
+            ]
+          },
+          {
+            "key": "Home",
+            "focused": "Two 0",
+            "selected": [
+              "Two 0",
+              "Two 1",
+              "Two 2"
+            ],
+            "changes": [
+              [
+                0,
+                "d"
+              ],
+              [
+                0,
+                "a"
+              ],
+              [
+                0,
+                "d"
+              ],
+              [
+                0,
+                "b"
+              ]
+            ]
+          },
+          {
+            "key": "End",
+            "focused": "Two 0",
+            "selected": [
+              "Two 0",
+              "Two 1",
+              "Two 2"
+            ],
+            "changes": [
+              [
+                0,
+                "d"
+              ],
+              [
+                0,
+                "a"
+              ],
+              [
+                0,
+                "d"
+              ],
+              [
+                0,
+                "b"
+              ]
+            ]
+          },
+          {
+            "key": "Space",
+            "focused": "Two 0",
+            "selected": [
+              "Two 0",
+              "Two 1",
+              "Two 2"
+            ],
+            "changes": [
+              [
+                0,
+                "d"
+              ],
+              [
+                0,
+                "a"
+              ],
+              [
+                0,
+                "d"
+              ],
+              [
+                0,
+                "b"
+              ]
+            ]
+          }
+        ],
+        "pointer": [
+          {
+            "index": 0,
+            "selected": [
+              "One 0",
+              "Two 1",
+              "Two 2"
+            ],
+            "changes": [
+              [
+                0,
+                "a"
+              ]
+            ]
+          },
+          {
+            "index": 0,
+            "selected": [
+              "One 0",
+              "Two 1",
+              "Two 2"
+            ],
+            "changes": [
+              [
+                0,
+                "a"
+              ]
+            ]
+          },
+          {
+            "index": 2,
+            "selected": [
+              "One 0",
+              "Two 1",
+              "Two 2"
+            ],
+            "changes": [
+              [
+                0,
+                "a"
+              ]
+            ]
+          },
+          {
+            "index": 7,
+            "selected": [
+              "One 0",
+              "End 1",
+              "Two 2"
+            ],
+            "changes": [
+              [
+                0,
+                "a"
+              ],
+              [
+                1,
+                "d"
+              ]
+            ]
+          },
+          {
+            "index": 8,
+            "selected": [
+              "One 0",
+              "End 1",
+              "One 2"
+            ],
+            "changes": [
+              [
+                0,
+                "a"
+              ],
+              [
+                1,
+                "d"
+              ],
+              [
+                2,
+                "a"
+              ]
+            ]
+          },
+          {
+            "index": 9,
+            "selected": [
+              "One 0",
+              "End 1",
+              "Two 2"
+            ],
+            "changes": [
+              [
+                0,
+                "a"
+              ],
+              [
+                1,
+                "d"
+              ],
+              [
+                2,
+                "a"
+              ],
+              [
+                2,
+                "b"
+              ]
+            ]
+          }
+        ]
+      },
+      "native": "563b8eff740bae000cbe2a59013cb6ebb5a99dc94321907a07fbbc2c007ae8de",
+      "geometry": [
+        {
+          "label": "One 0",
+          "part": "root",
+          "bounds": {
+            "height": 32.0,
+            "width": 81.1875,
+            "x": 16.0,
+            "y": 16.0
+          },
+          "paint": {
+            "height": 32.0,
+            "width": 81.0,
+            "x": 16.0,
+            "y": 16.0
+          },
+          "error": 0.0
+        },
+        {
+          "label": "One 0",
+          "part": "indicator",
+          "bounds": {
+            "height": 16.0,
+            "width": 16.0,
+            "x": 24.0,
+            "y": 24.0
+          },
+          "paint": {
+            "height": 16.0,
+            "width": 16.0,
+            "x": 24.0,
+            "y": 24.0
+          },
+          "error": 0.0
+        },
+        {
+          "label": "One 0",
+          "part": "caption",
+          "bounds": {
+            "height": 36.0,
+            "width": 49.1875,
+            "x": 48.0,
+            "y": 14.0
+          },
+          "paint": {
+            "height": 36.0,
+            "width": 49.0,
+            "x": 48.0,
+            "y": 14.0
+          },
+          "error": 0.0
+        },
+        {
+          "label": "Two 0",
+          "part": "root",
+          "bounds": {
+            "height": 32.0,
+            "width": 80.265625,
+            "x": 16.0,
+            "y": 48.0
+          },
+          "paint": {
+            "height": 32.0,
+            "width": 80.0,
+            "x": 16.0,
+            "y": 48.0
+          },
+          "error": 0.0
+        },
+        {
+          "label": "Two 0",
+          "part": "indicator",
+          "bounds": {
+            "height": 16.0,
+            "width": 16.0,
+            "x": 24.0,
+            "y": 56.0
+          },
+          "paint": {
+            "height": 16.0,
+            "width": 16.0,
+            "x": 24.0,
+            "y": 56.0
+          },
+          "error": 0.0
+        },
+        {
+          "label": "Two 0",
+          "part": "caption",
+          "bounds": {
+            "height": 36.0,
+            "width": 48.265625,
+            "x": 48.0,
+            "y": 46.0
+          },
+          "paint": {
+            "height": 36.0,
+            "width": 48.0,
+            "x": 48.0,
+            "y": 46.0
+          },
+          "error": 0.0
+        },
+        {
+          "label": "Off 0",
+          "part": "root",
+          "bounds": {
+            "height": 32.0,
+            "width": 74.703125,
+            "x": 16.0,
+            "y": 80.0
+          },
+          "paint": {
+            "height": 32.0,
+            "width": 75.0,
+            "x": 16.0,
+            "y": 80.0
+          },
+          "error": 0.0
+        },
+        {
+          "label": "Off 0",
+          "part": "indicator",
+          "bounds": {
+            "height": 16.0,
+            "width": 16.0,
+            "x": 24.0,
+            "y": 88.0
+          },
+          "paint": {
+            "height": 16.0,
+            "width": 16.0,
+            "x": 24.0,
+            "y": 88.0
+          },
+          "error": 0.0
+        },
+        {
+          "label": "Off 0",
+          "part": "caption",
+          "bounds": {
+            "height": 36.0,
+            "width": 42.703125,
+            "x": 48.0,
+            "y": 78.0
+          },
+          "paint": {
+            "height": 36.0,
+            "width": 43.0,
+            "x": 48.0,
+            "y": 78.0
+          },
+          "error": 0.0
+        },
+        {
+          "label": "End 0",
+          "part": "root",
+          "bounds": {
+            "height": 32.0,
+            "width": 78.640625,
+            "x": 16.0,
+            "y": 112.0
+          },
+          "paint": {
+            "height": 32.0,
+            "width": 79.0,
+            "x": 16.0,
+            "y": 112.0
+          },
+          "error": 0.0
+        },
+        {
+          "label": "End 0",
+          "part": "indicator",
+          "bounds": {
+            "height": 16.0,
+            "width": 16.0,
+            "x": 24.0,
+            "y": 120.0
+          },
+          "paint": {
+            "height": 16.0,
+            "width": 16.0,
+            "x": 24.0,
+            "y": 120.0
+          },
+          "error": 0.0
+        },
+        {
+          "label": "End 0",
+          "part": "caption",
+          "bounds": {
+            "height": 36.0,
+            "width": 46.640625,
+            "x": 48.0,
+            "y": 110.0
+          },
+          "paint": {
+            "height": 36.0,
+            "width": 47.0,
+            "x": 48.0,
+            "y": 110.0
+          },
+          "error": 0.0
+        },
+        {
+          "label": "One 1",
+          "part": "root",
+          "bounds": {
+            "height": 32.0,
+            "width": 81.1875,
+            "x": 16.0,
+            "y": 160.0
+          },
+          "paint": {
+            "height": 32.0,
+            "width": 81.0,
+            "x": 16.0,
+            "y": 160.0
+          },
+          "error": 0.0
+        },
+        {
+          "label": "One 1",
+          "part": "indicator",
+          "bounds": {
+            "height": 16.0,
+            "width": 16.0,
+            "x": 24.0,
+            "y": 168.0
+          },
+          "paint": {
+            "height": 16.0,
+            "width": 16.0,
+            "x": 24.0,
+            "y": 168.0
+          },
+          "error": 0.0
+        },
+        {
+          "label": "One 1",
+          "part": "caption",
+          "bounds": {
+            "height": 36.0,
+            "width": 49.1875,
+            "x": 48.0,
+            "y": 158.0
+          },
+          "paint": {
+            "height": 36.0,
+            "width": 49.0,
+            "x": 48.0,
+            "y": 158.0
+          },
+          "error": 0.0
+        },
+        {
+          "label": "Two 1",
+          "part": "root",
+          "bounds": {
+            "height": 32.0,
+            "width": 80.265625,
+            "x": 97.1875,
+            "y": 160.0
+          },
+          "paint": {
+            "height": 32.0,
+            "width": 80.0,
+            "x": 97.0,
+            "y": 160.0
+          },
+          "error": 0.0
+        },
+        {
+          "label": "Two 1",
+          "part": "indicator",
+          "bounds": {
+            "height": 16.0,
+            "width": 16.0,
+            "x": 105.1875,
+            "y": 168.0
+          },
+          "paint": {
+            "height": 16.0,
+            "width": 16.0,
+            "x": 105.0,
+            "y": 168.0
+          },
+          "error": 0.0
+        },
+        {
+          "label": "Two 1",
+          "part": "caption",
+          "bounds": {
+            "height": 36.0,
+            "width": 48.265625,
+            "x": 129.1875,
+            "y": 158.0
+          },
+          "paint": {
+            "height": 36.0,
+            "width": 48.0,
+            "x": 129.0,
+            "y": 158.0
+          },
+          "error": 0.0
+        },
+        {
+          "label": "Off 1",
+          "part": "root",
+          "bounds": {
+            "height": 32.0,
+            "width": 74.703125,
+            "x": 177.453125,
+            "y": 160.0
+          },
+          "paint": {
+            "height": 32.0,
+            "width": 75.0,
+            "x": 177.0,
+            "y": 160.0
+          },
+          "error": 0.0
+        },
+        {
+          "label": "Off 1",
+          "part": "indicator",
+          "bounds": {
+            "height": 16.0,
+            "width": 16.0,
+            "x": 185.453125,
+            "y": 168.0
+          },
+          "paint": {
+            "height": 16.0,
+            "width": 16.0,
+            "x": 185.0,
+            "y": 168.0
+          },
+          "error": 0.0
+        },
+        {
+          "label": "Off 1",
+          "part": "caption",
+          "bounds": {
+            "height": 36.0,
+            "width": 42.703125,
+            "x": 209.453125,
+            "y": 158.0
+          },
+          "paint": {
+            "height": 36.0,
+            "width": 43.0,
+            "x": 209.0,
+            "y": 158.0
+          },
+          "error": 0.0
+        },
+        {
+          "label": "End 1",
+          "part": "root",
+          "bounds": {
+            "height": 32.0,
+            "width": 78.640625,
+            "x": 252.15625,
+            "y": 160.0
+          },
+          "paint": {
+            "height": 32.0,
+            "width": 79.0,
+            "x": 252.0,
+            "y": 160.0
+          },
+          "error": 0.0
+        },
+        {
+          "label": "End 1",
+          "part": "indicator",
+          "bounds": {
+            "height": 16.0,
+            "width": 16.0,
+            "x": 260.15625,
+            "y": 168.0
+          },
+          "paint": {
+            "height": 16.0,
+            "width": 16.0,
+            "x": 260.0,
+            "y": 168.0
+          },
+          "error": 0.0
+        },
+        {
+          "label": "End 1",
+          "part": "caption",
+          "bounds": {
+            "height": 36.0,
+            "width": 46.640625,
+            "x": 284.15625,
+            "y": 158.0
+          },
+          "paint": {
+            "height": 36.0,
+            "width": 47.0,
+            "x": 284.0,
+            "y": 158.0
+          },
+          "error": 0.0
+        },
+        {
+          "label": "One 2",
+          "part": "root",
+          "bounds": {
+            "height": 64.0,
+            "width": 53.1875,
+            "x": 16.0,
+            "y": 208.0
+          },
+          "paint": {
+            "height": 64.0,
+            "width": 53.0,
+            "x": 16.0,
+            "y": 208.0
+          },
+          "error": 0.0
+        },
+        {
+          "label": "One 2",
+          "part": "indicator",
+          "bounds": {
+            "height": 16.0,
+            "width": 16.0,
+            "x": 34.59375,
+            "y": 216.0
+          },
+          "paint": {
+            "height": 16.0,
+            "width": 16.0,
+            "x": 35.0,
+            "y": 216.0
+          },
+          "error": 0.0
+        },
+        {
+          "label": "One 2",
+          "part": "caption",
+          "bounds": {
+            "height": 32.0,
+            "width": 53.1875,
+            "x": 16.0,
+            "y": 240.0
+          },
+          "paint": {
+            "height": 32.0,
+            "width": 53.0,
+            "x": 16.0,
+            "y": 240.0
+          },
+          "error": 0.0
+        },
+        {
+          "label": "Two 2",
+          "part": "root",
+          "bounds": {
+            "height": 64.0,
+            "width": 52.265625,
+            "x": 69.1875,
+            "y": 208.0
+          },
+          "paint": {
+            "height": 64.0,
+            "width": 52.0,
+            "x": 69.0,
+            "y": 208.0
+          },
+          "error": 0.0
+        },
+        {
+          "label": "Two 2",
+          "part": "indicator",
+          "bounds": {
+            "height": 16.0,
+            "width": 16.0,
+            "x": 87.3203125,
+            "y": 216.0
+          },
+          "paint": {
+            "height": 16.0,
+            "width": 16.0,
+            "x": 87.0,
+            "y": 216.0
+          },
+          "error": 0.0078125
+        },
+        {
+          "label": "Two 2",
+          "part": "caption",
+          "bounds": {
+            "height": 32.0,
+            "width": 52.265625,
+            "x": 69.1875,
+            "y": 240.0
+          },
+          "paint": {
+            "height": 32.0,
+            "width": 52.0,
+            "x": 69.0,
+            "y": 240.0
+          },
+          "error": 0.0
+        },
+        {
+          "label": "Off 2",
+          "part": "root",
+          "bounds": {
+            "height": 64.0,
+            "width": 46.703125,
+            "x": 121.453125,
+            "y": 208.0
+          },
+          "paint": {
+            "height": 64.0,
+            "width": 47.0,
+            "x": 121.0,
+            "y": 208.0
+          },
+          "error": 0.0
+        },
+        {
+          "label": "Off 2",
+          "part": "indicator",
+          "bounds": {
+            "height": 16.0,
+            "width": 16.0,
+            "x": 136.8046875,
+            "y": 216.0
+          },
+          "paint": {
+            "height": 16.0,
+            "width": 16.0,
+            "x": 137.0,
+            "y": 216.0
+          },
+          "error": 0.0078125
+        },
+        {
+          "label": "Off 2",
+          "part": "caption",
+          "bounds": {
+            "height": 32.0,
+            "width": 46.703125,
+            "x": 121.453125,
+            "y": 240.0
+          },
+          "paint": {
+            "height": 32.0,
+            "width": 47.0,
+            "x": 121.0,
+            "y": 240.0
+          },
+          "error": 0.0
+        },
+        {
+          "label": "End 2",
+          "part": "root",
+          "bounds": {
+            "height": 64.0,
+            "width": 50.640625,
+            "x": 168.15625,
+            "y": 208.0
+          },
+          "paint": {
+            "height": 64.0,
+            "width": 51.0,
+            "x": 168.0,
+            "y": 208.0
+          },
+          "error": 0.0
+        },
+        {
+          "label": "End 2",
+          "part": "indicator",
+          "bounds": {
+            "height": 16.0,
+            "width": 16.0,
+            "x": 185.4765625,
+            "y": 216.0
+          },
+          "paint": {
+            "height": 16.0,
+            "width": 16.0,
+            "x": 185.0,
+            "y": 216.0
+          },
+          "error": 0.0078125
+        },
+        {
+          "label": "End 2",
+          "part": "caption",
+          "bounds": {
+            "height": 32.0,
+            "width": 50.640625,
+            "x": 168.15625,
+            "y": 240.0
+          },
+          "paint": {
+            "height": 32.0,
+            "width": 51.0,
+            "x": 168.0,
+            "y": 240.0
+          },
+          "error": 0.0
+        }
+      ],
+      "groups": [
+        "vertical",
+        "horizontal",
+        "horizontal-stacked"
+      ],
+      "changedPixels": 4908,
+      "pointer": {
+        "firstFailure": null,
+        "events": [
+          {
+            "args": [
+              "a"
+            ],
+            "key": "",
+            "name": "update:modelValue",
+            "sequence": 1,
+            "site": 6
+          },
+          {
+            "args": [
+              "a"
+            ],
+            "key": "",
+            "name": "change",
+            "sequence": 2,
+            "site": 6
+          },
+          {
+            "args": [
+              "d"
+            ],
+            "key": "",
+            "name": "update:modelValue",
+            "sequence": 3,
+            "site": 11
+          },
+          {
+            "args": [
+              "d"
+            ],
+            "key": "",
+            "name": "change",
+            "sequence": 4,
+            "site": 11
+          },
+          {
+            "args": [
+              "a"
+            ],
+            "key": "",
+            "name": "update:modelValue",
+            "sequence": 5,
+            "site": 16
+          },
+          {
+            "args": [
+              "a"
+            ],
+            "key": "",
+            "name": "change",
+            "sequence": 6,
+            "site": 16
+          },
+          {
+            "args": [
+              "b"
+            ],
+            "key": "",
+            "name": "update:modelValue",
+            "sequence": 7,
+            "site": 16
+          },
+          {
+            "args": [
+              "b"
+            ],
+            "key": "",
+            "name": "change",
+            "sequence": 8,
+            "site": 16
+          }
+        ],
+        "steps": 90
+      },
+      "trace": {
+        "firstFailure": null,
+        "events": [
+          {
+            "args": [
+              "d"
+            ],
+            "key": "",
+            "name": "update:modelValue",
+            "sequence": 1,
+            "site": 6
+          },
+          {
+            "args": [
+              "d"
+            ],
+            "key": "",
+            "name": "change",
+            "sequence": 2,
+            "site": 6
+          },
+          {
+            "args": [
+              "a"
+            ],
+            "key": "",
+            "name": "update:modelValue",
+            "sequence": 3,
+            "site": 6
+          },
+          {
+            "args": [
+              "a"
+            ],
+            "key": "",
+            "name": "change",
+            "sequence": 4,
+            "site": 6
+          },
+          {
+            "args": [
+              "d"
+            ],
+            "key": "",
+            "name": "update:modelValue",
+            "sequence": 5,
+            "site": 6
+          },
+          {
+            "args": [
+              "d"
+            ],
+            "key": "",
+            "name": "change",
+            "sequence": 6,
+            "site": 6
+          },
+          {
+            "args": [
+              "b"
+            ],
+            "key": "",
+            "name": "update:modelValue",
+            "sequence": 7,
+            "site": 6
+          },
+          {
+            "args": [
+              "b"
+            ],
+            "key": "",
+            "name": "change",
+            "sequence": 8,
+            "site": 6
+          }
+        ],
+        "steps": 140
+      },
+      "arrows": {
+        "firstFailure": null,
+        "events": [
+          {
+            "args": [
+              "d"
+            ],
+            "key": "",
+            "name": "update:modelValue",
+            "sequence": 1,
+            "site": 6
+          },
+          {
+            "args": [
+              "d"
+            ],
+            "key": "",
+            "name": "change",
+            "sequence": 2,
+            "site": 6
+          },
+          {
+            "args": [
+              "a"
+            ],
+            "key": "",
+            "name": "update:modelValue",
+            "sequence": 3,
+            "site": 6
+          },
+          {
+            "args": [
+              "a"
+            ],
+            "key": "",
+            "name": "change",
+            "sequence": 4,
+            "site": 6
+          },
+          {
+            "args": [
+              "d"
+            ],
+            "key": "",
+            "name": "update:modelValue",
+            "sequence": 5,
+            "site": 6
+          },
+          {
+            "args": [
+              "d"
+            ],
+            "key": "",
+            "name": "change",
+            "sequence": 6,
+            "site": 6
+          },
+          {
+            "args": [
+              "b"
+            ],
+            "key": "",
+            "name": "update:modelValue",
+            "sequence": 7,
+            "site": 6
+          },
+          {
+            "args": [
+              "b"
+            ],
+            "key": "",
+            "name": "change",
+            "sequence": 8,
+            "site": 6
+          }
+        ],
+        "steps": 57
+      }
+    }
+  },
+  "issues": []
+}

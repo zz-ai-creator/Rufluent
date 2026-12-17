@@ -1,0 +1,19 @@
+<script setup>
+const value = ref("Alex")
+const count = ref(0)
+function press() { count.value++ }
+</script>
+<template>
+  <Window width="240px" height="112px" class="page">
+    <div class="box" accessible-label="Action" @click="press"><Text>Action</Text></div>
+    <input class="editor" accessible-label="Name" v-model="value"/>
+  </Window>
+</template>
+<style scoped>
+.page { display: flex; flex-direction: column; gap: 16px; padding: 16px; background: #292929; }
+.box { display: flex; width: 96px; height: 32px; align-items: center; justify-content: center; color: #ffffff; background: #292929; border: 1px solid #666666; }
+.box:hover { background: #404040; }
+.box:active { background: #505050; border-color: #aaaaaa; }
+.box:focus-visible { border-color: #ffffff; outline: none; }
+.editor { width: 200px; height: 32px; background: #292929; color: #ffffff; border: 1px solid #666666; }
+</style>

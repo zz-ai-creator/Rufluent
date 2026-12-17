@@ -1,0 +1,39 @@
+<template>
+  <Window width="128px" height="128px">
+    <div class="panel">
+      <div class="row">
+        <div class="disk"/>
+        <div class="disk solid"/>
+        <div class="disk solid border"/>
+        <div class="disk solid border clip"/>
+      </div>
+      <div class="row dark">
+        <div class="disk"/>
+        <div class="disk solid"/>
+        <div class="disk solid border"/>
+        <div class="disk solid border clip"/>
+      </div>
+      <div class="row labeled">
+        <Text class="caption">Round</Text>
+        <div class="disk solid border"/>
+      </div>
+      <div class="row labeled dark">
+        <Text class="caption">Round</Text>
+        <div class="disk solid border"/>
+      </div>
+    </div>
+  </Window>
+</template>
+<style scoped>
+.panel { flex-direction: column; }
+.row { flex-direction: row; padding: 8px; gap: 16px; background: #ffffff; color: #0f6cbd; }
+.dark { background: #292929; color: #479ef5; }
+.disk { width: 16px; height: 16px; border-width: 1px; border-color: #0f6cbd; border-radius: 10000px; }
+.dark .disk { border-color: #479ef5; }
+.solid { border-width: 0px; background: #0f6cbd; }
+.dark .solid { background: #479ef5; }
+.border { border-width: 1px; }
+.clip { overflow: hidden; }
+.labeled { gap: 8px; padding: 8px 16px; }
+.caption { font-family: 'Segoe UI', sans-serif; font-size: 14px; line-height: 16px; padding: 0 4px 0 8px; }
+</style>
