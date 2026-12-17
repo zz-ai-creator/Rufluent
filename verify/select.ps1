@@ -78,25 +78,25 @@ try {
             Start-Sleep -Milliseconds 1100
             Test-SelectKey 32 57 'a/0/open/8'
             Test-SelectKey 40 80 'a/2/open/8'
-            Test-SelectKey 27 1 'a/0/closed/8'
-            Test-SelectKey 32 57 'a/0/open/8'
-            Test-SelectKey 35 79 'a/5/open/8'
+            Test-SelectKey 27 1 'c/2/closed/9'
+            Test-SelectKey 32 57 'c/2/open/9'
+            Test-SelectKey 35 79 'c/5/open/9'
             Start-Sleep -Milliseconds 160
             [void][VmDpi]::Save($h,"$dir/native-$($case.id)-popup.png",$false,$true,$true)
-            Test-SelectKey 13 28 'f/5/closed/9'
-            Test-SelectKey 36 71 'a/0/closed/10'
+            Test-SelectKey 13 28 'f/5/closed/10'
+            Test-SelectKey 36 71 'a/0/closed/11'
             Click-Select 60 20
-            Assert-SelectTitle 'a/0/open/10'
+            Assert-SelectTitle 'a/0/open/11'
             Click-Select 60 77
-            Assert-SelectTitle 'a/0/open/10'
+            Assert-SelectTitle 'a/0/open/11'
             Click-Select 60 105
-            Assert-SelectTitle 'c/2/closed/11'
+            Assert-SelectTitle 'c/2/closed/12'
             Click-Select 60 20
-            Assert-SelectTitle 'c/2/open/11'
+            Assert-SelectTitle 'c/2/open/12'
             Click-Select 860 530
-            Assert-SelectTitle 'c/2/closed/11'
+            Assert-SelectTitle 'c/2/closed/12'
             Click-Select 60 365
-            Assert-SelectTitle 'c/2/closed/11'
+            Assert-SelectTitle 'c/2/closed/12'
         }finally{[StateInput]::Restore();if(!$app.HasExited){$app.Kill();$app.WaitForExit()}}
     }
     foreach($controlled in 0,1){

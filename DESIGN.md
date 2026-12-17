@@ -21,6 +21,12 @@ Track save-to-visible feedback separately from cold build, warm build, Rust logi
 
 Split large generated outputs by feature. Limit build-script reruns to actual source and resource dependencies. Reuse incremental development artifacts. Compare optimized release builds separately. When timing regresses, isolate template generation, Slint compilation, Rust compilation, linking, font discovery and first paint before changing the architecture.
 
+## Windows verification dependencies
+
+Run `python -I tools/windows-lcd.py` before building the native verification binaries directly. The script uses Cargo's registry cache and requests missing pinned archives through `cargo info`. It checks SHA-256 before extracting sources under `.local/windows-lcd`. A checksum mismatch stops preparation. Use `--uia-only` for the accessibility adapter without the renderer.
+
+For offline verification, prepare the patches and build the desired test binary once while online. The three patch archives alone do not include the remaining Cargo dependencies, the Skia binary or the npm reference tools. Set `CARGO_NET_OFFLINE=true` to disable Cargo network access. Run `python -I verify/windows-cache.py` with network access to test initial downloads, offline reuse and checksum failures in a temporary Cargo home.
+
 ## Visual foundations
 
 RFieldFrame joins the bottom stroke to the sides along the corner arc. RTextArea preserves fractional CSS border widths and leaves the final partial pixel row to the outer outline. Run `pwsh -NoProfile -File verify/textarea-dpi.ps1` to compare Windows Skia snapshots with Chrome at 100%, 125%, 150%, 175% and 200%. The suite covers nine themes, both directions and 30 unfocused examples per combination. It samples 10,800 straight edge regions and 5,400 bottom corners separately from the text. Each scale must average below one RGB level of absolute error on straight edges with every strip below five. The four enabled, valid outline examples in each case must average below ten on corners. Every corner must stay below thirteen. Use `-Replay` to reuse Chrome captures.
@@ -106,6 +112,14 @@ Run `pwsh -NoProfile -File verify/grid-traversal.ps1` to compare row_unstable an
 ### Modal drawer focus
 
 Run `pwsh -NoProfile -File verify/drawer-focus.ps1` to check focus wrapping and event history in both layout directions, with full or compact headers and optional footers. The headless Slint runner replays 130 React steps twice to cover Shift+Tab and Key.Backtab. The CSV records which input was sent.
+
+### Menu first-character search
+
+Run `node reference/menu-order.cjs` for a fresh React recording, or add `--native` to replay it. Windows runs the Slint checks on a private desktop. The probe compares 128 list selections, 64 popup selections and 80 focus changes. With character input, including Ctrl+A, Alt+A and Shift+A, the list searches from the next item and wraps around. Matching disabled commands can receive focus. Search alone never changes checked values. The probe also compares 200 keyboard steps across standalone lists and persistent popups. Enter activates on each key press. Space activates on release at the current focus, including after arrow navigation. Disabled items do not invoke commands. Each step compares focus, checked state, invocation history and checked-value callbacks.
+
+Run `pwsh -NoProfile -File verify/menu-split.ps1` for the split menu and link comparison. Use `-Scale 125` for 125% and add `-Replay` to reuse the reference images for that scale. At each scale, four configurations cover light LTR and dark RTL with an enabled or disabled secondary action. The private desktop receives Windows key messages and Slint pointer events without moving the desktop pointer. The test checks focus and invocation order over 200 frames and 2,440 visual regions. At 100%, 125%, 150%, 175% and 200%, peak regional mean absolute errors were 4.6477, 4.9828, 4.4184, 4.9030 and 3.8974 respectively (limit 10). Each scale also checks eight idle divider strips for a maximum channel difference of 2. Coordinates retain fractional CSS pixels until the final conversion to physical pixels. A link can receive focus through first-character search, but typing while focused on the link does not continue the search. The fixture records navigation requests without launching a browser.
+
+Set `MenuEntry.sub-text` for an optional second line on a command. With the default theme it adds 14px to the 32px row. Split actions share the taller height. MenuItemLink retains its single line. Run `pwsh -NoProfile -File verify/menu-split.ps1 -Multiline` to verify 200 frames at 100% with 3,440 regions including secondary text, shortcut labels and icons.
 
 ### Menu trigger keyboard traversal
 
@@ -441,13 +455,19 @@ Run `python -X utf8 reference/grid-window.py` for 108 reference frames and 18 mi
 
 A closed RSelect moves three positions on PageUp or PageDown and skips disabled targets in the same direction. Navigation preserves the typed sequence until blur or one second of inactivity. Repeating a letter cycles matches. A different character continues the full prefix including repeated letters. `searching` reports an ongoing batched lookup.
 
-Run `node reference/select-form.cjs` to compare 257 React and Slint cases covering selection, validation, form entries, callback history and focus during keyboard input, including Tab and Shift+Tab. Native input runs on a private Windows desktop.
+Set `SelectOption.label` to the final display string. When importing HTML option child text, use [option_label](host/option_label.rs) or [optionLabel](host/option-label.cjs) once per model update. They collapse HTML whitespace and preserve nonbreaking spaces. Leave explicit labels and submission values unchanged. RSelect uses the same label for display, accessibility and keyboard search.
+
+Run `node reference/select-form.cjs` to compare 1,150 snapshots across 332 React and Slint cases covering selection, option text, validation, form entries, callback history and focus during keyboard input, including Tab and Shift+Tab. Native input runs on a private Windows desktop.
+
+In Chrome, after ArrowDown highlights an option in the open list, Enter, Escape, Alt+ArrowUp, Alt+ArrowDown, Tab and Shift+Tab commit it and keep focus on the select. Space and F4 leave the list open. Left and Right preserve the highlight. PageUp and PageDown move by the visible row count minus one (19 by default), counting group headings and skipping disabled targets. A subsequent Tab or Shift+Tab on the closed select moves focus.
 
 Call `RSelect.reset()` on form reset. It closes the popup and clears typeahead without emitting `selection-changed`. Uncontrolled selects restore the mounted default option or automatically select the first enabled option if the default is absent or removed. Supply initial properties in the creation event turn. For value control, reset follows native form selection until a change reapplies the controlled value. Call `synchronize-value()` when the host renders again with an unchanged value. For index control, reset the index in the host. Dynamic list comparisons use positional React option keys.
 
 For value control set `controlled: true;` and bind `controlled-value`. Set `has-controlled-value: true;` if the value can be an empty string. Leave the input index unbound in this mode. Replacing options resolves the first match again, falling back to the first option without its own disabled flag until the value returns. Disabled options and options in disabled groups are omitted from submission. `resolving` remains true during batched lookup. An uncontrolled `default-value` applies only on mount, even if the initial list is empty.
 
 Run `pwsh -NoProfile -File verify/select.ps1` and `pwsh -NoProfile -File verify/select-group.ps1` for popup input, scroll position, cancellation and focus restoration. Both use a private desktop by default. The 456 React comparison regions cover the closed field, text and icon. Popup screenshots check native layout independently of the browser's system menu.
+
+The grouped popup measures the rendered column, capped by visible-rows. Each contiguous group run adds one heading. Unused group definitions add no height. The grouped test checks twelve frames across light and dark themes and both text directions.
 
 ## Toast lifecycle
 
@@ -521,3 +541,11 @@ RAvatar and RPersona accept reduced-motion. The global Tokens.reduced-motion and
 Run `python -X utf8 reference/avatar-transition.py` on Windows. The test compares four values at 747 sample points against the locked React implementation for ring, shadow and ring-shadow at 32, 56 and 96 logical pixels. Native snapshots check start, intermediate and final frames and compare reduced-motion frames with normal endpoints. Another 936 samples cover unset, first activation, reset, and changes between ring, shadow and ring-shadow. A newly created layer starts at its target geometry and opacity. An existing shadow changes its extent independently when the ring appears or disappears. Native snapshots check immediate activation and removal of both decorations. Rapid reversals after 40, 20, 200, 180 and 120 ms check continuity against Chromium. Each new transition uses the remaining distance for its own property. Separate processes then alternate the 96 px ring-shadow avatar six times at 700 ms intervals with motion enabled and reduced. The probe counts Winit redraw requests and reports intervals within each toggle, excluding the gap between toggles. These timings do not measure display presentation.
 
 RPersona forwards avatar-active (unset, active, inactive) and avatar-active-appearance (ring, shadow, ring-shadow) to its built-in RAvatar. Custom media and presence-only mode render their own content. The combined shadow follows the outer ring. Set surface to the surrounding background for the gap around the avatar. Run `python -X utf8 reference/persona-active.py` to check six sizes with and without a presence badge against Fluent React v9.
+
+## Distribution boundaries
+
+The Cargo library exposes avatar functions and constants through `rufluent::avatar`. It has no Slint dependency. The Slint sources are distributed separately. Importing a component into an application can compile its implementation and resources into generated code. Review the contents of the shipped artifact, including embedded assets, even when no source files accompany it.
+
+The Slint components expose Slint types, properties and callbacks to their consumers. A framework that exposes Slint APIs to its users requires separate licensing review. The [Slint royalty-free license 2.0](https://slint.dev/legal/royalty-free/) restricts distributing applications that expose those APIs. Check the terms applicable to the actual compiler, runtime and target. Keep the verification backends, patched dependencies and React reference tools out of application packages unless their independent distribution terms have been reviewed.
+
+Keep the [published alpha notice](licenses/rufluent-0.1.0-alpha.1.txt) and the [earlier source notice](licenses/rufluent-mit.txt) with the corresponding MIT material. Preserve [Fluent UI notices](licenses/), [icon terms](icons/LICENSE.txt) and any individual source notices for the third-party material you distribute.

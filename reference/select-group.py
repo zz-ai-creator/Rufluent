@@ -8,6 +8,12 @@ cases=json.loads((root/'tests.json').read_text(encoding="utf-8"))
 assert [(c['dark'],c['rtl']) for c in cases]==[(d,r) for d in (False,True) for r in (False,True)]
 for case in cases:
     i = case['id']
+    fitted = Image.open(root/f'fit-{i}.png').convert('RGB')
+    # Five options and either one actual heading or three separate runs of one group.
+    rows = 8 if case['rtl'] else 6
+    border = fitted.getpixel((296, 56))
+    bottom = max(y for y in range(56, 370) if fitted.getpixel((296, y)) == border)
+    assert bottom == 57 + 28 * rows, (i, bottom, rows)
     for row, name in enumerate(['open', 'end']):
         im = Image.open(root/f'{name}-{i}.png').convert('RGB')
         assert im.size==(568,370),im.size
@@ -24,4 +30,4 @@ for case in cases:
         assert 13 <= edge(active)-edge(header) <= 19
         assert 24 < max(d for x,d in disabled) < max(d for x,d in active)*0.6
 proof.save(root/'proof.png')
-print("Grouped Select passed in four theme and direction combinations, eight popup frames")
+print("Grouped Select passed in four theme and direction combinations, twelve popup frames")

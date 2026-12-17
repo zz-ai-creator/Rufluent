@@ -4,7 +4,7 @@ export enum MenuChoice { command, checkbox, radio, toggle }
 export enum MenuPersistence { inherit-policy, keep-open, dismiss }
 export struct MenuEntry {
     checked-order:int, persistence: MenuPersistence,
-    id:string, label:string, icon:image, disabled:bool, hint:string, href:string, split-end:bool,
+    id:string, label:string, sub-text:string, icon:image, disabled:bool, hint:string, href:string, split-end:bool,
     kind:MenuChoice, name:string, checked:bool, header:string, divider:bool, grouped:bool, submenu:int,
 }
 import { RShadow } from "shadow.slint";
@@ -28,24 +28,28 @@ export component RMenuItem inherits Rectangle {
     callback point();
     callback leave();
     callback invoke();
-    height: MenuKeys.row-height(root.theme-index);
+    private property <length> line-box: MenuKeys.row-height(root.theme-index);
+    height: MenuKeys.entry-height(root.theme-index,item);
     border-top-left-radius: split-end && !rtl ? 0px : S.border-radius-medium(root.theme-index);
     border-bottom-left-radius: self.border-top-left-radius;
     border-top-right-radius: split-end && rtl ? 0px : S.border-radius-medium(root.theme-index);
     border-bottom-right-radius: self.border-top-right-radius;
-    if split-end: Rectangle {
+    if split-end: Path {
         x: root.rtl ? parent.width - self.width : 0px; width: S.stroke-width-thin(root.theme-index);
-        height: 20px; background: S.color-neutral-stroke1(root.theme-index);
+        y: (root.line-box - self.height)/2; height: 20px; fill: S.color-neutral-stroke1(root.theme-index);
+        viewbox-width: 1; viewbox-height: 20;
+        commands: "M0 0 H1 V20 H0 Z";
     }
     background: item.disabled || !hovered ? transparent :
         hit.pressed ? S.color-neutral-background1-pressed(root.theme-index) : S.color-neutral-background1-hover(root.theme-index);
-    if root.current && root.keyboard: Rectangle {
+    in property <bool> draw-focus: true;
+    if root.draw-focus && root.current && root.keyboard: Rectangle {
         x: -2px; y: -2px; width: parent.width + 4px; height: parent.height + 4px;
         border-width: S.stroke-width-thick(root.theme-index); border-radius: S.border-radius-medium(root.theme-index);
         border-color: S.color-stroke-focus2(root.theme-index);
     }
     accessible-role: list-item;
-    accessible-label: item.label;
+    accessible-label: item.label; accessible-description: item.sub-text;
     accessible-enabled: !item.disabled;
     accessible-expandable: has-submenu;
     accessible-expanded: expanded;
@@ -80,22 +84,42 @@ export component RMenuItem inherits Rectangle {
 
     accessible-action-default => { if !self.item.disabled { invoke(); } }
     if root.item.icon.width > 0: Image {
-        x: root.rtl ? parent.width - root.inset - 26px : root.inset + 6px; width: 20px; height: 20px; source: root.item.icon;
+        x: root.rtl ? parent.width - root.inset - 26px : root.inset + 6px; y: (root.line-box - self.height)/2; width: 20px; height: 20px; source: root.item.icon;
         colorize: root.item.disabled ? S.color-neutral-foreground-disabled(root.theme-index) : root.current ? S.color-neutral-foreground2-brand-hover(root.theme-index) : S.color-neutral-foreground2(root.theme-index);
     }
-    Text {
-        private property <length> leading: root.inset + (root.item.icon.width > 0 ? 32px : root.split-end ? 7px : 8px);
+    private property <length> leading: root.inset + (root.item.icon.width > 0 ? 32px : root.split-end ? 7px : 8px);
+    caption := Text {
         x: root.rtl ? parent.width - leading - self.width : leading;
         horizontal-alignment: root.rtl ? right : left;
         width: max(0px,parent.width - leading - hint.preferred-width - (root.split-end && !root.has-submenu ? 4px : root.kind == MenuChoice.toggle ? 56px : root.has-submenu ? 32px : 12px));
-        y: S.face-base(root.theme-index,"Segoe UI") == "Segoe UI" ? T.text-offset : 0px; height: 100%; vertical-alignment: center; overflow: elide;
+        // Align the line box origin with the physical pixel grid before centering the glyphs.
+        private property <length> snapped-y: round(root.absolute-position.y / 1phx) * 1phx - root.absolute-position.y;
+        // At 175% the 14px Segoe UI baseline rounds up on integer row origins.
+        private property <length> baseline-adjustment: self.font-size == 14px && 4px == 7phx && snapped-y == 0px ? 1phx : 0px;
+        y: self.font-family == "Segoe UI" ? T.text-offset + snapped-y + baseline-adjustment : 0px;
+        height: root.line-box; vertical-alignment: center; overflow: elide;
         text: root.item.label; font-family: S.face-base(root.theme-index,"Segoe UI"); font-size: S.font-size-base300(root.theme-index);
         color: root.item.disabled ? S.color-neutral-foreground-disabled(root.theme-index) : !root.current || root.keyboard ? S.color-neutral-foreground2(root.theme-index) :
             hit.pressed ? S.color-neutral-foreground2-pressed(root.theme-index) : S.color-neutral-foreground2-hover(root.theme-index);
     }
+    if root.item.sub-text != "" && root.item.href == "": Text {
+        x: caption.x; width: caption.width;
+        y: (root.line-box + S.line-height-base300(root.theme-index))/2;
+        height: S.line-height-base100(root.theme-index);
+        text: root.item.sub-text; font-family: caption.font-family; font-size: S.font-size-base100(root.theme-index);
+        horizontal-alignment: caption.horizontal-alignment; vertical-alignment: center; overflow: elide;
+        color: root.item.disabled ? S.color-neutral-foreground-disabled(root.theme-index) :
+            !root.hovered ? S.color-neutral-foreground3(root.theme-index) :
+            hit.pressed ? S.color-neutral-foreground3-pressed(root.theme-index) : S.color-neutral-foreground3-hover(root.theme-index);
+    }
+    hint-measure := Text {
+        visible: false; accessible-role: none;
+        font-family: hint.font-family; font-size: hint.font-size * 10; text: root.item.hint;
+    }
     hint := Text {
+        private property <length> measured: hint-measure.preferred-width / 10;
         text: root.item.hint; font-family: S.face-base(root.theme-index,"Segoe UI"); font-size: S.font-size-base200(root.theme-index);
-        x: root.rtl ? 8px : parent.width - self.preferred-width - (root.kind == MenuChoice.toggle ? 56px : root.has-submenu ? 28px : 8px);
+        x: root.rtl ? 8px : parent.width - (measured > 0px ? measured : self.preferred-width) - (root.kind == MenuChoice.toggle ? 56px : root.has-submenu ? 28px : 8px);
         color: root.item.disabled ? S.color-neutral-foreground-disabled(root.theme-index) : S.color-neutral-foreground3(root.theme-index);
     }
     hit := TouchArea {
@@ -121,13 +145,13 @@ export component RMenuSplitGroup inherits Rectangle {
     callback point(int);
     callback press(int);
     callback pick(int);
-    height: MenuKeys.row-height(root.theme-index);
+    height: max(MenuKeys.entry-height(theme-index,primary), MenuKeys.entry-height(theme-index,secondary));
     private property <length> tail: min(self.width/2,round(measure.preferred-width/10px)*1px + 15px +
         (secondary.icon.width > 0 ? 24px : 0px) + (secondary.submenu > 0 ? 24px : 0px));
     measure := Text { visible: false; accessible-role: none; font-family: S.face-base(root.theme-index,"Segoe UI"); font-size: S.font-size-base300(root.theme-index)*10; text: root.secondary.label; }
     for i in 2: RMenuItem { theme-index: root.theme-index;
         item: i == 0 ? root.primary : root.secondary;
-        rtl: root.rtl; split-end: i == 1; reserve-check: root.reserve-check && i == 0;
+        height: root.height; draw-focus: false; rtl: root.rtl; split-end: i == 1; reserve-check: root.reserve-check && i == 0;
         width: i == 0 ? root.width - root.tail : root.tail;
         x: (i == 0) != root.rtl ? 0px : root.width - self.width;
         current: root.cursor == i; keyboard: root.keyboard; hovered: root.hover == i;
@@ -136,10 +160,21 @@ export component RMenuSplitGroup inherits Rectangle {
         leave => { if root.hover == i { root.point(-1); } }
         invoke => { root.pick(i); }
     }
+    // The primary outline crosses the secondary divider and must paint last.
+    if root.keyboard && root.cursor >= 0 && root.cursor < 2: Rectangle {
+        width: (root.cursor == 0 ? parent.width - root.tail : root.tail) + 4px;
+        x: (root.cursor == 0) != root.rtl ? -2px : parent.width - self.width + 2px;
+        y: -2px; height: parent.height + 4px;
+        border-width: S.stroke-width-thick(root.theme-index); border-radius: S.border-radius-medium(root.theme-index);
+        border-color: S.color-stroke-focus2(root.theme-index);
+    }
 }
 export global MenuKeys {
     public pure function row-height(index:int) -> length {
         return max(32px,S.line-height-base300(index) + 2*S.spacing-vertical-s-nudge(index));
+    }
+    public pure function entry-height(index:int,entry:MenuEntry) -> length {
+        return row-height(index) + (entry.sub-text != "" && entry.href == "" ? S.line-height-base100(index) : 0px);
     }
     public pure function horizontal(rows:[MenuEntry],idx:int,forward:bool) -> int {
         if idx < 0 || idx >= rows.length { return -1; }
@@ -219,8 +254,10 @@ export component RMenuList inherits VerticalLayout {
     for data[i] in root.items: VerticalLayout {
         private property <bool> pair: i + 1 < root.items.length && root.items[i + 1].split-end;
         private property <bool> selected-row: !data.split-end && (root.cursor == i || (pair && root.cursor == i + 1));
-        changed selected-row => { if selected-row { root.reveal(self.y + self.height - MenuKeys.row-height(root.theme-index)); } }
-        init => { if selected-row { root.reveal(self.y + self.height - MenuKeys.row-height(root.theme-index)); } }
+        private property <length> row-size: max(MenuKeys.entry-height(root.theme-index,data),
+            pair ? MenuKeys.entry-height(root.theme-index,root.items[i+1]) : 0px);
+        changed selected-row => { if selected-row { root.reveal(self.y + self.height - row-size); } }
+        init => { if selected-row { root.reveal(self.y + self.height - row-size); } }
         if !data.split-end && data.divider: RMenuDivider { theme-index: root.theme-index;}
         if !data.split-end && i > 0 && !data.divider && !data.grouped: Rectangle { height: 2px; }
         if !data.split-end: RMenuGroup { rtl: root.rtl; theme-index: root.theme-index;
@@ -297,7 +334,12 @@ export component RMenuViewport inherits Rectangle {
             pick(i) => { root.pick(i); }
             reveal(top) => {
                 if root.keyboard {
-                    view.content-y = root.cursor == 0 ? 0px : min(0px,clamp(view.content-y,-top,root.height - top - MenuKeys.row-height(root.theme-index)));
+                    let i = root.cursor;
+                    let other = root.items[i].split-end ? i - 1 : i + 1;
+                    let paired = other >= 0 && other < root.items.length && (other < i || root.items[other].split-end);
+                    let size = max(MenuKeys.entry-height(root.theme-index,root.items[i]),
+                        paired ? MenuKeys.entry-height(root.theme-index,root.items[other]) : 0px);
+                    view.content-y = root.cursor == 0 ? 0px : min(0px,clamp(view.content-y,-top,root.height - top - size));
                 }
                 root.located(top + view.content-y);
             }
@@ -507,7 +549,8 @@ export component RMenuPopover inherits Rectangle {
                     if root.traverse-on-tab && e.text != Key.Escape { return reject; }
                     return accept;
                 }
-                if e.text == Key.Return || e.text == Key.Space { root.pick(root.cursor); return accept; }
+                if e.text == Key.Space { return accept; }
+                if e.text == Key.Return { root.pick(root.cursor); return accept; }
                 if e.text == Key.LeftArrow || e.text == Key.RightArrow {
                     let idx = MenuKeys.horizontal(root.items,root.cursor,(e.text == Key.RightArrow) != root.rtl);
                     if idx < 0 { return reject; }
@@ -521,12 +564,18 @@ export component RMenuPopover inherits Rectangle {
                     return accept;
                 }
                 if root.cursor >= 0 && root.cursor < n && root.items[root.cursor].href == ""
-                    && !e.modifiers.control && !e.modifiers.alt && e.text > " " && e.text < "\u{e000}" {
+                    && e.text > " " && e.text < "\u{e000}" {
                     root.prefix = e.text.to-lowercase();
                     root.scan = mod(root.cursor + 1, n);
                     root.remaining = n; root.batch(); return accept;
                 }
                 return reject;
+            }
+            key-released(e) => {
+                if e.text != Key.Space { return reject; }
+                root.keyboard = true;
+                root.pick(root.cursor);
+                return accept;
             }
             if root.extra > 0px: TouchArea {
                 y: root.above ? parent.height - self.height : 0px;
@@ -628,8 +677,9 @@ export component RMenuListProvider inherits FocusScope {
         else if e.text == Key.End { cursor = n - 1; }
         else if e.text == Key.DownArrow { cursor = mod(cursor + 1,n); }
         else if e.text == Key.UpArrow { cursor = mod(cursor + n - 1,n); }
-        else if e.text == Key.Return || e.text == Key.Space { pick(cursor); }
-        else if items[cursor].href == "" && !e.modifiers.control && !e.modifiers.alt && e.text > " " && e.text < "\u{e000}" {
+        else if e.text == Key.Space { keyboard = true; return accept; }
+        else if e.text == Key.Return { pick(cursor); }
+        else if items[cursor].href == "" && e.text > " " && e.text < "\u{e000}" {
             let c = e.text.to-lowercase();
             prefix = c;
             scan = mod(cursor+1,n);
@@ -637,6 +687,12 @@ export component RMenuListProvider inherits FocusScope {
         }
         else { return reject; }
         prefix = ""; keyboard = true; return accept;
+    }
+    key-released(e) => {
+        if e.text != Key.Space { return reject; }
+        keyboard = true;
+        pick(cursor);
+        return accept;
     }
     changed items => { remaining = 0; prefix = ""; cursor = clamp(cursor,0,max(0,items.length - 1)); hover = -1; }
 }

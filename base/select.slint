@@ -85,7 +85,7 @@ export component RSelect inherits Rectangle {
     in property <bool> invalid;
     in property <bool> rtl;
     in property <bool> above;
-    in property <int> visible-rows: 8;
+    in property <int> visible-rows: 20;
     in property <string> description;
     in property <string> field-description;
     out property <string> effective-description: field-description +
@@ -111,6 +111,10 @@ export component RSelect inherits Rectangle {
     private property <int> cursor: -1;
     private property <int> scan;
     private property <int> remaining;
+    private property <int> page-distance;
+    pure function has-header(i:int) -> bool {
+        return group-id(i) > 0 && group-id(i) != group-id(i - 1);
+    }
     private property <int> direction;
     private property <string> prefix;
     private property <string> typed;
@@ -185,7 +189,7 @@ export component RSelect inherits Rectangle {
     // The interpreter assigns host properties after init in the same event turn.
     Timer {
         interval: 1ms; running: !root.default-applied && !root.has-default-value;
-        triggered => { root.default-applied = true; }
+        triggered => { if !root.has-default-value { root.default-applied = true; } }
     }
     changed options => { initialize(); }
     changed by-value => { initialize(); }
@@ -193,8 +197,7 @@ export component RSelect inherits Rectangle {
     changed groups => { initialize(); }
     changed has-default-value => { if !default-applied { initialize(); } }
     changed index => { if expanded { cursor = has-option ? index : -1; } }
-    private property <bool> tabbing;
-    changed expanded => { if !expanded { if !initializing { remaining = 0; } clear-typeahead(); if enabled && !tabbing { keys.focus(); } tabbing = false; } }
+    changed expanded => { if !expanded { if !initializing { remaining = 0; } clear-typeahead(); if enabled { keys.focus(); } } }
     function choose(i:int) {
         if enabled && i >= 0 && i < options.length && !unavailable(i) {
             initializing = false; resolving-default = false; remaining = 0;
@@ -223,6 +226,16 @@ export component RSelect inherits Rectangle {
                 if remaining == 0 { if !by-value { default-applied = true; } else { controlled-index = index; } resolving-default = false; automatic = false; }
                 return;
             }
+            if expanded && page-distance > 0 {
+                // Count the header between adjacent options in either direction.
+                page-distance -= has-header(direction > 0 ? scan : scan + 1) ? 2 : 1;
+                if page-distance > 0 && scan + direction >= 0 && scan + direction < options.length {
+                    // Keep the last enabled row if the page ends in disabled options.
+                    if !unavailable(scan) { cursor = scan; }
+                    scan += direction; remaining -= 1; return;
+                }
+                page-distance = 0;
+            }
             if !unavailable(scan) && (prefix == "" || options[scan].label.to-lowercase().starts-with(prefix)) {
                 remaining = 0;
                 if initializing { automatic = true; index = scan; } else if expanded { cursor = scan; } else { choose(scan); }
@@ -241,15 +254,17 @@ export component RSelect inherits Rectangle {
     function key(e:KeyEvent) -> bool {
         let n = options.length;
         if !enabled || n == 0 { return false; }
-        if expanded && e.text == Key.Escape { close(); return true; }
-        if expanded && (e.text == Key.Return || e.text == Key.Tab || (e.text == Key.Space && typed == "")) {
-            tabbing = e.text == Key.Tab;
+        page-distance = 0;
+        if expanded && (e.text == Key.LeftArrow || e.text == Key.RightArrow) { return true; }
+        let alt-arrow = e.modifiers.alt && (e.text == Key.DownArrow || e.text == Key.UpArrow);
+        let open-key = e.text == Key.F4 || (e.text == Key.Space && typed == "");
+        if expanded && open-key { return true; }
+        if expanded && (alt-arrow || e.text == Key.Return || e.text == Key.Tab || e.text == Key.Backtab || e.text == Key.Escape) {
             if cursor >= 0 && !unavailable(cursor) { choose(cursor); } else { close(); }
-            return e.text != Key.Tab;
+            return true;
         }
-        if e.text == Key.F4 || (e.modifiers.alt && (e.text == Key.DownArrow || e.text == Key.UpArrow)) ||
-            (e.text == Key.Space && typed == "") || e.text == Key.Return {
-            if expanded { close(); } else { open(); }
+        if open-key || alt-arrow || e.text == Key.Return {
+            open();
             return true;
         }
         initializing = false;
@@ -258,9 +273,14 @@ export component RSelect inherits Rectangle {
             e.text == Key.LeftArrow || e.text == Key.RightArrow || e.text == Key.PageUp || e.text == Key.PageDown {
             prefix = "";
             direction = e.text == Key.UpArrow || e.text == Key.LeftArrow || e.text == Key.End || e.text == Key.PageUp ? -1 : 1;
-            let stride = e.text == Key.PageDown || e.text == Key.PageUp ? (expanded ? max(1,visible-rows - 1) : 3) : 1;
+            let paging = e.text == Key.PageDown || e.text == Key.PageUp;
+            page-distance = expanded && paging ? max(1,visible-rows - 1) : 0;
+            let stride = paging && !expanded ? 3 : 1;
             scan = e.text == Key.Home ? 0 : e.text == Key.End ? n - 1 : clamp(pos + direction*stride,0,n - 1);
-            remaining = n; batch(); return true;
+            remaining = n; batch();
+            // Finish a standard page before the next key, even in a single event turn.
+            if expanded && paging && remaining > 0 { batch(); batch(); }
+            return true;
         }
         if !e.modifiers.control && !e.modifiers.alt && e.text >= " " && e.text < "\u{e000}" {
             let c = e.text.to-lowercase();
@@ -309,7 +329,9 @@ export component RSelect inherits Rectangle {
     }
     panel := PopupWindow {
         x: 0px; y: root.above ? -self.height : root.height;
-        width: root.width; height: min(max(1,root.visible-rows),root.options.length + root.groups.length)*28px + 2px;
+        width: root.width;
+        height: 2px + min(max(1,root.visible-rows)*28px,
+            root.groups.length == 0 ? root.options.length*28px : column.preferred-height);
         close-policy: close-on-click-outside; forward-focus: input;
         Rectangle {
             border-width: 1px; border-color: S.color-neutral-stroke-accessible(root.theme-index); background: S.color-neutral-background1(root.theme-index);
@@ -330,7 +352,8 @@ export component RSelect inherits Rectangle {
                         choose => { root.choose(i); }
                     }
                 }
-                if root.groups.length > 0: ScrollView {
+                ScrollView {
+                    visible: root.groups.length > 0;
                     x: 1px; y: 1px; width: parent.width - 2px; height: parent.height - 2px;
                     horizontal-scrollbar-policy: always-off;
                     content-height: column.preferred-height;
@@ -341,9 +364,9 @@ export component RSelect inherits Rectangle {
                     column := VerticalLayout {
                         private property <length> offset;
                         x: 0px; y: 0px; width: parent.visible-width; height: self.preferred-height;
-                        for item[i] in root.options: Rectangle {
+                        for item[i] in (root.groups.length > 0 ? root.options : []): Rectangle {
                             private property <int> gid: root.group-id(i);
-                            private property <bool> header: gid > 0 && gid != root.group-id(i - 1);
+                            private property <bool> header: root.has-header(i);
                             private property <string> title: gid > 0 ? root.groups[gid - 1].label : "";
                             private property <length> target: root.cursor == i ? self.y + self.height - 28px : -1px;
                             height: header ? 56px : 28px;

@@ -16,7 +16,8 @@ const code=require('esbuild').buildSync({entryPoints:[path.join(__dirname,'selec
  await first.waitFor({timeout:2500});
  assert.equal(await first.inputValue(),"b");
  const steps=[];
- for(const key of ["Tab","ArrowDown","ArrowDown","End","Home","r","r","Home","Space","ArrowDown","Tab"]){
+ for(const key of ["Tab","ArrowDown","ArrowDown","End","Home","r","r","Home","Space","r","r","Escape","Home","Enter","ArrowDown","End","Home","ArrowDown","Tab"]){
+  if(key==="Space")await p.waitForTimeout(1100);
   await p.keyboard.press(key);
   await p.waitForTimeout(85);
   steps.push(await p.evaluate(k=>{

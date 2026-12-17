@@ -17,7 +17,7 @@ window.mount=(c,id)=>{
  render();
  window.replaceOptions=patch=>{Object.assign(c,patch);render()};
  const el=document.querySelector("select");
- window.read=()=>[el.selectedIndex,el.value,el.willValidate&&el.validity.valueMissing,[...new FormData(el.form)],events.length,events.join("|"),...(c.steps.length?[document.activeElement===el?"select":document.activeElement.id]:[])];
+ window.read=()=>[el.selectedIndex,el.value,el.selectedOptions[0]?.label??"",el.willValidate&&el.validity.valueMissing,[...new FormData(el.form)],events.length,events.join("|"),...(c.steps.length?[document.activeElement===el?"select":document.activeElement.id]:[]),...(c.popup?[el.matches(':open')]:[])];
  el.focus();
  return window.read();
 };

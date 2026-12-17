@@ -15,6 +15,10 @@ for name in ("README.md", "README.zh-CN.md"):
     readme = (root / name).read_text(encoding="utf-8")
     assert f"]({package['repository']})" in readme, f"Repository link differs from Cargo.toml in {name}"
     dependency = f'{package["name"]} = "={package["version"]}"'
+    if package["version"].endswith("-dev"):
+        dependency = f'{package["name"]} = {{ path = "../Rufluent", version = "={package["version"]}" }}'
+        assert 'rufluent = "=0.1.0-alpha.1"' in readme
+    assert "RAL-1.0" in readme and "#Ruvue #Rufluent" in readme
     assert dependency in readme, f"Expected {dependency} in {name}"
 pairs = 0
 for path in sorted(docs):

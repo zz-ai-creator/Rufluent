@@ -4,10 +4,12 @@ import hashlib
 import os
 from pathlib import Path
 import tarfile
+import subprocess
 
 name = "i-slint-renderer-skia-1.19.1"
 digest = "8cfe63a57dc99c4a502b5cd805458380a98bcd30c80b21260d40597026fea11b"
-cache = Path(os.environ.get("CARGO_HOME", Path.home()/".cargo"))/"registry/cache"
+cargo_home = Path(os.environ.get("CARGO_HOME", Path.home()/".cargo")).resolve()
+cache = cargo_home/"registry/cache"
 out = Path(__file__).resolve().parents[1]/".local/windows-lcd"
 out.mkdir(parents=True, exist_ok=True)
 
@@ -24,12 +26,33 @@ def save(path, data):
         path.write_bytes(data)
 
 
-def entries(name, digest):
-    archive = next((p for p in cache.glob(f"*/{name}.crate")
-                    if hashlib.sha256(p.read_bytes()).hexdigest() == digest), None)
+def verified_archive(name, digest):
+    def find():
+        paths = list(cache.glob(f"*/{name}.crate"))
+        for archive in paths:
+            if hashlib.sha256(archive.read_bytes()).hexdigest() == digest:
+                return archive
+        if paths:
+            raise SystemExit(f"Checksum mismatch for {name}. Check the Cargo registry cache.")
+
+    archive = find()
+    if archive:
+        return archive
+    # The patched manifest cannot resolve its path dependencies until these
+    # three sources exist. Ask Cargo for the exact release, honoring offline mode.
+    crate, version = name.rsplit("-", 1)
+    command = ["cargo", "info", "--registry", "crates-io", f"{crate}@{version}"]
+    env = dict(os.environ, CARGO_HOME=str(cargo_home))
+    if subprocess.run(command, cwd=out, env=env, stdout=subprocess.DEVNULL).returncode:
+        raise SystemExit(f"Cannot fetch {name}. Check Cargo network settings and retry.")
+    archive = find()
     if not archive:
-        crate, version = name.rsplit("-", 1)
-        raise SystemExit(f"Missing verified {name}. Run cargo info --registry crates-io {crate}@{version} and retry.")
+        raise SystemExit(f"Missing {name} after Cargo download. Check CARGO_HOME.")
+    return archive
+
+
+def entries(name, digest):
+    archive = verified_archive(name, digest)
     with tarfile.open(archive) as package:
         for entry in package:
             if not entry.isfile():

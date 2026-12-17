@@ -63,26 +63,33 @@ try {
             Test-SelectKey 32 57 '1/1/open/dghbdhb'
             Test-SelectKey 82 19 '1/3/open/dghbdhb'
             Test-SelectKey 82 19 '1/7/open/dghbdhb'
-            Test-SelectKey 27 1 '1/1/Source/dghbdhb'
-            Test-SelectKey 13 28 '1/1/open/dghbdhb'
-            Test-SelectKey 40 80 '1/3/open/dghbdhb'
+            foreach($i in 11,12){
+                $step=$case.steps[$i]
+                $code=if($i -eq 11){@(27,1)}else{$keys.Home}
+                Test-SelectKey $code[0] $code[1] "$($step.index)/$($step.index)/$($step.focus)/$($step.events -join '')"
+            }
+            Test-SelectKey 13 28 '1/1/open/dghbdhbhb'
+            Test-SelectKey 40 80 '1/3/open/dghbdhbhb'
             Start-Sleep -Milliseconds 240
             [void][VmDpi]::Save($h,"$dir/open-$($case.id).png",$false,$true)
-            Test-SelectKey 35 79 '1/7/open/dghbdhb'
+            Test-SelectKey 35 79 '1/7/open/dghbdhbhb'
             Start-Sleep -Milliseconds 160
             [void][VmDpi]::Save($h,"$dir/end-$($case.id).png",$false,$true)
-            Test-SelectKey 36 71 '1/1/open/dghbdhb'
-            Test-SelectKey 40 80 '1/3/open/dghbdhb'
+            Test-SelectKey 36 71 '1/1/open/dghbdhbhb'
+            Test-SelectKey 40 80 '1/3/open/dghbdhbhb'
             $last=$case.steps[-1]
             Test-SelectKey 9 15 "$($last.index)/$($last.index)/$($last.focus)/$($last.events -join '')"
             Click-Select 70 40
-            Assert-SelectTitle '3/3/open/dghbdhbd'
+            Assert-SelectTitle '3/3/open/dghbdhbhbd'
             foreach($y in 71,99,127,183,267){
                 Click-Select 70 $y
-                Assert-SelectTitle '3/3/open/dghbdhbd'
+                Assert-SelectTitle '3/3/open/dghbdhbhbd'
             }
             Click-Select 70 155
-            Assert-SelectTitle '1/1/Source/dghbdhbdb'
+            Assert-SelectTitle '1/1/Source/dghbdhbhbdb'
+            Click-Select 370 40
+            Start-Sleep -Milliseconds 240
+            [void][VmDpi]::Save($h,"$dir/fit-$($case.id).png",$false,$true)
         }finally{[StateInput]::Restore();if(!$app.HasExited){$app.Kill();$app.WaitForExit()}}
     }
     python reference/select-group.py

@@ -1,5 +1,7 @@
 const path=require('node:path'),assert=require('node:assert/strict');
 const {chromium}=require('playwright-core');
+const {optionLabel}=require('../host/option-label.cjs');
+const model=rows=>rows.map(row=>({...row,label:optionLabel(row.label)}));
 const cases=[];
 const make=(value,group=0,disabled=false)=>({value,label:value||'请选择',group,disabled});
 const items=[make('夜航 😀'),make('locked',0,true),make('archive',2),make('last',1)];
@@ -65,6 +67,36 @@ for(const options of [
   cases.push({options,initial,required:true,name:'choice',disabled:false,steps:['End','reset','Home','reset','reset']});
  }
 }
+for(const controlled of [false,true])for(const exit of ['Tab','Shift+Tab','Backtab','Escape','Enter','Space','Alt+ArrowUp','Alt+ArrowDown','F4']){
+ cases.push({options:[make('first'),make('locked',0,true),make('archive',2),make('last'),make('end')],
+  name:'choice',initial:'first',controlled,popup:true,required:true,disabled:false,
+  steps:[exit.startsWith('Alt+')||exit==='F4'?exit:'Space','ArrowDown',exit,exit==='Shift+Tab'||exit==='Backtab'?'Shift+Tab':'Tab']});
+}
+for(const layout of ['plain','grouped','disabled-groups','disabled-rows']){
+ const options=Array.from({length:40},(_,i)=>make('Item '+i,
+  i%2?(layout==='grouped'?1:layout==='disabled-groups'?2:0):0,layout==='disabled-rows'&&i%2===1));
+ for(const [start,key] of [[0,'PageDown'],[10,'PageDown'],[20,'PageUp'],[38,'PageUp'],[30,'PageDown'],[4,'PageUp'],[10,'ArrowLeft'],[10,'ArrowRight']]){
+  cases.push({options,initial:options[start].value,name:'choice',required:true,disabled:false,popup:true,
+   steps:['Space',key,'Enter']});
+ }
+}
+for(const sequence of [
+ ['a'],['a','a'],['a','p','r'],['a','a','p'],['a','x','b'],['a','ArrowDown','b'],
+ ['b','l','u','e','Space','s'],['a','Home','p'],['a','End','a'],['a','wait','b'],
+ ['a','Backspace','b'],['a','ArrowRight','p'],['a','Space','b'],['a','a','a','a','a'],
+ ['b','l','Home','u'],['b','b','a'],['a','p','Backspace','l']
+]){
+ cases.push({options:letters,initial:'Start',name:'choice',required:true,disabled:false,popup:true,
+  steps:['Space',...sequence,'Enter']});
+}
+for(const popup of [false,true]){
+ const options=[make('Start'),{...make(' raw\tvalue '),label:' \tBlue\r\n  Sky\f '},
+  {...make('cloud'),label:'Blue   Cloud'}, {...make('wide'),label:'\u00a0Blue\u3000Sky'}, {...make('blank'),label:'\t  \n'}];
+ for(const keys of [['b'],['b','l','u','e','Space','c'],['End'],['End','ArrowUp']]){
+  cases.push({options,initial:'Start',name:'choice',required:true,disabled:false,popup,
+   steps:popup?['Space',...keys,'Enter']:keys});
+ }
+}
 async function baseline(){
  const code=require('esbuild').buildSync({entryPoints:[path.join(__dirname,'select-form.jsx')],bundle:true,write:false,minify:true,define:{'process.env.NODE_ENV':'"production"'}}).outputFiles[0].text;
  const browser=await chromium.launch({channel:'chrome'});
@@ -78,7 +110,8 @@ async function baseline(){
     if(key==='reset')await page.evaluate(()=>document.querySelector('form').reset());
     else if(typeof key==='object')await page.evaluate(patch=>window.replaceOptions(patch),key);
     else if(key==='blur')await page.evaluate(()=>{const el=document.querySelector('select');el.blur();el.focus()});
-    else if(key==='wait')await page.waitForTimeout(1100);else await page.keyboard.press(key);
+    else if(key==='wait')await page.waitForTimeout(1100);else await page.keyboard.press(key==='Backtab'?'Shift+Tab':key);
+    if(c.popup)await page.waitForTimeout(120);
     c.trace.push(await page.evaluate(()=>window.read()));
    }
   }
@@ -87,7 +120,7 @@ async function baseline(){
 async function verify(){
  process.env.SLINT_BACKEND='winit-skia-software';
  const slint=require('slint-ui');
- const keys=['DownArrow','UpArrow','LeftArrow','RightArrow','Home','End','PageUp','PageDown','Space','Tab','Shift'].map(k=>'out property <string> k'+k+':Key.'+k+';').join(' ');
+ const keys=['DownArrow','UpArrow','LeftArrow','RightArrow','Home','End','PageUp','PageDown','Space','Tab','Shift','Alt','F4','Backspace','Backtab','Escape','Return'].map(k=>'out property <string> k'+k+':Key.'+k+';').join(' ');
  const Probe=slint.loadSource(`
   import { RSelect, SelectOption } from "../base/select.slint";
   export component Probe inherits Window {
@@ -100,8 +133,10 @@ async function verify(){
    in property <string> initial;
    in property <bool> controlled;
    in property <string> field;
+   out property <bool> expanded: item.expanded;
    out property <int> pos: item.index;
    out property <string> data:item.value;
+   out property <string> caption:item.text;
    out property <string> name:item.name;
    out property <bool> missing:item.value-missing;
    out property <bool> include:item.submits-value;
@@ -130,13 +165,13 @@ async function verify(){
  let checks=0;
  try{
   for(const [id,c] of cases.entries()){
-   const ui=new Probe({controlled:!!c.controlled,field:c.name,mandatory:c.required,disabled:c.disabled,items:c.options,initial:c.initial??'',provided:c.initial!==undefined});
+   const ui=new Probe({controlled:!!c.controlled,field:c.name,mandatory:c.required,disabled:c.disabled,items:model(c.options),initial:c.initial??'',provided:c.initial!==undefined});
    try{
     if(c.steps.length){ui.show();ui.window.dispatchEvent({type:'window-active-changed',active:true});ui.activate()}
     await wait(4);
     for(const [i,key] of [null,...c.steps].entries()){
      if(key==='reset'){ui.reset();}else if(key&&typeof key==='object'){
-      if(key.options)ui.items=key.options;
+      if(key.options)ui.items=model(key.options);
       if('initial' in key){
        const same=ui.initial===key.initial;
        ui.initial=key.initial;ui.provided=true;
@@ -144,14 +179,18 @@ async function verify(){
       }
       await wait(8);
      }else if(key==='blur')ui.refocus();else if(key==='wait')await wait(1100);else if(key){
-      if(key==='Shift+Tab')ui.window.dispatchEvent({type:'key-pressed',text:ui.kShift});
-      const text=key==='Shift+Tab'?ui.kTab:key.length===1?key:ui['k'+key.replace(/^Arrow(.+)$/,'$1Arrow')];
+      const parts=key.split('+'),button=parts.pop(),modifier=parts[0];
+      if(modifier)ui.window.dispatchEvent({type:'key-pressed',text:ui['k'+modifier]});
+      const text=button==='Enter'?ui.kReturn:button.length===1?button:ui['k'+button.replace(/^Arrow(.+)$/,'$1Arrow')];
       for(const type of ['key-pressed','key-released'])ui.window.dispatchEvent({type,text});
-      if(key==='Shift+Tab')ui.window.dispatchEvent({type:'key-released',text:ui.kShift});
+      if(modifier)ui.window.dispatchEvent({type:'key-released',text:ui['k'+modifier]});
      }
-     for(let n=0;ui.pending&&n<50;n++)await wait(5);
+     if(key!=='PageDown'&&key!=='PageUp'||!c.popup){
+      if(c.popup)await wait(25);
+      for(let n=0;ui.pending&&n<50;n++)await wait(5);
+     }
      assert(!ui.pending,"Pending "+id);
-     const actual=[ui.pos,ui.data,ui.missing,ui.include?[[ui.name,ui.data]]:[],ui.count,ui.log.slice(1),...(c.steps.length?[ui.target]:[])];
+     const actual=[ui.pos,ui.data,ui.caption,ui.missing,ui.include?[[ui.name,ui.data]]:[],ui.count,ui.log.slice(1),...(c.steps.length?[ui.target]:[]),...(c.popup?[ui.expanded]:[])];
      checks++;
      try{assert.deepEqual(actual,c.trace[i])}catch{errors.push({id,key,actual,expected:c.trace[i]})}
     }

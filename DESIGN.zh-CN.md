@@ -6,6 +6,12 @@
 
 [UTF-8 编码](docs/encoding.zh-CN.md)
 
+## Windows 验证依赖
+
+直接构建原生验证程序前运行 `python -I tools/windows-lcd.py`。脚本优先使用 Cargo 缓存，缺失时通过 `cargo info` 获取固定版本的源码包。通过 SHA-256 校验后才会解包到 `.local/windows-lcd`。校验失败时停止准备。仅使用无障碍适配时可加 `--uia-only`。
+
+离线验证前，请先联网准备补丁并构建一次目标验证程序。三个补丁源码包不包含其他 Cargo 依赖、Skia 二进制文件和 npm 对照工具。设置 `CARGO_NET_OFFLINE=true` 可关闭 Cargo 网络访问。联网运行 `python -I verify/windows-cache.py` 可在临时 Cargo 目录中检查首次下载、离线复用与校验失败处理。
+
 ## 主题与组件开发
 
 RFieldFrame 的底边沿圆角弧线与侧边相接。RTextArea 保留 CSS 边框的小数宽度，最末一行不完整的物理像素只绘制外轮廓。运行 `pwsh -NoProfile -File verify/textarea-dpi.ps1`，对照 Chrome 与 Windows Skia 在 100%、125%、150%、175%、200% 下的截图。覆盖九套主题、双向布局，每组 30 个未聚焦样例。独立测量 10,800 个直边区域和 5,400 个底部圆角。每档缩放的直边 RGB 平均绝对误差需低于 1，单个区域低于 5。每组前四个正常轮廓型样例的圆角平均误差需低于 10，所有单个圆角低于 13。追加 `-Replay` 可复用 Chrome 截图。
@@ -326,6 +332,8 @@ Slint 1.19.1 没有内置 toolbar 角色。上述映射需要启用 slint/access
 `./verify/select.ps1` 对照四种外观、三档尺寸、深浅主题和两个方向，检查禁用、无效、悬停与焦点、键盘选择、事件次数和受控值。测试将指针消息发送到独立桌面的窗口。原生弹层单独检查滚动、取消、禁用项和点击选择。React 使用浏览器原生 select，Slint 列表并未逐像素对齐系统菜单。表单数据及收起时的 Tab 和 Shift+Tab 焦点由 select-form.cjs 验证。
 
 `./gallery.ps1 select-group` 展示分组。SelectOption.group 从 1 开始引用 groups，0 表示无分组，每个分组需对应一段连续的选项。分组列表会创建全部行，普通列表仍使用虚拟滚动。`./verify/select-group.ps1` 对照 Chrome 的索引、事件和 Tab 提交后的焦点，并在 Slint 中检查禁用组、标题和禁用项的点击、滚动、高亮位置与缩进。
+
+分组弹层按实际排版高度计算，并以 visible-rows 限制最大行数。同一组连续出现时只绘制一个标题，分段出现时每段各有一个标题。未使用的分组不占高度。分组测试覆盖浅色和深色主题、两种文字方向，共 12 张截图。
 
 ### Image
 
@@ -1085,7 +1093,9 @@ RCarousel 的 card-width 为 0px 时每张卡片占满视口。group-size 为 0 
 
 将相邻两条命令的第二条标为 split-end，RMenuSplitGroup 会把它们排在同一行，按第二条文字宽度预留空间。每条保留独立的焦点和禁用状态。左右键在同组操作间移动，RTL 镜像方向。上下键按操作顺序移动。Home 和 End 到达首尾。Enter 和空格可激活链接或命令。禁用命令可聚焦但不执行，禁用链接仅悬停时不会夺取焦点。
 
-运行 `./verify/menu-split.ps1`。该测试会在捕获期间移动鼠标，结束后恢复位置，检测到其他鼠标移动时停止。Windows 100% 下浅色 LTR、深色 RTL 分别测试 Copy 可用和禁用。四组共 148 帧，逐步断言焦点与事件顺序，1764 个区域最大 MAE 7.0799。已复测 menu-choice、menu-scroll 和 cascade。分段测试限于单行文字命令和独立列表，分段子菜单、多行与图标组合、系统链接打开、读屏和多档 DPI 尚未验收。
+运行 `./verify/menu-split.ps1`。测试在独立桌面向 Slint 发送指针事件和 Windows 键盘消息，不移动桌面鼠标。链接可通过首字符搜索获得焦点，聚焦后输入其他字母不会继续跳转。传入 `-Scale 125` 测试 125% 缩放，可用 `-Replay` 复用该档浏览器截图。Windows 下浅色 LTR、深色 RTL 分别测试 Copy 可用和禁用。每档四组共 200 帧，逐步断言焦点与事件顺序。每档 2440 个区域，100%、125%、150%、175% 和 200% 下最大 MAE 分别为 4.6477、4.9828、4.4184、4.9030 和 3.8974，均低于阈值 10。每档另查 8 处静态分隔线，单通道最大差值不得超过 2。浏览器坐标仅在转换为物理像素时取整。已复测 menu-choice、menu-scroll 和 cascade。分段子菜单、系统链接打开、读屏和 200% 以上缩放尚未验收。
+
+通过 `MenuEntry.sub-text` 添加第二行文字。默认主题下行高由 32px 增至 46px。分段操作共用较高一侧的高度，链接保持单行。运行 `pwsh -NoProfile -File verify/menu-split.ps1 -Multiline` 在 100% 缩放下检查 200 帧、3440 个区域，包括副标题、快捷键和图标。
 
 ### MenuTrigger 与焦点返回
 
@@ -1532,7 +1542,7 @@ RMenuListProvider、RMenuActionList、RMenuPopover、RMenuTrigger 和 RSplitNavM
 
 默认 controlled-checks 为 true，宿主接收请求后决定是否回写 checked 和 checked-order。初始顺序不同于显示顺序时，为已选项提供从 1 开始的 checked-order，相同序号按模型顺序。设为 false 时组件更新可写行模型。按 name 分组，组内 id 唯一。直接使用行模型时结果只含当前条目。需要跨页选择时请使用下方 RMenuProvider。超过 32 行的收集可能跨事件循环完成，连续请求按顺序处理，替换模型时取消尚未完成的收集。不要依赖整组回调与 invoked 在同一帧触发。
 
-运行 node reference/menu-order.cjs 采集 React 基准并验证，或使用 --native 回放已有基准。verify/menu-themes.ps1 已纳入该项。八种配置共 128 步列表对照，另以同一组 React 记录在 RMenuTrigger 内回放 64 步键盘选择。覆盖非空与空初值、多个独立分组、受控拒绝、禁用、重复选择、快照保留、78 项列表连续输入和替换模型。
+运行 node reference/menu-order.cjs 采集 React 基准并验证，或使用 --native 回放已有基准。verify/menu-themes.ps1 已纳入该项。Windows 默认在独立桌面回放 Slint 操作。另有 80 步首字符搜索对照，覆盖 Ctrl+A、Alt+A、Shift+A、数字和未命中。搜索从下一项开始并循环，可聚焦禁用命令，不改变勾选值。独立列表和保持展开的弹出菜单另有 200 步键盘验证。Enter 每次按下时激活。空格在松开时激活当前焦点项，包括按住期间用方向键移动后的新焦点项。禁用项不触发命令。每步对照焦点、勾选状态、命令记录及勾选值回调。八种配置共 128 步列表对照，另以同一组 React 记录在 RMenuTrigger 内回放 64 步键盘选择。覆盖非空与空初值、多个独立分组、受控拒绝、禁用、重复选择、快照保留、78 项列表连续输入和替换模型。
 
 
 ### 跨页菜单选择
@@ -2110,7 +2120,11 @@ RSelect、RCheckBox、RSwitch 和 RRadioGroupProvider 通过 `will-validate`、`
 
 必填单选框在没有选中项、或选中首个直属的空值占位项时报告 `value-missing`。分组内的空值和后续的空值均可满足必填条件。若 `submits-value` 为真，宿主将 `name` 和 `value` 追加到表单。禁用字段、未命名字段、禁用选项及禁用组的选项均不提交。
 
-执行 `node reference/select-form.cjs`，用 Chrome 的 React Select 核对 257 组案例的选中索引、值、必填校验、FormData 和回调记录，并在键盘操作时检查焦点。运行 `pwsh -NoProfile -File verify/select.ps1` 和 `pwsh -NoProfile -File verify/select-group.ps1` 检查键盘、弹层、分组和指针操作。两套脚本默认在 Windows 独立桌面运行。
+将最终显示文本写入 `SelectOption.label`。导入 HTML 选项的子文本时，每次更新模型可调用 [option_label](host/option_label.rs) 或 [optionLabel](host/option-label.cjs) 折叠 HTML 空白字符并保留不换行空格。显式标签和提交值保持原样。RSelect 的显示、无障碍朗读和键入搜索共用此标签。
+
+执行 `node reference/select-form.cjs`，用 Chrome 的 React Select 核对 332 组案例、1,150 个快照中的选中索引、标签、值、必填校验、FormData 和回调记录，并在键盘操作时检查焦点。运行 `pwsh -NoProfile -File verify/select.ps1` 和 `pwsh -NoProfile -File verify/select-group.ps1` 检查键盘、弹层、分组和指针操作。两套脚本默认在 Windows 独立桌面运行。
+
+在 Chrome 中，展开列表并按方向下键高亮选项后，Enter、Escape、Alt+↑、Alt+↓、Tab 和 Shift+Tab 都会提交选项并保留焦点。空格和 F4 让列表保持展开。左右方向键保留高亮项。PageUp 和 PageDown 每次移动可见行数减一行（默认 19 行），计入分组标题并跳过禁用项。收起后再按 Tab 或 Shift+Tab 才会移走焦点。
 
 宿主重置表单时调用 `RSelect.reset()`。它关闭弹层、清空搜索记录，且不触发 `selection-changed`。非受控模式恢复初次挂载的默认项。没有默认项或默认项已移除时，自动选择第一个可用项。初始属性应在创建控件的同一事件轮次传入。按值受控时，重置先按原生表单规则选择，操作后重新应用受控值。宿主以相同值重新渲染时可显式调用 `synchronize-value()`。按索引受控时由宿主重置索引。动态列表测试使用位置作为 React 选项键。
 
@@ -2384,3 +2398,11 @@ RRatingItemProvider 以实际可选步数提供组内总数和逻辑序号。半
 运行 `pwsh -NoProfile -File verify/switch-uia.ps1` 可复测。专项在七套内置主题和两套自定义主题、100% 缩放下检查 1,296 个中英日韩长标签样例的 5,184 个截图区域和 5,184 次点击。逐项比较整体、输入区、标签和星号的 RGB 平均绝对误差，阈值为 10。另检查星号墨迹边界，允许 1 个物理像素的抗锯齿偏差。浅色主题按红色墨迹定位，深色及高对比度主题在 React 的星号区域内按亮度识别，避免将正文的 LCD 边缘误判为星号。该专项关闭动画，检查稳定画面。
 
 两种控件通过 `lang` 选择本地化字体，可用 `font-family` 覆盖。多行必填标签按语言调整星号前的换行机会。日文小假名和长音符前的断行提示仅用于排版，保留原始标签和无障碍名称。中文、英文、日文和韩文样例分别设置 `zh-CN`、`en-US`、`ja-JP`、`ko-KR`。脚本读取 Chrome 实际字体，记录在各自 `.local/*-wrap/actions.json` 中。韩文沿用 Segoe UI 的拉丁字符和系统韩文字体回退，结果依赖机器安装的字体。
+
+## 分发边界
+
+Cargo 库仅通过 `rufluent::avatar` 暴露头像函数和常量，不依赖 Slint。Slint 组件源码单独分发。导入组件时，编译器可能把组件实现和资源写入生成代码。即使不附带源码，也应检查最终交付物及其内嵌资源。
+
+Slint 组件向调用者提供 Slint 类型、属性和回调。向用户开放 Slint API 的框架需要单独核查授权。[Slint 免版税许可 2.0](https://slint.dev/legal/royalty-free/) 对分发暴露这些 API 的应用设有限制。请核对实际编译器、运行时和目标平台适用的条款。将验证后端、修改过的依赖及 React 对照工具排除在应用包之外，若需分发请先核查各自的许可。
+
+分发相应 MIT 材料时，保留[已发布预览版声明](licenses/rufluent-0.1.0-alpha.1.txt)及[早期源码声明](licenses/rufluent-mit.txt)。随第三方材料保留相应的 [Fluent UI 声明](licenses/)、[图标许可](icons/LICENSE.txt)及源文件中的单独声明。
