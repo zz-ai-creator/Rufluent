@@ -89,11 +89,16 @@ for key,props,gaps in [
     ("Text",["size","weight"],"decoration, fonts, truncation and wrapping"),
     ("Badge",["size","color","appearance","shape","iconPosition"],"forced colors, font-relative icons and tiny glyph samples"),
     ("Divider",["alignContent","appearance","inset","vertical"],"orientation semantics, caption style inspection and RTL"),
-    ("Avatar",["name","initials","shape","size","color","idForColor","rtl"],"presence, image, custom icons, status, edge samples and accessibility")]:
+    ("Avatar",["image","name","initials","shape","size","color","idForColor","rtl"],"presence, image, custom icons, status, edge samples and accessibility")]:
     rows[key]["migration"] = "partial"
     rows[key]["variants"]["default"].update(parity="open",blocker=gaps,
         implementation=dict(props=props,slots={"Divider":["default"],"Badge":["default","icon"],"Text":["default"]}.get(key,[])),
         reproduction="examples/foundations/App.ruvue",evidence=foundation_reports)
+rows["Image"]["migration"] = "partial"
+rows["Image"]["variants"]["default"].update(
+    parity="open", blocker="Image interpolation, shadows, broken-image rendering and intrinsic sizing",
+    implementation=dict(props=["src","alt","width","height","fit","block","shape","bordered","shadow"],slots=[]),
+    reproduction="examples/images/src/App.ruvue",evidence=["catalog/images-react.json","catalog/images-quickjs.json","catalog/images-v8.json","catalog/image-origins.json"])
 rows["Avatar"]["variants"]["default"].update(
     reproduction="examples/avatar/App.ruvue",
     evidence=foundation_reports+["catalog/avatar-react.json","catalog/avatar-quickjs.json","catalog/avatar-v8.json","catalog/avatar-edges.json","catalog/avatar-icon-react.json","catalog/avatar-icon-quickjs.json","catalog/avatar-icon-v8.json"])

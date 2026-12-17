@@ -1,0 +1,36 @@
+<script setup lang="ts">
+import { RImage, RAvatar, RButton } from "rufluent"
+import { LibraryTile } from "image-kit"
+const source = ref("@assets/bands.png")
+const status = ref("Waiting")
+function loaded() { status.value = "Loaded" }
+function failed() { status.value = "Failed" }
+function change() { source.value = "@assets/other.png" }
+function fail() { source.value = "@assets/broken.png" }
+function reset() { source.value = "@assets/bands.png" }
+</script>
+<template>
+  <window width="448px" height="160px">
+    <div class="page">
+      <div class="row">
+        <LibraryTile/>
+        <RImage :src="source" alt="Application bands" :width="48" :height="48" fit="cover" @load="loaded" @error="failed"/>
+        <RImage src="@assets/bands.png" alt="Contained" :width="48" :height="48" fit="contain" bordered/>
+        <RImage src="@assets/bands.png" alt="Centered" :width="48" :height="48" fit="center" shape="rounded" shadow/>
+        <RImage src="@assets/bands.png" alt="Origin" :width="48" :height="48" fit="none"/>
+        <RImage src="@assets/bands.png" alt="Circle" :width="48" :height="48" shape="circular"/>
+        <RAvatar name="Ada Lovelace" :image="source" :size="48"/>
+      </div>
+      <div class="row">
+        <RButton label="Change" @pressed="change"/>
+        <RButton label="Fail" @pressed="fail"/>
+        <RButton label="Reset" @pressed="reset"/>
+        <text>{{ status }}</text>
+      </div>
+    </div>
+  </window>
+</template>
+<style scoped>
+.page { flex-direction: column; padding: 16px; gap: 16px; background: light-dark(#ffffff,#292929); color: light-dark(#242424,#ffffff); color-scheme: light dark; }
+.row { flex-direction: row; align-items: center; gap: 12px; }
+</style>

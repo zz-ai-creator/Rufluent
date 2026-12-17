@@ -1,0 +1,3 @@
+<template>
+  <img src="@assets/bands.png" alt="Library bands" width="48px" height="48px"/>
+</template>

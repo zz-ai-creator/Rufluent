@@ -1,0 +1,12 @@
+[workspace]
+[package]
+name = "fixture-foundations"
+version = "0.1.0"
+edition = "2024"
+publish = false
+[lib]
+path = "lib.rs"
+[dependencies]
+example-foundations = { path = "../../../examples/foundations" }
+[package.metadata.ruvue]
+entry = "App.ruvue"

@@ -1,6 +1,6 @@
 {
   "engine": "quickjs",
-  "cliSha256": "8345c717103b99cbd0374da6978593389cddc3a0fde76a8627a578abf84dfd69",
+  "cliSha256": "2bb1491ace26667e8d555f75048a0c7a0dea6838e443937b7f5c30080e2f8f5b",
   "version": "9.75.0",
   "cases": {
     "light-1": {
@@ -3122,15 +3122,16 @@
   },
   "issues": [],
   "sources": {
-    "crates/rufluent/icons/Person.ruvue": "30d56b76aa362281996f705ab6cc4b7410d1c848fe81f0dfde5ba49175180f37",
+    "examples/avatar-icon/Cargo.toml": "e3040f8f846948d71e88fdfa0b86b35f2d6bf15c4e914f535a49545cda3b2dec",
+    "crates/rufluent/icons/RPerson.ruvue": "30d56b76aa362281996f705ab6cc4b7410d1c848fe81f0dfde5ba49175180f37",
     "catalog/avatar-icon-react.json": "69de0783dad856b91f445e8794851a48c7a5f13071c8fb7f942590fea6a82533",
-    "examples/avatar-icon/App.ruvue": "1d4dff71791c18ed8301f02c55eafe1e349d4b9099317f6f1c0c7f90861094e9",
-    "examples/probes/AvatarRole.ruvue": "a141527ffbe885a377934af30a6004b298998f3d5a956536bf0cc41e8ddac87a",
-    "apps/fixtures/avatar-icon/App.ruvue": "c20b766956932cbb950c184216be4fd7c49dd8135554840a42888bc3b677df4d",
-    "tools/avatar_icon.py": "381a6ee652701fad1985bbfd669686201f9591aa75549b221c1d0baef275b07b",
+    "examples/avatar-icon/App.ruvue": "ed4ff254c497f15e2923adc97f7af3db7e0b3f024daf196d67cd86cf7a2a049c",
+    "examples/probes/AvatarRole.ruvue": "2130066d53d93485dd12e6c967c8dada886a132b974c9d3addd8a7ebaee99463",
+    "apps/fixtures/avatar-icon/App.ruvue": "ed4ff254c497f15e2923adc97f7af3db7e0b3f024daf196d67cd86cf7a2a049c",
+    "tools/avatar_icon.py": "ac1b74053f6564f5a6564e9d8c22648d12df07e2a70c351eecf3f04de31d6759",
     "tools/preview.py": "77d19d5823b1c66f26911b0f5eb45f061332560c4773998e5d6f829a4b676243",
-    "crates/rufluent/components/foundations/Avatar.ruvue": "85e10d6210638cb933a336fa31b270f2734aa3ec18a759a58396a0011a39d70b",
-    "crates/rufluent/components/Theme.ruvue": "9722f7d9752969c9ee2a418fa242b703df13e8fd1b1ecc86a7dc30f2956e384b",
+    "crates/rufluent/components/foundations/RAvatar.ruvue": "f7ea46d1a8ea4c05871c0289cbbb21c1dbd15f83446dd69522baebf06b5ab80d",
+    "crates/rufluent/components/RTheme.ruvue": "9722f7d9752969c9ee2a418fa242b703df13e8fd1b1ecc86a7dc30f2956e384b",
     "tools/reference/avatar-icon.cjs": "db0d443382de64848171609ed2fce2aefa94bc30f597144088fe397657d29bc1",
     "tools/reference/avatar-icon.jsx": "9c6b3bdd244b31dc63f6769e2abf572a6a44b6f7a763c572a6f0277ea23cd25f",
     "tools/reference/stable.cjs": "c8ad7ca241ac44693449bdefa43a9a9eed466e94f1b415799598702ef31a607c",

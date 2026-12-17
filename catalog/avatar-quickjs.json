@@ -1,6 +1,6 @@
 {
   "engine": "quickjs",
-  "cliSha256": "8345c717103b99cbd0374da6978593389cddc3a0fde76a8627a578abf84dfd69",
+  "cliSha256": "2bb1491ace26667e8d555f75048a0c7a0dea6838e443937b7f5c30080e2f8f5b",
   "version": "9.75.0",
   "cases": {
     "light-1": {
@@ -11208,15 +11208,16 @@
     ]
   ],
   "sources": {
-    "crates/rufluent/icons/Person.ruvue": "30d56b76aa362281996f705ab6cc4b7410d1c848fe81f0dfde5ba49175180f37",
+    "examples/avatar/Cargo.toml": "5369a54369f4508df3a9259a26c2aee435587986196b675683a66df54cadbf1d",
+    "crates/rufluent/icons/RPerson.ruvue": "30d56b76aa362281996f705ab6cc4b7410d1c848fe81f0dfde5ba49175180f37",
     "catalog/avatar-react.json": "49cbc151821119d11c28e24ea1bd4d3bee50f7d469cf793cdf4ebdb6e46bf048",
-    "examples/avatar/App.ruvue": "450678bf56f9e4f9d1c350ba3378e5c2441d9249155f3ed68898c0f60d3a9c28",
-    "examples/probes/AvatarRole.ruvue": "a141527ffbe885a377934af30a6004b298998f3d5a956536bf0cc41e8ddac87a",
-    "apps/fixtures/avatar/App.ruvue": "02b840db5e284f1053b20f9dcb11832dd0b33001e9bf17edb0c28e868bfeb6ac",
-    "tools/avatar.py": "4f7d58512dce313aa869270947a61ddbf7e14e0578a600813ef520102764bc65",
+    "examples/avatar/App.ruvue": "7cb820b81ebd95d331f692a87cf5712f657cc45dc1b60e615793ca48830e8931",
+    "examples/probes/AvatarRole.ruvue": "2130066d53d93485dd12e6c967c8dada886a132b974c9d3addd8a7ebaee99463",
+    "apps/fixtures/avatar/App.ruvue": "7cb820b81ebd95d331f692a87cf5712f657cc45dc1b60e615793ca48830e8931",
+    "tools/avatar.py": "68c92fe230d556ee95612e469c2393d8207e3eaf87ff6992cf8c77b84622621f",
     "tools/preview.py": "77d19d5823b1c66f26911b0f5eb45f061332560c4773998e5d6f829a4b676243",
-    "crates/rufluent/components/foundations/Avatar.ruvue": "85e10d6210638cb933a336fa31b270f2734aa3ec18a759a58396a0011a39d70b",
-    "crates/rufluent/components/Theme.ruvue": "9722f7d9752969c9ee2a418fa242b703df13e8fd1b1ecc86a7dc30f2956e384b",
+    "crates/rufluent/components/foundations/RAvatar.ruvue": "f7ea46d1a8ea4c05871c0289cbbb21c1dbd15f83446dd69522baebf06b5ab80d",
+    "crates/rufluent/components/RTheme.ruvue": "9722f7d9752969c9ee2a418fa242b703df13e8fd1b1ecc86a7dc30f2956e384b",
     "tools/reference/avatar.cjs": "ee22c857aad27a1e0462ea62f34abdc0326d546367e5fb26ba4d234824eda6b0",
     "tools/reference/avatar.jsx": "ea2f377d698422fb76d696311661f323a611eb1541d66869aa083f1361326001",
     "tools/reference/stable.cjs": "c8ad7ca241ac44693449bdefa43a9a9eed466e94f1b415799598702ef31a607c",

@@ -1,0 +1,19 @@
+<script setup lang="ts">
+import { LocalTile } from "image-kit"
+const source = ref("@assets/bands.png")
+const status = ref("Waiting")
+function loaded() { status.value = "Loaded" }
+function failed() { status.value = "Failed" }
+</script>
+<template>
+  <window width="256px" height="64px">
+    <div class="row">
+      <LocalTile/>
+      <img :src="source" alt="Application bands" width="48px" height="48px" @load="loaded" @error="failed"/>
+      <text>{{ status }}</text>
+    </div>
+  </window>
+</template>
+<style scoped>
+.row { flex-direction: row; }
+</style>

@@ -30,11 +30,11 @@ def main():
         if name in exports or source not in files:
             raise ValueError(line)
         exports[name]=source
-    for name in ("RTheme","RButton","RText","RInput","RTabList","RPresenceBadge"):
+    for name in ("RImage","RAvatar","RTheme","RButton","RText","RInput","RTabList","RPresenceBadge"):
         assert name in exports
     assert {"src/index.ts","icons/LICENSE.txt","components/RFieldSurface.ruvue"}<=files
     notices = ["LICENSE", *(f"licenses/{name}.txt" for name in
-                  ("microsoft-fluentui","react-components","react-badge","react-avatar","react-theme","tokens"))]
+                  ("microsoft-fluentui","react-components","react-badge","react-avatar","react-theme","react-image","tokens"))]
     for notice in notices:
         assert notice in files and (package/notice).read_bytes()==Path(notice).read_bytes(), notice
     for path in Path("apps/gallery").rglob("*.ruvue"):

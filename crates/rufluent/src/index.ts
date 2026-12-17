@@ -36,6 +36,7 @@ export { default as RDrawerHeader } from "../components/overlay/RDrawerHeader.ru
 export { default as RDrawerHeaderTitle } from "../components/overlay/RDrawerHeaderTitle.ruvue"
 export { default as RField } from "../components/forms/RField.ruvue"
 export { default as RIcon } from "../components/foundations/RIcon.ruvue"
+export { default as RImage } from "../components/foundations/RImage.ruvue"
 export { default as RInlineDrawer } from "../components/overlay/RInlineDrawer.ruvue"
 export { default as RInput } from "../components/RInput.ruvue"
 export { default as RLabel } from "../components/forms/RLabel.ruvue"

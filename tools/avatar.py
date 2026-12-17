@@ -1,5 +1,6 @@
 """Check avatar text, layout, style, and painted bounds against the pinned Web matrix."""
 from pathlib import Path
+import os
 import json
 import re
 import sys
@@ -8,13 +9,14 @@ from PIL import Image, ImageChops
 from evidence import digest
 import preview
 
+os.environ.setdefault("RUVUE_CACHE_DIR", str(Path("target/ruvue").resolve()))
 cli, renderer, engine = sys.argv[1:]
 root = Path(".local/m10/avatar")
 entry = Path("examples/avatar/App.ruvue")
 reference = Path("catalog/avatar-react.json")
 ref = json.loads(reference.read_bytes())
 assert ref["version"] == "9.75.0" and set(ref["cases"]) == {"light-1","light-2","dark-1","dark-2"}
-files = [Path("crates/rufluent/icons/RPerson.ruvue"),reference, entry, Path("examples/probes/AvatarRole.ruvue"), Path("apps/fixtures/avatar/App.ruvue"), Path("tools/avatar.py"),
+files = [entry.with_name("Cargo.toml"),Path("crates/rufluent/icons/RPerson.ruvue"),reference, entry, Path("examples/probes/AvatarRole.ruvue"), Path("apps/fixtures/avatar/App.ruvue"), Path("tools/avatar.py"),
          Path("tools/preview.py"), Path("crates/rufluent/components/foundations/RAvatar.ruvue"),
          Path("crates/rufluent/components/RTheme.ruvue"),
          *[Path("tools/reference") / n for n in ("avatar.cjs","avatar.jsx","stable.cjs","package-lock.json")]]

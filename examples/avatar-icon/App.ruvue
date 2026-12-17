@@ -1,6 +1,5 @@
 <script setup lang="ts">
-import RTheme from '../../crates/rufluent/components/RTheme.ruvue'
-import RAvatar from '../../crates/rufluent/components/foundations/RAvatar.ruvue'
+import { RTheme, RAvatar } from "rufluent"
 const rows = ref([
   { id: "0", name: "123 456", color: "neutral", size: 16, shape: "circular" },
   { id: "1", name: "123 456", color: "brand", size: 20, shape: "square" },

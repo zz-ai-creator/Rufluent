@@ -1,0 +1,6 @@
+<script setup lang="ts">
+import { RImage } from "rufluent"
+</script>
+<template>
+  <RImage src="@assets/bands.png" alt="Library bands" :width="48" :height="48" fit="cover"/>
+</template>

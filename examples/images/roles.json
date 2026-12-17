@@ -1,0 +1,44 @@
+[
+  {
+    "assertSemantics": {
+      "label": "Library bands",
+      "role": "Image"
+    }
+  },
+  {
+    "assertSemantics": {
+      "label": "Application bands",
+      "role": "Image"
+    }
+  },
+  {
+    "assertSemantics": {
+      "label": "Contained",
+      "role": "Image"
+    }
+  },
+  {
+    "assertSemantics": {
+      "label": "Centered",
+      "role": "Image"
+    }
+  },
+  {
+    "assertSemantics": {
+      "label": "Origin",
+      "role": "Image"
+    }
+  },
+  {
+    "assertSemantics": {
+      "label": "Circle",
+      "role": "Image"
+    }
+  },
+  {
+    "assertSemantics": {
+      "label": "Ada Lovelace",
+      "role": "Image"
+    }
+  }
+]

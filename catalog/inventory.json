@@ -671,6 +671,7 @@
           "blocker": "presence, image, custom icons, status, edge samples and accessibility",
           "implementation": {
             "props": [
+              "image",
               "name",
               "initials",
               "shape",
@@ -5947,10 +5948,10 @@
         "callbacks": [],
         "slots": []
       },
-      "migration": "unverified",
+      "migration": "partial",
       "variants": {
         "default": {
-          "parity": "unassessed",
+          "parity": "open",
           "contract": {
             "candidateProps": [
               "as",
@@ -5969,12 +5970,31 @@
           "states": [],
           "capabilities": [],
           "owner": "Rufluent",
-          "blocker": "unassessed",
-          "implementation": null,
-          "reproduction": null,
-          "evidence": []
+          "blocker": "Image interpolation, shadows, broken-image rendering and intrinsic sizing",
+          "implementation": {
+            "props": [
+              "src",
+              "alt",
+              "width",
+              "height",
+              "fit",
+              "block",
+              "shape",
+              "bordered",
+              "shadow"
+            ],
+            "slots": []
+          },
+          "reproduction": "examples/images/src/App.ruvue",
+          "evidence": [
+            "catalog/images-react.json",
+            "catalog/images-quickjs.json",
+            "catalog/images-v8.json",
+            "catalog/image-origins.json"
+          ]
         }
-      }
+      },
+      "rufluentExport": "RImage"
     },
     "ImageSwatch": {
       "export": "ImageSwatch",
@@ -15456,6 +15476,7 @@
     "licenses/react-avatar.txt",
     "licenses/react-badge.txt",
     "licenses/react-components.txt",
+    "licenses/react-image.txt",
     "licenses/react-theme.txt",
     "licenses/rufluent-0.1.0-alpha.1.txt",
     "licenses/rufluent-mit.txt",
@@ -15500,6 +15521,7 @@
     "DrawerHeaderTitle": "RDrawerHeaderTitle",
     "Field": "RField",
     "Icon": "RIcon",
+    "Image": "RImage",
     "InlineDrawer": "RInlineDrawer",
     "Input": "RInput",
     "Label": "RLabel",

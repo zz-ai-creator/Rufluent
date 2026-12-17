@@ -1,5 +1,5 @@
 <script setup>
-import Content from '../../../examples/foundations/Content.ruvue'
+import { Content } from "example-foundations"
 </script>
 <template>
   <window title="Foundations" width="360px" height="400px"><Content/></window>

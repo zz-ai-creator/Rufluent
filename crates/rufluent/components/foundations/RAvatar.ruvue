@@ -2,7 +2,12 @@
 import RPerson from '../../icons/RPerson.ruvue'
 // Initials and palette selection adapted from @fluentui/react-avatar (Microsoft, MIT).
 // See licenses/react-components.txt.
-const props = withDefaults(defineProps<{ name?: string; initials?: string; shape?: string; size?: number; color?: string; idForColor?: string; rtl?: boolean }>(), { name: "", initials: "", shape: "circular", size: 32, color: "neutral", rtl: false })
+const props = withDefaults(defineProps<{ image?: string; name?: string; initials?: string; shape?: string; size?: number; color?: string; idForColor?: string; rtl?: boolean }>(), { image: "", name: "", initials: "", shape: "circular", size: 32, color: "neutral", rtl: false })
+const emit = defineEmits<{ load: []; error: [] }>()
+const ready = ref("")
+function loaded() { ready.value = props.image; emit('load') }
+function failed() { ready.value = ""; emit('error') }
+const showing = computed<boolean>(() => !!props.image && ready.value === props.image)
 const letters = computed<string>(() => {
   if (props.initials) return props.initials
   const clean = props.name.replace(/[\(\[\{][^\)\]\}]*([\)\]\}]|$)/g, (match, end) => end ? "" : match)
@@ -47,42 +52,43 @@ const group7 = computed<boolean>(() => ["beige", "mink", "platinum", "anchor"].i
 </script>
 <template>
   <div class="avatar" :style="{ width: side, height: side }" :class="{ tiny, small, medium, large, bigger, huge, largest }">
-    <div v-if="group0" class="surface neutral" :class="{ square, brand: palette === 'brand', darkred: palette === 'dark-red', cranberry: palette === 'cranberry' }">
+    <div v-if="!showing && group0" class="surface neutral" :class="{ square, brand: palette === 'brand', darkred: palette === 'dark-red', cranberry: palette === 'cranberry' }">
       <text v-if="!!letters">{{ letters }}</text>
       <div v-if="!letters" :style="{ width: iconSide, height: iconSide }"><RPerson/></div>
     </div>
-    <div v-if="group1" class="surface red" :class="{ square, pumpkin: palette === 'pumpkin', peach: palette === 'peach', marigold: palette === 'marigold' }">
+    <div v-if="!showing && group1" class="surface red" :class="{ square, pumpkin: palette === 'pumpkin', peach: palette === 'peach', marigold: palette === 'marigold' }">
       <text v-if="!!letters">{{ letters }}</text>
       <div v-if="!letters" :style="{ width: iconSide, height: iconSide }"><RPerson/></div>
     </div>
-    <div v-if="group2" class="surface gold" :class="{ square, brass: palette === 'brass', brown: palette === 'brown', forest: palette === 'forest' }">
+    <div v-if="!showing && group2" class="surface gold" :class="{ square, brass: palette === 'brass', brown: palette === 'brown', forest: palette === 'forest' }">
       <text v-if="!!letters">{{ letters }}</text>
       <div v-if="!letters" :style="{ width: iconSide, height: iconSide }"><RPerson/></div>
     </div>
-    <div v-if="group3" class="surface seafoam" :class="{ square, darkgreen: palette === 'dark-green', lightteal: palette === 'light-teal', teal: palette === 'teal' }">
+    <div v-if="!showing && group3" class="surface seafoam" :class="{ square, darkgreen: palette === 'dark-green', lightteal: palette === 'light-teal', teal: palette === 'teal' }">
       <text v-if="!!letters">{{ letters }}</text>
       <div v-if="!letters" :style="{ width: iconSide, height: iconSide }"><RPerson/></div>
     </div>
-    <div v-if="group4" class="surface steel" :class="{ square, blue: palette === 'blue', royalblue: palette === 'royal-blue', cornflower: palette === 'cornflower' }">
+    <div v-if="!showing && group4" class="surface steel" :class="{ square, blue: palette === 'blue', royalblue: palette === 'royal-blue', cornflower: palette === 'cornflower' }">
       <text v-if="!!letters">{{ letters }}</text>
       <div v-if="!letters" :style="{ width: iconSide, height: iconSide }"><RPerson/></div>
     </div>
-    <div v-if="group5" class="surface navy" :class="{ square, lavender: palette === 'lavender', purple: palette === 'purple', grape: palette === 'grape' }">
+    <div v-if="!showing && group5" class="surface navy" :class="{ square, lavender: palette === 'lavender', purple: palette === 'purple', grape: palette === 'grape' }">
       <text v-if="!!letters">{{ letters }}</text>
       <div v-if="!letters" :style="{ width: iconSide, height: iconSide }"><RPerson/></div>
     </div>
-    <div v-if="group6" class="surface lilac" :class="{ square, pink: palette === 'pink', magenta: palette === 'magenta', plum: palette === 'plum' }">
+    <div v-if="!showing && group6" class="surface lilac" :class="{ square, pink: palette === 'pink', magenta: palette === 'magenta', plum: palette === 'plum' }">
       <text v-if="!!letters">{{ letters }}</text>
       <div v-if="!letters" :style="{ width: iconSide, height: iconSide }"><RPerson/></div>
     </div>
-    <div v-if="group7" class="surface beige" :class="{ square, mink: palette === 'mink', platinum: palette === 'platinum', anchor: palette === 'anchor' }">
+    <div v-if="!showing && group7" class="surface beige" :class="{ square, mink: palette === 'mink', platinum: palette === 'platinum', anchor: palette === 'anchor' }">
       <text v-if="!!letters">{{ letters }}</text>
       <div v-if="!letters" :style="{ width: iconSide, height: iconSide }"><RPerson/></div>
     </div>
+    <img v-if="!!image" class="photo" :class="{ square, hidden: !showing }" :src="image" :alt="name" @load="loaded" @error="failed"/>
   </div>
 </template>
 <style scoped>
-.avatar { font-size: 14px; line-height: 20px; font-weight: 600; --squareRadius: 4px; }
+.avatar { position: relative; font-size: 14px; line-height: 20px; font-weight: 600; --squareRadius: 4px; }
 .tiny { font-size: 10px; line-height: 14px; --squareRadius: 2px; }
 .small { font-size: 12px; line-height: 16px; }
 .medium { font-size: 16px; line-height: 22px; }
@@ -91,6 +97,8 @@ const group7 = computed<boolean>(() => ["beige", "mink", "platinum", "anchor"].i
 .huge { font-size: 20px; line-height: 28px; --squareRadius: 8px; }
 .largest { font-size: 24px; line-height: 32px; --squareRadius: 8px; }
 .surface { flex: 1 1 auto; align-self: stretch; align-items: center; justify-content: center; border-radius: 10000px; background: var(--avatarFill); color: var(--avatarInk); }
+.photo { position: absolute; top: 0px; left: 0px; width: 100%; height: 100%; object-fit: cover; border-radius: 10000px; }
+.hidden { opacity: 0; }
 .square { border-radius: var(--squareRadius); }
 .neutral { --avatarInk: light-dark(#616161,#adadad); --avatarFill: light-dark(#e6e6e6,#333333); }
 .brand { --avatarInk: light-dark(#ffffff,#ffffff); --avatarFill: light-dark(#0f6cbd,#0f6cbd); }

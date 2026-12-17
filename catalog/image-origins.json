@@ -1,0 +1,39 @@
+{
+  "cliSha256": "2bb1491ace26667e8d555f75048a0c7a0dea6838e443937b7f5c30080e2f8f5b",
+  "cases": {
+    "quickjs": {
+      "colors": [
+        "0078d4",
+        "ffb900",
+        "d13438",
+        "107c10",
+        "d13438",
+        "107c10",
+        "0078d4",
+        "ffb900"
+      ],
+      "sha256": "a5c85954416f5132052fa2e5c92110791039d830b406c1ff5d4fa1dad1e3d3d9"
+    },
+    "v8": {
+      "colors": [
+        "0078d4",
+        "ffb900",
+        "d13438",
+        "107c10",
+        "d13438",
+        "107c10",
+        "0078d4",
+        "ffb900"
+      ],
+      "sha256": "a5c85954416f5132052fa2e5c92110791039d830b406c1ff5d4fa1dad1e3d3d9"
+    }
+  },
+  "sources": {
+    "examples/images/src/Origins.ruvue": "32e158d5ae02598df58b428db0ec96f768e22ad9e12cda6a8c9c2a2e3e954d7e",
+    "examples/images/origins.json": "7ed1757e1196d60290c18768b3c606527bbae2f224c8d84cb63fcbed90c7307e",
+    "examples/images/kit/src/LocalTile.ruvue": "f4a9e79bdd95f8bf28d7ce9046db51516ae2275515738dcaf69532b99a435228",
+    "examples/images/kit/assets/bands.png": "d8c8921c2de583119ac4d5ab3e3cf3dee8930640ffe5fe0ccd2bcbbea21e007a",
+    "examples/images/assets/bands.png": "1fedf2d84c5727c8ae6f8ed9bce3c31e97e52e96d75a41d7917bc5cdcba88fa1",
+    "tools/image_origins.py": "d8e5e5939d3928a7877e903a6da832bf5cd19b1ffa13a65ee66bc587344ebd3d"
+  }
+}

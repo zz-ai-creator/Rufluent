@@ -10053,7 +10053,7 @@
   "sources": {
     "catalog/avatar-react.json": "49cbc151821119d11c28e24ea1bd4d3bee50f7d469cf793cdf4ebdb6e46bf048",
     "tools/avatar_edges.py": "2cbdf437aea011b8f9ba05340e5cd5ee3b7489d46c3ddc123d2b10b75bec61b8",
-    "catalog/avatar-quickjs.json": "6b36b5af220492e6dca035fd881a31687d66205eb4cc4cd058f0f49c7907f3d5",
-    "catalog/avatar-v8.json": "873c4cbed21692f4e09a2c4b3628532b0ab737d858d84a1922a9360c70b85f8c"
+    "catalog/avatar-quickjs.json": "c6f9dc76d8388f74c5fc07d15392d04027dce7a0a50dde300f7a8656609261b8",
+    "catalog/avatar-v8.json": "9a5f566472580fe8fa535f8d54718d057fb3526a62b907c6fc5319d6c119db73"
   }
 }

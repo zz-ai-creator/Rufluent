@@ -1,4 +1,5 @@
 """Measure standalone foundations against the frozen browser matrix."""
+import os
 import json
 from pathlib import Path
 import sys
@@ -8,11 +9,12 @@ from PIL import Image, ImageChops
 import preview
 from evidence import digest
 
+os.environ.setdefault("RUVUE_CACHE_DIR", str(Path("target/ruvue").resolve()))
 cli, renderer = sys.argv[1:3]
 engine = sys.argv[3] if len(sys.argv)>3 else "quickjs"
 root = Path(".local/m10/foundations")
 entry = Path("examples/foundations/App.ruvue")
-files = [Path("crates/rufluent/icons/RPerson.ruvue"),entry,entry.with_name("Content.ruvue"),*sorted(Path("crates/rufluent/components/foundations").glob("*.ruvue")),Path("crates/rufluent/icons/RArrow.ruvue"),
+files = [entry.with_name("Cargo.toml"),Path("crates/rufluent/icons/RPerson.ruvue"),entry,entry.with_name("Content.ruvue"),*sorted(Path("crates/rufluent/components/foundations").glob("*.ruvue")),entry.with_name("index.ts"),
          Path("crates/rufluent/components/RTheme.ruvue"), Path("tools/foundations.py"),Path("tools/preview.py"),
          *[Path("tools/reference")/name for name in ("foundations.cjs","foundations.jsx","stable.cjs","package-lock.json")]]
 ref = json.loads((root/"reference.json").read_text())

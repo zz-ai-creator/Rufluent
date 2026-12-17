@@ -1,0 +1,10 @@
+[
+  {"assertVisible":"Loaded"},
+  {"click":"Change"},
+  {"assertVisible":"Loaded"},
+  {"click":"Fail"},
+  {"assertVisible":"Failed"},
+  {"assertVisible":"AL"},
+  {"click":"Reset"},
+  {"assertVisible":"Loaded"}
+]

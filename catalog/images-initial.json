@@ -1,0 +1,145 @@
+{
+  "cliSha256": "72ed3e60570fcc31a42ee1530ce477695f3cc3979e1df8e7c58ba11e691b1369",
+  "cases": {
+    "quickjs": {
+      "steps": [
+        {
+          "action": "assertVisible",
+          "ok": false,
+          "step": 1
+        }
+      ],
+      "events": [
+        {
+          "args": [],
+          "key": "",
+          "name": "error",
+          "sequence": 1,
+          "site": 2
+        },
+        {
+          "args": [],
+          "key": "",
+          "name": "error",
+          "sequence": 2,
+          "site": 3
+        },
+        {
+          "args": [],
+          "key": "",
+          "name": "error",
+          "sequence": 3,
+          "site": 4
+        },
+        {
+          "args": [],
+          "key": "",
+          "name": "error",
+          "sequence": 4,
+          "site": 5
+        },
+        {
+          "args": [],
+          "key": "",
+          "name": "error",
+          "sequence": 5,
+          "site": 6
+        },
+        {
+          "args": [],
+          "key": "",
+          "name": "error",
+          "sequence": 6,
+          "site": 7
+        },
+        {
+          "args": [],
+          "key": "",
+          "name": "error",
+          "sequence": 7,
+          "site": 8
+        }
+      ],
+      "diagnostics": [
+        {
+          "action": "assertVisible",
+          "code": "RV9401",
+          "message": "Step 1 {\"assertVisible\":\"Loaded\"}: No visible element labelled Loaded",
+          "severity": "error",
+          "step": 1
+        }
+      ],
+      "ok": false
+    },
+    "v8": {
+      "steps": [
+        {
+          "action": "assertVisible",
+          "ok": false,
+          "step": 1
+        }
+      ],
+      "events": [
+        {
+          "args": [],
+          "key": "",
+          "name": "error",
+          "sequence": 1,
+          "site": 2
+        },
+        {
+          "args": [],
+          "key": "",
+          "name": "error",
+          "sequence": 2,
+          "site": 3
+        },
+        {
+          "args": [],
+          "key": "",
+          "name": "error",
+          "sequence": 3,
+          "site": 4
+        },
+        {
+          "args": [],
+          "key": "",
+          "name": "error",
+          "sequence": 4,
+          "site": 5
+        },
+        {
+          "args": [],
+          "key": "",
+          "name": "error",
+          "sequence": 5,
+          "site": 6
+        },
+        {
+          "args": [],
+          "key": "",
+          "name": "error",
+          "sequence": 6,
+          "site": 7
+        },
+        {
+          "args": [],
+          "key": "",
+          "name": "error",
+          "sequence": 7,
+          "site": 8
+        }
+      ],
+      "diagnostics": [
+        {
+          "action": "assertVisible",
+          "code": "RV9401",
+          "message": "Step 1 {\"assertVisible\":\"Loaded\"}: No visible element labelled Loaded",
+          "severity": "error",
+          "step": 1
+        }
+      ],
+      "ok": false
+    }
+  }
+}
