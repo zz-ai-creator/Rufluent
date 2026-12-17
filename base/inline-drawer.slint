@@ -1,0 +1,69 @@
+import { Scoped as S } from "../tokens/scoped.slint";
+
+export enum DrawerSize { small, medium, large, full }
+export component RInlineDrawer inherits Rectangle {
+    in property <int> theme-index: -1;
+    in property <bool> open;
+    in property <bool> rtl;
+    in property <bool> at-end;
+    in property <bool> bottom;
+    in property <length> available-height;
+    in property <bool> separator;
+    in property <bool> reduced-motion;
+    in property <DrawerSize> size;
+    in property <length> available;
+    in property <length> custom-width;
+    in property <color> fill: S.color-neutral-background1(root.theme-index);
+    out property <length> edge: separator ? 1px : S.stroke-width-thin(root.theme-index);
+    out property <bool> right-side: rtl != at-end;
+    private property <length> nominal: size == DrawerSize.small ? 320px : size == DrawerSize.medium ? 592px : size == DrawerSize.large ? 940px : bottom ? available-height : available;
+    private property <duration> speed: size == DrawerSize.small ? S.duration-gentle(root.theme-index) : size == DrawerSize.medium ? S.duration-slow(root.theme-index) : size == DrawerSize.large ? S.duration-slower(root.theme-index) : S.duration-ultra-slow(root.theme-index);
+    in property <duration> sample-time: -1ms;
+    // Fluent replaces both presence animations on every direction change.
+    // Keep one clock for the backdrop and surface, including interrupted exits.
+    private property <bool> direction;
+    private property <duration> stamp;
+    private property <bool> playing;
+    init => { direction = open; }
+    changed open => {
+        direction = open;
+        stamp = animation-tick();
+        playing = !reduced-motion && sample-time < 0ms;
+        if completion.running { completion.restart(); }
+    }
+    changed reduced-motion => { if reduced-motion { playing = false; } }
+    completion := Timer {
+        interval: root.speed;
+        running: root.playing;
+        triggered => { root.playing = false; }
+    }
+    private property <float> elapsed: reduced-motion ? 1 :
+        sample-time >= 0ms ? clamp(sample-time/speed,0,1) :
+        direction != open ? 0 : playing ? clamp((animation-tick() - stamp)/speed,0,1) : 1;
+    out property <float> linear-progress: open ? elapsed : 1 - elapsed;
+    // Invert the x coordinates of the two Fluent Drawer motion curves.
+    pure function refine(u:float) -> float {
+        return clamp(u - (u*(2.4 + u*(-2.46 + 1.06*u)) - elapsed)/(2.4 - 4.92*u + 3.18*u*u),0,1);
+    }
+    private property <float> u: open ? pow(elapsed,1/3) : refine(refine(refine(refine(refine(elapsed)))));
+    out property <float> progress: open ? u*u*(3 - 2*u) : 1 - u*u*(3 - 2*u);
+    width: bottom ? available : min(available,custom-width > 0px ? custom-width : nominal);
+    height: bottom ? min(available-height,nominal) : available-height;
+    y: bottom ? available-height - self.height + nominal * (1 - progress) : 0px;
+    x: bottom ? 0px : (right-side ? available - self.width : 0px) + (1 - progress) * (right-side ? nominal : -nominal);
+    visible: open || progress > 0;
+    opacity: progress;
+    clip: true;
+    background: fill;
+    if separator: Rectangle {
+        x: root.bottom || root.right-side ? 0px : root.width - 1px; y: 0px;
+        width: root.bottom ? root.width : 1px; height: root.bottom ? 1px : root.height; background: S.color-neutral-background3(root.theme-index);
+    }
+    Rectangle {
+        x: !root.bottom && root.right-side ? root.edge : 0px;
+        y: root.bottom && root.separator ? 1px : 0px;
+        width: parent.width - (root.bottom ? 0px : root.edge);
+        height: parent.height - self.y;
+        @children
+    }
+}

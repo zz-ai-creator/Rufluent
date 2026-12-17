@@ -1,0 +1,34 @@
+import { RSwitch } from "../base/switch.slint";
+import { RBadge, RCounterBadge, BadgeSize } from "../base/badge.slint";
+import { Scoped as S } from "../tokens/scoped.slint";
+
+export component BadgeSlots inherits Window {
+    width: 440px; height: 318px;
+    in property <int> scheme;
+    in-out property <bool> reverse;
+    in-out property <bool> after;
+    background: S.color-neutral-background1(scheme);
+    default-font-family: S.face-base(scheme,"Segoe UI");
+    for label[i] in ["Content", "Icon", "Counter"]: Text {
+        x: 24px + 140px*i; y: 16px; text: label; color: S.color-neutral-foreground1(root.scheme);
+    }
+    for sz[i] in [BadgeSize.tiny,BadgeSize.extra-small,BadgeSize.small,BadgeSize.medium,BadgeSize.large,BadgeSize.extra-large]: Rectangle {
+        x: 24px; width: parent.width - 48px; height: 36px; y: 40px + i*36px;
+        for col in 2: badge := RBadge {
+            x: col*140px; theme-index: root.scheme; size: sz; rtl: root.reverse;
+            icon: col == 1 ? @image-url("../icons/fluent/Checkmark20Regular.svg") : @image-url("");
+            icon-after: root.after; content-width: i < 2 ? 4px : 28px; label: "Available";
+            Rectangle { width: badge.content-width; height: i < 2 ? 2px : 4px; border-radius: 2px; background: badge.foreground; }
+        }
+        counter := RCounterBadge {
+            x: 280px; theme-index: root.scheme; size: sz; rtl: root.reverse;
+            tone: danger; label: "Unread"; content-width: i < 2 ? 3px : 20px;
+            for n in 2: Rectangle {
+                x: n * (counter.content-width - self.width); height: i < 2 ? 2px : 6px; width: self.height;
+                border-radius: self.height/2; background: counter.foreground;
+            }
+        }
+    }
+    RSwitch { x: 24px; y: 264px; theme-index: root.scheme; text: "Right to left"; checked <=> root.reverse; }
+    RSwitch { x: 224px; y: 264px; theme-index: root.scheme; text: "Icon after"; checked <=> root.after; }
+}

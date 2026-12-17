@@ -1,0 +1,57 @@
+import { ROverlayDrawer, DrawerModalType } from "../base/drawer.slint";
+import { RFluentButton } from "../base/fluent-buttons.slint";
+import { Scoped as S } from "../tokens/scoped.slint";
+
+export component NestedDrawers inherits Window {
+    width: 760px; height: 440px;
+    background: S.color-neutral-background3(-1);
+    in property <bool> rtl;
+    in property <bool> alert;
+    in property <bool> footer: true;
+    in property <bool> reduced-motion;
+    private property <bool> parent-open;
+    private property <bool> child-open;
+    out property <int> depth: !parent-open ? 0 : child-open ? 2 : 1;
+    out property <string> events;
+    out property <string> active: trigger.focused ? "Open" : details.focused ? "Details" :
+        inspect.focused ? "Inspect" : inner.focus-label != "" ? inner.focus-label : outer.focus-label;
+    title: "Nested drawers";
+    function shut-inner(reason:string) { events += "Inner" + reason; child-open = false; }
+    function shut-outer(reason:string) { events += "Outer" + reason; parent-open = false; }
+    trigger := RFluentButton {
+        x: root.rtl ? parent.width - 112px : 16px; y: 16px; width: 96px; height: 32px; label: "Open";
+        activate => { root.events += "OuterOpen"; root.parent-open = true; }
+    }
+    outer := ROverlayDrawer {
+        width: root.width; height: root.height; open: root.parent-open;
+        rtl: root.rtl; reduced-motion: root.reduced-motion;
+        title: "Outer"; close-label: "Close Outer"; primary: root.footer ? "Save Outer" : "";
+        close => { root.shut-outer("Close"); }
+        dismiss => { root.shut-outer("Dismiss"); }
+        accept-action => { root.shut-outer("Save"); }
+        restore-focus => { trigger.restore-focus(true); }
+        body-has-focusable: true; body-last-focused: details.focused;
+        focus-body-last => { details.restore-focus(true); }
+        details := RFluentButton {
+            x: root.rtl ? outer.body-width - 96px : 0px; y: 0px; width: 96px; height: 32px; label: "Details";
+            activate => { root.events += "InnerOpen"; root.child-open = true; }
+        }
+    }
+    inner := ROverlayDrawer {
+        width: root.width; height: root.height; open: root.child-open && root.parent-open;
+        at-end: true; rtl: root.rtl; reduced-motion: root.reduced-motion;
+        modal-type: root.alert ? DrawerModalType.alert : DrawerModalType.modal;
+        title: "Inner"; close-label: "Close Inner"; primary: root.footer ? "Save Inner" : "";
+        close => { root.shut-inner("Close"); }
+        dismiss => { root.shut-inner("Dismiss"); }
+        accept-action => { root.shut-inner("Save"); }
+        restore-focus => { details.restore-focus(true); }
+        backdrop-closed => { outer.resume-after-backdrop(); }
+        body-has-focusable: true; body-last-focused: inspect.focused;
+        focus-body-last => { inspect.restore-focus(true); }
+        inspect := RFluentButton {
+            x: root.rtl ? inner.body-width - 96px : 0px; y: 0px; width: 96px; height: 32px; label: "Inspect";
+            activate => { root.events += "Inspect"; }
+        }
+    }
+}

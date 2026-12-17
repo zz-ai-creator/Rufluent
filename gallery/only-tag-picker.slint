@@ -1,0 +1,102 @@
+import { RTagPicker, TagEntry, PickerOption, PickerSize } from "../base/tag-picker.slint";
+import { Scoped as S } from "../tokens/scoped.slint";
+import { Fluent as F } from "../tokens/fluent.slint";
+export component PickerDemo inherits Window {
+    width:416px; height:340px; background:S.color-neutral-background1(root.scheme);
+    in property <int> scheme: -1;
+    in property <length> anchor-y: 24px;
+    in property <length> anchor-x: 36px;
+    in property <length> field-width:344px;
+    in-out property <[TagEntry]> initial: [];
+    in property <bool> preview;
+    in property <bool> keyboard-mode;
+    in property <bool> long-list;
+    in property <bool> multilingual;
+    in property <bool> dark;
+    in property <bool> rtl;
+    in property <bool> button;
+    in property <PickerSize> size;
+    init => { F.scheme = dark ? 1 : 0; }
+    changed dark => { F.scheme = dark ? 1 : 0; }
+    // The window title retains the three legacy automation slots.
+    private property <string> first: value-at(0);
+    private property <string> second: value-at(1);
+    private property <string> third: value-at(2);
+    pure function value-at(i:int) -> string {
+        return i < initial.length ? initial[i].value : "";
+    }
+    // This demo has 20 options. Search in blocks without experimental array closures.
+    pure function block(v:string,i:int) -> int {
+        return value-at(i) == v ? i : value-at(i+1) == v ? i+1 :
+            value-at(i+2) == v ? i+2 : value-at(i+3) == v ? i+3 : -1;
+    }
+    pure function position(v:string) -> int {
+        let a = block(v,0);
+        if a >= 0 || initial.length <= 4 { return a; }
+        let b = block(v,4);
+        if b >= 0 || initial.length <= 8 { return b; }
+        let c = block(v,8);
+        if c >= 0 || initial.length <= 12 { return c; }
+        let d = block(v,12);
+        return d >= 0 ? d : block(v,16);
+    }
+    pure function has(v:string) -> bool { return position(v) >= 0; }
+    function update(value:string) {
+        let i = position(value);
+        if i >= 0 { initial.remove(i); }
+        else { initial.push({text:value,value:value}); }
+    }
+    title: (!picker.focused && !picker.open ? "Idle" : "") + "Picker/" + (picker.open ? 1 : 0) + "/" + picker.active + "/" + picker.tag-index + "/" + first + "/" + second + "/" + third + "/" + picker.query +
+        (picker.open ? "/" + round(picker.panel-x/1px) + "/" + round(picker.panel-y/1px) + "/" +
+         round(picker.panel-height/1px) + "/" + round(picker.scroll-top/1px) + "/" + round(picker.scroll-height/1px) : "");
+    picker := RTagPicker {
+        theme-index: root.scheme; default-open: root.preview; keyboard-mode: root.keyboard-mode;
+        viewport-width: root.width; viewport-height: root.height; x:root.anchor-x; y:root.anchor-y; width:root.field-width;
+        placeholder:"Choose projects"; label:"Projects"; rtl:root.rtl; size:root.size; button:root.button;
+        selected: root.initial;
+        options: root.multilingual ? [
+            {text:"Design",value:"Design",group:"Projects",selected:root.has("Design")},
+            {text:"Motion",value:"Motion",group:"Projects",selected:root.has("Motion")},
+            {text:"Studio",value:"Studio",group:"Projects",selected:root.has("Studio")},
+            {text:"Archive",value:"Archive",group:"Projects",selected:root.has("Archive")},
+            {text:"Équipe",value:"Équipe",group:"Projects",selected:root.has("Équipe")},
+            {text:"Écran",value:"Écran",group:"Projects",selected:root.has("Écran")},
+            {text:"設計",value:"設計",group:"Projects",selected:root.has("設計")},
+            {text:"制作",value:"制作",group:"Projects",selected:root.has("制作")},
+            {text:"アニメ",value:"アニメ",group:"Projects",selected:root.has("アニメ")},
+            {text:"자료",value:"자료",group:"Projects",selected:root.has("자료")},
+            {text:"Δοκιμή",value:"Δοκιμή",group:"Projects",selected:root.has("Δοκιμή")},
+            {text:"Проект",value:"Проект",group:"Projects",selected:root.has("Проект")},
+            {text:"مرحبا",value:"مرحبا",group:"Projects",selected:root.has("مرحبا")},
+            {text:"文件",value:"文件",group:"Projects",selected:root.has("文件")}
+        ] : root.long-list ? [
+            {text:"Design",value:"Design",group:"Current",selected:root.has("Design")},
+            {text:"Motion",value:"Motion",secondary:"Animation",media:@image-url("../icons/fluent/Folder20Regular.svg"),group:"Current",selected:root.has("Motion")},
+            {text:"Studio",value:"Studio",disabled:true,group:"Current"},
+            {text:"Archive",value:"Archive",group:"Other",selected:root.has("Archive")},
+            {text:"Item 0",value:"Item 0",group:"Other",selected:root.has("Item 0")},
+            {text:"Item 1",value:"Item 1",group:"Other",selected:root.has("Item 1")},
+            {text:"Item 2",value:"Item 2",group:"Other",selected:root.has("Item 2")},
+            {text:"Item 3",value:"Item 3",group:"Other",selected:root.has("Item 3")},
+            {text:"Item 4",value:"Item 4",group:"Other",selected:root.has("Item 4")},
+            {text:"Item 5",value:"Item 5",group:"Other",selected:root.has("Item 5")},
+            {text:"Item 6",value:"Item 6",group:"Other",selected:root.has("Item 6")},
+            {text:"Item 7",value:"Item 7",group:"Other",selected:root.has("Item 7")},
+            {text:"Item 8",value:"Item 8",group:"Other",selected:root.has("Item 8")},
+            {text:"Item 9",value:"Item 9",group:"Other",selected:root.has("Item 9")},
+            {text:"Item 10",value:"Item 10",group:"Other",selected:root.has("Item 10")},
+            {text:"Item 11",value:"Item 11",group:"Other",selected:root.has("Item 11")},
+            {text:"Item 12",value:"Item 12",group:"Other",selected:root.has("Item 12")},
+            {text:"Item 13",value:"Item 13",group:"Other",selected:root.has("Item 13")},
+            {text:"Item 14",value:"Item 14",group:"Other",selected:root.has("Item 14")},
+            {text:"Item 15",value:"Item 15",group:"Other",selected:root.has("Item 15")}
+        ] : [
+            {text:"Design",value:"Design",group:"Current",selected:root.has("Design")},
+            {text:"Motion",value:"Motion",secondary:"Animation",media:@image-url("../icons/fluent/Folder20Regular.svg"),group:"Current",selected:root.has("Motion")},
+            {text:"Studio",value:"Studio",disabled:true,group:"Current"},
+            {text:"Archive",value:"Archive",group:"Other",selected:root.has("Archive")}
+        ];
+        option-select(v) => { if !root.has(v) { root.update(v); } }
+        dismiss(v) => { root.update(v); }
+    }
+}

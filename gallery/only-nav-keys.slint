@@ -1,0 +1,37 @@
+import { RNav, RNavCategoryProvider, RNavCategoryItemProvider, RNavItem, RNavCategoryItem, RNavSubItemGroup, NavKind } from "../base/nav.slint";
+import { Scoped as S } from "../tokens/scoped.slint";
+export component NavigationScope inherits Window {
+    width: 300px; height: 300px;
+    in property <int> scheme;
+    in property <bool> small;
+    in property <bool> rtl;
+    in property <bool> multiple: true;
+    in property <bool> controlled;
+    out property <string> current: nav.selected-value;
+    out property <string> group: nav.selected-category;
+    out property <string> opened: (tools-open ? "Tools" : "") + (view-open ? "View" : "");
+    out property <string> events;
+    out property <length> row-height: nav.row-height;
+    in property <bool> drawer: true;
+    out property <string> cursor: nav.focus-value;
+    private property <bool> tools-open: nav.is-open("Tools");
+    private property <bool> view-open: nav.is-open("View");
+    out property <string> state: current + "/" + group + "/" + opened + "/" + events;
+    title: "Navigation/" + state;
+    background: S.color-neutral-background1(scheme);
+    nav := RNav {
+        arrow-navigation: root.drawer; tabbable: !root.drawer;
+        x: 20px; y: 20px; width: 260px; height: 260px;
+        theme-index: root.scheme; small: root.small; rtl: root.rtl; multiple: root.multiple;
+        controlled: root.controlled; reduced-motion: true;
+        selected-value: "Home";
+        item-select(v,c) => { root.events += v; }
+        category-toggle(v,o) => { root.events += v; }
+        entries: [
+            {link:{value:"Home",label:"Home"}},
+            {kind:NavKind.category,link:{value:"Tools",label:"Tools",icon:@image-url("../icons/fluent/Edit20Regular.svg")},children:[{label:"Brush",value:"Brush"}]},
+            {kind:NavKind.category,link:{value:"View",label:"View",icon:@image-url("../icons/fluent/Eye20Regular.svg")},children:[{label:"Output",value:"Output"}]},
+            {link:{value:"Help",label:"Help"}}
+        ];
+    }
+}

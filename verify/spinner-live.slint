@@ -1,0 +1,9 @@
+import { RSpinner } from "../base/spinner.slint";
+export component Timing inherits Window {
+    width: 320px; height: 100px;
+    private property <duration> start;
+    init => { start = animation-tick(); }
+    title: "Spinner/" + round((animation-tick() - start)/1ms) + "/" + (a.shown ? round(a.cycle-position*10000) : 20000) + "/" + round(b.cycle-position*10000);
+    a := RSpinner { x: 0px; y: 0px; width: 160px; height: 100px; label: "Loading"; delay: 400ms; }
+    b := RSpinner { x: 160px; y: 0px; width: 160px; height: 100px; reduced-motion: true; }
+}

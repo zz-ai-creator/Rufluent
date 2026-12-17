@@ -1,0 +1,368 @@
+import { FluentFonts } from "typography.slint";
+import { Scoped as S } from "../tokens/scoped.slint";
+
+export struct TabItem { value:string, label:string, accessible-name:string, icon:image, selected-icon:image, disabled:bool }
+export enum TabAppearance { transparent, subtle, subtle-circular, filled-circular }
+
+export component RTab inherits Rectangle {
+    in property <string> lang: FluentFonts.language;
+    in property <string> font-context;
+    in property <string> font-family: font-context != "" ? font-context : S.face-base(root.theme-index, FluentFonts.text-face(root.lang, root.item.label));
+    in property <int> theme-index: -1;
+    in property <int> group-index:-1;
+    in property <TabItem> item;
+    in property <TabAppearance> appearance;
+    in property <int> scale: 1;
+    in property <bool> vertical;
+    in property <bool> rtl;
+    in property <bool> selected;
+    in property <bool> disabled;
+    in property <bool> keyboard;
+    in property <bool> reserve: true;
+    callback activate();
+    in property <bool> sliding;
+    in property <length> indicator-pos;
+    in property <length> indicator-length;
+    callback position(string,length,length);
+    in property <length> layout-offset;
+    private property <length> start-pos: layout-offset + (vertical ? self.y : self.x);
+    private property <length> extent: vertical ? self.height : self.width;
+    function sync() { if selected && !pill { position(item.value,start-pos,extent); } }
+    init => { sync(); }
+    changed selected => { sync(); }
+    changed start-pos => { sync(); }
+    changed extent => { sync(); }
+    private property <bool> off: disabled || item.disabled;
+    private property <bool> over: hit.has-hover && !off;
+    private property <bool> down: hit.pressed && over;
+    private property <bool> filled: appearance == TabAppearance.filled-circular;
+    private property <bool> pill: filled || appearance == TabAppearance.subtle-circular;
+    private property <length> pad: (scale == 0 ? 6px : 10px) + (pill ? 1px : 0px);
+    private property <length> glyph: item.icon.width == 0 ? 0px : scale == 2 ? 24px : 20px;
+    private property <length> gap: glyph == 0px || item.label == "" ? 0px : scale == 0 ? 2px : 6px;
+    private property <length> fs: scale == 2 ? S.font-size-base400(root.theme-index) : S.font-size-base300(root.theme-index);
+    private property <length> tw: max(0px,(measure.preferred-width - 0.5phx) / 32);
+    private property <length> content: glyph + gap + (item.label == "" ? 0px : tw + 4px);
+    width: content + 2 * pad;
+    height: vertical || pill ? (scale == 0 ? 24px : scale == 1 ? 32px : glyph > 0px ? 40px : 38px) :
+        scale == 0 ? 32px : scale == 1 ? 44px : glyph > 0px ? 56px : 54px;
+    accessible-role: tab;
+    accessible-label: item.accessible-name == "" ? item.label : item.accessible-name;
+    accessible-enabled: !off;
+    accessible-item-index: group-index;
+    accessible-item-selectable: !off;
+    accessible-item-selected: !off && selected;
+    accessible-action-default => { if !off { activate(); } }
+    private property <color> accent: down ? S.color-compound-brand-stroke-pressed(root.theme-index) : over ? S.color-compound-brand-stroke-hover(root.theme-index) : S.color-compound-brand-stroke(root.theme-index);
+    private property <color> ink: off ? S.color-neutral-foreground-disabled(root.theme-index) :
+        selected && filled ? S.color-neutral-foreground-on-brand(root.theme-index) :
+        selected && pill ? (down ? S.color-brand-foreground2-pressed(root.theme-index) : over ? S.color-brand-foreground2-hover(root.theme-index) : S.color-brand-foreground2(root.theme-index)) :
+        selected ? S.color-neutral-foreground1(root.theme-index) : down ? S.color-neutral-foreground2-pressed(root.theme-index) : over ? S.color-neutral-foreground2-hover(root.theme-index) : S.color-neutral-foreground2(root.theme-index);
+    border-radius: pill ? self.height / 2 : S.border-radius-medium(root.theme-index);
+    private property <color> fill: off ? (filled || (pill && selected) ? S.color-neutral-background-disabled(root.theme-index) : transparent) :
+        filled && selected ? (down ? S.color-brand-background-pressed(root.theme-index) : over ? S.color-brand-background-hover(root.theme-index) : S.color-brand-background(root.theme-index)) :
+        filled ? (down ? S.color-neutral-background3-pressed(root.theme-index) : over ? S.color-neutral-background3-hover(root.theme-index) : S.color-neutral-background3(root.theme-index)) :
+        pill && selected ? (down ? S.color-brand-background2-pressed(root.theme-index) : over ? S.color-brand-background2-hover(root.theme-index) : S.color-brand-background2(root.theme-index)) :
+        appearance == TabAppearance.transparent ? transparent : down ? S.color-subtle-background-pressed(root.theme-index) : over ? S.color-subtle-background-hover(root.theme-index) : transparent;
+    private property <color> stroke-color: off ? (selected ? S.color-neutral-stroke-disabled(root.theme-index) : transparent) : selected ? accent :
+        down ? S.color-neutral-stroke1-pressed(root.theme-index) : over ? S.color-neutral-stroke1-hover(root.theme-index) : transparent;
+    // Snap both edges independently, retaining fractional layout for adjacent tabs.
+    surface := Rectangle {
+        private property <length> origin: root.absolute-position.x;
+        x: round(origin / 1phx) * 1phx - origin;
+        width: (round((origin + root.width) / 1phx) - round(origin / 1phx)) * 1phx;
+        height: root.height;
+        private property <bool> outline: root.pill && !root.filled && root.selected;
+        background: outline ? root.stroke-color : root.fill; border-radius: root.border-radius;
+        border-width: root.pill && !root.filled && !outline ? 1px : 0px;
+        border-color: root.stroke-color;
+        if outline: Rectangle {
+            width: parent.width - 2px; height: parent.height - 2px;
+            border-radius: root.border-radius - 1px; background: root.fill;
+        }
+    }
+    measure := Text {
+        visible: false; text: root.item.label; font-family:root.font-family;
+        font-weight: root.reserve || root.selected ? S.font-weight-semibold(root.theme-index) : S.font-weight-regular(root.theme-index); font-size: root.fs * 32;
+    }
+    if glyph > 0px: Image {
+        x: (root.rtl ? parent.width - root.pad - root.glyph : root.pad) + (root.glyph - self.width) / 2;
+        width: min(root.glyph, self.source.width * 1px); height: self.width; image-fit: contain;
+        source: root.selected && root.item.selected-icon.width > 0 ? root.item.selected-icon : root.item.icon;
+        colorize: root.selected && !root.pill && !root.off ? root.accent : root.ink;
+    }
+    Text {
+        x: !root.vertical && root.glyph == 0px ? surface.x + (surface.width - root.tw) / 2 :
+            root.rtl ? parent.width - root.pad - root.content + 2px : root.pad + root.glyph + root.gap + 2px;
+        y: -1px; height: parent.height; width: root.tw; text: root.item.label;
+        font-family:root.font-family; font-size: root.fs; font-weight: root.selected ? S.font-weight-semibold(root.theme-index) : S.font-weight-regular(root.theme-index);
+        vertical-alignment: center; horizontal-alignment: center; color: root.ink;
+    }
+    if !pill && (selected || over): Rectangle {
+        private property <length> inset: root.vertical ? (root.scale == 0 ? 4px : root.scale == 1 ? 8px : 10px) : root.scale == 0 ? 6px : 12px;
+        private property <length> stroke: root.scale == 0 && !root.vertical ? 2px : 3px;
+        private property <bool> moving: root.selected && root.sliding && !root.off;
+        // Griffel mirrors the CSS transform origin in horizontal RTL.
+        // The track scales about its right inset, not the left tab edge.
+        private property <length> anchor-shift: root.rtl && !root.vertical ? max(0px,root.extent - 2*inset) - span : 0px;
+        private property <length> offset: moving ? root.indicator-pos - root.start-pos + anchor-shift : 0px;
+        private property <length> span: max(0px,root.extent - inset * 2) * (moving ? root.indicator-length / max(1px,root.extent) : 1);
+        // Quantize moving edges to avoid leaving antialiased pixels behind
+        // when Skia repaints only the damaged region.
+        private property <length> start: moving ? round((inset + offset)/1phx)*1phx : inset;
+        private property <length> extent-px: moving ? round((inset + offset + span)/1phx)*1phx - start : span;
+        width: root.vertical ? stroke : extent-px;
+        height: root.vertical ? extent-px : stroke;
+        x: root.vertical ? (root.rtl ? parent.width - stroke : 0px) : start;
+        y: root.vertical ? start : parent.height - stroke;
+        cache-rendering-hint: moving;
+        border-radius: stroke / 2;
+        background: root.off ? S.color-neutral-foreground-disabled(root.theme-index) : root.selected ? root.accent : root.down ? S.color-neutral-stroke1-pressed(root.theme-index) : S.color-neutral-stroke1-hover(root.theme-index);
+    }
+    if keyboard: Rectangle {
+        x: -2px; y: -2px; width: parent.width + 4px; height: parent.height + 4px;
+        border-radius: root.border-radius + 2px; border-width: 2px; border-color: S.color-stroke-focus2(root.theme-index);
+    }
+    hit := TouchArea { enabled: !root.off; mouse-cursor: pointer; clicked => { root.activate(); } }
+}
+
+export component RTabListProvider inherits FocusScope {
+    in property <int> theme-index: -1;
+    in property <[TabItem]> items;
+    in property <TabAppearance> appearance;
+    in property <bool> rtl;
+    in property <bool> vertical;
+    in property <bool> controlled;
+    in property <bool> select-on-focus;
+    in property <bool> reserve: true;
+    in property <int> scale: 1;
+    in-out property <string> selected-value;
+    out property <int> current;
+    callback tab-select(string);
+    in property <bool> reduced-motion;
+    out property <string> tracked;
+    private property <bool> slide;
+    private property <length> target;
+    private property <length> size-target;
+    out property <length> indicator-position;
+    out property <length> indicator-size;
+    animate indicator-position, indicator-size {
+        duration: slide && !reduced-motion ? S.duration-slow(root.theme-index) : 0ms;
+        easing: S.curve-decelerate-max(root.theme-index);
+    }
+    public function track(id:string,pos:length,len:length) {
+        if len > 0px && (tracked != id || target != pos || size-target != len) {
+            // React starts a new transform at the previous selected tab's box,
+            // even when its incoming transition has not finished yet.
+            slide = false;
+            indicator-position = target; indicator-size = size-target;
+            slide = tracked != "" && tracked != id;
+            tracked = id; target = pos; size-target = len;
+            indicator-position = pos; indicator-size = len;
+        }
+    }
+    out property <bool> keyboard;
+    out property <bool> pill: appearance == TabAppearance.subtle-circular || appearance == TabAppearance.filled-circular;
+    out property <length> gap: pill ? (scale == 0 ? 6px : 8px) : 0px;
+    out property <length> row-height: scale == 0 ? 24px : scale == 1 ? 32px : 40px;
+    out property <length> strip-height:pill ? row-height : scale == 0 ? 32px : scale == 1 ? 44px : 56px;
+    in property <string> aria-label;
+    accessible-role: tab-list;
+    accessible-label: aria-label;
+    accessible-item-count: items.length;
+    accessible-delegate-focus: self.has-focus ? current : -1;
+    function choose() {
+        if self.enabled && current >= 0 && current < items.length && !items[current].disabled {
+            if !controlled { selected-value = items[current].value; }
+            tab-select(items[current].value);
+        }
+    }
+    private property <string> cursor-value;
+    private property <bool> space-held;
+    private property <bool> restoring;
+    // Navigation and activation must keep their original order while a
+    // long model is being scanned. A count of activations loses the target.
+    private property <[string]> pending-keys: [];
+    private property <int> next-key;
+    function clear-keys() {
+        pending-keys = [];
+        next-key = 0;
+    }
+    Timer {
+        running: root.next-key < root.pending-keys.length && root.remaining == 0 && root.has-focus;
+        interval: 1ms;
+        triggered => {
+            if root.stale-cursor { root.reconcile(); return; }
+            let key = root.pending-keys[root.next-key];
+            root.next-key += 1;
+            if root.next-key == root.pending-keys.length { root.clear-keys(); }
+            root.apply-key(key);
+        }
+    }
+    private property <bool> removed;
+    function remember(i:int) {
+        if i >= 0 && i < items.length && cursor-value != items[i].value { space-held = false; }
+        current = i;
+        if i >= 0 && i < items.length { cursor-value = items[i].value; }
+    }
+    private property <int> remaining;
+    private property <int> delta;
+    private property <int> candidate;
+    private property <bool> entering;
+    private property <int> fallback;
+    function scan() {
+        if remaining > 0 && items.length == 0 {
+            remaining = 0; current = -1; removed = true; self.clear-focus(); return;
+        }
+        if remaining > 0 {
+            candidate = mod(candidate + delta + items.length,items.length);
+            remaining -= 1;
+            if restoring {
+                if items[candidate].value == cursor-value && !items[candidate].disabled {
+                    remember(candidate);
+                    restoring = false; remaining = 0;
+                } else if remaining == 0 {
+                    restoring = false; removed = true;
+                    current = -1; self.clear-focus();
+                }
+                return;
+            }
+            if entering {
+                if !items[candidate].disabled {
+                    if fallback < 0 { fallback = candidate; }
+                    if removed || items[candidate].value == selected-value { fallback = candidate; remaining = 0; }
+                }
+                if remaining == 0 {
+                    remember(fallback); entering = false; removed = false;
+                    if select-on-focus { choose(); }
+                }
+                return;
+            }
+            if !items[candidate].disabled {
+                remaining = 0;
+                if current != candidate { remember(candidate); if select-on-focus { choose(); } }
+            }
+        }
+    }
+    function advance() { scan(); scan(); scan(); scan(); scan(); scan(); scan(); scan(); }
+    Timer { running: root.remaining > 0; interval: 1ms; triggered => { root.advance(); } }
+    function seek(i:int,d:int) { entering = false; candidate = i; delta = d; remaining = items.length; advance(); }
+    focus-gained(reason) => {
+        if reason == FocusReason.tab-navigation {
+            keyboard = true;
+            fallback = -1; entering = true; candidate = -1; delta = 1; remaining = items.length; advance();
+        }
+    }
+    // A model row notification does not replace the array property. Track the
+    // focused record itself so inserts, removals and same-length edits reconcile.
+    private property <bool> stale-cursor: self.has-focus && !entering && !restoring && current >= 0 &&
+        (current >= items.length || items[current].disabled || items[current].value != cursor-value);
+    changed stale-cursor => { if stale-cursor { reconcile(); } }
+    changed items => { reconcile(); }
+    function reconcile() {
+        remaining = 0;
+        restoring = false;
+        if self.has-focus {
+            if items.length == 0 {
+                current = -1; removed = true; self.clear-focus();
+            } else if entering {
+                fallback = -1; candidate = -1; delta = 1; remaining = items.length; advance();
+            } else {
+                // Reconcile by the tab value without firing a new selection event.
+                restoring = true; candidate = -1; delta = 1; remaining = items.length;
+                current = -1; advance();
+            }
+        }
+    }
+    focus-lost => { space-held = false; clear-keys(); remaining = 0; restoring = false; entering = false; }
+    public function click(i:int) {
+        if !self.enabled || i<0 || i>=items.length || items[i].disabled { return; }
+        clear-keys(); remaining = 0; restoring = false; entering = false; removed = false;
+        if select-on-focus && (!self.has-focus || current != i) { remember(i); choose(); }
+        remember(i); keyboard = false; self.focus(); choose();
+    }
+    pure function direction(k:string) -> int {
+        if k == (vertical ? Key.UpArrow : rtl ? Key.RightArrow : Key.LeftArrow) { return -1; }
+        if k == (vertical ? Key.DownArrow : rtl ? Key.LeftArrow : Key.RightArrow) { return 1; }
+        return 0;
+    }
+    function apply-key(k:string) {
+        if k == Key.Home { seek(-1,1); }
+        else if k == Key.End { seek(0,-1); }
+        else if k == Key.Return { choose(); }
+        else if k == Key.Space { space-held = true; }
+        else if k == "release-space" {
+            if space-held { space-held = false; choose(); }
+        }
+        else if direction(k) != 0 { seek(current,direction(k)); }
+    }
+    key-pressed(e) => {
+        if stale-cursor { reconcile(); }
+        if !self.has-focus { return reject; }
+        let k = e.text;
+        if k != Key.Home && k != Key.End && k != Key.Space && k != Key.Return && direction(k) == 0 {
+            return reject;
+        }
+        keyboard = true;
+        if remaining > 0 || next-key < pending-keys.length { pending-keys.push(k); }
+        else { apply-key(k); }
+        return accept;
+    }
+    // Preserve key ordering when a long model is still resolving the focused value.
+    key-released(e) => {
+        if e.text != Key.Space || !self.has-focus { return reject; }
+        if stale-cursor { reconcile(); }
+        if !self.has-focus { return reject; }
+        if remaining > 0 || next-key < pending-keys.length { pending-keys.push("release-space"); }
+        else { apply-key("release-space"); }
+        return accept;
+    }
+    // Repaint the strip as one layer while the moving indicator crosses focus edges.
+    // Drop the layer at rest so static lists retain no offscreen texture.
+    Rectangle {
+        cache-rendering-hint:root.slide && !root.reduced-motion &&
+            (root.indicator-position != root.target || root.indicator-size != root.size-target);
+        @children
+    }
+}
+
+export component RTabList inherits RTabListProvider {
+    in property <string> lang: FluentFonts.language;
+    in property <string> font-context;
+    height:self.vertical ? max(0px,stack.preferred-height) : self.strip-height;
+    HorizontalLayout {
+        alignment: start; spacing: root.gap;
+        // Keep accessible children in model order. Mirror each allocated slot's
+        // position for RTL, without flipping text, icons or the indicator.
+        for i in (root.vertical ? 0 : root.items.length): slot := Rectangle {
+            width: tab.width; height: root.height;
+            tab := RTab { lang: root.lang; font-context: root.font-context;
+                theme-index: root.theme-index;
+                x: root.rtl ? root.width - 2 * slot.x - self.width : 0px;
+                y: 0px; layout-offset: slot.x;
+                group-index: i; height: root.height; item: root.items[i]; scale: root.scale; appearance: root.appearance;
+                rtl: root.rtl; disabled: !root.enabled; reserve: root.reserve;
+                selected: root.selected-value == self.item.value;
+                sliding: root.tracked == self.item.value;
+                indicator-pos: root.indicator-position; indicator-length: root.indicator-size;
+                position(id,pos,len) => { root.track(id,pos,len); }
+                keyboard: root.keyboard && root.has-focus && root.current == i;
+                activate => { root.click(i); }
+            }
+        }
+    }
+    stack := VerticalLayout {
+        alignment: start; spacing: root.gap;
+        for i in (root.vertical ? root.items.length : 0): RTab { lang: root.lang; font-context: root.font-context;
+            theme-index: root.theme-index;
+            group-index: i; item: root.items[i]; scale: root.scale; appearance: root.appearance;
+            rtl: root.rtl; disabled: !root.enabled; reserve: root.reserve; vertical: true; width: root.width;
+            selected: root.selected-value == self.item.value;
+            sliding: root.tracked == self.item.value;
+            indicator-pos: root.indicator-position; indicator-length: root.indicator-size;
+            position(id,pos,len) => { root.track(id,pos,len); }
+            keyboard: root.keyboard && root.has-focus && root.current == i;
+            activate => { root.click(i); }
+        }
+    }
+}

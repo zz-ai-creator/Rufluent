@@ -1,0 +1,121 @@
+export struct Announcement {
+    message:string, alert:bool, polite:bool, priority:int, explicit-priority:bool, batch-id:string
+}
+
+export component RAnnounceProvider inherits Rectangle {
+    callback notify(Announcement);
+    public function announce(item:Announcement) { notify(item); }
+    public function say(message:string) { announce({message:message}); }
+    public function alert(message:string) { announce({message:message,alert:true}); }
+}
+
+struct Entry { item:Announcement, order:int }
+export component RAriaLiveAnnouncer inherits RAnnounceProvider {
+    in property <bool> batch-mode;
+    callback delivered(string,bool);
+    out property <string> message;
+    out property <bool> urgent;
+    out property <int> sequence;
+    private property <[Entry]> incoming: [];
+    private property <[Entry]> heap: [];
+    private property <int> read;
+    private property <int> cursor;
+    private property <int> phase;
+    private property <string> combined;
+    private property <bool> holding;
+    private property <bool> processing;
+    private property <[Announcement]> native-queue: [];
+    private property <int> next;
+    private property <bool> busy;
+    pure function high(item:Announcement) -> bool {
+        return item.explicit-priority || item.priority != 0 ? item.priority > 1 : !item.polite && item.alert;
+    }
+    function publish(text:string,important:bool) {
+        message = text; urgent = important; sequence += 1;
+    }
+    // Alternate live nodes so consecutive identical messages produce distinct updates.
+    for slot in 2: Rectangle {
+        x: 0px; y: 0px; width: 1px; height: 1px;
+        accessible-role: text;
+        accessible-live-region: mod(root.sequence,2) != slot ? off : root.urgent ? assertive : polite;
+        accessible-label: mod(root.sequence,2) == slot ? root.message : "";
+    }
+    notify(item) => {
+        if batch-mode {
+            incoming.push({item:item,order:incoming.length});
+            if !holding { processing = true; }
+        } else {
+            if !busy { busy = true; publish(item.message,high(item)); }
+            else { native-queue.push(item); }
+            delivered(item.message,high(item));
+        }
+    }
+    Timer {
+        running: root.busy; interval: 50ms;
+        triggered => {
+            if root.next < root.native-queue.length {
+                let item = root.native-queue[root.next];
+                root.next += 1; root.publish(item.message,root.high(item));
+            } else {
+                root.native-queue = []; root.next = 0; root.busy = false;
+            }
+        }
+    }
+    pure function precedes(a:int,b:int) -> bool {
+        let x = heap[a]; let y = heap[b];
+        return x.item.priority == y.item.priority ? x.order < y.order : x.item.priority > y.item.priority;
+    }
+    function swap(a:int,b:int) {
+        let t = heap[a]; heap[a] = heap[b]; heap[b] = t;
+    }
+    // Match Fluent's heap array traversal, including replace-by-batchId.
+    function step() {
+        if !processing { return; }
+        if phase == 0 {
+            if read >= incoming.length { phase = 4; cursor = 0; return; }
+            let id = incoming[read].item.batch-id;
+            if id == "" || cursor >= heap.length { phase = 2; return; }
+            if heap[cursor].item.batch-id != id { cursor += 1; return; }
+            heap[cursor] = heap[heap.length - 1];
+            heap.remove(heap.length - 1); phase = 1; return;
+        }
+        if phase == 1 {
+            let l = cursor*2 + 1;
+            if l >= heap.length { phase = 2; return; }
+            let best = l+1 < heap.length && precedes(l+1,l) ? l+1 : l;
+            if !precedes(best,cursor) { phase = 2; return; }
+            swap(cursor,best); cursor = best; return;
+        }
+        if phase == 2 {
+            cursor = heap.length; heap.push(incoming[read]); read += 1; phase = 3; return;
+        }
+        if phase == 3 {
+            let up = floor((cursor - 1)/2);
+            if cursor > 0 && precedes(cursor,up) { swap(cursor,up); cursor = up; return; }
+            cursor = 0; phase = 0; return;
+        }
+        if read < incoming.length { phase = 0; cursor = 0; combined = ""; return; }
+        if cursor < heap.length {
+            let text = heap[cursor].item.message;
+            if text != "" { combined += text + ". "; }
+            cursor += 1; return;
+        }
+        let result = combined;
+        processing = false; holding = true;
+        heap = []; incoming = []; read = 0; cursor = 0; phase = 0; combined = "";
+        publish(result,true); delivered(result,true);
+    }
+    function block() { step(); step(); step(); step(); step(); step(); step(); step(); }
+    Timer {
+        running: root.processing; interval: 1ms;
+        triggered => { root.block(); root.block(); root.block(); root.block(); }
+    }
+    Timer {
+        running: root.holding; interval: 500ms;
+        triggered => {
+            root.holding = false;
+            if root.incoming.length > 0 { root.processing = true; }
+            else { root.message = ""; }
+        }
+    }
+}

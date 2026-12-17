@@ -1,0 +1,28 @@
+import { Scoped as S } from "../tokens/scoped.slint";
+import { RSkeletonContextProvider, RSkeleton, RSkeletonItem, SkeletonShape, SkeletonMotion } from "../base/skeleton.slint";
+export component Bones inherits Window {
+    width: 1232px; height: 720px; background: S.color-neutral-background1(root.scheme);
+    in property <bool> rtl;
+    in property <bool> dark;
+    in property <bool> reduced;
+    in property <bool> pulse;
+    in property <bool> translucent;
+    in property <float> phase: -1;
+    in property <int> scheme: dark ? 1 : 0;
+    provider := RSkeletonContextProvider {
+        theme-index: root.scheme;
+        animation: root.pulse ? SkeletonMotion.pulse : SkeletonMotion.wave;
+        rtl: root.rtl; translucent: root.translucent;
+        for px[i] in [8,12,14,16,20,22,24,28,32,36,40,48,52,56,64,72,92,96,120,128]: RSkeleton {
+            x: [8px,232px,488px,800px][floor(i/5)]; y: mod(i,5)*144px + 72px - self.height/2;
+            width: 160px + px*2px; height: px*1px; label: "Loading";
+            size: px;
+            for variant[j] in [SkeletonShape.rectangle,SkeletonShape.square,SkeletonShape.circle]: RSkeletonItem {
+                x: [0px,152px,160px + px*1px][j]; y: 0px;
+                width: j == 0 ? 144px : px*1px;
+                shape: variant;
+                reduced-motion: root.reduced; phase: root.phase;
+            }
+        }
+    }
+}

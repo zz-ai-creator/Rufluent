@@ -1,0 +1,21 @@
+import { RSkeletonContextProvider, RSkeleton, RSkeletonItem, SkeletonShape, SkeletonMotion } from "../base/skeleton.slint";
+import { Tokens as T } from "../tokens/theme.slint";
+export component Timing inherits Window {
+    width: 320px; height: 112px;
+    private property <duration> start;
+    private property <duration> elapsed: animation-tick() - start;
+    init => { start = animation-tick(); }
+    Timer { interval: 6500ms; running: !T.reduced-motion; triggered => { T.reduced-motion = true; } }
+    title: "Skeleton/" + round(elapsed/1ms) + "/" + round(a.position*10000) + "/" + round(b.position*10000) + "/" +
+        (a.size == 32 && b.size == 16 && a.translucent && !b.translucent && a.shape == SkeletonShape.circle &&
+         b.shape == SkeletonShape.rectangle && a.animation == SkeletonMotion.wave && b.animation == SkeletonMotion.pulse &&
+         a.rtl && b.rtl && a.theme-index == 6 && b.theme-index == 7 ? "ok" : "fail");
+    provider := RSkeletonContextProvider {
+        theme-index: 6; rtl: true; translucent: true; size: 24; animation: pulse;
+        group := RSkeleton {
+            context: provider.settings; label: "Loading"; shape: circle; size: 32; animation: wave;
+            a := RSkeletonItem { context: group.settings; x: 12px; y: 12px; width: 32px; }
+            b := RSkeletonItem { theme-index: 7; context: group.settings; x: 60px; y: 20px; width: 240px; size: 16; animation: pulse; translucent: false; shape: rectangle; }
+        }
+    }
+}

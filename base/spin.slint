@@ -1,0 +1,321 @@
+import { FluentFonts } from "typography.slint";
+import { Tokens as T } from "../tokens/theme.slint";
+import { Scoped as S } from "../tokens/scoped.slint";
+import { RTextFieldCore, RTextEditing } from "inputs.slint";
+import { RFieldFrame } from "frame.slint";
+
+export enum SpinAppearance { outline, underline, filled-darker, filled-lighter }
+
+export component RSpinButton inherits Rectangle {
+    in property <string> lang: FluentFonts.language;
+    in property <string> font-context;
+    in property <string> font-family: font-context != "" ? font-context : S.face-base(theme-index, FluentFonts.text-face(lang, text == "" ? placeholder : text));
+    in property <int> theme-index: -1;
+    in property <float> minimum: -1000000000000000000000000000000;
+    in property <float> maximum: 1000000000000000000000000000000;
+    in property <float> step: 1;
+    in property <float> step-page: 1;
+    in property <int> precision: -1000; // Omitted precision derives from step. Negative digits round to tens, hundreds, etc.
+    in property <string> label;
+    in property <string> description;
+    in property <string> field-description;
+    out property <string> effective-description: field-description +
+        (field-description != "" && description != "" ? " " : "") + description;
+    in property <string> placeholder;
+    in property <string> increment-label: "Increment value";
+    in property <string> decrement-label: "Decrement value";
+    in property <bool> enabled: true;
+    in property <bool> read-only;
+    in property <bool> invalid;
+    in property <bool> controlled;
+    in property <string> display-value;
+    in property <bool> has-display-value: display-value != "";
+    in property <string> name;
+    in property <bool> required;
+    in property <float> default-value;
+    in property <bool> default-empty;
+    in property <int> min-length: -1;
+    in property <int> max-length: -1;
+    in property <string> pattern;
+    in property <bool> pattern-enabled: pattern != "";
+    out property <bool> pattern-mismatch: pattern-enabled && form-value != "" &&
+        (pattern == "" || RTextEditing.pattern-mismatch(pattern,form-value));
+    in-out property <string> custom-validity;
+    out property <bool> will-validate: field.will-validate;
+    out property <bool> valid: field.valid;
+    out property <bool> too-short: field.too-short;
+    out property <bool> custom-error: field.custom-error;
+    out property <string> validation-message: field.validation-message;
+    callback validation-failed();
+    callback submit-requested();
+    public function check-validity() -> bool { return field.check-validity(); }
+    public function reset-form() { field.reset-form(); }
+    out property <bool> value-missing: field.value-missing;
+    out property <bool> submits-value: field.submits-value;
+    out property <string> form-value: field.value;
+    public function select-all() { field.select-all(); }
+    in property <bool> small: T.control-height == 24px;
+    in property <bool> rtl;
+    in property <SpinAppearance> appearance;
+    in-out property <float> value: default-value;
+    in-out property <bool> empty: default-empty;
+    private property <bool> pending-empty: empty;
+    private property <bool> first-empty;
+    private property <bool> bounded-below: minimum > -1000000000000000000000000000000;
+    private property <float> origin: empty ? (bounded-below ? minimum : 0) : value;
+    out property <bool> focused: field.focused;
+    out property <string> text: field.value;
+    callback input(string);
+    callback input-changed(string);
+    callback value-requested(float);
+    callback display-requested(string);
+    private property <bool> active: enabled && !read-only && maximum >= minimum && step > 0;
+    private property <int> direction;
+    private property <int> key-direction;
+    private property <float> repeat-ms: 300;
+    private property <float> before;
+    private property <float> pending: value;
+    private property <bool> editing;
+    // React snapshots String(currentValue) on the first edit, before formatting.
+    private property <string> edit-origin;
+    private property <bool> line: appearance == SpinAppearance.underline;
+    private property <bool> darker: appearance == SpinAppearance.filled-darker;
+    private property <bool> filled: darker || appearance == SpinAppearance.filled-lighter;
+    private property <bool> error: invalid && !focused;
+    private property <length> pad: small ? 8px : 10px;
+    private property <float> factor: precision != -1000 ? pow(10,clamp(precision,-6,6)) :
+        step == round(step) ? 1 :
+        step == round(step*10)/10 ? 10 :
+        step == round(step*100)/100 ? 100 :
+        step == round(step*1000)/1000 ? 1000 :
+        step == round(step*10000)/10000 ? 10000 :
+        step == round(step*100000)/100000 ? 100000 : 1000000;
+    pure function rounded(v:float) -> float {
+        if factor < 1 {
+            let unit = round(1/factor);
+            return floor(v/unit + 0.5)*unit;
+        }
+        return floor(v*factor + 0.5)/factor;
+    }
+    pure function formatted() -> string { return empty ? display-value : controlled && has-display-value ? display-value : "" + rounded(value); }
+    height: small ? 24px : 32px;
+    forward-focus: field;
+    accessible-role: spinbox;
+    accessible-label: label;
+    accessible-description: effective-description;
+    accessible-enabled: enabled;
+    accessible-read-only: read-only;
+    accessible-value: editing ? text : empty ? "" : "" + rounded(controlled ? value : pending);
+    accessible-value-minimum: minimum;
+    accessible-value-maximum: maximum;
+    accessible-value-step: step;
+    function accessible-step(v:float) {
+        if active && direction == 0 {
+            pending = value; pending-empty = empty;
+            propose(v); finish(pending);
+        }
+    }
+    accessible-action-set-value(s) => { if s.is-float() { accessible-step(s.to-float()); } }
+    accessible-action-increment => { accessible-step(origin + step); }
+    accessible-action-decrement => { accessible-step(origin - step); }
+    // Slint 1.19 exposes starts-with but no substring operation. Scan only
+    // while editing, retaining the last complete decimal before the unit.
+    private property <string> raw;
+    private property <string> prefix;
+    private property <string> numeric;
+    private property <string> parsed;
+    private property <bool> done;
+    function consume() {
+        if done { return; }
+        let c = raw.starts-with(prefix + "0") ? "0" :
+            raw.starts-with(prefix + "1") ? "1" : raw.starts-with(prefix + "2") ? "2" :
+            raw.starts-with(prefix + "3") ? "3" : raw.starts-with(prefix + "4") ? "4" :
+            raw.starts-with(prefix + "5") ? "5" : raw.starts-with(prefix + "6") ? "6" :
+            raw.starts-with(prefix + "7") ? "7" : raw.starts-with(prefix + "8") ? "8" :
+            raw.starts-with(prefix + "9") ? "9" : raw.starts-with(prefix + ".") ? "." :
+            raw.starts-with(prefix + "+") ? "+" : raw.starts-with(prefix + "-") ? "-" :
+            raw.starts-with(prefix + "e") ? "e" : raw.starts-with(prefix + "E") ? "E" :
+            raw.starts-with(prefix + " ") ? " " : raw.starts-with(prefix + "\u{0009}") ? "\u{0009}" : "";
+        if c == "" { done = true; return; }
+        prefix += c;
+        if numeric == "" && (c == " " || c == "\u{0009}") { return; }
+        numeric += c;
+        if numeric.is-float() { parsed = numeric; }
+    }
+    function eight() { consume(); consume(); consume(); consume(); consume(); consume(); consume(); consume(); }
+    function parse(s:string) {
+        if s.is-float() { parsed = s; return; }
+        raw = s; prefix = ""; numeric = ""; parsed = ""; done = false;
+        eight(); eight(); eight(); eight(); eight(); eight(); eight(); eight();
+    }
+    function reset() { editing = false; pending-empty = empty; pending = value; field.value = formatted(); }
+    function finish(v:float) {
+        let old = value;
+        direction = 0; repeat-ms = 300;
+        if old != v || (empty && !pending-empty) {
+            if !controlled { empty = false; value = v; }
+        }
+        reset();
+    }
+    function submit() {
+        if editing && field.value != edit-origin {
+            let typed = field.value;
+            display-requested(typed);
+            if !controlled {
+                parse(typed);
+                if parsed != "" { pending-empty = false; finish(rounded(parsed.to-float())); return; }
+            }
+        }
+        reset();
+    }
+    function propose(v:float) {
+        let candidate = clamp(v,minimum,maximum);
+        // Fluent tests for a change before rounding, even when the displayed value stays unchanged.
+        // A held button keeps the commit closure from pointer-down, including at a bound.
+        if pending-empty || candidate != (direction == 0 ? pending : before) {
+            let next = rounded(candidate);
+            pending-empty = false;
+            pending = next; field.value = "" + next;
+            let previous = value;
+            let was-empty = empty;
+            value-requested(next);
+            if controlled {
+                // A rejected controlled step still advances the held pointer's next request.
+                if direction == 0 || previous != value || was-empty != empty {
+                    pending = value; pending-empty = empty;
+                }
+                field.value = formatted();
+            }
+        }
+    }
+    function stop(cancel:bool) {
+        if direction != 0 {
+            if cancel { pending-empty = first-empty; }
+            finish(cancel ? before : pending);
+        }
+    }
+    changed active => { if !active { stop(true); key-direction = 0; } }
+    changed empty => { if direction == 0 && !editing { reset(); } }
+    changed value => { if direction == 0 && !editing { reset(); } }
+    changed has-display-value => { if !editing { reset(); } }
+    changed display-value => { if !editing { reset(); } }
+    changed factor => { if !editing { reset(); } }
+    Timer {
+        running: !root.first-empty && root.direction != 0;
+        // React interpolates beyond 1s. Chrome clamps nested timers to 4ms.
+        interval: max(4,floor(root.repeat-ms))*1ms;
+        triggered => {
+            root.repeat-ms *= 0.78;
+            root.propose(root.pending + root.step*root.direction);
+        }
+    }
+    private property <color> filled-stroke: enabled && (focused || field.over) ?
+        S.color-transparent-stroke-interactive(theme-index) : S.color-transparent-stroke(theme-index);
+    RFieldFrame {
+        stroke: 1px; ring: 2px;
+        focus-color: field.down || root.direction != 0 ?
+            S.color-compound-brand-stroke-pressed(root.theme-index) : S.color-compound-brand-stroke(root.theme-index);
+        radius: root.line ? 0px : S.border-radius-medium(root.theme-index);
+        fill: !root.enabled || root.line ? transparent : root.darker ? S.color-neutral-background3(root.theme-index) : S.color-neutral-background1(root.theme-index);
+        outline: root.line ? transparent : !root.enabled ? S.color-neutral-stroke-disabled(root.theme-index) :
+            root.error ? S.color-palette-red-border2(root.theme-index) : root.filled ? root.filled-stroke : root.focused || field.down ?
+            S.color-neutral-stroke1-pressed(root.theme-index) : field.over ? S.color-neutral-stroke1-hover(root.theme-index) : S.color-neutral-stroke1(root.theme-index);
+        baseline: !root.enabled ? S.color-neutral-stroke-disabled(root.theme-index) : root.error ? S.color-palette-red-border2(root.theme-index) :
+            root.filled ? root.filled-stroke : root.focused || field.down ? S.color-neutral-stroke-accessible-pressed(root.theme-index) :
+            field.over ? S.color-neutral-stroke-accessible-hover(root.theme-index) : S.color-neutral-stroke-accessible(root.theme-index);
+        focused: root.focused; animated: T.animated;
+    }
+    field := RTextFieldCore {
+        name: root.name; required: root.required;
+        min-length: root.min-length; max-length: root.max-length;
+        custom-validity <=> root.custom-validity;
+        pattern-invalid: root.pattern-mismatch; lang:root.lang;
+        validation-failed => { root.validation-failed(); }
+        face: root.font-family;
+        ink: S.color-neutral-foreground1(root.theme-index);
+        disabled-ink: S.color-neutral-foreground-disabled(root.theme-index);
+        placeholder-color: S.color-neutral-foreground4(root.theme-index);
+        selection-fill: S.color-brand-background(root.theme-index);
+        selection-ink: S.color-neutral-foreground-on-brand(root.theme-index);
+        width: parent.width; height: parent.height; label: root.label; description: root.effective-description; enabled: root.enabled;
+        custom-frame: true; rtl-display: root.rtl; read-only: root.read-only; hint: root.placeholder;
+        alignment: root.rtl ? right : left; inset: root.pad;
+        start-space: root.rtl ? 28px - root.pad : 0px;
+        end-space: root.rtl ? 0px : 28px - root.pad;
+        text-size: root.small ? S.font-size-base200(root.theme-index) : S.font-size-base300(root.theme-index);
+        text-shift: root.small || self.face == "Arial" ? 0px : -1px;
+        value: root.formatted();
+        draft(s) => {
+            root.input(s);
+            if root.edit-origin == "" { root.edit-origin = root.empty ? "null" : "" + root.value; }
+            root.editing = true;
+            root.input-changed(s);
+        }
+        press(e) => {
+            if root.enabled && root.read-only && e.text == Key.Return {
+                root.submit-requested();
+                return true;
+            }
+            if !root.active { return false; }
+            if e.text == Key.Escape { root.stop(true); root.edit-origin = ""; root.reset(); return true; }
+            let home = e.text == Key.Home && !e.modifiers.shift && root.minimum > -1000000000000000000000000000000;
+            let end = e.text == Key.End && !e.modifiers.shift && root.maximum < 1000000000000000000000000000000;
+            let page = e.text == Key.PageUp || e.text == Key.PageDown;
+            if home || end || page || e.text == Key.UpArrow || e.text == Key.DownArrow {
+                root.key-direction = end || e.text == Key.UpArrow || e.text == Key.PageUp ? 1 : -1;
+                if root.editing { root.parse(self.value); }
+                let base = root.editing && root.parsed != "" ? root.parsed.to-float() : root.origin;
+                root.pending-empty = root.empty;
+                root.pending = root.value;
+                root.propose(home ? root.minimum : end ? root.maximum : base + (page ? root.step-page : root.step)*root.key-direction);
+                root.finish(root.pending); field.collapse-selection();
+                return true;
+            }
+            return false;
+        }
+        release(e) => { root.key-direction = 0; return false; }
+        commit(s) => { root.submit(); root.edit-origin = ""; root.submit-requested(); }
+        changed focused => {
+            if !self.focused { root.key-direction = 0; if root.direction == 0 { root.submit(); } root.edit-origin = ""; }
+        }
+    }
+    for dir[i] in [1,-1]: Rectangle {
+        x: root.rtl ? 0px : parent.width - 24px; y: i*parent.height/2;
+        width: 24px; height: parent.height/2;
+        private property <float> shown-value: root.rounded(root.controlled ? root.value : root.pending);
+        private property <bool> available: root.active && ((root.controlled ? root.empty : root.pending-empty) ||
+            shown-value != (dir > 0 ? root.maximum : root.minimum));
+        private property <bool> down: available && (root.direction == dir || root.key-direction == dir);
+        private property <bool> hover: available && hit.has-hover;
+        accessible-role: button; accessible-enabled: available;
+        accessible-label: dir > 0 ? root.increment-label : root.decrement-label;
+        accessible-action-default => { if available { root.propose(root.origin + dir*root.step); root.finish(root.pending); } }
+        background: down ? (root.darker ? S.color-neutral-background3-pressed(root.theme-index) : S.color-subtle-background-pressed(root.theme-index)) :
+            hover ? (root.darker ? S.color-neutral-background3-hover(root.theme-index) : S.color-subtle-background-hover(root.theme-index)) : transparent;
+        Image {
+            accessible-role: none;
+            source: dir > 0 ? @image-url("../icons/fluent/ChevronUp16Regular.svg") : @image-url("../icons/fluent/ChevronDown16Regular.svg");
+            width: 14px; height: 16px;
+            x: root.small ? (root.rtl ? 6px : 4px) : 5px; y: (parent.height - self.height)/2 + dir*1.5px;
+            colorize: !parent.available ? S.color-neutral-foreground-disabled(root.theme-index) : parent.down ? S.color-neutral-foreground3-pressed(root.theme-index) :
+                parent.hover ? S.color-neutral-foreground3-hover(root.theme-index) : S.color-neutral-foreground3(root.theme-index);
+        }
+        hit := TouchArea {
+            mouse-cursor: parent.available ? pointer : default;
+            moved => {
+                if root.direction == dir && (self.mouse-x < 0px || self.mouse-y < 0px ||
+                    self.mouse-x >= self.width || self.mouse-y >= self.height) { root.stop(false); }
+            }
+            changed has-hover => { if !self.has-hover && root.direction == dir { root.stop(false); } }
+            pointer-event(e) => {
+                if e.kind == PointerEventKind.cancel { root.stop(true); }
+                if parent.available && e.button == PointerEventButton.left && e.kind == PointerEventKind.down {
+                    field.focus(); field.collapse-selection();
+                    root.submit(); root.first-empty = root.empty; root.before = root.value; root.pending = root.value;
+                    root.direction = dir; root.propose(root.origin + dir*root.step);
+                }
+                if e.kind == PointerEventKind.up { root.stop(false); }
+            }
+        }
+    }
+}

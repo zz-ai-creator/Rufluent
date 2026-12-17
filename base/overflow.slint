@@ -1,0 +1,245 @@
+import { Scoped as S } from "../tokens/scoped.slint";
+import { RFluentButton } from "fluent-buttons.slint";
+import { RShadow } from "shadow.slint";
+import { RMenuItem, MenuKeys } from "fluent-menu.slint";
+
+export struct OverflowEntry {
+    id:string, label:string, icon:image, text:string, disabled:bool,
+    extent:length, measured:length, pinned:bool, priority:int, group:string,
+    hidden:bool, position:length, divider:bool, menu-index:int
+}
+
+export component ROverflowItem inherits RFluentButton {
+    in property <OverflowEntry> entry;
+    label: self.entry.text; aria-label: self.entry.label == "" ? self.entry.text : self.entry.label;
+    measure := Text {
+        visible: false; text: root.entry.text; font-family: S.face-base(root.theme-index,"Segoe UI");
+        font-size: S.font-size-base300(root.theme-index)*32; font-weight: S.font-weight-semibold(root.theme-index);
+    }
+    out property <length> natural-width: self.entry.text == "" ? 32px :
+        max(96px,round(((measure.preferred-width - 0.5phx)/32)/1px)*1px +
+            2*(S.spacing-horizontal-m(root.theme-index) + S.stroke-width-thin(root.theme-index)) +
+            (self.entry.icon.width > 0 ? 20px + S.spacing-horizontal-s-nudge(root.theme-index) : 0px));
+    appearance: subtle; icon: self.entry.icon; enabled: !self.entry.disabled;
+}
+
+export component ROverflowDivider inherits Rectangle {
+    in property <int> theme-index: -1;
+    in property <bool> vertical;
+    Rectangle {
+        background: S.color-neutral-stroke2(root.theme-index);
+        width: root.vertical ? 20px : 1px;
+        height: root.vertical ? 1px : 20px;
+    }
+}
+
+// Observe input fields only. Layout results written into the same rows must not
+// start another layout. Coalesce both writes of a swap in one event-loop turn.
+export component ROverflowReorderObserver inherits Rectangle {
+    in property <[OverflowEntry]> items;
+    callback invalidate();
+    width: 1px; height: 1px;
+    private property <int> count: items.length;
+    private property <bool> dirty;
+    changed count => { dirty = true; }
+    changed dirty => { if dirty { dirty = false; invalidate(); } }
+    for row[i] in root.items: Rectangle {
+        private property <string> key: root.items[i].id;
+        private property <string> group: root.items[i].group;
+        private property <int> priority: root.items[i].priority;
+        private property <bool> pinned: root.items[i].pinned;
+        private property <length> extent: root.items[i].extent;
+        changed key => { root.dirty = true; }
+        changed group => { root.dirty = true; }
+        changed priority => { root.dirty = true; }
+        changed pinned => { root.dirty = true; }
+        changed extent => { root.dirty = true; }
+    }
+}
+
+// A stable mutable item model also holds the last completed layout.
+export component ROverflow inherits Rectangle {
+    in property <int> theme-index: -1;
+    in-out property <[OverflowEntry]> items;
+    in property <bool> vertical;
+    in property <bool> rtl;
+    in property <bool> from-start;
+    in property <bool> observe-reorder;
+    if observe-reorder: ROverflowReorderObserver {
+        items: root.items;
+        invalidate => { root.reflow(); }
+    }
+    in property <int> minimum-visible;
+    in property <length> reserved-space: 10px;
+    in property <length> divider-size: 24px;
+    in property <bool> has-hidden-items;
+    in property <string> more-label: "More";
+    in property <length> menu-width: 196px;
+    in property <length> max-menu-height: 480px;
+    out property <bool> expanded: menu.is-open;
+    out property <int> menu-cursor: cursor;
+    callback invoked(string);
+    callback external-menu();
+    callback laid-out();
+    private property <length> budget: (vertical ? self.height : self.width) - reserved-space;
+    private property <int> phase;
+    private property <int> scan;
+    private property <int> drop;
+    private property <int> count;
+    private property <int> rank;
+    private property <length> used;
+    private property <string> previous;
+    private property <int> cursor;
+    private property <bool> keyboard;
+    private property <bool> hovering;
+    out property <bool> busy: phase != 0;
+    out property <int> hidden-count: count;
+    out property <bool> overflowing: count > 0 || has-hidden-items;
+    out property <length> occupied: used + (overflowing ? 32px : 0px);
+    pure function extent(i:int) -> length { return items[i].extent > 0px ? items[i].extent : vertical ? 32px : max(32px,items[i].measured); }
+    pure function place(start:length,size:length) -> length { return rtl && !vertical ? self.width - start - size : start; }
+    function begin-pass() { scan = 0; drop = -1; used = 0px; previous = ""; rank = 0; }
+    function advance() {
+        if phase == 0 { return; }
+        if scan < items.length {
+            if phase == 1 { items[scan].hidden = false; }
+            if !items[scan].hidden {
+                let group = items[scan].group;
+                let line = group != "" && previous != group;
+                previous = group;
+                if line { used += divider-size; }
+                if phase == 3 {
+                    items[scan].divider = line;
+                    items[scan].position = used;
+                    items[scan].menu-index = -1;
+                }
+                used += extent(scan);
+                if !items[scan].pinned && (drop < 0 || items[scan].priority < items[drop].priority ||
+                    (!from-start && items[scan].priority == items[drop].priority)) { drop = scan; }
+            } else if phase == 3 {
+                items[scan].menu-index = rank; rank += 1;
+                items[scan].divider = false;
+            }
+            scan += 1;
+            return;
+        }
+        if phase == 3 { phase = 0; laid-out(); return; }
+        if occupied > budget && drop >= 0 && items.length - count > minimum-visible {
+            items[drop].hidden = true; count += 1; phase = 2;
+        } else { phase = 3; }
+        begin-pass();
+    }
+    function batch() { advance(); advance(); advance(); advance(); advance(); advance(); advance(); advance(); }
+    function chunk() { batch(); batch(); batch(); batch(); batch(); batch(); batch(); batch(); }
+    function layout-block() { chunk(); chunk(); chunk(); chunk(); chunk(); chunk(); chunk(); chunk(); }
+    public function reflow() {
+        if menu.is-open { menu.close(); }
+        count = 0; phase = 1; begin-pass(); layout-block();
+    }
+    private property <bool> resized;
+    changed resized => { if resized { resized = false; reflow(); } }
+    function measure(i:int,w:length) {
+        if i >= 0 && i < items.length && items[i].measured != w {
+            items[i].measured = w;
+            if !vertical && items[i].extent <= 0px { resized = true; }
+        }
+    }
+    init => { reflow(); }
+    changed vertical => { reflow(); }
+    changed budget => { reflow(); }
+    changed items => { reflow(); }
+    changed from-start => { reflow(); }
+    changed minimum-visible => { reflow(); }
+    changed divider-size => { reflow(); }
+    changed has-hidden-items => { reflow(); }
+    Timer { interval: 1ms; running: root.busy; triggered => { root.layout-block(); } }
+    for entry[i] in root.items: Rectangle {
+        visible: !root.busy && !entry.hidden;
+        x: root.vertical ? 0px : root.place(entry.position,root.extent(i));
+        y: root.vertical ? entry.position : 0px;
+        width: root.vertical ? root.width : root.extent(i);
+        height: root.vertical ? root.extent(i) : root.height;
+        if entry.divider: ROverflowDivider {
+            theme-index: root.theme-index;
+            vertical: root.vertical;
+            x: root.vertical ? 0px : root.rtl ? parent.width : -root.divider-size;
+            y: root.vertical ? -root.divider-size : 0px;
+            width: root.vertical ? parent.width : root.divider-size;
+            height: root.vertical ? root.divider-size : parent.height;
+        }
+        ROverflowItem {
+            theme-index: root.theme-index;
+            private property <length> natural: self.natural-width;
+            init => { root.measure(i,self.natural); }
+            changed natural => { root.measure(i,self.natural); }
+            entry: entry; width: parent.width; height: parent.height;
+            activate => { root.invoked(entry.id); }
+        }
+    }
+    more := RFluentButton {
+        theme-index: root.theme-index;
+        visible: !root.busy && root.overflowing; enabled: self.visible;
+        x: root.vertical ? 0px : root.place(root.used,32px);
+        y: root.vertical ? root.used : 0px; width: 32px; height: 32px;
+        appearance: subtle; aria-label: root.more-label;
+        icon: @image-url("../icons/fluent/MoreHorizontal20Regular.svg");
+        activate => { root.open(self.keyboard-active); }
+    }
+    public function open(by-key:bool) {
+        if busy || !overflowing { return; }
+        if count == 0 { external-menu(); return; }
+        cursor = 0; hovering = false; keyboard = by-key; menu.show();
+    }
+    function choose(i:int) {
+        if !items[i].disabled { menu.close(); more.restore-focus(keyboard); invoked(items[i].id); }
+    }
+    private property <length> row-height: MenuKeys.row-height(root.theme-index);
+    private property <length> row-step: row-height + S.spacing-vertical-x-x-s(root.theme-index);
+    private property <length> list-height: max(0,count - 1)*row-step + row-height;
+    menu := PopupWindow {
+        x: root.rtl ? more.x + 32px - self.width : more.x;
+        y: more.y + 32px;
+        width: root.menu-width; height: min(max(root.row-height + 10px,root.max-menu-height),root.list-height + 10px);
+        close-policy: close-on-click-outside; forward-focus: keys;
+        keys := FocusScope {
+            init => { view.content-y = 0px; }
+            key-pressed(e) => {
+                root.keyboard = true;
+                if e.text == Key.Escape || e.text == Key.Tab { menu.close(); more.restore-focus(true); return accept; }
+                if e.text == Key.Home || e.text == Key.End || e.text == Key.UpArrow || e.text == Key.DownArrow {
+                    root.cursor = e.text == Key.Home ? 0 : e.text == Key.End ? root.count - 1 :
+                        mod(root.cursor + root.count + (e.text == Key.UpArrow ? -1 : 1),root.count);
+                    let top = root.cursor*root.row-step;
+                    view.content-y = min(0px,clamp(view.content-y,-top,view.height - root.row-height - 6px - top));
+                    return accept;
+                }
+                if e.text == Key.Return || e.text == Key.Space { root.pick = root.cursor; root.serial += 1; return accept; }
+                return reject;
+            }
+            RShadow { theme-index: root.theme-index; level: 16; }
+            Rectangle {
+                view := Flickable {
+                    x: 2px; y: 2px; width: parent.width - 4px; height: parent.height - 4px;
+                    content-width: self.width; content-height: root.list-height + 6px;
+                    interactive: self.content-height > self.height;
+                    for option[j] in root.items: Rectangle {
+                        visible: option.hidden; x: 3px; y: 3px + option.menu-index*root.row-step;
+                        width: view.width - 6px; height: root.row-height;
+                        private property <int> request: root.serial;
+                        changed request => { if option.hidden && option.menu-index == root.pick { root.choose(j); } }
+                        RMenuItem {
+                            theme-index: root.theme-index;
+                            item: {id:option.id,label:option.label == "" ? option.text : option.label,icon:option.icon,disabled:option.disabled};
+                            keyboard: root.keyboard; current: (root.keyboard || root.hovering) && root.cursor == option.menu-index;
+                            point => { root.hovering = true; root.keyboard = false; root.cursor = option.menu-index; }
+                            leave => { if root.cursor == option.menu-index { root.hovering = false; } }
+                            invoke => { root.choose(j); }
+                        }
+                    }
+                }
+            }
+        }
+    }
+    private property <int> pick: -1;
+    private property <int> serial;
+}

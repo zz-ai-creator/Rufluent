@@ -1,0 +1,450 @@
+import { FluentFonts } from "typography.slint";
+import { Tokens as T } from "../tokens/theme.slint";
+import { Scoped as S } from "../tokens/scoped.slint";
+import { RFluentButton, ButtonAppearance } from "fluent-buttons.slint";
+import { RShadow } from "shadow.slint";
+
+
+export enum DialogMode { modal, alert, non-modal }
+// Bind the trigger and surface to the same instance. The host owns focus targets.
+export component RDialogProvider inherits Rectangle {
+    in property <DialogMode> mode;
+    in property <bool> controlled;
+    in property <bool> external-open;
+    in property <bool> default-open;
+    in property <bool> unmount-on-close: true;
+    // React v9 keeps transparent buttons keyboard-active in this opt-in mode.
+    in property <bool> retain-keyboard;
+    out property <bool> preserve-focus: !unmount-on-close && retain-keyboard;
+    private property <bool> local-open: default-open;
+    out property <bool> open: controlled ? external-open : local-open;
+    in property <bool> animated: T.animated;
+    private property <bool> exiting;
+    out property <bool> mounted: open || !unmount-on-close || (animated && exiting);
+    Timer {
+        running: root.animated && root.exiting;
+        interval: 250ms;
+        triggered => { root.exiting = false; }
+    }
+    out property <bool> trap-focus: mode != DialogMode.non-modal;
+    out property <bool> keyboard-open;
+    private property <string> dismissal;
+    callback open-change(bool,string);
+    callback prevent-default(bool,string) -> bool;
+    callback restore-focus(string);
+    changed open => {
+        exiting = !open && animated && unmount-on-close;
+        if !open && !preserve-focus { restore-focus(dismissal); }
+        dismissal = "";
+    }
+    public function request-open-change(value:bool,reason:string,keyboard:bool) {
+        if reason == "backdropClick" && mode != DialogMode.modal { return; }
+        open-change(value,reason);
+        if prevent-default(value,reason) { return; }
+        if value { keyboard-open = keyboard; }
+        dismissal = value ? "" : reason;
+        if !controlled { local-open = value; }
+    }
+    public function trigger(value:bool,keyboard:bool) {
+        request-open-change(value,"triggerClick",keyboard);
+    }
+    public function dismiss(reason:string) {
+        if open || preserve-focus { request-open-change(false,reason,reason == "escapeKeyDown"); }
+    }
+}
+
+export component RDialogTrigger inherits RFluentButton {
+    callback request(bool);
+    in property <bool> opening: true;
+    activate => { request(opening); }
+}
+
+export component RDialogSurface inherits Rectangle {
+    in property <DialogMode> mode;
+    in property <string> surface-label;
+    in property <string> description;
+    accessible-role: groupbox;
+    accessible-label: surface-label;
+    accessible-description: description;
+    accessible-id: mode == DialogMode.alert ? "rufluent:alert-dialog" :
+        mode == DialogMode.non-modal ? "rufluent:dialog" : "rufluent:modal-dialog";
+    in property <int> theme-index: -1;
+    border-radius: S.border-radius-x-large(root.theme-index);
+    RShadow { theme-index: root.theme-index; level: 64; radius: root.border-radius; }
+    Rectangle { border-radius: root.border-radius; border-width: 1px; border-color: S.color-transparent-stroke(root.theme-index); }
+    TouchArea {}
+    in property <bool> short-screen;
+    in property <bool> rtl;
+    in property <length> body-height;
+    out property <length> scroll-offset: -view.content-y;
+    public function edge(last:bool) {
+        view.content-y = last ? min(0px,view.height - view.content-height) : 0px;
+    }
+    // Restore bottom alignment after the outgoing focus border finishes growing.
+    // Respect wheel or drag input that moved away from the action row.
+    private property <bool> aligning;
+    public function reveal-actions() {
+        edge(true);
+        if T.animated && S.stroke-width-thin(theme-index) > 1px { aligning = true; settle.restart(); }
+    }
+    settle := Timer {
+        running: root.aligning;
+        interval: S.duration-faster(root.theme-index) / clamp(T.motion-speed,0.25,2) + 16ms;
+        triggered => {
+            root.aligning = false;
+            let gap = view.content-height - view.height + view.content-y;
+            if root.short-screen && gap > 0px && gap <= 2 * (S.stroke-width-thin(root.theme-index) - 1px) {
+                root.edge(true);
+            }
+        }
+    }
+    view := Flickable {
+        x: 0px; y: root.short-screen ? 4px : 0px;
+        width: parent.width; height: parent.height - 2 * self.y;
+        content-width: self.width;
+        content-height: root.short-screen ? max(self.height,root.body-height + 48px) : self.height;
+        Rectangle {
+            x: root.short-screen && root.rtl ? 24px : 25px; y: root.short-screen ? 24px : 25px;
+            width: root.width - (root.short-screen ? 49px : 50px); height: root.body-height;
+            @children
+        }
+    }
+}
+
+export component RDialogTitle inherits Rectangle {
+    in property <string> lang: FluentFonts.language;
+    in property <string> font-context;
+    in property <string> font-family: font-context != "" ? font-context : S.face-base(root.theme-index, FluentFonts.text-face(root.lang, root.heading));
+    in property <int> theme-index: -1;
+    in property <string> heading;
+    in property <string> close-label: "close";
+    in property <bool> rtl;
+    in property <bool> show-close;
+    in property <bool> scaling;
+    in property <bool> retained-close;
+    out property <bool> focused: dismiss.focused;
+    callback close();
+    public function take-focus(by-key:bool) { dismiss.restore-focus(by-key); }
+    height: S.line-height-base500(root.theme-index);
+    Text {
+        accessible-role: text; accessible-label: root.heading;
+        x: root.rtl && root.show-close ? 28px : 0px;
+        width: parent.width - (root.show-close ? 28px : 0px);
+        height: parent.height;
+        // Compensate the fractional Segoe UI baseline before Skia snaps the scaled glyphs.
+        y: root.scaling && self.font-family == "Segoe UI" && self.font-size == 20px && 1px == 1phx ? -0.3px : 0px;
+        text: (root.rtl ? "\u{200f}" : "") + root.heading; font-family: root.font-family;
+        font-size: S.font-size-base500(root.theme-index); font-weight: S.font-weight-semibold(root.theme-index);
+        color: S.color-neutral-foreground1(root.theme-index); overflow: elide;
+        horizontal-alignment: root.rtl ? right : left; vertical-alignment: center;
+    }
+    dismiss := RFluentButton { lang: root.lang; font-context: root.font-context; theme-index: root.theme-index; retained-focus-ring: root.retained-close;
+        x: root.rtl ? 0px : parent.width - 20px; y: 0px;
+        width: 20px; height: 20px; visible: root.show-close; enabled: root.show-close;
+        appearance: ButtonAppearance.transparent; aria-label: root.close-label;
+        icon: @image-url("../icons/fluent/Dismiss20Regular.svg");
+        activate => { root.close(); }
+    }
+}
+
+component RDialogLine inherits Text {
+    accessible-role: none;
+    in property <int> theme-index: -1;
+    line-height-factor: S.line-height-base300(root.theme-index) / (self.font-metrics.ascent - self.font-metrics.descent);
+    color: S.color-neutral-foreground1(root.theme-index);
+    font-size: S.font-size-base300(root.theme-index); wrap: word-wrap; vertical-alignment: center;
+}
+
+export component RDialogContent inherits Rectangle {
+    in property <string> lang: FluentFonts.language;
+    in property <string> font-context;
+    in property <string> font-family: font-context != "" ? font-context : S.face-base(root.theme-index, FluentFonts.text-face(root.lang, root.message));
+    in property <int> theme-index: -1;
+    in property <string> message;
+    in property <bool> rtl;
+    out property <length> scroll-offset: -view.content-y;
+    out property <length> natural: max(28px,body.height);
+    out property <bool> focused: keys.has-focus;
+    public function reset() { view.content-y = 0px; }
+    public function edge(last:bool) {
+        view.content-y = last ? min(0px,view.height - view.content-height) : 0px;
+    }
+    keys := FocusScope {
+        enabled: view.content-height > view.height;
+        accessible-role: text; accessible-label: root.message;
+    }
+    view := Flickable {
+        x: 0px; y: -2px; width: root.width; height: root.height + 4px;
+        content-width: self.width; content-height: max(self.height,root.natural + 4px);
+        // Skia includes the trailing space when aligning wrapped Latin words to the right.
+        row := RDialogLine { font-family: root.font-family; theme-index: root.theme-index; visible: false; text: "M"; wrap: no-wrap; }
+        probe := RDialogLine { font-family: root.font-family; theme-index: root.theme-index; visible: false; text: body.text; wrap: no-wrap; }
+        space := RDialogLine { font-family: root.font-family;
+            theme-index: root.theme-index; visible: false; text: " "; wrap: no-wrap;
+            font-size: 32*S.font-size-base300(root.theme-index);
+        }
+        paragraph := Rectangle {
+            x: 0px; y: root.font-family == "Arial" ? 2px : 1px; width: root.width;
+            property <bool> trim: root.rtl && probe.preferred-height < 1.5 * S.line-height-base300(root.theme-index)
+                && body.height > S.line-height-base300(root.theme-index);
+            clip: self.trim;
+            height: body.height - (self.trim ? S.line-height-base300(root.theme-index) : 0px);
+            body := RDialogLine { font-family: root.font-family; theme-index: root.theme-index;
+                x: paragraph.trim ? (space.preferred-width - 0.5phx)/32 : 0px; y: 0px; width: root.width;
+                height: max(1,round(self.preferred-height / row.preferred-height)) * S.line-height-base300(root.theme-index);
+                text: (root.rtl ? "\u{200f}" : "") + root.message;
+                horizontal-alignment: root.rtl ? right : left;
+            }
+        }
+        if paragraph.trim: Rectangle {
+            clip: true; x: 0px; y: paragraph.y + paragraph.height; width: root.width; height: S.line-height-base300(root.theme-index);
+            RDialogLine { font-family: root.font-family; theme-index: root.theme-index;
+                x: 0px; y: -paragraph.height - (self.font-family == "Arial" && self.font-size == 15px && 1phx == 1px ? 1px : 0px); width: body.width; height: body.height;
+                text: body.text; horizontal-alignment: right;
+            }
+        }
+    }
+}
+
+export component RDialogActions inherits Rectangle {
+    in property <string> lang: FluentFonts.language;
+    in property <string> font-context;
+    in property <int> theme-index: -1;
+    in property <string> primary;
+    in property <string> secondary;
+    in property <bool> rtl;
+    in property <bool> start;
+    in property <bool> stacked;
+    callback chosen(bool);
+    in property <int> exit-target;
+    out property <bool> first-focus: first.focused;
+    out property <bool> last-focus: secondary == "" ? first.focused : last.focused;
+    out property <string> focus-name: first.focused ? primary : last.focused ? secondary : "";
+    public function show-keyboard() {
+        if first.focused { first.restore-focus(true); }
+        else if last.focused { last.restore-focus(true); }
+    }
+    public function focus-first(by-key:bool) { first.restore-focus(by-key); }
+    public function focus-last() { if secondary == "" { first.restore-focus(true); } else { last.restore-focus(true); } }
+    private property <length> total: first.width + (secondary == "" ? 0px : last.width + 8px);
+    private property <length> origin: start != rtl ? 0px : self.width - total;
+    height: secondary == "" ? first.height : stacked ? first.height + last.height + 8px : max(first.height,last.height);
+    first := RFluentButton { lang: root.lang; font-context: root.font-context; theme-index: root.theme-index; retained-focus-ring: root.exit-target == 2;
+        x: root.stacked ? 0px : root.origin + (root.rtl ? root.total - self.width : 0px); y: 0px;
+        width: root.stacked ? root.width : self.preferred-width; height: self.preferred-height;
+        label: root.primary; appearance: ButtonAppearance.primary;
+        activate => { root.chosen(true); }
+    }
+    last := RFluentButton { lang: root.lang; font-context: root.font-context; theme-index: root.theme-index; retained-focus-ring: root.exit-target == 3;
+        visible: root.secondary != ""; enabled: root.secondary != "";
+        x: root.stacked ? 0px : root.origin + (root.rtl ? 0px : first.width + 8px);
+        y: root.stacked ? first.height + 8px : 0px; width: root.stacked ? root.width : self.preferred-width;
+        height: self.preferred-height; label: root.secondary;
+        activate => { root.chosen(false); }
+    }
+}
+
+export component RDialogBody inherits Rectangle {
+    in property <string> lang: FluentFonts.language;
+    in property <string> font-context;
+    in property <int> theme-index: -1;
+    in property <string> heading;
+    in property <string> message;
+    in property <string> primary;
+    in property <string> secondary;
+    in property <string> close-label;
+    in property <bool> rtl;
+    in property <bool> start;
+    in property <bool> stacked;
+    in property <bool> show-close;
+    in property <length> max-body;
+    callback chosen(bool);
+    callback close();
+    in property <int> exit-target;
+    out property <int> focus-target: title.focused ? 1 : actions.first-focus ? 2 : actions.last-focus ? 3 : 0;
+    in property <bool> scaling;
+    in property <bool> shrinking;
+    out property <bool> close-focused: title.focused;
+    out property <bool> content-focused: content.focused;
+    public function content-edge(last:bool) { content.edge(last); }
+    public function short-tab(reverse:bool) -> bool {
+        if title.focused && !reverse { actions.focus-first(true); return true; }
+        if actions.first-focus && reverse { title.take-focus(true); return true; }
+        if actions.first-focus && !reverse && secondary != "" { actions.focus-last(); return true; }
+        if actions.last-focus && reverse && secondary != "" { actions.focus-first(true); return true; }
+        return false;
+    }
+    out property <length> content-offset: content.scroll-offset;
+    out property <string> focus-name: title.focused ? close-label : actions.focus-name;
+    public function initial(by-key:bool) {
+        content.reset();
+        if show-close { title.take-focus(by-key); } else { actions.focus-first(by-key); }
+    }
+    public function show-keyboard() {
+        if title.focused { title.take-focus(true); } else { actions.show-keyboard(); }
+    }
+    public function cycle(reverse:bool) {
+        if (reverse && actions.first-focus) || (!reverse && !actions.last-focus) { actions.focus-last(); }
+        else { actions.focus-first(true); }
+    }
+    private property <length> gaps: stacked && !start ? 24px : 16px;
+    height: min(max-body,title.height + content.natural + actions.height + gaps);
+    title := RDialogTitle { lang: root.lang; font-context: root.font-context; scaling: root.scaling; cache-rendering-hint: root.shrinking; theme-index: root.theme-index; retained-close: root.exit-target == 1;
+        x: 0px; y: 0px; width: root.width; heading: root.heading; rtl: root.rtl;
+        close-label: root.close-label; show-close: root.show-close;
+        close => { root.close(); }
+    }
+    content := RDialogContent { lang: root.lang; font-context: root.font-context; theme-index: root.theme-index;
+        x: 0px; y: title.height + 8px; width: root.width;
+        height: max(0px,root.height - title.height - actions.height - root.gaps);
+        rtl: root.rtl; message: root.message;
+    }
+    actions := RDialogActions { lang: root.lang; font-context: root.font-context; theme-index: root.theme-index; exit-target: root.exit-target;
+        x: 0px; y: root.height - self.height; width: root.width;
+        primary: root.primary; secondary: root.secondary; rtl: root.rtl; start: root.start; stacked: root.stacked;
+        chosen(v) => { root.chosen(v); }
+    }
+}
+
+// Motion uses the React motion package constants, independent of CSS theme durations.
+export component RDialogMotion inherits Rectangle {
+    in property <bool> open;
+    in property <bool> appear;
+    in property <bool> animated: T.animated;
+    in property <duration> sample-time: -1ms;
+    private property <duration> stamp;
+    private property <bool> playing;
+    private property <bool> manual: sample-time >= 0ms;
+    function start() {
+        stamp = animation-tick();
+        playing = animated;
+        // The previous direction may still have an outstanding completion timer.
+        if completion.running { completion.restart(); }
+    }
+    init => { if appear && open { start(); } }
+    changed open => { start(); }
+    changed animated => { if !animated { playing = false; } }
+    completion := Timer {
+        running: root.playing && !root.manual;
+        interval: 250ms;
+        triggered => { root.playing = false; }
+    }
+    private property <float> t: !animated ? 1 : manual ? clamp(sample-time/250ms,0,1) :
+        playing ? clamp((animation-tick() - stamp)/250ms,0,1) : 1;
+    pure function smooth(u:float) -> float { return u*u*(3 - 2*u); }
+    // Invert the x coordinate of cubic-bezier(.8,0,.78,1).
+    pure function refine(u:float) -> float {
+        return clamp(u - (u*(2.4 + u*(-2.46 + 1.06*u)) - t)/(2.4 - 4.92*u + 3.18*u*u),0,1);
+    }
+    private property <float> exit-u: refine(refine(refine(refine(refine(t)))));
+    private property <float> fade-u: t - t*(1-t)*(0.02*t - 0.01);
+    out property <float> surface-alpha: open ? smooth(pow(t,1/3)) : 1 - smooth(exit-u);
+    out property <float> backdrop-alpha: open ? smooth(fade-u) : 1 - smooth(fade-u);
+    out property <float> zoom: 0.85 + 0.15*surface-alpha;
+    out property <bool> running: animated && (manual || playing) && t < 1;
+}
+
+export component RFluentDialog inherits FocusScope {
+    in property <string> lang: FluentFonts.language;
+    in property <string> font-context;
+    in property <bool> animated: T.animated;
+    in property <bool> appear;
+    motion := RDialogMotion { open: root.open; appear: root.appear; animated: root.animated; }
+    in property <int> theme-index: -1;
+    in property <DialogMode> mode;
+    in property <bool> rtl;
+    in property <bool> start;
+    in property <bool> open;
+    in property <bool> keyboard-open;
+    in property <bool> focus-surface;
+    in property <string> heading;
+    in property <string> message;
+    in property <string> primary;
+    in property <string> secondary;
+    in property <string> close-label: "close";
+    out property <string> focus-name: body.focus-name;
+    callback request-close(string);
+    callback chosen(bool);
+    in property <bool> retain-keyboard;
+    // A mounted surface must stay out of the accessibility tree until first opened.
+    private property <bool> opened-once;
+    init => { opened-once = root.open; }
+    private property <bool> retained: retain-keyboard && opened-once;
+    visible: open || retained || motion.running; enabled: open || retained;
+    // Place retained content behind the host hit area while closed.
+    z: !open && retain-keyboard ? -1 : 0;
+
+    focus-on-tab-navigation: false;
+    in property <string> surface-label: heading;
+    in property <string> description;
+    private property <bool> short-screen: self.height < 360px;
+    out property <bool> content-focused: body.content-focused;
+    out property <length> content-offset: body.content-offset;
+    out property <length> scroll-offset: surface.scroll-offset;
+    private property <bool> ready;
+    private property <int> escape-target;
+    changed open => { ready = false; if open { opened-once = true; escape-target = 0; } }
+    Timer {
+        running: root.open && !root.ready; interval: 1ms;
+        triggered => { root.ready = true; if root.focus-surface { root.focus(); } else { body.initial(root.keyboard-open); } surface.edge(root.short-screen && root.mode != DialogMode.non-modal); }
+    }
+    capture-key-pressed(e) => {
+        if !open && !retain-keyboard { return reject; }
+        if e.text == Key.Home || e.text == Key.End {
+            if body.content-focused { body.content-edge(e.text == Key.End); return accept; }
+            body.show-keyboard();
+            if short-screen { surface.edge(e.text == Key.End); }
+            return accept;
+        }
+        if e.text == Key.Escape {
+            escape-target = body.focus-target;
+            request-close("escapeKeyDown");
+            if open { escape-target = 0; }
+            return accept;
+        }
+        if e.text == Key.Tab || e.text == Key.Backtab {
+            let backward = e.text == Key.Backtab || e.modifiers.shift;
+            if focus-surface && body.focus-name == "" && !backward {
+                body.initial(true);
+                return accept;
+            }
+            if mode != DialogMode.non-modal {
+                body.cycle(backward);
+                if short-screen { surface.reveal-actions(); }
+                return accept;
+            }
+            if short-screen && body.short-tab(backward) {
+                if body.close-focused { surface.edge(false); } else { surface.reveal-actions(); }
+                return accept;
+            }
+        }
+        return reject;
+    }
+    if (open || motion.running) && mode != DialogMode.non-modal: Rectangle {
+        opacity: motion.backdrop-alpha;
+        background: S.color-background-overlay(root.theme-index);
+        TouchArea { clicked => { root.focus(); if root.mode == DialogMode.modal { root.request-close("backdropClick"); } } }
+    }
+    surface := RDialogSurface { theme-index: root.theme-index;
+        mode: root.mode; surface-label: root.surface-label; description: root.description;
+        opacity: motion.surface-alpha;
+        transform-scale: motion.zoom;
+        transform-origin: { x: self.width/2, y: self.height/2 };
+        width: min(600px,root.width);
+        y: round((root.height - self.height) / 2phx) * 1phx;
+        short-screen: root.short-screen; rtl: root.rtl; body-height: body.height;
+        height: min(root.height, body.height + (root.short-screen ? 56px : 50px));
+        body := RDialogBody { lang: root.lang; font-context: root.font-context; theme-index: root.theme-index;
+            scaling: motion.running;
+            shrinking: motion.running && !root.open;
+            exit-target: !root.open && motion.running ? root.escape-target : 0;
+            x: 0px; y: 0px; width: surface.width - (root.short-screen ? 49px : 50px);
+            max-body: root.short-screen ? 1000000px : root.height - 48px;
+            heading: root.heading; message: root.message; primary: root.primary; secondary: root.secondary;
+            close-label: root.close-label; show-close: root.mode == DialogMode.non-modal;
+            rtl: root.rtl; start: root.start; stacked: root.width <= 480px;
+            close => { root.request-close("triggerClick"); }
+            chosen(v) => { root.chosen(v); root.request-close("triggerClick"); }
+        }
+    }
+}

@@ -1,0 +1,47 @@
+import { RToaster, ToastPosition } from "../base/toaster.slint";
+import { ToastIntent } from "../base/toast.slint";
+import { Fluent as F } from "../tokens/fluent.slint";
+
+export component ToastActions inherits Window {
+    width: 1024px; height: 520px; background: F.color-neutral-background2;
+    in property <bool> dark;
+    in property <bool> rtl;
+    in property <bool> trigger: true;
+    in property <bool> secondary: true;
+    in property <int> lifetime: -1;
+    private property <string> events;
+    private property <string> current: origin.has-focus ? "origin" : manager.focused-id < 0 ? "none" :
+        manager.container-focus ? "Card" : ["Dismiss","Open","Undo"][max(0,manager.focused-action)];
+    title: "Focus/" + current + "/" + events;
+    init => { F.scheme = dark ? 1 : 0; show-example(); }
+    changed dark => { F.scheme = dark ? 1 : 0; }
+    changed trigger => { show-example(); }
+    changed secondary => { show-example(); }
+    changed lifetime => { show-example(); }
+    function show-example() {
+        manager.animated = false;
+        manager.dismiss-all();
+        manager.animated = true;
+        events = "";
+        manager.dispatch({heading:"Workspace update",message:"Your changes are saved.",subtitle:"Just now",
+            intent:ToastIntent.info,trigger:trigger ? "Dismiss" : "",primary:"Open",secondary:secondary ? "Undo" : ""});
+        origin.focus();
+    }
+    origin := FocusScope {
+        x: 16px; y: 16px; width: 240px; height: 28px;
+        Text { text: "F6  Focus     Enter  Show notification"; color: F.color-neutral-foreground1; font-family: "Segoe UI"; font-size: 14px; }
+        key-pressed(e) => {
+            if e.text == Key.F6 { manager.focus-latest(); return accept; }
+            if e.text == Key.Return { root.show-example(); return accept; }
+            return reject;
+        }
+    }
+    manager := RToaster {
+        rtl: root.rtl; position: ToastPosition.top; timeout: root.lifetime * 1ms;
+        restore-focus => { origin.focus(); }
+        action(id,k) => {
+            root.events += (root.events == "" ? "" : "-") + ["Dismiss","Open","Undo"][k];
+            return k == 1;
+        }
+    }
+}

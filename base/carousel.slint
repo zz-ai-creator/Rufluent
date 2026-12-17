@@ -1,0 +1,567 @@
+import { Scoped as S } from "../tokens/scoped.slint";
+import { RFluentButton, ButtonAppearance } from "fluent-buttons.slint";
+import { RShadow } from "shadow.slint";
+import { RText, FluentAlign } from "typography.slint";
+
+export enum CarouselAlign { center, start, end }
+export struct CarouselSlide { label:string, fill:color, picture:image }
+export component RCarouselCard inherits Rectangle {
+    in property <int> theme-index: -1;
+    in property <CarouselSlide> slide;
+    in property <bool> elevated;
+    if elevated: RShadow { theme-index: root.theme-index;
+        level: 16; radius: S.border-radius-x-large(root.theme-index); fill: root.slide.fill;
+    }
+    Rectangle {
+        background: root.slide.fill;
+        clip: root.elevated; border-radius: root.elevated ? S.border-radius-x-large(root.theme-index) : 0px;
+        if root.slide.picture.width > 0: Image {
+            source: root.slide.picture; image-fit: cover; accessible-role: none;
+        }
+        RText { theme-index: root.theme-index; text: root.slide.label; align: FluentAlign.center; width: parent.width; height: parent.height; }
+        @children
+    }
+}
+struct SnapSearch { low:int, high:int, point:length }
+export component RCarouselSlider inherits Rectangle {
+    in property <int> theme-index: -1;
+    in property <[CarouselSlide]> slides;
+    in property <int> active;
+    in property <bool> rtl;
+    in property <bool> reduced-motion;
+    in property <length> drag;
+    in property <bool> dragging;
+    in property <length> card-width;
+    in property <[length]> card-widths;
+    in property <int> group-size;
+    in property <CarouselAlign> align;
+    in property <bool> whitespace;
+    in property <bool> circular;
+    private property <length> extent: max(1px,card-width > 0px ? min(card-width,self.width) : self.width);
+    in property <bool> elevated;
+    private property <length> gap: elevated ? S.spacing-horizontal-x-x-l(root.theme-index) : 0px;
+    private property <length> stride: extent + gap;
+    // For variable widths, publish the completed layout together. Uniform slides
+    // keep the constant-time path and never allocate a prefix array.
+    private property <[length]> offsets;
+    private property <[int]> starts;
+    private property <[int]> owners;
+    private property <[int]> pending-owners;
+    private property <length> widest;
+    private property <[length]> building;
+    private property <[int]> groups;
+    private property <length> maximum;
+    private property <int> size: slides.length;
+    private property <int> cursor;
+    private property <bool> mixed: card-widths.length > 0 && offsets.length == size + 1;
+    // Slint 1.19.1 emits f64 for arithmetic but the Rust length model stores f32.
+    private property <length> next-offset;
+    function measure-one() {
+        if cursor >= size { return; }
+        let requested = cursor < card-widths.length ? card-widths[cursor] : 0px;
+        let w = requested > 0px ? max(1px,min(requested,self.width)) : extent;
+        let first = groups[groups.length - 1];
+        let span = building[cursor] + w - building[first];
+        if cursor > first && (group-size > 0 ? cursor - first >= group-size : span > self.width + 2px) {
+            groups.push(cursor);
+        }
+        pending-owners.push(groups.length - 1);
+        next-offset = building[cursor] + w + gap;
+        building.push(next-offset);
+        maximum = max(maximum,w);
+        cursor += 1;
+    }
+    function measure-block() {
+        measure-one(); measure-one(); measure-one(); measure-one();
+        measure-one(); measure-one(); measure-one(); measure-one();
+    }
+    function measure-frame() {
+        measure-block(); measure-block(); measure-block(); measure-block();
+        measure-block(); measure-block(); measure-block(); measure-block();
+        if cursor >= size { owners = pending-owners; offsets = building; starts = groups; widest = maximum; }
+    }
+    public function refresh() {
+        if card-widths.length == 0 || size == 0 {
+            owners = []; pending-owners = []; offsets = []; starts = []; building = []; groups = []; cursor = size; return;
+        }
+        pending-owners = []; cursor = 0; building = [0px]; groups = [0]; maximum = 0px; measure-frame();
+    }
+    init => { refresh(); }
+    changed size => { refresh(); }
+    changed width => { refresh(); }
+    changed gap => { refresh(); }
+    changed card-width => { refresh(); }
+    changed card-widths => { refresh(); }
+    changed group-size => { refresh(); }
+    Timer { interval: 1ms; running: root.cursor < root.size; triggered => { root.measure-frame(); } }
+    pure function start-of(i:int) -> length { return mixed ? offsets[i] : i*stride; }
+    private property <length> content: max(0px,start-of(size) - gap);
+    private property <bool> loop: circular && content - (mixed ? widest + gap : stride) >= self.width && size > 1;
+    private property <int> batch: group-size > 0 ? group-size : max(1,floor((self.width + gap + 2px)/stride));
+    out property <int> pages: !loop && !whitespace && content <= self.width + 2px ?
+        min(1,size) : mixed ? starts.length : ceil(size / batch);
+    public pure function page-of(card:int) -> int {
+        if card < 0 || card >= size { return -1; }
+        return min(pages - 1,mixed ? owners[card] : floor(card / batch));
+    }
+    public pure function first-card(page:int) -> int {
+        if page >= pages { return size; }
+        if page <= 0 { return 0; }
+        return mixed ? starts[page] : page*batch;
+    }
+    pure function snap(page:int) -> length {
+        let idx = clamp(page,0,max(0,pages - 1));
+        let first = start-of(first-card(idx));
+        let room = self.width + gap - (start-of(first-card(idx + 1)) - first);
+        let offset = first - (align == CarouselAlign.start ? 0px : align == CarouselAlign.end ? room : room/2);
+        if loop || whitespace { return offset; }
+        let last = max(0px,content - self.width);
+        if page <= 0 || pages <= 1 { return 0px; }
+        if page >= pages - 1 || offset >= last - 1px { return last; }
+        return offset <= 1px ? 0px : offset;
+    }
+    // Binary search the actual snap coordinates, including variable-width groups.
+    pure function narrow(r:SnapSearch) -> SnapSearch {
+        if r.low >= r.high { return r; }
+        let mid = r.low + floor((r.high - r.low)/2);
+        return snap(mid) < r.point ? {low:mid + 1,high:r.high,point:r.point}
+                                  : {low:r.low,high:mid,point:r.point};
+    }
+    pure function narrow-four(r:SnapSearch) -> SnapSearch {
+        return narrow(narrow(narrow(narrow(r))));
+    }
+    pure function nearest(pos:length) -> int {
+        let origin = snap(0);
+        let x = loop ? pos - floor((pos - origin)/max(1px,content))*content : clamp(pos,origin,snap(pages - 1));
+        let initial = {low:0,high:pages,point:x};
+        let a = narrow-four(narrow-four(initial));
+        let b = narrow-four(narrow-four(a));
+        let c = narrow-four(narrow-four(b));
+        let i = narrow-four(narrow-four(c)).low;
+        if i == 0 { return 0; }
+        if i == pages {
+            return loop && origin + content - x <= x - snap(i - 1) ? 0 : i - 1;
+        }
+        // keepSnaps can pin several leading cards at the same origin.
+        if x - snap(i - 1) <= snap(i) - x { return snap(i - 1) == origin ? 0 : i - 1; }
+        return i;
+    }
+    public pure function drag-step(distance:length, force:length) -> int {
+        if pages < 2 { return 0; }
+        let pos = snap(active) + (rtl ? distance : -distance);
+        let momentum = rtl ? force : -force;
+        let projected = pos + momentum;
+        if abs(momentum) < clamp(self.width/5,50px,225px) {
+            return nearest(projected) - active;
+        }
+        if nearest(pos) == active {
+            let direction = momentum > 0px ? 1 : -1;
+            return loop ? direction : nearest(snap(clamp(active + direction,0,pages - 1))) - active;
+        }
+        // Embla halves the remaining snap distance once a boundary was crossed.
+        let target = snap(nearest(projected));
+        let delta = target - pos;
+        let remaining = loop ? delta - round(delta/content)*content :
+            projected < snap(0) || projected > snap(pages - 1) ? momentum : delta;
+        return nearest(pos + remaining/2) - active;
+    }
+    // Accumulate turns so crossing the seam animates by the shorter distance.
+    private property <int> turn;
+    private property <int> previous;
+    changed active => {
+        if loop && content > 0px {
+            let delta = snap(active) - snap(previous);
+            if delta > content/2 { turn -= 1; }
+            else if delta < -content/2 { turn += 1; }
+        } else { turn = 0; }
+        previous = active;
+    }
+    changed pages => { turn = 0; previous = active; }
+    private property <length> scroll: snap(active) + (loop ? turn*content : 0px) - (rtl ? -drag : drag);
+    animate scroll { duration: reduced-motion || dragging ? 0ms : S.duration-slow(root.theme-index); easing: ease-out; }
+    // Embla only translates cards at either end of the track. A card exactly
+    // outside the initial viewport must not be pulled into the shadow gutter.
+    private property <length> phase: loop ? scroll - floor((scroll - snap(0))/max(1px,content))*content : scroll;
+    for slide[i] in root.slides: RCarouselCard { theme-index: root.theme-index;
+        slide: slide; elevated: root.elevated; width: root.start-of(i + 1) - origin - root.gap; height: root.height;
+        private property <length> origin: root.start-of(i);
+        private property <length> raw: origin - root.phase;
+        private property <bool> head: origin < root.width + root.snap(0) - 1px;
+        private property <bool> tail: root.content - origin - self.width < -root.snap(0);
+        private property <length> logical: !root.loop ? raw :
+            head && raw + root.content <= root.width - 0.5px ? raw + root.content :
+            tail && raw > root.width - 0.5px ? raw - root.content : raw;
+        z: root.loop && (head || tail) ? 1 : 0;
+        x: root.rtl ? root.width - self.width - logical : logical;
+    }
+    @children
+}
+export component RCarouselViewport inherits Rectangle {
+    in property <int> theme-index: -1;
+    in property <bool> draggable;
+    out property <length> offset: drag.pressed ? drag.mouse-x - drag.pressed-x : 0px;
+    out property <bool> dragging: drag.pressed;
+    in property <bool> child-focus;
+    out property <bool> autoplay-paused: child-focus || drag.pressed || drag.has-hover || passive.has-hover;
+    callback swiped(int);
+    callback released(length,length);
+    in property <duration> pointer-time: -1ms;
+    pure function event-time() -> duration {
+        return pointer-time < 0ms ? animation-tick() : pointer-time;
+    }
+    private property <duration> started;
+    private property <duration> latest;
+    private property <length> origin;
+    private property <length> last-x;
+    in property <bool> elevated;
+    clip: !elevated;
+    passive := TouchArea { enabled: !root.draggable; }
+    @children
+    drag := TouchArea {
+        enabled: root.draggable;
+        moved => {
+            if self.pressed {
+                root.latest = root.event-time();
+                root.last-x = self.mouse-x;
+                if root.latest - root.started > 170ms {
+                    root.started = root.latest;
+                    root.origin = root.last-x;
+                }
+            }
+        }
+        pointer-event(e) => {
+            if e.button != PointerEventButton.left { return; }
+            if e.kind == PointerEventKind.down {
+                root.started = root.event-time();
+                root.latest = root.started;
+                root.origin = self.mouse-x;
+                root.last-x = root.origin;
+            } else if e.kind == PointerEventKind.up {
+                let now = root.event-time();
+                let elapsed = (now - root.started)/1ms;
+                let speed = (root.last-x - root.origin)/max(1,elapsed);
+                let force = elapsed > 0 && now - root.latest <= 170ms && abs(speed) > 0.1px ? speed*300 : 0px;
+                let delta = root.last-x - self.pressed-x;
+                root.released(delta,force);
+                let flick = abs(force) >= clamp(root.width/5,50px,225px);
+                if flick || abs(delta + force) > root.width/2 {
+                    root.swiped((flick ? force : delta + force) < 0px ? 1 : -1);
+                }
+            }
+        }
+    }
+}
+export component RCarouselNavButton inherits Rectangle {
+    in property <int> theme-index: -1;
+    in property <bool> selected;
+    in property <bool> brand;
+    in property <bool> show-focus;
+    in property <bool> held;
+    in property <string> aria-label;
+    callback point();
+    callback activate();
+    accessible-role: tab; accessible-checkable: true; accessible-checked: selected; accessible-label: aria-label; accessible-action-default => { activate(); }
+    width: 24px; height: 24px;
+    private property <bool> down: held || (hit.pressed && hit.has-hover);
+    Rectangle {
+        width: root.selected ? S.spacing-horizontal-l(root.theme-index) : S.spacing-horizontal-s(root.theme-index);
+        height: S.spacing-vertical-s(root.theme-index); border-radius: S.border-radius-medium(root.theme-index);
+        background: root.brand && (root.selected || hit.has-hover || root.down) ? (root.down ? S.color-compound-brand-background-pressed(root.theme-index) :
+            hit.has-hover ? S.color-compound-brand-background-hover(root.theme-index) : S.color-compound-brand-background(root.theme-index)) : S.color-neutral-foreground1(root.theme-index);
+        opacity: root.brand && (root.selected || hit.has-hover || root.down) ? 1 : root.down ? (root.selected ? 0.65 : 1) : hit.has-hover ? 0.75 : root.selected ? 1 : 0.6;
+    }
+    if show-focus: Rectangle {
+        width: 28px; height: 28px; border-width: S.stroke-width-thick(root.theme-index);
+        border-color: S.color-stroke-focus2(root.theme-index); border-radius: S.border-radius-medium(root.theme-index);
+    }
+    hit := TouchArea {
+        mouse-cursor: pointer;
+        pointer-event(e) => { if e.kind == PointerEventKind.down { root.point(); } }
+        clicked => { root.activate(); }
+    }
+}
+export component RCarouselNavImageButton inherits Rectangle {
+    in property <int> theme-index: -1;
+    in property <image> source;
+    in property <bool> selected;
+    in property <bool> show-focus;
+    in property <string> aria-label;
+    callback point();
+    callback activate();
+    accessible-role: tab; accessible-label: aria-label; accessible-checkable: true; accessible-checked: selected;
+    accessible-action-default => { activate(); }
+    width: selected ? 52px : 44px; height: self.width;
+    border-radius: S.border-radius-small(root.theme-index);
+    // The React image tab retains the Chromium ButtonFace surface.
+    background: #efefef;
+    Image {
+        accessible-role: none; source: root.source; image-fit: contain;
+        width: parent.width - 4px; height: parent.height - 4px;
+    }
+    if show-focus: Rectangle {
+        border-width: S.stroke-width-thick(root.theme-index); border-color: #101010; border-radius: S.border-radius-medium(root.theme-index);
+        Rectangle {
+            x: -1px; y: -1px; width: parent.width + 2px; height: parent.height + 2px;
+            border-width: 1px; border-color: #fff; border-radius: S.border-radius-medium(root.theme-index) + 1px;
+        }
+    }
+    TouchArea {
+        mouse-cursor: pointer;
+        pointer-event(e) => { if e.kind == PointerEventKind.down { root.point(); } }
+        clicked => { root.activate(); }
+    }
+}
+export component RCarouselNav inherits FocusScope {
+    in property <int> theme-index: -1;
+    accessible-role: tab-list;
+    private property <bool> images: thumbnails.length > 0;
+    in property <int> count;
+    in property <int> active;
+    in property <bool> rtl;
+    in property <bool> brand;
+    in property <[string]> labels;
+    in property <[image]> thumbnails;
+    callback select(int);
+    private property <int> cursor;
+    private property <bool> keyboard;
+    private property <bool> held;
+    out property <int> focused: self.has-focus ? cursor : -1;
+    width: images ? count*52px + 8px : count*24px; height: images ? 52px : 24px;
+    enabled: count > 0;
+    focus-gained(reason) => { cursor = active; keyboard = reason == FocusReason.tab-navigation; }
+    focus-lost(reason) => { held = false; }
+    key-pressed(e) => {
+        if e.text == Key.LeftArrow || e.text == Key.RightArrow {
+            cursor = clamp(cursor + ((e.text == Key.RightArrow) != rtl ? 1 : -1),0,count - 1);
+        } else if e.text == Key.Home { cursor = 0; }
+        else if e.text == Key.End { cursor = count - 1; }
+        else if e.text == Key.Return { select(cursor); }
+        else if e.text == Key.Space { held = true; }
+        else { return reject; }
+        keyboard = true; return accept;
+    }
+    key-released(e) => {
+        if held && e.text == Key.Space { held = false; select(cursor); return accept; }
+        return reject;
+    }
+    Rectangle { background: S.color-neutral-background-alpha(root.theme-index); border-radius: S.border-radius-x-large(root.theme-index); }
+    for i in (root.images ? root.count : 0): RCarouselNavImageButton { theme-index: root.theme-index;
+        private property <length> start: 4px + i*52px + (i > root.active ? 8px : 0px);
+        x: root.rtl ? root.width - self.width - start : start;
+        source: root.thumbnails[i];
+        aria-label: i < root.labels.length ? root.labels[i] : "" + (i + 1);
+        selected: root.active == i;
+        show-focus: root.keyboard && root.focused == i;
+        point => { root.focus(); root.cursor = i; root.keyboard = false; }
+        activate => { root.select(i); }
+    }
+    for i in (root.images ? 0 : root.count): RCarouselNavButton { theme-index: root.theme-index;
+        x: (root.rtl ? root.count - 1 - i : i)*24px;
+        aria-label: i < root.labels.length ? root.labels[i] : "" + (i + 1);
+        selected: root.active == i; brand: root.brand;
+        held: root.held && root.cursor == i;
+        show-focus: root.keyboard && root.focused == i;
+        point => { root.focus(); root.cursor = i; root.keyboard = false; }
+        activate => { root.select(i); }
+    }
+}
+export component RCarouselButton inherits RFluentButton {
+    in property <bool> previous;
+    width: 32px; height: self.preferred-height; appearance: ButtonAppearance.subtle;
+    icon: previous != self.rtl ? @image-url("../icons/fluent/ChevronLeft20Regular.svg") : @image-url("../icons/fluent/ChevronRight20Regular.svg");
+}
+export component RCarouselAutoplayButton inherits RFluentButton {
+    in property <bool> playing;
+    width: 32px; height: self.preferred-height;
+    toggle: true; controlled: true; checked: playing;
+    stroke: self.down ? S.color-neutral-stroke1-pressed(root.theme-index) : self.over ? S.color-neutral-stroke1-hover(root.theme-index) :
+        self.playing ? S.color-neutral-stroke1(root.theme-index) : S.color-transparent-stroke(root.theme-index);
+    fill: self.down ? S.color-neutral-background1-pressed(root.theme-index) : self.over ? S.color-neutral-background1-hover(root.theme-index) :
+        self.playing ? S.color-neutral-background1-selected(root.theme-index) : S.color-neutral-background-alpha(root.theme-index);
+    ink: self.down ? S.color-neutral-foreground1-pressed(root.theme-index) : self.over ? S.color-neutral-foreground1-hover(root.theme-index) :
+        self.playing ? S.color-neutral-foreground1-selected(root.theme-index) : S.color-neutral-foreground2(root.theme-index);
+    icon: playing ? @image-url("../icons/fluent/PauseCircle20Regular.svg") : @image-url("../icons/fluent/PlayCircle20Regular.svg");
+}
+export component RCarouselNavContainer inherits Rectangle {
+    in property <int> theme-index: -1;
+    in property <int> active;
+    in property <int> count;
+    in property <bool> brand;
+    in property <bool> rtl;
+    in property <bool> wide;
+    in property <bool> overlay;
+    in property <bool> expanded;
+    in property <bool> circular;
+    in property <bool> playback;
+    in property <bool> playing;
+    in property <[string]> labels;
+    in property <[image]> thumbnails;
+    in property <string> previous-label;
+    in property <string> next-label;
+    in property <string> playback-label;
+    callback select(int);
+    callback toggle-playback();
+    in property <length> viewport-height;
+    out property <length> natural-height: max(prev.height,next.height,dots.height,playback ? play.height : 0px);
+    height: expanded ? viewport-height : natural-height;
+    private property <length> play-width: playback ? 32px : 0px;
+    private property <length> pad: expanded || (overlay && wide) ? S.spacing-horizontal-m(root.theme-index) : wide ? 0px : (self.width - play-width - dots.width - 80px)/2;
+    out property <int> focused: play.focused ? 0 : prev.focused ? (playback ? 1 : 0) :
+        dots.focused >= 0 ? dots.focused + (playback ? 2 : 1) : next.focused ? count + (playback ? 2 : 1) : -1;
+    background-focus := FocusScope { focus-on-tab-navigation: false; focus-on-click: false; }
+    // Only disabled controls intercept clicks. Empty spaces belong to the draggable viewport.
+    if !prev.enabled || !next.enabled: TouchArea {
+        x: !prev.enabled ? prev.x : next.x;
+        y: !prev.enabled ? prev.y : next.y;
+        width: 32px; height: !prev.enabled ? prev.height : next.height;
+        pointer-event(e) => { if e.kind == PointerEventKind.down { background-focus.focus(); } }
+    }
+    play := RCarouselAutoplayButton { theme-index: root.theme-index;
+        visible: root.playback; enabled: root.playback && root.count > 1;
+        playing: root.playing; aria-label: root.playback-label;
+        y: root.expanded ? root.height - self.height - S.spacing-vertical-m(root.theme-index) : (root.height - self.height)/2;
+        x: root.rtl ? root.width - root.pad - self.width : root.pad;
+        activate => { root.toggle-playback(); }
+    }
+    prev := RCarouselButton { theme-index: root.theme-index;
+        previous: true; rtl: root.rtl; aria-label: root.previous-label;
+        x: root.expanded ? (root.rtl ? root.width - root.pad - self.width : root.pad) : root.rtl ? root.width - root.pad - root.play-width - self.width : root.pad + root.play-width;
+        enabled: root.count > 1 && (root.circular || root.active > 0);
+        activate => {
+            let by-key = prev.keyboard-active;
+            root.select(root.active - 1);
+            if !root.circular && root.active == 0 { next.restore-focus(by-key); }
+        }
+    }
+    dots := RCarouselNav { theme-index: root.theme-index;
+        x: (root.width - self.width + (root.expanded ? 0px : root.rtl ? -root.play-width : root.play-width))/2;
+        y: root.expanded ? root.height - self.height - S.spacing-vertical-l(root.theme-index) : (root.height - self.height)/2;
+        count: root.count; active: root.active; brand: root.brand; rtl: root.rtl; labels: root.labels; thumbnails: root.thumbnails;
+        select(i) => { root.select(i); }
+    }
+    next := RCarouselButton { theme-index: root.theme-index;
+        rtl: root.rtl; aria-label: root.next-label;
+        x: root.rtl ? root.pad : root.width - root.pad - self.width;
+        enabled: root.count > 1 && (root.circular || root.active < root.count - 1);
+        activate => {
+            let by-key = next.keyboard-active;
+            root.select(root.active + 1);
+            if !root.circular && root.active == root.count - 1 { prev.restore-focus(by-key); }
+        }
+    }
+}
+export component RCarouselProvider inherits Rectangle {
+    in property <int> theme-index: -1;
+    in property <bool> elevated;
+    in property <bool> circular;
+    in property <bool> controlled;
+    in property <duration> autoplay-interval: 4000ms;
+    // Playback and page selection can be controlled independently.
+    in property <bool> playback-controlled;
+    in property <bool> default-playing;
+    in-out property <bool> playing: default-playing;
+    in-out property <int> active-index;
+    callback index-change(int,string);
+    callback playback-change(bool);
+    in property <int> pages;
+    in property <bool> suspended;
+    in property <bool> interaction-paused;
+    out property <int> page-count: max(0,pages);
+    out property <bool> can-previous: page-count > 1 && (circular || active-index > 0);
+    out property <bool> can-next: page-count > 1 && (circular || active-index < page-count - 1);
+    public function select-page-by-index(i:int) { select(i,"click"); }
+    public function select-page-by-direction(previous:bool) -> int {
+        let i = active-index + (previous ? -1 : 1);
+        let target = normalize(i);
+        select(i,"click");
+        return target;
+    }
+    public function enable-autoplay(on:bool) {
+        if playing == on { return; }
+        if !playback-controlled { playing = on; }
+        playback-change(on);
+    }
+    public function reset-autoplay() { if autoplay.running { autoplay.restart(); } }
+    changed page-count => { if !controlled { active-index = clamp(active-index,0,max(0,page-count - 1)); } }
+    pure function normalize(i:int) -> int {
+        if page-count < 1 { return 0; }
+        return circular ? mod(mod(i,page-count) + page-count,page-count) : clamp(i,0,page-count - 1);
+    }
+    public function select(i:int,reason:string) {
+        if page-count < 1 { return; }
+        let target = normalize(i);
+        if !controlled { active-index = target; }
+        if reason == "click" && autoplay.running { autoplay.restart(); }
+        index-change(target,reason);
+    }
+    autoplay := Timer {
+        running: root.playing && root.page-count > 1 && !root.suspended && !root.interaction-paused;
+        interval: max(1ms,root.autoplay-interval);
+        triggered => { root.select(root.active-index + 1 == root.page-count ? 0 : root.active-index + 1,"autoplay"); }
+    }
+}
+export component RCarousel inherits RCarouselProvider {
+    private property <length> inset: root.elevated ? S.spacing-horizontal-l(root.theme-index) : 0px;
+    clip: root.elevated;
+    in property <[CarouselSlide]> slides;
+    in property <bool> brand;
+    in property <bool> rtl;
+    in property <bool> wide;
+    in property <bool> overlay;
+    in property <bool> expanded;
+    in property <bool> draggable;
+    in property <bool> reduced-motion;
+    in property <bool> playback;
+    in property <[string]> labels;
+    in property <[image]> thumbnails;
+    in property <string> previous-label: "Previous";
+    in property <string> next-label: "Next";
+    in property <string> playback-label: "Playback";
+    out property <int> focused: nav.focused;
+    in property <length> card-width;
+    in property <[length]> card-widths;
+    in property <int> group-size;
+    in property <CarouselAlign> align;
+    in property <bool> whitespace;
+    out property <int> first-card-index: slider.first-card(root.active-index);
+    out property <int> group-count: slider.first-card(root.active-index + 1) - first-card-index;
+    public function refresh-widths() { slider.refresh(); }
+    pages: slider.pages;
+    interaction-paused: view.autoplay-paused;
+    in property <duration> pointer-time: -1ms;
+    in property <bool> viewport-focus;
+    out property <bool> viewport-paused: view.autoplay-paused;
+    public function select-card(card:int) -> int {
+        let page = slider.page-of(card);
+        if page >= 0 { root.select(page,"focus"); }
+        return page;
+    }
+    view := RCarouselViewport { theme-index: root.theme-index;
+        x: root.inset; y: root.inset; width: max(0px,root.width - root.inset*2);
+        height: max(0px,root.height - root.inset*2 - root.inline-space);
+        elevated: root.elevated;
+        draggable: root.draggable; child-focus: root.viewport-focus; pointer-time: root.pointer-time;
+        released(distance,force) => {
+            let step = slider.drag-step(distance,force);
+            if step != 0 { root.select(root.active-index + step,"drag"); }
+        }
+        slider := RCarouselSlider { theme-index: root.theme-index;
+            elevated: root.elevated; card-width: root.card-width; card-widths: root.card-widths; group-size: root.group-size; align: root.align;
+            whitespace: root.whitespace; circular: root.circular;
+            slides: root.slides; active: root.active-index; rtl: root.rtl; reduced-motion: root.reduced-motion;
+            drag: view.offset; dragging: view.dragging;
+        }
+    }
+    out property <length> inline-space: overlay || expanded ? 0px : nav.natural-height + S.spacing-vertical-m(root.theme-index);
+    nav := RCarouselNavContainer { theme-index: root.theme-index;
+        x: root.inset; width: view.width;
+        y: root.expanded ? 0px : root.height - self.height - (root.overlay ? S.spacing-vertical-m(root.theme-index) : root.inset);
+        overlay: root.overlay; expanded: root.expanded; viewport-height: root.height;
+        count: root.page-count; active: root.active-index; rtl: root.rtl; brand: root.brand;
+        circular: root.circular; wide: root.wide; playback: root.playback; playing: root.playing;
+        previous-label: root.previous-label; next-label: root.next-label; playback-label: root.playback-label;
+        labels: root.labels; thumbnails: root.thumbnails;
+        select(i) => { root.select(i,"click"); }
+        toggle-playback => { root.enable-autoplay(!root.playing); }
+    }
+}

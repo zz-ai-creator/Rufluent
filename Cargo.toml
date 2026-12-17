@@ -1,0 +1,16 @@
+[workspace]
+
+[package]
+name = "rufluent"
+version = "0.1.0-alpha.1"
+edition = "2024"
+license = "MIT"
+description = "Avatar initials and deterministic Fluent UI palette selection for Rufluent"
+repository = "https://github.com/zz-ai-creator/Rufluent"
+keywords = ["avatar", "fluent", "slint", "ui"]
+categories = ["gui"]
+include = ["/lib.rs", "/host/avatar.rs", "/README.md", "/LICENSE", "/licenses/microsoft-fluentui.txt"]
+publish = ["crates-io"]
+
+[lib]
+path = "lib.rs"

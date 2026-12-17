@@ -1,0 +1,839 @@
+import { FluentFonts } from "typography.slint";
+import { QueryText } from "query-text.slint";
+import { ListOption, ROption } from "listbox.slint";
+import { RTextFieldCore, RTextEditing } from "inputs.slint";
+import { RFieldFrame } from "frame.slint";
+import { RShadow } from "shadow.slint";
+import { Scoped as S } from "../tokens/scoped.slint";
+export { ListOption }
+export enum ComboSize { medium, small, large }
+export enum ComboAppearance { outline, underline, filled-lighter, filled-darker }
+
+export component RComboboxProvider inherits Rectangle {
+    in property <int> theme-index: -1;
+    in property <bool> rtl;
+    in property <bool> multiselect;
+    in property <bool> freeform;
+    in property <bool> button-trigger;
+    in property <bool> clearable;
+    in property <string> clear-label: "Clear selection";
+    in property <bool> read-only;
+    in property <bool> required;
+    in property <string> name;
+    in property <string> default-value;
+    in property <bool> has-default-value: default-value != "";
+    out property <bool> value-missing: !button-trigger && enabled && !read-only && required && value == "";
+    out property <bool> submits-value: !button-trigger && enabled && name != "";
+    out property <string> form-value: value;
+    out property <bool> show-clear: clearable && enabled && !multiselect && selected-index >= 0 && selected-index < items.length;
+    private property <bool> initial-text: true;
+    // Keep stable option values independently of the current list page.
+    in property <[string]> default-selected-options;
+    in property <bool> value-selection: default-selected-options.length > 0;
+    private property <bool> keyed: multiselect && value-selection && !controlled;
+    private property <[string]> keys: [];
+    // Row hints are validated against the current model at each selection.
+    private property <[int]> hints: [];
+    private property <int> seeded;
+    pure function half(b:{lo:int,hi:int},v:string) -> {lo:int,hi:int} {
+        if b.lo >= b.hi { return b; }
+        let mid = floor((b.lo+b.hi)/2);
+        return keys[mid] < v ? {lo:mid+1,hi:b.hi} : {lo:b.lo,hi:mid};
+    }
+    pure function four(b:{lo:int,hi:int},v:string) -> {lo:int,hi:int} {
+        return half(half(half(half(b,v),v),v),v);
+    }
+    pure function lower(v:string) -> int {
+        let b = four(four(four({lo:0,hi:keys.length},v),v),v);
+        if b.lo == b.hi { return b.lo; }
+        let c = four(four(four(b,v),v),v);
+        return four(four(c,v),v).lo;
+    }
+    pure function has-key(v:string) -> bool {
+        let pos = lower(v);
+        return pos < keys.length && keys[pos] == v;
+    }
+    function change-key(v:string,on:bool,row:int) {
+        let pos = lower(v);
+        if pos < keys.length && keys[pos] == v {
+            if !on { keys.remove(pos); hints.remove(pos); }
+        } else if on { keys.insert(pos,v); hints.insert(pos,row); }
+    }
+    function seed-one() {
+        if !keyed || seeded >= default-selected-options.length { return; }
+        change-key(default-selected-options[seeded],true,-1);
+        seeded += 1;
+    }
+    function seed-batch() {
+        seed-one(); seed-one(); seed-one(); seed-one();
+        seed-one(); seed-one(); seed-one(); seed-one();
+    }
+    Timer { interval:1ms; running:root.keyed && root.seeded < root.default-selected-options.length;
+        triggered => { root.seed-batch(); } }
+    // React registers options in a Map. Reordering an existing option
+    // preserves its position. Changed or re-mounted options register last.
+    private property <[ListOption]> registered;
+    private property <[ListOption]> next-order;
+    private property <[int]> by-value;
+    private property <[ListOption]> incoming;
+    private property <[bool]> retained;
+    private property <int> phase;
+    private property <int> cursor;
+    private property <bool> pending-summary;
+    pure function narrow(b:{lo:int,hi:int},v:string) -> {lo:int,hi:int} {
+        if b.lo >= b.hi { return b; }
+        let mid = floor((b.lo+b.hi)/2);
+        return incoming[by-value[mid]].value < v ? {lo:mid+1,hi:b.hi} : {lo:b.lo,hi:mid};
+    }
+    pure function narrow-four(b:{lo:int,hi:int},v:string) -> {lo:int,hi:int} {
+        return narrow(narrow(narrow(narrow(b,v),v),v),v);
+    }
+    pure function rank(v:string) -> int {
+        let a = narrow-four(narrow-four({lo:0,hi:by-value.length},v),v);
+        if a.lo == a.hi { return a.lo; }
+        let b = narrow-four(narrow-four(a,v),v);
+        if b.lo == b.hi { return b.lo; }
+        let c = narrow-four(narrow-four(b,v),v);
+        return narrow-four(narrow-four(c,v),v).lo;
+    }
+    // With an unchanged prefix of keys, survivors already have the right
+    // order. Avoid indexing the whole incoming model for simple text edits.
+    function register-step() {
+        if phase == 4 {
+            if cursor >= items.length { phase = 3; cursor = 0; return; }
+            let row = items[cursor];
+            if cursor < registered.length {
+                let old = registered[cursor];
+                if old.value != row.value {
+                    cursor = 0; phase = 1; next-order = []; incoming = []; return;
+                }
+                if old.text == row.text && old.disabled == row.disabled { next-order.push(row); }
+                else { incoming.push(row); }
+            } else { incoming.push(row); }
+            cursor += 1;
+        } else if phase == 1 {
+            if cursor < items.length {
+                let row = items[cursor];
+                let pos = rank(row.value);
+                incoming.push(row);
+                by-value.insert(pos,cursor);
+                retained.push(false);
+                cursor += 1;
+            } else { phase = 2; cursor = 0; }
+        } else if phase == 2 {
+            if cursor < registered.length {
+                let old = registered[cursor];
+                let pos = rank(old.value);
+                if pos < by-value.length {
+                    let i = by-value[pos];
+                    let row = incoming[i];
+                    if row.value == old.value && row.text == old.text && row.disabled == old.disabled {
+                        next-order.push(row); retained[i] = true;
+                    }
+                }
+                cursor += 1;
+            } else { phase = 3; cursor = 0; }
+        } else if phase == 3 {
+            if cursor < incoming.length {
+                if retained.length == 0 || !retained[cursor] { next-order.push(incoming[cursor]); }
+                cursor += 1;
+            } else {
+                registered = next-order; next-order = []; by-value = []; incoming = []; retained = []; phase = 0;
+                if pending-summary { refresh-summary(); }
+            }
+        }
+    }
+    function register-eight() {
+        register-step(); register-step(); register-step(); register-step();
+        register-step(); register-step(); register-step(); register-step();
+    }
+    function register-batch() {
+        register-eight(); register-eight(); register-eight(); register-eight();
+    }
+    function register-list() {
+        phase = 0; by-value = []; incoming = []; retained = []; next-order = [];
+        if !keyed || !button-trigger || items.length == 0 {
+            registered = [];
+            if pending-summary { refresh-summary(); }
+            return;
+        }
+        cursor = 0; phase = 4; register-batch();
+    }
+    Timer { interval: 1ms; running: root.phase != 0; triggered => { root.register-batch(); } }
+    private property <string> summary;
+    private property <[ListOption]> summary-rows;
+    private property <int> summary-index;
+    private property <string> buffer;
+    // During registration, project a small selection through the previous
+    // registration order. Newly mounted options follow in current row order.
+    private property <[int]> additions;
+    pure function halve-rows(b:{lo:int,hi:int},n:int) -> {lo:int,hi:int} {
+        if b.lo >= b.hi { return b; }
+        let mid = floor((b.lo+b.hi)/2);
+        return additions[mid] < n ? {lo:mid+1,hi:b.hi} : {lo:b.lo,hi:mid};
+    }
+    function remember(i:int) -> bool {
+        if i >= keys.length { return true; }
+        let n = hints[i];
+        if n < 0 || n >= items.length || items[n].value != keys[i] { return false; }
+        if phase == 0 && (n >= registered.length || registered[n].value != keys[i]) { return false; }
+        let b = halve-rows(halve-rows(halve-rows({lo:0,hi:additions.length},n),n),n);
+        additions.insert(b.lo,n);
+        return true;
+    }
+    function append-row(row:ListOption) {
+        buffer += (buffer == "" ? "" : ", ") + row.text;
+    }
+    function append-new(i:int) {
+        if i < additions.length && additions[i] >= 0 { append-row(items[additions[i]]); }
+    }
+    function project-old() {
+        if summary-index >= registered.length { return; }
+        let old = registered[summary-index];
+        summary-index += 1;
+        let pos = lower(old.value);
+        if pos >= keys.length || keys[pos] != old.value { return; }
+        let n = hints[pos];
+        let row = items[n];
+        if old.text != row.text || old.disabled != row.disabled { return; }
+        append-row(row);
+        mark-retained(0,n); mark-retained(1,n); mark-retained(2,n); mark-retained(3,n);
+        mark-retained(4,n); mark-retained(5,n); mark-retained(6,n); mark-retained(7,n);
+    }
+    function mark-retained(i:int,n:int) {
+        if i < additions.length && additions[i] == n { additions[i] = -1; }
+    }
+    function project-eight() {
+        project-old(); project-old(); project-old(); project-old();
+        project-old(); project-old(); project-old(); project-old();
+    }
+    function project-selection() -> bool {
+        if !keyed || (phase != 0 && registered.length > 32) || keys.length > 8 { return false; }
+        additions = [];
+        if !remember(0) || !remember(1) || !remember(2) || !remember(3) ||
+           !remember(4) || !remember(5) || !remember(6) || !remember(7) { return false; }
+        summary-index = 0; buffer = ""; summary-rows = [];
+        if phase != 0 { project-eight(); project-eight(); project-eight(); project-eight(); }
+        append-new(0); append-new(1); append-new(2); append-new(3);
+        append-new(4); append-new(5); append-new(6); append-new(7);
+        summary = buffer; buffer = ""; additions = [];
+        return true;
+    }
+    function collect() {
+        if summary-index >= summary-rows.length { return; }
+        let row = summary-rows[summary-index];
+        if keyed ? has-key(row.value) : row.selected {
+            buffer += (buffer == "" ? "" : ", ") + row.text;
+        }
+        summary-index += 1;
+        if summary-index == summary-rows.length {
+            summary = buffer; buffer = ""; summary-rows = [];
+            if !initial-text || !has-default-value { value = summary; }
+        }
+    }
+    function collect-batch() {
+        collect(); collect(); collect(); collect(); collect(); collect(); collect(); collect();
+    }
+    function collect-frame() {
+        collect-batch(); collect-batch(); collect-batch(); collect-batch();
+    }
+    function refresh-summary() {
+        if !button-trigger || !multiselect { summary-rows = []; buffer = ""; return; }
+        if project-selection() { pending-summary = false; return; }
+        pending-summary = keyed && phase != 0;
+        if pending-summary { return; }
+        summary-rows = keyed ? registered : items; summary-index = 0; buffer = "";
+        if summary-rows.length == 0 { summary = ""; if !initial-text || !has-default-value { value = ""; } }
+        else { collect-batch(); }
+    }
+    Timer {
+        interval:1ms; running:root.button-trigger && root.multiselect && root.summary-index < root.summary-rows.length;
+        triggered => { root.collect-frame(); }
+    }
+    init => { register-list(); seed-batch(); if !keyed { refresh-summary(); } reconcile(); sync-open(); }
+    public function clear-selection() {
+        if !show-clear { return; }
+        initial-text = false;
+        if !controlled { saved-selection = ""; selected-index = -1; value = ""; }
+        option-select(-1,"",false);
+    }
+    in property <bool> enabled: true;
+    in property <bool> controlled;
+    in property <bool> controlled-open;
+    in property <ComboSize> size;
+    in property <ComboAppearance> appearance;
+    in-out property <[ListOption]> items;
+    in-out property <int> selected-index: -1;
+    in property <string> default-selected-value;
+    private property <string> saved-selection: default-selected-value;
+    private property <string> active-key;
+    private property <int> position;
+    private property <int> found-selection;
+    private property <int> found-active;
+    private property <bool> restoring;
+    private property <string> restore-key;
+    function inspect-item() {
+        if !restoring || position >= items.length { return; }
+        let key = items[position].value;
+        if key != "" && key == saved-selection { found-selection = position; }
+        if key != "" && key == restore-key { found-active = position; }
+        position += 1;
+        if (found-selection >= 0 || controlled || multiselect || saved-selection == "") &&
+            (found-active >= 0 || restore-key == "") { position = items.length; }
+    }
+    function restore-batch() {
+        inspect-item(); inspect-item(); inspect-item(); inspect-item();
+        inspect-item(); inspect-item(); inspect-item(); inspect-item();
+        if position < items.length { return; }
+        restoring = false;
+        if !controlled && !multiselect && saved-selection != "" { selected-index = found-selection; }
+        if open && active-key == restore-key {
+            let next = active-key != "" ? found-active :
+                !multiselect && selected-index >= 0 ? selected-index : -1;
+            if next >= 0 { move(next); }
+            else if !disable-auto-focus && items.length > 0 { move(0); }
+            else if active-index >= 0 { active-index = -1; active-change(-1); }
+        }
+    }
+    function reconcile() {
+        restoring = false;
+        if (controlled || multiselect || saved-selection == "") && (!open || active-key == "") {
+            if open && active-index < 0 && !multiselect && selected-index >= 0 { move(selected-index); }
+            else if open && active-index < 0 && !disable-auto-focus && items.length > 0 { move(0); }
+            else if active-index >= items.length { move(items.length - 1); }
+            return;
+        }
+        restore-key = active-key;
+        position = 0; found-active = -1; found-selection = -1;
+        restoring = true; restore-batch();
+    }
+    Timer { interval: 1ms; running: root.restoring; triggered => { root.restore-batch(); } }
+    changed default-selected-value => { if initial-text { reconcile(); } }
+    in property <bool> default-open;
+    in property <bool> disable-auto-focus;
+    in-out property <bool> open: default-open;
+    private property <bool> applied-open;
+    function sync-open() {
+        if applied-open == open { return; }
+        applied-open = open;
+        if !open { queued-keys = []; move(-1); }
+        else if !restoring && active-index < 0 && (!disable-auto-focus || (!multiselect && selected-index >= 0)) {
+            move(!multiselect && selected-index >= 0 ? selected-index : 0);
+        }
+    }
+    changed open => { sync-open(); }
+    in-out property <string> value: initial-text && (has-default-value || default-selected-value != "") ? default-value : committed;
+    out property <int> active-index: -1;
+    out property <bool> keyboard;
+    out property <int> focus-visible-index: open && keyboard ? active-index : -1;
+    public function pointer-pressed() { keyboard = false; }
+    callback option-select(int,string,bool);
+    callback open-change(bool);
+    callback active-change(int);
+    callback input-event(string);
+    callback edited(string);
+    private property <string> committed: multiselect && button-trigger ? summary : !multiselect && selected-index >= 0 && selected-index < items.length ? items[selected-index].text : "";
+    private property <int> scan;
+    private property <string> term;
+    private property <bool> searching;
+    private property <bool> trimming;
+    pure public function checked(i:int) -> bool {
+        return i >= 0 && i < items.length && (keyed ? has-key(items[i].value) : multiselect ? items[i].selected : selected-index == i);
+    }
+    public function move(i:int) {
+        searching = false;
+        let next = clamp(i,-1,items.length - 1);
+        active-key = next < 0 ? "" : items[next].value;
+        if next != active-index { active-index = next; active-change(next); }
+    }
+    public function set-open(v:bool,by-key:bool) {
+        if (v && !enabled) || v == open { return; }
+        keyboard = by-key;
+        open-change(v);
+        if !controlled-open { open = v; }
+        sync-open();
+    }
+    public function select(i:int) {
+        if !enabled || i < 0 || i >= items.length || items[i].disabled { return; }
+        let on = !multiselect || !checked(i);
+        let id = items[i].value;
+        if !controlled {
+            if keyed { change-key(id,on,i); }
+            else if multiselect { items[i].selected = on; }
+            else { saved-selection = id; selected-index = i; }
+        }
+        initial-text = false;
+        // A sole selected value cannot depend on option registration order.
+        if keyed && button-trigger && (keys.length == 0 || (on && keys.length == 1)) {
+            pending-summary = false; summary-rows = []; buffer = "";
+            summary = on ? items[i].text : "";
+        } else { refresh-summary(); }
+        value = committed;
+        move(i);
+        option-select(i,id,on);
+        if !multiselect { set-open(false,keyboard); }
+    }
+    private property <string> typed;
+    private property <string> repeat-key;
+    private property <int> left-to-check;
+    prefix-reset := Timer { interval:500ms; running:false; triggered => { root.typed = ""; self.stop(); } }
+    function lookup(c:string) {
+        typed += c;
+        prefix-reset.restart();
+        if !open { set-open(true,true); return; }
+        trimming = false; term = typed;
+        repeat-key = typed.character-count > 1 && typed.replace-all(c,"") == "" ? c : "";
+        scan = max(0,active-index + (typed.character-count == 1 ? 1 : 0));
+        left-to-check = items.length;
+        searching = true; batch();
+    }
+    function examine() {
+        if !searching { return; }
+        if button-trigger {
+            if left-to-check <= 0 || items.length == 0 {
+                if repeat-key == "" || items.length == 0 { move(-1); return; }
+                term = repeat-key; repeat-key = "";
+                left-to-check = items.length; scan = active-index + 1;
+            }
+            if scan >= items.length { scan = 0; }
+            if items[scan].text.to-lowercase().starts-with(term) { move(scan); }
+            else { left-to-check -= 1; scan += 1; }
+            return;
+        }
+        if scan >= items.length || term == "" {
+            move(-1);
+            if !multiselect && selected-index >= 0 {
+                if !controlled { clearing-for-input = true; saved-selection = ""; selected-index = -1; }
+                option-select(-1,"",false);
+            }
+        } else if items[scan].text.to-lowercase().starts-with(term) { move(scan); }
+        else { scan += 1; }
+    }
+    function batch() {
+        if trimming {
+            term = QueryText.trim-batch(term);
+            trimming = QueryText.edge-space(term) != "";
+            if trimming { return; }
+        }
+        examine();examine();examine();examine();examine();examine();examine();examine(); }
+    Timer { interval: 1ms; running: root.searching; triggered => { root.batch(); } }
+    public function input(s:string) {
+        if !enabled || read-only || button-trigger { return; }
+        initial-text = false;
+        value = s; keyboard = true; trimming = true;
+        edited(s);
+        term = s.to-lowercase(); scan = 0; searching = true; batch();
+    }
+    public function cancel() {
+        if !freeform && !(initial-text && default-selected-value != "") { value = committed; }
+        set-open(false,keyboard);
+    }
+    // Keep navigation in order while a replacement model is being scanned.
+    // Never commit the row now occupying the previous active index.
+    private property <[KeyEvent]> queued-keys: [];
+    Timer {
+        interval: 1ms;
+        running: root.queued-keys.length > 0 && !root.restoring && !root.rows-dirty;
+        triggered => {
+            let event = root.queued-keys[0];
+            root.queued-keys.remove(0);
+            if root.open && root.enabled { root.apply-key(event); }
+        }
+    }
+    private property <bool> typing;
+    public function handle(e:KeyEvent) -> bool {
+        if !enabled { return false; }
+        if open && (queued-keys.length > 0 || stale-active || restoring || rows-dirty) &&
+            (e.text == Key.UpArrow || e.text == Key.DownArrow || e.text == Key.Return ||
+             e.text == Key.Home || e.text == Key.End || e.text == Key.PageDown ||
+             e.text == Key.PageUp || (e.text == Key.Space && (button-trigger || !typing))) {
+            if stale-active && !restoring { rows-dirty = true; }
+            queued-keys.push(e);
+            return true;
+        }
+        if e.text == Key.Escape || e.text == Key.Tab || e.text == Key.Backtab { queued-keys = []; }
+        return apply-key(e);
+    }
+    function apply-key(e:KeyEvent) -> bool {
+        keyboard = true;
+        if !e.modifiers.control && !e.modifiers.alt && !e.modifiers.meta &&
+            e.text.character-count == 1 && e.text != Key.Delete && e.text > " " && e.text < "\u{e000}" {
+            if button-trigger { lookup(e.text.to-lowercase()); return true; }
+            typing = true;
+            if !open { set-open(true,true); }
+        }
+        if e.text == Key.DownArrow || e.text == Key.UpArrow || e.text == Key.Home ||
+            e.text == Key.End || e.text == Key.PageDown || e.text == Key.PageUp {
+            typing = false;
+        }
+        if !button-trigger && !open && e.text == Key.Return {
+            typing = false;
+            set-open(true,true); return true;
+        }
+        if open && (e.text == Key.Tab || e.text == Key.Backtab) {
+            // Forward Tab skips the trigger when the dropdown has no clear button.
+            let backward = e.text == Key.Backtab || e.modifiers.shift;
+            if !multiselect && active-index >= 0 && (!button-trigger || backward || show-clear) {
+                select(active-index);
+            }
+            if button-trigger { set-open(false,true); }
+            else if backward { cancel(); }
+            return false;
+        }
+        if open && (e.text == Key.Home || e.text == Key.End || e.text == Key.PageDown || e.text == Key.PageUp) {
+            move(e.text == Key.Home ? 0 : e.text == Key.End ? items.length - 1 :
+                max(0,active-index + (e.text == Key.PageDown ? 10 : -10)));
+            return true;
+        }
+        if (open && e.text == Key.UpArrow && e.modifiers.alt) ||
+            (open && !typing && e.text == Key.Space) || (button-trigger && (e.text == Key.Space || e.text == Key.Return)) {
+            if open { if active-index < 0 && !multiselect { set-open(false,true); } else { select(active-index); } } else { set-open(true,true); }
+            return true;
+        }
+        if e.text == Key.Escape && open {
+            cancel(); return true;
+        }
+        if e.text == Key.DownArrow || e.text == Key.UpArrow {
+            if !open { set-open(true,true); }
+            else { move(max(0,active-index + (e.text == Key.DownArrow ? 1 : -1))); }
+            return true;
+        }
+        if open && e.text == Key.Return {
+            if active-index < 0 && !multiselect { cancel(); }
+            else { select(active-index); }
+            return true;
+        }
+        return false;
+    }
+    changed enabled => { if !enabled { set-open(false,false); } }
+    // A model may notify row changes without replacing the items property.
+    // Follow two rows in the common case. Only a missing key needs a wider
+    // watch to detect its return at an arbitrary position in the same model.
+    private property <int> row-count: items.length;
+    private property <bool> follow-selection: !controlled && !multiselect && saved-selection != "";
+    private property <bool> follow-active: open && active-key != "";
+    private property <bool> stale-selection: follow-selection && selected-index >= 0 &&
+        (selected-index >= row-count || items[selected-index].value != saved-selection);
+    private property <bool> stale-active: follow-active && active-index >= 0 &&
+        (active-index >= row-count || items[active-index].value != active-key);
+    private property <bool> watch-keys: (follow-selection && selected-index < 0) ||
+        (follow-active && active-index < 0);
+    changed stale-selection => { if stale-selection { rows-dirty = true; } }
+    changed stale-active => { if stale-active { rows-dirty = true; } }
+    private property <bool> rows-dirty;
+    changed row-count => { rows-dirty = true; }
+    changed items => { rows-dirty = true; }
+    for block in ((root.watch-keys || (root.keyed && root.button-trigger)) ? ceil(root.row-count / 8) : 0): Rectangle {
+        width: 0px; height: 0px;
+        private property <int> first: block * 8;
+        pure function key-at(offset:int) -> ListOption {
+            return first + offset < root.row-count ? root.items[first + offset] : {};
+        }
+        private property <{a:ListOption,b:ListOption,c:ListOption,d:ListOption,e:ListOption,f:ListOption,g:ListOption,h:ListOption}> ids: {
+            a:key-at(0), b:key-at(1), c:key-at(2), d:key-at(3),
+            e:key-at(4), f:key-at(5), g:key-at(6), h:key-at(7)
+        };
+        changed ids => { root.rows-dirty = true; }
+    }
+    changed rows-dirty => {
+        if rows-dirty {
+            rows-dirty = false;
+            register-list();
+            if !keyed { refresh-summary(); }
+            reconcile();
+        }
+    }
+    changed multiselect => { if !keyed { refresh-summary(); } }
+    changed button-trigger => { if !keyed { refresh-summary(); } }
+    // Clearing a selection during a closed-list edit must preserve the draft.
+    private property <bool> clearing-for-input;
+    changed selected-index => {
+        let preserve = clearing-for-input && selected-index < 0;
+        clearing-for-input = false;
+        if !preserve && !multiselect && !initial-text && (selected-index >= 0 || saved-selection == "") && (button-trigger || !open) { value = committed; }
+    }
+    @children
+}
+
+export component REditableCombobox inherits RComboboxProvider {
+    in property <int> min-length: -1;
+    in property <int> max-length: -1;
+    in property <string> pattern;
+    in property <bool> pattern-enabled: pattern != "";
+    out property <bool> pattern-mismatch: !self.button-trigger && pattern-enabled && self.form-value != "" &&
+        (pattern == "" || RTextEditing.pattern-mismatch(pattern,self.form-value));
+    in-out property <string> custom-validity;
+    out property <bool> custom-error: editor.custom-error;
+    out property <bool> will-validate: editor.will-validate;
+    out property <bool> valid: editor.valid;
+    out property <bool> too-short: editor.too-short;
+    out property <string> validation-message: editor.validation-message;
+    callback validation-failed();
+    callback submit-requested();
+    public function check-validity() -> bool { return editor.check-validity(); }
+    public function reset-form() { editor.reset-form(); }
+    in property <string> lang: FluentFonts.language;
+    in property <string> font-context;
+    in property <string> font-family: font-context != "" ? font-context : S.face-base(root.theme-index, FluentFonts.text-face(lang, root.value == "" ? placeholder : root.value));
+    in property <string> label;
+    in property <string> expand-label: label == "" ? "Open" : "Open " + label;
+    in property <string> description;
+    in property <string> field-description;
+    out property <string> effective-description: field-description +
+        (field-description != "" && description != "" ? " " : "") + description;
+    in property <string> placeholder;
+    // Chromium's Windows selection overlay, independent of brand colors.
+    in property <color> selection-fill: #0041c6cc;
+    in property <color> selection-ink: #fff;
+    in property <bool> invalid;
+    private property <bool> error-border: invalid && root.enabled && !editor.focused && !root.clear-focused;
+    private property <length> side: underlined ? 0px : stroke;
+    in property <length> max-list-height: 300px;
+    in property <bool> above;
+    // Coordinates are relative to the surrounding window, not the immediate layout.
+    in property <length> viewport-height;
+    private property <length> room-up: max(0px,self.absolute-position.y - 2px);
+    private property <length> room-down: max(0px,viewport-height - self.absolute-position.y - self.height - 2px);
+    private property <length> desired: min(max-list-height,rows.preferred-height);
+    out property <bool> flipped: above || (viewport-height > 0px && desired > room-down && room-up > room-down);
+    out property <length> list-top: panel.absolute-position.y;
+    out property <length> list-height: panel.height;
+    out property <length> scroll-top: -view.content-y;
+    out property <bool> focused: editor.focused;
+    private property <bool> compact: root.size == ComboSize.small;
+    private property <bool> large: root.size == ComboSize.large;
+    private property <length> icon-size: compact ? 16px : large ? 24px : 20px;
+    private property <length> edge: compact ? S.spacing-horizontal-s-nudge(root.theme-index) : large ? S.spacing-horizontal-m(root.theme-index) : S.spacing-horizontal-m-nudge(root.theme-index);
+    pure function border-pixels(v:length) -> length {
+        return max(1,floor(v/1phx))*1phx;
+    }
+    private property <length> stroke: border-pixels(S.stroke-width-thin(root.theme-index));
+    private property <bool> outlined: root.appearance == ComboAppearance.outline;
+    private property <bool> underlined: root.appearance == ComboAppearance.underline;
+    private property <length> gap: S.spacing-horizontal-x-x-s(root.theme-index);
+    private property <length> button-line: compact ? S.line-height-base200(root.theme-index) :
+        large ? S.line-height-base400(root.theme-index) : S.line-height-base300(root.theme-index);
+    height: root.button-trigger ? max(icon-size,button-line) + (compact ? 6px : large ? (root.show-clear ? 12px : 14px) : 10px)
+        + (underlined ? stroke : 2*stroke) : compact ? 24px : large ? 40px : 32px;
+    min-width: 160px;
+    forward-focus: editor;
+    public function activate-label() { if root.enabled { editor.focus(); root.set-open(true,false); } }
+    public function dismiss() { root.cancel(); editor.clear-focus(); }
+    accessible-role: combobox; accessible-label: label; accessible-description: effective-description;
+    accessible-enabled: root.enabled;
+    accessible-id: root.button-trigger ? "rufluent:dropdown" : "rufluent:editable-combo";
+    accessible-value: root.value;
+    accessible-action-set-value(s) => { root.input(s); }
+    accessible-read-only: root.button-trigger || root.read-only;
+    accessible-action-expand => { if root.enabled { editor.focus(); root.set-open(true,false); } }
+    accessible-expandable: true; accessible-expanded: root.open;
+    accessible-action-default => { if root.open { root.cancel(); } else { root.set-open(true,false); } }
+    RFieldFrame {
+        fractional-focus: true;
+        focus-inset: root.stroke - 1px;
+        stroke: root.stroke; ring: root.border-pixels(S.stroke-width-thick(root.theme-index));
+        radius: root.underlined ? 0px : S.border-radius-medium(root.theme-index);
+        fill: !root.enabled || root.underlined ? transparent : root.appearance == ComboAppearance.filled-darker ? S.color-neutral-background3(root.theme-index) : S.color-neutral-background1(root.theme-index);
+        outline: root.underlined ? transparent : root.error-border ? S.color-palette-red-border2(root.theme-index) : !root.enabled ? S.color-neutral-stroke-disabled(root.theme-index) : !root.outlined ? S.color-transparent-stroke(root.theme-index) :
+            editor.focused || root.clear-focused || editor.down || trigger-area.pressed || toggle.pressed ? S.color-neutral-stroke1-pressed(root.theme-index) :
+            editor.over || trigger-area.has-hover || toggle.has-hover ? S.color-neutral-stroke1-hover(root.theme-index) : S.color-neutral-stroke1(root.theme-index);
+        baseline: root.error-border ? S.color-palette-red-border2(root.theme-index) : !root.enabled ? S.color-neutral-stroke-disabled(root.theme-index) : !root.outlined && !root.underlined ? S.color-transparent-stroke(root.theme-index) :
+            root.underlined ? S.color-neutral-stroke-accessible(root.theme-index) :
+            editor.focused || root.clear-focused || editor.down || trigger-area.pressed || toggle.pressed ? S.color-neutral-stroke-accessible-pressed(root.theme-index) :
+            editor.over || trigger-area.has-hover || toggle.has-hover ? S.color-neutral-stroke-accessible-hover(root.theme-index) : S.color-neutral-stroke-accessible(root.theme-index);
+        focus-color: S.color-compound-brand-stroke(root.theme-index); focused: editor.focused;
+    }
+    public function set-selection-offsets(anchor:int,focus:int) {
+        if !root.button-trigger { editor.set-selection-offsets(anchor,focus); }
+    }
+    public pure function selection-backward() -> bool { return editor.selection-backward(); }
+    public pure function selection-start-byte() -> int { return editor.selection-start-byte(); }
+    public pure function selection-end-byte() -> int { return editor.selection-end-byte(); }
+    public function move-to-end() { if root.enabled && !root.button-trigger { editor.move-to-end(); } }
+    editor := RTextFieldCore {
+        x: 0px; y: 0px; height: root.height; width: root.width;
+        hide-caret: root.button-trigger; custom-frame: true; enabled: root.enabled; label: root.label; description: root.effective-description; read-only: root.read-only || root.button-trigger; hint: root.placeholder;
+        value <=> root.value;
+        lang: root.lang; required: root.required && !root.button-trigger;
+        min-length: root.button-trigger ? -1 : root.min-length;
+        max-length: root.button-trigger ? -1 : root.max-length;
+        pattern-invalid: root.pattern-mismatch;
+        custom-validity <=> root.custom-validity;
+        validation-failed => { root.validation-failed(); }
+        selection-fill: root.selection-fill; selection-ink: root.selection-ink;
+        face: root.font-family;
+        text-size: root.compact ? S.font-size-base200(root.theme-index) : root.large ? S.font-size-base400(root.theme-index) : S.font-size-base300(root.theme-index);
+        single-line-height: !root.button-trigger ? root.button-line : 0px;
+        text-shift: !root.button-trigger && self.focused ? 0px : (root.large || (self.face == "Segoe UI" && !root.compact) ? -1px : 0px) - (root.underlined ? (root.button-trigger ? ceil(root.stroke/2phx)*1phx : floor(root.stroke/2px)*1px) : 0px);
+        alignment: root.rtl ? right : left;
+        rtl-navigation: root.rtl;
+        inset: root.edge + root.side + (root.large ? S.spacing-horizontal-s-nudge(root.theme-index) : S.spacing-horizontal-x-x-s(root.theme-index));
+        start-space: root.rtl ? root.icon-size : 0px;
+        end-space: root.rtl ? 0px : root.icon-size;
+        ink: S.color-neutral-foreground1(root.theme-index);
+        placeholder-color: S.color-neutral-foreground4(root.theme-index);
+        disabled-ink: S.color-neutral-foreground-disabled(root.theme-index);
+        commit(s) => { root.submit-requested(); }
+        draft(s) => { root.input-event(s); root.input(s); }
+        press(e) => { return root.handle(e); }
+        changed down => { if self.down { if root.open { root.cancel(); } else { root.set-open(true,false); } } }
+    }
+    // Chrome's default 20-character input has an intrinsic content width.
+    // The large Arial variant can exceed its flex allocation at minimum width.
+    private property <length> intrinsic-input: !root.button-trigger && large && editor.face == "Arial" &&
+        editor.text-size == 16px ? ceil(194.3px/1phx)*1phx : 0px;
+    private property <length> icon-overflow: intrinsic-input > 0px ?
+        max(0px,editor.inset + intrinsic-input + 12px + icon-size + edge + side - self.width) : 0px;
+    indicator := Image {
+        accessible-role: none;
+        private property <length> inset: root.side - root.icon-overflow + (root.button-trigger && root.show-clear ?
+            S.spacing-horizontal-m-nudge(root.theme-index) : root.edge);
+        x: root.rtl ? inset : root.width - inset - self.width;
+        width: root.icon-size; height: self.width;
+        y: (root.height - self.height)/2 - (root.underlined ? floor(root.stroke/2px)*1px : 0px);
+        source: root.show-clear ? @image-url("../icons/fluent/DismissRegular.svg") :
+            root.compact ? @image-url("../icons/fluent/ChevronDown16Regular.svg") :
+            root.large ? @image-url("../icons/fluent/ChevronDown24Regular.svg") : @image-url("../icons/fluent/ChevronDown20Regular.svg");
+        colorize: root.enabled ? S.color-neutral-stroke-accessible(root.theme-index) : S.color-neutral-foreground-disabled(root.theme-index);
+    }
+    trigger-area := TouchArea {
+        enabled: (!editor.focused || root.button-trigger) && root.enabled;
+        visible: self.enabled;
+        private property <length> reserved: root.button-trigger && !root.show-clear ? 0px : toggle.width - root.icon-overflow;
+        x: root.rtl ? reserved : 0px; width: root.width - reserved;
+        mouse-cursor: root.button-trigger ? pointer : text;
+        pointer-event(e) => {
+            if root.button-trigger && e.kind == PointerEventKind.down && e.button == PointerEventButton.left {
+                root.pointer-pressed();
+                editor.focus();
+            }
+        }
+        clicked => {
+            editor.focus();
+            if root.open { root.cancel(); } else { root.set-open(true,false); }
+            if !root.button-trigger { editor.select-all(); }
+        }
+    }
+    function activate-clear() {
+        if !root.show-clear { return; }
+        root.clear-focused = false;
+        root.clear-selection();
+        if root.button-trigger { editor.focus(); }
+    }
+    out property <bool> clear-focused;
+    out property <bool> expand-focused: !root.button-trigger && action.enabled && action.has-focus;
+    function toggle-from-keyboard() {
+        if root.open { root.cancel(); } else { root.set-open(true,true); }
+        editor.focus();
+    }
+    action := FocusScope {
+        enabled: root.enabled && (root.button-trigger ? root.show-clear : !root.show-clear);
+        visible: self.enabled;
+        focus-gained(reason) => {
+            root.clear-focused = root.button-trigger;
+        }
+        x: indicator.x; y: indicator.y; width: indicator.width; height: indicator.height;
+        focus-on-click: false;
+        accessible-role: button; accessible-label: root.button-trigger ? root.clear-label : root.expand-label;
+        accessible-expanded: !root.button-trigger && root.open;
+        accessible-action-default => {
+            if root.button-trigger { root.activate-clear(); }
+            else { root.toggle-from-keyboard(); }
+        }
+        private property <bool> space-down;
+        focus-lost(reason) => { root.clear-focused = false; space-down = false; }
+        key-pressed(e) => {
+            if !root.button-trigger {
+                if e.text == Key.Return || e.text == Key.Space || (e.text == Key.Escape && root.open) {
+                    root.toggle-from-keyboard(); return accept;
+                }
+                if e.text == Key.Tab && !e.modifiers.shift && root.open { root.cancel(); }
+                return reject;
+            }
+            if e.text == Key.Return { root.activate-clear(); return accept; }
+            if e.text == Key.Space { space-down = true; return accept; }
+            return reject;
+        }
+        key-released(e) => {
+            if e.text == Key.Space && space-down { space-down = false; root.activate-clear(); return accept; }
+            return reject;
+        }
+        if self.has-focus: Rectangle {
+            pure function snap(v:length) -> length { return round(v/1phx + 0.0001)*1phx; }
+            x: snap(parent.absolute-position.x - 2px) - parent.absolute-position.x;
+            y: snap(parent.absolute-position.y - 2px) - parent.absolute-position.y;
+            width: snap(parent.absolute-position.x + parent.width + 2px) - parent.absolute-position.x - self.x;
+            height: snap(parent.absolute-position.y + parent.height + 2px) - parent.absolute-position.y - self.y;
+            border-radius: S.border-radius-medium(root.theme-index);
+            border-width: root.border-pixels(S.stroke-width-thick(root.theme-index));
+            border-color: S.color-stroke-focus2(root.theme-index);
+        }
+    }
+    toggle := TouchArea {
+        width: root.icon-size + root.edge + root.side; x: root.rtl ? -root.icon-overflow : root.width - self.width + root.icon-overflow;
+        enabled: root.enabled && (!root.button-trigger || root.show-clear); mouse-cursor: pointer;
+        pointer-event(e) => {
+            if e.button != PointerEventButton.left { return; }
+            if e.kind == PointerEventKind.down {
+                root.pointer-pressed();
+                if root.button-trigger && root.show-clear { action.focus(); }
+                else if !root.button-trigger && !root.show-clear {
+                    if root.open { root.cancel(); } else { root.set-open(true,false); }
+                    editor.focus();
+                }
+            } else if e.kind == PointerEventKind.up && !root.button-trigger && root.open {
+                let px = self.x + self.mouse-x;
+                let py = self.y + self.mouse-y;
+                if px < 0px || px >= root.width || ((py < 0px || py >= root.height) &&
+                    (py < panel.y || py >= panel.y + panel.height)) { root.cancel(); }
+            }
+        }
+        clicked => {
+            if root.show-clear { root.activate-clear(); }
+        }
+    }
+    panel := Rectangle {
+        accessible-role: list;
+        accessible-id: root.multiselect ? "rufluent:combo-menu" : "";
+        accessible-label: root.label;
+        accessible-item-count: root.items.length;
+        visible: root.open && root.items.length > 0;
+        x: 0px; width: root.width;
+        height: !self.visible ? 0px : root.viewport-height <= 0px ? root.desired :
+            min(root.desired,root.flipped ? root.room-up : root.room-down);
+        y: root.flipped ? -self.height - 2px : root.height + 2px;
+        if root.open: RShadow { theme-index: root.theme-index; level: 16; }
+        Rectangle {
+            clip: true;
+            view := Flickable {
+                content-width: self.width; content-height: rows.preferred-height;
+                rows := VerticalLayout {
+                    x: 0px; y: 0px; width: view.width; height: self.preferred-height;
+                    padding: S.spacing-horizontal-x-s(root.theme-index); spacing: root.gap;
+                    for row[i] in (root.open ? root.items : []): ROption { lang: root.lang; font-context: root.font-context;
+                        theme-index: root.theme-index; rtl: root.rtl; item-index: i;
+                        text: row.text; disabled: row.disabled; multiselect: root.multiselect;
+                        selected: root.checked(i); show-focus: root.focus-visible-index == i;
+                        pointer-down => { root.pointer-pressed(); editor.focus(); }
+                        choose => { editor.focus(); root.select(i); }
+                        function reveal() {
+                            if self.show-focus {
+                                let edge = min(2px,max(0px,(view.height - self.height)/2));
+                                view.content-y = clamp(clamp(view.content-y,-self.y+edge,view.height - self.y - self.height - edge),
+                                    min(0px,view.height - view.content-height),0px);
+                            }
+                        }
+                        changed show-focus => { reveal(); }
+                        changed y => { reveal(); }
+                        init => { reveal(); }
+                    }
+                }
+            }
+        }
+    }
+}
+
+// Fluent Dropdown is a button trigger, separate from the searchable legacy picker.
+export component RFluentDropdown inherits REditableCombobox {
+    button-trigger: true;
+}

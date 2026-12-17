@@ -1,0 +1,24 @@
+import { RTable } from "../base/table.slint";
+import { Fluent as F } from "../tokens/fluent.slint";
+export component TableResizeExample inherits Window {
+    width: 760px; height: 220px; background: F.color-neutral-background1;
+    in property <bool> dark;
+    in property <bool> rtl;
+    in property <bool> auto: true;
+    private property <int> sorts;
+    title: table.boxes.length == 3 ? "Table/" + round(table.boxes[0].span/1px) + "/" + round(table.boxes[1].span/1px) + "/" + round(table.boxes[2].span/1px) + "/" + sorts + "/" + table.resizing : "pending";
+    init => { F.scheme = dark ? 1 : 0; }
+    changed dark => { F.scheme = dark ? 1 : 0; }
+    table := RTable {
+        x: 80px; y: 24px; width: 600px; flex: true; sortable: true;
+        rtl: root.rtl; resizable: true; auto-fit: root.auto;
+        columns: ["File","Owner","Status"];
+        column-sizes: [{initial:150px},{initial:130px,minimum:80px},{initial:150px}];
+        rows: [
+            {id:"1",cells:[{text:"Design"},{text:"Mia"},{text:"Ready"}]},
+            {id:"2",cells:[{text:"Assets"},{text:"Tom"},{text:"Pending"}]},
+            {id:"3",cells:[{text:"Export"},{text:"Ana"},{text:"Review"}]}
+        ];
+        sort(i,d) => { root.sorts += 1; }
+    }
+}

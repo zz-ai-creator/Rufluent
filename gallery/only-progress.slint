@@ -1,0 +1,36 @@
+import { RProgressField } from "../base/progress-field.slint";
+import { ValidationState } from "../base/field.slint";
+import { Scoped as S } from "../tokens/scoped.slint";
+import { Fluent as F } from "../tokens/fluent.slint";
+import { RProgressBar, ProgressColor } from "../base/progress.slint";
+export component Progress inherits Window {
+    width: 960px; height: 560px; background: S.color-neutral-background1(root.scheme);
+    in property <int> scheme: -1;
+    in property <bool> dark;
+    in property <bool> rtl;
+    in property <bool> reduced;
+    in property <float> phase: -1;
+    in property <bool> testing;
+    init => { F.scheme = dark ? 1 : 0; }
+    changed dark => { F.scheme = dark ? 1 : 0; }
+    for variant[i] in [ProgressColor.brand,ProgressColor.error,ProgressColor.warning,ProgressColor.success]: Rectangle {
+        x: i*240px; y: 0px; width: 240px; height: 100%;
+        RProgressField {
+            theme-index: root.scheme;
+            x: 20px; y: 484px; width: 200px; height: self.preferred-height;
+            value: 0.65; rtl: root.rtl; immediate: root.testing; large: true;
+            label: "Upload"; message: ["Processing","Failed","Retry","Saved"][i];
+            validation: [ValidationState.none,ValidationState.error,ValidationState.warning,ValidationState.success][i];
+        }
+        for j in 20: RProgressBar {
+            theme-index: root.scheme;
+            x: 20px; y: 10px + j*24px; width: 200px;
+            large: mod(j,4) >= 2; square: mod(j,2) == 1; rtl: root.rtl;
+            tone: variant; reduced-motion: root.reduced; phase: root.phase;
+            indeterminate: j >= 16; immediate: root.testing;
+            value: [-1,0,0.01,0.005,0.25,0.333,0.5,0.75,1,2,40,75,0.5,0.25,4,0.7][mod(j,16)];
+            maximum: j == 10 || j == 11 ? 100 : j == 12 ? 0 : j == 13 ? -1 : j == 14 ? 8 : 1;
+            label: "Progress";
+        }
+    }
+}

@@ -1,0 +1,248 @@
+import { Scoped as S } from "../tokens/scoped.slint";
+import { RLabel, FieldSize } from "field.slint";
+export { FieldSize }
+
+export enum PopoverSize { small, medium, large }
+export enum PopoverAppearance { normal, brand, inverted }
+
+export component RPopoverSurface inherits Rectangle {
+    in property <bool> modal;
+    in property <string> surface-label;
+    accessible-role: groupbox;
+    accessible-label: surface-label;
+    accessible-id: modal ? "rufluent:modal-dialog" : "";
+    in property <int> theme-index: -1;
+    in property <length> corner: S.border-radius-medium(root.theme-index);
+    in property <PopoverSize> size: medium;
+    in property <PopoverAppearance> appearance;
+    in property <bool> show-focus;
+    in property <bool> arrow;
+    in property <bool> below;
+    in property <length> arrow-x: self.width/2;
+    in property <length> arrow-y: self.height/2;
+    in property <bool> horizontal;
+    out property <length> inset: size == PopoverSize.small ? 13px : size == PopoverSize.large ? 21px : 17px;
+    out property <length> tip: !arrow ? 0px : size == PopoverSize.small ? 6px : 8px;
+    out property <color> foreground: appearance == PopoverAppearance.normal ? S.color-neutral-foreground1(root.theme-index) :
+        appearance == PopoverAppearance.brand ? S.color-neutral-foreground-on-brand(root.theme-index) : S.color-neutral-foreground-static-inverted(root.theme-index);
+    private property <color> fill: appearance == PopoverAppearance.normal ? S.color-neutral-background1(root.theme-index) :
+        appearance == PopoverAppearance.brand ? S.color-brand-background(root.theme-index) : S.color-neutral-background-static(root.theme-index);
+    Rectangle {
+        background: root.fill; border-radius: root.corner;
+        drop-shadow-color: S.color-neutral-shadow-key(root.theme-index); drop-shadow-blur: 32px; drop-shadow-offset-y: 8px;
+    }
+    Rectangle {
+        background: root.fill; border-radius: root.corner;
+        border-width:1px; border-color:S.color-transparent-stroke(root.theme-index);
+        drop-shadow-color: S.color-neutral-shadow-ambient(root.theme-index); drop-shadow-blur: 4px;
+    }
+    // Draw over both shadows and clip the inner half of the rotated square.
+    if arrow: Rectangle {
+        x: root.horizontal ? (root.below ? -root.tip : parent.width) : root.arrow-x - root.tip;
+        y: root.horizontal ? root.arrow-y - root.tip : (root.below ? -root.tip : parent.height);
+        width: root.horizontal ? root.tip : 2*root.tip;
+        height: root.horizontal ? 2*root.tip : root.tip;
+        clip: true;
+        Rectangle {
+            width: 1.414*root.tip; height: self.width;
+            x: (root.horizontal ? (root.below ? parent.width : 0px) : root.tip) - self.width/2;
+            y: (root.horizontal ? root.tip : (root.below ? parent.height : 0px)) - self.height/2;
+            transform-rotation: root.horizontal ? (root.below ? 45deg : 225deg) : (root.below ? 135deg : -45deg);
+            border-bottom-left-radius: S.border-radius-small(root.theme-index);
+            background: root.fill;
+            // Fluent paints the inherited background again on the bordered ::before.
+            Rectangle {
+                border-bottom-left-radius: parent.border-bottom-left-radius;
+                background: root.fill;
+                border-width: 1px; border-color: S.color-transparent-stroke(root.theme-index);
+            }
+        }
+    }
+    if arrow: TouchArea {
+        x: root.horizontal ? (root.below ? -root.tip : parent.width - root.tip) : root.arrow-x - root.tip;
+        y: root.horizontal ? root.arrow-y - root.tip : (root.below ? -root.tip : parent.height - root.tip);
+        width: 2*root.tip; height: 2*root.tip;
+    }
+    out property <bool> hovered: hit.has-hover;
+    hit := TouchArea { }
+    @children
+    if show-focus: Rectangle {
+        x: -1px; y: -1px; width: parent.width + 2px; height: parent.height + 2px;
+        border-width: 1px; border-color: #fff; border-radius: root.corner + 1px;
+        Rectangle { x: 1px; y: 1px; width: parent.width - 2px; height: parent.height - 2px; border-width: 2px; border-color: #101010; border-radius: root.corner; }
+    }
+}
+
+export component RInfoButton inherits Rectangle {
+    in property <int> theme-index: -1;
+    in property <FieldSize> size: medium;
+    in property <string> info;
+    in property <string> aria-label: "information";
+    in property <bool> rtl;
+    in property <bool> enabled: true;
+    in property <length> info-max-width: 264px;
+    in property <length> viewport-width: 0px;
+    in property <bool> arrow: true;
+    in property <PopoverAppearance> appearance;
+    in-out property <bool> open;
+    callback open-change(bool);
+    out property <bool> focused: keys.has-focus;
+    out property <bool> note-focused: note.has-focus;
+    out property <bool> hovered: hit.has-hover;
+    private property <bool> small: size == FieldSize.small;
+    private property <bool> large: size == FieldSize.large;
+    private property <bool> keyboard;
+    private property <bool> armed;
+    private property <length> glyph: small ? 12px : large ? 20px : 16px;
+    private property <length> padding-y: large ? S.spacing-vertical-x-x-s(root.theme-index) : S.spacing-vertical-x-s(root.theme-index);
+    width: glyph + 2*(large ? padding-y : S.spacing-horizontal-x-s(root.theme-index));
+    height: glyph + 2*padding-y;
+    border-radius: S.border-radius-medium(root.theme-index);
+    background: hit.has-hover && hit.pressed ? S.color-transparent-background-pressed(root.theme-index) :
+        hit.has-hover ? S.color-transparent-background-hover(root.theme-index) :
+        open ? S.color-transparent-background-selected(root.theme-index) : S.color-transparent-background(root.theme-index);
+    accessible-role: button; accessible-label: aria-label;
+    accessible-expandable: true; accessible-expanded: open; accessible-enabled: enabled;
+    accessible-action-default => { if enabled { toggle(true); } }
+    forward-focus: keys;
+    function toggle(by-key:bool) {
+        keyboard = by-key;
+        open = !open;
+        if open { note.focus(); } else { keys.focus(); }
+        open-change(open);
+    }
+    public function outside-press() {
+        if open && note.has-focus { keys.focus(); keyboard = false; }
+        dismiss();
+    }
+    public function dismiss() {
+        if open { open = false; open-change(false); }
+    }
+    changed enabled => { if !enabled { dismiss(); } }
+    Image {
+        width: root.glyph; height: self.width;
+        property <bool> filled: hit.has-hover || root.open;
+        source: root.small ? (self.filled ? @image-url("../icons/fluent/Info12Filled.svg") : @image-url("../icons/fluent/Info12Regular.svg")) :
+            root.large ? (self.filled ? @image-url("../icons/fluent/Info20Filled.svg") : @image-url("../icons/fluent/Info20Regular.svg")) :
+            (self.filled ? @image-url("../icons/fluent/Info16Filled.svg") : @image-url("../icons/fluent/Info16Regular.svg"));
+        colorize: !root.enabled ? S.color-neutral-foreground-disabled(root.theme-index) : hit.has-hover && hit.pressed ? S.color-neutral-foreground2-brand-pressed(root.theme-index) :
+            hit.has-hover ? S.color-neutral-foreground2-brand-hover(root.theme-index) : root.open ? S.color-neutral-foreground2-brand-selected(root.theme-index) : S.color-neutral-foreground2(root.theme-index);
+    }
+    if keyboard && focused: Rectangle { x: round(root.absolute-position.x/1phx)*1phx - root.absolute-position.x - 2px; y: -2px; width: parent.width + 4px; height: parent.height + 4px; border-width: S.stroke-width-thick(root.theme-index); border-color: S.color-stroke-focus2(root.theme-index); border-radius: S.border-radius-medium(root.theme-index); }
+    keys := FocusScope {
+        enabled: root.enabled;
+        focus-gained(reason) => { root.keyboard = reason == FocusReason.tab-navigation; }
+        focus-lost => { root.armed = false; }
+        key-pressed(e) => {
+            if e.text == Key.Return { root.toggle(true); return accept; }
+            if e.text == Key.Space { root.armed = true; return accept; }
+            if e.text == Key.Escape && root.open { root.toggle(true); return accept; }
+            return reject;
+        }
+        key-released(e) => {
+            if root.armed && e.text == Key.Space { root.armed = false; root.toggle(true); return accept; }
+            return reject;
+        }
+    }
+    hit := TouchArea {
+        enabled: root.enabled; mouse-cursor: pointer;
+        pointer-event(e) => { if e.kind == PointerEventKind.down { keys.focus(); root.keyboard = false; } }
+        clicked => { root.toggle(false); }
+    }
+    private property <bool> shift-body: large && !(body.font-family == "Arial" && body.font-size == 15px);
+    surface := RPopoverSurface {
+        theme-index: root.theme-index;
+        visible: root.open; arrow: root.arrow; appearance: root.appearance;
+        size: root.large ? PopoverSize.medium : PopoverSize.small;
+        show-focus: root.keyboard && note.has-focus;
+        width: min(root.info-max-width,measure.preferred-width/8 + 2*self.inset);
+        height: 2*self.inset + max(1,round(body.preferred-height/max(1px,single.preferred-height))) * (root.large ? S.line-height-base300(root.theme-index) : S.line-height-base200(root.theme-index));
+        property <length> pad: max(root.width/2,self.tip + (root.large ? 6.75px : root.small ? 7.375px : 7px));
+        property <length> origin: root.absolute-position.x + root.width/2;
+        property <length> desired: self.origin - (root.rtl ? round(self.width/1phx)*1phx - self.pad : self.pad);
+        x: round(max(0px,root.viewport-width > 0px ? min(root.viewport-width - self.width,self.desired) : self.desired)/1phx)*1phx - root.absolute-position.x;
+        arrow-x: self.origin - root.absolute-position.x - self.x;
+        below: root.absolute-position.y < self.height + self.tip;
+        y: self.below ? root.height + self.tip : -self.height - self.tip;
+        measure := Text { visible: false; text: root.info; font-size: body.font-size*8; font-family: S.face-base(root.theme-index,"Segoe UI"); }
+        single := Text { visible: false; text: "Ag"; font-size: body.font-size; font-family: S.face-base(root.theme-index,"Segoe UI"); }
+        // Skia includes the trailing space of an automatic line break in the
+        // right-aligned advance. Keep the final line at its natural origin.
+        if (root.rtl || root.shift-body) && body.height > (root.large ? S.line-height-base300(root.theme-index) : S.line-height-base200(root.theme-index)): Rectangle {
+            x: surface.inset; y: surface.inset - (root.shift-body ? 1px : 0px); width: body.width; height: body.height - (root.large ? S.line-height-base300(root.theme-index) : S.line-height-base200(root.theme-index));
+            // The composited Fluent popover uses grayscale glyphs even on RGB displays.
+            clip: true; cache-rendering-hint: true;
+            Text {
+                x: !root.rtl ? 0px : root.large ? 4px : 3px; y: 0px; width: body.width; height: body.height;
+                text: body.text; font-family: body.font-family; font-size: body.font-size; color: body.color;
+                wrap: word-wrap; vertical-alignment: center; horizontal-alignment: root.rtl ? right : left;
+            }
+        }
+        last := Rectangle {
+            property <length> upper: root.rtl || root.shift-body ? max(0px,self.full - (root.large ? S.line-height-base300(root.theme-index) : S.line-height-base200(root.theme-index))) : 0px;
+            property <length> full: surface.height - 2*surface.inset;
+            x: surface.inset; y: surface.inset + self.upper - (root.shift-body && self.upper == 0px ? 1px : 0px);
+            width: surface.width - 2*surface.inset; height: self.full - self.upper; clip: true; cache-rendering-hint: true;
+        body := Text {
+            x: 0px; y: -last.upper; width: last.width; height: last.full;
+            text: root.rtl ? "\u{200f}" + root.info + "\u{200f}" : root.info; color: surface.foreground; font-family: S.face-base(root.theme-index,"Segoe UI");
+            font-size: root.large ? S.font-size-base300(root.theme-index) : S.font-size-base200(root.theme-index);
+            wrap: word-wrap; vertical-alignment: center;
+            horizontal-alignment: root.rtl && surface.width == root.info-max-width ? right : left;
+        }
+        }
+        note := FocusScope {
+            focus-on-tab-navigation: false; focus-on-click: false;
+            accessible-role: AccessibleRole.text; accessible-label: root.info;
+            key-pressed(e) => {
+                if e.text == Key.Escape { root.toggle(true); root.keyboard = true; return accept; }
+                return reject;
+            }
+            focus-lost => { if !hit.pressed && !keys.has-focus { root.dismiss(); } }
+        }
+    }
+}
+
+export component RInfoLabel inherits Rectangle {
+    in property <int> theme-index: -1;
+    in property <FieldSize> size: medium;
+    in property <string> text;
+    in property <string> info;
+    in property <bool> rtl;
+    in property <bool> required;
+    in property <bool> semibold;
+    in property <bool> enabled: true;
+    in property <length> info-max-width: 264px;
+    in property <length> viewport-width;
+    in-out property <bool> open <=> button.open;
+    out property <bool> focused: button.focused;
+    out property <bool> note-focused: button.note-focused;
+    public function dismiss() { button.dismiss(); }
+    public function outside-press() { button.outside-press(); }
+    callback activate();
+    callback open-change(bool);
+    height: label.preferred-height;
+    preferred-width: label.preferred-width + (info == "" ? 0px : button.width);
+    measure-label := Text {
+        visible: false; text: root.text; font-family: S.face-base(root.theme-index,"Segoe UI");
+        font-size: (root.size == FieldSize.large ? S.font-size-base400(root.theme-index) : root.size == FieldSize.small ? S.font-size-base200(root.theme-index) : S.font-size-base300(root.theme-index))*8;
+        font-weight: root.size == FieldSize.large || root.semibold ? S.font-weight-semibold(root.theme-index) : S.font-weight-regular(root.theme-index);
+    }
+    private property <length> advance: required ? label.width : min(label.width,measure-label.preferred-width/8);
+    label := RLabel {
+        theme-index: root.theme-index;
+        x: root.rtl ? parent.width - self.width : 0px; y: 0px;
+        width: min(self.preferred-width,parent.width - (root.info == "" ? 0px : button.width));
+        text: root.text; required: root.required; semibold: root.semibold;
+        rtl: root.rtl; enabled: root.enabled; size: root.size;
+        activate => { root.activate(); }
+    }
+    button := RInfoButton {
+        theme-index: root.theme-index;
+        visible: root.info != ""; enabled: root.info != "";
+        x: root.rtl ? root.width - root.advance - self.width : root.advance; y: root.size == FieldSize.large ? -1px : -S.spacing-vertical-x-x-s(root.theme-index);
+        info: root.info; rtl: root.rtl; size: root.size; aria-label: root.text + " information";
+        info-max-width: root.info-max-width; viewport-width: root.viewport-width;
+        open-change(v) => { root.open-change(v); }
+    }
+}

@@ -1,0 +1,36 @@
+import { REditableCombobox } from "../base/combobox.slint";
+import { RFluentButton } from "../base/fluent-buttons.slint";
+import { Scoped as S } from "../tokens/scoped.slint";
+export { RTextEditing } from "../base/inputs.slint";
+export component ComboSample inherits Window {
+    width: 300px; height: 320px;
+    in property <int> scheme;
+    in property <bool> rtl;
+    in property <bool> multi;
+    in property <length> top: 20px;
+    in property <length> viewport: self.height;
+    out property <length> list-top: box.list-top;
+    out property <length> list-height: box.list-height;
+    out property <length> scroll-top: box.scroll-top;
+    public function show-list() { box.set-open(true,true); }
+    in property <bool> preview;
+    changed preview => {
+        if preview { box.focus(); box.select(2); box.set-open(true,true); box.input("r"); }
+    }
+    in property <bool> freeform;
+    background: S.color-neutral-background1(scheme);
+    out property <string> events;
+    out property <string> value: box.value;
+    out property <bool> expanded: box.open;
+    out property <bool> focused: box.focused;
+    out property <int> cursor: box.active-index;
+    TouchArea { clicked => { box.dismiss(); } }
+    box := REditableCombobox {
+        theme-index: root.scheme; rtl: root.rtl; freeform: root.freeform; multiselect: root.multi;
+        x: 24px; y: root.top; viewport-height: root.viewport; width: 252px; label: "Files"; placeholder: "Choose a file";
+        items: [{value:"Design",text:"Design"},{value:"Assets",text:"Assets",disabled:true},
+            {value:"Export",text:"Export"},{value:"Review",text:"Review"},{value:"Publish",text:"Publish"}];
+        option-select(i,v,on) => { root.events += (root.events == "" ? "" : "/") + (i < 0 ? "-" : v); }
+    }
+    RFluentButton { theme-index: root.scheme; x: 96px; y: 264px; width: 108px; height: self.preferred-height; label: "Next"; activate => { box.cancel(); } }
+}

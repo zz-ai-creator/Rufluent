@@ -1,0 +1,466 @@
+import { Scoped as S } from "../tokens/scoped.slint";
+import { RDivider, DividerAppearance } from "divider.slint";
+
+export enum NavKind { item, category, header, divider }
+import { NavMetrics, RNavItem, NavLink, NavSplit } from "nav-item.slint";
+import { RSplitNavItem, NavTip } from "nav-split.slint";
+export { RNavItem, NavLink, NavSplit, RSplitNavItem, NavTip }
+export struct NavEntry { kind:NavKind, link:NavLink, children:[NavLink] }
+
+export component RNavSectionHeader inherits Rectangle {
+    in property <int> theme-index: -1;
+    in property <string> label;
+    in property <bool> rtl;
+    height: 32px;
+    Text {
+        x: root.rtl ? 0px : 10px; width: root.width - 10px;
+        height: 16px; y: 8px; text: root.label; color: S.color-neutral-foreground1(root.theme-index);
+        horizontal-alignment: root.rtl ? right : left; vertical-alignment: center;
+        font-family: S.face-base(root.theme-index,"Segoe UI"); font-weight: S.font-weight-semibold(root.theme-index); font-size: S.font-size-base200(root.theme-index);
+    }
+}
+
+export component RNavDivider inherits Rectangle {
+    in property <int> theme-index: -1;
+    height: 8px + S.stroke-width-thin(root.theme-index);
+    RDivider { theme-index: root.theme-index; appearance: DividerAppearance.strong; width: parent.width; height: S.stroke-width-thin(root.theme-index); y: 4px; }
+}
+
+export component RNavCategoryItem inherits RNavItem { category: true; }
+export component RNavSubItem inherits RNavItem { sub: true; }
+
+// Fluent Collapse starts height and opacity together. Keep the child tree
+// alive through exit, and do not start an entrance when initially open.
+component RNavDisclosure inherits Rectangle {
+    in property <bool> motion-open;
+    in property <bool> reduced-motion;
+    private property <float> animated: motion-open ? 1 : 0;
+    animate animated { duration: reduced-motion ? 0ms : 200ms; easing: cubic-bezier(0.8,0,0.2,1); }
+    in property <float> reveal: reduced-motion ? (motion-open ? 1 : 0) : animated;
+    out property <bool> mounted: motion-open || reveal > 0;
+}
+
+export component RNavSubItemGroup inherits Rectangle {
+    callback reveal-row(length);
+    in property <float> reveal: 1;
+    opacity: reveal;
+    clip: reveal < 1;
+    in property <int> theme-index: -1;
+    in property <length> window-width: self.width;
+    in property <length> window-height: self.height;
+    callback secondary(string,string,bool);
+    callback split-focus(string,int);
+    in property <bool> external-tips;
+    callback tip-change(NavTip);
+    in property <bool> arrow-navigation;
+    in property <bool> enter-last;
+    in property <string> tab-target;
+    callback prepare-focus(string);
+    in property <int> requested-child: -1;
+    callback navigate(int,int);
+    in property <[NavLink]> links;
+    in property <bool> small;
+    in property <bool> rtl;
+    in property <bool> reduced-motion;
+    in property <string> selected-value;
+    callback focused(string);
+    callback blurred(string);
+    callback choose(string);
+    height: reveal * links.length * NavMetrics.row(root.theme-index,root.small);
+    for link[i] in links: Rectangle {
+        x: 0px; y: i*self.height; width: root.width; height: NavMetrics.row(root.theme-index,root.small);
+        property <bool> split: link.split.action != "" || link.split.menu != "" || link.split.toggle != "";
+        if !split: RNavSubItem { theme-index: root.theme-index;
+            x: 0px; y: 0px; width: root.width;
+            tab-target: root.tab-target;
+            prepare-focus(v) => { root.prepare-focus(v); }
+            arrow-navigation: root.arrow-navigation; request-focus: root.requested-child == i;
+            navigate(d) => { root.navigate(i,d); }
+            link: root.links[i]; small: root.small; rtl: root.rtl;
+            selected: self.link.value == root.selected-value; reduced-motion: root.reduced-motion;
+            activated => { root.choose(self.link.value); }
+            focused(v) => { root.reveal-row(parent.y); root.focused(v); }
+            changed has-focus => { if !self.has-focus { root.blurred(self.link.value); } }
+        }
+        if split: RSplitNavItem { theme-index: root.theme-index; enter-last: root.enter-last;
+            tab-target: root.tab-target;
+            prepare-focus(v) => { root.prepare-focus(v); }
+            arrow-navigation: root.arrow-navigation; request-focus: root.requested-child == i;
+            navigate(d) => { root.navigate(i,d); }
+            sub: true; link: root.links[i]; small: root.small; rtl: root.rtl;
+            selected: self.link.value == root.selected-value; reduced-motion: root.reduced-motion;
+            external-tips: root.external-tips;
+            tip-change(t) => { root.tip-change(t); }
+            window-width: root.window-width; window-height: root.window-height;
+            activated(v) => { root.choose(v); }
+            changed focused-index => {
+                if self.focused-index >= 0 { root.reveal-row(parent.y); root.focused(self.link.value); } else { root.blurred(self.link.value); }
+                root.split-focus(self.link.value,self.focused-index);
+            }
+            action => { root.secondary(self.link.value,"action",false); }
+            menu-request => { root.secondary(self.link.value,"menu",false); }
+            toggled(v) => { root.secondary(self.link.value,"toggle",v); }
+        }
+    }
+}
+
+export component RNavCategory inherits RNavDisclosure {
+    callback reveal-row(length);
+    in property <int> theme-index: -1;
+    in property <length> window-width: self.width;
+    in property <length> window-height: self.height;
+    callback secondary(string,string,bool);
+    callback split-focus(string,int);
+    in property <bool> external-tips;
+    callback tip-change(NavTip);
+    in property <NavEntry> entry;
+    in property <bool> arrow-navigation;
+    in property <bool> enter-last;
+    in property <string> tab-target;
+    callback prepare-focus(string);
+    in property <bool> request-focus;
+    in property <int> requested-child: -1;
+    callback navigate(int,int);
+    in property <bool> expanded;
+    in property <bool> small;
+    in property <bool> rtl;
+    motion-open: expanded;
+    in property <string> selected-value;
+    in property <string> selected-category;
+    callback focused(string);
+    callback blurred(string);
+    callback choose(string);
+    callback toggle();
+    in property <length> row-gap;
+    private property <length> group-y: button.height + root.row-gap;
+    height: button.height + self.reveal * (button.height * entry.children.length + root.row-gap);
+    button := RNavCategoryItem { theme-index: root.theme-index;
+        x: 0px; y: 0px; width: root.width; link: root.entry.link;
+        rtl: root.rtl; small: root.small; reduced-motion: root.reduced-motion;
+        tab-target: root.tab-target;
+        prepare-focus(v) => { root.prepare-focus(v); }
+        arrow-navigation: root.arrow-navigation;
+        request-focus: root.request-focus && root.requested-child < 0;
+        navigate(d) => { root.navigate(-1,d); }
+        expanded: root.expanded;
+        selected: !root.expanded && root.selected-category == self.link.value;
+        activated => { root.toggle(); }
+        changed has-focus => { if !self.has-focus { root.blurred(self.link.value); } }
+        focused(v) => { root.reveal-row(0px); root.focused(v); }
+    }
+    if self.mounted: RNavSubItemGroup { reveal: root.reveal; theme-index: root.theme-index; enter-last: root.enter-last;
+        external-tips: root.external-tips;
+        tip-change(t) => { root.tip-change(t); }
+        window-width: root.window-width; window-height: root.window-height;
+        secondary(v,k,b) => { root.secondary(v,k,b); }
+        split-focus(v,i) => { root.split-focus(v,i); }
+        tab-target: root.tab-target;
+        prepare-focus(v) => { root.prepare-focus(v); }
+        arrow-navigation: root.arrow-navigation;
+        requested-child: root.request-focus ? root.requested-child : -1;
+        navigate(k,d) => { root.navigate(k,d); }
+        x: 0px; y: root.group-y; width: root.width; links: root.entry.children;
+        rtl: root.rtl; small: root.small; reduced-motion: root.reduced-motion;
+        selected-value: root.selected-value;
+        reveal-row(pos) => { root.reveal-row(root.group-y + pos); }
+        focused(v) => { root.focused(v); }
+        choose(v) => { root.choose(v); }
+        blurred(v) => { root.blurred(v); }
+    }
+}
+
+export component RNavCategoryProvider inherits RNavDisclosure {
+    motion-open: open;
+    in property <NavEntry> entry;
+    in property <int> group-index: -1;
+    in property <bool> open;
+    callback toggle();
+}
+export component RNavCategoryItemProvider inherits Rectangle {
+    in property <bool> open;
+}
+
+struct NavPosition { value:string, pos:int }
+export component RNavProvider inherits Rectangle {
+    in property <string> navigation-label;
+    accessible-role: groupbox;
+    accessible-label: navigation-label;
+    in property <int> theme-index: -1;
+    in property <length> window-width: self.width;
+    in property <length> window-height: self.height;
+    callback secondary(string,string,bool);
+    callback split-focus(string,int);
+    in property <bool> external-tips;
+    callback tip-change(NavTip);
+    in-out property <[NavEntry]> entries;
+    in property <bool> small;
+    in property <bool> rtl;
+    in property <bool> reduced-motion;
+    in property <bool> multiple: true;
+    in property <bool> controlled;
+    in property <bool> controlled-open-categories: controlled;
+    in property <bool> controlled-selected-value: controlled;
+    in property <bool> controlled-selected-category: controlled;
+    in-out property <[string]> open-categories;
+    // Keep insertion order in the public model. Index larger sets separately.
+    private property <[NavPosition]> lookup;
+    private property <[NavPosition]> building;
+    private property <[string]> snapshot: [];
+    private property <[string]> copying: [];
+    private property <int> cursor: -1;
+    pure function half(data:[NavPosition],b:{lo:int,hi:int},v:string) -> {lo:int,hi:int} {
+        if b.lo >= b.hi { return b; }
+        let mid = floor((b.lo+b.hi)/2);
+        return data[mid].value < v ? {lo:mid+1,hi:b.hi} : {lo:b.lo,hi:mid};
+    }
+    pure function four(data:[NavPosition],b:{lo:int,hi:int},v:string) -> {lo:int,hi:int} {
+        if b.lo >= b.hi { return b; }
+        return half(data,half(data,half(data,half(data,b,v),v),v),v);
+    }
+    pure function lower(data:[NavPosition],v:string) -> int {
+        let first = four(data,four(data,{lo:0,hi:data.length},v),v);
+        if first.lo >= first.hi { return first.lo; }
+        let b = four(data,four(data,first,v),v);
+        if b.lo >= b.hi { return b.lo; }
+        let end = four(data,four(data,four(data,four(data,b,v),v),v),v);
+        return end.lo;
+    }
+    function rebuild() {
+        building = []; copying = []; dirty = false;
+        cursor = open-categories.length > 4 ? 0 : -1;
+        if cursor < 0 { lookup = []; snapshot = []; }
+        else { batch(); batch(); batch(); batch(); }
+    }
+    init => { rebuild(); }
+    private property <bool> dirty;
+    changed open-categories => { dirty = true; }
+    private property <int> open-count: open-categories.length;
+    changed open-count => { if open-count != snapshot.length { dirty = true; } }
+    for i in (root.open-count > 4 ? root.open-count : 0): Rectangle {
+        width: 0px; height: 0px;
+        private property <string> item: i < root.open-count ? root.open-categories[i] : "";
+        changed item => {
+            if i >= root.snapshot.length || root.snapshot[i] != item { root.dirty = true; }
+        }
+    }
+    function index-next() {
+        if cursor < 0 { return; }
+        if cursor >= open-categories.length { lookup = building; snapshot = copying; cursor = -1; return; }
+        let v = open-categories[cursor];
+        copying.push(v);
+        building.insert(lower(building,v),{value:v,pos:cursor});
+        cursor += 1;
+    }
+    function batch() {
+        index-next(); index-next(); index-next(); index-next();
+        index-next(); index-next(); index-next(); index-next();
+    }
+    Timer {
+        running: root.dirty || root.cursor >= 0 || root.pending.length > 0;
+        interval: 1ms;
+        triggered => {
+            if root.dirty { root.rebuild(); }
+            else { root.batch(); root.batch(); root.batch(); root.batch(); }
+            if root.cursor < 0 && root.pending.length > 0 {
+                let req = root.pending[0];
+                if req.multi && root.stale(req.value) { root.rebuild(); }
+                else {
+                    root.pending.remove(0);
+                    root.apply-toggle(req.value,req.multi);
+                }
+            }
+        }
+    }
+    pure function position(v:string) -> int {
+        if open-categories.length > 4 {
+            let at = lower(lookup,v);
+            return at < lookup.length && lookup[at].value == v ? lookup[at].pos : -1;
+        }
+        return open-categories.length > 0 && open-categories[0] == v ? 0 :
+            open-categories.length > 1 && open-categories[1] == v ? 1 :
+            open-categories.length > 2 && open-categories[2] == v ? 2 :
+            open-categories.length > 3 && open-categories[3] == v ? 3 : -1;
+    }
+    pure public function is-open(v:string) -> bool { return position(v) >= 0; }
+    in-out property <string> selected-value;
+    in-out property <string> selected-category;
+    callback item-select(string,string);
+    callback category-toggle(string,bool);
+    out property <string> focus-value;
+    public function track-focus(v:string) { focus-value = v; }
+    public function release-nav-focus(v:string) { if focus-value == v { focus-value = ""; } }
+    out property <length> row-height: NavMetrics.row(root.theme-index,root.small);
+    public function select(v:string,c:string) {
+        if !controlled-selected-value { selected-value = v; }
+        if !controlled-selected-category { selected-category = c; }
+        item-select(v,c);
+    }
+    // Resolve a click against the last committed order, never against a partial index.
+    private property <[{value:string,multi:bool}]> pending: [];
+    out property <bool> updating: dirty || cursor >= 0 || pending.length > 0;
+    // Removing a row shifts later offsets but leaves the sorted membership valid.
+    // Validate the cached offset before using it to mutate the caller's model.
+    pure function stale(v:string) -> bool {
+        if open-categories.length <= 4 { return false; }
+        if cursor >= 0 || lookup.length != open-categories.length { return true; }
+        let pos = position(v);
+        return pos >= 0 && (pos >= open-categories.length || open-categories[pos] != v);
+    }
+    // The host can replace a model and call toggle before changed handlers run.
+    pure function same-four(i:int) -> bool {
+        return (i >= open-count || snapshot[i] == open-categories[i]) &&
+            (i+1 >= open-count || snapshot[i+1] == open-categories[i+1]) &&
+            (i+2 >= open-count || snapshot[i+2] == open-categories[i+2]) &&
+            (i+3 >= open-count || snapshot[i+3] == open-categories[i+3]);
+    }
+    pure function current-small-model() -> bool {
+        return open-count == snapshot.length && same-four(0) && same-four(4) &&
+            same-four(8) && same-four(12) && same-four(16) && same-four(20) &&
+            same-four(24) && same-four(28);
+    }
+    public function toggle(i:int) {
+        if i < 0 || i >= entries.length { return; }
+        let v = entries[i].link.value;
+        if pending.length > 0 || (multiple && open-categories.length >= 32) {
+            pending.push({value:v,multi:multiple});
+        } else {
+            if multiple && open-count > 4 && (dirty || stale(v) || !current-small-model()) { rebuild(); }
+            apply-toggle(v,multiple);
+        }
+    }
+    function apply-toggle(v:string,multi:bool) {
+        let next = multi ? !is-open(v) : open-categories.length == 0 || open-categories[0] != v;
+        if !controlled-open-categories {
+            let n = open-categories.length;
+            if !multi { open-categories = next ? [v] : []; rebuild(); }
+            else if next {
+                if n == 0 { open-categories = [v]; } else { open-categories.push(v); }
+                if n > 4 {
+                    lookup.insert(lower(lookup,v),{value:v,pos:n});
+                    snapshot.push(v);
+                } else if n == 4 { rebuild(); }
+            } else {
+                let at = position(v);
+                if at >= 0 {
+                    open-categories.remove(at);
+                    if n > 5 {
+                        lookup.remove(lower(lookup,v));
+                        snapshot.remove(at);
+                    } else if n == 5 { rebuild(); }
+                }
+            }
+        }
+        category-toggle(v,next);
+    }
+}
+export component RNav inherits RNavProvider {
+    callback reveal-row(length);
+    in property <length> row-gap;
+    in property <bool> arrow-navigation;
+    in property <bool> tabbable: true;
+    private property <string> remembered;
+    private property <string> tab-target: tabbable ? "" : remembered;
+    changed focus-value => { if root.focus-value != "" { remembered = root.focus-value; } }
+    private property <int> requested: -1;
+    private property <int> requested-child: -1;
+    pure function child-count(i:int) -> int {
+        let entry = root.entries[i];
+        return entry.kind == NavKind.category && (root.is-open(entry.link.value)) ? entry.children.length : 0;
+    }
+    private property <int> candidate;
+    private property <int> remaining;
+    private property <int> direction;
+    function scan() {
+        if remaining > 0 && root.entries.length > 0 {
+            candidate = mod(candidate + direction + root.entries.length,root.entries.length);
+            remaining -= 1;
+            if root.entries[candidate].kind == NavKind.item || root.entries[candidate].kind == NavKind.category {
+                requested-child = direction < 0 ? child-count(candidate) - 1 : -1;
+                remaining = 0; requested = candidate;
+            }
+        }
+    }
+    function advance() { scan(); scan(); scan(); scan(); scan(); scan(); scan(); scan(); }
+    Timer { running: root.remaining > 0; interval: 1ms; triggered => { root.advance(); } }
+    function move(i:int,d:int) {
+        if d == -2 { candidate = -1; direction = 1; }
+        else if d == 2 { candidate = root.entries.length; direction = -1; }
+        else { direction = d; candidate = i; }
+        remaining = root.entries.length; advance();
+    }
+    function move-category(i:int,k:int,d:int) {
+        if (d == 1 && k + 1 < child-count(i)) || (d == -1 && k >= 0) {
+            direction = d; requested-child = k + d; requested = i;
+        } else { move(i,d); }
+    }
+    changed entries => { remembered = ""; requested = -1; remaining = 0; }
+    width: 260px; height: stack.preferred-height;
+    stack := VerticalLayout {
+        alignment: start; spacing: root.row-gap;
+        for entry[i] in root.entries: RNavDisclosure {
+            motion-open: entry.kind == NavKind.category && open;
+            reduced-motion: root.reduced-motion;
+            private property <bool> open: root.is-open(entry.link.value);
+            height: entry.kind == NavKind.header ? 32px : entry.kind == NavKind.divider ? 8px + S.stroke-width-thin(root.theme-index) :
+                root.row-height + (entry.kind == NavKind.category ?
+                    self.reveal * (root.row-height * entry.children.length + root.row-gap) : 0px);
+            if entry.kind == NavKind.header: RNavSectionHeader { theme-index: root.theme-index; label: entry.link.label; rtl: root.rtl; }
+            if entry.kind == NavKind.divider: RNavDivider { theme-index: root.theme-index;}
+            private property <bool> split: entry.link.split.action != "" || entry.link.split.menu != "" || entry.link.split.toggle != "";
+            if entry.kind == NavKind.item && split: RSplitNavItem { theme-index: root.theme-index; enter-last: root.direction < 0;
+                link: entry.link; small: root.small; rtl: root.rtl; reduced-motion: root.reduced-motion;
+                external-tips: root.external-tips;
+                tip-change(t) => { root.tip-change(t); }
+                window-width: root.window-width; window-height: root.window-height;
+                selected: root.selected-value == entry.link.value;
+                tab-target: root.tab-target;
+                prepare-focus(v) => { root.remembered = v; }
+                arrow-navigation: root.arrow-navigation; request-focus: root.requested == i;
+                navigate(d) => { root.move(i,d); }
+                activated(v) => { root.select(v,""); }
+                changed focused-index => {
+                    if self.focused-index >= 0 { root.reveal-row(parent.y); root.track-focus(self.link.value); root.requested = -1; }
+                    else if root.focus-value == self.link.value { root.track-focus(""); }
+                    root.split-focus(self.link.value,self.focused-index);
+                }
+                action => { root.secondary(self.link.value,"action",false); }
+                menu-request => { root.secondary(self.link.value,"menu",false); }
+                toggled(v) => { root.secondary(self.link.value,"toggle",v); }
+            }
+            if entry.kind == NavKind.item && !split: RNavItem { theme-index: root.theme-index;
+                link: entry.link; small: root.small; rtl: root.rtl; reduced-motion: root.reduced-motion;
+                selected: root.selected-value == entry.link.value;
+                changed has-focus => {
+                    if !self.has-focus && root.focus-value == self.link.value { root.track-focus(""); }
+                }
+                tab-target: root.tab-target;
+                prepare-focus(v) => { root.remembered = v; }
+                arrow-navigation: root.arrow-navigation;
+                request-focus: root.requested == i;
+                navigate(d) => { root.move(i,d); }
+                activated => { root.select(entry.link.value,""); }
+                focused(v) => { root.reveal-row(parent.y); root.track-focus(v); root.requested = -1; }
+            }
+            if entry.kind == NavKind.category: RNavCategory { row-gap: root.row-gap; theme-index: root.theme-index; enter-last: root.direction < 0;
+                external-tips: root.external-tips;
+                tip-change(t) => { root.tip-change(t); }
+                window-width: root.window-width; window-height: root.window-height;
+                secondary(v,k,b) => { root.secondary(v,k,b); }
+                split-focus(v,idx) => { root.split-focus(v,idx); }
+                tab-target: root.tab-target;
+                prepare-focus(v) => { root.remembered = v; }
+                arrow-navigation: root.arrow-navigation;
+                request-focus: root.requested == i; requested-child: root.requested-child;
+                navigate(k,d) => { root.move-category(i,k,d); }
+                entry: root.entries[i]; expanded: parent.open; reveal: parent.reveal; small: root.small; rtl: root.rtl;
+                reduced-motion: root.reduced-motion; selected-value: root.selected-value;
+                selected-category: root.selected-category;
+                choose(v) => { root.select(v,root.entries[i].link.value); }
+                toggle => { root.toggle(i); }
+                blurred(v) => { if root.focus-value == v { root.track-focus(""); } }
+                reveal-row(pos) => { root.reveal-row(parent.y + pos); }
+                focused(v) => { root.track-focus(v); root.requested = -1; }
+            }
+        }
+    }
+}

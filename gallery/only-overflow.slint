@@ -1,0 +1,48 @@
+import { ROverflow } from "../base/overflow.slint";
+import { RFluentButton } from "../base/fluent-buttons.slint";
+import { Scoped as S } from "../tokens/scoped.slint";
+export component OverflowGallery inherits Window {
+    width: 400px; height: 300px;
+    in property <bool> dark;
+    in property <bool> rtl;
+    in property <bool> vertical;
+    in property <bool> start;
+    in property <int> minimum;
+    private property <int> step;
+    private property <string> picked;
+    in property <int> scheme: dark ? 1 : 0;
+    background: S.color-neutral-background1(root.scheme);
+    title: "Overflow/" + step + "/" + (strip.items[0].hidden ? "" : "Save") +
+        (strip.items[1].hidden ? "" : "Delete") + (strip.items[2].divider || strip.items[3].divider ? "|" : "") +
+        (strip.items[2].hidden ? "" : strip.items[2].label) + (strip.items[3].hidden ? "" : strip.items[3].label) +
+        (strip.items[4].hidden ? "" : "Copy") + (strip.overflowing ? "More" : "") + "/" + picked;
+    private property <length> extent: [220,194,193,162,138,106,74,35,106,162,194,220][step]*1px;
+    strip := ROverflow {
+        theme-index: root.scheme;
+        x: 20px; y: 20px;
+        width: root.vertical ? 32px : root.extent; height: root.vertical ? root.extent : 32px;
+        observe-reorder: true; rtl: root.rtl; vertical: root.vertical; from-start: root.start; minimum-visible: root.minimum;
+        items: [
+            {id:"save",label:"Save",pinned:true,icon:@image-url("../icons/fluent/Save20Regular.svg")},
+            {id:"delete",label:"Delete",priority:1,icon:@image-url("../icons/fluent/Delete20Regular.svg")},
+            {id:"bold",label:"Bold",priority:1,group:"format",icon:@image-url("../icons/fluent/TextBold20Regular.svg")},
+            {id:"italic",label:"Italic",priority:1,group:"format",icon:@image-url("../icons/fluent/TextItalic20Regular.svg")},
+            {id:"copy",label:"Copy",priority:2,icon:@image-url("../icons/fluent/Copy20Regular.svg")}
+        ];
+        invoked(id) => { root.picked = id; }
+    }
+    RFluentButton {
+        theme-index: root.scheme;
+        x: 120px; y: 248px; width: 120px; height: 32px; label: "Swap";
+        activate => {
+            let temp = strip.items[2];
+            strip.items[2] = strip.items[3];
+            strip.items[3] = temp;
+        }
+    }
+    RFluentButton {
+        theme-index: root.scheme;
+        x: 256px; y: 248px; width: 120px; height: 32px; label: "Resize";
+        activate => { root.step = mod(root.step+1,12); }
+    }
+}

@@ -1,0 +1,24 @@
+import { RToaster } from "../base/toaster.slint";
+export component Phases inherits Window {
+    width: 400px; height: 260px;
+    private property <duration> start;
+    private property <string> events;
+    title: "Phases" + events;
+    init => {
+        start = animation-tick();
+        normal.dispatch({heading:"One"});
+        normal.dispatch({heading:"Two"});
+        reduced.dispatch({heading:"Reduced"});
+    }
+    function log(name:string,s:string) {
+        events += "/" + name + "-" + s + "-" + round((animation-tick()-start)/1ms);
+    }
+    normal := RToaster {
+        limit: 1; timeout: 350ms; position: top;
+        status(i,s) => { root.log(i == 0 ? "A" : "B",s); }
+    }
+    reduced := RToaster {
+        reduced-motion: true; timeout: 350ms;
+        status(i,s) => { root.log("R",s); }
+    }
+}

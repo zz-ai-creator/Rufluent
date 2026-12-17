@@ -1,0 +1,52 @@
+import { RTableContextProvider, RTableHeaderContextProvider, RDataGridHeaderCell, RTableBody, TableRecord, TableSize, TableSort, TableAppearance } from "../base/table.slint";
+import { Scoped as S } from "../tokens/scoped.slint";
+
+component Files inherits RTableContextProvider {
+    sortable: true; columns: ["File","Owner","Status"];
+    private property <image> document: @image-url("../icons/fluent/DocumentRegular.svg");
+    private property <[TableRecord]> files: [
+        {id:"Design",cells:[{text:"Design",primary:true,media:document,description:"Updated today"},{text:"Mia"},{text:"Ready"}]},
+        {id:"Assets",appearance:TableAppearance.brand,cells:[{text:"Assets",primary:true,media:document},{text:"Tom"},{text:"Pending"}]},
+        {id:"Export",appearance:TableAppearance.neutral,cells:[{text:"Export",primary:true,media:document},{text:"Ana"},{text:"Review"}]}
+    ];
+    // Pre-indexed sample data in ascending order for each column.
+    private property <[[int]]> indices: [[1,0,2],[2,0,1],[1,0,2]];
+    private property <[int]> order: indices[max(0,self.sorted-column)];
+    private property <bool> desc: self.direction == TableSort.descending;
+    rows: self.sorted-column < 0 ? files : [files[order[desc ? 2 : 0]],files[order[1]],files[order[desc ? 0 : 2]]];
+    out property <int> requested: -1;
+    out property <int> requests;
+    sort(col,d) => { requested = col; requests += 1; }
+    height: header.height + body.height;
+    outlined: header.outlined;
+    header := RTableHeaderContextProvider {
+        x: 0px; y: 0px; width: root.width;
+        for name[i] in root.columns: RDataGridHeaderCell {
+            column: i; label: name; width: parent.width / root.columns.length; height: 32px;
+            x: (root.rtl ? root.columns.length - 1 - i : i)*self.width; y: 0px;
+            sort(col,d) => { root.request-sort(col,d); }
+            changed keyboard-focus => {
+                if self.keyboard-focus { header.outlined = i; }
+                else if header.outlined == i { header.outlined = -1; }
+            }
+        }
+    }
+    body := RTableBody { x: 0px; y: header.height; width: root.width; }
+}
+export component TableExamples inherits Window {
+    width: 640px; height: 520px; background: S.color-neutral-background1(root.scheme);
+    in property <int> scheme;
+    in property <bool> rtl;
+    in property <bool> flex;
+    title: "Table/" + first.sorted-column + "/" + first.rows[0].id + "/" + first.rows[1].id + "/" + first.rows[2].id +
+        "/" + (first.direction == TableSort.none ? "none" : first.direction == TableSort.ascending ? "ascending" : "descending");
+    in property <bool> controlled;
+    in property <[bool]> comparable;
+    out property <int> requested: first.requested;
+    out property <int> requests: first.requests;
+    out property <int> sorted: first.sorted-column;
+    public function apply-sort(col:int) { first.sorted-column = col; first.direction = TableSort.ascending; }
+    first := Files { controlled-sort: root.controlled; sortable-columns: root.comparable; theme-index: root.scheme; x: 20px; y: 16px; width: 600px; rtl: root.rtl; flex: root.flex; }
+    Files { theme-index: root.scheme; x: 20px; y: 208px; width: 600px; size: small; rtl: root.rtl; flex: root.flex; }
+    Files { theme-index: root.scheme; x: 20px; y: 372px; width: 600px; size: extra-small; rtl: root.rtl; flex: root.flex; }
+}

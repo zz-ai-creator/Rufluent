@@ -1,0 +1,70 @@
+import { RMenuPopover } from "../base/fluent-menu.slint";
+import { RFluentButton, RSplitButton, ButtonSize } from "../base/fluent-buttons.slint";
+import { RSpinner, SpinnerSize } from "../base/spinner.slint";
+import { Scoped as S } from "../tokens/scoped.slint";
+
+export component ButtonSpinner inherits Window {
+    private property <string> result;
+    private property <int> variant;
+    title: "Button icon slots" + (result == "" ? "" : " — " + result);
+    width: 800px; height: 300px;
+    in property <int> theme-index;
+    in-out property <bool> rtl;
+    background: S.color-neutral-background1(root.theme-index);
+    for scale[i] in [ButtonSize.small,ButtonSize.medium,ButtonSize.large]: Rectangle {
+        x: 20px; y: 20px + i*68px; width: parent.width - 40px; height: 52px;
+        for column in 3: RFluentButton {
+            width: self.preferred-width; height: self.preferred-height;
+            x: column*228px; y: (parent.height - self.height)/2;
+            theme-index: root.theme-index; size: scale; rtl: root.rtl;
+            appearance: column == 0 ? primary : secondary;
+            label: column == 2 ? "" : "Saving changes"; aria-label: "Saving changes";
+            icon-slot: true; icon-after: column == 1;
+            RSpinner {
+                size: [SpinnerSize.extra-tiny,SpinnerSize.tiny,SpinnerSize.extra-small][i];
+                width: self.diameter; height: self.diameter;
+                theme-index: root.theme-index; rtl: root.rtl; inverted: column == 0;
+                aria-label: "Saving";
+            }
+        }
+        split := RSplitButton {
+            x: 548px; y: (parent.height - self.height)/2;
+            width: self.preferred-width; height: self.preferred-height;
+            label: "Save"; menu-label: "Save options"; size: scale;
+            theme-index: root.theme-index; rtl: root.rtl; appearance: primary;
+            icon-slot: true; icon-after: i == 1;
+            action-visible: root.variant != 1; menu-visible: root.variant != 2;
+            action-enabled: root.variant != 3; menu-disabled-focusable: root.variant == 4;
+            menu-icon-visible: root.variant != 5;
+            menu-icon: root.variant == 6 ? @image-url("../icons/fluent/MoreHorizontal20Regular.svg") :
+                i == 2 ? @image-url("../icons/fluent/ChevronDown16Regular.svg") : @image-url("../icons/fluent/ChevronDown12Regular.svg");
+            menu-trigger: true; expanded: options.expanded;
+            activate => { root.result = "Save"; }
+            open-menu => { options.open(split.keyboard-active); }
+            RSpinner {
+                size: [SpinnerSize.extra-tiny,SpinnerSize.tiny,SpinnerSize.extra-small][i];
+                width: self.diameter; height: self.diameter;
+                theme-index: root.theme-index; rtl: root.rtl; inverted: true; aria-label: "Saving";
+            }
+        }
+        options := RMenuPopover {
+            x: split.x; y: split.y; width: split.width; height: split.height;
+            theme-index: root.theme-index; rtl: root.rtl; align-end: true; above: i == 2;
+            items: [{id:"Save as",label:"Save as"},{id:"Save a copy",label:"Save a copy"}];
+            invoked(id) => { root.result = id; }
+            dismissed(key) => { split.restore-focus(key); }
+        }
+    }
+    RFluentButton {
+        x: 20px; y: 240px; width: self.preferred-width; height: self.preferred-height;
+        theme-index: root.theme-index; label: root.rtl ? "Use left-to-right" : "Use right-to-left";
+        activate => { root.rtl = !root.rtl; }
+    }
+    RFluentButton {
+        x: 210px; y: 240px; width: 310px; height: self.preferred-height;
+        theme-index: root.theme-index;
+        label: "Split button · " + ["Default","Menu only","Action only","Action disabled",
+            "Menu disabled, focusable","No menu icon","Custom menu icon"][root.variant];
+        activate => { root.variant = mod(root.variant + 1,7); }
+    }
+}

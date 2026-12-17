@@ -1,0 +1,19 @@
+import { RInput, FieldSize, InputAppearance } from "../base/field.slint";
+import { Scoped as S } from "../tokens/scoped.slint";
+export component InputGallery inherits Window {
+    width: 1152px; height: 600px;
+    in property <int> scheme;
+    in property <bool> rtl;
+    background:S.color-neutral-background2(scheme);
+    for a[i] in [InputAppearance.outline, InputAppearance.filled-darker, InputAppearance.filled-lighter,
+        InputAppearance.filled-darker-shadow, InputAppearance.filled-lighter-shadow, InputAppearance.underline]: Rectangle {
+        x: i*192px; y: 0px; width:192px; height:600px;
+        for j in 6: RInput {
+            x: 8px; y: j*100px + 8px; width:176px; height:self.preferred-height;
+            size: mod(j,3)==0 ? FieldSize.small : mod(j,3)==1 ? FieldSize.medium : FieldSize.large;
+            appearance:a; theme-index:root.scheme; rtl:root.rtl;
+            enabled:j!=4; invalid:j==5; placeholder:"Enter notes";
+            default-value:j==3 ? "" : "Preview";
+        }
+    }
+}

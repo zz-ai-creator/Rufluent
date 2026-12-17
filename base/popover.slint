@@ -1,0 +1,187 @@
+import { RPositioner, PositionOptions, Placement } from "positioning.slint";
+import { Scoped as S } from "../tokens/scoped.slint";
+import { RFluentButton } from "fluent-buttons.slint";
+import { RPopoverSurface, PopoverSize, PopoverAppearance } from "info.slint";
+export { PopoverSize, PopoverAppearance }
+
+export component RPopoverProvider inherits FocusScope {
+    focus-on-tab-navigation: false;
+    focus-on-click: false;
+    in property <bool> open-on-hover;
+    in property <bool> open-on-context;
+    in property <duration> mouse-leave-delay: 500ms;
+    in property <bool> close-on-scroll;
+    in-out property <bool> open: controlled ? external-open : default-open;
+    callback open-change(bool);
+    in property <bool> controlled;
+    in property <bool> external-open;
+    in property <bool> default-open;
+    in property <bool> trap-focus;
+    in property <bool> close-on-focus-outside: true;
+    in property <bool> disable-auto-focus;
+    callback requested(bool,string);
+    private property <bool> pending;
+    private property <bool> focus-inside;
+    public function set-open(value:bool,reason:string) {
+        pending = false;
+        if !controlled { open = value; }
+        requested(value,reason);
+        open-change(value);
+    }
+    public function toggle-open() { set-open(!open,"click"); }
+    public function hover(inside:bool) {
+        if !open-on-hover { return; }
+        if inside { set-open(true,"mouseenter"); }
+        else { pending = true; leave.restart(); }
+    }
+    leave := Timer {
+        running: root.pending;
+        interval: max(1ms,root.mouse-leave-delay);
+        triggered => { root.set-open(false,"mouseleave"); }
+    }
+    public function scrolled() {
+        if open && (open-on-context || close-on-scroll) { set-open(false,"wheel"); }
+    }
+    public function focus-changed(inside:bool) {
+        if open && trap-focus && close-on-focus-outside && !inside && focus-inside { set-open(false,"focusin"); }
+        focus-inside = inside && open;
+    }
+    changed open => { if !open { focus-inside = false; } }
+}
+
+export component RPopoverTrigger inherits RPopoverProvider {
+    in property <int> theme-index: -1;
+    in property <string> label;
+    in property <string> surface-label;
+    in property <bool> enabled-trigger: true;
+    in property <bool> arrow;
+    in property <bool> above;
+    in property <bool> rtl;
+    in property <PositionOptions> options: {position: above ? Placement.above : Placement.below,main-offset: gap + surface.tip};
+    in property <PositionOptions> effective: options;
+    out property <length> panel-left: placement.x;
+    out property <length> panel-top: placement.y;
+    out property <length> actual-width: placement.width;
+    in property <PopoverAppearance> appearance;
+    in property <PopoverSize> size: medium;
+    in property <length> surface-radius: S.border-radius-medium(root.theme-index);
+    in property <length> gap;
+    in property <length> panel-width: 240px;
+    in property <length> content-height: 32px;
+    in property <length> viewport-width;
+    in property <length> viewport-height;
+    in property <bool> child-hover;
+    in property <bool> child-focus;
+    out property <bool> focused: button.focused;
+    out property <bool> content-tabbable: !root.trap-focus || child-focus;
+    public function focus-trigger(by-key:bool) { button.restore-focus(by-key); }
+    out property <length> inset: surface.inset;
+    callback focus-content(bool);
+    callback release-content();
+    callback traverse-content(bool) -> bool;
+    private property <bool> returning;
+    private property <bool> button-over: button.over;
+    private property <bool> panel-over: root.open && (surface.hovered || child-hover);
+    private property <bool> focus-within: button.focused || child-focus;
+    changed focus-within => { root.focus-changed(focus-within); }
+    // A trigger-to-content transfer keeps focus-within true.
+    changed child-focus => { if child-focus { root.focus-changed(true); } }
+    private property <bool> keyboard;
+    private property <length> target-x: self.width/2;
+    private property <length> target-y: self.height;
+    private property <bool> context;
+    function show(by-key:bool) {
+        returning = button.focused;
+        keyboard = by-key;
+        root.set-open(true,context ? "contextmenu" : "click");
+    }
+    private property <bool> keyboard-context-hover;
+    // A keyboard context event targets the trigger center until the pointer moves.
+    public function pointer-moved() { keyboard-context-hover = false; }
+    function show-context(px:length,py:length,by-key:bool) {
+        keyboard-context-hover = by-key;
+        context = true;
+        target-x = px + 1px;
+        target-y = py + 1px;
+        show(by-key);
+    }
+    public function dismiss(by-key:bool) {
+        if !root.open { return; }
+        keyboard = by-key;
+        root.set-open(false,by-key ? "keydown" : "click");
+    }
+    changed open => {
+        if root.open {
+            if !root.disable-auto-focus { focus-content(keyboard); }
+        } else {
+            button.set-context-active(false);
+            let restore = returning && child-focus;
+            if child-focus { release-content(); }
+            if restore { button.restore-focus(keyboard); }
+            keyboard = false;
+        }
+    }
+    changed enabled-trigger => { if !enabled-trigger { dismiss(false); } }
+    changed button-over => {
+        if root.open-on-hover && enabled-trigger {
+            if button-over && !root.open { context = false; returning = button.focused; keyboard = false; }
+            if button-over || !panel-over { root.hover(button-over); }
+        }
+    }
+    changed panel-over => {
+        if panel-over { root.pointer-moved(); }
+        if root.open && (panel-over || !button-over) { root.hover(panel-over); }
+    }
+    capture-key-pressed(e) => {
+        if (e.text == Key.Tab || e.text == Key.Backtab) && root.child-focus {
+            if root.traverse-content(e.text == Key.Backtab || e.modifiers.shift) { return accept; }
+            if root.open && root.trap-focus { root.focus-content(true); return accept; }
+        }
+        if e.text == Key.Escape && root.open { root.dismiss(true); return accept; }
+        return reject;
+    }
+    button := RFluentButton {
+        theme-index:root.theme-index;
+        x: 0px; y: 0px; width: root.width; height: root.height;
+        enabled: root.enabled-trigger; label: root.label; accessible-expandable: true; accessible-expanded: root.open;
+        activate => {
+            if !root.open-on-context {
+                if root.open { root.dismiss(self.keyboard-active); }
+                else { root.context = false; root.show(self.keyboard-active); }
+            }
+        }
+        context-trigger: root.open-on-context;
+        hover-proxy: root.open-on-context && root.keyboard-context-hover && (root.open || self.focused);
+        changed pointer-over => { root.pointer-moved(); }
+        request-open => { root.show-context(self.width / 2,self.height / 2,true); }
+        context-request(x,y) => {
+            if root.open-on-context {
+                button.set-context-active(true);
+                root.show-context(x,y,false);
+            }
+        }
+    }
+    placement := RPositioner {
+        rtl: root.rtl; effective: root.effective;
+        target-x: root.absolute-position.x + (root.context ? root.target-x : 0px);
+        target-y: root.absolute-position.y + (root.context ? root.target-y : 0px);
+        target-width: root.context ? 0px : root.width; target-height: root.context ? 0px : root.height;
+        panel-width: root.panel-width; panel-height: root.content-height + 2*surface.inset;
+        viewport-width: root.viewport-width; viewport-height: root.viewport-height;
+    }
+    surface := RPopoverSurface {
+        modal: root.trap-focus; surface-label: root.surface-label;
+        theme-index:root.theme-index;
+        visible: root.open; corner: root.surface-radius; size: root.size; arrow: root.arrow; appearance: root.appearance;
+        width: placement.width; height: placement.height;
+        below: placement.forward; horizontal: !placement.vertical;
+        x: placement.x - root.absolute-position.x;
+        y: placement.y - root.absolute-position.y;
+        arrow-x: clamp((root.context ? root.target-x : root.width/2) - self.x,self.tip + 7px,self.width - self.tip - 7px);
+        arrow-y: clamp((root.context ? root.target-y : root.height/2) - self.y,self.tip + 7px,self.height - self.tip - 7px);
+        Rectangle {
+            x: surface.inset; y: surface.inset; width: parent.width - 2*surface.inset; height: root.content-height;
+            @children
+        }
+    }
+}

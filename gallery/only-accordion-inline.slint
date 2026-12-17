@@ -1,0 +1,32 @@
+import { ToolbarPaths } from "../icons/toolbar-paths.slint";
+import { RAccordion, AccordionSize, AccordionNavigation } from "../base/accordion.slint";
+import { Scoped as S } from "../tokens/scoped.slint";
+export component AccordionGallery inherits Window {
+    width: 300px; height: 400px;
+    in property <bool> dark;
+    in property <int> scheme: dark ? 1 : 0;
+    in property <bool> rtl;
+    background: S.color-neutral-background1(scheme);
+
+    private property <string> focus-name;
+    private property <string> log;
+    private property <string> opened: (list.items[0].open ? "a" : "") + (list.items[2].open ? "c" : "") + (list.items[3].open ? "d" : "");
+    title: "Accordion/" + focus-name + "/" + log + "/" + opened;
+    list := RAccordion {
+        x: 20px; y: 20px; width: 240px; height: self.preferred-height;
+        theme-index:root.scheme; controlled: true; collapsible: true; rtl: root.rtl;
+        navigation: AccordionNavigation.linear;
+        items: [
+            {inline:true,value:"a",label:"General",size:AccordionSize.small,open:true,body:"Settings"},
+            {inline:true,value:"b",label:"Locked",disabled:true,icon-path:ToolbarPaths.save,body:"Read only"},
+            {inline:true,value:"c",label:"Files",size:AccordionSize.large,end:true,icon-path:ToolbarPaths.save,body:"Workspace"},
+            {inline:true,value:"d",label:"Advanced workspace preferences and project settings",size:AccordionSize.extra-large,end:true,body:"Select your preferred workspace and save these settings."}
+        ];
+        received-focus(i) => { root.focus-name = self.items[i].label; }
+        toggle-requested(i,next) => {
+            let key = self.items[i].value;
+            root.log += (root.log == "" ? "" : "-") + key + (next ? key : "");
+            if key != "c" { self.accept-toggle(); }
+        }
+    }
+}

@@ -1,0 +1,18 @@
+import { RTabList, TabItem } from "../base/tabs.slint";
+export component TabReplace inherits Window {
+    width: 600px; height: 400px;
+    in property <[TabItem]> records;
+    in property <bool> auto-select;
+    in property <bool> controlled;
+    in property <bool> rtl;
+    in property <bool> vertical;
+    out property <string> events;
+    out property <string> cursor: tabs.has-focus && tabs.current >= 0 && tabs.current < records.length ? records[tabs.current].value : "";
+    out property <string> value: tabs.selected-value;
+    tabs := RTabList {
+        x: 0px; y: 0px; width: root.vertical ? 120px : 580px;
+        items: root.records; vertical: root.vertical; rtl: root.rtl;
+        select-on-focus: root.auto-select; controlled: root.controlled; selected-value: "B";
+        tab-select(v) => { root.events += v; if root.controlled { self.selected-value = v; } }
+    }
+}

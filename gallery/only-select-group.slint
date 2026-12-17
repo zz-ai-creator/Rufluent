@@ -1,0 +1,28 @@
+import { RSelect, SelectOption, SelectGroup } from "../base/select.slint";
+import { Fluent as F } from "../tokens/fluent.slint";
+export component Groups inherits Window {
+    width: 568px; height: 370px; background: F.color-neutral-background2;
+    in property <bool> dark;
+    in property <bool> rtl;
+    private property <string> changes;
+    private property <[SelectGroup]> sections: [
+        {label:"Unavailable",disabled:true},{label:"Local"},{label:"Cloud",disabled:true},{label:"Shared"}];
+    private property <[SelectOption]> data: [
+        {group:1,label:"Archive",value:"a"},{group:2,label:"Design",value:"b"},
+        {group:2,label:"Draft",value:"c",disabled:true},{group:2,label:"Review",value:"d"},
+        {group:3,label:"Remote",value:"e"},{group:3,label:"Backup",value:"f"},
+        {group:4,label:"Approved",value:"g"},{group:4,label:"Released",value:"h"}];
+    title: "Select/" + first.index + "/" + first.highlighted + "/" + (first.expanded ? "open" :
+        second.focused ? "Destination" : first.focused ? "Source" : "none") + "/" + changes;
+    init => { F.scheme = dark ? 1 : 0; }
+    changed dark => { F.scheme = dark ? 1 : 0; }
+    first := RSelect {
+        x: 24px; y: 24px; width: 248px; label: "Source"; rtl: root.rtl; visible-rows: 10;
+        groups: root.sections; options: root.data;
+        selection-changed(i,v) => { root.changes += v; }
+    }
+    second := RSelect {
+        x: 296px; y: 24px; width: 248px; label: "Destination"; rtl: root.rtl;
+        groups: root.sections; options: root.data;
+    }
+}

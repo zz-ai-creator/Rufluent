@@ -1,0 +1,24 @@
+import { RTextArea, TextAreaResize, TextAreaSize, TextAreaAppearance } from "../base/inputs.slint";
+import { Scoped as S } from "../tokens/scoped.slint";
+export component TextareaGallery inherits Window {
+    width: 960px; height: 600px;
+    in property <int> scheme;
+    in property <bool> rtl;
+    in property <bool> intrinsic;
+    in property <int> cols: 20;
+    in property <int> rows: 2;
+    in property <TextAreaResize> resize;
+    background:S.color-neutral-background2(scheme);
+    for a[i] in [TextAreaAppearance.outline, TextAreaAppearance.filled-darker, TextAreaAppearance.filled-lighter,
+        TextAreaAppearance.filled-darker-shadow, TextAreaAppearance.filled-lighter-shadow]: Rectangle {
+        x: i*192px; y: 0px; width:192px; height:600px;
+        for j in 6: RTextArea {
+            x: 8px; y: j*100px + 8px; width:root.intrinsic ? self.preferred-width : 176px;
+            cols:root.cols; rows:root.rows; resize:root.resize;
+            size: mod(j,3)==0 ? TextAreaSize.small : mod(j,3)==1 ? TextAreaSize.medium : TextAreaSize.large;
+            appearance:a; theme-index:root.scheme; rtl:root.rtl;
+            enabled:j!=4; invalid:j==5; hint:"Enter notes";
+            default-value:j==3 ? "" : "Preview\nSecond line";
+        }
+    }
+}

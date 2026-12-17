@@ -1,0 +1,132 @@
+import { FluentFonts } from "typography.slint";
+import { Scoped as S } from "../tokens/scoped.slint";
+
+import { Tokens as T } from "../tokens/theme.slint";
+export enum LinkKind { button, anchor, span }
+export enum LinkSurface { standard, inverted, brand }
+export component RLink inherits Rectangle {
+    in property <string> lang: FluentFonts.language;
+    in property <string> font-context;
+    in property <string> font-family: font-context != "" ? font-context : S.face-base(root.theme-index, FluentFonts.text-face(root.lang, root.text));
+    in property <int> theme-index: -1;
+    in property <string> text;
+    in property <string> href;
+    in property <LinkKind> kind: href == "" ? button : anchor;
+    in property <LinkSurface> surface;
+    in property <bool> subtle;
+    in property <bool> inline;
+    in property <bool> align-right;
+    in property <bool> disabled;
+    in property <bool> disabled-focusable;
+    in property <length> font-size: S.font-size-base300(root.theme-index);
+    in property <string> label: text;
+    callback activated(string);
+    in property <string> click-id: label;
+    in property <bool> stop-click-propagation;
+    callback route-capture(string) -> bool;
+    callback route-bubble(string);
+    out property <bool> unavailable: disabled || disabled-focusable;
+    out property <bool> focused: keys.has-focus;
+    out property <bool> focus-visible: focused && keyboard;
+    out property <bool> hovered: hit.has-hover;
+    out property <bool> pressed: !unavailable && (armed || (hit.pressed && hovered));
+    private property <bool> keyboard;
+    private property <bool> armed;
+    out property <color> foreground: unavailable ? S.color-neutral-foreground-disabled(root.theme-index) :
+        surface == LinkSurface.inverted ? S.color-brand-foreground-inverted(root.theme-index) :
+        surface == LinkSurface.brand ? (pressed ? S.color-neutral-foreground-inverted-link-pressed(root.theme-index) :
+            hovered ? S.color-neutral-foreground-inverted-link-hover(root.theme-index) : S.color-neutral-foreground-inverted-link(root.theme-index)) :
+        subtle ? (pressed ? S.color-neutral-foreground2-link-pressed(root.theme-index) :
+            hovered ? S.color-neutral-foreground2-link-hover(root.theme-index) : S.color-neutral-foreground2-link(root.theme-index)) :
+        pressed ? S.color-brand-foreground-link-pressed(root.theme-index) : hovered ? S.color-brand-foreground-link-hover(root.theme-index) : S.color-brand-foreground-link(root.theme-index);
+    // Preserve fractional inline positions without moving the baseline off its pixel.
+    in property <bool> fractional-position;
+    private property <float> precision: fractional-position ? 4 : 1;
+    preferred-width: fractional-position ? ceil(caption.preferred-width/precision/1phx)*1phx : caption.preferred-width;
+    preferred-height: max(S.line-height-base300(root.theme-index),fractional-position ?
+        ceil(caption.preferred-height/precision/1phx)*1phx : caption.preferred-height);
+    horizontal-stretch: 0; vertical-stretch: 0;
+    accessible-role: button;
+    accessible-label: label;
+    accessible-enabled: !unavailable;
+    accessible-action-default => { root.invoke(); }
+    forward-focus: keys;
+    public function focus-by-key() { keys.focus(); keyboard = true; }
+    private property <bool> anchor-enter-down;
+    changed unavailable => { armed = false; anchor-enter-down = false; }
+    function dispatch-click() {
+        let target = click-id;
+        if route-capture(target) { return; }
+        if !unavailable {
+            activated(kind == LinkKind.anchor ? href : "");
+            if stop-click-propagation { return; }
+        }
+        route-bubble(target);
+    }
+    public function invoke() { if !unavailable { dispatch-click(); } }
+    caption := Text {
+        x: 0px;
+        private property <length> center-y: root.absolute-position.y + parent.height/2 + (self.font-family == "Arial" ? 0px : T.text-offset);
+        y: root.fractional-position ? round(self.center-y/1phx)*1phx - root.absolute-position.y - parent.height/2 :
+            self.font-family == "Arial" ? 0px : T.text-offset;
+        height: parent.height*root.precision; width: root.precision*min(parent.width,root.preferred-width);
+        transform-origin: {x:0px, y:0px}; transform-scale: 1/root.precision;
+        horizontal-alignment: root.align-right ? right : left;
+        vertical-alignment: center; color: root.foreground;
+        text: root.text; font-family: root.font-family; font-size: root.font-size*root.precision; font-weight: S.font-weight-regular(root.theme-index);
+        overflow: elide;
+    }
+    for i in (root.focus-visible ? 2 : (!root.unavailable && (root.inline || root.hovered || root.pressed) ? 1 : 0)): Rectangle {
+        x: 0px; width: caption.width/root.precision; height: max(1,floor(S.stroke-width-thin(root.theme-index)/1phx))*1phx;
+        y: round((root.absolute-position.y + root.height/2 + root.font-size*0.5 + T.text-offset + i*2px)/1phx)*1phx - root.absolute-position.y;
+        background: root.focus-visible ? S.color-stroke-focus2(root.theme-index) : root.foreground;
+    }
+    keys := FocusScope {
+        enabled: !root.disabled || root.disabled-focusable;
+        focus-gained(reason) => { root.keyboard = reason == FocusReason.tab-navigation; }
+        focus-lost => { root.armed = false; root.anchor-enter-down = false; }
+        key-pressed(e) => {
+            root.keyboard = true;
+            if e.text == Key.Return || e.text == Key.Space {
+                if root.kind == LinkKind.anchor && root.href == "" && !root.unavailable { return reject; }
+                if root.unavailable { return accept; }
+                if e.text == Key.Return && root.kind == LinkKind.anchor {
+                    if root.anchor-enter-down { return accept; }
+                    root.anchor-enter-down = true;
+                }
+                if e.text == Key.Return || root.kind == LinkKind.span { root.invoke(); return accept; }
+                if root.kind == LinkKind.button { root.armed = true; return accept; }
+            }
+            return reject;
+        }
+        key-released(e) => {
+            if e.text == Key.Return { root.anchor-enter-down = false; }
+            if e.text == Key.Space && root.armed { root.armed = false; root.invoke(); return accept; }
+            return reject;
+        }
+    }
+    // Windows Chrome cancels anchor activation once a drag begins.
+    in property <length> drag-threshold: 4px;
+    hit := TouchArea {
+        private property <bool> dragged;
+        moved => {
+            if self.pressed && root.kind == LinkKind.anchor && root.href != "" &&
+                (abs(self.mouse-x - self.pressed-x) >= root.drag-threshold ||
+                 abs(self.mouse-y - self.pressed-y) >= root.drag-threshold) {
+                self.dragged = true;
+            }
+        }
+        mouse-cursor: root.unavailable ? not-allowed : pointer;
+        pointer-event(e) => {
+            if e.button == PointerEventButton.left && e.kind == PointerEventKind.down {
+                self.dragged = false;
+                root.keyboard = false;
+                if keys.enabled { keys.focus(); }
+            }
+        }
+        clicked => {
+            if self.dragged { return; }
+            if !root.disabled || root.disabled-focusable || root.kind != LinkKind.button { root.dispatch-click(); }
+        }
+    }
+}

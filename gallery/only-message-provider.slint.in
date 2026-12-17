@@ -1,0 +1,28 @@
+import { RMessageBarContextProvider, RMessageBarBody, RMessageBarActions, MessageIntent, MessageLayout } from "../base/message-bar.slint";
+import { Scoped as S } from "../tokens/scoped.slint";
+export component MessageGallery inherits Window {
+    width: 560px; height: 544px;
+    in property <int> scheme;
+    in property <bool> rtl;
+    private property <string> events;
+    title: "Message/" + events;
+    background: S.color-neutral-background1(root.scheme);
+    for index[i] in [0,1,2,3,0,1,2,3]: RMessageBarContextProvider {
+        theme-index: root.scheme;
+        x: 16px; y: 16px + min(i,4)*52px + max(0,i - 4)*80px;
+        width: i < 4 ? 528px : 372px;
+        layout: i < 4 ? MessageLayout.auto : MessageLayout.multiline;
+        intent: [MessageIntent.info, MessageIntent.success, MessageIntent.warning, MessageIntent.error][index];
+        rtl: root.rtl; square: index == 1 || index == 3; show-icon: i != 7;
+        heading: ["Update","Saved","Review","Failed"][index]; message: "Project settings";
+        action: index == 0 || index == 3 ? "Open" : "";
+        dismissible: index != 2;
+        content-width: body.natural-width; content-height: body.height;
+        action-width: actions.button-space; close-width: actions.close-space;
+        body := RMessageBarBody {}
+        actions := RMessageBarActions {
+            invoked(n) => { root.events += "O" + i; }
+            dismiss => { root.events += "C" + i; }
+        }
+    }
+}

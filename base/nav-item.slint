@@ -1,0 +1,121 @@
+import { Scoped as S } from "../tokens/scoped.slint";
+
+export global NavMetrics {
+    pure public function row(index:int,compact:bool) -> length {
+        return S.line-height-base300(index) + 2*(compact ? S.spacing-vertical-x-s(index) : S.spacing-vertical-m-nudge(index));
+    }
+}
+export struct NavSplit {
+    action:string, menu:string, toggle:string, checked:bool, menu-open:bool,
+    action-disabled:bool, menu-disabled:bool, toggle-disabled:bool,
+    toggle-controlled:bool, action-disabled-focusable:bool, menu-disabled-focusable:bool, toggle-disabled-focusable:bool,
+    action-icon:image, menu-icon:image, toggle-icon:image,
+    action-tooltip:string, menu-tooltip:string, toggle-tooltip:string,
+}
+export struct NavLink { value:string, label:string, icon:image, selected-icon:image, split:NavSplit }
+
+export component RNavItem inherits FocusScope {
+    in property <int> theme-index: -1;
+    in property <NavLink> link;
+    in property <bool> shared-background;
+    out property <bool> hovered: hit.has-hover;
+    out property <bool> pressed: hit.pressed;
+    in property <bool> small;
+    in property <bool> rtl;
+    in property <bool> selected;
+    in property <bool> category;
+    in property <bool> expanded;
+    out property <angle> chevron-angle: expanded ? 180deg : 0deg;
+    animate chevron-angle {
+        duration: root.reduced-motion ? 0ms : 150ms;
+        easing: root.expanded ? cubic-bezier(0.33,0,0.67,1) : cubic-bezier(0.9,0.1,1,0.2);
+    }
+    in property <bool> sub;
+    in property <bool> reduced-motion;
+    callback activated();
+    in property <bool> arrow-navigation;
+    in property <bool> request-focus;
+    in property <string> tab-target;
+    in property <bool> focus-stop: true;
+    enabled: (focus-stop && (tab-target == "" || tab-target == link.value)) || request-focus;
+    public function focus-main() { self.focus(); keyboard = true; }
+    callback prepare-focus(string);
+    callback navigate(int);
+    changed request-focus => {
+        if request-focus { self.focus(); keyboard = true; }
+    }
+    callback focused(string);
+    callback focus-left(string);
+    focus-lost => { focus-left(link.value); }
+    private property <bool> keyboard;
+    private property <length> inset: sub || link.icon.width > 0 ? 46px : 10px;
+    height: NavMetrics.row(root.theme-index,root.small);
+    accessible-role: button;
+    accessible-label: link.label;
+    in property <string> current-description: @tr("Current page");
+    in property <string> expanded-description: @tr("Expanded");
+    in property <string> collapsed-description: @tr("Collapsed");
+    // AccessKit Windows suppresses Invoke for expandable nodes, but Slint
+    // 1.19.1 only forwards Expand. Keep both directions operable via Invoke.
+    private property <string> disclosure: expanded ? expanded-description : collapsed-description;
+    accessible-description: category ? (selected ? current-description + ", " + disclosure : disclosure) :
+        selected ? current-description : "";
+    accessible-action-default => { activated(); }
+    focus-gained(reason) => { keyboard = reason == FocusReason.tab-navigation; focused(link.value); }
+    key-pressed(e) => {
+        if arrow-navigation && (e.text == Key.Home || e.text == Key.End) {
+            navigate(e.text == Key.Home ? -2 : 2); return accept;
+        }
+        if arrow-navigation && (e.text == Key.DownArrow || e.text == Key.UpArrow) {
+            navigate(e.text == Key.DownArrow ? 1 : -1); return accept;
+        }
+        if e.text == Key.Return { activated(); return accept; }
+        if e.text == Key.Space { return accept; }
+        return reject;
+    }
+    key-released(e) => {
+        if e.text == Key.Space { activated(); return accept; }
+        return reject;
+    }
+    Rectangle {
+        border-radius: S.border-radius-medium(root.theme-index);
+        background: root.shared-background ? transparent : hit.has-hover ? S.color-neutral-background4-hover(root.theme-index) : S.color-neutral-background4(root.theme-index);
+        animate background { duration: root.reduced-motion ? 0ms : S.duration-faster(root.theme-index); easing: linear; }
+    }
+    Rectangle {
+        x: root.rtl ? root.width + 2px : -6px;
+        width: 4px; height: 20px; border-radius: 2px;
+        background: S.color-compound-brand-foreground1(root.theme-index);
+        opacity: root.selected && !root.sub ? 1 : 0;
+        animate opacity { duration: root.reduced-motion ? 0ms : S.duration-faster(root.theme-index); easing: linear; }
+    }
+    if link.icon.width > 0: Image {
+        accessible-role: none;
+        width: 20px; height: 20px; x: root.rtl ? root.width - 30px : 10px;
+        private property <bool> filled: root.selected && root.link.selected-icon.width > 0;
+        source: filled ? root.link.selected-icon : root.link.icon;
+        colorize: filled ? S.color-neutral-foreground2-brand-selected(root.theme-index) : S.color-neutral-foreground2(root.theme-index);
+    }
+    Text {
+        accessible-role: none;
+        x: root.rtl ? root.width - root.inset - self.width : root.inset;
+        y: S.face-base(root.theme-index,"Segoe UI") == "Segoe UI" ? -1px : 0px; height: root.height; width: root.width - root.inset - (root.category ? 44px : 8px);
+        horizontal-alignment: root.rtl ? right : left; vertical-alignment: center;
+        font-family: S.face-base(root.theme-index,"Segoe UI"); font-weight: root.selected ? S.font-weight-semibold(root.theme-index) : S.font-weight-regular(root.theme-index); font-size: S.font-size-base300(root.theme-index);
+        text: root.link.label; color: S.color-neutral-foreground2(root.theme-index); overflow: elide;
+    }
+    if category: Image {
+        accessible-role: none;
+        x: root.rtl ? 8px : root.width - 28px; width: 20px; height: 20px;
+        source: @image-url("../icons/fluent/ChevronDown20Regular.svg");
+        colorize: S.color-neutral-foreground2(root.theme-index);
+        transform-rotation: root.chevron-angle;
+    }
+    if keyboard && root.has-focus: Rectangle {
+        border-radius: S.border-radius-medium(root.theme-index); border-width: 2px; border-color: S.color-stroke-focus2(root.theme-index);
+    }
+    hit := TouchArea {
+        mouse-cursor: pointer;
+        clicked => { root.prepare-focus(root.link.value); root.focus(); root.keyboard = false; root.activated(); }
+    }
+}

@@ -1,0 +1,33 @@
+import { BadgeTokens } from "../tokens/badges.slint";
+import { RBadge, RCounterBadge, RPresenceBadge, PresenceStatus, BadgeShape, BadgeSize, BadgeColor, BadgeAppearance } from "../base/badge.slint";
+import { Fluent as F } from "../tokens/fluent.slint";
+export component Badges inherits Window {
+    width: 896px; height: 752px; background: F.color-neutral-background1;
+    in property <bool> dark;
+    in property <BadgeShape> shape;
+    in property <bool> away-mode;
+    init => { F.scheme = dark ? 1 : 0; }
+    changed dark => { F.scheme = dark ? 1 : 0; }
+    for look[j] in [BadgeAppearance.filled,BadgeAppearance.ghost,BadgeAppearance.outline,BadgeAppearance.tint]: Rectangle {
+        x: 16px; y: 12px + 44px*j; height: 44px; width: 880px;
+        for shade[i] in [BadgeColor.brand,BadgeColor.danger,BadgeColor.important,BadgeColor.informative,BadgeColor.severe,BadgeColor.subtle,BadgeColor.success,BadgeColor.warning]: RBadge {
+            x: i*110px; y: 0px; width: self.preferred-width; height: self.preferred-height;
+            text: "New"; tone: shade; shape: root.shape; appearance: look;
+        }
+    }
+    for sz[j] in [BadgeSize.tiny,BadgeSize.extra-small,BadgeSize.small,BadgeSize.medium,BadgeSize.large,BadgeSize.extra-large]: Rectangle {
+        x: 16px; y: 188px + 44px*j; height: 44px; width: 880px;
+        for state[i] in [PresenceStatus.available,PresenceStatus.away,PresenceStatus.blocked,PresenceStatus.busy,PresenceStatus.do-not-disturb,PresenceStatus.offline,PresenceStatus.out-of-office,PresenceStatus.unknown]: RPresenceBadge {
+            x: i*110px; y: 0px; width: self.preferred-width; height: self.preferred-height;
+            size: sz; status: state; out-of-office: root.away-mode;
+        }
+        RBadge { x: 0px; y: 264px; width: self.preferred-width; height: self.preferred-height; size: sz; shape: root.shape; text: j < 2 ? "" : "New"; }
+        RBadge { x: 110px; y: 264px; width: self.preferred-width; height: self.preferred-height; size: sz; shape: root.shape; tone: success; icon-commands: BadgeTokens.checkmark20; icon: @image-url("../icons/fluent/Checkmark20Regular.svg"); }
+        RBadge { x: 220px; y: 264px; width: self.preferred-width; height: self.preferred-height; size: sz; shape: root.shape; tone: informative; has-text-slot: true; icon-commands: BadgeTokens.checkmark20; icon: @image-url("../icons/fluent/Checkmark20Regular.svg"); icon-after: root.away-mode; text: j < 2 ? "" : "Done"; }
+        RCounterBadge { x: 330px; y: 264px; size: sz; count: 7; }
+        RCounterBadge { x: 440px; y: 264px; size: sz; show-zero: true; }
+        RCounterBadge { x: 550px; y: 264px; size: sz; }
+        RCounterBadge { x: 660px; y: 264px; size: sz; count: 43; dot: true; }
+        RCounterBadge { x: 770px; y: 264px; size: sz; count: 120; tone: danger; }
+    }
+}

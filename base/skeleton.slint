@@ -1,0 +1,109 @@
+import { Scoped as S } from "../tokens/scoped.slint";
+import { Tokens as T } from "../tokens/theme.slint";
+
+export enum SkeletonShape { rectangle, square, circle }
+export enum SkeletonMotion { wave, pulse }
+export struct SkeletonSettings {
+    theme-slot: int, size: int, shape: SkeletonShape, animation: SkeletonMotion, translucent: bool, rtl: bool,
+}
+
+// Bind a nested provider or item to the closest provider's settings.
+export component RSkeletonContextProvider inherits Rectangle {
+    in property <SkeletonSettings> context;
+    in property <int> theme-index: context.theme-slot - 1;
+    in property <int> size: context.size > 0 ? context.size : 16;
+    in property <SkeletonShape> shape: context.shape;
+    in property <SkeletonMotion> animation: context.animation;
+    in property <bool> translucent: context.translucent;
+    in property <bool> rtl: context.rtl;
+    out property <SkeletonSettings> settings: {theme-slot:theme-index + 1,size:size,shape:shape,animation:animation,translucent:translucent,rtl:rtl};
+    @children
+}
+
+export component RSkeleton inherits RSkeletonContextProvider {
+    in property <string> label;
+    in property <bool> busy: true;
+    accessible-role: progress-indicator;
+    accessible-id: busy ? "rufluent:skeleton-busy" : "";
+    accessible-label: label;
+}
+
+export component RSkeletonItem inherits Rectangle {
+    in property <SkeletonSettings> context;
+    in property <int> theme-index: context.theme-slot - 1;
+    in property <int> size: context.size > 0 ? context.size : 16;
+    in property <SkeletonShape> shape: context.shape;
+    in property <SkeletonMotion> animation: context.animation;
+    in property <bool> translucent: context.translucent;
+    in property <bool> rtl: context.rtl;
+    in property <bool> reduced-motion: T.reduced-motion;
+    in property <bool> running: T.motion-enabled;
+    in property <float> phase: -1;
+    private property <bool> pulse: animation == SkeletonMotion.pulse;
+    private property <bool> rect: shape == SkeletonShape.rectangle;
+    private property <duration> start;
+    init => { start = animation-tick(); }
+    changed animation => { start = animation-tick(); }
+    out property <duration> period: pulse ? 1s : 3s;
+    out property <float> position: reduced-motion || !running ? 0 : phase >= 0 ? clamp(phase,0,1) :
+        mod((animation-tick() - start)*clamp(T.motion-speed,0.25,2),period)/period;
+    // Newton inversion of x for CSS ease-in-out (0.42,0,0.58,1).
+    pure function refine(t:float,u:float) -> float {
+        return u - (u*(1.26 + u*(-0.78 + 0.52*u)) - t)/(1.26 + u*(-1.56 + 1.56*u));
+    }
+    pure function ease(t:float) -> float {
+        let u = refine(t,refine(t,refine(t,t)));
+        return u*u*(3 - 2*u);
+    }
+    private property <color> base: translucent ? S.color-neutral-stencil1-alpha(root.theme-index) : S.color-neutral-stencil1(root.theme-index);
+    private property <color> edge: translucent ? base.with-alpha(0) : base;
+    private property <color> peak: translucent ? base : S.color-neutral-stencil2(root.theme-index);
+    height: size*1px;
+    preferred-width: size*1px;
+    horizontal-stretch: rect ? 1 : 0;
+    max-width: rect ? 1000000px : size*1px;
+    border-radius: shape == SkeletonShape.circle ? self.height/2 : rect ? 4px : 0px;
+    // Composite the base and moving stencil separately. Use a one-device-pixel
+    // coverage ramp at the inscribed circle, independent of the logical DPI.
+    private property <bool> solid-circle: shape == SkeletonShape.circle && self.width == self.height
+        && base.alpha == 255 && (pulse || peak == base);
+    private property <float> half-pixel: 0.70710678 * 1phx / max(1phx,self.width);
+    // At rest Chromium rasterizes the pulse as a static rounded background.
+    // Approximate its softer coverage with a 1.2 physical pixel ramp.
+    private property <bool> static-pulse: pulse && (reduced-motion || !running || (!translucent && fade == 1));
+    private property <float> inner: max(0,0.70710678 - half-pixel*(static-pulse ? 1.08 : 1));
+    private property <float> outer: min(1,0.70710678 + half-pixel*(static-pulse ? 1.32 : 1));
+    private property <float> fade: pulse ? 1 - 0.6*ease(1 - abs(2*position - 1)) : 1;
+    background: solid-circle || pulse ? transparent : base;
+    clip: !solid-circle;
+    if solid-circle: Rectangle {
+        background: @radial-gradient(circle,root.base.with-alpha(root.fade) root.inner,root.base.with-alpha(0) root.outer);
+    }
+    private property <length> wave-offset: (rtl ? -1 : 1)*(2*ease(position) - 1)*self.width;
+    if solid-circle && !pulse && !translucent: Rectangle {
+        x: max(0px,root.wave-offset);
+        width: max(0px,root.width - abs(root.wave-offset));
+        clip: true;
+        Rectangle {
+            x: -parent.x; width: root.width;
+            background: @radial-gradient(circle,root.base root.inner,root.base.with-alpha(0) root.outer);
+        }
+    }
+    if solid-circle && (!pulse || static-pulse) && translucent: Rectangle {
+        border-radius: self.height/2;
+        clip: true;
+        Rectangle {
+            x: root.pulse ? 0px : root.wave-offset;
+            background: @linear-gradient(90deg,root.edge 0%,root.peak 50%,root.edge 100%);
+        }
+    }
+    if !solid-circle: Rectangle {
+        y: 0px;
+        x: root.pulse ? 0px : root.wave-offset;
+        opacity: root.fade;
+        background: root.pulse ? root.base : transparent;
+        if !root.pulse || root.translucent: Rectangle {
+            background: @linear-gradient(90deg,root.edge 0%,root.peak 50%,root.edge 100%);
+        }
+    }
+}

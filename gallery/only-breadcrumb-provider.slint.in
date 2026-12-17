@@ -1,0 +1,31 @@
+import { RBreadcrumbProvider, RBreadcrumbItem, Crumb } from "../base/breadcrumb.slint";
+import { ButtonSize } from "../base/fluent-buttons.slint";
+import { Scoped as S } from "../tokens/scoped.slint";
+export component BreadcrumbGallery inherits Window {
+    width: 480px; height: 240px;
+    in property <int> scheme;
+    in property <bool> rtl;
+    private property <int> count;
+    private property <string> focused;
+    private property <string> log;
+    title: "Breadcrumb/" + count + "/" + focused + "/" + log;
+    background: S.color-neutral-background1(root.scheme);
+    in property <[Crumb]> entries: [{label:"Home",icon:@image-url("../icons/fluent/HomeRegular.svg")},
+        {label:"Projects",href:"#projects"},{label:"Archive",disabled:true},{label:"Design",current:true}];
+    for scale[i] in [ButtonSize.small,ButtonSize.medium,ButtonSize.large]: RBreadcrumbProvider {
+        x: 24px; width: 432px; y: 28px + i*76px;
+        size: scale; rtl: root.rtl; theme-index: root.scheme; label: ["small","medium","large"][i];
+        HorizontalLayout {
+            alignment: start;
+            for entry[j] in root.entries: Rectangle {
+                width: cell.width;
+                cell := RBreadcrumbItem {
+                    x: root.rtl ? 432px - 2*parent.x - self.width : 0px;
+                    item: entry; divider: j > 0;
+                    activate => { root.count += 1; root.log += entry.label; }
+                    received-focus => { root.focused = entry.label + "/" + ["small","medium","large"][i]; }
+                }
+            }
+        }
+    }
+}

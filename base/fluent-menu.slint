@@ -1,0 +1,652 @@
+import { Tokens as T } from "../tokens/theme.slint";
+import { Scoped as S } from "../tokens/scoped.slint";
+export enum MenuChoice { command, checkbox, radio, toggle }
+export enum MenuPersistence { inherit-policy, keep-open, dismiss }
+export struct MenuEntry {
+    checked-order:int, persistence: MenuPersistence,
+    id:string, label:string, icon:image, disabled:bool, hint:string, href:string, split-end:bool,
+    kind:MenuChoice, name:string, checked:bool, header:string, divider:bool, grouped:bool, submenu:int,
+}
+import { RShadow } from "shadow.slint";
+
+export component RMenuItem inherits Rectangle {
+    in property <int> theme-index: -1;
+    in property <MenuEntry> item;
+    in property <MenuChoice> kind: item.kind;
+    in property <bool> checked: item.checked;
+    private property <bool> marked: kind == MenuChoice.checkbox || kind == MenuChoice.radio;
+    in property <bool> reserve-check;
+    private property <length> inset: marked || reserve-check ? 20px : 0px;
+    in property <bool> current;
+    in property <bool> expanded;
+    in property <bool> has-submenu: item.submenu > 0;
+    in property <bool> keyboard;
+    in property <bool> rtl;
+    in property <bool> split-end;
+    in property <bool> hovered: current && !keyboard;
+    callback press();
+    callback point();
+    callback leave();
+    callback invoke();
+    height: MenuKeys.row-height(root.theme-index);
+    border-top-left-radius: split-end && !rtl ? 0px : S.border-radius-medium(root.theme-index);
+    border-bottom-left-radius: self.border-top-left-radius;
+    border-top-right-radius: split-end && rtl ? 0px : S.border-radius-medium(root.theme-index);
+    border-bottom-right-radius: self.border-top-right-radius;
+    if split-end: Rectangle {
+        x: root.rtl ? parent.width - self.width : 0px; width: S.stroke-width-thin(root.theme-index);
+        height: 20px; background: S.color-neutral-stroke1(root.theme-index);
+    }
+    background: item.disabled || !hovered ? transparent :
+        hit.pressed ? S.color-neutral-background1-pressed(root.theme-index) : S.color-neutral-background1-hover(root.theme-index);
+    if root.current && root.keyboard: Rectangle {
+        x: -2px; y: -2px; width: parent.width + 4px; height: parent.height + 4px;
+        border-width: S.stroke-width-thick(root.theme-index); border-radius: S.border-radius-medium(root.theme-index);
+        border-color: S.color-stroke-focus2(root.theme-index);
+    }
+    accessible-role: list-item;
+    accessible-label: item.label;
+    accessible-enabled: !item.disabled;
+    accessible-expandable: has-submenu;
+    accessible-expanded: expanded;
+    if root.has-submenu: Image {
+        x: root.rtl ? 6px : parent.width - 26px; width: 20px; height: 20px;
+        transform-scale-x: root.rtl ? -1 : 1;
+        source: root.current && !root.keyboard ? @image-url("../icons/fluent/ChevronRight20Filled.svg") : @image-url("../icons/fluent/ChevronRight20Regular.svg");
+        colorize: root.item.disabled ? S.color-neutral-foreground-disabled(root.theme-index) : S.color-neutral-foreground1(root.theme-index);
+    }
+    accessible-checkable: kind != MenuChoice.command;
+    accessible-checked: checked;
+    if root.marked && root.checked: Image {
+        x: root.rtl ? parent.width - 22px : 6px; width: 16px; height: 16px; source: @image-url("../icons/fluent/Checkmark16Filled.svg");
+        colorize: root.item.disabled ? S.color-neutral-foreground-disabled(root.theme-index) : S.color-neutral-foreground2(root.theme-index);
+    }
+    if root.kind == MenuChoice.toggle: Rectangle {
+        x: root.rtl ? 10px : parent.width - 50px; width: 40px; height: 20px; border-radius: 10px;
+        private property <bool> hovered: root.current && !root.keyboard;
+        private property <color> neutral: root.item.disabled ? S.color-neutral-stroke-disabled(root.theme-index) :
+            hit.pressed ? S.color-neutral-stroke-accessible-pressed(root.theme-index) : hovered ? S.color-neutral-stroke-accessible-hover(root.theme-index) : S.color-neutral-stroke-accessible(root.theme-index);
+        background: !root.checked ? transparent : root.item.disabled ? S.color-neutral-background-disabled(root.theme-index) :
+            hit.pressed ? S.color-compound-brand-background-pressed(root.theme-index) : hovered ? S.color-compound-brand-background-hover(root.theme-index) : S.color-compound-brand-background(root.theme-index);
+        border-width: 1px; border-color: root.checked ? transparent : neutral;
+        animate background, border-color { duration: T.animated ? S.duration-normal(root.theme-index) : 0ms; easing: S.curve-easy-ease(root.theme-index); }
+        Rectangle {
+            width: 14px; height: 14px; border-radius: 7px;
+            x: root.checked != root.rtl ? 23px : 3px;
+            background: root.checked && !root.item.disabled ? S.color-neutral-foreground-inverted(root.theme-index) : parent.neutral;
+            animate x, background { duration: T.animated ? S.duration-normal(root.theme-index) : 0ms; easing: S.curve-easy-ease(root.theme-index); }
+        }
+    }
+
+    accessible-action-default => { if !self.item.disabled { invoke(); } }
+    if root.item.icon.width > 0: Image {
+        x: root.rtl ? parent.width - root.inset - 26px : root.inset + 6px; width: 20px; height: 20px; source: root.item.icon;
+        colorize: root.item.disabled ? S.color-neutral-foreground-disabled(root.theme-index) : root.current ? S.color-neutral-foreground2-brand-hover(root.theme-index) : S.color-neutral-foreground2(root.theme-index);
+    }
+    Text {
+        private property <length> leading: root.inset + (root.item.icon.width > 0 ? 32px : root.split-end ? 7px : 8px);
+        x: root.rtl ? parent.width - leading - self.width : leading;
+        horizontal-alignment: root.rtl ? right : left;
+        width: max(0px,parent.width - leading - hint.preferred-width - (root.split-end && !root.has-submenu ? 4px : root.kind == MenuChoice.toggle ? 56px : root.has-submenu ? 32px : 12px));
+        y: S.face-base(root.theme-index,"Segoe UI") == "Segoe UI" ? T.text-offset : 0px; height: 100%; vertical-alignment: center; overflow: elide;
+        text: root.item.label; font-family: S.face-base(root.theme-index,"Segoe UI"); font-size: S.font-size-base300(root.theme-index);
+        color: root.item.disabled ? S.color-neutral-foreground-disabled(root.theme-index) : !root.current || root.keyboard ? S.color-neutral-foreground2(root.theme-index) :
+            hit.pressed ? S.color-neutral-foreground2-pressed(root.theme-index) : S.color-neutral-foreground2-hover(root.theme-index);
+    }
+    hint := Text {
+        text: root.item.hint; font-family: S.face-base(root.theme-index,"Segoe UI"); font-size: S.font-size-base200(root.theme-index);
+        x: root.rtl ? 8px : parent.width - self.preferred-width - (root.kind == MenuChoice.toggle ? 56px : root.has-submenu ? 28px : 8px);
+        color: root.item.disabled ? S.color-neutral-foreground-disabled(root.theme-index) : S.color-neutral-foreground3(root.theme-index);
+    }
+    hit := TouchArea {
+        pointer-event(e) => { if e.kind == PointerEventKind.down { root.press(); } }
+        changed has-hover => { if self.has-hover { root.point(); } else { root.leave(); } }
+        moved => { root.point(); }
+        clicked => { if !root.item.disabled { root.invoke(); } }
+    }
+}
+export component RMenuItemLink inherits RMenuItem {
+    callback navigate(string);
+    invoke => { if !self.item.disabled && self.item.href != "" { navigate(self.item.href); } }
+}
+export component RMenuSplitGroup inherits Rectangle {
+    in property <int> theme-index: -1;
+    in property <MenuEntry> primary;
+    in property <MenuEntry> secondary;
+    in property <bool> rtl;
+    in property <bool> keyboard;
+    in property <bool> reserve-check;
+    in property <int> cursor: -1;
+    in property <int> hover: -1;
+    callback point(int);
+    callback press(int);
+    callback pick(int);
+    height: MenuKeys.row-height(root.theme-index);
+    private property <length> tail: min(self.width/2,round(measure.preferred-width/10px)*1px + 15px +
+        (secondary.icon.width > 0 ? 24px : 0px) + (secondary.submenu > 0 ? 24px : 0px));
+    measure := Text { visible: false; accessible-role: none; font-family: S.face-base(root.theme-index,"Segoe UI"); font-size: S.font-size-base300(root.theme-index)*10; text: root.secondary.label; }
+    for i in 2: RMenuItem { theme-index: root.theme-index;
+        item: i == 0 ? root.primary : root.secondary;
+        rtl: root.rtl; split-end: i == 1; reserve-check: root.reserve-check && i == 0;
+        width: i == 0 ? root.width - root.tail : root.tail;
+        x: (i == 0) != root.rtl ? 0px : root.width - self.width;
+        current: root.cursor == i; keyboard: root.keyboard; hovered: root.hover == i;
+        point => { root.point(i); }
+        press => { root.press(i); }
+        leave => { if root.hover == i { root.point(-1); } }
+        invoke => { root.pick(i); }
+    }
+}
+export global MenuKeys {
+    public pure function row-height(index:int) -> length {
+        return max(32px,S.line-height-base300(index) + 2*S.spacing-vertical-s-nudge(index));
+    }
+    public pure function horizontal(rows:[MenuEntry],idx:int,forward:bool) -> int {
+        if idx < 0 || idx >= rows.length { return -1; }
+        if forward && idx + 1 < rows.length && rows[idx + 1].split-end { return idx + 1; }
+        if !forward && idx > 0 && rows[idx].split-end { return idx - 1; }
+        return -1;
+    }
+}
+export component RMenuItemCheckbox inherits RMenuItem {
+    kind: checkbox;
+    callback changed-value(bool);
+    invoke => { if !self.item.disabled { changed-value(!self.checked); } }
+}
+export component RMenuItemRadio inherits RMenuItem {
+    kind: radio;
+    callback selected(string);
+    invoke => { if !self.item.disabled { selected(self.item.id); } }
+}
+export component RMenuItemSwitch inherits RMenuItem {
+    kind: toggle;
+    callback changed-value(bool);
+    invoke => { if !self.item.disabled { changed-value(!self.checked); } }
+}
+export component RMenuTriggerContextProvider inherits VerticalLayout {
+    in property <bool> has-submenu: true;
+    in property <bool> expanded;
+    @children
+}
+export component RMenuGroupContextProvider inherits VerticalLayout {
+    in property <int> theme-index: -1;
+    in property <bool> rtl;
+    in property <string> header-id;
+    in property <string> heading;
+    accessible-role: groupbox;
+    accessible-label: heading;
+    @children
+}
+export component RMenuGroupHeader inherits Text {
+    in property <string> header-id;
+    in property <bool> rtl;
+    horizontal-alignment: rtl ? right : left;
+    accessible-role: text;
+    accessible-label: self.text;
+    in property <int> theme-index: -1;
+    height: 32px; font-family: S.face-base(root.theme-index,"Segoe UI"); font-size: S.font-size-base200(root.theme-index);
+    font-weight: S.font-weight-semibold(root.theme-index); color: S.color-neutral-foreground3(root.theme-index);
+    vertical-alignment: center; overflow: elide;
+}
+export component RMenuDivider inherits Rectangle {
+    in property <int> theme-index: -1;
+    height: 12px + S.stroke-width-thin(root.theme-index);
+    Rectangle { x: -5px; y: 6px; width: parent.width + 10px; height: S.stroke-width-thin(root.theme-index); background: S.color-neutral-stroke2(root.theme-index); }
+}
+export component RMenuGroup inherits VerticalLayout {
+    in property <bool> rtl;
+    in property <int> theme-index: -1;
+    in property <string> heading;
+    if root.heading != "": Rectangle {
+        height: 32px;
+        RMenuGroupHeader { rtl: root.rtl; theme-index: root.theme-index; x: 8px; width: parent.width - 16px; text: root.heading; }
+    }
+    @children
+}
+export component RMenuList inherits VerticalLayout {
+    in property <int> theme-index: -1;
+    in property <[MenuEntry]> items;
+    in property <int> cursor: -1;
+    in property <bool> keyboard;
+    in property <bool> has-checkmarks;
+    in property <bool> branch-open;
+    in property <bool> rtl;
+    in property <int> hover: keyboard ? -1 : cursor;
+    callback press(int);
+    callback reveal(length);
+    callback point(int);
+    callback pick(int);
+    for data[i] in root.items: VerticalLayout {
+        private property <bool> pair: i + 1 < root.items.length && root.items[i + 1].split-end;
+        private property <bool> selected-row: !data.split-end && (root.cursor == i || (pair && root.cursor == i + 1));
+        changed selected-row => { if selected-row { root.reveal(self.y + self.height - MenuKeys.row-height(root.theme-index)); } }
+        init => { if selected-row { root.reveal(self.y + self.height - MenuKeys.row-height(root.theme-index)); } }
+        if !data.split-end && data.divider: RMenuDivider { theme-index: root.theme-index;}
+        if !data.split-end && i > 0 && !data.divider && !data.grouped: Rectangle { height: 2px; }
+        if !data.split-end: RMenuGroup { rtl: root.rtl; theme-index: root.theme-index;
+            heading: data.header;
+            if pair: RMenuSplitGroup { theme-index: root.theme-index;
+                primary: data; secondary: root.items[i + 1]; rtl: root.rtl;
+                reserve-check: root.has-checkmarks; keyboard: root.keyboard;
+                cursor: root.cursor - i; hover: root.hover - i;
+                point(j) => { root.point(j < 0 ? -1 : i + j); }
+                press(j) => { root.press(i + j); }
+                pick(j) => { root.pick(i + j); }
+            }
+            if !pair && data.href != "": RMenuItemLink { theme-index: root.theme-index;
+                item: data; rtl: root.rtl; current: root.cursor == i; keyboard: root.keyboard;
+                hovered: root.hover == i; reserve-check: root.has-checkmarks;
+                point => { root.point(i); }
+                press => { root.press(i); }
+                leave => { if root.hover == i { root.point(-1); } }
+                navigate(url) => { root.pick(i); }
+            }
+            if !pair && data.href == "" && data.kind == MenuChoice.command: RMenuItem { theme-index: root.theme-index;
+                rtl: root.rtl; hovered: root.hover == i; press => { root.press(i); }
+                reserve-check: root.has-checkmarks;
+                item: data; current: root.cursor == i; keyboard: root.keyboard; expanded: self.current && root.branch-open;
+                point => { root.point(i); }
+                leave => { if root.hover == i { root.point(-1); } }
+                invoke => { root.pick(i); }
+            }
+            if data.kind == MenuChoice.checkbox: RMenuItemCheckbox { theme-index: root.theme-index;
+                rtl: root.rtl; item: data; current: root.cursor == i; keyboard: root.keyboard; expanded: self.current && root.branch-open;
+                point => { root.point(i); }
+                leave => { if root.hover == i { root.point(-1); } }
+                changed-value(value) => { root.pick(i); }
+            }
+            if data.kind == MenuChoice.radio: RMenuItemRadio { theme-index: root.theme-index;
+                rtl: root.rtl; item: data; current: root.cursor == i; keyboard: root.keyboard; expanded: self.current && root.branch-open;
+                point => { root.point(i); }
+                leave => { if root.hover == i { root.point(-1); } }
+                selected(id) => { root.pick(i); }
+            }
+            if data.kind == MenuChoice.toggle: RMenuItemSwitch { theme-index: root.theme-index;
+                rtl: root.rtl; item: data; current: root.cursor == i; keyboard: root.keyboard; expanded: self.current && root.branch-open;
+                point => { root.point(i); }
+                leave => { if root.hover == i { root.point(-1); } }
+                changed-value(value) => { root.pick(i); }
+            }
+        }
+    }
+}
+export component RMenuViewport inherits Rectangle {
+    in property <int> theme-index: -1;
+    in property <int> hover: keyboard ? -1 : cursor;
+    in property <bool> rtl;
+    in property <[MenuEntry]> items;
+    in property <int> cursor: -1;
+    in property <bool> keyboard;
+    in property <bool> has-checkmarks;
+    in property <bool> branch-open;
+    out property <length> total: list.preferred-height;
+    out property <length> offset: -view.content-y;
+    callback point(int);
+    callback pick(int);
+    callback located(length);
+    view := Flickable {
+        x: -3px; y: -3px; width: parent.width + 6px; height: parent.height + 6px;
+        content-width: self.width; content-height: list.preferred-height + 6px;
+        interactive: self.content-height > self.height;
+        list := RMenuList { theme-index: root.theme-index;
+            hover: root.hover; rtl: root.rtl;
+            x: 3px; y: 3px; width: view.width - 6px; height: self.preferred-height;
+            has-checkmarks: root.has-checkmarks;
+            items: root.items; cursor: root.cursor; keyboard: root.keyboard; branch-open: root.branch-open;
+            point(i) => { root.point(i); }
+            pick(i) => { root.pick(i); }
+            reveal(top) => {
+                if root.keyboard {
+                    view.content-y = root.cursor == 0 ? 0px : min(0px,clamp(view.content-y,-top,root.height - top - MenuKeys.row-height(root.theme-index)));
+                }
+                root.located(top + view.content-y);
+            }
+        }
+    }
+    if root.total > root.height && !root.keyboard: Rectangle {
+        width: 3px; x: parent.width + 2px; border-radius: 2px;
+        height: max(12px,parent.height * (parent.height/root.total));
+        y: (parent.height - self.height) * clamp(root.offset / (root.total - parent.height),0,1);
+        background: S.color-neutral-stroke-accessible(root.theme-index);
+    }
+}
+// A request owns its result model. Never append to a previously published array.
+component RMenuSelection inherits Rectangle {
+    in-out property <[MenuEntry]> rows;
+    in property <bool> controlled: true;
+    callback publish(string,[string]);
+    callback delta(string,string,bool);
+    private property <[string]> proposal;
+    private property <[int]> ranks;
+    private property <[int]> queue;
+    private property <int> target: -1;
+    private property <int> scan;
+    private property <int> last-rank;
+    private property <[int]> old-radio;
+    private property <int> count: rows.length;
+    init => { queue = []; }
+    function cancel() { target = -1; queue = []; }
+    changed count => { cancel(); }
+    changed rows => { cancel(); }
+    changed controlled => { cancel(); }
+    function finish() {
+        let i = target;
+        let row = rows[i];
+        let checked = row.kind == MenuChoice.radio || !row.checked;
+        if checked { proposal.push(row.id); }
+        let result = proposal;
+        if !controlled {
+
+            rows[i].checked = checked;
+            rows[i].checked-order = checked ? last-rank+1 : 0;
+        }
+        target = -1;
+        publish(row.name,result);
+        delta(row.name,row.id,checked);
+    }
+    function collect() {
+        if target < 0 { return; }
+        if target >= rows.length { cancel(); return; }
+        let current = rows[target];
+        if scan < rows.length {
+            let i = scan;
+            scan += 1;
+            let r = rows[i];
+            if i != target && r.kind != MenuChoice.command && r.name == current.name && r.checked {
+                if current.kind == MenuChoice.radio { if !controlled { old-radio.push(i); } }
+                else {
+                    let rank = max(0,r.checked-order);
+                    last-rank = max(last-rank,rank);
+                    let pos = insertion(rank);
+                    ranks.insert(pos,rank);
+                    proposal.insert(pos,r.id);
+                }
+            }
+        }
+        if scan >= rows.length {
+            if old-radio.length > 0 {
+                let last = old-radio.length - 1;
+                rows[old-radio[last]].checked = false;
+                old-radio.remove(last);
+            }
+            if old-radio.length == 0 { finish(); }
+        }
+    }
+    pure function half(b:{lo:int,hi:int},rank:int) -> {lo:int,hi:int} {
+        if b.lo >= b.hi { return b; }
+        let mid = floor((b.lo+b.hi)/2);
+        return ranks[mid] <= rank ? {lo:mid+1,hi:b.hi} : {lo:b.lo,hi:mid};
+    }
+    pure function four(b:{lo:int,hi:int},rank:int) -> {lo:int,hi:int} {
+        return half(half(half(half(b,rank),rank),rank),rank);
+    }
+    pure function insertion(rank:int) -> int {
+        if ranks.length == 0 || ranks[ranks.length - 1] <= rank { return ranks.length; }
+        let b = four(four(four({lo:0,hi:ranks.length},rank),rank),rank);
+        let end = four(four(four(b,rank),rank),rank);
+        return end.lo;
+    }
+    function eight() { collect();collect();collect();collect();collect();collect();collect();collect(); }
+    function batch() { eight();eight();eight();eight(); }
+    function begin(i:int) {
+        if i < 0 || i >= rows.length || rows[i].disabled || rows[i].kind == MenuChoice.command { return; }
+        target = i; scan = 0; last-rank = 0; old-radio = [];
+        proposal = []; ranks = []; batch();
+    }
+    public function request(i:int) {
+        if target >= 0 || queue.length > 0 { queue.push(i); }
+        else { begin(i); }
+    }
+    Timer {
+        interval: 1ms; running: root.target >= 0 || root.queue.length > 0;
+        triggered => {
+            if root.target >= 0 { root.batch(); }
+            else if root.queue.length > 0 {
+                let i=root.queue[0]; root.queue.remove(0); root.begin(i);
+            }
+        }
+    }
+}
+
+export component RMenuPopover inherits Rectangle {
+    in property <int> theme-index: -1;
+    in property <bool> reserve-check;
+    in property <bool> focus-first;
+    out property <int> hovered-index: -1;
+    in property <bool> persist-on-item-click;
+    out property <bool> anchor-over;
+    private property <bool> positioned;
+    private property <length> anchor-x;
+    private property <length> anchor-y;
+    public function open-context-by-key() {
+        open-at(self.width / 2, self.height / 2 + 1px);
+        if expanded { keyboard = true; }
+    }
+    public function open-at(px:length,py:length) {
+        if !enabled || items.length == 0 { return; }
+        tab-direction = 0; anchor-over = false; positioned = true; anchor-x = px; anchor-y = py;
+        keyboard = false; hovered-index = -1; cursor = focus-first ? 0 : -1;
+        if !expanded { popup.show(); }
+    }
+    in property <bool> rtl;
+    callback navigate(string);
+    in property <length> max-menu-height: 480px;
+    in-out property <[MenuEntry]> items;
+    in property <bool> enabled: true;
+    in property <bool> above;
+    in property <bool> align-end;
+    in property <length> menu-width: 196px;
+    out property <bool> expanded: popup.is-open;
+    out property <int> cursor: -1;
+    out property <bool> keyboard;
+    callback invoked(string);
+    callback change-value(string,string,bool);
+    callback checked-value-change(string,[string]);
+    in property <bool> delegate-selection;
+    callback selection-request(MenuEntry);
+    in property <bool> controlled-checks: true;
+    selection := RMenuSelection {
+        width: 0px; height: 0px;
+        rows <=> root.items; controlled: root.controlled-checks;
+        publish(name,values) => { root.checked-value-change(name,values); }
+        delta(name,id,v) => { root.change-value(name,id,v); }
+    }
+    callback dismissed(bool);
+    in property <bool> traverse-on-tab;
+    out property <int> tab-direction;
+    private property <string> prefix;
+    private property <int> remaining;
+    private property <int> scan;
+    changed expanded => { if !expanded { remaining = 0; prefix = ""; dismissed(keyboard); } }
+    changed enabled => { if !enabled && expanded { popup.close(); } }
+    changed items => { if expanded { if items.length == 0 { popup.close(); } else { cursor = min(cursor,items.length - 1); } } }
+    public function open(by-key:bool) {
+        if !enabled || items.length == 0 { return; }
+        if expanded { popup.close(); return; }
+        tab-direction = 0; anchor-over = false; positioned = false; hovered-index = -1; keyboard = by-key; cursor = by-key || focus-first ? 0 : -1;
+        popup.show();
+    }
+    public function close() { if expanded { popup.close(); } }
+    function pick(index:int) {
+        if enabled && expanded && index >= 0 && index < items.length && !items[index].disabled {
+            let id = items[index].id;
+            let link = items[index].href;
+            let kind = items[index].kind;
+            let policy = items[index].persistence;
+            let keep = policy == MenuPersistence.keep-open || (policy == MenuPersistence.inherit-policy &&
+                (persist-on-item-click || kind == MenuChoice.checkbox || kind == MenuChoice.toggle));
+            if !keep { popup.close(); }
+            if kind != MenuChoice.command { if delegate-selection { selection-request(items[index]); } else { selection.request(index); } }
+            if link != "" { navigate(link); }
+            invoked(id);
+        }
+    }
+    function examine() {
+        if remaining > 0 && scan < items.length {
+            if items[scan].label.to-lowercase().starts-with(prefix) { cursor = scan; remaining = 0; }
+            else { remaining -= 1; scan = scan+1 >= items.length ? 0 : scan+1; }
+        }
+    }
+    function batch() { examine(); examine(); examine(); examine(); examine(); examine(); examine(); examine(); }
+    Timer { interval: 1ms; running: root.remaining > 0; triggered => { root.batch(); } }
+    private property <length> extra: focus-first && !positioned ? self.height : 0px;
+    popup := PopupWindow {
+        x: root.positioned ? root.anchor-x : root.align-end ? root.width - self.width : 0px;
+        y: root.positioned ? root.anchor-y : root.above ? -self.height + root.extra : root.height - root.extra;
+        width: clamp(root.menu-width,138px,300px); height: root.extra + min(root.max-menu-height,list.total + 10px);
+        close-policy: close-on-click-outside; forward-focus: keys;
+        keys := FocusScope {
+            key-pressed(e) => {
+                root.keyboard = true;
+                root.remaining = 0;
+                let n = root.items.length;
+                if e.text == Key.Escape || e.text == Key.Tab || e.text == Key.Backtab {
+                    root.tab-direction = e.text == Key.Escape ? 0 :
+                        (e.text == Key.Backtab || e.modifiers.shift ? -1 : 1);
+                    popup.close();
+                    if root.traverse-on-tab && e.text != Key.Escape { return reject; }
+                    return accept;
+                }
+                if e.text == Key.Return || e.text == Key.Space { root.pick(root.cursor); return accept; }
+                if e.text == Key.LeftArrow || e.text == Key.RightArrow {
+                    let idx = MenuKeys.horizontal(root.items,root.cursor,(e.text == Key.RightArrow) != root.rtl);
+                    if idx < 0 { return reject; }
+                    root.cursor = idx; return accept;
+                }
+                if e.text == Key.DownArrow || e.text == Key.UpArrow || e.text == Key.Home || e.text == Key.End {
+                    root.prefix = "";
+                    root.cursor = e.text == Key.Home ? 0 : e.text == Key.End ? n - 1 :
+                        e.text == Key.UpArrow ? (root.cursor <= 0 ? n - 1 : root.cursor - 1) :
+                        (root.cursor+1 >= n ? 0 : root.cursor+1);
+                    return accept;
+                }
+                if root.cursor >= 0 && root.cursor < n && root.items[root.cursor].href == ""
+                    && !e.modifiers.control && !e.modifiers.alt && e.text > " " && e.text < "\u{e000}" {
+                    root.prefix = e.text.to-lowercase();
+                    root.scan = mod(root.cursor + 1, n);
+                    root.remaining = n; root.batch(); return accept;
+                }
+                return reject;
+            }
+            if root.extra > 0px: TouchArea {
+                y: root.above ? parent.height - self.height : 0px;
+                width: parent.width; height: root.extra;
+                clicked => { popup.close(); }
+            }
+            if root.extra > 0px: TouchArea {
+                x: root.align-end ? parent.width - self.width : 0px;
+                y: root.above ? parent.height - self.height : 0px;
+                width: root.width; height: root.height;
+                clicked => { popup.close(); }
+                changed has-hover => { root.anchor-over = self.has-hover; }
+            }
+            RShadow { theme-index: root.theme-index; y: root.above ? 0px : root.extra; height: parent.height - root.extra; level: 16; }
+            list := RMenuViewport { theme-index: root.theme-index;
+                has-checkmarks: root.reserve-check; rtl: root.rtl;
+                x: 5px; y: 5px + (root.above ? 0px : root.extra); width: parent.width - 10px; height: parent.height - root.extra - 10px;
+                items: root.items; cursor: root.cursor; keyboard: root.keyboard;
+                hover: root.keyboard ? -1 : root.hovered-index;
+                point(i) => {
+                    root.hovered-index = i;
+                    if i >= 0 || !root.focus-first {
+                        root.keyboard = false; root.remaining = 0; root.cursor = i;
+                    }
+                }
+                pick(i) => { root.keyboard = false; root.pick(i); }
+            }
+        }
+    }
+}
+
+
+
+export component RMenuListProvider inherits FocusScope {
+    in property <int> theme-index: -1;
+    in-out property <[MenuEntry]> items;
+    in property <bool> rtl;
+    in property <string> aria-label;
+    callback invoked(string);
+    callback navigate(string);
+    in property <bool> has-checkmarks;
+    callback change-value(string,string,bool);
+    callback checked-value-change(string,[string]);
+    in property <bool> delegate-selection;
+    callback selection-request(MenuEntry);
+    in property <bool> controlled-checks: true;
+    selection := RMenuSelection {
+        width: 0px; height: 0px;
+        rows <=> root.items; controlled: root.controlled-checks;
+        publish(name,values) => { root.checked-value-change(name,values); }
+        delta(name,id,v) => { root.change-value(name,id,v); }
+    }
+    out property <int> cursor;
+    out property <int> hover: -1;
+    out property <bool> keyboard;
+    out property <int> active: self.has-focus ? cursor : -1;
+    enabled: items.length > 0;
+
+    accessible-role: AccessibleRole.list; accessible-label: aria-label;
+    focus-gained(reason) => { keyboard = reason == FocusReason.tab-navigation; }
+    public function pick(i:int) {
+        if i < 0 || i >= items.length || items[i].disabled { return; }
+        let row = items[i];
+        if row.kind != MenuChoice.command {
+            if delegate-selection { selection-request(row); } else { selection.request(i); }
+        }
+        if row.href != "" { navigate(row.href); }
+        invoked(row.id);
+    }
+    public function point(i:int) {
+        hover = i;
+        if i >= 0 && i < items.length && (!items[i].disabled || items[i].href == "") && active != i {
+            self.focus(); cursor = i; keyboard = false;
+        }
+    }
+    public function press(i:int) {
+        if i >= 0 && i < items.length { self.focus(); cursor = i; keyboard = false; }
+    }
+    private property <string> prefix;
+    private property <int> scan;
+    private property <int> remaining;
+    function examine() {
+        if remaining > 0 && scan < items.length {
+            if items[scan].label.to-lowercase().starts-with(prefix) { cursor = scan; remaining = 0; }
+            else { remaining -= 1; scan = mod(scan+1,items.length); }
+        }
+    }
+    function batch() { examine(); examine(); examine(); examine(); examine(); examine(); examine(); examine(); }
+    Timer { interval: 1ms; running: root.remaining > 0; triggered => { root.batch(); } }
+
+    key-pressed(e) => {
+        remaining = 0;
+        let n = items.length;
+        if e.text == Key.LeftArrow || e.text == Key.RightArrow {
+            let idx = MenuKeys.horizontal(items,cursor,(e.text == Key.RightArrow) != rtl);
+            if idx < 0 { return reject; }
+            cursor = idx;
+        } else if e.text == Key.Home { cursor = 0; }
+        else if e.text == Key.End { cursor = n - 1; }
+        else if e.text == Key.DownArrow { cursor = mod(cursor + 1,n); }
+        else if e.text == Key.UpArrow { cursor = mod(cursor + n - 1,n); }
+        else if e.text == Key.Return || e.text == Key.Space { pick(cursor); }
+        else if items[cursor].href == "" && !e.modifiers.control && !e.modifiers.alt && e.text > " " && e.text < "\u{e000}" {
+            let c = e.text.to-lowercase();
+            prefix = c;
+            scan = mod(cursor+1,n);
+            remaining = n; batch(); keyboard = true; return accept;
+        }
+        else { return reject; }
+        prefix = ""; keyboard = true; return accept;
+    }
+    changed items => { remaining = 0; prefix = ""; cursor = clamp(cursor,0,max(0,items.length - 1)); hover = -1; }
+}
+export component RMenuActionList inherits RMenuListProvider {
+    preferred-height: list.preferred-height;
+    list := RMenuList { theme-index: root.theme-index;
+        items: root.items; cursor: root.active; rtl: root.rtl; keyboard: root.keyboard;
+        has-checkmarks: root.has-checkmarks; hover: root.hover;
+        point(i) => { root.point(i); }
+        press(i) => { root.press(i); }
+        pick(i) => { root.pick(i); }
+    }
+}

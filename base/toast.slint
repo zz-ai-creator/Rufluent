@@ -1,0 +1,172 @@
+import { Scoped as S } from "../tokens/scoped.slint";
+import { RLink, LinkSurface } from "link.slint";
+import { RShadow } from "shadow.slint";
+
+export enum ToastIntent { none, info, success, warning, error }
+
+export component RToastTrigger inherits RLink {
+    callback prevent-close() -> bool;
+    callback dismiss();
+    height: measure.font-family == "Arial" ? 17px : 19px;
+    // Preserve fractional grid positions while keeping enough space for Slint text.
+    out property <length> advance: max(0px,measure.preferred-width/64);
+    measure := Text {
+        visible: false; text: root.text; font-family: S.face-base(root.theme-index,"Segoe UI");
+        font-size: root.font-size * 64;
+    }
+    activated(_) => { if !prevent-close() { dismiss(); } }
+}
+
+export component RToastTitle inherits Text {
+    in property <int> theme-index: -1;
+    font-family: S.face-base(root.theme-index,"Segoe UI"); font-size: S.font-size-base300(root.theme-index); font-weight: S.font-weight-semibold(root.theme-index);
+    in property <length> leading: 20px;
+    wrap: word-wrap; vertical-alignment: center;
+    line-height-factor: root.leading / (self.font-metrics.ascent - self.font-metrics.descent);
+    height: max(1,round(self.preferred-height / root.leading))*root.leading;
+}
+
+export component RToastBody inherits Rectangle {
+    in property <int> theme-index: -1;
+    in property <string> message;
+    in property <string> subtitle;
+    in property <bool> inverted;
+    in property <bool> rtl;
+    height: 6px + body.height + (subtitle == "" ? 0px : 4px + sub.height);
+    body := RToastTitle { theme-index: root.theme-index;
+        leading: S.line-height-base300(root.theme-index);
+        x: 0px; y: self.font-family == "Arial" ? 6px : 5px; width: parent.width;
+        text: (root.rtl ? "\u{200f}" : "") + root.message; font-weight: S.font-weight-regular(root.theme-index);
+        color: root.inverted ? S.color-neutral-foreground-inverted2(root.theme-index) : S.color-neutral-foreground1(root.theme-index);
+        horizontal-alignment: root.rtl ? right : left;
+    }
+    sub := Text {
+        x: 0px; y: 9px + body.height; width: parent.width;
+        text: root.subtitle; font-family: S.face-base(root.theme-index,"Segoe UI"); font-size: S.font-size-base200(root.theme-index);
+        color: root.inverted ? S.color-neutral-foreground-inverted2(root.theme-index) : S.color-neutral-foreground2(root.theme-index);
+        horizontal-alignment: root.rtl ? right : left; vertical-alignment: center; wrap: word-wrap;
+        line-height-factor: self.font-size / (self.font-metrics.ascent - self.font-metrics.descent);
+        height: max(1,round(self.preferred-height/self.font-size))*self.font-size;
+    }
+}
+
+export component RToastFooter inherits Rectangle {
+    in property <int> theme-index: -1;
+    in property <string> primary;
+    in property <string> secondary;
+    in property <bool> rtl;
+    in property <bool> inverted;
+    callback action(int) -> bool;
+    callback dismiss();
+    height: 16px + first.height;
+    out property <bool> hovering: first.hovered || (secondary != "" && second.hovered);
+    out property <int> focused-action: first.focused ? 1 : (secondary != "" && second.focused) ? 2 : -1;
+    out property <bool> has-action-focus: first.focused || (secondary != "" && second.focused);
+    public function focus-edge(reverse:bool) {
+        if reverse && secondary != "" { second.focus-by-key(); }
+        else { first.focus-by-key(); }
+    }
+    out property <bool> keyboard-focus: first.focus-visible || second.focus-visible;
+    public function cycle(reverse:bool,has-trigger:bool) -> bool {
+        if has-trigger && ((reverse && first.focused) || (!reverse && (second.focused || secondary == ""))) {
+            return true;
+        }
+        if secondary != "" && first.focused { second.focus-by-key(); }
+        else { first.focus-by-key(); }
+        return false;
+    }
+    first := RToastTrigger { theme-index: root.theme-index;
+        align-right: root.rtl; x: root.rtl ? parent.width - self.width : 0px; y: 16px;
+        text: root.primary; width: self.preferred-width;
+        surface: root.inverted ? LinkSurface.inverted : standard;
+        prevent-close => { return root.action(1); }
+        dismiss => { root.dismiss(); }
+    }
+    second := RToastTrigger { theme-index: root.theme-index; fractional-position: true;
+        visible: root.secondary != "";
+        align-right: root.rtl; x: root.rtl ? parent.width - first.advance - 14px - self.width : first.advance + 14px; y: 16px;
+        text: root.secondary; width: self.preferred-width;
+        surface: root.inverted ? LinkSurface.inverted : standard;
+        prevent-close => { return root.action(2); }
+        dismiss => { root.dismiss(); }
+    }
+}
+
+export component RToast inherits Rectangle {
+    in property <int> theme-index: -1;
+    in property <ToastIntent> intent;
+    in property <bool> rtl;
+    in property <bool> inverted;
+    in property <string> heading;
+    in property <string> message;
+    in property <string> subtitle;
+    in property <string> trigger;
+    in property <string> primary;
+    in property <string> secondary;
+    in property <bool> managed;
+    in-out property <bool> open: true;
+    callback action(int) -> bool;
+    callback closed();
+    public function dismiss() { if open { if !managed { open = false; } closed(); } }
+    visible: open;
+    width: 292px;
+    height: 26px + title.height + (message == "" ? 0px : body.height) + (primary == "" ? 0px : footer.height);
+    accessible-role: groupbox; accessible-label: heading;
+    private property <length> media: intent == ToastIntent.none ? 0px : 24px;
+    private property <length> end-space: trigger == "" ? 0px : link.advance + 12px;
+    RShadow { theme-index: root.theme-index; level: 8; fill: root.inverted ? S.color-neutral-background-inverted(root.theme-index) : S.color-neutral-background1(root.theme-index); }
+    Rectangle { border-radius: S.border-radius-medium(root.theme-index); border-width: 1px; border-color: S.color-transparent-stroke(root.theme-index); }
+    public function focus-edge(reverse:bool) {
+        if primary != "" && (reverse || trigger == "") { footer.focus-edge(reverse); }
+        else if trigger != "" { link.focus-by-key(); }
+    }
+    out property <bool> keyboard-focus: link.focus-visible || footer.keyboard-focus;
+    public function cycle(reverse:bool) {
+        if footer.has-action-focus {
+            if footer.cycle(reverse,trigger != "") { link.focus-by-key(); }
+        } else if link.focused && primary != "" { footer.focus-edge(reverse); }
+        else { focus-edge(reverse); }
+    }
+    hit := TouchArea {}
+    out property <bool> hovering: hit.has-hover || link.hovered || footer.hovering;
+    out property <int> focused-action: link.focused ? 0 : footer.focused-action;
+    out property <bool> has-action-focus: link.focused || footer.has-action-focus;
+    if root.media > 0px: Image {
+        x: root.rtl ? parent.width - 29px : 13px; y: 15px; width: 16px; height: 16px;
+        source: root.intent == ToastIntent.success ? @image-url("../icons/fluent/CheckmarkCircleFilled.svg") :
+            root.intent == ToastIntent.warning ? @image-url("../icons/fluent/WarningFilled.svg") :
+            root.intent == ToastIntent.error ? @image-url("../icons/fluent/DiamondDismissFilled.svg") :
+            @image-url("../icons/fluent/InfoFilled.svg");
+        colorize: root.intent == ToastIntent.success ? (root.inverted ? S.color-status-success-foreground-inverted(root.theme-index) : S.color-status-success-foreground1(root.theme-index)) :
+            root.intent == ToastIntent.warning ? (root.inverted ? S.color-status-warning-foreground-inverted(root.theme-index) : S.color-status-warning-foreground1(root.theme-index)) :
+            root.intent == ToastIntent.error ? (root.inverted ? S.color-status-danger-foreground-inverted(root.theme-index) : S.color-status-danger-foreground1(root.theme-index)) :
+            root.inverted ? S.color-neutral-foreground-inverted2(root.theme-index) : S.color-neutral-foreground2(root.theme-index);
+    }
+    title := RToastTitle { theme-index: root.theme-index;
+        x: 13px + (root.rtl ? root.end-space : root.media); y: self.font-family == "Arial" ? 13px : 12px;
+        width: max(0px,parent.width - 26px - root.media - root.end-space);
+        text: root.heading; horizontal-alignment: root.rtl ? right : left;
+        color: root.inverted ? S.color-neutral-foreground-inverted2(root.theme-index) : S.color-neutral-foreground1(root.theme-index);
+    }
+    link := RToastTrigger { theme-index: root.theme-index;
+        visible: root.trigger != ""; text: root.trigger;
+        // Anchor the trailing glyphs at the actual grid edge, not a rounded leading origin.
+        align-right: !root.rtl;
+        x: root.rtl ? 13px : parent.width - self.width - 13px; y: 13px;
+        width: self.preferred-width; surface: root.inverted ? LinkSurface.inverted : standard;
+        prevent-close => { return root.action(0); }
+        dismiss => { root.dismiss(); }
+    }
+    body := RToastBody { theme-index: root.theme-index;
+        visible: root.message != ""; message: root.message; subtitle: root.subtitle;
+        rtl: root.rtl; inverted: root.inverted;
+        x: title.x; width: title.width; y: 13px + title.height;
+    }
+    footer := RToastFooter { theme-index: root.theme-index;
+        visible: root.primary != ""; primary: root.primary; secondary: root.secondary;
+        rtl: root.rtl; inverted: root.inverted;
+        x: title.x; width: title.width; y: parent.height - self.height - 13px;
+        action(i) => { return root.action(i); }
+        dismiss => { root.dismiss(); }
+    }
+}

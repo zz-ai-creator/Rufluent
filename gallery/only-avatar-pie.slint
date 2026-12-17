@@ -1,0 +1,56 @@
+import { Fluent as F } from "../tokens/fluent.slint";
+import { RAvatarGroup, AvatarColor } from "../base/avatar.slint";
+export component Pie inherits Window {
+    width: 640px; height: 560px; background: F.color-neutral-background1;
+    in property <bool> rtl;
+    in property <bool> dark;
+    init => { F.scheme = dark ? 1 : 0; }
+    changed dark => { F.scheme = dark ? 1 : 0; }
+    private property <bool> opened;
+    title: opened ? "Pie/open" : "Pie/closed";
+    for px[j] in [24,32,48,56,72,96]: Rectangle {
+        x: 0px; y: [12,56,108,176,252,344][j]*1px; width: 640px; height: px*1px;
+        RAvatarGroup {
+            x: 12px; y: 0px; size: px; pie: true; rtl: root.rtl; above: j >= 4;
+            width: self.preferred-width; height: self.preferred-height;
+            changed expanded => { root.opened = self.expanded; }
+            members: [{name:"Ada Lovelace",initials:root.rtl ? "LA" : "AL",tone:AvatarColor.forest}];
+        }
+        RAvatarGroup {
+            x: 116px; y: 0px; size: px; pie: true; rtl: root.rtl; above: j >= 4;
+            width: self.preferred-width; height: self.preferred-height;
+            changed expanded => { root.opened = self.expanded; }
+            members: [{name:"Ada Lovelace",initials:root.rtl ? "LA" : "AL",tone:AvatarColor.forest},
+                {name:"Grace Hopper",initials:root.rtl ? "HG" : "GH",tone:AvatarColor.beige}];
+        }
+        RAvatarGroup {
+            x: 220px; y: 0px; size: px; pie: true; rtl: root.rtl; above: j >= 4;
+            width: self.preferred-width; height: self.preferred-height;
+            changed expanded => { root.opened = self.expanded; }
+            members: [{name:"Ada Lovelace",initials:root.rtl ? "LA" : "AL",tone:AvatarColor.forest},
+                {name:"Grace Hopper",initials:root.rtl ? "HG" : "GH",tone:AvatarColor.beige},
+                {name:"Alan Turing",initials:root.rtl ? "TA" : "AT",tone:AvatarColor.pink}];
+        }
+        RAvatarGroup {
+            x: 324px; y: 0px; size: px; pie: true; rtl: root.rtl; above: j >= 4;
+            width: self.preferred-width; height: self.preferred-height;
+            changed expanded => { root.opened = self.expanded; }
+            members: [{name:"Ada Lovelace",initials:root.rtl ? "LA" : "AL",tone:AvatarColor.forest},
+                {name:"Grace Hopper",initials:root.rtl ? "HG" : "GH",tone:AvatarColor.beige},
+                {name:"Alan Turing",initials:root.rtl ? "TA" : "AT",tone:AvatarColor.pink},
+                {name:"Katherine Johnson",initials:root.rtl ? "JK" : "KJ",tone:AvatarColor.cornflower}];
+        }
+        RAvatarGroup {
+            x: 428px; y: 0px; size: px; pie: true; rtl: root.rtl; above: j >= 4;
+            width: self.preferred-width; height: self.preferred-height;
+            changed expanded => { root.opened = self.expanded; }
+            members: [{name:"wide",photo:@image-url("wide.svg")},{name:"tall",photo:@image-url("tall.svg")}];
+        }
+        RAvatarGroup {
+            x: 532px; y: 0px; size: px; pie: true; rtl: root.rtl; above: j >= 4;
+            width: self.preferred-width; height: self.preferred-height;
+            changed expanded => { root.opened = self.expanded; }
+            members: [{name:"wide",photo:@image-url("wide.svg")},{name:"tall",photo:@image-url("tall.svg")},{name:"wide",photo:@image-url("wide.svg")}];
+        }
+    }
+}

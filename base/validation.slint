@@ -1,0 +1,63 @@
+import { FluentFonts } from "typography.slint";
+
+// Native constraint messages follow the browser UI language, independently of Field styling.
+export global RValidationMessages {
+    pure function traditional(lang:string) -> bool {
+        return FluentFonts.matches-language(lang,"zh-hant") || FluentFonts.matches-language(lang,"zh-tw") ||
+            FluentFonts.matches-language(lang,"zh-hk") || FluentFonts.matches-language(lang,"zh-mo");
+    }
+    pure public function missing(lang:string) -> string {
+        if traditional(lang) { return "請填寫這個欄位。"; }
+        if FluentFonts.matches-language(lang,"zh") { return "请填写此字段。"; }
+        if FluentFonts.matches-language(lang,"ja") { return "このフィールドを入力してください。"; }
+        if FluentFonts.matches-language(lang,"ko") { return "이 입력란을 작성하세요."; }
+        return "Please fill out this field.";
+    }
+    pure public function missing-select(lang:string) -> string {
+        if traditional(lang) { return "請選取一個清單中的項目。"; }
+        if FluentFonts.matches-language(lang,"zh") { return "请在列表中选择一项。"; }
+        if FluentFonts.matches-language(lang,"ja") { return "リスト内の項目を選択してください。"; }
+        if FluentFonts.matches-language(lang,"ko") { return "목록에서 항목을 선택하세요."; }
+        return "Please select an item in the list.";
+    }
+    pure public function missing-check(lang:string) -> string {
+        if traditional(lang) { return "如果你要繼續執行，請勾選這個核取方塊。"; }
+        if FluentFonts.matches-language(lang,"zh") { return "如果要继续，请选中此框。"; }
+        if FluentFonts.matches-language(lang,"ja") { return "次に進むにはこのチェックボックスをオンにしてください。"; }
+        if FluentFonts.matches-language(lang,"ko") { return "계속하려면 이 확인란을 선택하세요."; }
+        return "Please check this box if you want to proceed.";
+    }
+    pure public function missing-radio(lang:string) -> string {
+        if traditional(lang) { return "請選取其中一個選項。"; }
+        if FluentFonts.matches-language(lang,"zh") { return "请从这些选项中选择一个。"; }
+        if FluentFonts.matches-language(lang,"ja") { return "これらのオプションから 1 つ選択してください。"; }
+        if FluentFonts.matches-language(lang,"ko") { return "다음 옵션 중 하나를 선택하세요."; }
+        return "Please select one of these options.";
+    }
+    pure public function pattern(lang:string) -> string {
+        if traditional(lang) { return "請符合要求的格式。"; }
+        if FluentFonts.matches-language(lang,"zh") { return "请与所请求的格式保持一致。"; }
+        if FluentFonts.matches-language(lang,"ja") { return "指定されている形式で入力してください。"; }
+        if FluentFonts.matches-language(lang,"ko") { return "요청한 형식과 일치시키세요."; }
+        return "Please match the requested format.";
+    }
+    pure public function short-text(lang:string,minimum:int,count:int) -> string {
+        if traditional(lang) {
+            return "請將這段文字加長到 " + minimum + " 個字元以上 " +
+                (count == 1 ? "(目前已有 1 個字元)。" : "(目前使用字元數：" + count + ")。");
+        }
+        if FluentFonts.matches-language(lang,"zh") {
+            return count == 1 ? "请将该内容增加到 " + minimum + " 个或更多字符（目前您使用了 1 个字符）。" :
+                "请将该文本增加为 " + minimum + " 个字符或更多（您当前使用的是 " + count + " 个字符）。";
+        }
+        if FluentFonts.matches-language(lang,"ja") {
+            return "このテキストは " + minimum + " 文字以上で指定してください" +
+                (count == 1 ? "（現在 1 文字で指定されています）。" : "（現在は " + count + " 文字です）。");
+        }
+        if FluentFonts.matches-language(lang,"ko") {
+            return "이 텍스트를 " + minimum + "자 이상으로 늘리세요(현재 " + count + "자 사용 중).";
+        }
+        return "Please lengthen this text to " + minimum + " characters or more (you are currently using " +
+            count + (count == 1 ? " character)." : " characters).");
+    }
+}

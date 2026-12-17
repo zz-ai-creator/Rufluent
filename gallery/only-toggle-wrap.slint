@@ -1,0 +1,28 @@
+import { RCheckBox } from "../base/checkbox.slint";
+import { RSwitch, SwitchLabelPosition } from "../base/switch.slint";
+import { Scoped as S } from "../tokens/scoped.slint";
+export component ToggleWrap inherits Window {
+    width: 800px; height: 560px;
+    in property <int> scheme;
+    in property <bool> rtl;
+    background: S.color-neutral-background1(root.scheme);
+    for row[i] in 5: Rectangle {
+        x: 0px; y: i*112px; height: 112px;
+        for col[j] in 4: Rectangle {
+            x: j*200px+8px; y: 8px; width: 178px; height: 100px;
+            private property <string> label: j >= 2 ? "Preview" : "Enable live preview for selected objects";
+            if i < 2: RCheckBox {
+                x: 0px; y: 0px; width: parent.width;
+                theme-index: root.scheme; rtl: root.rtl; before: i == 1;
+                large: mod(j,2) == 1; required: j >= 2; text: parent.label;
+            }
+            if i >= 2: RSwitch {
+                reduced-motion: true;
+                x: 0px; y: 0px; width: parent.width;
+                theme-index: root.scheme; rtl: root.rtl;
+                label-position: i == 2 ? SwitchLabelPosition.after : i == 3 ? SwitchLabelPosition.before : SwitchLabelPosition.above;
+                small: mod(j,2) == 1; required: j >= 2; text: parent.label;
+            }
+        }
+    }
+}

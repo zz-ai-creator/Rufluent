@@ -1,0 +1,25 @@
+import { Fluent as F } from "../tokens/fluent.slint";
+import { RDivider, DividerAlignment, DividerAppearance } from "../base/divider.slint";
+export component Dividers inherits Window {
+    width: 960px; height: 640px; background: F.color-neutral-background1;
+    in property <bool> dark;
+    in property <bool> rtl;
+    in property <bool> inset;
+    init => { F.scheme = dark ? 1 : 0; }
+    changed dark => { F.scheme = dark ? 1 : 0; }
+    for style[i] in [DividerAppearance.standard,DividerAppearance.brand,DividerAppearance.subtle,DividerAppearance.strong]: Rectangle {
+        x: i*240px; y: 0px; width: 240px; height: 640px;
+        for j in 24: RDivider {
+            private property <int> kind: mod(j,4);
+            vertical: j >= 12; inset: root.inset; rtl: root.rtl;
+            appearance: style;
+            x: self.vertical ? 8px + mod(j,4)*56px : 12px;
+            y: self.vertical ? 240px + floor((j - 12)/4)*128px : 6px + j*19px;
+            width: self.vertical ? 56px : 216px; height: self.vertical ? 120px : 16px;
+            align-content: [DividerAlignment.start,DividerAlignment.center,DividerAlignment.end][mod(floor(j/4),3)];
+            text: kind == 1 ? "OR" : kind == 2 ? "Review" : "";
+            content-width: kind == 3 ? 12px : 0px; content-height: self.content-width;
+            if kind == 3: Rectangle { background: parent.foreground; border-radius: 6px; }
+        }
+    }
+}

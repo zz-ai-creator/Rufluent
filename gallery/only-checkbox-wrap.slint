@@ -1,0 +1,19 @@
+import { Scoped as S } from "../tokens/scoped.slint";
+import { RCheckBox } from "../base/checkbox.slint";
+export component Captions inherits Window {
+    width:896px; height:480px; background:S.color-neutral-background1(root.scheme);
+    in property <int> scheme;
+    in property <bool> rtl;
+    in property <string> lang:"en-US";
+    in property <string> label:"Enable live preview for selected objects";
+    out property <int> changes;
+    out property <int> last: -1;
+    out property <bool> current;
+    for i in 12: RCheckBox {
+        x:8px + mod(i,4)*224px; y:8px + floor(i/4)*160px;
+        width:[132px,164px,206px][floor(i/4)];
+        large:mod(i,2)==1; before:mod(i,4)>=2; rtl:root.rtl;
+        change(v)=>{root.changes+=1;root.last=i;root.current=v;}
+        theme-index:root.scheme; required:true; text:root.label; lang:root.lang;
+    }
+}

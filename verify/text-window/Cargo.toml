@@ -1,0 +1,25 @@
+[package]
+name = "rufluent-text-window"
+version = "0.1.0"
+edition = "2021"
+publish = false
+
+[[bin]]
+name = "text-window"
+path = "main.rs"
+
+[dependencies]
+slint = { version = "=1.19.1", default-features = false, features = ["std", "compat-1-2", "backend-winit", "renderer-skia-software"] }
+
+[profile.dev]
+debug = 0
+
+[[bin]]
+name = "image-window"
+path = "image-window.rs"
+required-features = ["image-window"]
+
+[features]
+image-window = []
+
+[workspace]

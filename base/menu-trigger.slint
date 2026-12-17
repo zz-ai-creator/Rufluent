@@ -1,0 +1,109 @@
+import { RFluentButton, ButtonAppearance, ButtonShape, ButtonSize } from "fluent-buttons.slint";
+import { RMenuPopover, MenuEntry } from "fluent-menu.slint";
+
+// The popup consumes pointer moves. After Escape, hand hover back to the
+// window on its first pointer event, even if that event skips the button.
+global PointerHandoff {
+    in-out property <int> revision;
+}
+export component RMenuHost inherits TouchArea {
+    changed mouse-x => { PointerHandoff.revision += 1; }
+    changed mouse-y => { PointerHandoff.revision += 1; }
+    changed has-hover => { PointerHandoff.revision += 1; }
+    @children
+}
+
+export component RMenuTrigger inherits Rectangle {
+    in property <int> theme-index: -1;
+    in-out property <[MenuEntry]> items;
+    in property <bool> reserve-check;
+    in property <bool> controlled-checks: true;
+    callback checked-value-change(string,[string]);
+    in property <bool> delegate-selection;
+    callback selection-request(MenuEntry);
+    in property <string> label;
+    in property <string> aria-label: label;
+    in property <image> icon;
+    in property <ButtonSize> size: medium;
+    in property <ButtonAppearance> appearance;
+    in property <ButtonShape> shape;
+    in property <bool> arrow;
+    in property <bool> rtl;
+    in property <bool> enabled: true;
+    in property <bool> persist-on-item-click;
+    in property <bool> open-on-context;
+    in property <bool> open-on-hover;
+    in property <duration> hover-delay: 500ms;
+    in property <length> menu-width: 196px;
+    in property <length> max-menu-height: 480px;
+    in property <bool> above;
+    in property <bool> align-end: rtl;
+    out property <bool> expanded: panel.expanded;
+    out property <bool> over: button.over;
+    out property <bool> focused: button.focused;
+    out property <int> active-index: expanded ? panel.cursor : -1;
+    callback open-change(bool);
+    callback invoked(string);
+    callback navigate(string);
+    callback change-value(string,string,bool);
+    preferred-width: button.preferred-width; preferred-height: button.preferred-height;
+    forward-focus: button;
+    // Chromium targets the button center for keyboard context-menu events.
+    // Preserve the resulting hover until the next pointer movement.
+    private property <int> context-revision: -1;
+    private property <int> restored: -1;
+    changed expanded => {
+        restored = PointerHandoff.revision > 0 && !expanded && panel.anchor-over && panel.keyboard ? PointerHandoff.revision : -1;
+        open-change(expanded);
+    }
+    public function open(by-key:bool) { if !expanded { panel.open(by-key); } }
+    public function close() { panel.close(); }
+    // Only leaving the trigger schedules a close. Reaching a menu item cancels it.
+    private property <bool> pending;
+    hover := Timer {
+        interval: max(1ms,root.hover-delay); running: root.pending;
+        triggered => {
+            root.pending = false;
+            if !root.open-on-hover || !root.enabled { return; }
+            if button.over { root.open(false); }
+            else if root.expanded && panel.hovered-index < 0 && !panel.keyboard { root.close(); }
+        }
+    }
+    button := RFluentButton { theme-index: root.theme-index;
+        width: root.width; height: root.height; label: root.label; aria-label: root.aria-label; icon: root.icon;
+        appearance: root.appearance; shape: root.shape; size: root.size; enabled: root.enabled;
+        hover-proxy: (root.open-on-context && (panel.expanded || self.focused)
+            && root.context-revision == PointerHandoff.revision) || (panel.expanded && panel.anchor-over) || (self.focused && root.restored == PointerHandoff.revision);
+        context-trigger: root.open-on-context;
+        menu: root.arrow; menu-trigger: !root.open-on-context; expanded: panel.expanded;
+        changed over => {
+            if root.open-on-hover && root.enabled {
+                root.pending = self.over != root.expanded;
+            }
+        }
+        activate => { if !root.open-on-context { panel.open(self.keyboard-active); } }
+        request-open => {
+            if root.open-on-context {
+                panel.open-context-by-key();
+                if panel.expanded { root.context-revision = PointerHandoff.revision; }
+            } else { root.open(true); }
+        }
+        context-request(px,py) => { if root.open-on-context { root.context-revision = -1; panel.open-at(px,py + 1px); } }
+    }
+    panel := RMenuPopover { theme-index: root.theme-index;
+        delegate-selection: root.delegate-selection;
+        selection-request(row) => { root.selection-request(row); }
+        controlled-checks: root.controlled-checks;
+        checked-value-change(name,values) => { root.checked-value-change(name,values); }
+        width: root.width; height: root.height; items <=> root.items; focus-first: true; reserve-check: root.reserve-check;
+        persist-on-item-click: root.persist-on-item-click;
+        align-end: root.align-end; above: root.above; rtl: root.rtl; enabled: root.enabled;
+        menu-width: root.menu-width; max-menu-height: root.max-menu-height;
+        changed hovered-index => { if self.hovered-index >= 0 { root.pending = false; } }
+        invoked(id) => { root.invoked(id); }
+        navigate(url) => { root.navigate(url); }
+        change-value(group,id,on) => { root.change-value(group,id,on); }
+        traverse-on-tab: true;
+        dismissed(key) => { if self.tab-direction == 0 { button.restore-focus(key); } }
+    }
+}

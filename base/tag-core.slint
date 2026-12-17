@@ -1,0 +1,147 @@
+import { Scoped as S } from "../tokens/scoped.slint";
+import { Tokens as T } from "../tokens/theme.slint";
+import { RAvatar, AvatarColor } from "avatar.slint";
+
+export enum TagSize { medium, small, extra-small }
+export enum TagAppearance { filled, outline, brand }
+export enum TagKind { inherit, display, dismiss, primary, split }
+export struct TagEntry {
+    kind:TagKind, dismiss-label:string,
+    value:string, text:string, secondary:string, icon:image, initials:string, photo:image,
+    disabled:bool, selected:bool
+}
+
+export component RTag inherits Rectangle {
+    in property <int> theme-index: -1;
+    in property <TagSize> size;
+    in property <TagAppearance> appearance;
+    in property <string> text;
+    in property <string> value: text;
+    in property <string> secondary;
+    in property <image> icon;
+    in property <string> initials;
+    in property <image> photo;
+    in property <AvatarColor> avatar-tone: neutral;
+    in property <bool> circular;
+    in property <bool> rtl;
+    in property <bool> dismissible;
+    in property <bool> disabled;
+    in property <bool> selected;
+    in property <bool> grouped;
+    in property <bool> show-focus;
+    in property <image> dismiss-icon: @image-url("../icons/fluent/Dismiss20Regular.svg");
+    callback dismiss(string);
+    private property <bool> medium: size == TagSize.medium;
+    private property <bool> small: size == TagSize.small;
+    private property <bool> outline: appearance == TagAppearance.outline;
+    private property <bool> brand: appearance == TagAppearance.brand;
+    private property <bool> media: initials != "" || photo.width > 0;
+    private property <bool> dual: secondary != "";
+    private property <length> text-pad: S.spacing-horizontal-x-x-s(theme-index);
+    private property <length> pad: medium ? 7px : 5px;
+    private property <length> gap: medium ? 4px : 2px;
+    private property <length> glyph: medium ? 20px : small ? 16px : 12px;
+    private property <int> avatar-size: medium ? 28 : small ? 20 : 16;
+    private property <length> edge: S.stroke-width-thin(root.theme-index);
+    private property <length> start: media ? edge + 1px + avatar-size*1px + (medium ? 8px : 6px) :
+        edge + pad + (icon.width > 0 ? glyph + gap : 0px);
+    private property <length> end: pad + edge + (dismissible ? glyph + gap : 0px);
+    in property <bool> content-only;
+    in property <color> icon-ink: ink;
+    in property <color> ink: disabled ? S.color-neutral-foreground-disabled(root.theme-index) : selected ? S.color-neutral-foreground-on-brand(root.theme-index) :
+        brand ? S.color-brand-foreground2(root.theme-index) : S.color-neutral-foreground2(root.theme-index);
+    private property <bool> keyboard;
+    private property <bool> armed;
+    private property <bool> over-dismiss: hit.has-hover && (rtl ? hit.mouse-x < end - edge : hit.mouse-x >= self.width - end + edge)
+        && abs(hit.mouse-y - hit.height/2) <= glyph/2;
+    // Slint rounds preferred widths up to whole physical pixels. Measure at
+    // 64x to preserve the 1/64px advances used by the browser at 100% DPI.
+    measure := Text {
+        visible: false; text: root.text; font-family: primary.font-family; font-size: root.label-size*64;
+    }
+    preferred-width: start + end + 2*text-pad + max(measure.preferred-width/64,root.dual ? detail.preferred-width : 0px);
+    height: medium ? 32px : small ? 24px : 20px;
+    horizontal-stretch: 0;
+    border-radius: circular ? self.height/2 : S.border-radius-medium(root.theme-index);
+    private property <color> outline-color: disabled ? (outline ? S.color-neutral-stroke-disabled(root.theme-index) : S.color-transparent-stroke-disabled(root.theme-index)) :
+        selected ? S.color-brand-stroke1(root.theme-index) : outline ? S.color-neutral-stroke1(root.theme-index) : S.color-transparent-stroke(root.theme-index);
+    private property <color> fill: disabled ? (outline ? transparent : S.color-neutral-background-disabled(root.theme-index)) :
+        selected ? S.color-brand-background(root.theme-index) : outline ? S.color-subtle-background(root.theme-index) : brand ? S.color-brand-background2(root.theme-index) : S.color-neutral-background3(root.theme-index);
+    if !content-only: Rectangle {
+        x: round(root.absolute-position.x/1phx)*1phx - root.absolute-position.x;
+        width: round((root.absolute-position.x + root.width)/1phx)*1phx - root.absolute-position.x - self.x;
+        border-radius: root.circular ? root.border-radius - root.edge/2 : root.border-radius;
+        border-width: root.edge; border-color: root.outline-color; background: root.fill;
+    }
+    private property <string> name: text + (dual ? " " + secondary : "");
+    if root.dismissible: Rectangle {
+        accessible-role: button; accessible-enabled: !root.disabled; accessible-label: root.name;
+        accessible-action-default => { root.remove(); }
+    }
+    if !root.dismissible && !root.content-only: Rectangle { accessible-role: AccessibleRole.text; accessible-label: root.name; }
+    forward-focus: keys;
+    public function remove() { if dismissible && !disabled { dismiss(value); } }
+    if media: RAvatar {
+        theme-index: root.theme-index;
+        x: root.rtl ? round((root.absolute-position.x + parent.width)/1phx)*1phx - root.absolute-position.x - self.width - root.edge - 1px : root.edge + 1px;
+        size: root.avatar-size; square: !root.circular; name: root.text;
+        photo: root.photo; initials: root.initials; tone: root.avatar-tone;
+    }
+    if !media && icon.width > 0: Image {
+        x: root.rtl ? parent.width - root.pad - root.edge - self.width : root.pad + root.edge;
+        width: root.glyph; height: self.width; source: root.icon; colorize: root.icon-ink;
+    }
+    private property <length> label-size: medium && !dual ? S.font-size-base300(theme-index) : S.font-size-base200(theme-index);
+    private property <length> label-line: medium && !dual ? S.line-height-base300(theme-index) : S.line-height-base200(theme-index);
+    private property <bool> natural: !grouped && (!medium || dual);
+    private property <bool> align-start: rtl && natural && abs(self.width - self.preferred-width) <= 0.5phx;
+    // Keep the fractional row origin through Skia's text alignment step.
+    // Scale the glyph layout and its bounds together, never the tag hit area.
+    private property <float> precision: grouped && !dual && abs(self.width - self.preferred-width) <= 0.5phx ? 4 : 1;
+    primary := Text {
+        x: root.text-pad + (root.rtl ? root.end : root.start);
+        width: root.precision*max(0px,root.width - root.start - root.end - 2*root.text-pad);
+        height: root.precision*root.label-line;
+        transform-origin: {x:0px, y:0px}; transform-scale: 1/root.precision;
+        y: root.dual ? 0px : max(root.edge,(root.height - root.label-line)/2 - 1px) + (root.medium && self.font-family != "Arial" ? T.text-offset : 0px);
+        vertical-alignment: center; horizontal-alignment: root.rtl && !root.align-start ? right : left;
+        font-family: S.face-base(root.theme-index,"Segoe UI"); font-size: root.label-size*root.precision;
+        text: root.text; color: root.ink;
+    }
+    detail := Text {
+        x: primary.x + (root.rtl ? primary.width - self.width : 0px); width: min(primary.width,self.preferred-width); y: self.font-family == "Arial" ? 16px : 17px; height: 14px;
+        vertical-alignment: center; horizontal-alignment: root.rtl ? center : left;
+        font-family: S.face-base(root.theme-index,"Segoe UI"); font-size: S.font-size-base100(root.theme-index); text: root.secondary; color: root.ink; overflow: elide;
+    }
+    if dismissible: Image {
+        x: root.rtl ? root.pad + root.edge : parent.width - root.pad - root.edge - self.width;
+        y: max((parent.height - self.height)/2,root.edge + (S.line-height-base200(root.theme-index) + S.spacing-horizontal-x-x-s(root.theme-index) - self.height)/2);
+        width: root.glyph; height: self.width; source: root.dismiss-icon;
+        colorize: root.disabled || root.selected || !root.over-dismiss ? root.ink :
+            hit.pressed ? S.color-compound-brand-foreground1-pressed(root.theme-index) : S.color-compound-brand-foreground1-hover(root.theme-index);
+    }
+    if root.show-focus || (keys.has-focus && root.keyboard): Rectangle {
+        x: -2px; y: -2px; width: root.width + 4px; height: root.height + 4px;
+        border-radius: root.border-radius + 2px; border-width: S.stroke-width-thick(root.theme-index); border-color: S.color-stroke-focus2(root.theme-index);
+    }
+    keys := FocusScope {
+        enabled: root.dismissible && !root.disabled && !root.grouped;
+        focus-gained(reason) => { root.keyboard = reason == FocusReason.tab-navigation; }
+        focus-lost => { root.armed = false; }
+        key-pressed(e) => {
+            if e.text == Key.Space { root.armed = true; return accept; }
+            if e.text == Key.Delete || e.text == Key.Backspace || e.text == Key.Return { root.remove(); return accept; }
+            return reject;
+        }
+        key-released(e) => {
+            if e.text == Key.Space && root.armed { root.armed = false; root.remove(); return accept; }
+            return reject;
+        }
+    }
+    hit := TouchArea {
+        y: (parent.height - self.height)/2; height: max(24px,parent.height);
+        enabled: root.dismissible || root.disabled;
+        mouse-cursor: root.disabled ? not-allowed : root.over-dismiss ? pointer : default;
+        clicked => { if keys.enabled { root.keyboard = false; keys.focus(); } root.remove(); }
+    }
+}

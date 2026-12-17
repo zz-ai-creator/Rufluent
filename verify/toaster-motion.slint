@@ -1,0 +1,31 @@
+import { RToaster, ToastPosition } from "../base/toaster.slint";
+import { ToastIntent } from "../base/toast.slint";
+import { Fluent as F } from "../tokens/fluent.slint";
+export component MotionSamples inherits Window {
+    width: 360px; height: 240px; background: F.color-neutral-background2;
+    in property <bool> closing;
+    in property <bool> reduced;
+    in property <int> ms;
+    in property <int> cut;
+    private property <bool> sampling-entry;
+    private property <bool> animate-now;
+    manager := RToaster {
+        position: top; timeout: -1ms;
+        animated: root.animate-now; reduced-motion: root.reduced;
+        sample-time: (root.sampling-entry ? root.cut : root.ms) * 1ms;
+    }
+    init => { F.scheme = 0; setup(); }
+    changed closing => { setup(); }
+    changed cut => { setup(); }
+    function setup() {
+        animate-now = false;
+        manager.dismiss-all();
+        manager.dispatch({heading:"Anchor",trigger:"Dismiss",intent:ToastIntent.info});
+        sampling-entry = cut > 0;
+        animate-now = !closing || sampling-entry;
+        let id = manager.dispatch({heading:"One",trigger:"Dismiss",intent:ToastIntent.info});
+        animate-now = true;
+        if closing { manager.dismiss(id); }
+        sampling-entry = false;
+    }
+}

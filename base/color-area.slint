@@ -1,0 +1,195 @@
+import { Hsva, RColorSlider, RAlphaSlider } from "channels.slint";
+import { Scoped as S } from "../tokens/scoped.slint";
+import { RShadow } from "shadow.slint";
+
+export component RColorArea inherits FocusScope {
+    in property <int> theme-index: -1;
+    in property <bool> square;
+    in property <bool> rtl;
+    in property <bool> controlled;
+    in property <string> saturation-label: "Saturation";
+    in property <string> value-label: "Value";
+    in-out property <Hsva> model: { h:0, s:0, v:1, a:1 };
+    callback color-change(Hsva);
+    min-width: 300px; min-height: 300px; preferred-width: 300px; preferred-height: 300px;
+    private property <bool> keyboard: true;
+    // Direction keys set the next tab stop, but native range keys still target the focused input.
+    private property <bool> axis-y;
+    out property <bool> focused-y;
+    changed has-focus => { if self.has-focus { focused-y = axis-y; keyboard = true; } }
+    private property <float> sx: round(model.s * 100);
+    private property <float> vy: round(model.v * 100);
+    private property <length> radius: square ? 0px : S.border-radius-medium(root.theme-index);
+    function update(s:float,v:float) {
+        send({h:model.h,s:clamp(s,0,1),v:clamp(v,0,1),a:model.a});
+    }
+    function send(c:Hsva) {
+        if !controlled { model = c; }
+        color-change(c);
+    }
+    // The hidden React ranges expose both dimensions even when only one is tabbable.
+    for axis in 2: Rectangle {
+        x: mark.x; y: mark.y; width: mark.width; height: mark.height;
+        accessible-role: slider;
+        accessible-orientation: axis == 1 ? Orientation.vertical : Orientation.horizontal;
+        accessible-label: axis == 1 ? root.value-label : root.saturation-label;
+        accessible-value: (axis == 1 ? root.vy : root.sx) + "";
+        accessible-value-minimum: 0;
+        accessible-value-maximum: 100;
+        accessible-value-step: 1;
+        accessible-action-set-value(v) => {
+            if v.is-float() {
+                root.adjust(axis == 1,round(v.to-float()) - (axis == 1 ? root.vy : root.sx));
+            }
+        }
+        accessible-enabled: root.enabled;
+        accessible-action-increment => { root.adjust(axis == 1,1); }
+        accessible-action-decrement => { root.adjust(axis == 1,-1); }
+    }
+    function adjust(y-axis:bool,delta:float) {
+        if !self.enabled { return; }
+        if y-axis {
+            if clamp(vy + delta,0,100) != vy { update(model.s, (vy + delta) / 100); }
+        } else {
+            if clamp(sx + delta,0,100) != sx { update((sx + delta) / 100, model.v); }
+        }
+    }
+    key-pressed(e) => {
+        keyboard = true;
+        // React leaves focus on the original range when arrows change the next tab stop.
+        let backward = e.text == Key.Backtab || (e.text == Key.Tab && e.modifiers.shift);
+        if axis-y != focused-y && ((backward && !axis-y) || (!backward && e.text == Key.Tab && axis-y)) {
+            focused-y = axis-y;
+            return accept;
+        }
+        if e.text == Key.LeftArrow || e.text == Key.RightArrow {
+            axis-y = false; update(model.s + (e.text == Key.RightArrow ? 0.01 : -0.01),model.v); return accept;
+        }
+        if e.text == Key.UpArrow || e.text == Key.DownArrow {
+            axis-y = true; update(model.s,model.v + (e.text == Key.UpArrow ? 0.01 : -0.01)); return accept;
+        }
+        if e.text == Key.Home || e.text == Key.End {
+            adjust(focused-y,e.text == Key.Home ? -100 : 100); return accept;
+        }
+        if e.text == Key.PageUp || e.text == Key.PageDown {
+            adjust(focused-y,e.text == Key.PageUp ? 10 : -10); return accept;
+        }
+        return reject;
+    }
+    Rectangle {
+        border-radius: root.radius;
+        background: @linear-gradient(root.rtl ? -90deg : 90deg,white,hsv(root.model.h,1,1));
+        Rectangle {
+            border-radius: root.radius;
+            background: @linear-gradient(180deg,#0000,#000);
+            border-color: S.color-neutral-stroke1(root.theme-index);
+            border-width: 1px;
+        }
+    }
+    mark := Rectangle {
+        private property <length> stroke: ring ? S.stroke-width-thick(root.theme-index) : S.stroke-width-thin(root.theme-index);
+        private property <bool> ring: root.keyboard && root.has-focus;
+        width: 22px; height: 22px;
+        x: round((root.width - 2px) * (root.rtl ? 100 - root.sx : root.sx) / 100 / 1phx) * 1phx - 10px;
+        y: round((root.height - 2px) * (100 - root.vy) / 100 / 1phx) * 1phx - 10px;
+        RShadow { theme-index: root.theme-index; width: 20px + 2 * mark.stroke; height: self.width; radius: self.width / 2; level: 4; fill: #00000001; }
+        Rectangle {
+            width: 20px + 2 * mark.stroke; height: self.width;
+            border-radius: self.width / 2;
+            border-width: mark.stroke;
+            border-color: mark.ring ? S.color-stroke-focus2(root.theme-index) : S.color-neutral-foreground4(root.theme-index);
+            background: hsv(root.model.h,root.model.s,root.model.v,root.model.a);
+        }
+        Rectangle {
+            width: 20px; height: 20px; border-radius: 10px;
+            border-width: 2px; border-color: S.color-neutral-background1(root.theme-index);
+        }
+    }
+    TouchArea {
+        enabled: root.enabled;
+        // The pinned React pointer handler uses physical coordinates even in RTL.
+        // JS binary64 can put an exact half-percent just below the rounding boundary.
+        // For k in 0..99 these are the k where Math.round(100 * t) == k,
+        // t = (2*k+1)/200 for X and 1-(199-2*k)/200 for Y.
+        pure function percent(pos:length, span:length, invert:bool) -> float {
+            if span <= 0px { return 0; }
+            let offset = clamp(pos,0px,span);
+            let numerator = 100 * (invert ? span - offset : offset);
+            let k = floor(numerator / span);
+            let boundary = (k + 0.5) * span;
+            if numerator == boundary {
+                let down = invert
+                    ? (k >= 6 && k <= 10) || (k >= 19 && k <= 22) || k == 31 || k == 32
+                        || k == 44 || k == 45 || (k >= 53 && k <= 57)
+                    : k == 14 || k == 28 || k == 56 || k == 57;
+                if down { return k / 100; }
+            }
+            return (numerator < boundary ? k : k + 1) / 100;
+        }
+        function sample() {
+            root.update(percent(self.mouse-x,self.width,false),percent(self.mouse-y,self.height,true));
+        }
+        private property <bool> dragging;
+        changed enabled => { if !self.enabled { dragging = false; } }
+        pointer-event(e) => {
+            if e.kind == PointerEventKind.up || e.kind == PointerEventKind.cancel {
+                dragging = false;
+            } else if e.kind == PointerEventKind.down {
+                // Match CSS rounded hit testing at press time only. Captured drags can leave the area.
+                let dx = max(0px,root.radius - min(self.mouse-x,self.width - self.mouse-x)) / 1px;
+                let dy = max(0px,root.radius - min(self.mouse-y,self.height - self.mouse-y)) / 1px;
+                let r = root.radius / 1px;
+                dragging = dx * dx + dy * dy <= r * r;
+                if dragging { root.keyboard = false; sample(); }
+            }
+        }
+        moved => { if dragging { sample(); } }
+    }
+}
+
+export component RColorPicker inherits Rectangle {
+    in property <int> theme-index: -1;
+    in property <bool> square;
+    in property <bool> rtl;
+    in property <bool> controlled;
+    in property <bool> show-hue: true;
+    in property <bool> show-alpha: true;
+    in property <bool> transparency;
+    in property <length> area-height: 300px;
+    in property <string> saturation-label: "Saturation";
+    in property <string> value-label: "Value";
+    in property <string> hue-label: "Hue";
+    in property <string> alpha-label: "Alpha";
+    in-out property <Hsva> model: {h:0,s:0,v:1,a:1};
+    callback color-change(Hsva);
+    private property <length> gap: S.spacing-vertical-x-s(root.theme-index);
+    width: 300px;
+    height: area.height + S.spacing-vertical-s-nudge(root.theme-index) + (show-hue ? gap + 32px : 0px) + (show-alpha ? gap + 32px : 0px);
+    function change(c:Hsva) {
+        if !controlled { model = c; }
+        color-change(c);
+    }
+    out property <bool> area-focused: area.has-focus;
+    out property <bool> value-focused: area.has-focus && area.focused-y;
+    area := RColorArea {
+        theme-index: root.theme-index;
+        x: root.rtl ? root.width - self.width : 0px; y: 0px; width: max(300px,root.width); height: max(300px,root.area-height);
+        saturation-label: root.saturation-label; value-label: root.value-label;
+        rtl: root.rtl; square: root.square; controlled: true; model: root.model;
+        color-change(c) => { root.change(c); }
+    }
+    if show-hue: RColorSlider {
+        theme-index: root.theme-index;
+        x: 0px; y: area.height + S.spacing-vertical-s-nudge(root.theme-index) + root.gap;
+        width: root.width; label: root.hue-label;
+        rtl: root.rtl; square: root.square; controlled: true; model: root.model;
+        color-change(c) => { root.change(c); }
+    }
+    if show-alpha: RAlphaSlider {
+        theme-index: root.theme-index;
+        x: 0px; y: area.height + S.spacing-vertical-s-nudge(root.theme-index) + root.gap + (root.show-hue ? 32px + root.gap : 0px);
+        width: root.width; label: root.alpha-label; transparency: root.transparency;
+        rtl: root.rtl; square: root.square; controlled: true; model: root.model;
+        color-change(c) => { root.change(c); }
+    }
+}

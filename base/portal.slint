@@ -1,0 +1,20 @@
+// RPortal bodies are moved by tools/provider.cjs after logical context resolution.
+export component RPortalMountNodeProvider inherits Rectangle {
+    in property <int> theme-index: -1;
+    in property <bool> rtl;
+    // Returning true stops the current click at this logical boundary.
+    callback capture-click(string) -> bool;
+    callback bubble-click(string) -> bool;
+    @children
+}
+
+export component RPortal inherits Rectangle {
+    in property <int> theme-index: -1;
+    in property <bool> rtl;
+    z: 1000000;
+    public pure function contains-point(px:length,py:length) -> bool {
+        return px >= self.absolute-position.x && py >= self.absolute-position.y &&
+            px < self.absolute-position.x + self.width && py < self.absolute-position.y + self.height;
+    }
+    @children
+}

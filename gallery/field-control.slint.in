@@ -1,0 +1,21 @@
+import { RInput } from "../base/field.slint";
+import { RSearchBox } from "../base/search.slint";
+import { RSelect } from "../base/select.slint";
+export component FormControl inherits Rectangle {
+    in property <int> kind;
+    out property <bool> focused:input.focused || search.focused || select.focused;
+    out property <bool> required:input.required && search.required && select.required;
+    out property <bool> invalid:input.invalid && search.invalid && select.invalid;
+    out property <string> caption:kind==0 ? input.label : kind==1 ? search.label : select.label;
+    out property <string> help:kind==0 ? input.description : kind==1 ? search.description : select.description;
+    out property <length> extent:kind==0 ? input.preferred-height : kind==1 ? search.preferred-height : select.height;
+    public function activate() {
+        if kind == 0 { input.focus(); } else if kind == 1 { search.focus(); } else { select.focus(); }
+    }
+    input := RInput { visible:root.kind==0; placeholder:"Enter name"; }
+    search := RSearchBox { visible:root.kind==1; placeholder:"Search"; }
+    select := RSelect {
+        visible:root.kind==2;
+        options:[{value:"a",label:"Local"},{value:"b",label:"Cloud"}];
+    }
+}

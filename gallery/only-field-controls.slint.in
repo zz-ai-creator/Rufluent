@@ -1,0 +1,25 @@
+import { RField, FieldSize } from "../base/field.slint";
+import { RFluentProvider } from "../base/provider.slint";
+import { FormControl as Editor } from "./field-control.slint";
+component Wrapper inherits Rectangle {
+    in property <int> kind;
+    public function activate() { editor.activate(); }
+    editor := Editor { kind:root.kind; }
+}
+export component FieldControls inherits Window {
+    width:990px; height:360px;
+    in property <int> scheme;
+    in property <bool> error;
+    for i in [0,1,2]: RFluentProvider {
+        x:i*330px; width:330px; theme-index:root.scheme;
+        for j in [0,1,2]: RField {
+            x:15px; y:12px + j*116px; width:300px; height:self.preferred-height;
+            size:[FieldSize.small,FieldSize.medium,FieldSize.large][i];
+            control-height:j==1 ? 32px : [24px,32px,40px][i];
+            label:["Name","Filter","Location"][j]; required:root.error; hint:"Project settings";
+            message:root.error ? "Required" : "";
+            label-clicked => { child.activate(); }
+            child := Wrapper { kind:j; }
+        }
+    }
+}

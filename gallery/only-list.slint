@@ -1,0 +1,40 @@
+import { Scoped as S } from "../tokens/scoped.slint";
+import { RList, ListAction, ListSelection, ListNavigation } from "../base/list.slint";
+import { RFluentButton } from "../base/fluent-buttons.slint";
+import { Fluent as F } from "../tokens/fluent.slint";
+export component ListExample inherits Window {
+    width: 300px; height: wrapped ? 520px : 220px; background: S.color-neutral-background1(root.scheme);
+    in property <int> scheme: -1;
+    in property <bool> wrapped;
+    in property <[string]> labels: wrapped ? ["Review the workspace settings before publishing this update", "检查项目设置和资源目录，确认更新后再发布", "ワークスペースの設定を確認してから公開します", "작업 공간 설정을 확인한 후 변경 사항을 게시하세요", "Publish"] : ["Design","Assets","Export","Review","Publish"];
+    in property <bool> dark;
+    in property <bool> rtl;
+    in property <ListSelection> mode: multiselect;
+    in property <bool> composite;
+    in property <bool> with-actions;
+    private property <ListAction> edit: {id:"0",label:"Edit",icon:@image-url("../icons/fluent/Edit20Regular.svg")};
+    private property <ListAction> copy-item: {id:"1",label:"Copy",icon:@image-url("../icons/fluent/Copy20Regular.svg")};
+    private property <ListAction> remove: {id:"2",label:"Delete",icon:@image-url("../icons/fluent/Delete20Regular.svg")};
+    pure function buttons(disabled:bool) -> [ListAction] {
+        return with-actions ? [edit,{id:"1",label:"Copy",icon:copy-item.icon,disabled:disabled},remove] : [];
+    }
+    private property <string> events;
+    changed dark => { F.scheme = dark ? 1 : 0; }
+    pure function bit(i:int) -> string { return list.selected(i) ? "1" : "0"; }
+    pure function id(i:int) -> string { return list.selected(i) ? ""+i : ""; }
+    function log(e:string) { events += (events == "" ? "" : "-") + e; }
+    title: "List/" + list.focused-index + "/" + (list.check-focus ? "1" : "0") + "/" + bit(0)+bit(1)+bit(2)+bit(3)+bit(4) + "/" + events + (with-actions ? "/" + list.focused-action : "");
+    list := RList {
+        theme-index: root.scheme;
+        x: 24px; y: 16px; width: 252px; height: self.preferred-height;
+        aria-label: "Files"; rtl: root.rtl; selection: root.mode; selected-index: 2;
+        navigation: root.composite ? ListNavigation.composite : ListNavigation.items;
+        items: [{actions:root.buttons(false),value:"0",text:root.labels[0]},{actions:root.buttons(true),value:"1",font-family:root.wrapped ? "Microsoft YaHei UI" : "",text:root.labels[1],disabled-selection:true},
+            {actions:root.buttons(false),value:"2",font-family:root.wrapped ? "Microsoft YaHei UI" : "",text:root.labels[2],selected:true},{actions:root.buttons(false),value:"3",text:root.labels[3]},{actions:root.buttons(false),value:"4",text:root.labels[4]}];
+        action-click(v,id) => { root.log("b"+v+id); }
+        action(i,v) => { root.log("a"+v); }
+        prevent-selection(i,v) => { return v == "3"; }
+        selection-change(i,v,on) => { root.log("s"+root.id(0)+root.id(1)+root.id(2)+root.id(3)+root.id(4)); }
+    }
+    RFluentButton { theme-index: root.scheme; x: 96px; y: root.wrapped ? 466px : 168px; width: 108px; height: self.preferred-height; label: "Next"; }
+}

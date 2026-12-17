@@ -1,0 +1,308 @@
+import { FluentFonts } from "typography.slint";
+import { RFluentButton, ButtonSize, ButtonAppearance } from "fluent-buttons.slint";
+import { Scoped as S } from "../tokens/scoped.slint";
+
+export enum ListSelection { none, single, multiselect }
+export enum ListNavigation { none, items, composite }
+export struct ListAction { id:string, label:string, icon:image, disabled:bool }
+export struct ListRecord { font-family:string, actions:[ListAction], value:string, text:string, selected:bool, disabled-selection:bool }
+
+// Use the actual line spacing across 16 lines to amortize physical-pixel rounding.
+component RListStride inherits Text {
+    in property <length> leading;
+    visible: false; accessible-role: none;
+    text: "M\nM\nM\nM\nM\nM\nM\nM\nM\nM\nM\nM\nM\nM\nM\nM";
+    line-height-factor: leading / max(1phx,self.font-metrics.ascent - self.font-metrics.descent);
+    out property <float> factor: self.line-height-factor * (16*leading / max(1phx,self.preferred-height));
+}
+
+export component RListItem inherits Rectangle {
+    in property <string> lang: FluentFonts.language;
+    in property <string> font-context;
+    in property <string> font-family: root.record.font-family != "" ? root.record.font-family : root.font-context != "" ? root.font-context : S.face-base(root.theme-index,FluentFonts.text-face(root.lang,root.record.text));
+    in property <int> theme-index: -1;
+    in property <ListRecord> record;
+    in property <bool> rtl;
+    in property <bool> selectable;
+    in property <bool> navigable;
+    in property <bool> selected;
+    in property <bool> show-focus;
+    in property <bool> from-check;
+    in property <int> item-index;
+    callback point(bool);
+    callback invoke(bool);
+    accessible-role: list-item; accessible-item-index: item-index;
+    accessible-label: record.text; accessible-item-selectable: selectable && !record.disabled-selection;
+    accessible-item-selected: selected;
+    accessible-action-default => { invoke(false); }
+    // A small icon button has fixed width but its vertical border follows the theme.
+    private property <length> action-height: max(20px,S.line-height-base200(root.theme-index)) + 2px + 2*S.stroke-width-thin(root.theme-index);
+    private property <length> leading: S.line-height-base300(root.theme-index);
+    height: max(record.actions.length > 0 ? action-height : selectable ? 24px : leading,caption.height);
+    in property <float> shared-factor;
+    local-stride := RListStride {
+        leading: root.leading; font-family: caption.font-family; font-size: caption.font-size;
+    }
+    caption := Text {
+        accessible-role: none;
+        x: root.selectable && !root.rtl ? 24px : root.rtl ? root.record.actions.length*24px : 0px;
+        y: self.font-family == "Arial" || (self.font-family == "Microsoft YaHei UI" && self.font-size == 14px && 1px == 1phx) ? 0px :
+            self.font-family == "Microsoft YaHei" && self.font-size == 21phx ? -1px + 1phx : -1px;
+        width: max(0px,parent.width - root.record.actions.length*24px - (root.selectable ? 24px : 0px));
+        line-height-factor: root.shared-factor > 0 && root.record.font-family == "" && root.font-family == S.face-base(root.theme-index,"Segoe UI") ? root.shared-factor : local-stride.factor;
+        height: max(1,round(self.preferred-height/root.leading))*root.leading;
+        vertical-alignment: center; horizontal-alignment: root.rtl ? right : left;
+        text: root.record.text; font-family: root.font-family; font-size: S.font-size-base300(root.theme-index);
+        color: S.color-neutral-foreground1(root.theme-index); wrap: word-wrap;
+    }
+    TouchArea {
+        mouse-cursor: root.selectable || root.navigable ? MouseCursor.pointer : MouseCursor.default;
+        pointer-event(e) => { if e.kind == PointerEventKind.down { root.point(false); } }
+        clicked => { root.invoke(false); }
+    }
+    in property <int> target: -1;
+    in property <bool> by-key;
+    callback action-point(int);
+    callback action-nav(string);
+    callback action-focus(int,bool);
+    callback action-ring(int,bool);
+    callback action-click(string);
+    if record.actions.length > 0: FocusScope {
+        focus-on-click: false; focus-on-tab-navigation: false;
+        x: root.rtl ? 0px : root.width - self.width;
+        width: root.record.actions.length*24px; height: root.height;
+        capture-key-pressed(e) => {
+            if e.text == Key.LeftArrow || e.text == Key.RightArrow || e.text == Key.Home || e.text == Key.End ||
+                e.text == Key.UpArrow || e.text == Key.DownArrow {
+                root.action-nav(e.text); return accept;
+            }
+            return reject;
+        }
+        for j in root.record.actions.length: RFluentButton {
+            theme-index: root.theme-index;
+            x: (root.rtl ? root.record.actions.length - 1 - j : j)*24px;
+            width: 24px; height: root.height; size: ButtonSize.small; appearance: ButtonAppearance.subtle;
+            grouped: true; trap-group-tab: false; group-target: root.target == j; group-keyboard: root.by-key;
+            icon: root.record.actions[j].icon; aria-label: root.record.actions[j].label;
+            enabled: !root.record.actions[j].disabled;
+            group-point => { root.action-point(j); }
+            group-step(dir) => { root.action-nav(Key.Escape); }
+            changed keyboard-active => { root.action-ring(j,self.keyboard-active); }
+            changed focused => { root.action-focus(j,self.focused); }
+            activate => { root.action-click(root.record.actions[j].id); }
+        }
+    }
+    if selectable: Rectangle {
+        x: root.rtl ? parent.width - self.width : 0px;
+        width: 24px; height: 24px;
+        Rectangle {
+            width: 16px; height: 16px; border-radius: S.border-radius-small(root.theme-index);
+            border-width: S.stroke-width-thin(root.theme-index);
+            background: !root.selected ? transparent : root.record.disabled-selection ? S.color-neutral-background-disabled(root.theme-index) :
+                mark.pressed ? S.color-compound-brand-background-pressed(root.theme-index) : mark.has-hover ? S.color-compound-brand-background-hover(root.theme-index) : S.color-compound-brand-background(root.theme-index);
+            border-color: root.record.disabled-selection ? S.color-neutral-stroke-disabled(root.theme-index) : root.selected ? self.background :
+                mark.pressed ? S.color-neutral-stroke-accessible-pressed(root.theme-index) : mark.has-hover ? S.color-neutral-stroke-accessible-hover(root.theme-index) : S.color-neutral-stroke-accessible(root.theme-index);
+            if root.selected: Image {
+                accessible-role: none; width: 12px; height: 12px;
+                source: @image-url("../icons/fluent/Checkmark12Filled.svg");
+                colorize: root.record.disabled-selection ? S.color-neutral-foreground-disabled(root.theme-index) : S.color-neutral-foreground-inverted(root.theme-index);
+            }
+        }
+        mark := TouchArea {
+            mouse-cursor: root.record.disabled-selection ? MouseCursor.default : MouseCursor.pointer;
+            pointer-event(e) => { if !root.record.disabled-selection && e.kind == PointerEventKind.down { root.point(true); } }
+            clicked => { if !root.record.disabled-selection { root.invoke(true); } }
+        }
+    }
+    // Chromium uses the system outline for the first move out of a nested checkbox.
+    if show-focus && from-check: Rectangle {
+        x: -2px; y: -2px; width: parent.width + 4px; height: parent.height + 4px;
+        border-width: 1px; border-color: #fff; border-radius: S.border-radius-medium(root.theme-index) + 1px;
+        Rectangle {
+            x: 1px; y: 1px; width: parent.width - 2px; height: parent.height - 2px;
+            border-width: 2px; border-color: #101010; border-radius: S.border-radius-medium(root.theme-index);
+        }
+    }
+    if show-focus && !from-check: Rectangle {
+        x: -2px; y: -2px; width: parent.width + 4px; height: parent.height + 4px;
+        border-color: S.color-stroke-focus2(root.theme-index); border-width: S.stroke-width-thick(root.theme-index); border-radius: S.border-radius-medium(root.theme-index) + 2px;
+    }
+}
+
+export component RList inherits Rectangle {
+    in property <string> lang: FluentFonts.language;
+    in property <string> font-context;
+    in property <int> theme-index: -1;
+    in-out property <[ListRecord]> items;
+    in property <ListSelection> selection;
+    in property <ListNavigation> navigation;
+    in property <bool> rtl;
+    in property <bool> controlled;
+    in property <string> aria-label;
+    in-out property <int> selected-index: -1;
+    in-out property <int> current;
+    out property <int> focused-index: (keys.has-focus || focused-action >= 0) && items.length > 0 ? current : -1;
+    out property <bool> check-focus: keys.has-focus && check;
+    callback action(int,string);
+    callback prevent-selection(int,string) -> bool;
+    callback selection-change(int,string,bool);
+    callback enter-item(int);
+    private property <bool> selectable: selection != ListSelection.none;
+    private property <bool> keyboard;
+    private property <bool> check;
+    private property <bool> from-check;
+    accessible-role: list; accessible-label: aria-label; accessible-item-count: items.length;
+    accessible-delegate-focus: focused-index;
+    forward-focus: keys;
+    preferred-height: rows.preferred-height;
+    changed items => { current = clamp(current,0,max(0,items.length - 1)); }
+    // previous-to-next maps old row indices to new indices (-1 for deletion).
+    pure function remap(i:int, next:[ListRecord], positions:[int]) -> int {
+        if i < 0 || i >= items.length || i >= positions.length { return -1; }
+        let j = positions[i];
+        return j >= 0 && j < next.length && next[j].value == items[i].value ? j : -1;
+    }
+    public function replace-items(next:[ListRecord], previous-to-next:[int]) {
+        let cursor = remap(current,next,previous-to-next);
+        let chosen = remap(selected-index,next,previous-to-next);
+        let restore = searching || (target >= 0 && current >= 0 && current < items.length && target < items[current].actions.length);
+        let id = searching ? pending-id : restore ? items[current].actions[target].id : "";
+        candidate = -1;
+        searching = false;
+        if cursor < 0 {
+            if focused-action >= 0 { keys.focus(); }
+            if keys.has-focus { keys.clear-focus(); }
+            target = -1;
+            focused-action = -1;
+            check = false;
+            from-check = false;
+        }
+        else if restore && (target < 0 || target >= next[cursor].actions.length || next[cursor].actions[target].disabled ||
+            id != next[cursor].actions[target].id) {
+            // Release the old physical button before its slot can acquire a different action.
+            let by-key = keyboard;
+            if focused-action >= 0 { keys.focus(); keys.clear-focus(); }
+            keyboard = by-key;
+            ring-index = -1;
+            pending-id = id;
+            searching = true;
+            candidate = 0;
+            target = -1;
+            focused-action = -1;
+        }
+        items = next;
+        current = max(0,cursor);
+        if selection == ListSelection.single && !controlled { selected-index = chosen; }
+    }
+    public pure function selected(i:int) -> bool {
+        return i >= 0 && i < items.length && (selection == ListSelection.single ? selected-index == i : selectable && items[i].selected);
+    }
+    public function invoke(i:int,only-selection:bool) {
+        if i < 0 || i >= items.length { return; }
+        let value = items[i].value;
+        if !only-selection {
+            action(i,value);
+            if prevent-selection(i,value) { return; }
+        }
+        if !selectable || i >= items.length || items[i].value != value || items[i].disabled-selection { return; }
+        let on = selection == ListSelection.single || !selected(i);
+        if !controlled {
+            if selection == ListSelection.single { selected-index = i; }
+            else { items[i].selected = on; }
+        }
+        selection-change(i,value,on);
+    }
+    callback action-click(string,string);
+    out property <int> focused-action: -1;
+    out property <bool> action-keyboard-active: focused-action >= 0 && ring-index == focused-action;
+    private property <int> ring-index: -1;
+    private property <int> target: -1;
+    private property <int> candidate: -1;
+    private property <int> direction;
+    private property <string> pending-id;
+    private property <bool> searching;
+    function navigate(k:string) {
+        keyboard = true;
+        searching = false;
+        candidate = -1;
+        if k == Key.Escape || k == Key.UpArrow || k == Key.DownArrow {
+            target = -1;
+            current = clamp(current + (k == Key.UpArrow ? -1 : k == Key.DownArrow ? 1 : 0),0,items.length - 1);
+            keys.focus(); keyboard = true; return;
+        }
+        direction = k == Key.Home ? 1 : k == Key.End ? -1 : (k == Key.RightArrow) != rtl ? 1 : -1;
+        candidate = k == Key.Home ? 0 : k == Key.End ? items[current].actions.length - 1 : target + direction;
+    }
+    Timer {
+        interval: 1ms; running: root.candidate >= 0;
+        triggered => {
+            let j = root.candidate;
+            if root.current >= root.items.length || j >= root.items[root.current].actions.length { root.candidate = -1; root.searching = false; }
+            else if root.searching {
+                let action = root.items[root.current].actions[j];
+                if action.id != root.pending-id { root.candidate += 1; }
+                else {
+                    root.searching = false;
+                    root.candidate = -1;
+                    if !action.disabled { root.target = j; }
+                }
+            }
+            else if root.items[root.current].actions[j].disabled { root.candidate += root.direction; }
+            else { root.target = j; root.candidate = -1; }
+        }
+    }
+    keys := FocusScope {
+        enabled: root.items.length > 0 && (root.selectable || root.navigation != ListNavigation.none);
+        focus-gained(reason) => { if root.searching { root.candidate = -1; root.searching = false; } root.keyboard = reason == FocusReason.tab-navigation; root.check = false; root.from-check = false; }
+        key-pressed(e) => {
+            let last = root.items.length - 1;
+            if e.text == Key.DownArrow { root.current = min(last,root.current + 1); }
+            else if e.text == Key.UpArrow { root.current = max(0,root.current - 1); }
+            else if e.text == Key.Home { root.current = 0; }
+            else if e.text == Key.End { root.current = last; }
+            else if e.text == Key.Space || e.text == Key.Return {
+                root.invoke(root.current,root.selectable && e.text == Key.Space);
+            } else if e.text == Key.RightArrow && root.navigation == ListNavigation.composite {
+                root.enter-item(root.current);
+                if root.items[root.current].actions.length > 0 { root.navigate(Key.Home); }
+            } else { return reject; }
+            root.keyboard = true; root.from-check = root.check; root.check = false; return accept;
+        }
+    }
+    stride := RListStride {
+        leading: S.line-height-base300(root.theme-index);
+        font-family: S.face-base(root.theme-index,"Segoe UI");
+        font-size: S.font-size-base300(root.theme-index);
+    }
+    rows := VerticalLayout {
+        y: 0px; height: self.preferred-height;
+        for i in root.items.length: RListItem { lang: root.lang; font-context: root.font-context;
+            theme-index: root.theme-index;
+            shared-factor: stride.factor;
+            record: root.items[i]; item-index: i; selectable: root.selectable;
+            rtl: root.rtl; navigable: root.navigation != ListNavigation.none;
+            selected: root.selected(i); show-focus: keys.has-focus && root.focused-index == i && root.keyboard;
+            from-check: root.from-check;
+            z: self.show-focus ? 1 : 0;
+            target: root.current == i ? root.target : -1; by-key: root.keyboard;
+            action-nav(k) => { root.navigate(k); }
+            action-click(id) => { root.action-click(root.items[i].value,id); }
+            action-point(j) => { root.searching = false; root.keyboard = false; root.candidate = -1; root.current = i; root.target = j; }
+            action-ring(j,on) => {
+                if root.current == i {
+                    if on { root.ring-index = j; }
+                    else if root.ring-index == j { root.ring-index = -1; }
+                }
+            }
+            action-focus(j,on) => {
+                if on { root.focused-action = j; }
+                else if root.focused-action == j && (root.current == i || root.target != j) {
+                    root.focused-action = -1;
+                    if root.target == j { root.target = -1; }
+                }
+            }
+            point(mark) => { keys.focus(); root.keyboard = false; root.current = i; root.check = mark; }
+            invoke(mark) => { root.invoke(i,mark); }
+        }
+    }
+}

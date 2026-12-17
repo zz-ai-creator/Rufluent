@@ -1,0 +1,19 @@
+import { Scoped as S } from "../tokens/scoped.slint";
+import { RSwitch } from "../base/switch.slint";
+export component Captions inherits Window {
+    width:1536px; height:480px; background:S.color-neutral-background1(root.scheme);
+    in property <int> scheme;
+    in property <bool> rtl;
+    in property <string> lang:"en-US";
+    in property <string> label:"Enable live preview for selected objects";
+    out property <int> changes;
+    out property <int> last: -1;
+    out property <bool> current;
+    for i in 18: RSwitch {
+        x:8px + mod(i,6)*256px; y:8px + floor(i/6)*160px;
+        width:[156px,178px,206px][floor(i/6)];
+        small:mod(i,2)==1; label-position:mod(i,6)>=4 ? above : mod(i,6)>=2 ? before : after; rtl:root.rtl;
+        change(v)=>{root.changes+=1;root.last=i;root.current=v;}
+        reduced-motion:true; theme-index:root.scheme; required:true; text:root.label; lang:root.lang;
+    }
+}

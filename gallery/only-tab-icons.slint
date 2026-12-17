@@ -1,0 +1,32 @@
+import { Fluent as F } from "../tokens/fluent.slint";
+import { TabItem, TabAppearance, RTabList } from "../base/tabs.slint";
+export component Tabs inherits Window {
+    in property <bool> dark;
+    in property <bool> rtl;
+    in property <bool> auto-select;
+    in property <bool> vertical;
+    in property <int> scale: 1;
+    width: 600px; height: 320px; background: F.color-neutral-background1;
+    init => { F.scheme = dark ? 1 : 0; }
+    changed dark => { F.scheme = dark ? 1 : 0; }
+    private property <string> value: "Home";
+    private property <string> events;
+    private property <string> active: "Home";
+    title: "Tabs/" + active + "/" + events + "/" + value;
+    private property <[TabItem]> tabs: [
+        {value:"Home",accessible-name:"Home",icon:@image-url("../icons/fluent/Home20Regular.svg"),selected-icon:@image-url("../icons/fluent/Home20Filled.svg")},
+        {value:"Files",accessible-name:"Files",icon:@image-url("../icons/fluent/Save20Regular.svg"),selected-icon:@image-url("../icons/fluent/Save20Filled.svg"),disabled:true},
+        {value:"Edit",accessible-name:"Edit",icon:@image-url("../icons/fluent/Edit20Regular.svg"),selected-icon:@image-url("../icons/fluent/Edit20Filled.svg")},
+        {value:"View",accessible-name:"View",icon:@image-url("../icons/fluent/Eye20Regular.svg"),selected-icon:@image-url("../icons/fluent/Eye20Filled.svg")}
+    ];
+    for idx in 4: RTabList {
+        x: root.vertical ? 24px + idx * 145px : 24px;
+        y: root.vertical ? 24px : 24px + idx * 72px;
+        width: root.vertical ? 128px : 552px;
+        appearance: [TabAppearance.transparent,TabAppearance.subtle,TabAppearance.subtle-circular,TabAppearance.filled-circular][idx];
+        items: root.tabs; scale: root.scale; rtl: root.rtl; vertical: root.vertical;
+        selected-value: root.value; controlled: true; select-on-focus: root.auto-select;
+        changed current => { root.active = root.tabs[self.current].value; }
+        tab-select(v) => { root.events += v; root.value = v; }
+    }
+}

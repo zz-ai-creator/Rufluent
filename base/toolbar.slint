@@ -1,0 +1,884 @@
+import { Scoped as S } from "../tokens/scoped.slint";
+import { ButtonSize } from "fluent-buttons.slint";
+
+export enum ToolAppearance { subtle, primary, transparent }
+export enum ToolKind { command, toggle, radio, divider }
+export struct ToolItem {
+    appearance: ToolAppearance, kind: ToolKind, label: string, text: string, icon: image, icon-path: string, name: string, value: string,
+    stacked: bool, disabled: bool, disabled-focusable: bool, checked: bool, order: int
+}
+
+export component RToolbarDivider inherits Rectangle {
+    accessible-role: groupbox;
+    accessible-id: "rufluent:separator";
+    in property <int> theme-index: -1;
+    in property <bool> vertical-toolbar;
+    private property <length> stroke: S.stroke-width-thin(root.theme-index);
+    width: vertical-toolbar ? 40px : 24px;
+    height: vertical-toolbar ? stroke : 20px;
+    // Align the divider in logical space before scaling. Keep the partial
+    // trailing pixel separate so Skia does not round both edges outwards.
+    private property <length> start-x: round((self.absolute-position.x + (self.width - stroke)/2)/1px)*1px;
+    private property <length> edge: round(start-x/1phx)*1phx - self.absolute-position.x;
+    private property <length> solid: floor(stroke/1phx)*1phx;
+    private property <length> middle: self.absolute-position.y + self.height/2;
+    private property <float> fraction: middle/1phx - floor(middle/1phx);
+    private property <bool> split: !vertical-toolbar && fraction > 0 && solid < stroke;
+    private property <length> join: floor(middle/1phx)*1phx - self.absolute-position.y;
+    private property <float> tail: (stroke - solid)/1phx;
+    if vertical-toolbar: Rectangle {
+        x: 12px; width: max(0px,parent.width - 24px); height: root.stroke;
+        background: S.color-neutral-stroke2(root.theme-index);
+    }
+    // Fluent draws two pseudo-elements. Their shared pixel is composited
+    // twice when the center falls between device pixels.
+    for part in (root.vertical-toolbar ? 0 : root.split ? 3 : 1): Rectangle {
+        x: root.edge;
+        y: part == 0 ? 0px : part == 1 ? root.join : root.join + 1phx;
+        width: root.solid;
+        height: !root.split ? parent.height : part == 0 ? root.join : part == 1 ? 1phx : parent.height - self.y;
+        Rectangle {
+            background: S.color-neutral-stroke2(root.theme-index);
+            opacity: part == 1 ? 1 - root.fraction*(1 - root.fraction) : 1;
+        }
+        if root.tail > 0: Rectangle {
+            x: root.solid; width: 1phx;
+            background: S.color-neutral-stroke2(root.theme-index);
+            opacity: part == 1 ? root.tail * (2 - root.tail) : root.tail;
+        }
+    }
+}
+
+// CSS transitions reverse from the interpolated value and shorten the
+// duration by the eased distance already travelled, independently per color.
+component RToolbarTransition inherits Rectangle {
+    in property <int> theme-index;
+    in property <bool> reduced;
+    in property <color> target;
+    in property <duration> sample-time: -1ms;
+    private property <color> source;
+    private property <color> destination;
+    private property <color> reverse-target;
+    private property <float> factor: 1;
+    private property <duration> stamp;
+    private property <bool> running;
+    private property <duration> full: S.duration-faster(theme-index);
+    private property <float> span: (full/1ms)*factor;
+    pure function now() -> duration { return sample-time >= 0ms ? sample-time : animation-tick(); }
+    // Invert x for the symmetric curveEasyEase control points.
+    pure function refine(u:float,t:float) -> float {
+        let a = theme-index == 7 || theme-index == 8 ? 0.75 : 0.99;
+        let b = 3*(1 - a);
+        let c = 2*(a - 1);
+        return clamp(u - (u*(a + u*(b + c*u)) - t)/(a + 2*b*u + 3*c*u*u),0,1);
+    }
+    pure function ease(t:float) -> float {
+        let u = refine(refine(refine(t,t),t),t);
+        return u*u*(3 - 2*u);
+    }
+    private property <float> progress: running && span > 0 ?
+        ease(clamp(((now() - stamp)/1ms)/span,0,1)) : 1;
+    // Match CSS premultiplied interpolation when a transition to or from
+    // transparent is reversed at fractional opacity.
+    pure function interpolate(t:float) -> color {
+        if source.alpha == destination.alpha { return destination.mix(source,t); }
+        let a = source.alpha*(1 - t);
+        let b = destination.alpha*t;
+        if a + b <= 0 { return transparent; }
+        let rgb = destination.with-alpha(1).mix(source.with-alpha(1),b/(a + b));
+        return rgb.with-alpha((a + b)/255);
+    }
+    private property <int> applied-index;
+    out property <color> value: reduced || theme-index != applied-index ? target : progress >= 1 ? destination :
+        progress <= 0 ? source : interpolate(progress);
+    function sync-theme() {
+        running = false;
+        destination = target;
+        applied-index = theme-index;
+    }
+    init => { sync-theme(); }
+    changed theme-index => { sync-theme(); }
+    changed target => {
+        if applied-index != theme-index { sync-theme(); return; }
+        if target == destination { return; }
+        let old = value;
+        let reversing = running && progress < 1 && target == reverse-target;
+        let next = reversing ? clamp(1 - factor + factor*progress,0,1) : 1;
+        reverse-target = reversing ? destination : old;
+        source = old;
+        destination = target;
+        factor = next;
+        stamp = now();
+        running = !reduced && source != destination && span > 0;
+        if stop.running { stop.restart(); }
+    }
+    changed reduced => { if reduced { running = false; } }
+    stop := Timer {
+        running: root.running && root.sample-time < 0ms;
+        interval: max(1ms,ceil(root.span)*1ms + 1ms);
+        triggered => { root.running = false; }
+    }
+}
+
+export component RToolbarButton inherits Rectangle {
+    in property <int> theme-index: -1;
+    in property <bool> reduced-motion;
+    in property <ToolItem> item;
+    in property <ButtonSize> size: medium;
+    in property <bool> rtl;
+    in property <bool> grouped;
+    in property <bool> show-focus;
+    in property <bool> armed;
+    in property <ToolKind> kind: item.kind;
+    in property <ToolAppearance> appearance: item.appearance;
+    private property <bool> primary: appearance == ToolAppearance.primary;
+    private property <bool> bare: appearance == ToolAppearance.transparent;
+    private property <bool> resting-selection: checked && !over && !down;
+    in-out property <bool> checked: item.checked;
+    callback invoke();
+    callback pressed();
+    private property <bool> active: !item.disabled && !item.disabled-focusable;
+    private property <bool> over: active && hit.has-hover;
+    private property <bool> down: active && (armed || held || (over && hit.pressed));
+    private property <bool> held;
+    private property <bool> keyboard;
+    private property <bool> small: size == ButtonSize.small;
+    private property <bool> large: size == ButtonSize.large;
+    private property <bool> stacked: item.stacked && item.text != "" && (item.icon.width > 0 || item.icon-path != "");
+    private property <length> glyph: (item.icon.width > 0 || item.icon-path != "") ? 20px : 0px;
+    private property <length> gap: glyph == 0px || item.text == "" ? 0px : small ? 4px : large ? 8px : 6px;
+    // Keep fractional advances until layout so adjacent text buttons do not
+    // accumulate the rounding of individual preferred widths.
+    measure := Text {
+        visible: false; accessible-role: none; text: root.item.text; x: 0px; y: 0px; width: 0px; height: 0px;
+        font-family: caption.font-family; font-size: caption.font-size * 32;
+        font-weight: caption.font-weight;
+    }
+    private property <length> text-width: item.text == "" ? 0px : max(0px,(measure.preferred-width - 0.5phx)/32);
+    private property <length> content: stacked ? max(glyph,text-width) : glyph + gap + text-width;
+    private property <color> ink-target: resting-selection ? S.color-neutral-foreground2-selected(root.theme-index) :
+        !active ? S.color-neutral-foreground-disabled(root.theme-index) :
+        primary ? S.color-neutral-foreground-on-brand(root.theme-index) :
+        bare && down ? S.color-neutral-foreground2-brand-pressed(root.theme-index) :
+        bare && over ? S.color-neutral-foreground2-brand-hover(root.theme-index) :
+        down ? S.color-neutral-foreground2-pressed(root.theme-index) : over ? S.color-neutral-foreground2-hover(root.theme-index) :
+        S.color-neutral-foreground2(root.theme-index);
+    private property <length> side: small ? 24px : large ? 40px : 32px;
+    private property <length> extra: 2*(S.stroke-width-thin(root.theme-index) - 1px);
+    private property <length> line: small ? S.line-height-base200(root.theme-index) :
+        large ? S.line-height-base400(root.theme-index) : S.line-height-base300(root.theme-index);
+    private property <length> stack-top: (self.height - glyph - line)/2;
+    private property <length> pad: small ? S.spacing-horizontal-s(root.theme-index) :
+        large ? S.spacing-horizontal-l(root.theme-index) : S.spacing-horizontal-m(root.theme-index);
+    height: (stacked ? glyph + line + 12px : item.text == "" ? side :
+        max(side,line + (small ? 8px : large ? 16px : 12px))) + extra;
+    width: item.text == "" ? side : max(small ? 64px : 96px,content + 2*(pad + S.stroke-width-thin(root.theme-index)));
+    private property <color> surface-target: resting-selection ? S.color-subtle-background-selected(root.theme-index) :
+        bare ? (down ? S.color-transparent-background-pressed(root.theme-index) :
+            over ? S.color-transparent-background-hover(root.theme-index) : S.color-transparent-background(root.theme-index)) :
+        primary ? (!active ? S.color-neutral-background-disabled(root.theme-index) :
+            down ? S.color-brand-background-pressed(root.theme-index) :
+            over ? S.color-brand-background-hover(root.theme-index) : S.color-brand-background(root.theme-index)) :
+        down ? S.color-subtle-background-pressed(root.theme-index) : over ? S.color-subtle-background-hover(root.theme-index) :
+        S.color-subtle-background(root.theme-index);
+    face-track := RToolbarTransition {
+        target: root.surface-target; theme-index: root.theme-index; reduced: root.reduced-motion;
+    }
+    ink-track := RToolbarTransition {
+        target: root.ink-target; theme-index: root.theme-index; reduced: root.reduced-motion;
+    }
+    private property <color> surface: face-track.value;
+    private property <color> ink: ink-track.value;
+    background: focus-visible && extra > 0px ? transparent : surface;
+    if focus-visible && extra > 0px: Rectangle {
+        y: root.extra/2; height: parent.height - root.extra;
+        background: root.surface; border-radius: root.border-radius;
+    }
+    border-radius: small ? S.border-radius-small(root.theme-index) : S.border-radius-medium(root.theme-index);
+    private property <color> icon-ink: !active ? S.color-neutral-foreground-disabled(root.theme-index) :
+        checked && (primary || bare) ? S.color-neutral-foreground2-brand-selected(root.theme-index) :
+        primary || bare ? ink : down ? S.color-neutral-foreground2-brand-pressed(root.theme-index) :
+        over ? S.color-neutral-foreground2-brand-hover(root.theme-index) :
+        checked ? S.color-neutral-foreground2-brand-selected(root.theme-index) : ink;
+    Rectangle {
+        width: root.glyph; height: root.glyph;
+        y: root.stacked ? root.stack-top : (parent.height - self.height)/2;
+        x: root.stacked ? (parent.width - self.width)/2 : (parent.width - root.content)/2 + (root.rtl ? root.content - root.glyph : 0px);
+        private property <color> tint: root.icon-ink;
+        if root.item.icon-path != "": Path {
+            viewbox-width: 20; viewbox-height: 20;
+            commands: root.item.icon-path; fill: parent.tint;
+        }
+        if root.item.icon-path == "" && root.glyph > 0px: Image {
+            width: parent.width; height: parent.height; source: root.item.icon; colorize: parent.tint;
+        }
+    }
+    caption := Text {
+        accessible-role: none;
+        x: root.stacked ? (parent.width - self.preferred-width)/2 : (parent.width - root.content)/2 + (root.rtl ? 0px : root.glyph + root.gap);
+        y: root.stacked ? root.stack-top + root.glyph + (self.font-family == "Arial" ? (1px == 1.25phx ? -0.6phx : 0px) : -1px) :
+            root.small || root.large || self.font-family == "Arial" ? 0px : -1px;
+        height: root.stacked ? root.line : parent.height;
+        vertical-alignment: center; text: root.item.text; color: root.ink;
+        font-family: S.face-base(root.theme-index,"Segoe UI");
+        font-size: root.small ? S.font-size-base200(root.theme-index) : root.large ? S.font-size-base400(root.theme-index) : S.font-size-base300(root.theme-index);
+        font-weight: root.small ? S.font-weight-regular(root.theme-index) : S.font-weight-semibold(root.theme-index);
+    }
+    private property <bool> focus-visible: show-focus || (scope.has-focus && keyboard);
+    if focus-visible: Rectangle {
+        private property <length> inset: root.down ? 1px : 0px;
+        x: inset; y: root.extra/2 + inset;
+        width: parent.width - 2*inset; height: parent.height - root.extra - 2*inset;
+        border-width: 1px - inset + S.stroke-width-thin(root.theme-index);
+        border-color: S.color-stroke-focus2(root.theme-index);
+        border-radius: max(0px,root.border-radius - inset);
+        if !root.down: Rectangle {
+            private property <length> outline: S.stroke-width-thick(root.theme-index);
+            x: -outline; y: -outline;
+            width: parent.width + 2*outline; height: parent.height + 2*outline;
+            border-width: outline; border-color: S.color-transparent-stroke(root.theme-index);
+            border-radius: root.border-radius + outline;
+        }
+    }
+    accessible-role: button;
+    accessible-label: item.label == "" ? item.text : item.label;
+    accessible-checkable: kind != ToolKind.command;
+    accessible-checked: checked;
+    accessible-enabled: active;
+    accessible-action-default => { fire(); }
+    function fire() {
+        if !active { return; }
+        if !grouped && kind != ToolKind.command { checked = kind == ToolKind.radio || !checked; }
+        invoke();
+    }
+    forward-focus: scope;
+    scope := FocusScope {
+        enabled: !root.grouped && (root.active || root.item.disabled-focusable);
+        focus-gained(reason) => { root.keyboard = reason == FocusReason.tab-navigation; }
+        focus-lost => { root.held = false; }
+        key-pressed(e) => {
+            if e.text == Key.Return { root.fire(); return accept; }
+            if e.text == Key.Space { root.held = true; return accept; }
+            return reject;
+        }
+        key-released(e) => {
+            if e.text == Key.Space && root.held { root.held = false; root.fire(); return accept; }
+            return reject;
+        }
+    }
+    if item.disabled && !item.disabled-focusable: FocusScope {
+        focus-on-tab-navigation: false;
+    }
+    hit := TouchArea {
+        enabled: root.active || root.item.disabled-focusable;
+        pointer-event(e) => {
+            if e.kind == PointerEventKind.down {
+                if !root.grouped { scope.focus(); root.keyboard = false; }
+                root.pressed();
+            }
+        }
+        clicked => { root.fire(); }
+    }
+}
+
+export component RToolbarToggleButton inherits RToolbarButton { kind: toggle; }
+export component RToolbarRadioButton inherits RToolbarButton { kind: radio; accessible-role: radio-button; }
+
+component RToolCell inherits Rectangle {
+    in property <int> theme-index: -1;
+    in property <bool> reduced-motion;
+    in property <ToolItem> item;
+    in property <ButtonSize> size;
+    in property <bool> vertical;
+    in property <bool> rtl;
+    in property <bool> show-focus;
+    in property <bool> armed;
+    callback pressed();
+    callback invoke();
+    in property <bool> radio-only;
+    in property <string> value;
+    in property <bool> chosen: item.checked;
+    private property <bool> is-radio: radio-only || item.kind == ToolKind.radio;
+    private property <bool> divider: item.kind == ToolKind.divider;
+    width: divider ? (vertical ? 40px : 24px) : button.width;
+    height: divider ? (vertical ? S.stroke-width-thin(root.theme-index) : 20px) : button.height;
+    if divider: RToolbarDivider { theme-index: root.theme-index; vertical-toolbar: root.vertical; }
+    button := RToolbarButton { theme-index: root.theme-index; reduced-motion: root.reduced-motion;
+        checked: root.chosen; visible: !root.divider && !root.is-radio; grouped: true; item: root.item; rtl: root.rtl;
+        size: !root.radio-only && root.item.kind == ToolKind.command ? ButtonSize.medium : root.size;
+        armed: root.armed; show-focus: root.show-focus;
+        pressed => { root.pressed(); }
+        invoke => { root.invoke(); }
+    }
+    if is-radio: RToolbarRadioButton { theme-index: root.theme-index; reduced-motion: root.reduced-motion;
+        checked: root.radio-only ? root.value == root.item.value : root.chosen;
+        grouped: true; item: root.item; rtl: root.rtl;
+        size: !root.radio-only && root.item.kind == ToolKind.command ? ButtonSize.medium : root.size;
+        armed: root.armed; show-focus: root.show-focus;
+        pressed => { root.pressed(); }
+        invoke => { root.invoke(); }
+    }
+}
+
+component RRadioRun inherits Rectangle {
+    accessible-role: radio-group;
+    in property <[ToolItem]> items;
+    in property <int> start;
+    in property <int> revision;
+    out property <int> count: min(length,max(0,items.length - start));
+    private property <int> length;
+    private property <bool> scanning;
+    function advance() {
+        if !scanning { return; }
+        let i = start + length;
+        if i >= items.length || items[i].kind != ToolKind.radio || items[i].name != items[start].name {
+            scanning = false;
+        } else { length += 1; }
+    }
+    function batch() { advance(); advance(); advance(); advance(); advance(); advance(); advance(); advance(); }
+    function reset() {
+        length = 0; scanning = true;
+        batch(); batch(); batch(); batch();
+        if scanning { more.start(); }
+    }
+    init => { reset(); }
+    changed revision => { reset(); }
+    changed items => { reset(); }
+    changed start => { reset(); }
+    more := Timer { interval: 1ms; running: false; triggered => { root.batch(); if !root.scanning { self.stop(); } } }
+}
+
+export struct ToolCheckedValue { name:string, value:string }
+
+// Keep the ordered selection independent of the currently mounted tools.
+component RToolMap inherits Rectangle {
+    in-out property <[ToolCheckedValue]> checked-values;
+    in property <bool> controlled;
+    callback publish(string,[string]);
+    callback delta(int,bool);
+    // Copy pairs, not row indices. A host may edit the source model in place.
+    private property <[ToolCheckedValue]> committed;
+    private property <[ToolCheckedValue]> building;
+    private property <[ToolCheckedValue]> next-values;
+    private property <[string]> result;
+    private property <[{item:ToolItem,position:int}]> queue;
+    private property <ToolItem> request;
+    private property <int> position;
+    private property <bool> found;
+    private property <int> scan;
+    private property <int> phase;
+    private property <int> value-count: checked-values.length;
+    private property <bool> dirty;
+    Timer { running: root.dirty; interval: 1ms; triggered => { root.refresh(); } }
+    for block in ceil(checked-values.length/8): Rectangle {
+        width: 0px; height: 0px;
+        private property <int> first: block*8;
+        private property <{r0:ToolCheckedValue,r1:ToolCheckedValue,r2:ToolCheckedValue,r3:ToolCheckedValue,r4:ToolCheckedValue,r5:ToolCheckedValue,r6:ToolCheckedValue,r7:ToolCheckedValue}> snapshot: {
+            r0: first+0 < root.checked-values.length ? root.checked-values[first+0] : {},
+            r1: first+1 < root.checked-values.length ? root.checked-values[first+1] : {},
+            r2: first+2 < root.checked-values.length ? root.checked-values[first+2] : {},
+            r3: first+3 < root.checked-values.length ? root.checked-values[first+3] : {},
+            r4: first+4 < root.checked-values.length ? root.checked-values[first+4] : {},
+            r5: first+5 < root.checked-values.length ? root.checked-values[first+5] : {},
+            r6: first+6 < root.checked-values.length ? root.checked-values[first+6] : {},
+            r7: first+7 < root.checked-values.length ? root.checked-values[first+7] : {}
+        };
+        changed snapshot => { root.dirty = true; }
+    }
+    out property <bool> busy: dirty || phase != 0 || queue.length > 0;
+    // Index by the pair, without introducing a separator into user values.
+    pure function half(data:[ToolCheckedValue],b:{lo:int,hi:int},name:string,id:string) -> {lo:int,hi:int} {
+        if b.lo >= b.hi { return b; }
+        let mid = floor((b.lo+b.hi)/2);
+        let v = data[mid];
+        return v.name < name || (v.name == name && v.value < id) ?
+            {lo:mid+1,hi:b.hi} : {lo:b.lo,hi:mid};
+    }
+    pure function four(data:[ToolCheckedValue],b:{lo:int,hi:int},n:string,v:string) -> {lo:int,hi:int} {
+        return half(data,half(data,half(data,half(data,b,n,v),n,v),n,v),n,v);
+    }
+    pure function lower(data:[ToolCheckedValue],n:string,v:string) -> int {
+        let b = four(data,four(data,four(data,{lo:0,hi:data.length},n,v),n,v),n,v);
+        let end = four(data,four(data,four(data,b,n,v),n,v),n,v);
+        return end.lo;
+    }
+    function build() {
+        if scan < checked-values.length {
+            let v = checked-values[scan];
+            building.insert(lower(building,v.name,v.value),v);
+            scan += 1;
+        } else { committed = building; phase = 0; scan = 0; }
+    }
+    pure public function contains(row:ToolItem) -> bool {
+        if row.kind == ToolKind.command || row.kind == ToolKind.divider { return false; }
+        let pos = lower(committed,row.name,row.value);
+        if pos >= committed.length { return false; }
+        let entry = committed[pos];
+        return entry.name == row.name && entry.value == row.value;
+    }
+    function collect() {
+        if scan < checked-values.length {
+            let v = checked-values[scan];
+            scan += 1;
+            if v.name != request.name { next-values.push(v); }
+            else if request.kind != ToolKind.radio {
+                if v.value == request.value { found = true; }
+                else { result.push(v.value); next-values.push(v); }
+            }
+        } else {
+            let i = position;
+            let n = request.name;
+            let v = request.value;
+            let on = !found;
+            if on { next-values.push({name:n,value:v}); result.push(v); }
+            let snapshot = result;
+            phase = 0;
+            if !controlled { checked-values = next-values; building = []; scan = 0; phase = 1; }
+            publish(n,snapshot);
+            delta(i,on);
+        }
+    }
+    function work() {
+        if phase == 1 { build(); }
+        else if phase == 3 { collect(); }
+    }
+    function eight() { work();work();work();work();work();work();work();work(); }
+    function batch() { eight();eight();eight();eight();eight();eight();eight();eight(); }
+    public function refresh() {
+        dirty = false;
+        if phase == 3 { queue.insert(0,{item:request,position:position}); }
+        building = []; scan = 0; phase = 1; batch();
+    }
+    changed checked-values => { refresh(); }
+    changed value-count => { refresh(); }
+    init => { queue = []; refresh(); }
+    function begin(row:ToolItem,i:int) {
+        position = i;
+        request = row; scan = 0; phase = 3; found = false;
+        result = []; next-values = []; batch();
+    }
+    public function choose(row:ToolItem,i:int) {
+        if row.name == "" || row.value == "" { return; }
+        if busy { queue.push({item:row,position:i}); } else { begin(row,i); }
+    }
+    Timer {
+        interval: 1ms; running: root.busy;
+        triggered => {
+            if root.dirty { return; }
+            if root.phase != 0 { root.batch(); }
+            else if root.queue.length > 0 {
+                let row = root.queue[0]; root.queue.remove(0); root.begin(row.item,row.position);
+            }
+        }
+    }
+    public function cancel() {
+        queue = [];
+        if phase == 3 { phase = 0; }
+    }
+}
+
+// Publish a fresh ordered model for every request, including controlled requests.
+component RToolSelection inherits Rectangle {
+    in-out property <[ToolItem]> rows;
+    in property <bool> controlled: true;
+    callback publish(string,[string]);
+    callback delta(int,bool);
+    private property <[string]> proposal;
+    private property <[int]> ranks;
+    private property <[int]> queue;
+    private property <int> target: -1;
+    private property <int> scan;
+    private property <int> last-rank;
+    private property <[int]> old-radio;
+    private property <int> count: rows.length;
+    init => { queue = []; }
+    function cancel() { target = -1; queue = []; }
+    changed count => { cancel(); }
+    changed rows => { cancel(); }
+    changed controlled => { cancel(); }
+    function finish() {
+        let i = target;
+        let row = rows[i];
+        let checked = row.kind == ToolKind.radio || !row.checked;
+        if checked { proposal.push(row.value); }
+        let result = proposal;
+        if !controlled {
+            rows[i].checked = checked;
+            rows[i].order = checked ? last-rank+1 : 0;
+        }
+        target = -1;
+        if row.name != "" && row.value != "" { publish(row.name,result); }
+        delta(i,checked);
+    }
+    function collect() {
+        if target < 0 { return; }
+        if target >= rows.length { cancel(); return; }
+        let current = rows[target];
+        if scan < rows.length {
+            let i = scan;
+            scan += 1;
+            let r = rows[i];
+            if i != target && (r.kind == ToolKind.toggle || r.kind == ToolKind.radio) && r.name == current.name && r.checked {
+                if current.kind == ToolKind.radio { if !controlled { old-radio.push(i); } }
+                else {
+                    let rank = max(0,r.order);
+                    last-rank = max(last-rank,rank);
+                    let pos = insertion(rank);
+                    ranks.insert(pos,rank);
+                    proposal.insert(pos,r.value);
+                }
+            }
+        }
+        if scan >= rows.length {
+            if old-radio.length > 0 {
+                let last = old-radio.length - 1;
+                rows[old-radio[last]].checked = false;
+                old-radio.remove(last);
+            }
+            if old-radio.length == 0 { finish(); }
+        }
+    }
+    pure function half(b:{lo:int,hi:int},rank:int) -> {lo:int,hi:int} {
+        if b.lo >= b.hi { return b; }
+        let mid = floor((b.lo+b.hi)/2);
+        return ranks[mid] <= rank ? {lo:mid+1,hi:b.hi} : {lo:b.lo,hi:mid};
+    }
+    pure function four(b:{lo:int,hi:int},rank:int) -> {lo:int,hi:int} {
+        return half(half(half(half(b,rank),rank),rank),rank);
+    }
+    pure function insertion(rank:int) -> int {
+        if ranks.length == 0 || ranks[ranks.length - 1] <= rank { return ranks.length; }
+        let b = four(four(four({lo:0,hi:ranks.length},rank),rank),rank);
+        let end = four(four(four(b,rank),rank),rank);
+        return end.lo;
+    }
+    function eight() { collect();collect();collect();collect();collect();collect();collect();collect(); }
+    function batch() { eight();eight();eight();eight(); eight();eight();eight();eight(); }
+    function begin(i:int) {
+        if i < 0 || i >= rows.length || rows[i].disabled || rows[i].disabled-focusable || rows[i].kind == ToolKind.command || rows[i].kind == ToolKind.divider { return; }
+        // A controlled radio always proposes exactly one value. No peer
+        // scan or deferred callback is needed, even in a large group.
+        if controlled && rows[i].kind == ToolKind.radio {
+            let item = rows[i];
+            if item.name != "" && item.value != "" { publish(item.name,[item.value]); }
+            delta(i,true);
+            return;
+        }
+        target = i; scan = 0; last-rank = 0; old-radio = [];
+        proposal = []; ranks = []; batch();
+    }
+    public function request(i:int) {
+        if target >= 0 || queue.length > 0 { queue.push(i); }
+        else { begin(i); }
+    }
+    Timer {
+        interval: 1ms; running: root.target >= 0 || root.queue.length > 0;
+        triggered => {
+            if root.target >= 0 { root.batch(); }
+            else if root.queue.length > 0 {
+                let i=root.queue[0]; root.queue.remove(0); root.begin(i);
+            }
+        }
+    }
+}
+
+export component RToolbarGroup inherits Rectangle {
+    in property <int> theme-index: -1;
+    in property <bool> reduced-motion;
+    in-out property <[ToolItem]> items;
+    in property <ButtonSize> size: medium;
+    in property <bool> vertical;
+    in property <bool> rtl;
+    in property <bool> controlled;
+    in property <bool> radio-only;
+    in-out property <string> value;
+    callback value-requested(string);
+    in property <string> label;
+    callback command(int);
+    callback selection(int,bool);
+    out property <int> index: cursor;
+    out property <bool> focused: keys.has-focus;
+    private property <bool> keyboard;
+    private property <bool> held;
+    private property <int> cursor: -1;
+    private property <string> current-value;
+    private property <string> current-name;
+    private property <ToolKind> current-kind;
+    private property <bool> locating;
+    private property <bool> release-pending;
+    function cancel-press() { held = false; release-pending = false; }
+    private property <bool> fallback;
+    pure function available(i:int) -> bool {
+        return i >= 0 && i < items.length && items[i].kind != ToolKind.divider &&
+            (!items[i].disabled || items[i].disabled-focusable);
+    }
+    pure function matches(i:int) -> bool {
+        return available(i) && items[i].value == current-value &&
+            items[i].name == current-name && items[i].kind == current-kind;
+    }
+    private property <bool> displaced: cursor >= 0 && !matches(cursor);
+    function remember(i:int) {
+        cursor = i; remaining = 0; locating = false; fallback = false;
+        current-value = items[i].value;
+        current-name = items[i].name;
+        current-kind = items[i].kind;
+    }
+    function refresh() {
+        // A keyed command remains armed while siblings move around it.
+        if current-value == "" { cancel-press(); }
+        if cursor < 0 || items.length == 0 { move(0,1); return; }
+        if matches(cursor) { return; }
+        locating = true; fallback = false;
+        scan = 0; step = 1; remaining = items.length; batch();
+    }
+    changed displaced => { if displaced { refresh(); } }
+    private property <int> step;
+    private property <int> scan;
+    private property <int> remaining;
+    callback checked-value-change(string,[string]);
+    in property <bool> use-checked-values;
+    in property <[ToolCheckedValue]> default-checked-values;
+    private property <[ToolCheckedValue]> initial-values;
+    in-out property <[ToolCheckedValue]> checked-values: initial-values;
+    out property <bool> values-busy: mapped.busy;
+    // A host may mutate a model before Slint has instantiated the row observers.
+    public function refresh-checked-values() { mapped.refresh(); }
+    mapped := RToolMap {
+        checked-values <=> root.checked-values;
+        controlled: root.controlled;
+        publish(name,values) => { root.checked-value-change(name,values); }
+        delta(i,checked) => { root.selection(i,checked); }
+    }
+    pure public function is-checked(i:int) -> bool {
+        if i < 0 || i >= items.length { return false; }
+        return use-checked-values ? mapped.contains(items[i]) : items[i].checked;
+    }
+    choices-state := RToolSelection {
+        rows <=> root.items;
+        controlled: root.controlled;
+        publish(name,values) => { root.checked-value-change(name,values); }
+        delta(i,checked) => { root.selection(i,checked); }
+    }
+    accessible-role: groupbox;
+    accessible-label: label;
+    forward-focus: keys;
+    function inspect() {
+        if remaining <= 0 || scan < 0 || scan >= items.length { return; }
+        remaining -= 1;
+        if locating {
+            if current-value != "" && matches(scan) {
+                remember(scan);
+                if release-pending {
+                    release-pending = false;
+                    if keys.has-focus { fire(cursor); }
+                }
+                return;
+            }
+            scan += 1;
+            if remaining == 0 {
+                cancel-press(); locating = false; fallback = true;
+                if keys.has-focus { keys.clear-focus(); }
+                scan = min(cursor,items.length - 1); step = 1;
+                remaining = items.length * 2;
+            }
+            return;
+        }
+        if available(scan) { remember(scan); return; }
+        if remaining == 0 { cursor = -1; return; }
+        if fallback && scan == items.length - 1 { step = -1; }
+        scan = mod(scan + step + items.length,items.length);
+    }
+    function batch() { inspect(); inspect(); inspect(); inspect(); inspect(); inspect(); inspect(); inspect(); }
+    function move(start:int,delta:int) {
+        cancel-press(); locating = false; fallback = false; remaining = 0;
+        if items.length == 0 { cursor = -1; return; }
+        scan = mod(start + items.length,items.length); step = delta; remaining = items.length; batch();
+    }
+    function fire(i:int) {
+        if i < 0 || i >= items.length || items[i].disabled || items[i].disabled-focusable || items[i].kind == ToolKind.divider { return; }
+        if radio-only {
+            if !controlled { value = items[i].value; }
+            let item = items[i];
+            value-requested(item.value);
+            if item.name != "" && item.value != "" { checked-value-change(item.name,[item.value]); }
+            selection(i,true); return;
+        }
+        if items[i].kind == ToolKind.command { command(i); return; }
+        if use-checked-values { mapped.choose(items[i],i); } else { choices-state.request(i); }
+    }
+    function point(i:int) { keys.focus(); keyboard = false; cancel-press(); remember(i); }
+    init => { initial-values = default-checked-values; move(0,1); }
+    changed items => { mapped.cancel(); refresh(); }
+    Timer { interval: 1ms; running: root.remaining > 0; triggered => { root.batch(); } }
+    keys := FocusScope {
+        enabled: root.cursor >= 0;
+        focus-gained(reason) => { root.keyboard = reason == FocusReason.tab-navigation; }
+        focus-lost => { root.cancel-press(); }
+        key-pressed(e) => {
+            if root.displaced || root.locating { return reject; }
+            if e.text == Key.Return { root.fire(root.cursor); return accept; }
+            if e.text == Key.Space { root.held = true; return accept; }
+            if e.text == Key.Home || e.text == Key.End {
+                root.keyboard = true;
+                root.move(e.text == Key.Home ? 0 : -1,e.text == Key.Home ? 1 : -1); return accept;
+            }
+            if e.text == Key.UpArrow || e.text == Key.DownArrow || e.text == Key.LeftArrow || e.text == Key.RightArrow {
+                let delta = e.text == Key.UpArrow || e.text == (root.rtl ? Key.RightArrow : Key.LeftArrow) ? -1 : 1;
+                root.keyboard = true; root.move(root.cursor + delta,delta); return accept;
+            }
+            return reject;
+        }
+        key-released(e) => {
+            if e.text == Key.Space && root.held {
+                root.held = false;
+                if root.locating || root.displaced {
+                    root.release-pending = true;
+                    if !root.locating { root.refresh(); }
+                } else { root.fire(root.cursor); }
+                return accept;
+            }
+            return reject;
+        }
+    }
+    preferred-width: vertical ? column.preferred-width : row.preferred-width;
+    preferred-height: vertical ? column.preferred-height : row.preferred-height;
+    // Model order and public indices stay flat. Only the first item of a
+    // contiguous radio set owns its layout and accessibility container.
+    private property <int> revision;
+    private property <int> model-size: items.length;
+    changed model-size => { revision += 1; mapped.cancel(); refresh(); }
+    pure function member(i:int, name:string) -> bool {
+        return i >= 0 && i < items.length && items[i].kind == ToolKind.radio && items[i].name == name;
+    }
+    row := HorizontalLayout {
+        alignment: start;
+        for tool[i] in root.vertical ? [] : root.items: slot := Rectangle {
+            width: strip.preferred-width; min-height: strip.preferred-height;
+            private property <bool> grouped: !root.radio-only && tool.kind == ToolKind.radio;
+            private property <string> key: grouped ? "r" + tool.name : "";
+            changed key => { root.revision += 1; }
+            private property <bool> navigable: root.available(i);
+            changed navigable => {
+                if navigable && root.cursor < 0 { root.move(0,1); }
+            }
+            strip := HorizontalLayout {
+                x: root.rtl ? root.width - 2*slot.x - self.width : 0px;
+                width: self.preferred-width; height: self.preferred-height;
+                if !slot.grouped: RToolCell {
+                    chosen: root.is-checked(i);
+                    theme-index: root.theme-index; reduced-motion: root.reduced-motion;
+                    vertical: root.vertical; radio-only: root.radio-only; value: root.value;
+                    item: tool; size: root.size; rtl: root.rtl;
+                    show-focus: root.keyboard && root.focused && root.cursor == i;
+                    armed: root.held && !root.displaced && root.cursor == i;
+                    pressed => { root.point(i); }
+                    invoke => { root.fire(i); }
+                }
+                if slot.grouped && !root.member(i - 1,tool.name): run := RRadioRun {
+                    items: root.items; start: i; revision: root.revision;
+                    width: choices.preferred-width; height: choices.preferred-height;
+                    choices := HorizontalLayout {
+                        for j in run.count: holder := Rectangle {
+                            width: choice.width; min-height: choice.height;
+                            choice := RToolCell {
+                                chosen: root.is-checked(i + j);
+                                x: root.rtl ? choices.width - 2*holder.x - self.width : 0px;
+                                theme-index: root.theme-index; reduced-motion: root.reduced-motion;
+                                vertical: root.vertical; item: root.items[i + j]; size: root.size; rtl: root.rtl;
+                                show-focus: root.keyboard && root.focused && root.cursor == i + j;
+                                armed: root.held && !root.displaced && root.cursor == i + j;
+                                pressed => { root.point(i + j); }
+                                invoke => { root.fire(i + j); }
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+    column := VerticalLayout {
+        alignment: start;
+        for tool[i] in root.vertical ? root.items : []: vslot := Rectangle {
+            height: vstrip.preferred-height; min-width: vstrip.preferred-width;
+            private property <bool> grouped: !root.radio-only && tool.kind == ToolKind.radio;
+            private property <string> key: grouped ? "r" + tool.name : "";
+            changed key => { root.revision += 1; }
+            private property <bool> navigable: root.available(i);
+            changed navigable => {
+                if navigable && root.cursor < 0 { root.move(0,1); }
+            }
+            vstrip := VerticalLayout {
+                width: self.preferred-width; height: self.preferred-height;
+                if !vslot.grouped: RToolCell {
+                    chosen: root.is-checked(i);
+                    theme-index: root.theme-index; reduced-motion: root.reduced-motion;
+                    vertical: root.vertical; radio-only: root.radio-only; value: root.value;
+                    item: tool; size: root.size; rtl: root.rtl;
+                    show-focus: root.keyboard && root.focused && root.cursor == i;
+                    armed: root.held && !root.displaced && root.cursor == i;
+                    pressed => { root.point(i); }
+                    invoke => { root.fire(i); }
+                }
+                if vslot.grouped && !root.member(i - 1,tool.name): vrun := RRadioRun {
+                    items: root.items; start: i; revision: root.revision;
+                    width: vchoices.preferred-width; height: vchoices.preferred-height;
+                    vchoices := VerticalLayout {
+                        for j in vrun.count: vholder := Rectangle {
+                            height: vchoice.height; min-width: vchoice.width;
+                            vchoice := RToolCell {
+                                chosen: root.is-checked(i + j);
+                                theme-index: root.theme-index; reduced-motion: root.reduced-motion;
+                                vertical: root.vertical; item: root.items[i + j]; size: root.size; rtl: root.rtl;
+                                show-focus: root.keyboard && root.focused && root.cursor == i + j;
+                                armed: root.held && !root.displaced && root.cursor == i + j;
+                                pressed => { root.point(i + j); }
+                                invoke => { root.fire(i + j); }
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+
+}
+
+// One mutually exclusive set. Each item supplies a stable nonempty value.
+export component RToolbarRadioGroup inherits RToolbarGroup {
+    accessible-role: radio-group;
+    radio-only: true;
+    accessible-description: self.value;
+}
+
+export component RToolbar inherits Rectangle {
+    in property <int> theme-index: -1;
+    in property <bool> reduced-motion;
+    in-out property <[ToolItem]> items <=> group.items;
+    in property <ButtonSize> size <=> group.size;
+    in property <bool> vertical <=> group.vertical;
+    in property <bool> rtl <=> group.rtl;
+    in property <bool> controlled <=> group.controlled;
+    in property <string> label <=> group.label;
+    out property <int> index <=> group.index;
+    out property <bool> focused <=> group.focused;
+    in property <bool> use-checked-values <=> group.use-checked-values;
+    in property <[ToolCheckedValue]> default-checked-values <=> group.default-checked-values;
+    in-out property <[ToolCheckedValue]> checked-values <=> group.checked-values;
+    out property <bool> values-busy <=> group.values-busy;
+    public function refresh-checked-values() { group.refresh-checked-values(); }
+    pure public function is-checked(i:int) -> bool { return group.is-checked(i); }
+    callback command <=> group.command;
+    callback selection <=> group.selection;
+    callback checked-value-change <=> group.checked-value-change;
+    private property <length> pad: vertical || size == ButtonSize.medium ? 8px : size == ButtonSize.small ? 4px : 20px;
+    private property <length> inset: !vertical && size == ButtonSize.small ? 0px : 4px;
+    preferred-width: 2*pad + max(vertical ? 40px : 0px,group.preferred-width);
+    preferred-height: 2*inset + (vertical ? group.preferred-height : max(group.preferred-height,size == ButtonSize.large ? 40px : 32px));
+    forward-focus: group;
+    group := RToolbarGroup {
+        accessible-id: "rufluent:toolbar";
+        accessible-orientation: root.vertical ? Orientation.vertical : Orientation.horizontal;
+        theme-index: root.theme-index; reduced-motion: root.reduced-motion;
+        x: root.pad; y: root.inset; width: parent.width - 2*root.pad; height: parent.height - 2*root.inset;
+    }
+}

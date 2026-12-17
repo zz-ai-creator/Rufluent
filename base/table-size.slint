@@ -1,0 +1,93 @@
+import { Scoped as S } from "../tokens/scoped.slint";
+import { Tokens as T } from "../tokens/theme.slint";
+
+export struct ColumnSize { initial:length, minimum:length }
+export struct ColumnBox { offset:length, span:length }
+
+// Logical widths exclude the two cell insets. Reserve minimum space for
+// following columns before satisfying each preferred width in reading order.
+export component RTableSizer inherits Rectangle {
+    in property <int> theme-index: -1;
+    in property <[ColumnSize]> options;
+    in property <int> count;
+    in property <bool> fit: true;
+    in property <length> available;
+    out property <[ColumnBox]> boxes;
+    out property <length> total;
+    private property <[length]> ideal;
+    private property <[ColumnBox]> draft;
+    private property <int> cursor;
+    private property <length> minimum-total;
+    private property <length> used;
+    private property <length> insets: 2*S.spacing-horizontal-s(root.theme-index);
+    public pure function minimum(i:int) -> length {
+        return i < options.length && options[i].minimum > 0px ? options[i].minimum : 100px;
+    }
+    function next() {
+        if cursor < count {
+            let m = minimum(cursor);
+            if cursor >= ideal.length {
+                ideal.push(max(m,cursor < options.length && options[cursor].initial > 0px ? options[cursor].initial : 150px));
+            }
+            minimum-total += m + insets;
+        } else if cursor < count*2 {
+            let i = cursor - count;
+            let floor-width = minimum(i) + insets;
+            minimum-total -= floor-width;
+            let room = available - used - minimum-total;
+            let wanted = ideal[i] + insets;
+            let span = !fit ? wanted : max(floor-width,i == count - 1 ? room : min(room,wanted));
+            draft.push({offset:used,span:span});
+            used += span;
+        } else { return; }
+        cursor += 1;
+        if cursor == count*2 { boxes = draft; total = used; }
+    }
+    function eight() { next(); next(); next(); next(); next(); next(); next(); next(); }
+    function batch() { eight(); eight(); eight(); eight(); eight(); eight(); eight(); eight(); }
+    Timer { running: root.cursor < root.count*2; interval: 1ms; triggered => { root.batch(); } }
+    function layout() {
+        cursor = 0; minimum-total = 0px; used = 0px; draft = [];
+        if count == 0 { boxes = []; total = 0px; } else { batch(); }
+    }
+    public function reset() { ideal = []; layout(); }
+    public function resize(i:int,w:length) {
+        if i >= 0 && i < ideal.length { ideal[i] = max(minimum(i),w); layout(); }
+    }
+    init => { reset(); }
+    changed options => { reset(); }
+    changed count => { reset(); }
+    changed available => { layout(); }
+    changed fit => { layout(); }
+}
+
+export component RTableResizeHandle inherits Rectangle {
+    in property <int> theme-index: -1;
+    in property <length> content-width;
+    in property <bool> rtl;
+    in property <bool> keyboard;
+    callback resize(length);
+    callback ended();
+    width: 16px;
+    private property <length> anchor;
+    private property <length> initial;
+    private property <float> reveal: keyboard || hit.has-hover ? 1 : 0;
+    animate reveal { duration: T.animated ? S.duration-normal(root.theme-index) : 0ms; easing: cubic-bezier(0.25,0.1,0.25,1); }
+    Rectangle {
+        x: root.rtl ? 7px : 8px; width: S.stroke-width-thin(root.theme-index);
+        background: S.color-neutral-stroke1(root.theme-index); opacity: root.reveal;
+    }
+    hit := TouchArea {
+        mouse-cursor: ew-resize;
+        pointer-event(e) => {
+            if e.button == PointerEventButton.left && e.kind == PointerEventKind.down {
+                root.initial = root.content-width;
+                root.anchor = self.absolute-position.x + self.mouse-x;
+            }
+            if e.kind == PointerEventKind.up || e.kind == PointerEventKind.cancel { root.ended(); }
+        }
+        moved => {
+            if self.pressed { root.resize(root.initial + self.absolute-position.x + self.mouse-x - root.anchor); }
+        }
+    }
+}

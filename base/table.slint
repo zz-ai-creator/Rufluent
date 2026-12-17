@@ -1,0 +1,662 @@
+import { FluentFonts } from "typography.slint";
+import { RFluentButton, ButtonSize, ButtonAppearance } from "fluent-buttons.slint";
+import { RTableSizer, RTableResizeHandle, ColumnSize, ColumnBox } from "table-size.slint";
+export { ColumnSize, ColumnBox, RTableResizeHandle }
+import { Scoped as S } from "../tokens/scoped.slint";
+
+export enum TableSize { medium, small, extra-small }
+export enum TableAppearance { none, brand, neutral }
+export enum TableSort { none, ascending, descending }
+export struct TableValue { text:string, description:string, media:image, primary:bool }
+export struct TableAction { id:string, label:string, icon:image, disabled:bool }
+export struct TableRecord { selection-label:string, actions:[TableAction], action-column:int, actions-visible:bool, id:string, cells:[TableValue], appearance:TableAppearance, selected:bool, disabled:bool }
+
+export enum TableSelection { none, multiple, single }
+import { RSelectionIndicator } from "selection-indicator.slint";
+export component RTableSelectionCell inherits RSelectionIndicator {}
+
+export component RDataGridSelectionCell inherits RTableSelectionCell {
+    in property <TableSelection> selection: multiple;
+    in property <bool> header;
+    accessible-role: groupbox;
+    accessible-id: root.managed-focus ? "rufluent:gridcell" : "rufluent:cell";
+    accessible-label: root.selection == TableSelection.none ? "" : root.label;
+    indicator-label: root.managed-focus ? "" : root.label;
+    accessible-item-selectable: root.managed-focus && !root.mixed;
+    accessible-item-selected: root.checked;
+    in property <bool> row-selected;
+    in property <bool> all-selected;
+    in property <bool> some-selected;
+    single: selection == TableSelection.single;
+    visible: selection != TableSelection.none && !(header && self.single);
+    enabled: self.visible;
+    checked: header ? !self.single && all-selected : row-selected;
+    mixed: header && !self.single && !all-selected && some-selected;
+    label: header ? "Select all" : "";
+    callback change(bool);
+    toggle => { if self.enabled && self.visible { change(self.single || !self.checked); } }
+}
+
+export component RTableCellLayout inherits Rectangle {
+    in property <string> lang: FluentFonts.language;
+    in property <string> font-context;
+    in property <string> font-family: root.font-context != "" ? root.font-context : S.face-base(root.theme-index,FluentFonts.text-face(root.lang,root.value.text));
+    in property <string> description-font-family: root.font-context != "" ? root.font-context : S.face-base(root.theme-index,FluentFonts.text-face(root.lang,root.value.description));
+    in property <int> theme-index: -1;
+    in property <TableValue> value;
+    in property <bool> rtl;
+    in property <length> font-size: S.font-size-base300(root.theme-index);
+    in property <length> line: S.line-height-base300(root.theme-index);
+    in property <color> foreground: S.color-neutral-foreground1(root.theme-index);
+    private property <length> icon: value.media.width == 0 ? 0px : value.primary ? 24px : font-size == 12px ? 16px : 20px;
+    private property <length> reserved: icon > 0px ? icon + S.spacing-horizontal-s(root.theme-index) : 0px;
+    private property <length> block: line + (value.description == "" ? 0px : S.line-height-base200(root.theme-index));
+    out property <length> natural: max(block,icon);
+    preferred-height: natural;
+    if icon > 0px: Image {
+        x: root.rtl ? parent.width - self.width : 0px;
+        y: round((parent.height - self.height)/2phx)*1phx;
+        width: root.icon; height: root.icon; source: root.value.media; colorize: root.foreground;
+    }
+    main := Text {
+        x: root.rtl ? 0px : root.reserved;
+        width: max(0px,parent.width - root.reserved);
+        height: root.line; y: (parent.height - root.block)/2 - (root.font-size == 12px ? 0px : 1px);
+        text: root.value.text; color: root.foreground;
+        font-family: root.font-family; font-size: root.font-size;
+        font-weight: root.value.primary ? S.font-weight-semibold(root.theme-index) : S.font-weight-regular(root.theme-index);
+        vertical-alignment: center; horizontal-alignment: root.rtl ? right : left;
+        overflow: elide;
+    }
+    if value.description != "": Text {
+        x: main.x; width: main.width; y: main.y + main.height + (root.font-size != 12px ? 1px : 0px); height: S.line-height-base200(root.theme-index);
+        text: root.value.description; color: S.color-neutral-foreground2(root.theme-index);
+        font-family: root.description-font-family; font-size: S.font-size-base200(root.theme-index);
+        vertical-alignment: center; horizontal-alignment: root.rtl ? right : left;
+        overflow: elide;
+    }
+}
+
+export component RTableCell inherits Rectangle {
+    in property <string> lang: FluentFonts.language;
+    in property <string> font-context;
+    in property <int> theme-index: -1;
+    in property <TableValue> value;
+    in property <bool> rtl;
+    in property <bool> flex;
+    in property <TableSize> size;
+    in property <color> foreground: S.color-neutral-foreground1(root.theme-index);
+    accessible-role: groupbox; accessible-id: "rufluent:cell";
+    accessible-label: value.text + (value.description == "" ? "" : " " + value.description);
+    preferred-height: content.natural;
+    content := RTableCellLayout { lang: root.lang; font-context: root.font-context;
+        theme-index: root.theme-index;
+        x: S.spacing-horizontal-s(root.theme-index); y: 0px; height: parent.height;
+        width: max(0px,parent.width - 2*self.x);
+        rtl: root.rtl; value: root.value; foreground: root.foreground;
+        font-size: root.size == TableSize.extra-small ? S.font-size-base200(root.theme-index) : S.font-size-base300(root.theme-index);
+        // Standards-mode HTML and flex cells both inherit the Provider line height.
+        line: S.line-height-base300(root.theme-index);
+    }
+}
+
+export enum GridCellFocus { cell, group, none }
+export component RDataGridCell inherits RTableCell {
+    accessible-id: "rufluent:gridcell";
+    in property <int> column;
+    in property <[TableValue]> cells;
+    in property <[ColumnBox]> boxes;
+    in property <length> available;
+    in property <GridCellFocus> focus-mode;
+    in property <bool> managed-focus;
+    flex: true;
+    value: column >= 0 && column < cells.length ? cells[column] : {text:""};
+    width: column >= 0 && column < boxes.length && boxes.length == cells.length ?
+        boxes[column].span : available / max(1,cells.length);
+    callback enter-group();
+    callback activate();
+    if !managed-focus && focus-mode != GridCellFocus.none: FocusScope {
+        private property <bool> keyboard;
+        focus-gained(reason) => { self.keyboard = reason == FocusReason.tab-navigation; }
+        key-pressed(e) => {
+            if e.text == Key.Return && root.focus-mode == GridCellFocus.group { root.enter-group(); return accept; }
+            if e.text == Key.Return || e.text == Key.Space { root.activate(); return accept; }
+            return reject;
+        }
+        TouchArea { clicked => { parent.keyboard = false; parent.focus(); root.activate(); } }
+        if self.has-focus && self.keyboard: Rectangle {
+            x: -2px; y: -2px; width: parent.width + 4px; height: parent.height + 4px;
+            border-width: S.stroke-width-thick(root.theme-index); border-color: S.color-stroke-focus2(root.theme-index);
+            border-radius: S.border-radius-medium(root.theme-index) + 2px;
+        }
+    }
+}
+
+export component RTableCellActions inherits Rectangle {
+    in property <int> theme-index: -1;
+    in property <bool> grouped;
+    in property <int> target: -1;
+    in property <bool> by-key;
+    callback group-point(int);
+    callback group-step(int);
+    in property <[TableAction]> actions;
+    in property <bool> rtl;
+    in property <bool> pinned;
+    in property <bool> reveal;
+    in property <bool> compact;
+    callback invoke(string);
+    out property <int> focused-index: -1;
+    out property <bool> hovered: hover-index >= 0 || shield.has-hover;
+    out property <bool> pressed: down-index >= 0;
+    private property <int> hover-index: -1;
+    private property <int> down-index: -1;
+    height: compact ? 24px : 32px;
+    width: actions.length*self.height;
+    opacity: pinned || reveal || hovered || keyboard-index >= 0 || pressed ? 1 : 0;
+    out property <bool> keyboard-focus: keyboard-index >= 0;
+    private property <int> keyboard-index: -1;
+    // Disabled buttons must not pass pointer events to the selectable row.
+    sink := FocusScope { enabled: shield.pressed; }
+    shield := TouchArea {
+        pointer-event(e) => { if e.kind == PointerEventKind.down { sink.focus(); } }
+    }
+    for i in root.actions.length: RFluentButton {
+        theme-index: root.theme-index;
+        property <TableAction> item: root.actions[i];
+        grouped: root.grouped; group-target: root.target == i; group-keyboard: root.by-key;
+        group-point => { root.group-point(i); }
+        group-step(dir) => { root.group-step(dir); }
+        x: (root.rtl ? root.actions.length - 1 - i : i)*root.height;
+        y: 0px; width: root.height; height: root.height;
+        size: root.compact ? ButtonSize.small : ButtonSize.medium;
+        appearance: ButtonAppearance.subtle;
+        icon: self.item.icon; aria-label: self.item.label; enabled: !self.item.disabled;
+        activate => { root.invoke(self.item.id); }
+        changed over => {
+            if self.over { root.hover-index = i; }
+            else if root.hover-index == i { root.hover-index = -1; }
+        }
+        changed down => {
+            if self.down { root.down-index = i; }
+            else if root.down-index == i { root.down-index = -1; }
+        }
+        changed focused => {
+            if self.focused { root.focused-index = i; }
+            else if root.focused-index == i { root.focused-index = -1; }
+        }
+        changed keyboard-active => {
+            if self.keyboard-active { root.keyboard-index = i; }
+            else if root.keyboard-index == i { root.keyboard-index = -1; }
+        }
+    }
+}
+
+export component RTableRow inherits Rectangle {
+    accessible-role: groupbox; accessible-id: root.managed-focus ? "rufluent:grid-row" : "rufluent:row";
+    in property <string> lang: FluentFonts.language;
+    in property <string> font-context;
+    accessible-item-selectable: root.managed-focus && root.selection != TableSelection.none;
+    accessible-item-selected: root.record.selected;
+    in property <int> theme-index: -1;
+    in property <bool> managed-focus;
+    in property <TableRecord> record;
+    in property <bool> header;
+    in property <TableAppearance> selection-appearance: TableAppearance.brand;
+    in property <bool> selection-focused;
+    in property <[ColumnBox]> boxes;
+    in property <TableSize> size;
+    in property <bool> rtl;
+    in property <bool> flex;
+    in property <TableSelection> selection;
+    in property <bool> subtle;
+    callback activated(string);
+    callback action(string,string);
+    callback action-focus(string,int);
+    callback selection-focus(string,bool);
+    callback select-row(string,bool);
+    out property <length> lead: selection == TableSelection.none ? 0px : 44px;
+    private property <bool> over: !header && (hit.has-hover || actions.hovered || (lead > 0px && selector.hovered));
+    private property <bool> down: !header && (hit.pressed || actions.pressed || (lead > 0px && selector.pressed));
+    callback point(int);
+    in property <int> action-target: -1;
+    in property <bool> action-keyboard;
+    callback action-point(int);
+    callback action-step(int);
+    // Binary search by logical offset. Four groups cover up to 65536 columns.
+    pure function narrow(bounds:{lo:int,hi:int},pos:length) -> {lo:int,hi:int} {
+        if bounds.lo >= bounds.hi { return bounds; }
+        let mid = floor((bounds.lo + bounds.hi + 1)/2);
+        if boxes[mid].offset <= pos { return {lo:mid,hi:bounds.hi}; }
+        return {lo:bounds.lo,hi:mid - 1};
+    }
+    pure function four(bounds:{lo:int,hi:int},pos:length) -> {lo:int,hi:int} {
+        return narrow(narrow(narrow(narrow(bounds,pos),pos),pos),pos);
+    }
+    pure function column-at(pos:length) -> int {
+        if boxes.length > 0 && boxes.length == record.cells.length {
+            let range = four(four(four(four({lo:0,hi:boxes.length - 1},pos),pos),pos),pos);
+            return range.lo + 1;
+        }
+        return 1 + max(0,min(record.cells.length - 1,floor(pos*record.cells.length/max(1px,cells.width))));
+    }
+    function choose() {
+        if lead > 0px && !record.disabled { select-row(record.id,selection == TableSelection.single || !record.selected); }
+    }
+    private property <length> stroke: size == TableSize.extra-small ? 0px : S.stroke-width-thin(root.theme-index);
+    private property <length> minimum: size == TableSize.medium ? 44px : size == TableSize.small ? 34px : lead > 0px ? 32px : 24px;
+    private property <bool> brand: record.appearance == TableAppearance.brand || (lead > 0px && record.selected && selection-appearance == TableAppearance.brand);
+    private property <bool> neutral: record.appearance == TableAppearance.neutral || (lead > 0px && record.selected && selection-appearance == TableAppearance.neutral);
+    height: max(minimum,cells.preferred-height) + stroke;
+    Rectangle {
+        y: 0px; height: parent.height - (root.flex ? 0px : root.stroke);
+        background: root.brand ? S.color-brand-background2(root.theme-index) : root.neutral ? S.color-subtle-background-selected(root.theme-index) :
+            root.down ? S.color-subtle-background-pressed(root.theme-index) : root.over ? S.color-subtle-background-hover(root.theme-index) : transparent;
+    }
+    sink := FocusScope { enabled: hit.pressed && root.record.actions.length > 0; }
+    hit := TouchArea {
+        pointer-event(e) => {
+            if e.kind == PointerEventKind.down && root.record.actions.length > 0 { sink.focus(); }
+        }
+        clicked => { let pos = root.rtl ? root.width - self.mouse-x : self.mouse-x;
+            root.point(root.column-at(pos - root.lead));
+            root.choose(); root.activated(root.record.id); }
+    }
+    selector := RDataGridSelectionCell {
+        accessible-item-index: 0;
+        theme-index: root.theme-index;
+        managed-focus: root.managed-focus;
+        visible: root.lead > 0px; enabled: root.lead > 0px && !root.record.disabled;
+        x: root.rtl ? parent.width - self.width : 0px; y: 0px; height: parent.height - root.stroke;
+        label: root.record.selection-label != "" ? root.record.selection-label : root.record.id; row-selected: root.record.selected; selection: root.selection;
+        subtle: root.subtle && !root.record.disabled; row-hover: root.selection-focused || hit.has-hover || actions.hovered || actions.keyboard-focus;
+        changed focused => { root.selection-focus(root.record.id,self.focused); }
+        change(v) => { root.point(0); root.select-row(root.record.id,v); }
+    }
+    cells := HorizontalLayout {
+        x: root.rtl ? 0px : root.lead; y: 0px; width: max(0px,parent.width - root.lead); height: parent.height - root.stroke;
+        // Keep the accessibility tree in source order. Mirror only the physical cells.
+        for data[i] in root.record.cells: Rectangle {
+            width: root.boxes.length == root.record.cells.length ? root.boxes[i].span :
+                parent.width / max(1,root.record.cells.length);
+            preferred-height: cell.preferred-height;
+            cell := RDataGridCell {
+                accessible-item-index: i + 1;
+                accessible-id: root.managed-focus ? "rufluent:gridcell" : "rufluent:cell";
+                lang: root.lang; font-context: root.font-context;
+                x: root.rtl ? cells.width - 2*parent.x - parent.width : 0px;
+                width: parent.width; height: parent.height;
+                theme-index: root.theme-index;
+                managed-focus: true;
+                cells: root.record.cells; boxes: root.boxes; available: cells.width;
+                column: i;
+                size: root.size; rtl: root.rtl; flex: root.flex;
+                foreground: root.down && !root.brand ? S.color-neutral-foreground1-pressed(root.theme-index) :
+                    root.over || root.neutral ? S.color-neutral-foreground1-hover(root.theme-index) : S.color-neutral-foreground1(root.theme-index);
+            }
+        }
+    }
+    Rectangle {
+        y: parent.height - self.height; height: root.stroke;
+        background: root.brand ? S.color-transparent-stroke-interactive(root.theme-index) : root.neutral ? S.color-neutral-stroke-on-brand(root.theme-index) : S.color-neutral-stroke2(root.theme-index);
+    }
+    actions := RTableCellActions {
+        theme-index: root.theme-index;
+        grouped: root.managed-focus; target: root.action-target; by-key: root.action-keyboard;
+        group-point(i) => { root.action-point(i); }
+        group-step(dir) => { root.action-step(dir); }
+        property <int> action-index: root.record.action-column;
+        property <bool> sized: root.boxes.length == root.record.cells.length && root.boxes.length > 0;
+        property <length> end: self.sized && self.action-index >= 0 && self.action-index < root.boxes.length ?
+            root.boxes[self.action-index].offset + root.boxes[self.action-index].span :
+            (self.action-index+1)*cells.width/max(1,root.record.cells.length);
+        visible: root.record.actions.length > 0 && self.action-index >= 0 && self.action-index < root.record.cells.length;
+        // Align the entire action strip to physical pixels, including its inherited row origin.
+        property <length> start-x: root.rtl ? root.width - root.lead - self.end : root.lead + self.end - self.width;
+        x: round((root.absolute-position.x + self.start-x)/1phx)*1phx - root.absolute-position.x;
+        y: round((root.absolute-position.y + (cells.height - self.height)/2)/1phx)*1phx - root.absolute-position.y;
+        rtl: root.rtl; compact: root.size != TableSize.medium;
+        actions: root.record.actions; pinned: root.record.actions-visible;
+        reveal: hit.has-hover || hit.pressed || selector.hovered || selector.keyboard-focus;
+        invoke(key) => { root.action(root.record.id,key); }
+        changed focused-index => { root.action-focus(root.record.id,self.focused-index); }
+    }
+
+}
+
+export component RTableHeaderCell inherits Rectangle {
+    in property <string> lang: FluentFonts.language;
+    in property <string> font-context;
+    in property <string> font-family: root.font-context != "" ? root.font-context : S.face-base(root.theme-index,FluentFonts.text-face(root.lang,root.label));
+    in property <int> theme-index: -1;
+    in property <bool> managed-focus;
+    in property <string> label;
+    in property <bool> sortable;
+    in property <bool> rtl;
+    in property <bool> flex;
+    in property <TableSize> size;
+    in property <TableSort> direction;
+    callback activated();
+    callback pointed();
+    in property <bool> resizable;
+    in property <bool> resizing;
+    callback mode(bool);
+    callback adjust(length);
+    out property <bool> focused: keys.has-focus;
+    out property <bool> keyboard-focus: focused && keyboard;
+    private property <bool> keyboard;
+    private property <bool> armed;
+    private property <bool> down: sortable && (armed || hit.pressed);
+    private property <bool> hover: sortable && hit.has-hover;
+    private property <color> ink: down ? S.color-neutral-foreground1-pressed(root.theme-index) : hover ? S.color-neutral-foreground1-hover(root.theme-index) : S.color-neutral-foreground1(root.theme-index);
+    background: down ? S.color-subtle-background-pressed(root.theme-index) : hover ? S.color-subtle-background-hover(root.theme-index) : transparent;
+    accessible-role: groupbox;
+    accessible-id: direction == TableSort.ascending ? "rufluent:column-ascending" :
+        direction == TableSort.descending ? "rufluent:column-descending" : "rufluent:column";
+    accessible-label: label;
+    accessible-delegate-focus: focused && sortable ? 0 : -1;
+    if root.sortable: Rectangle {
+        accessible-role: button; accessible-label: root.label;
+        accessible-action-default => { if root.sortable { root.activated(); } }
+    }
+    caption := Text {
+        accessible-role: none;
+        x: S.spacing-horizontal-s(root.theme-index) + (root.rtl && root.direction != TableSort.none ? 16px : 0px); y: 0px; height: parent.height;
+        width: max(0px,parent.width - 2*S.spacing-horizontal-s(root.theme-index) - (root.direction == TableSort.none ? 0px : 16px));
+        text: root.label; color: root.ink; font-family: root.font-family;
+        font-size: root.size == TableSize.extra-small ? S.font-size-base200(root.theme-index) : S.font-size-base300(root.theme-index);
+        vertical-alignment: center; horizontal-alignment: root.rtl ? right : left; overflow: elide;
+    }
+    if direction != TableSort.none: Image {
+        accessible-role: none;
+        property <length> start: S.spacing-horizontal-s(root.theme-index) + min(caption.preferred-width,caption.width) + S.spacing-horizontal-x-s(root.theme-index);
+        x: root.rtl ? parent.width - self.start - self.width : self.start;
+        y: (parent.height - self.height)/2 + 1px; width: 12px; height: 12px;
+        source: root.direction == TableSort.ascending ? @image-url("../icons/fluent/ArrowUpRegular.svg") : @image-url("../icons/fluent/ArrowDownRegular.svg");
+        colorize: root.ink;
+    }
+    if keys.has-focus && keyboard: Rectangle {
+        x: -2px; y: -2px; width: parent.width + 4px; height: parent.height + 4px + (!root.flex && root.size != TableSize.extra-small ? S.stroke-width-thin(root.theme-index) : 0px);
+        border-color: S.color-stroke-focus2(root.theme-index); border-width: S.stroke-width-thick(root.theme-index);
+        border-radius: S.border-radius-medium(root.theme-index) + 2px;
+    }
+    keys := FocusScope {
+        enabled: !root.managed-focus && (root.sortable || root.resizable);
+        focus-gained(reason) => { if reason != FocusReason.window-activation { root.keyboard = reason == FocusReason.tab-navigation; } }
+        focus-lost => { root.armed = false; if root.resizing { root.mode(false); } }
+        key-pressed(e) => {
+            if e.text == Key.F2 && root.resizable { root.keyboard = true; root.mode(!root.resizing); return accept; }
+            if root.resizing {
+                if e.text == Key.RightArrow || e.text == Key.LeftArrow {
+                    root.adjust((e.text == Key.RightArrow ? 1 : -1)*(e.modifiers.shift ? 5px : 20px));
+                    return accept;
+                }
+                if e.text == Key.Return || e.text == Key.Escape || e.text == Key.Space { root.mode(false); return accept; }
+            }
+            if !root.sortable { return reject; }
+            if e.text == Key.Return { root.activated(); return accept; }
+            if e.text == Key.Space { root.armed = true; return accept; }
+            return reject;
+        }
+        key-released(e) => {
+            if e.text == Key.Space && root.armed { root.armed = false; root.activated(); return accept; }
+            return reject;
+        }
+    }
+    hit := TouchArea {
+        enabled: root.sortable || root.managed-focus; mouse-cursor: root.sortable ? MouseCursor.pointer : MouseCursor.default;
+        clicked => { root.keyboard = false; if !root.managed-focus { keys.focus(); } else { root.pointed(); } if root.sortable { root.activated(); } }
+    }
+}
+
+export component RDataGridHeaderCell inherits RTableHeaderCell {
+    in property <int> column;
+    in property <bool> grid-sortable;
+    in property <bool> comparable: true;
+    in property <int> sorted-column: -1;
+    in property <TableSort> sort-direction;
+    flex: true;
+    sortable: grid-sortable && comparable;
+    direction: self.sortable && sorted-column == column ? sort-direction : TableSort.none;
+    callback sort(int,TableSort);
+    activated => {
+        if self.sortable { sort(column,self.direction == TableSort.ascending ? TableSort.descending : TableSort.ascending); }
+    }
+}
+
+export component RTableHeaderContextProvider inherits Rectangle {
+    in property <int> theme-index: -1;
+    in property <bool> managed-focus;
+    in property <[string]> columns;
+    in property <[ColumnBox]> boxes;
+    in property <bool> fit;
+    in-out property <int> resizing: -1;
+    in-out property <int> outlined: -1;
+    callback resize(int,length);
+    callback ended(int);
+    in property <bool> rtl;
+    in property <bool> flex;
+    in property <bool> sortable;
+    in property <int> sorted-column: -1;
+    in property <TableSort> direction;
+    in property <TableSize> size;
+    in property <TableSelection> selection;
+    in property <bool> all-selected;
+    in property <bool> subtle-selection;
+    in property <bool> selection-focused;
+    in property <bool> mixed;
+    in property <string> select-label: "Select all";
+    callback select-all(bool);
+    out property <length> lead: selection == TableSelection.none ? 0px : 44px;
+    callback sort(int,TableSort);
+    callback header-focus(int,bool);
+    callback header-point(int);
+    callback blank-header-clicked();
+    in property <[bool]> sortable-columns;
+    height: 32px + (size == TableSize.extra-small ? 0px : S.stroke-width-thin(root.theme-index));
+    Rectangle { y: 32px; height: parent.height - 32px; background: S.color-neutral-stroke2(root.theme-index); }
+    @children
+}
+
+export component RTableHeader inherits RTableHeaderContextProvider {
+    accessible-item-index: 0;
+    accessible-role: groupbox; accessible-id: root.managed-focus ? "rufluent:grid-row" : "rufluent:row";
+    in property <string> lang: FluentFonts.language;
+    in property <string> font-context;
+
+    if self.selection == TableSelection.single: Rectangle {
+        accessible-item-index: 0;
+        x: root.rtl ? parent.width - self.width : 0px; width: root.lead; height: 32px;
+        accessible-role: groupbox;
+        accessible-id: root.managed-focus ? "rufluent:gridcell" : "rufluent:cell";
+        accessible-label: root.managed-focus ? root.select-label : "";
+        accessible-item-selectable: root.managed-focus;
+        accessible-item-selected: false;
+        TouchArea { enabled:root.managed-focus; clicked => { root.blank-header-clicked(); } }
+    }
+    if self.selection == TableSelection.multiple: RDataGridSelectionCell {
+        accessible-item-index: 0;
+        theme-index: root.theme-index;
+        managed-focus: root.managed-focus;
+        x: root.rtl ? parent.width - self.width : 0px; y: 0px; height: 32px;
+        subtle: root.subtle-selection; row-hover: root.selection-focused;
+        header: true; all-selected: root.all-selected; some-selected: root.mixed; label: root.select-label;
+        change(v) => { root.select-all(v); }
+        changed focused => { root.header-focus(-1,self.focused); }
+    }
+    for name[i] in root.columns: RDataGridHeaderCell { lang: root.lang; font-context: root.font-context;
+        accessible-item-index: i + 1;
+        theme-index: root.theme-index;
+        managed-focus: root.managed-focus;
+        property <bool> sized: root.boxes.length == root.columns.length;
+        property <length> offset: self.sized ? root.boxes[i].offset : i*self.width;
+        label: name; width: self.sized ? root.boxes[i].span : max(0px,root.width - root.lead) / max(1,root.columns.length); height: 32px;
+        x: root.rtl ? root.width - root.lead - self.offset - self.width : root.lead + self.offset;
+        resizable: self.sized && (!root.fit || i < root.columns.length - 1);
+        resizing: root.resizing == i;
+        mode(active) => { root.resizing = active ? i : -1; if !active { root.ended(i); } }
+        adjust(delta) => { root.resize(i,self.width - 2*S.spacing-horizontal-s(root.theme-index) + delta); } y: 0px;
+        changed focused => { root.header-focus(i,self.focused); }
+        changed keyboard-focus => {
+            if self.keyboard-focus { root.outlined = i; }
+            else if root.outlined == i { root.outlined = -1; }
+        }
+        column: i; grid-sortable: root.sortable || (!root.managed-focus && i < root.sortable-columns.length);
+        comparable: i >= root.sortable-columns.length || root.sortable-columns[i]; rtl: root.rtl; size: root.size; flex: root.flex;
+        sorted-column: root.sorted-column; sort-direction: root.direction;
+        pointed => { root.header-point(i); }
+        sort(index,d) => { root.sort(index,d); }
+    }
+    for box[i] in root.boxes: Rectangle {
+        if !root.fit || i < root.columns.length - 1: RTableResizeHandle {
+            theme-index: root.theme-index;
+            x: (root.rtl ? root.width - root.lead - box.offset - box.span : root.lead + box.offset + box.span) - self.width/2;
+            y: 0px; height: 32px; rtl: root.rtl;
+            keyboard: root.resizing == i;
+            content-width: box.span - 2*S.spacing-horizontal-s(root.theme-index);
+            resize(w) => { root.resize(i,w); }
+            ended => { root.ended(i); }
+        }
+    }
+}
+
+export component RTableBody inherits VerticalLayout {
+    in property <string> lang: FluentFonts.language;
+    in property <string> font-context;
+    in property <int> theme-index: -1;
+    in property <[TableRecord]> rows;
+    in property <[ColumnBox]> boxes;
+    in property <bool> rtl;
+    in property <bool> flex;
+    in property <TableSize> size;
+    in property <TableSelection> selection;
+    in property <bool> subtle;
+    callback select-row(string,bool);
+    callback activated(string);
+    callback action(string,string);
+    callback action-focus(string,int);
+    callback selection-focus(string,bool);
+    height: self.preferred-height;
+    for row-index in root.rows.length: RTableRow { lang: root.lang; font-context: root.font-context;
+        theme-index: root.theme-index;
+        boxes: root.boxes; record: root.rows[row-index]; size: root.size; rtl: root.rtl; flex: root.flex;
+        selection: root.selection; subtle: root.subtle;
+        select-row(id,value) => { root.select-row(id,value); }
+        activated(id) => { root.activated(id); }
+        action(id,key) => { root.action(id,key); }
+        action-focus(id,k) => { root.action-focus(id,k); }
+        selection-focus(id,on) => { root.selection-focus(id,on); }
+    }
+}
+
+export component RTableContextProvider inherits Rectangle {
+    in property <int> theme-index: -1;
+    in property <[string]> columns;
+    in property <[TableRecord]> rows;
+    in property <TableSize> size;
+    in property <bool> flex;
+    in property <bool> rtl;
+    in property <bool> sortable;
+    in-out property <int> sorted-column: -1;
+    in-out property <TableSort> direction;
+    callback sort(int,TableSort);
+    callback header-focus(int,bool);
+    in property <[bool]> sortable-columns;
+    in property <TableSelection> selection;
+    in property <bool> subtle;
+    callback select-row(string,bool);
+    callback activated(string);
+    callback action(string,string);
+    callback action-focus(string,int);
+    callback selection-focus(string,bool);
+    in property <int> selected-count;
+    in property <int> selectable-count: rows.length;
+    in property <string> select-label: "Select all";
+    callback select-all(bool);
+    in property <bool> resizable;
+    in property <bool> auto-fit: true;
+    in property <[ColumnSize]> column-sizes;
+    out property <[ColumnBox]> boxes: sizing.boxes;
+    in property <int> outlined: -1;
+    in property <length> header-height: 32px + (size == TableSize.extra-small ? 0px : S.stroke-width-thin(root.theme-index));
+    out property <length> content-width: resizable ? sizing.total + lead : self.width;
+    out property <length> lead: selection == TableSelection.none ? 0px : 44px;
+    callback column-resized(int,length);
+    callback resize-ended(int);
+    public function reset-widths() { sizing.reset(); }
+    public function set-column-width(i:int,w:length) {
+        if i >= 0 && i < boxes.length {
+            let value = max(sizing.minimum(i),w);
+            sizing.resize(i,value);
+            column-resized(i,value);
+        }
+    }
+    sizing := RTableSizer {
+        theme-index: root.theme-index;
+        visible: false; count: root.resizable ? root.columns.length : 0;
+        fit: root.auto-fit; options: root.column-sizes; available: root.width - root.lead;
+    }
+    in property <bool> controlled-sort;
+    public function request-sort(i:int,d:TableSort) {
+        if i < 0 || i >= columns.length { return; }
+        if i < sortable-columns.length ? !sortable-columns[i] : !sortable { return; }
+        if !controlled-sort { sorted-column = i; direction = d; }
+        sort(i,d);
+    }
+    @children
+    // Keep the header first in Tab order. Paint only the outline portion
+    // that overlaps the first body row above its selection background.
+    if root.outlined >= 0 && root.outlined < root.columns.length: Rectangle {
+        x: (root.rtl ? root.width - root.content-width : 0px) - 2px; width: root.content-width + 4px;
+        y: root.header-height; height: 2px; clip: true;
+        Rectangle {
+            property <bool> sized: root.boxes.length == root.columns.length;
+            property <length> span: self.sized ? root.boxes[root.outlined].span :
+                (root.content-width - root.lead)/max(1,root.columns.length);
+            property <length> offset: root.lead + (self.sized ? root.boxes[root.outlined].offset : root.outlined*self.span);
+            x: root.rtl ? root.content-width - self.offset - self.span : self.offset;
+            y: -root.header-height - 2px; width: self.span + 4px;
+            height: 36px + (!root.flex && root.size != TableSize.extra-small ? S.stroke-width-thin(root.theme-index) : 0px);
+            border-color: S.color-stroke-focus2(root.theme-index); border-width: S.stroke-width-thick(root.theme-index);
+            border-radius: S.border-radius-medium(root.theme-index) + 2px;
+        }
+    }
+}
+
+export component RTable inherits RTableContextProvider {
+    accessible-role: groupbox; accessible-id: "rufluent:table";
+    in property <string> aria-label;
+    accessible-label: root.aria-label;
+    in property <string> lang: FluentFonts.language;
+    in property <string> font-context;
+    out property <int> resizing: header.resizing;
+    outlined: header.outlined;
+    header-height: header.height;
+    height: header.height + body.height;
+    header := RTableHeader { lang: root.lang; font-context: root.font-context;
+        theme-index: root.theme-index;
+        x: body.x; y: 0px; width: root.content-width;
+        boxes: root.boxes; fit: root.auto-fit;
+        resize(i,w) => { root.set-column-width(i,w); }
+        ended(i) => { root.resize-ended(i); }
+        columns: root.columns; rtl: root.rtl; flex: root.flex; size: root.size;
+        selection: root.selection; select-label: root.select-label;
+        header-focus(i,on) => { root.header-focus(i,on); }
+        sortable-columns: root.sortable-columns;
+        all-selected: root.selectable-count > 0 && root.selected-count == root.selectable-count;
+        mixed: root.selected-count > 0 && root.selected-count < root.selectable-count;
+        select-all(value) => { root.select-all(value); }
+        sortable: root.sortable; sorted-column: root.sorted-column; direction: root.direction;
+        sort(i,d) => { root.request-sort(i,d); }
+    }
+    body := RTableBody { lang: root.lang; font-context: root.font-context;
+        theme-index: root.theme-index;
+        x: root.rtl ? root.width - root.content-width : 0px; y: header.height; width: root.content-width; boxes: root.boxes;
+        rows: root.rows; rtl: root.rtl; flex: root.flex; size: root.size;
+        selection: root.selection; subtle: root.subtle;
+        select-row(id,value) => { root.select-row(id,value); }
+        activated(id) => { root.activated(id); }
+        action(id,key) => { root.action(id,key); }
+        action-focus(id,k) => { root.action-focus(id,k); }
+        selection-focus(id,on) => { root.selection-focus(id,on); }
+    }
+}

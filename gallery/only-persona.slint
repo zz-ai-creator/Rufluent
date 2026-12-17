@@ -1,0 +1,32 @@
+import { Fluent as F } from "../tokens/fluent.slint";
+import { AvatarActive, AvatarEffect } from "../base/avatar.slint";
+import { RPersona, PersonaSize, PersonaPosition } from "../base/persona.slint";
+import { Scoped as S } from "../tokens/scoped.slint";
+export component People inherits Window {
+    width: 1248px; height: 960px; background: S.color-neutral-background1(root.scheme);
+    in property <int> scheme: -1;
+    in property <bool> dark;
+    in property <bool> rtl;
+    in property <bool> compact;
+    in property <bool> reduced-motion;
+    in property <AvatarActive> avatar-active;
+    in property <AvatarEffect> avatar-active-appearance;
+    in property <int> lines: 4;
+    init => { F.scheme = dark ? 1 : 0; }
+    changed dark => { F.scheme = dark ? 1 : 0; }
+    for s[i] in [PersonaSize.extra-small,PersonaSize.small,PersonaSize.medium,PersonaSize.large,PersonaSize.extra-large,PersonaSize.huge]: Rectangle {
+        x: i*208px; y: 0px; width: 208px; height: 960px;
+        for j in 6: RPersona {
+            x: 8px; y: 4px + j*160px; width: 192px; height: self.preferred-height;
+            reduced-motion: root.reduced-motion;
+            avatar-active: root.avatar-active; avatar-active-appearance: root.avatar-active-appearance;
+            theme-index: root.scheme; size: s; center: j >= 3; rtl: root.rtl;
+            text-position: mod(j,3) == 0 ? after : mod(j,3) == 1 ? before : below;
+            name: "Ada Lovelace"; initials: root.rtl ? "LA" : "AL";
+            secondary-text: root.lines > 1 ? "Design lead" : "";
+            tertiary-text: root.lines > 2 ? "Studio" : "";
+            quaternary-text: root.lines > 3 ? "London" : "";
+            presence: true; presence-only: root.compact;
+        }
+    }
+}

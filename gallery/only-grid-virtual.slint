@@ -1,0 +1,69 @@
+import { RTableRowIdContextProvider } from "../base/data-grid.slint";
+import { RVirtualDataGrid } from "../base/virtual-grid.slint";
+import { TableRecord, TableSize, TableSelection } from "../base/table.slint";
+import { Scoped as S } from "../tokens/scoped.slint";
+export component GridWindow inherits Window {
+    width: 624px; height: 440px;
+    in property <int> scheme;
+    in property <bool> rtl;
+    in property <bool> details;
+    in property <TableSize> size;
+    in property <[TableRecord]> records: [
+        {id:"file-1",selected:root.last == "file-1",cells:[{text:"File 1",description:root.details ? "Shared" : ""},{text:"Tom"},{text:"Ready"}]},
+        {id:"file-2",selected:root.last == "file-2",cells:[{text:"File 2"},{text:"Ana"},{text:"Ready"}]},
+        {id:"file-3",selected:root.last == "file-3",cells:[{text:"File 3"},{text:"Mia"},{text:"Ready"}]},
+        {id:"file-4",selected:root.last == "file-4",cells:[{text:"File 4",description:root.details ? "Shared" : ""},{text:"Tom"},{text:"Ready"}]},
+        {id:"file-5",selected:root.last == "file-5",cells:[{text:"File 5"},{text:"Ana"},{text:"Ready"}]},
+        {id:"file-6",selected:root.last == "file-6",cells:[{text:"File 6"},{text:"Mia"},{text:"Ready"}]},
+        {id:"file-7",selected:root.last == "file-7",cells:[{text:"File 7",description:root.details ? "Shared" : ""},{text:"Tom"},{text:"Ready"}]},
+        {id:"file-8",selected:root.last == "file-8",cells:[{text:"File 8"},{text:"Ana"},{text:"Ready"}]},
+        {id:"file-9",selected:root.last == "file-9",cells:[{text:"File 9"},{text:"Mia"},{text:"Ready"}]},
+        {id:"file-10",selected:root.last == "file-10",cells:[{text:"File 10",description:root.details ? "Shared" : ""},{text:"Tom"},{text:"Ready"}]},
+        {id:"file-11",selected:root.last == "file-11",cells:[{text:"File 11"},{text:"Ana"},{text:"Ready"}]},
+        {id:"file-12",selected:root.last == "file-12",cells:[{text:"File 12"},{text:"Mia"},{text:"Ready"}]},
+        {id:"file-13",selected:root.last == "file-13",cells:[{text:"File 13",description:root.details ? "Shared" : ""},{text:"Tom"},{text:"Ready"}]},
+        {id:"file-14",selected:root.last == "file-14",cells:[{text:"File 14"},{text:"Ana"},{text:"Ready"}]},
+        {id:"file-15",selected:root.last == "file-15",cells:[{text:"File 15"},{text:"Mia"},{text:"Ready"}]},
+        {id:"file-16",selected:root.last == "file-16",cells:[{text:"File 16",description:root.details ? "Shared" : ""},{text:"Tom"},{text:"Ready"}]},
+        {id:"file-17",selected:root.last == "file-17",cells:[{text:"File 17"},{text:"Ana"},{text:"Ready"}]},
+        {id:"file-18",selected:root.last == "file-18",cells:[{text:"File 18"},{text:"Mia"},{text:"Ready"}]},
+        {id:"file-19",selected:root.last == "file-19",cells:[{text:"File 19",description:root.details ? "Shared" : ""},{text:"Tom"},{text:"Ready"}]},
+        {id:"file-20",selected:root.last == "file-20",cells:[{text:"File 20"},{text:"Ana"},{text:"Ready"}]},
+        {id:"file-21",selected:root.last == "file-21",cells:[{text:"File 21"},{text:"Mia"},{text:"Ready"}]},
+        {id:"file-22",selected:root.last == "file-22",cells:[{text:"File 22",description:root.details ? "Shared" : ""},{text:"Tom"},{text:"Ready"}]},
+        {id:"file-23",selected:root.last == "file-23",cells:[{text:"File 23"},{text:"Ana"},{text:"Ready"}]},
+        {id:"file-24",selected:root.last == "file-24",cells:[{text:"File 24"},{text:"Mia"},{text:"Ready"}]}
+    ];
+    background: S.color-neutral-background1(root.scheme);
+    title: "Table/Virtual/" + first + "/" + count + "/" + cursor + "/" + last;
+    out property <int> first: grid.first-visible;
+    out property <int> count: grid.rendered-count;
+    out property <int> cursor: grid.focused-row;
+    out property <length> pitch: grid.pitch;
+    out property <length> scroll: grid.scroll-top;
+    in property <[int]> selection-indices;
+    callback change-row(string,bool);
+    callback change-all(bool);
+    in property <TableSelection> selection-mode: single;
+    out property <string> last;
+    in property <int> start-index;
+    changed start-index => { grid.scroll-to(start-index); }
+    public function jump(i:int) { grid.scroll-to(i); }
+    selected := RTableRowIdContextProvider { rows: root.records; row-id: root.last; }
+    grid := RVirtualDataGrid {
+        selected-indices: root.selection-mode == TableSelection.multiple ? root.selection-indices :
+            selected.present ? [selected.index] : [];
+        selected-count: self.selected-indices.length;
+        select-all(v) => { root.change-all(v); }
+        aria-label: "Files";
+        x: 20px; y: 20px; width: 584px; height: 400px;
+        theme-index: root.scheme; rtl: root.rtl; size: root.size;
+        columns: ["File","Owner","Status"]; rows: root.records;
+        description-prefix: root.details ? [0, 1, 1, 1, 2, 2, 2, 3, 3, 3, 4, 4, 4, 5, 5, 5, 6, 6, 6, 7, 7, 7, 8, 8, 8] : [];
+        selection: root.selection-mode;
+        select-row(id,v) => {
+            if root.selection-mode == TableSelection.multiple { root.change-row(id,v); }
+            else { root.last = v ? id : root.last == id ? "" : root.last; }
+        }
+    }
+}

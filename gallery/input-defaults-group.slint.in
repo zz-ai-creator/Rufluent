@@ -1,0 +1,10 @@
+import { RInput } from "../base/field.slint";
+import { RTextArea } from "../base/inputs.slint";
+import { RSelect } from "../base/select.slint";
+import { RSpinButton } from "../base/spin.slint";
+export component InputDefaultsGroup inherits Rectangle {
+        RInput { x: 10px; y: 12px; width: 200px; height: 32px; value: "Alpha"; }
+        RTextArea { x: 10px; y: 56px; width: 200px; height: 68px; value: "Notes"; }
+        RSelect { x: 10px; y: 136px; width: 200px; height: 32px; options: [{value:"a",label:"Local"}]; }
+        RSpinButton { x: 10px; y: 180px; width: 200px; height: 32px; value: 42; }
+}

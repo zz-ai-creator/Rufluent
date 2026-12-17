@@ -1,0 +1,17 @@
+import { RSpinner } from "../base/spinner.slint";
+export component SpinnerDelay inherits Window {
+    width: 240px; height: 96px;
+    private property <int> step;
+    title: "Delay/" + step + "/" + (spinner.shown ? "shown" : "hidden");
+    forward-focus: keys;
+    keys := FocusScope {
+        key-pressed(e) => {
+            if e.text == " " { root.step += 1; return accept; }
+            return reject;
+        }
+    }
+    spinner := RSpinner {
+        label: root.step == 3 ? "Ready" : "Loading";
+        delay: [0ms,30000ms,200ms,30000ms,0ms][root.step];
+    }
+}

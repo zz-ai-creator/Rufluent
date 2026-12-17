@@ -1,0 +1,22 @@
+import { FluentFonts } from "../base/typography.slint";
+import { RTabList } from "../base/tabs.slint";
+import { RLink } from "../base/link.slint";
+import { RBadge } from "../base/badge.slint";
+import { RDivider } from "../base/divider.slint";
+import { RSpinner } from "../base/spinner.slint";
+import { RBreadcrumb } from "../base/breadcrumb.slint";
+import { RMessageBar } from "../base/message-bar.slint";
+import { RDialogBody } from "../base/dialog-v9.slint";
+
+export component LocaleNavigation inherits Window {
+    width: 500px; height: 378px; background: white;
+    init => { FluentFonts.app-lang = "zh-CN"; }
+    RBreadcrumb { x:20px; y:12px; items:[{label:"工作区"},{label:"项目 Alpha",current:true}]; }
+    RTabList { x:20px; y:56px; items:[{value:"1",label:"概览"},{value:"2",label:"活动记录"}]; selected-value:"1"; }
+    RBadge { x:352px; y:68px; text:"已同步"; }
+    RLink { x:416px; y:68px; width:64px; height:20px; text:"查看详情"; }
+    RMessageBar { x:20px; y:112px; width:460px; heading:"提示"; message:"项目有新版本。"; action:"更新"; }
+    RSpinner { x:20px; y:174px; width:460px; height:32px; label:"正在同步文件"; running:false; }
+    RDivider { x:20px; y:226px; height:20px; width:460px; text:"同步设置"; }
+    RDialogBody { x:20px; y:262px; max-body:112px; width:460px; heading:"启用自动同步？"; message:"保存时同步到工作区。"; primary:"启用"; secondary:"取消"; }
+}

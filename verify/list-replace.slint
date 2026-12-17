@@ -1,0 +1,20 @@
+import { RList, ListRecord, ListSelection } from "../base/list.slint";
+export component ReplaceList inherits Window {
+    width: 300px; height: 220px;
+    in property <ListSelection> mode;
+    in property <[ListRecord]> records;
+    in property <[int]> positions;
+    public function apply() { clicked = ""; list.replace-items(records,positions); }
+    out property <string> cursor: list.focused-index < 0 ? "-" : list.items[list.focused-index].value;
+    out property <bool> ring: list.action-keyboard-active;
+    out property <int> button: list.focused-action;
+    public pure function selected(i:int) -> bool { return list.selected(i); }
+    out property <string> clicked;
+    list := RList {
+        action(i,value) => { root.clicked = "a" + value; }
+        action-click(value,id) => { root.clicked = "b" + value + id; }
+        selection: root.mode; navigation: composite;
+        x: 24px; y: 16px; width: 252px;
+    }
+    public function initialize() { list.items = records; list.selected-index = 2; }
+}

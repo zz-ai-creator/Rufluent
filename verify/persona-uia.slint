@@ -1,0 +1,35 @@
+import { RBody1 } from "../base/typography.slint";
+import { RPersona, PersonaPosition } from "../base/persona.slint";
+import { PresenceStatus } from "../base/badge.slint";
+export component ImageAccessibility inherits Window {
+    width: 720px; height: 300px;
+    private property <int> phase;
+    forward-focus: keys;
+    keys := FocusScope {
+        key-pressed(e) => {
+            if e.text == " " {
+                root.phase = mod(root.phase + 1, 6);
+                return accept;
+            }
+            return reject;
+        }
+    }
+    RBody1 { x: 0px; y: 274px; text: "Step " + root.phase; }
+    for person[i] in ["Ada Lovelace","Lin","Kai","Kim","Emi","Sam"]: RPersona {
+        x: mod(i,3)*240px; y: floor(i/3)*150px; width: 224px; height: self.preferred-height;
+        name: person;
+        initials: ["AL","L","K","K","E","S"][i];
+        rtl: root.phase >= 3;
+        text-position: [PersonaPosition.after,PersonaPosition.before,PersonaPosition.below][mod(root.phase,3)];
+        presence: i == 0 || i == 2;
+        presence-only: i == 2 || i == 5;
+        status: i == 0 ? PresenceStatus.busy : PresenceStatus.away;
+        avatar-aria-hidden: i == 3;
+        avatar-aria-label: i == 4 ? "写真" : "";
+        show-avatar: i != 1;
+        primary-text: i == 1 ? "林" : person;
+        secondary-text: i == 0 ? "Engineer" : i == 3 ? "서울" : "";
+        tertiary-text: i == 0 ? "Lab" : i == 4 ? "東京" : "";
+        quaternary-text: i == 0 ? "London" : "";
+    }
+}

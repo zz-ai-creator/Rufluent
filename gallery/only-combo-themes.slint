@@ -1,0 +1,25 @@
+import { REditableCombobox, ComboSize, ComboAppearance } from "../base/combobox.slint";
+import { Scoped as S } from "../tokens/scoped.slint";
+export component ComboThemes inherits Window {
+    width: 840px; height: 656px;
+    in property <int> scheme;
+    in property <bool> rtl;
+    in property <bool> filled;
+    in property <bool> dropdown;
+    background: S.color-neutral-background2(scheme);
+    for i in 36: REditableCombobox {
+        private property <int> line-index: floor(i/3);
+        private property <int> variant-index: mod(i,3);
+        button-trigger: root.dropdown;
+        viewport-height: root.height;
+        theme-index: root.scheme; rtl: root.rtl;
+        x: 24px + variant-index*270px; y: 18px + line-index*52px; width: 252px;
+        size: mod(line-index,3)==0 ? ComboSize.small : mod(line-index,3)==1 ? ComboSize.medium : ComboSize.large;
+        appearance: line-index < 3 ? ComboAppearance.outline : line-index < 6 ? ComboAppearance.underline :
+            line-index < 9 ? ComboAppearance.filled-lighter : ComboAppearance.filled-darker;
+        enabled: variant-index != 2; invalid: variant-index == 1;
+        label: "Files"; placeholder: "Choose a file";
+        value: root.filled ? "Design" : "";
+        items: [{value:"Design",text:"Design"},{value:"Review",text:"Review"}];
+    }
+}

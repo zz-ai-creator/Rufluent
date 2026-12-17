@@ -1,0 +1,86 @@
+import { RPopoverTrigger, PopoverSize, PopoverAppearance } from "../base/popover.slint";
+import { RFluentButton } from "../base/fluent-buttons.slint";
+import { Fluent as F } from "../tokens/fluent.slint";
+export component PopExample inherits Window {
+    width: 520px; height: 300px; background: F.color-neutral-background1;
+    in property <bool> dark;
+    in property <bool> rtl;
+    in property <string> mode;
+    in property <PopoverAppearance> appearance;
+    in property <PopoverSize> size: medium;
+    changed dark => { F.scheme = dark ? 1 : 0; }
+    title: "Info/" + (trigger.open ? "1" : "0") + (trigger.focused ? "Details" : action.focused ? "Action" : next.focused ? "Next" : "none");
+    in property <bool> controlled;
+    in property <bool> external;
+    in property <bool> scroll;
+    in property <bool> no-focus;
+    in property <string> surface-label;
+    in property <bool> trap;
+    in property <bool> dual;
+    in property <bool> outside: true;
+    public function focus-target(v:string) {
+        if v == "Details" { trigger.focus-trigger(true); }
+        if v == "Next" { next.restore-focus(true); }
+        if v == "Action" { action.restore-focus(true); }
+    }
+    in property <int> delay: 500;
+    out property <bool> opened: trigger.open;
+    out property <string> focused: trigger.focused ? "Details" : action.focused ? "Action" : second.focused ? "Second" : next.focused ? "Next" : last.focused ? "Last" : "";
+    out property <string> events;
+    blank := FocusScope {
+        focus-on-tab-navigation: false;
+        TouchArea {
+            changed mouse-x => { trigger.pointer-moved(); }
+            changed mouse-y => { trigger.pointer-moved(); }
+            clicked => {
+                if !trigger.open || root.controlled || !action.focused { blank.focus(); }
+                trigger.dismiss(false);
+            }
+            scroll-event(e) => { trigger.scrolled(); return accept; }
+        }
+    }
+    trigger := RPopoverTrigger {
+        x: 200px; y: 32px; width: 120px; height: 32px; label: "Details";
+        surface-label: root.surface-label;
+        trap-focus: root.trap; close-on-focus-outside: root.outside;
+        content-height: root.dual ? 64px : 32px;
+        disable-auto-focus: root.no-focus;
+        controlled: root.controlled; external-open: root.external;
+        mouse-leave-delay: root.delay*1ms; close-on-scroll: root.scroll;
+        requested(value,reason) => { root.events += reason + (value ? "+" : "-"); }
+        rtl: root.rtl; arrow: true; panel-width: 200px; viewport-width: root.width; viewport-height: root.height;
+        size: root.size; appearance: root.appearance;
+        open-on-context: root.mode == "context"; open-on-hover: root.mode == "hover";
+        child-focus: action.focused || second.focused; child-hover: action.over || second.over;
+        focus-content(k) => { action.restore-focus(k); }
+        // The React portal is last in document order, after Next.
+        traverse-content(back) => {
+            if root.dual && action.focused && (!back || root.trap) {
+                second.restore-focus(true); return true;
+            }
+            if root.dual && second.focused && back {
+                action.restore-focus(true); return true;
+            }
+            if root.trap { return false; }
+            if back { next.restore-focus(true); } else if second.focused { second.clear-focus(); } else { action.clear-focus(); }
+            return true;
+        }
+        release-content => { if second.focused { second.clear-focus(); } else { action.clear-focus(); } }
+        action := RFluentButton {
+            tabbable: trigger.content-tabbable;
+            x: root.rtl ? 100px - 2*trigger.inset : 0px; y: 0px;
+            width: 100px; height: 32px; label: "Action";
+        }
+        second := RFluentButton {
+            visible: root.dual; tabbable: trigger.content-tabbable;
+            x: action.x; y: 32px; width: 100px; height: 32px; label: "Second";
+        }
+    }
+    next := RFluentButton {
+        x: 380px; y: 235px; width: 100px; height: 32px; label: "Next";
+        activate => { trigger.dismiss(false); }
+    }
+    last := RFluentButton {
+        visible: root.trap; x: 380px; y: 190px; width: 100px; height: 32px; label: "Last";
+    }
+}

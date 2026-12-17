@@ -1,0 +1,331 @@
+// Generated from the locked React theme. See licenses/tokens.txt.
+import { Scoped as S } from "../tokens/scoped.slint";
+export enum FluentFont { base, monospace, numeric }
+export enum FluentWeight { regular, medium, semibold, bold }
+export enum FluentAlign { start, center, end }
+export global FluentFonts {
+    // System values are supplied once per window by the platform adapter.
+    pure callback script-language(string) -> string;
+    in-out property <string> system-lang;
+    in-out property <string> app-lang;
+    out property <string> language: app-lang != "" ? app-lang : system-lang;
+    in-out property <string> simplified: "Microsoft YaHei";
+    in-out property <string> traditional: "Microsoft JhengHei";
+    in-out property <string> japanese: "Yu Gothic";
+    in-out property <string> korean: "Malgun Gothic";
+    in-out property <string> base: "Segoe UI";
+    in-out property <string> monospace: "Consolas";
+    in-out property <string> numeric: "Bahnschrift";
+    pure public function matches-language(locale:string, tag:string) -> bool {
+        let normalized = (locale == "" ? language : locale).to-lowercase().replace-all("_","-");
+        return normalized == tag || normalized.starts-with(tag + "-");
+    }
+    pure public function printable-ascii(sample:string) -> bool {
+        let rest0 = sample.to-lowercase().replace-all(" ","").replace-all("!","").replace-all("\"","").replace-all("#","").replace-all("$","").replace-all("%","").replace-all("&","").replace-all("'","");
+        let rest8 = rest0.replace-all("(","").replace-all(")","").replace-all("*","").replace-all("+","").replace-all(",","").replace-all("-","").replace-all(".","").replace-all("/","");
+        let rest16 = rest8.replace-all("0","").replace-all("1","").replace-all("2","").replace-all("3","").replace-all("4","").replace-all("5","").replace-all("6","").replace-all("7","");
+        let rest24 = rest16.replace-all("8","").replace-all("9","").replace-all(":","").replace-all(";","").replace-all("<","").replace-all("=","").replace-all(">","").replace-all("?","");
+        let rest32 = rest24.replace-all("@","").replace-all("[","").replace-all("\\","").replace-all("]","").replace-all("^","").replace-all("_","").replace-all("`","").replace-all("a","");
+        let rest40 = rest32.replace-all("b","").replace-all("c","").replace-all("d","").replace-all("e","").replace-all("f","").replace-all("g","").replace-all("h","").replace-all("i","");
+        let rest48 = rest40.replace-all("j","").replace-all("k","").replace-all("l","").replace-all("m","").replace-all("n","").replace-all("o","").replace-all("p","").replace-all("q","");
+        let rest56 = rest48.replace-all("r","").replace-all("s","").replace-all("t","").replace-all("u","").replace-all("v","").replace-all("w","").replace-all("x","").replace-all("y","");
+        let rest64 = rest56.replace-all("z","").replace-all("{","").replace-all("|","").replace-all("}","").replace-all("~","");
+        return rest64 == "";
+    }
+    pure public function text-face(locale:string, sample:string) -> string {
+        let face = localized-base(locale);
+        if (face == base && base == "Segoe UI" && sample != "") {
+            let hint = script-language(sample);
+            if hint != "" { return localized-base(hint); }
+        }
+        if (face != base && sample != "" && printable-ascii(sample)) { return base; }
+        return face;
+    }
+    pure public function run-face(locale:string, kind:int) -> string {
+        if (kind == 0) { return base; }
+        if (kind == 1) { return korean; }
+        if (kind == 6) { return japanese; }
+        if (matches-language(locale,"ja")) { return kind == 3 || kind == 5 ? "SimSun" : japanese; }
+        if (matches-language(locale,"ko")) { return kind >= 4 ? "SimSun" : korean; }
+        let face = localized-base(locale);
+        return face == base ? "Noto Sans SC" : face;
+    }
+    pure public function localized-base(locale:string) -> string {
+        if (base != "Segoe UI") { return base; }
+        if (matches-language(locale,"ja")) { return japanese; }
+        if (matches-language(locale,"ko")) { return korean; }
+        if (matches-language(locale,"zh-hant") || matches-language(locale,"zh-tw") ||
+            matches-language(locale,"zh-hk") || matches-language(locale,"zh-mo")) { return traditional; }
+        if (matches-language(locale,"zh")) { return simplified; }
+        return base;
+    }
+}
+// Internal drawing primitive for composite controls with their own reading order.
+export component RTextVisual {
+    in property <int> theme-index: -1;
+    in property <string> lang: FluentFonts.language;
+    in property <string> font-context;
+    in property <string> text;
+    in property <bool> font-italic: italic;
+    in property <length> baseline-offset: font-family == "Consolas" ?
+        round((font-size/1px - 3)/12)*1px : font-family == "Segoe UI" &&
+        (font-size == 14px || font-size == 16px || font-size == 28px || font-size == 40px) ? -1px : 0px;
+    in property <[{kind:int,value:string}]> font-runs;
+    private property <bool> segmented: font-runs.length > 0 && font == FluentFont.base &&
+        FluentFonts.base == "Segoe UI" && S.face-base(root.theme-index,"") == "" &&
+        font-family == FluentFonts.text-face(lang,text) && !rtl;
+    in property <[{kind:int,value:string}]> font-flow;
+    preferred-width: segmented ? intrinsic.preferred-width : glyphs.preferred-width;
+    private property <bool> flowing: segmented && font-flow.length > 1 &&
+        wrap == TextWrap.word-wrap && ((has-boxes && flow-boxes[flow-boxes.length - 1].top > 0px) ||
+            self.width < intrinsic.preferred-width);
+    private property <bool> show-runs: segmented && (flowing || self.width >= intrinsic.preferred-width);
+    intrinsic := HorizontalLayout {
+        x: root.ink-x; y: 0px; width: root.width; height: root.height; alignment: start;
+        for part in root.font-runs: Rectangle {
+            width: (single-metric.preferred-width - single-delimiter.preferred-width)/8;
+            horizontal-stretch: 0;
+            height: root.height;
+            single-metric := Text {
+                accessible-role: none; visible: false; width: 0px; height: 0px;
+                private property <string> unit: part.value + "|";
+                text: unit + unit + unit + unit + unit + unit + unit + unit;
+                font-family: single-painted.font-family; font-size: root.font-size;
+                font-italic: root.font-italic; font-weight: single-painted.font-weight;
+            }
+            single-delimiter := Text {
+                accessible-role: none; visible: false; width: 0px; height: 0px; text: "||||||||";
+                font-family: single-painted.font-family; font-size: root.font-size;
+                font-italic: root.font-italic; font-weight: single-painted.font-weight;
+            }
+            single-painted := Text {
+                visible: root.show-runs && !root.flowing; accessible-role: none; text: part.value; color: root.color;
+                x: 0px; y: self.font-family == "SimSun" ? (root.font-size == 12px ? 1px : 0px) :
+                    self.font-family == "Microsoft YaHei" ? (root.font-size == 12px ? 0px : -1px) :
+                    self.font-family == "Yu Gothic" ? (root.font-size == 12px ? 1px : 0px) :
+                    self.font-family == "Segoe UI" &&
+                    (root.font-size == 14px || root.font-size == 16px || root.font-size == 28px || root.font-size == 40px) ? -1px : root.baseline-offset;
+                width: parent.width + 1phx; height: parent.height;
+                font-family: FluentFonts.run-face(root.lang,part.kind);
+                font-size: root.font-size; font-italic: root.font-italic;
+                font-weight: self.font-family == "Segoe UI" && root.font-weight == 500 ? 600 : root.font-weight;
+                horizontal-alignment: left; vertical-alignment: root.vertical-alignment;
+                line-height-factor: root.line-height / (self.font-metrics.ascent - self.font-metrics.descent);
+            }
+        }
+    }
+    space-metric := Text {
+        visible: false; accessible-role: none; width: 0px; height: 0px;
+        text: "        |"; font-family: FluentFonts.base; font-size: root.font-size;
+        font-weight: root.font-weight; font-italic: root.font-italic;
+    }
+    mark := Text {
+        visible: false; accessible-role: none; width: 0px; height: 0px;
+        text: "|"; font-family: FluentFonts.base; font-size: root.font-size;
+        font-weight: root.font-weight; font-italic: root.font-italic;
+    }
+    private property <length> space: (space-metric.preferred-width - mark.preferred-width)/8;
+    // Optional positions provided by the compiler or host. Spaces only advance within a row.
+    in property <[{left:length,top:length,extent:length}]> flow-boxes;
+    private property <bool> has-boxes: flow-boxes.length > 0 && flow-boxes.length == font-flow.length;
+    private property <bool> placed: flowing && has-boxes;
+    private property <length> flow-height: placed ?
+        flow-boxes[flow-boxes.length - 1].top + line-height : runs.preferred-height;
+    pure public function punctuation-advance(word:string, edge:length, gap:bool) -> length {
+        let full = word.character-count * font-size;
+        let face = FluentFonts.run-face(lang,2);
+        if (face == "Malgun Gothic") {
+            // Malgun Gothic corner brackets advance 1169 of 2048 units.
+            let count = word.character-count - word.replace-all("「","").replace-all("」","").character-count;
+            return full - count*font-size*879/2048;
+        }
+        let end-x = edge + (gap ? space : 0px) + full;
+        if ((face == "Yu Gothic" || face == "Noto Sans SC") && word.ends-with("）") &&
+            end-x > self.width && end-x - font-size/2 <= self.width) { return full - font-size/2; }
+        return full;
+    }
+    pure public function next-word(edge:length, row:length, word:length, gap:bool)
+        -> {left:length,top:length,end-x:length} {
+        let start = edge + (gap ? space : 0px);
+        let newline = edge > 0px && start + word > self.width;
+        let left = newline ? 0px : start;
+        return {left:left,top:row + (newline ? line-height : 0px),end-x:left + word};
+    }
+    runs := FlexboxLayout {
+        x: root.ink-x; y: root.vertical-alignment == TextVerticalAlignment.top ? 0px :
+            (root.height - root.flow-height) * (root.vertical-alignment == TextVerticalAlignment.bottom ? 1 : 0.5);
+        width: root.width*64; height: self.preferred-height;
+        alignment: root.align == FluentAlign.center ? center : root.align == FluentAlign.end ? end : start;
+        cross-axis-line-alignment: start;
+        for part[index] in root.flowing ? root.font-flow : []: Rectangle {
+            private property <length> advance: (metric.preferred-width - delimiter.preferred-width)/8;
+            private property <length> draw-x: !root.placed ? (after-leading-space ? 0px : self.x/64) :
+                root.flow-boxes[index].left + max(0px,root.width - root.flow-boxes[index].extent) *
+                (root.horizontal-alignment == TextHorizontalAlignment.center ? 0.5 :
+                root.horizontal-alignment == TextHorizontalAlignment.right ? 1 : 0);
+            // An isolated separator can wrap to the beginning of the next row.
+            private property <bool> after-leading-space: index > 0 &&
+                root.font-flow[index - 1].value == " " && abs(self.x/64 - root.space) < 0.02px;
+            width: (part.value == " " ? root.space : advance)*64;
+            height: root.line-height;
+            metric := Text {
+                accessible-role: none; visible: false; width: 0px; height: 0px;
+                private property <string> unit: part.value.replace-all(" ","") + "|";
+                text: unit + unit + unit + unit + unit + unit + unit + unit;
+                font-family: painted.font-family; font-size: root.font-size;
+                font-italic: root.font-italic; font-weight: painted.font-weight;
+            }
+            delimiter := Text {
+                accessible-role: none; visible: false; width: 0px; height: 0px; text: "||||||||";
+                font-family: painted.font-family; font-size: root.font-size;
+                font-italic: root.font-italic; font-weight: painted.font-weight;
+            }
+            painted := Text {
+                visible: root.show-runs; accessible-role: none; text: part.value; color: root.color;
+                x: parent.draw-x - parent.x;
+                y: (root.placed ? root.flow-boxes[index].top - parent.y : 0px) +
+                    (self.font-family == "SimSun" ? (root.font-size == 12px ? 1px : 0px) :
+                    self.font-family == "Microsoft YaHei" ? (root.font-size == 12px ? 0px : -1px) :
+                    self.font-family == "Yu Gothic" ? (root.font-size == 12px ? 1px : 0px) :
+                    self.font-family == "Segoe UI" &&
+                    (root.font-size == 14px || root.font-size == 16px || root.font-size == 28px || root.font-size == 40px) ? -1px : root.baseline-offset);
+                width: parent.width/64 + 1phx; height: parent.height;
+                font-family: FluentFonts.run-face(root.lang,part.kind);
+                font-size: root.font-size; font-italic: root.font-italic;
+                font-weight: self.font-family == "Segoe UI" && root.font-weight == 500 ? 600 : root.font-weight;
+                horizontal-alignment: left; vertical-alignment: root.vertical-alignment;
+                line-height-factor: root.line-height / (self.font-metrics.ascent - self.font-metrics.descent);
+            }
+        }
+    }
+    preferred-height: flowing ? flow-height : show-runs ? line-height : max(line-height,round(glyphs.preferred-height / line-height)*line-height);
+    in property <FluentFont> font;
+    in property <FluentWeight> weight;
+    in property <FluentAlign> align;
+    in property <int> size: 300;
+    in property <bool> rtl;
+    in property <bool> italic;
+    in property <bool> underline;
+    in property <bool> strikethrough;
+    in property <bool> truncate;
+    in property <bool> multiline: true;
+    in property <length> line-height: size == 100 ? S.line-height-base100(root.theme-index) : size == 200 ? S.line-height-base200(root.theme-index) : size == 400 ? S.line-height-base400(root.theme-index) : size == 500 ? S.line-height-base500(root.theme-index) : size == 600 ? S.line-height-base600(root.theme-index) : size == 700 ? S.line-height-hero700(root.theme-index) : size == 800 ? S.line-height-hero800(root.theme-index) : size == 900 ? S.line-height-hero900(root.theme-index) : size == 1000 ? S.line-height-hero1000(root.theme-index) : S.line-height-base300(root.theme-index);
+    in property <length> font-size: size == 100 ? S.font-size-base100(root.theme-index) : size == 200 ? S.font-size-base200(root.theme-index) : size == 400 ? S.font-size-base400(root.theme-index) : size == 500 ? S.font-size-base500(root.theme-index) : size == 600 ? S.font-size-base600(root.theme-index) : size == 700 ? S.font-size-hero700(root.theme-index) : size == 800 ? S.font-size-hero800(root.theme-index) : size == 900 ? S.font-size-hero900(root.theme-index) : size == 1000 ? S.font-size-hero1000(root.theme-index) : S.font-size-base300(root.theme-index);
+    in property <int> font-weight: weight == FluentWeight.bold ? S.font-weight-bold(root.theme-index) : weight == FluentWeight.semibold ? S.font-weight-semibold(root.theme-index) :
+        weight == FluentWeight.medium ? S.font-weight-medium(root.theme-index) : S.font-weight-regular(root.theme-index);
+    in property <string> font-family: font == FluentFont.numeric ? S.face-numeric(root.theme-index,FluentFonts.numeric) : font == FluentFont.monospace ? S.face-monospace(root.theme-index,FluentFonts.monospace) : font-context != "" ? font-context : S.face-base(root.theme-index,FluentFonts.text-face(root.lang,root.text));
+
+    in property <color> color: S.color-neutral-foreground1(root.theme-index);
+    in property <TextHorizontalAlignment> horizontal-alignment: align == FluentAlign.center ? center : (align == FluentAlign.end) != rtl ? right : left;
+    in property <TextVerticalAlignment> vertical-alignment: center;
+    in property <TextWrap> wrap: multiline ? word-wrap : no-wrap;
+    in property <TextOverflow> overflow: truncate && !multiline ? elide : clip;
+    stride := Text {
+        visible: false; accessible-role: none; width: 0px; height: 0px;
+        text: "M\nM\nM\nM\nM\nM\nM\nM\nM\nM\nM\nM\nM\nM\nM\nM";
+        font-family: root.font-family; font-size: root.font-size; font-weight: root.font-weight;
+        line-height-factor: root.line-height/max(1phx,self.font-metrics.ascent - self.font-metrics.descent);
+    }
+    in property <float> line-height-factor: stride.line-height-factor * (root.font-family == "Yu Gothic" ?
+        16*root.line-height/max(1phx,stride.preferred-height) : 1);
+    // CSS normal wrapping allows a single unbreakable Latin word to overflow.
+    private property <bool> latin-word: wrap == TextWrap.word-wrap && !show-runs &&
+        self.width < glyphs.preferred-width && text.replace-all(" ","") == text &&
+        text.replace-all("-","") == text && FluentFonts.printable-ascii(text);
+    glyphs := Text {
+        visible: !root.show-runs;
+        accessible-role: none; text: root.text; color: root.color;
+        x: 0px; y: root.baseline-offset; width: root.latin-word ? self.preferred-width : root.width; height: root.height;
+        font-family: root.font-family; font-size: root.font-size; font-italic: root.font-italic;
+        // Windows Chromium resolves medium to the semibold face for both families.
+        font-weight: (root.font-family == "Segoe UI" || root.font-family == "Bahnschrift") && root.font-weight == 500 ? 600 : root.font-weight;
+        horizontal-alignment: root.horizontal-alignment; vertical-alignment: root.vertical-alignment;
+        line-height-factor: root.line-height-factor; wrap: root.wrap; overflow: root.overflow;
+    }
+    @children
+    private property <length> ink-width: min(self.width,self.preferred-width);
+    private property <length> ink-x: self.horizontal-alignment == TextHorizontalAlignment.center ? (self.width - ink-width)/2 :
+        self.horizontal-alignment == TextHorizontalAlignment.right ? self.width - ink-width : 0px;
+    if underline || strikethrough: Rectangle {
+        x: root.ink-x; y: root.baseline-offset; width: root.ink-width; height: root.height;
+        if root.underline: Rectangle {
+            y: round((parent.height + glyphs.font-metrics.ascent + glyphs.font-metrics.descent)/2/1px)*1px + 1px;
+            height: max(1px,root.font-size/16); background: root.color;
+        }
+        if root.strikethrough: Rectangle {
+            y: parent.height/2 - (root.font-family == "Consolas" ? round(root.font-size/7px)*1px : 0px); height: max(1px,root.font-size/16); background: root.color;
+        }
+    }
+}
+export component RText inherits RTextVisual {
+    accessible-role: AccessibleRole.text; accessible-label: self.text;
+}
+
+export component RBody1 inherits RText {
+
+    min-height: self.line-height;
+}
+export component RBody1Strong inherits RText {
+    weight: FluentWeight.semibold;
+    min-height: self.line-height;
+}
+export component RBody1Stronger inherits RText {
+    weight: FluentWeight.bold;
+    min-height: self.line-height;
+}
+export component RBody2 inherits RText {
+    size: 400;
+    min-height: self.line-height;
+}
+export component RCaption1 inherits RText {
+    size: 200;
+    min-height: self.line-height;
+}
+export component RCaption1Strong inherits RText {
+    size: 200; weight: FluentWeight.semibold;
+    min-height: self.line-height;
+}
+export component RCaption1Stronger inherits RText {
+    size: 200; weight: FluentWeight.bold;
+    min-height: self.line-height;
+}
+export component RCaption2 inherits RText {
+    size: 100;
+    min-height: self.line-height;
+}
+export component RCaption2Strong inherits RText {
+    size: 100; weight: FluentWeight.semibold;
+    min-height: self.line-height;
+}
+export component RSubtitle1 inherits RText {
+    size: 500; weight: FluentWeight.semibold;
+    min-height: self.line-height;
+}
+export component RSubtitle2 inherits RText {
+    size: 400; weight: FluentWeight.semibold;
+    min-height: self.line-height;
+}
+export component RSubtitle2Stronger inherits RText {
+    size: 400; weight: FluentWeight.bold;
+    min-height: self.line-height;
+}
+export component RTitle1 inherits RText {
+    size: 800; weight: FluentWeight.semibold;
+    min-height: self.line-height;
+}
+export component RTitle2 inherits RText {
+    size: 700; weight: FluentWeight.semibold;
+    min-height: self.line-height;
+}
+export component RTitle3 inherits RText {
+    size: 600; weight: FluentWeight.semibold;
+    min-height: self.line-height;
+}
+export component RLargeTitle inherits RText {
+    size: 900; weight: FluentWeight.semibold;
+    min-height: self.line-height;
+}
+export component RDisplay inherits RText {
+    size: 1000; weight: FluentWeight.semibold;
+    min-height: self.line-height;
+}

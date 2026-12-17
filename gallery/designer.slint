@@ -1,0 +1,134 @@
+import { ThemeExport } from "theme-export.slint";
+import { Tokens as T } from "../tokens/theme.slint";
+import { Fluent as F } from "../tokens/fluent.slint";
+import { RFluentButton } from "../base/fluent-buttons.slint";
+import { RBody1, RCaption1Stronger, RTitle2, RSubtitle1 } from "../base/typography.slint";
+import { RTextField } from "../base/inputs.slint";
+import { RSwitch, RSlider, RCheckBox } from "../base/selection.slint";
+import { RSpinButton } from "../base/spin.slint";
+import { RTabList } from "../base/tabs.slint";
+import { RProgressBar } from "../base/progress.slint";
+import { ListView } from "std-widgets.slint";
+
+export struct BrandRow { name:string, value:string, paint:color, shade:int }
+export component ThemeDesigner inherits Window {
+    width: 1096px; height: 760px;
+    default-font-family: "Segoe UI";
+    title: "Rufluent · Theme Designer";
+    in-out property <string> key: "#0F6CBD";
+    in-out property <string> theme-name: "myNewTheme";
+    in-out property <float> hue;
+    in-out property <float> vibrancy;
+    in-out property <bool> dark;
+    in property <[BrandRow]> ramp;
+    in property <[BrandRow]> editable;
+    in property <[string]> failures;
+    in property <[color]> current;
+    in property <string> status;
+    in property <bool> valid;
+    out property <color> primary-color: T.primary-fill;
+    callback update();
+    callback override-token(string,int);
+    callback reset();
+    callback save();
+    callback show-export();
+    callback preview();
+    callback refresh-export();
+    changed theme-name => { refresh-export(); }
+    in-out property <bool> export-open;
+    in property <string> export-code;
+    in property <string> json-light;
+    in property <string> json-dark;
+    in property <string> sandbox;
+    changed key => { update(); }
+    changed hue => { update(); }
+    changed vibrancy => { update(); }
+    changed dark => { F.scheme = dark ? 1 : 0; update(); }
+    public function apply() { F.scheme = dark ? 1 : 0; F.overrides = current; }
+    init => { F.scheme = dark ? 1 : 0; F.overrides = current; }
+    background: T.surface;
+    Rectangle { y: 0px; height: 48px; background: T.surface;
+        RSubtitle1 { x: 20px; text: "Theme Designer"; }
+        Rectangle { y: 47px; height: T.snap-line(T.stroke,1phx); background: T.line; }
+    }
+    Rectangle {
+        x: 0px; y: 48px; width: 264px; height: 712px; background: F.color-neutral-background3;
+        VerticalLayout {
+            padding: 20px; spacing: 10px; alignment: start;
+            RCaption1Stronger { text: "Step 1 - Color settings"; }
+            RBody1 { text: "Key color value"; }
+            RTextField { label: "Key color value"; value <=> root.key; invalid: !root.valid; }
+            RBody1 { text: "Hue Torsion"; }
+            HorizontalLayout { spacing: 6px;
+                RSlider { label: "Hue Torsion"; minimum: -50; maximum: 50; value <=> root.hue; }
+                RSpinButton { label: "Hue Torsion"; width: 102px; minimum: -50; maximum: 50; value <=> root.hue; }
+            }
+            RBody1 { text: "Vibrancy"; }
+            HorizontalLayout { spacing: 6px;
+                RSlider { label: "Vibrancy"; minimum: -50; maximum: 50; value <=> root.vibrancy; }
+                RSpinButton { label: "Vibrancy"; width: 102px; minimum: -50; maximum: 50; value <=> root.vibrancy; }
+            }
+            Rectangle { height: 1px; background: T.line; }
+            RCaption1Stronger { text: "Step 2 - Accessibility checks"; }
+            RSwitch { text: "Dark theme"; checked <=> root.dark; }
+            RFluentButton { label: "Accessibility checks (" + root.failures.length + ")"; activate => { tabs.selected-value = "2"; } }
+            Rectangle { height: 1px; background: T.line; }
+            RCaption1Stronger { text: "Step 2 - Export"; }
+            RBody1 { text: "Theme name"; }
+            RTextField { label: "Theme name"; value <=> root.theme-name; }
+            RFluentButton { label: "Export theme"; appearance: primary; enabled: root.valid; activate => { root.show-export(); } }
+            RFluentButton { label: "Reset overrides"; activate => { root.reset(); } }
+        }
+    }
+    RTitle2 { x: 292px; y: 76px; text: root.theme-name; width: 760px; }
+    for chip[i] in root.ramp: Rectangle {
+        x: 292px + i * 48px; y: 134px; width: 48px; height: 78px;
+        background: chip.paint;
+        Text { text: chip.name; font-size: 12px; color: i < 8 ? white : black; vertical-alignment: center; horizontal-alignment: center; }
+    }
+    tabs := RTabList { x: 284px; y: 244px; width: 760px; selected-value:"0"; items:[{value:"0",label:"Preview"},{value:"1",label:"Color tokens"},{value:"2",label:"Accessibility checks"}]; }
+    if tabs.selected-value == "0": Rectangle {
+        x: 296px; y: 318px; width: 748px; height: 308px; background: T.canvas; border-radius: 8px;
+        VerticalLayout {
+            alignment: start; padding: 24px; spacing: 24px;
+            RTitle2 { text: "Rufluent Studio"; }
+            HorizontalLayout { alignment: start; spacing: 12px;
+                RFluentButton { label: "Primary"; appearance: primary; }
+                RFluentButton { label: "Secondary"; }
+                RFluentButton { label: "Outline"; appearance: outline; }
+                RFluentButton { label: "Subtle"; appearance: subtle; }
+                RFluentButton { label: "Transparent"; appearance: transparent; }
+            }
+            HorizontalLayout { spacing: 16px;
+                RTextField { value: "Studio"; label: "Name"; }
+                RSwitch { text: "Preview"; checked: true; }
+                RCheckBox { text: "Snap"; checked: true; }
+            }
+            RProgressBar { label: "Loading"; value: 0.65; }
+        }
+    }
+    if tabs.selected-value == "1": ListView {
+        x: 296px; y: 306px; width: 770px; height: 390px;
+        for token in root.editable: Rectangle {
+            height: 50px;
+            Rectangle { x: 0px; width: 34px; height: 34px; background: token.paint; border-radius: 4px; border-width: 1px; border-color: T.line; }
+            RBody1 { x: 52px; text: token.name; width: 360px; }
+            RBody1 { x: 422px; text: token.value; }
+            RFluentButton { x: 546px; width: 56px; label: "−"; enabled: token.shade > 10; activate => { root.override-token(token.name,token.shade - 10); } }
+            RBody1 { x: 624px; text: "" + token.shade; }
+            RFluentButton { x: 680px; width: 56px; label: "+"; enabled: token.shade < 160; activate => { root.override-token(token.name,token.shade + 10); } }
+        }
+    }
+    if tabs.selected-value == "2": ListView {
+        x: 296px; y: 306px; width: 770px; height: 390px;
+        for failure in root.failures: RBody1 { height: 42px; text: failure; }
+    }
+    RBody1 { x: 292px; y: 708px; text: root.status; width: 758px; }
+    if root.export-open: ThemeExport {
+        x: root.width - self.width; y: 0px;
+        code: root.export-code; light: root.json-light; dark: root.json-dark;
+        dismiss => { root.export-open = false; }
+        save => { root.save(); }
+        preview => { root.preview(); }
+    }
+}

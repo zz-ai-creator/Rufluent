@@ -1,0 +1,26 @@
+import { RTagGroup, TagEntry } from "../base/tag.slint";
+export component MixedTags inherits Window {
+    width:740px; height:100px; background:white;
+    in property <bool> rtl;
+    in property <bool> selectable;
+    out property <string> events;
+    out property <string> cursor: group.focused && group.index >= 0 && group.index < group.items.length ?
+        group.items[group.index].value + (group.secondary-focused ? "s" : "") : "";
+    out property <int> count: group.items.length;
+    out property <length> extent: group.preferred-width;
+    title: "Mixed tags " + cursor;
+    group := RTagGroup {
+        x:20px; y:20px; width:700px; label:"Mixed"; selectable:root.selectable; rtl:root.rtl;
+        items:[
+            {value:"a",text:"a",kind:display},
+            {value:"b",text:"b",kind:dismiss},
+            {value:"c",text:"c",kind:split},
+            {value:"d",text:"d",kind:dismiss,disabled:true},
+            {value:"e",text:"e",kind:primary},
+            {value:"f",text:"f",kind:split,dismiss-label:"移除"},
+            {value:"g",text:"g",kind:dismiss}
+        ];
+        activated(v) => { root.events += "+" + v; }
+        dismiss(v) => { root.events += "-" + v; self.items.remove(self.index); }
+    }
+}

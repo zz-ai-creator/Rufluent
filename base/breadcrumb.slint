@@ -1,0 +1,183 @@
+import { FluentFonts } from "typography.slint";
+import { Scoped as S } from "../tokens/scoped.slint";
+import { ButtonSize } from "fluent-buttons.slint";
+
+export struct Crumb { label:string, description:string, href:string, icon:image, icon-only:bool, current:bool, disabled:bool, disabled-focusable:bool }
+
+export component RBreadcrumbDivider inherits Rectangle {
+    in property <int> theme-index: -1;
+    in property <ButtonSize> size: medium;
+    in property <bool> rtl;
+    width: size == ButtonSize.small ? 12px : size == ButtonSize.large ? 20px : 16px;
+    height: self.width;
+    Image {
+        accessible-role: none;
+        width: parent.width; height: parent.height;
+        source: root.rtl ? @image-url("../icons/fluent/ChevronLeftRegular.svg") : @image-url("../icons/fluent/ChevronRightRegular.svg");
+        colorize: S.color-neutral-foreground1(root.theme-index);
+    }
+}
+
+export component RBreadcrumbButton inherits Rectangle {
+    in property <string> lang: FluentFonts.language;
+    in property <string> font-context;
+    in property <string> font-family: font-context != "" ? font-context : S.face-base(root.theme-index, FluentFonts.text-face(root.lang, root.item.label));
+    in property <int> theme-index: -1;
+    in property <ButtonSize> size: medium;
+    in property <Crumb> item;
+    in property <bool> rtl;
+    in property <length> content-width: -1px;
+    callback activate();
+    callback received-focus();
+    private property <bool> small: size == ButtonSize.small;
+    private property <bool> large: size == ButtonSize.large;
+    private property <bool> active: !item.disabled && !item.disabled-focusable && !item.current;
+    private property <bool> over: active && hit.has-hover;
+    private property <bool> down: (active && armed) || ((over || (item.current && hit.has-hover)) && hit.pressed);
+    private property <bool> armed;
+    private property <bool> keyboard;
+    private property <length> pad: (large ? S.spacing-horizontal-s(root.theme-index) : S.spacing-horizontal-s-nudge(root.theme-index)) + S.stroke-width-thin(root.theme-index);
+    private property <length> glyph: item.icon.width > 0 ? (small ? 12px : large ? 20px : 16px) : 0px;
+    private property <bool> custom: content-width >= 0px;
+    private property <bool> icon-only: !custom && glyph > 0px && (item.icon-only || item.label == "");
+    private property <length> gap: glyph > 0px && !icon-only ? S.spacing-horizontal-x-s(root.theme-index) : 0px;
+    private property <color> ink: !active && !item.current ? S.color-neutral-foreground-disabled(root.theme-index) :
+        down ? S.color-neutral-foreground2-pressed(root.theme-index) : over ? S.color-neutral-foreground2-hover(root.theme-index) : S.color-neutral-foreground2(root.theme-index);
+    measure := Text {
+        visible: false; text: root.item.label; font-family: label.font-family;
+        font-size: label.font-size*32; font-weight: label.font-weight;
+    }
+    private property <length> body-width: custom ? content-width : max(0px,(measure.preferred-width - 0.5phx)/32);
+    width: icon-only ? self.height : pad*2 + glyph + gap + body-width;
+    out property <color> foreground: ink;
+    out property <length> icon-left: image.x;
+    out property <length> content-left: body.x;
+    height: small ? 24px : large ? 40px : 32px;
+    border-radius: small ? S.border-radius-small(root.theme-index) : S.border-radius-medium(root.theme-index);
+    background: down ? S.color-subtle-background-pressed(root.theme-index) : over ? S.color-subtle-background-hover(root.theme-index) : transparent;
+    image := Image {
+        accessible-role: none;
+        source: root.item.icon; width: root.glyph; height: root.glyph;
+        // React keeps the logical trailing margin on the icon-only slot.
+        x: root.icon-only ? (parent.width - self.width)/2 +
+            (root.rtl ? 1 : -1)*S.spacing-horizontal-x-s(root.theme-index)/2 :
+            root.rtl ? parent.width - root.pad - self.width : root.pad;
+        colorize: root.down ? S.color-neutral-foreground2-brand-pressed(root.theme-index) : root.over ? S.color-neutral-foreground2-brand-hover(root.theme-index) : root.ink;
+    }
+    body := Rectangle {
+        x: root.pad + (root.rtl ? 0px : root.glyph + root.gap);
+        y: 0px; width: root.body-width; height: root.height;
+        visible: root.custom;
+        @children
+    }
+    label := Text {
+        accessible-role: none;
+        visible: !root.custom && !root.icon-only;
+        x: body.x;
+        y: root.small || self.font-size == 15px ? 0px : -1px; height: parent.height;
+        text: root.item.label; color: root.ink; font-family: root.font-family;
+        font-size: root.small ? S.font-size-base200(root.theme-index) : root.large ? S.font-size-base400(root.theme-index) : S.font-size-base300(root.theme-index);
+        font-weight: root.item.current ? S.font-weight-semibold(root.theme-index) : S.font-weight-regular(root.theme-index); vertical-alignment: center;
+    }
+    if keys.has-focus && keyboard: Rectangle {
+        border-width: S.stroke-width-thick(root.theme-index); border-color: S.color-stroke-focus2(root.theme-index); border-radius: root.border-radius;
+    }
+    accessible-role: button;
+    accessible-label: item.label;
+    // Slint 1.19 has no aria-current or hyperlink role. Keep the accessible
+    // name stable and supply the extra context through FullDescription.
+    accessible-description: item.description != "" ? item.description :
+        item.current ? (item.href == "" ? @tr("Current page") : @tr("Current page, link")) :
+        item.href != "" ? @tr("Link") : "";
+    accessible-enabled: active;
+    accessible-action-default => { if active { activate(); } }
+    forward-focus: keys;
+    keys := FocusScope {
+        enabled: !root.item.disabled || root.item.disabled-focusable;
+        focus-gained(reason) => { root.keyboard = reason == FocusReason.tab-navigation; root.received-focus(); }
+        focus-lost => { root.armed = false; }
+        key-pressed(e) => {
+            if !root.active { return reject; }
+            if e.text == Key.Return { root.activate(); return accept; }
+            if e.text == Key.Space { root.armed = true; return accept; }
+            if e.text == Key.Escape { root.armed = false; }
+            return reject;
+        }
+        key-released(e) => {
+            if e.text == Key.Space && root.armed {
+                root.armed = false;
+                if root.active { root.activate(); }
+                return accept;
+            }
+            return reject;
+        }
+    }
+    hit := TouchArea {
+        enabled: keys.enabled;
+        mouse-cursor: root.active ? pointer : default;
+        pointer-event(e) => { if e.kind == PointerEventKind.down { keys.focus(); root.keyboard = false; } }
+        clicked => { if root.active { root.activate(); } }
+    }
+}
+
+export component RBreadcrumbItem inherits Rectangle {
+    in property <string> lang: FluentFonts.language;
+    in property <string> font-context;
+    in property <int> theme-index: -1;
+    in property <ButtonSize> size: medium;
+    in property <bool> rtl;
+    in property <bool> divider;
+    in property <Crumb> item;
+    in property <length> content-width: -1px;
+    callback activate();
+    callback received-focus();
+    out property <color> foreground: button.foreground;
+    width: button.width + (divider ? separator.width : 0px);
+    height: button.height;
+    separator := RBreadcrumbDivider {
+        visible: root.divider; rtl: root.rtl; theme-index: root.theme-index; size: root.size;
+        x: root.rtl ? button.width : 0px;
+    }
+    button := RBreadcrumbButton { lang: root.lang; font-context: root.font-context;
+        x: root.rtl || !root.divider ? 0px : separator.width;
+        theme-index: root.theme-index; size: root.size; item: root.item; rtl: root.rtl;
+        content-width: root.content-width;
+        @children
+        activate => { root.activate(); }
+        received-focus => { root.received-focus(); }
+    }
+}
+
+export component RBreadcrumbProvider inherits Rectangle {
+    in property <int> theme-index: -1;
+    in property <ButtonSize> size: medium;
+    in property <bool> rtl;
+    in property <string> label;
+
+    in property <string> description: @tr("Breadcrumb navigation");
+    accessible-role: navigation; accessible-label: label;
+    accessible-description: description;
+    height: size == ButtonSize.small ? 24px : size == ButtonSize.large ? 40px : 32px;
+    @children
+}
+
+export component RBreadcrumb inherits RBreadcrumbProvider {
+    in property <string> lang: FluentFonts.language;
+    in property <string> font-context;
+    in property <[Crumb]> items;
+    callback navigate(int,string);
+    callback received-focus(int);
+    HorizontalLayout {
+        alignment: start;
+        for entry[i] in root.items: Rectangle {
+            width: cell.width;
+            // Mirror placement without reversing the keyboard or accessibility order.
+            cell := RBreadcrumbItem { lang: root.lang; font-context: root.font-context;
+                x: root.rtl ? root.width - 2*parent.x - self.width : 0px;
+                theme-index: root.theme-index; size: root.size; item: entry; rtl: root.rtl; divider: i > 0;
+                activate => { root.navigate(i,entry.href); }
+                received-focus => { root.received-focus(i); }
+            }
+        }
+    }
+}

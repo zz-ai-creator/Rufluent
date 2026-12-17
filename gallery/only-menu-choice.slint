@@ -1,0 +1,47 @@
+import { RMenuButton } from "../base/fluent-buttons.slint";
+import { RMenuPopover, MenuChoice } from "../base/fluent-menu.slint";
+import { Fluent as F } from "../tokens/fluent.slint";
+export component ChoiceGallery inherits Window {
+    width: 300px; height: 420px; background: F.color-neutral-background1;
+    in property <bool> dark;
+    in property <bool> icon-only;
+    in property <bool> show-more-icon;
+    private property <image> empty-icon;
+    in-out property <bool> grid: true;
+    in-out property <bool> guides;
+    in-out property <string> mode: "light";
+    in-out property <bool> preview: true;
+    private property <int> count;
+    title: "View/" + (panel.expanded ? "open" : "closed") + "/" + count + "/" +
+        (grid ? "G" : "-") + (guides ? "S" : "-") + "/" + mode + (preview ? "/on" : "/off");
+    changed dark => { F.scheme = dark ? 1 : 0; }
+    init => { F.scheme = dark ? 1 : 0; }
+    trigger := RMenuButton {
+        x: 32px; y: 32px; width: self.preferred-width; height: self.preferred-height;
+        label: root.icon-only ? "" : "View";
+        aria-label: "View";
+        icon: root.show-more-icon ? @image-url("../icons/fluent/MoreHorizontal20Regular.svg") : root.empty-icon;
+        expanded: panel.expanded;
+        activate => { panel.open(self.keyboard-active); }
+        request-open => { panel.open(true); }
+    }
+    panel := RMenuPopover {
+        x: trigger.x; y: trigger.y; width: trigger.width; height: trigger.height;
+        items: [
+            {id:"grid",name:"view",label:"Grid",kind:MenuChoice.checkbox,checked:root.grid,header:"Show"},
+            {id:"guides",name:"view",label:"Guides",kind:MenuChoice.checkbox,checked:root.guides,grouped:true},
+            {id:"ruler",name:"view",label:"Ruler",kind:MenuChoice.checkbox,disabled:true,grouped:true},
+            {id:"light",name:"mode",label:"Light",kind:MenuChoice.radio,checked:root.mode=="light",header:"Appearance",divider:true},
+            {id:"dark",name:"mode",label:"Dark",kind:MenuChoice.radio,checked:root.mode=="dark",grouped:true},
+            {id:"preview",name:"live",label:"Live preview",kind:MenuChoice.toggle,checked:root.preview,divider:true}
+        ];
+        change-value(name,id,value) => {
+            root.count += 1;
+            if name == "mode" { root.mode = id; }
+            else if name == "live" { root.preview = value; }
+            else if id == "grid" { root.grid = value; }
+            else if id == "guides" { root.guides = value; }
+        }
+        dismissed(key) => { trigger.restore-focus(key); }
+    }
+}

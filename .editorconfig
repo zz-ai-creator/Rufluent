@@ -1,0 +1,8 @@
+root = true
+
+[*]
+charset = utf-8
+
+# ASCII scripts work with or without BOM. Use BOM for Windows PowerShell 5.1.
+[*.ps1]
+charset = utf-8-bom

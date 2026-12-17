@@ -1,0 +1,38 @@
+import { RListbox } from "../base/listbox.slint";
+export component Probe inherits Window {
+ width:300px;height:340px;
+ out property <string> kShift:Key.Shift;
+ out property <string> kControl:Key.Control;
+ out property <string> kAlt:Key.Alt;
+ out property <string> kEscape:Key.Escape;
+ out property <string> kLeftArrow:Key.LeftArrow;
+ out property <string> kRightArrow:Key.RightArrow;
+ out property <string> kTab:Key.Tab;
+ out property <string> kBacktab:Key.Backtab;
+ out property <string> kUpArrow:Key.UpArrow;
+ out property <string> kDownArrow:Key.DownArrow;
+ out property <string> kHome:Key.Home;
+ out property <string> kEnd:Key.End;
+ out property <string> kSpace:Key.Space;
+ out property <string> kReturn:Key.Return;
+ out property <string> kPageUp:Key.PageUp;
+ out property <string> kPageDown:Key.PageDown;
+ in property <bool> manual;
+ in property <bool> controlled;
+ in property <bool> multi;
+ in property <bool> rtl;
+ out property <int> active:list.active-index;
+ out property <bool> focused:list.focused;
+ out property <int> ring:list.focus-visible-index;
+ pure function bit(i:int)->string {return list.checked(i)?"1":"0";}
+ out property <string> state:bit(0)+bit(1)+bit(2)+bit(3)+bit(4);
+ callback record(string);
+ list := RListbox {
+  x:24px;y:16px;width:252px;height:180px;
+  controlled:root.controlled; multiselect:root.multi; rtl:root.rtl; disable-auto-focus:root.manual; selected-index:2;
+  items:[{value:"Design",text:"Design"},{value:"Assets",text:"Assets",disabled:true},
+   {value:"Export",text:"Export",selected:true},{value:"Review",text:"Review"},{value:"Publish",text:"Publish"}];
+  option-select(i,v,on)=>{root.record(v+":"+(on?"1":"0"));}
+ }
+ FocusScope {y:294px;width:108px;height:32px;}
+}

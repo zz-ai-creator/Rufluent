@@ -1,0 +1,34 @@
+import { RMenuGroupContextProvider, RMenuGroupHeader, RMenuTriggerContextProvider, RMenuItem, RMenuDivider } from "../base/fluent-menu.slint";
+import { Scoped as S } from "../tokens/scoped.slint";
+export component Groups inherits Window {
+    in property <int> scheme;
+    in property <bool> rtl;
+    in property <bool> branch: true;
+    width: 300px; height: 252px; background: S.color-neutral-background1(scheme);
+    out property <string> first-id: first.header-id;
+    out property <string> second-id: second.header-id;
+    out property <bool> linked: first.header-id == files.header-id && second.header-id == tools.header-id;
+    out property <bool> indicated: recent.has-submenu;
+    out property <bool> overridden: save.has-submenu;
+    out property <bool> last: format-item.has-submenu;
+    out property <bool> sibling: export-item.has-submenu;
+    VerticalLayout {
+        x: 24px; y: 20px; width: 252px; height: self.preferred-height;
+        files := RMenuGroupContextProvider {
+            heading: "Files"; theme-index: root.scheme; rtl: root.rtl;
+            Rectangle { height: 32px; first := RMenuGroupHeader { x: 8px; width: parent.width - 16px; } }
+            RMenuTriggerContextProvider {
+                has-submenu: root.branch;
+                recent := RMenuItem { item:{label:"Recent"}; }
+                save := RMenuItem { item:{label:"Save"}; has-submenu: false; }
+            }
+        }
+        RMenuDivider { theme-index: root.scheme; }
+        tools := RMenuGroupContextProvider {
+            heading: "Tools"; theme-index: root.scheme; rtl: root.rtl;
+            Rectangle { height: 32px; second := RMenuGroupHeader { x: 8px; width: parent.width - 16px; } }
+            export-item := RMenuItem { item:{label:"Export"}; }
+            RMenuTriggerContextProvider { format-item := RMenuItem { item:{label:"Format",disabled:true}; } }
+        }
+    }
+}

@@ -1,0 +1,51 @@
+import { ROverflow } from "../base/overflow.slint";
+import { RFluentButton } from "../base/fluent-buttons.slint";
+import { Scoped as S } from "../tokens/scoped.slint";
+export component LongOverflowGallery inherits Window {
+    width: 560px; height: 340px;
+    in property <bool> dark;
+    private property <bool> wide;
+    private property <string> picked;
+    in property <int> scheme: dark ? 1 : 0;
+    background: S.color-neutral-background1(root.scheme);
+    title: "Long/" + strip.hidden-count + "/" + (strip.expanded ? strip.menu-cursor : -1) + "/" + picked;
+    strip := ROverflow {
+        theme-index: root.scheme;
+        x: 16px; y: 20px; width: root.wide ? 520px : 300px; height: 32px;
+        max-menu-height: 170px;
+        items: [
+            {id:"Save",text:"Save"},
+            {id:"Project settings",text:"Project settings"},
+            {id:"Copy",text:"Copy"},
+            {id:"Delete",text:"Delete"},
+            {id:"Duplicate",text:"Duplicate"},
+            {id:"Export",text:"Export"},
+            {id:"History",text:"History"},
+            {id:"Inspector",text:"Inspector"},
+            {id:"Layers",text:"Layers"},
+            {id:"Layout",text:"Layout"},
+            {id:"Playback",text:"Playback"},
+            {id:"Preview",text:"Preview"},
+            {id:"Properties",text:"Properties"},
+            {id:"Rename",text:"Rename"},
+            {id:"Timeline",text:"Timeline"},
+            {id:"Zoom",text:"Zoom"}
+        ];
+        invoked(id) => { root.picked = id; }
+    }
+    RFluentButton {
+        theme-index: root.scheme;
+        x: 16px; y: 260px; width: 120px; height: 32px; label: "Resize";
+        activate => { root.wide = !root.wide; }
+    }
+    RFluentButton {
+        theme-index: root.scheme;
+        x: 150px; y: 260px; width: 164px; height: 32px; label: "Open and resize";
+        activate => { strip.open(true); root.pending = true; }
+    }
+    private property <bool> pending;
+    Timer {
+        running: root.pending; interval: 300ms;
+        triggered => { root.pending = false; root.wide = !root.wide; }
+    }
+}

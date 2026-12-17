@@ -1,0 +1,20 @@
+import { FluentFonts } from "../base/typography.slint";
+import { RRadio } from "../base/radio.slint";
+import { RSearchBox } from "../base/search.slint";
+import { RSelect } from "../base/select.slint";
+import { ROption } from "../base/listbox.slint";
+import { ROptionGroup } from "../base/listbox.slint";
+import { REditableCombobox } from "../base/combobox.slint";
+import { RSpinButton } from "../base/spin.slint";
+export component LocaleForms inherits Window {
+ width:360px; height:360px; in-out property<string> system-lang <=> FluentFonts.system-lang;
+ Rectangle {
+ RRadio { x:16px; width:328px; height:32px; y:16px; label:"项目 Alpha"; }
+ RSearchBox { x:16px; width:328px; height:32px; y:62px; placeholder:"搜索音乐"; }
+ RSelect { x:16px; width:328px; height:32px; y:108px; options:[{label:"选择项目",value:"1"}]; }
+ ROptionGroup { x:16px; width:328px; height:32px; y:154px; label:"工作区"; }
+ ROption { x:16px; width:328px; height:32px; y:200px; text:"项目设置"; }
+ REditableCombobox { x:16px; width:328px; height:32px; y:246px; placeholder:"搜索文件"; }
+ RSpinButton { x:16px; width:328px; height:32px; y:292px; controlled:true; display-value:"12 个"; }
+ }
+}

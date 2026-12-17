@@ -1,0 +1,547 @@
+import { Tokens as T } from "../tokens/theme.slint";
+import { Scoped as S } from "../tokens/scoped.slint";
+import { RToast, ToastIntent } from "toast.slint";
+
+export enum ToastPosition { bottom-end, bottom, bottom-start, top-end, top, top-start }
+export enum ToastPoliteness { automatic, polite, assertive }
+export enum ToastBlurPolicy { inherit, pause, ignore }
+export struct ToastData {
+    blur-policy: ToastBlurPolicy,
+    politeness: ToastPoliteness,
+    heading: string, message: string, subtitle: string, intent: ToastIntent,
+    trigger: string, primary: string, secondary: string, inverted: bool,
+}
+struct Entry {
+    id: int, data: ToastData, position: ToastPosition, priority: float, timeout: duration,
+    active: bool, bulk: bool, done: bool, paused: bool, revision: int, resume-ticket: int,
+    changed-at: duration, settled: bool,
+}
+
+// Keep clocks indexed by arrival order even when the top stack reverses.
+component RToastClock inherits Rectangle {
+    in property <duration> timeout;
+    in property <bool> active;
+    in property <bool> paused;
+    in property <int> revision;
+    in property <int> resume-ticket;
+    changed resume-ticket => { transient-pause = false; }
+    in property <bool> hovered;
+    in property <bool> window-active;
+    in property <bool> pause-on-blur;
+    // React mouseleave and window focus both resume a transient pause.
+    private property <bool> transient-pause;
+    changed hovered => { transient-pause = hovered; }
+    changed window-active => { if pause-on-blur { transient-pause = !window-active; } }
+    private property <bool> suspended: paused || transient-pause;
+    callback expired();
+    private property <duration> remaining;
+    private property <duration> started;
+    private property <bool> ticking;
+    private property <bool> enabled: active && timeout >= 0ms;
+    function reset() {
+        ticking = false;
+        remaining = timeout;
+        started = animation-tick();
+        ticking = enabled && !suspended;
+        // Equal intervals do not invalidate the timer binding on a content update.
+        if ticking { expiry.restart(); }
+    }
+    init => { reset(); }
+    changed enabled => { reset(); }
+    changed revision => { reset(); }
+    changed suspended => {
+        if suspended && ticking {
+            remaining = max(0ms,remaining - (animation-tick() - started));
+            ticking = false;
+        } else if !suspended && enabled {
+            started = animation-tick();
+            ticking = true;
+        }
+    }
+    expiry := Timer {
+        running: root.ticking; interval: max(1ms,root.remaining);
+        triggered => { root.ticking = false; root.expired(); }
+    }
+}
+
+// Invert Fluent curveEasyEase's x coordinate before evaluating its y coordinate.
+// RCollapseDelayed uses fixed React motion tokens, independent of provider CSS durations.
+component RCollapseDelayed inherits Rectangle {
+    in property <bool> reduced;
+    private property <duration> size-time: reduced ? 1ms : 200ms;
+    private property <duration> fade-time: reduced ? 1ms : 400ms;
+    in property <duration> time;
+    in property <bool> closing;
+    public pure function ease(v:float) -> float {
+        let t = clamp(v,0,1);
+        let u = t - t*(1 - t)*(0.02*t - 0.01);
+        return u*u*(3 - 2*u);
+    }
+    out property <float> extent: closing ?
+        1 - ease((time - 400ms)/size-time) :
+        ease(time/size-time);
+    out property <float> alpha: closing ?
+        1 - ease(time/fade-time) :
+        ease((time - 200ms)/fade-time);
+}
+
+export component RToaster inherits FocusScope {
+    in property <int> theme-index: -1;
+    in property <bool> rtl;
+    in property <float> priority;
+    in property <int> limit: 2147483647;
+    in property <duration> timeout: 3000ms;
+    in property <ToastPosition> position: bottom-end;
+    in property <length> horizontal: 20px;
+    in property <length> centered-offset;
+    in property <length> vertical: 16px;
+    in property <bool> pause-on-window-blur;
+    in property <bool> window-active: true;
+    in property <bool> paused;
+    in property <bool> animated: T.motion-enabled;
+    in property <bool> reduced-motion: T.reduced-motion;
+    in property <duration> sample-time: -1ms;
+    private property <float> speed: clamp(T.motion-speed,0.25,2);
+    private property <duration> enter-span: 200ms + (reduced-motion ? 1ms : 400ms);
+    private property <duration> exit-span: 400ms + (reduced-motion ? 1ms : 200ms);
+    private property <int> clearing-before;
+    private property <duration> cleared-at;
+    out property <int> leaving;
+    out property <int> showing;
+    out property <int> waiting;
+    callback status(int,string);
+    // Hosts may route announcements to their own live region.
+    in property <bool> external-announcer;
+    callback announce(string,bool);
+    out property <string> live-message;
+    out property <bool> live-assertive;
+    private property <bool> speaking;
+    private property <[string]> urgent-messages: [];
+    private property <[string]> polite-messages: [];
+    function speak(i:int) {
+        if !valid(i) || !entries[i].active { return; }
+        let focused=index-of(focused-id);
+        if focused >= 0 && entries[focused].position == entries[i].position { return; }
+        let data=entries[i].data;
+        let text=data.heading + data.trigger +
+            (data.message == "" ? "" : data.message + data.subtitle) +
+            (data.primary == "" ? "" : data.primary + data.secondary);
+        let urgent=data.politeness == ToastPoliteness.assertive ||
+            (data.politeness == ToastPoliteness.automatic && data.intent != ToastIntent.none && data.intent != ToastIntent.info);
+        announce(text,urgent);
+        if external-announcer || (speaking && live-message == text) { return; }
+        if !speaking { live-message=text; live-assertive=urgent; speaking=true; }
+        else if urgent { urgent-messages.push(text); }
+        else { polite-messages.push(text); }
+    }
+    Timer {
+        running: root.speaking; interval: 500ms;
+        triggered => {
+            if root.urgent-messages.length > 0 {
+                root.live-assertive=true; root.live-message=root.urgent-messages[0]; root.urgent-messages.remove(0);
+            } else if root.polite-messages.length > 0 {
+                root.live-assertive=false; root.live-message=root.polite-messages[0]; root.polite-messages.remove(0);
+            } else { root.live-message=""; root.speaking=false; root.live-assertive=false; }
+        }
+    }
+    for urgency in 2: Rectangle {
+        width: 1px; height: 1px; x: 0px; y: 0px;
+        accessible-role: text;
+        accessible-live-region: urgency == 1 ? assertive : polite;
+        accessible-label: !root.external-announcer && root.live-assertive == (urgency == 1) ? root.live-message : "";
+    }
+    callback action(int,int) -> bool;
+    private property <[Entry]> entries;
+    // Arrival IDs survive model compaction. Entries remain sorted by ID.
+    private property <int> next-id;
+    pure function half(b:{lo:int,hi:int},id:int) -> {lo:int,hi:int} {
+        if b.lo >= b.hi { return b; }
+        let mid=floor((b.lo+b.hi)/2);
+        return entries[mid].id < id ? {lo:mid+1,hi:b.hi} : {lo:b.lo,hi:mid};
+    }
+    pure function four(b:{lo:int,hi:int},id:int) -> {lo:int,hi:int} {
+        if b.lo >= b.hi { return b; }
+        return half(half(half(half(b,id),id),id),id);
+    }
+    pure function index-of(id:int) -> int {
+        if id < 0 || id >= next-id || entries.length == 0 { return -1; }
+        let tail=entries.length - 1;
+        if entries[tail].id == id { return tail; }
+        let a=four(four({lo:0,hi:tail},id),id);
+        let b=four(four(a,id),id);
+        let i=four(four(four(four(b,id),id),id),id).lo;
+        return i < entries.length && entries[i].id == id ? i : -1;
+    }
+    // Remove in reverse order outside callbacks. Keep focus and bulk scans stable.
+    private property <int> prune;
+    function reclaim() {
+        if prune <= 0 { return; }
+        prune -= 1;
+        let i=prune;
+        if i >= entries.length || entries[i].active || (!entries[i].done && i >= clearing-before) { return; }
+        entries.remove(i);
+        if i < clearing-before { clearing-before -= 1; }
+        if i < scan { scan -= 1; }
+        if i < best { best -= 1; }
+    }
+    Timer {
+        running: root.prune > 0 && root.remaining == 0 && root.close-next >= root.close-end &&
+            root.bulk-next >= root.bulk-end*6;
+        interval: 1ms;
+        triggered => {
+            root.reclaim(); root.reclaim(); root.reclaim(); root.reclaim();
+            root.reclaim(); root.reclaim(); root.reclaim(); root.reclaim();
+        }
+    }
+    private property <int> hover-id: -1;
+    out property <int> focused-id: -1;
+    out property <bool> container-focus;
+    out property <int> focused-action: -1;
+    function focus-card(id:int) {
+        self.focus();
+        container-focus = true;
+        focused-action = -1;
+        focused-id = id;
+    }
+    callback restore-focus();
+    private property <bool> return-to-owner;
+    private property <int> pending-return: -1;
+    private property <int> tab-id: -1;
+    private property <bool> reverse-tab;
+    private property <bool> keyboard-ring;
+    private property <int> cursor;
+    private property <int> stride;
+    private property <int> remaining;
+    private property <bool> all-positions;
+    private property <ToastPosition> search-position;
+    function sync-focus(id:int,slot:int) {
+        if slot >= 0 { focused-id = id; focused-action = slot; container-focus = false; }
+        else if focused-id == id && !container-focus { focused-id = -1; focused-action = -1; }
+    }
+    focus-lost => {
+        if container-focus { container-focus = false; focused-id = -1; focused-action = -1; }
+    }
+    function return-focus() {
+        pending-return = -1; remaining = 0;
+        container-focus = false; focused-id = -1; focused-action = -1;
+        if return-to-owner { return-to-owner = false; restore-focus(); }
+    }
+    function seek() {
+        if remaining <= 0 { return; }
+        remaining -= 1;
+        if cursor < 0 { cursor = entries.length - 1; }
+        if cursor >= entries.length { cursor = 0; }
+        if valid(cursor) && entries[cursor].active && (all-positions || entries[cursor].position == search-position) {
+            remaining = 0;
+            focus-card(entries[cursor].id);
+            return;
+        }
+        cursor += stride;
+        if remaining == 0 && all-positions { return-focus(); }
+    }
+    function seek-batch() { seek(); seek(); seek(); seek(); seek(); seek(); seek(); seek(); }
+    Timer {
+        running: root.remaining > 0; interval: 1ms;
+        triggered => { root.seek-batch(); }
+    }
+    public function focus-latest() {
+        if showing == 0 { return; }
+        return-to-owner = true; keyboard-ring = true;
+        all-positions = true; stride = -1;
+        remaining = entries.length; cursor = remaining - 1;
+        seek-batch();
+    }
+    function move(down:bool) {
+        let i = index-of(focused-id);
+        if !valid(i) { return; }
+        search-position = entries[i].position;
+        let above = search-position == ToastPosition.top-start || search-position == ToastPosition.top || search-position == ToastPosition.top-end;
+        stride = down != above ? 1 : -1;
+        cursor = i + stride; remaining = entries.length; all-positions = false;
+        seek-batch();
+    }
+    function restore-after(id:int) {
+        if pending-return != id { return; }
+        pending-return = -1;
+        if showing == 0 { return-focus(); }
+        else {
+            all-positions = true; stride = -1;
+            remaining = entries.length; cursor = remaining - 1;
+            seek-batch();
+        }
+    }
+    private property <int> scan;
+    private property <int> best: -1;
+    // Each completed exit can promote one waiter even during overlapping exits.
+    private property <int> promotions;
+    function release-slot() {
+        if waiting > promotions && showing + promotions < limit { promotions += 1; }
+    }
+    public function dispatch(data:ToastData) -> int {
+        return enqueue(data,position,priority,timeout);
+    }
+    public function enqueue(data:ToastData,pos:ToastPosition,priority:float,lifetime:duration) -> int {
+        if showing + waiting + leaving == 0 { clear(); }
+        let id = next-id; next-id += 1;
+        // Dispatch sees the visible set immediately. Waiting entries are promoted on unmount.
+        let show = showing + promotions < limit;
+        entries.push({id:id,data:data,position:pos,priority:priority,timeout:lifetime,active:show,changed-at:animation-tick(),settled:!animated});
+        if show { showing += 1; } else { waiting += 1; }
+        status(id,"queued");
+        if show { speak(index-of(id)); }
+        if show && !animated { status(id,"visible"); }
+        return id;
+    }
+    pure function valid(i:int) -> bool { return i >= clearing-before && i < entries.length && !entries[i].done; }
+    public function update(id:int,data:ToastData,lifetime:duration) {
+        let i = index-of(id);
+        if valid(i) {
+            entries[i].data = data;
+            entries[i].timeout = lifetime;
+            entries[i].revision += 1;
+            speak(i);
+        }
+    }
+    public function pause(id:int,value:bool) {
+        let i = index-of(id);
+        if valid(i) && entries[i].active {
+            entries[i].paused = value;
+            if !value { entries[i].resume-ticket += 1; }
+        }
+    }
+    public function dismiss(id:int) { remove-toast(id,false,false); }
+    public function close(id:int) { remove-toast(id,true,false); }
+    function remove-toast(id:int,by-user:bool,bulk:bool) {
+        let i = index-of(id);
+        if !valid(i) || !entries[i].active { return; }
+        showing -= 1;
+        if hover-id == id { hover-id = -1; }
+        if focused-id == id {
+            pending-return = id; focused-id = -1; focused-action = -1; container-focus = false;
+        }
+        if animated || bulk {
+            leaving += 1;
+            // CollapseDelayed starts a fresh exit even when entry was interrupted.
+            entries[i].changed-at = animation-tick();
+        } else { entries[i].active = false; }
+        entries[i].bulk = bulk;
+        entries[i].done = true;
+        scan = clearing-before; best = -1;
+        if by-user { status(id,"dismissed"); }
+        if !animated && !bulk { release-slot(); prune=max(prune,i+1); status(id,"unmounted"); restore-after(id); }
+    }
+    // Escape closes only the visible set. Hold promotion until the scan ends.
+    private property <int> close-next;
+    private property <int> close-end;
+    function close-one() {
+        if close-next >= close-end { return; }
+        let id = entries[close-next].id;
+        close-next += 1;
+        remove-toast(id,true,true);
+    }
+    function close-batch() {
+        close-one(); close-one(); close-one(); close-one();
+        close-one(); close-one(); close-one(); close-one();
+    }
+    public function close-visible() {
+        close-next = clearing-before;
+        close-end = entries.length;
+        bulk-end = entries.length; bulk-next = 0;
+        return-focus();
+        close-batch();
+    }
+    Timer {
+        running: root.close-next < root.close-end; interval: 1ms;
+        triggered => { root.close-batch(); }
+    }
+    public function dismiss-all() {
+        return-focus();
+        close-end = 0; promotions = 0;
+        bulk-end = entries.length; bulk-next = 0;
+        clearing-before = entries.length; prune=entries.length; cleared-at = animation-tick();
+        leaving += showing; showing = 0; waiting = 0;
+        hover-id = -1; focused-id = -1; scan = clearing-before; best = -1;
+    }
+    function clear() {
+        remaining = 0; pending-return = -1; container-focus = false;
+        bulk-end = 0; bulk-next = 0;
+        promotions = 0; prune = 0; entries = []; clearing-before = 0;
+        hover-id = -1; focused-id = -1; focused-action = -1; showing = 0; waiting = 0; leaving = 0; scan = 0; best = -1;
+    }
+    // A single clock preserves event order when several exits finish together.
+    private property <int> bulk-end;
+    private property <int> bulk-next;
+    // React unmounts by position slot, with newest-first traversal in top stacks.
+    private property <[ToastPosition]> exit-order: [
+        ToastPosition.bottom, ToastPosition.bottom-start, ToastPosition.bottom-end,
+        ToastPosition.top-start, ToastPosition.top-end, ToastPosition.top
+    ];
+    function finish-next() {
+        if bulk-next >= bulk-end*6 { return; }
+        let slot=floor(bulk-next/bulk-end);
+        let offset=mod(bulk-next,bulk-end);
+        let i=slot < 3 ? offset : bulk-end - 1 - offset;
+        bulk-next+=1;
+        if i<entries.length && entries[i].position == exit-order[slot] &&
+           (i<clearing-before || entries[i].bulk) { finish(i); }
+    }
+    function finish-batch() {
+        finish-next(); finish-next(); finish-next(); finish-next();
+        finish-next(); finish-next(); finish-next(); finish-next();
+    }
+    Timer {
+        running: root.close-next >= root.close-end && root.bulk-next < root.bulk-end*6 &&
+            (!root.animated || root.sample-time < 0ms);
+        interval: root.animated && root.bulk-next == 0 ? root.exit-span/root.speed : 1ms;
+        triggered => {
+            root.finish-batch(); root.finish-batch(); root.finish-batch();
+            root.finish-batch(); root.finish-batch(); root.finish-batch();
+        }
+    }
+    function finish(i:int) {
+        if i >= entries.length || !entries[i].active { return; }
+        if entries[i].done || i < clearing-before {
+            entries[i].active = false;
+            leaving -= 1; release-slot(); prune=max(prune,i+1);
+            let id = entries[i].id;
+            status(id,"unmounted");
+            restore-after(id);
+        } else if !entries[i].settled {
+            entries[i].settled = true;
+            status(entries[i].id,"visible");
+        }
+    }
+    Timer {
+        running: root.entries.length > 0 && root.showing + root.waiting + root.leaving == 0;
+        interval: 1ms;
+        triggered => { if root.showing + root.waiting + root.leaving == 0 { root.clear(); } }
+    }
+    function inspect() {
+        if scan >= entries.length { return; }
+        if !entries[scan].done && !entries[scan].active &&
+           (best < 0 || entries[scan].priority < entries[best].priority) { best = scan; }
+        scan += 1;
+    }
+    function chunk() { inspect(); inspect(); inspect(); inspect(); inspect(); inspect(); inspect(); inspect(); }
+    Timer {
+        running: root.close-next >= root.close-end && root.waiting > 0 && root.showing < root.limit &&
+            (root.promotions > 0 || root.showing + root.leaving < root.limit); interval: 1ms;
+        triggered => {
+            root.chunk(); root.chunk(); root.chunk(); root.chunk();
+            if root.scan >= root.entries.length && root.best >= 0 {
+                let i = root.best;
+                root.best = -1; root.scan = root.clearing-before;
+                root.entries[i].changed-at = animation-tick();
+                root.entries[i].settled = !root.animated;
+                root.entries[i].active = true;
+                if root.promotions > 0 { root.promotions -= 1; }
+                root.waiting -= 1; root.showing += 1;
+                root.speak(i);
+                if !root.animated { root.status(root.entries[i].id,"visible"); }
+            }
+        }
+    }
+    capture-key-pressed(e) => {
+        keyboard-ring = true;
+        if focused-id >= 0 && (e.text == Key.DownArrow || e.text == Key.UpArrow) {
+            move(e.text == Key.DownArrow); return accept;
+        }
+        if focused-id >= 0 && e.text == Key.Tab {
+            // Tabster visits the container on the reverse path only.
+            let first = entries[index-of(focused-id)].data.trigger == "" ? 1 : 0;
+            if e.modifiers.shift && focused-action == first {
+                focus-card(focused-id);
+            } else {
+                reverse-tab = e.modifiers.shift;
+                tab-id = focused-id;
+            }
+            return accept;
+        }
+        if e.text == Key.Delete && focused-id >= 0 { close(focused-id); return accept; }
+        if e.text == Key.Escape { close-visible(); return accept; }
+        return reject;
+    }
+    for item[i] in root.entries: RToastClock {
+        property <bool> closing: item.done || i < root.clearing-before;
+        active: item.active && item.settled && !closing; timeout: item.timeout; revision: item.revision;
+        paused: root.paused || root.focused-id >= 0 || item.paused;
+        resume-ticket: item.resume-ticket;
+        hovered: root.hover-id == item.id;
+        window-active: root.window-active;
+        pause-on-blur: item.data.blur-policy == ToastBlurPolicy.inherit ?
+            root.pause-on-window-blur : item.data.blur-policy == ToastBlurPolicy.pause;
+        Timer {
+            running: item.active && !item.settled && !item.done && i >= root.clearing-before && root.sample-time < 0ms;
+            interval: root.animated ? root.enter-span/root.speed : 1ms;
+            triggered => { root.finish(i); }
+        }
+        Timer {
+            running: item.active && item.done && !item.bulk && i >= root.clearing-before && (!root.animated || root.sample-time < 0ms);
+            interval: root.animated ? root.exit-span/root.speed : 1ms;
+            triggered => { root.finish(i); }
+        }
+        expired => { root.close(item.id); }
+    }
+    for pos in [ToastPosition.top-start,ToastPosition.top,ToastPosition.top-end,
+                ToastPosition.bottom-start,ToastPosition.bottom,ToastPosition.bottom-end]: Rectangle {
+        stack := VerticalLayout {
+            width: 292px; height: self.preferred-height;
+            property <bool> above: pos == ToastPosition.top || pos == ToastPosition.top-start || pos == ToastPosition.top-end;
+            property <bool> centered: pos == ToastPosition.top || pos == ToastPosition.bottom;
+            property <bool> at-start: pos == ToastPosition.top-start || pos == ToastPosition.bottom-start;
+            x: centered ? (root.width - self.width)/2 + root.centered-offset :
+                at-start != root.rtl ? root.horizontal : root.width - self.width - root.horizontal;
+            y: above ? root.vertical : root.height - root.vertical - self.height;
+            for row[j] in root.entries: VerticalLayout {
+                property <int> idx: stack.above ? root.entries.length - 1 - j : j;
+                property <Entry> record: root.entries[idx];
+                property <bool> on-screen: record.active && record.position == pos;
+                if on-screen: RCollapseDelayed {
+                    reduced: root.reduced-motion;
+                    closing: parent.record.done || parent.idx < root.clearing-before;
+                    time: !root.animated || (!self.closing && parent.record.settled) ? max(root.enter-span,root.exit-span) :
+                        root.sample-time >= 0ms ? root.sample-time :
+                        (animation-tick() - (parent.idx < root.clearing-before && !parent.record.done ?
+                            root.cleared-at : parent.record.changed-at))*root.speed;
+                    height: (16px + card.height)*self.extent;
+                    opacity: self.alpha;
+                    property <Entry> record: parent.record;
+                    property <int> idx: parent.idx;
+                    property <bool> on-screen: parent.on-screen;
+                    property <bool> enter-actions: root.tab-id >= 0 && root.tab-id == self.record.id;
+                    changed enter-actions => {
+                        if self.enter-actions {
+                            root.tab-id = -1;
+                            card.cycle(root.reverse-tab);
+                        }
+                    }
+                    card := RToast { theme-index: root.theme-index;
+                        x: 0px; y: 16px * parent.extent;
+                        rtl: root.rtl; managed: true;
+                        heading: parent.record.data.heading; message: parent.record.data.message;
+                        subtitle: parent.record.data.subtitle; intent: parent.record.data.intent;
+                        inverted: parent.record.data.inverted; trigger: parent.record.data.trigger;
+                        primary: parent.record.data.primary; secondary: parent.record.data.secondary;
+                        changed focused-action => { root.sync-focus(parent.record.id,self.focused-action); }
+                        changed hovering => {
+                            let id = parent.record.id;
+                            if parent.on-screen && self.hovering { root.hover-id = id; }
+                            else if root.hover-id == id { root.hover-id = -1; }
+                        }
+                        action(k) => {
+                            root.keyboard-ring = self.keyboard-focus;
+                            return root.action(parent.record.id,k);
+                        }
+                        closed => { root.close(parent.record.id); }
+                    }
+                    if root.keyboard-ring && root.container-focus && root.focused-id == self.record.id: Rectangle {
+                        x: -2px; y: card.y - 2px;
+                        width: card.width + 4px; height: card.height + 4px;
+                        border-color: S.color-stroke-focus2(root.theme-index); border-width: S.stroke-width-thick(root.theme-index);
+                        border-radius: S.border-radius-medium(root.theme-index) + 2px;
+                    }
+                }
+            }
+        }
+    }
+}

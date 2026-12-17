@@ -1,0 +1,24 @@
+import { RFluentButton, ButtonSize, ButtonShape, ButtonAppearance } from "../base/fluent-buttons.slint";
+import { Scoped as S } from "../tokens/scoped.slint";
+export component ButtonFocusGallery inherits Window {
+    width: 720px; height: 504px;
+    in property <int> scheme;
+    in property <bool> icon-only;
+    background: S.color-neutral-background1(root.scheme);
+    private property <int> current: -1;
+    title: "Button/" + current;
+    for index[i] in 45: RFluentButton {
+        theme-index: root.scheme;
+        label: root.icon-only ? "" : "Save";
+        aria-label: root.icon-only ? "Dismiss" : self.label;
+        icon: root.icon-only ? @image-url("../icons/fluent/DismissRegular.svg") : @image-url("");
+        size: [ButtonSize.small, ButtonSize.medium, ButtonSize.large][mod(floor(i/5),3)];
+        shape: [ButtonShape.rounded, ButtonShape.square, ButtonShape.circular][floor(i/15)];
+        appearance: [ButtonAppearance.secondary, ButtonAppearance.primary, ButtonAppearance.outline,
+            ButtonAppearance.subtle, ButtonAppearance.transparent][mod(i,5)];
+        width: self.preferred-width; height: self.preferred-height;
+        x: mod(i,5)*144px + (144px - self.width)/2;
+        y: floor(i/5)*56px + (56px - self.height)/2;
+        changed keyboard-active => { if self.keyboard-active { root.current = i; } }
+    }
+}

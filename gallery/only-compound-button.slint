@@ -1,0 +1,36 @@
+import { RCompoundButton, RFluentButton, ButtonSize } from "../base/fluent-buttons.slint";
+import { Scoped as S } from "../tokens/scoped.slint";
+
+export component CompoundGallery inherits Window {
+    title: "Compound buttons";
+    width: 740px; height: 454px;
+    in property <int> theme-index;
+    in-out property <bool> rtl;
+    in-out property <bool> trailing;
+    in-out property <bool> disabled;
+    background: S.color-neutral-background1(root.theme-index);
+    for scale[i] in [ButtonSize.small,ButtonSize.medium,ButtonSize.large]: Rectangle {
+        x: 24px; y: 12px + i*124px; width: 692px; height: 116px;
+        for column in 4: RCompoundButton {
+            x: [0px,184px,368px,574px][column]; y: (parent.height - self.height)/2;
+            width: column == 3 ? self.preferred-width : 160px; height: self.preferred-height;
+            rtl: root.rtl; theme-index: root.theme-index; size: scale;
+            enabled: !root.disabled;
+            label: column == 3 ? "" : "Save";
+            description: ["","Save a copy","Save a separate copy of this document",""][column];
+            aria-label: column == 3 ? "Save" : self.label + (self.description == "" ? "" : " " + self.description);
+            icon-after: root.trailing;
+            icon: column > 1 ? @image-url("../icons/fluent/Save20Regular.svg") : @image-url("");
+            appearance: column == 2 ? primary : secondary;
+        }
+    }
+    for item[i] in ["Toggle direction","Move icon","Toggle disabled"]: RFluentButton {
+        x: 24px + i*184px; y: 400px; width: 160px; height: self.preferred-height;
+        label: item; theme-index: root.theme-index;
+        activate => {
+            if i == 0 { root.rtl = !root.rtl; }
+            else if i == 1 { root.trailing = !root.trailing; }
+            else { root.disabled = !root.disabled; }
+        }
+    }
+}

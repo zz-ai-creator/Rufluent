@@ -1,0 +1,453 @@
+import { FluentFonts } from "typography.slint";
+import { Scoped as S } from "../tokens/scoped.slint";
+import { Tokens as T } from "../tokens/theme.slint";
+
+export enum RatingSize { small, medium, large, extra-large }
+export enum RatingColor { neutral, brand, marigold }
+export component RRatingItem inherits Rectangle {
+    in property <int> theme-index: -1;
+    in property <float> value;
+    in property <bool> rtl;
+    in property <float> displayed;
+    in property <bool> compact;
+    in property <float> fill: compact || displayed >= value ? 1 : displayed >= value - 0.5 ? 0.5 : 0;
+    in property <RatingColor> tone;
+    in property <bool> interactive;
+    in property <image> solid: @image-url("../icons/fluent/Star20Filled.svg");
+    in property <image> outline: @image-url("../icons/fluent/Star20Regular.svg");
+    private property <color> ink: tone == RatingColor.brand ? S.color-brand-foreground1(root.theme-index) :
+        tone == RatingColor.marigold ? S.color-palette-marigold-border-active(root.theme-index) : S.color-neutral-foreground1(root.theme-index);
+    private property <color> muted: tone == RatingColor.brand ? S.color-brand-background2(root.theme-index) :
+        tone == RatingColor.marigold ? S.color-palette-marigold-background2(root.theme-index) : S.color-neutral-background6(root.theme-index);
+    if root.fill > 0: Rectangle {
+        x: root.rtl ? parent.width - self.width : 0px; width: parent.width*min(root.fill,1); clip: true;
+        Image { accessible-role:none; x: -parent.x; width: root.width; height: root.height; source: root.solid; colorize: root.ink; }
+    }
+    if root.fill < 1: Rectangle {
+        x: root.rtl ? 0px : parent.width*max(0,root.fill); width: parent.width*(1 - max(0,root.fill)); clip: true;
+        Image { accessible-role:none; x: -parent.x; width: root.width; height: root.height; source: root.interactive ? root.outline : root.solid;
+            colorize: root.interactive ? root.ink : root.muted; }
+    }
+}
+global RatingNames { in-out property <int> counter; }
+export component RRatingItemProvider inherits Rectangle {
+    in property <int> theme-index: -1;
+    in property <RatingSize> size: medium;
+    in property <RatingColor> tone;
+    in property <int> maximum: 5;
+    in property <image> solid: @image-url("../icons/fluent/Star20Filled.svg");
+    in property <image> outline: @image-url("../icons/fluent/Star20Regular.svg");
+    in property <string> label;
+    out property <length> unit: size == RatingSize.small ? 12px : size == RatingSize.medium ? 16px : size == RatingSize.large ? 20px : 28px;
+    in property <bool> interactive;
+    in property <bool> compact;
+    in property <bool> controlled;
+    in property <bool> rtl;
+    in property <bool> half;
+    in property <bool> enabled: true;
+    private property <string> generated-name;
+    init => { RatingNames.counter += 1; generated-name = "rating-" + RatingNames.counter; }
+    in property <string> name: generated-name;
+    in property <float> default-value;
+    private property <bool> mounted;
+    private property <float> initial-value;
+    Timer {
+        interval: 1ms;
+        running: root.interactive && !root.mounted;
+        triggered => {
+            root.initial-value = root.value;
+            root.mounted = true;
+            root.update-options();
+        }
+    }
+    in-out property <float> value: mounted ? initial-value : default-value;
+    private property <float> rounded: floor(value*2 + 0.5)/2;
+    // Form reset affects the backing radio inputs, not the rendered rating.
+    private property <bool> reset-pending;
+    private property <int> prior-maximum;
+    private property <bool> prior-half;
+    // A newly mounted radio may be default-checked while earlier defaults
+    // survive. Keep sorted prefixes and reuse discarded slots after a shrink.
+    // Store the one-based star number for both input types.
+    private property <[int]> full-defaults: [];
+    private property <[int]> half-defaults: [];
+    private property <int> full-count;
+    private property <int> half-count;
+    private property <float> reset-score: max(
+        full-count > 0 ? full-defaults[full-count - 1] : 0,
+        half-count > 0 ? half-defaults[half-count - 1] - 0.5 : 0);
+    pure function narrow(b:{lo:int,hi:int},fraction:bool) -> {lo:int,hi:int} {
+        if b.lo >= b.hi { return b; }
+        let mid = b.lo + floor((b.hi - b.lo)/2);
+        let score = fraction ? half-defaults[mid] : full-defaults[mid];
+        return score <= maximum ? {lo:mid+1,hi:b.hi} : {lo:b.lo,hi:mid};
+    }
+    pure function narrow-four(b:{lo:int,hi:int},f:bool) -> {lo:int,hi:int} {
+        return narrow(narrow(narrow(narrow(b,f),f),f),f);
+    }
+    pure function retained(n:int,f:bool) -> int {
+        let b = narrow-four({lo:0,hi:n},f);
+        if b.lo == b.hi { return b.lo; }
+        let c = narrow-four(narrow-four(narrow-four(b,f),f),f);
+        if c.lo == c.hi { return c.lo; }
+        return narrow-four(narrow-four(narrow-four(narrow-four(c,f),f),f),f).lo;
+    }
+    function update-options() {
+        if !mounted { return; }
+        reset-pending = false;
+        if maximum < prior-maximum {
+            full-count = retained(full-count,false);
+            half-count = retained(half-count,true);
+        }
+        if !half { half-count = 0; }
+        // Newly mounted radios take their default from the current rating.
+        if rounded > 0 && rounded <= maximum {
+            if rounded == floor(rounded) && rounded > prior-maximum {
+                if full-count == full-defaults.length { full-defaults.push(ceil(rounded)); }
+                else { full-defaults[full-count] = ceil(rounded); }
+                full-count += 1;
+            }
+            if rounded != floor(rounded) && half && (!prior-half || rounded > prior-maximum) {
+                if half-count == half-defaults.length { half-defaults.push(ceil(rounded)); }
+                else { half-defaults[half-count] = ceil(rounded); }
+                half-count += 1;
+            }
+        }
+        prior-maximum = maximum;
+        prior-half = half;
+    }
+    private property <float> input-score: reset-pending ? reset-score : rounded;
+    out property <float> checked-value: input-score >= step && input-score <= maximum && input-score/step == floor(input-score/step) ? input-score : 0;
+    public function reset-form() {
+        if interactive && mounted { reset-pending = true; }
+    }
+    changed value => { reset-pending = false; }
+    out property <bool> submits-value: interactive && enabled && name != "" && checked-value > 0;
+    out property <string> form-value: checked-value > 0 ? "" + checked-value : "";
+    out property <int> focused-index: focused ? index : -1;
+    private property <float> cursor-score;
+    private property <int> cursor: round(cursor-score/step) - 1;
+    changed half => { update-options(); reconcile-focus(); }
+    changed maximum => { update-options(); reconcile-focus(); }
+    function reconcile-focus() {
+        if cursor-score > maximum || (!half && cursor-score != floor(cursor-score)) {
+            cursor-score = 0;
+            armed-score = 0;
+            if focused { keys.clear-focus(); }
+        }
+    }
+    // Space belongs to the focused radio, even though the group shares one FocusScope.
+    private property <float> armed-score;
+    private property <bool> pending-choice;
+    in property <[string]> item-labels;
+    callback selected(float);
+    // Fluent clears hover on leaving the group, including its trailing blank area.
+    private property <float> last-hover;
+    out property <float> preview: hit.has-hover && enabled && interactive ?
+        (over-item ? pointer-value : last-hover > 0 && last-hover <= maximum ? last-hover : rounded) : rounded;
+    out property <bool> focused: keys.has-focus;
+    private property <bool> keyboard;
+    private property <float> step: half ? 0.5 : 1;
+    private property <int> count: max(0,round(self.maximum / step));
+    private property <int> index: focused && cursor >= 0 && cursor < count ? cursor : max(0,round(checked-value / step) - 1);
+    private property <int> columns: max(1,floor(self.width/unit));
+    private property <int> rows: ceil(max(0,maximum)/columns);
+    preferred-width: self.unit * max(0,self.maximum);
+    preferred-height: rows*unit;
+    private property <length> row-height: max(unit,self.height/max(1,rows));
+    // Use the same logical grid for painting, keyboard focus and UI Automation.
+    pure public function item-x(item:int) -> length {
+        let offset = mod(item,columns)*unit;
+        return rtl ? root.width - offset - unit : offset;
+    }
+    pure public function item-y(item:int) -> length {
+        return floor(item/columns)*row-height;
+    }
+    private property <length> inline-pointer: rtl ? self.width - hit.mouse-x : hit.mouse-x;
+    private property <int> pointer-column: rtl ? ceil(inline-pointer/unit) - 1 : floor(inline-pointer/unit);
+    private property <int> pointer-row: floor(hit.mouse-y/row-height);
+    private property <int> pointer-item: pointer-row*columns + pointer-column;
+    private property <bool> over-item: pointer-column >= 0 && pointer-column < columns &&
+        pointer-item >= 0 && pointer-item < maximum && hit.mouse-y - pointer-row*row-height < unit;
+    private property <float> pointer-value: pointer-item +
+        (half && (rtl ? inline-pointer - pointer-column*unit <= unit/2 : inline-pointer - pointer-column*unit < unit/2) ? 0.5 : 1);
+    forward-focus: keys;
+    accessible-role: groupbox; accessible-label: self.label;
+    accessible-enabled: enabled;
+    accessible-item-count: interactive ? count : 0;
+    accessible-delegate-focus: focused-index;
+    function choose(score:float) {
+        if !interactive || !enabled || count == 0 { return; }
+        if score != armed-score { armed-score = 0; }
+        cursor-score = score;
+        pending-choice = controlled && checked-value == 0;
+        reset-pending = false;
+        if score == checked-value { return; }
+        if !controlled { value = score; }
+        selected(score);
+    }
+    @children
+    for i in root.interactive && root.keyboard && root.focused ? 1 : 0: Rectangle {
+        x: root.item-x(floor(root.index*root.step));
+        y: root.item-y(floor(root.index*root.step));
+        width: root.unit; height: root.unit;
+        Rectangle {
+            x: -2px; y: -2px; width: parent.width + 4px; height: parent.height + 4px;
+            border-radius: S.border-radius-medium(root.theme-index); border-width: S.stroke-width-thick(root.theme-index); border-color: S.color-stroke-focus2(root.theme-index);
+        }
+    }
+    for idx in root.interactive ? root.count : 0: Rectangle {
+        x: root.item-x(floor(idx*root.step)) + (root.half && (mod(idx,2) == 0) == root.rtl ? root.unit/2 : 0px);
+        y: root.item-y(floor(idx*root.step)); width: root.unit*root.step;
+        height: root.unit;
+        accessible-role: radio-button; accessible-enabled: root.enabled;
+        accessible-item-index: idx;
+        accessible-label: idx < root.item-labels.length ? root.item-labels[idx] : "" + (idx+1)*root.step;
+        accessible-checkable: true; accessible-checked: root.checked-value == (idx+1)*root.step;
+        accessible-action-default => {
+            if root.enabled { keys.focus(); root.choose((idx+1)*root.step); }
+        }
+    }
+    keys := FocusScope {
+        enabled: root.interactive && root.enabled && root.count > 0;
+        focus-gained(reason) => {
+            root.keyboard = reason == FocusReason.tab-navigation;
+            if root.cursor < 0 { root.cursor-score = max(root.step,root.checked-value); }
+        }
+        focus-lost => {
+            root.armed-score = 0; root.pending-choice = false;
+            if root.checked-value > 0 { root.cursor-score = 0; }
+        }
+        key-released(e) => {
+            if e.text == Key.Space && root.armed-score > 0 {
+                let score = root.armed-score;
+                root.armed-score = 0;
+                if score == (root.index+1)*root.step { root.choose(score); }
+                return accept;
+            }
+            return reject;
+        }
+        key-pressed(e) => {
+            if e.text == Key.Tab || e.text == Key.Backtab {
+                let back = e.text == Key.Backtab || e.modifiers.shift;
+                let checked = round(root.checked-value/root.step)-1;
+                let target = checked >= 0 ? checked : root.pending-choice ? root.index + (back ? -1 : 1) : root.index;
+                root.pending-choice = false;
+                if target >= 0 && target < root.count && (back ? target < root.index : target > root.index) {
+                    root.armed-score = 0; root.cursor-score = (target+1)*root.step; root.keyboard = true; return accept;
+                }
+                return reject;
+            }
+            if e.text == Key.LeftArrow || e.text == Key.UpArrow || e.text == Key.RightArrow || e.text == Key.DownArrow {
+                root.keyboard = true;
+                let d = (root.rtl ? e.text == Key.RightArrow : e.text == Key.LeftArrow) || e.text == Key.UpArrow ? -1 : 1;
+                root.choose((mod(root.index + root.count + d,root.count)+1)*root.step);
+                return accept;
+            }
+            if e.text == Key.Space { root.keyboard = true; root.armed-score = (root.index+1)*root.step; return accept; }
+            return reject;
+        }
+    }
+    FocusScope {
+        enabled: root.interactive && root.enabled && root.count > 0 && root.cursor < 0 && root.checked-value == 0;
+        focus-gained(reason) => {
+            root.cursor-score = root.count*root.step; keys.focus(); root.keyboard = true;
+        }
+    }
+    hit := TouchArea {
+        private property <float> hovered: self.has-hover && root.over-item ? root.pointer-value : 0;
+        changed hovered => { if self.hovered > 0 { root.last-hover = self.hovered; } }
+        changed has-hover => { if !self.has-hover { root.last-hover = 0; } }
+        enabled: root.interactive && root.enabled && root.count > 0; mouse-cursor: root.over-item ? pointer : default;
+        clicked => { if root.over-item { root.keyboard = false; keys.focus(); root.choose(root.pointer-value); } }
+    }
+}
+export component RRating inherits RRatingItemProvider {
+    size: extra-large;
+    interactive: true;
+    for i in max(0,root.maximum): RRatingItem {
+        x: root.item-x(i); y: root.item-y(i); width: root.unit; height: root.unit;
+        theme-index: root.theme-index; rtl: root.rtl; value: i + 1; displayed: root.preview; compact: root.compact; tone: root.tone; solid: root.solid; outline: root.outline; interactive: root.interactive;
+    }
+}
+export component RRatingDisplay inherits Rectangle {
+    in property <string> lang: FluentFonts.language;
+    in property <string> font-context;
+    in property <int> theme-index: -1;
+    in property <float> value: -1;
+    in property <bool> compact;
+    in property <bool> rtl;
+    in property <RatingSize> size: medium;
+    in property <RatingColor> tone;
+    in property <int> maximum: 5;
+    in property <image> solid: @image-url("../icons/fluent/Star20Filled.svg");
+    in property <image> outline: @image-url("../icons/fluent/Star20Regular.svg");
+    in property <string> label;
+    out property <length> unit: size == RatingSize.small ? 12px : size == RatingSize.medium ? 16px : size == RatingSize.large ? 20px : 28px;
+
+    in property <string> value-text: value < 0 ? "" : "" + value;
+    in property <int> count: -1;
+    in property <string> separator: ",";
+    in property <string> count-text: count < 0 ? "" : formatted(count);
+    // Group the decimal string. Numeric mod and division promote large
+    // integers to float and can change the final digits.
+    in property <bool> lakh-grouping;
+    pure function digit(s:string) -> string {
+        return s.ends-with("0") ? "0" : s.ends-with("1") ? "1" : s.ends-with("2") ? "2" :
+            s.ends-with("3") ? "3" : s.ends-with("4") ? "4" : s.ends-with("5") ? "5" :
+            s.ends-with("6") ? "6" : s.ends-with("7") ? "7" : s.ends-with("8") ? "8" : "9";
+    }
+    pure function split-group(s:string,pair:bool) -> {head:string,tail:string} {
+        let one = digit(s);
+        let a = (s+"#").replace-all(one+"#","");
+        let two = digit(a);
+        let b = (a+"#").replace-all(two+"#","");
+        if pair { return {head:b,tail:two+one}; }
+        let three = digit(b);
+        return {head:(b+"#").replace-all(three+"#",""),tail:three+two+one};
+    }
+    pure function formatted(n:int) -> string {
+        let s = "" + n;
+        if s.character-count <= 3 || separator == "" { return s; }
+        let base = split-group(s,false);
+        let width = lakh-grouping ? 2 : 3;
+        if base.head.character-count <= width { return base.head + separator + base.tail; }
+        let a = split-group(base.head,lakh-grouping);
+        let suffix = separator + a.tail + separator + base.tail;
+        if a.head.character-count <= width { return a.head + suffix; }
+        let b = split-group(a.head,lakh-grouping);
+        if b.head.character-count <= width { return b.head + separator + b.tail + suffix; }
+        let c = split-group(b.head,true);
+        return c.head + separator + c.tail + separator + b.tail + suffix;
+    }
+    private property <int> stars: compact ? 1 : max(0,self.maximum);
+    private property <length> spacing: self.size == RatingSize.extra-large ? 8px : self.size == RatingSize.large ? 6px : 4px;
+    score-metric := Text {
+        visible:false; accessible-role:none; text:score.text;
+        font-family:score.font-family; font-size:score.font-size*16; font-weight:score.font-weight;
+    }
+    // The separator belongs to the base Latin run, even before localized text.
+    separator-base := Text {
+        visible:false; accessible-role:none; text:"· ";
+        font-family:S.face-base(root.theme-index,FluentFonts.base); font-size:total.font-size*16;
+    }
+    separator-local := Text {
+        visible:false; accessible-role:none; text:"· ";
+        font-family:total.font-family; font-size:total.font-size*16;
+    }
+    private property <length> separator-adjust: value-text == "" || count-text == "" ? 0px :
+        (separator-base.preferred-width - separator-local.preferred-width)/16;
+    total-metric := Text {
+        visible:false; accessible-role:none; text:total.text;
+        font-family:total.font-family; font-size:total.font-size*16;
+    }
+    private property <length> score-advance: score-metric.preferred-width/16;
+    private property <length> total-advance: total-metric.preferred-width/16 + separator-adjust;
+    preferred-width: self.unit * stars + (value-text == "" ? 0px : spacing + score-advance) +
+        (count-text == "" ? 0px : spacing + total-advance);
+    // Each star and each text slot is a separate flex item in React.
+    private property <length> leading: size == RatingSize.extra-large ? S.line-height-base400(theme-index) :
+        size == RatingSize.large ? S.line-height-base300(theme-index) : S.line-height-base200(theme-index);
+    private property <length> available: max(1px,self.width - spacing);
+    score-line := Text {
+        visible:false; accessible-role:none; text:"Ag";
+        font-family:score.font-family; font-size:score.font-size; font-weight:score.font-weight;
+    }
+    total-line := Text {
+        visible:false; accessible-role:none; text:"Ag";
+        font-family:total.font-family; font-size:total.font-size;
+    }
+    private property <length> score-height: leading*max(1,round(score.preferred-height/max(1px,score-line.preferred-height)));
+    private property <length> total-height: leading*max(1,round(total.preferred-height/max(1px,total-line.preferred-height)));
+    private property <int> columns: max(1,floor(self.width/self.unit));
+    private property <int> last-row: max(0,ceil(stars/columns) - 1);
+    private property <length> used: (stars - last-row*columns)*unit;
+    private property <length> score-span: value-text == "" ? 0px : spacing + score-advance;
+    private property <bool> break-score: stars > 0 && score-span > 0px && used + score-span > self.width;
+    private property <length> after-score: (break-score ? 0px : used) + score-span;
+    private property <bool> break-total: count-text != "" && after-score > 0px && after-score + spacing + total-advance > self.width;
+    private property <bool> shared: !break-score && (value-text != "" || (!break-total && count-text != ""));
+    private property <length> last-height: max(stars > 0 ? unit : 0px, shared ? (value-text != "" ? score-height : total-height) : 0px);
+    preferred-height: last-row*unit + last-height + (break-score ? score-height : 0px) + (break-total ? total-height : 0px);
+    private property <length> top-offset: max(0px,(self.height - self.preferred-height)/2);
+    private property <length> last-top: top-offset + last-row*unit;
+    pure function inline-x(start:length,extent:length) -> length {
+        return root.rtl ? root.width - start - extent : start;
+    }
+    accessible-role: image;
+    out property <string> effective-label: self.label != "" ? self.label :
+        value-text == "" ? count-text : count-text == "" ? value-text : value-text + " " + count-text;
+    accessible-label: effective-label;
+    for i in root.stars: RRatingItem {
+        accessible-role: none;
+        x: root.inline-x(mod(i,root.columns)*root.unit,root.unit);
+        y: root.top-offset + floor(i/root.columns)*root.unit +
+            (floor(i/root.columns) == root.last-row ? (root.last-height - root.unit)/2 : 0px);
+        width: root.unit; height: root.unit;
+        theme-index: root.theme-index; rtl: root.rtl; value: i + 1;
+        displayed: floor(root.value*2 + 0.5)/2; compact: root.compact;
+        tone: root.tone; solid: root.solid; outline: root.outline;
+    }
+    private property <length> baseline-adjust: size == RatingSize.extra-large && score.font-family == "Microsoft YaHei" ? 1phx : 0px;
+    score := Text {
+        visible:root.score-height <= root.leading; accessible-role:none;
+        x: root.inline-x((root.break-score ? 0px : root.used) + root.spacing,min(root.available,root.score-advance));
+        width: min(root.available,ceil(root.score-advance/1px)*1px);
+        wrap: root.score-advance > root.available ? word-wrap : no-wrap;
+        horizontal-alignment: root.rtl && self.wrap == TextWrap.word-wrap ? right : left;
+        text: root.value-text;
+        font-family: root.font-context != "" ? root.font-context : S.face-base(root.theme-index,FluentFonts.text-face(root.lang,root.value-text)); color: S.color-neutral-foreground1(root.theme-index); font-weight: S.font-weight-semibold(root.theme-index);
+        font-size: root.size == RatingSize.extra-large ? S.font-size-base400(root.theme-index) : root.size == RatingSize.large ? S.font-size-base300(root.theme-index) : S.font-size-base200(root.theme-index);
+        y: root.last-top + (root.break-score ? root.last-height : 0px) +
+            (self.font-size == S.font-size-base200(root.theme-index) ? 0px : T.text-offset) + root.baseline-adjust;
+        height: root.break-score ? root.score-height : root.last-height; vertical-alignment: center;
+    }
+    total := Text {
+        visible:root.total-height <= root.leading; accessible-role:none;
+        x: root.inline-x((root.break-total ? 0px : root.after-score) + root.spacing,min(root.available,root.total-advance)) +
+            (!root.rtl && root.total-height <= root.leading ? root.separator-adjust : 0px);
+        width: min(root.available,ceil(root.total-advance/1px)*1px) - root.separator-adjust;
+        wrap: root.total-advance > root.available ? word-wrap : no-wrap;
+        horizontal-alignment: root.rtl && self.wrap == TextWrap.word-wrap ? right : left;
+        y: score.y + (root.break-total ? score.height : 0px);
+        height: root.break-total ? root.total-height : score.height; vertical-alignment: center;
+        text: root.count-text == "" ? "" : root.value-text == "" ? root.count-text : root.rtl ?
+            "\u{200f}· " + root.count-text : "· " + root.count-text;
+        font-family: root.font-context != "" ? root.font-context : S.face-base(root.theme-index,FluentFonts.text-face(root.lang,root.count-text)); color: S.color-neutral-foreground1(root.theme-index); font-size: score.font-size;
+    }
+    // In a numeric label followed by two words, a non-final line can
+    // contain at most one word. Anchor its trailing space to the RTL run.
+    // In longer labels inserting marks between words could reorder them.
+    private property <bool> rtl-count-break: rtl && count >= 0 && value-text != "" &&
+        count-text.starts-with(formatted(count) + " ") &&
+        count-text.character-count - count-text.replace-all(" ","").character-count == 2;
+    // Slint shapes the full paragraph. Align each native line to its Fluent line box.
+    for slot in root.score-height > root.leading || root.total-height > root.leading ? 2 : 0: paragraph := Rectangle {
+        accessible-role:none;
+        private property <int> lines: round((slot == 0 ? root.score-height : root.total-height)/root.leading);
+        private property <length> pitch: (slot == 0 ? score.preferred-height : total.preferred-height)/lines;
+        x: slot == 0 ? score.x : total.x;
+        y: slot == 0 ? score.y : total.y;
+        width: slot == 0 ? score.width : total.width;
+        height: lines*root.leading;
+        for line in lines > 1 ? lines : 0: Rectangle {
+            accessible-role:none;
+            x:0px; y:line*root.leading; width:parent.width; height:root.leading; clip:true;
+            Text {
+                accessible-role:none;
+                x: slot == 0 ? 0px : !root.rtl ? (line == 0 ? root.separator-adjust : 0px) :
+                    line > 0 ? root.separator-adjust : 0px;
+                width:parent.width; height:paragraph.height;
+                y: -line*root.leading - (line == 0 && paragraph.lines >= 4 && root.size == RatingSize.extra-large && self.font-family == "Segoe UI" ? 1phx : 0px)
+                    - (paragraph.lines == 2 || line == 0 ? root.baseline-adjust : 0px) + ceil((line - (paragraph.lines - 1)/2)*(root.leading - paragraph.pitch)/1phx)*1phx;
+                text:slot == 0 ? score.text : root.rtl-count-break && line+1 < paragraph.lines ?
+                    total.text.replace-all(" ","\u{200f} ") : total.text;
+                font-family:slot == 0 ? score.font-family : total.font-family;
+                font-weight:slot == 0 ? score.font-weight : total.font-weight;
+                font-size:score.font-size; color:score.color;
+                horizontal-alignment:root.rtl ? right : left;
+                vertical-alignment:center; wrap:word-wrap;
+            }
+        }
+    }
+}

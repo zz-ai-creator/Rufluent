@@ -1,0 +1,186 @@
+import { Scoped as S } from "../tokens/scoped.slint";
+import { RInlineDrawer, DrawerSize } from "inline-drawer.slint";
+import { RTooltip } from "tooltip.slint";
+import { NavTip, RNav, RNavItem, NavEntry, NavLink } from "nav.slint";
+import { RHamburger, RAppItemStatic } from "nav-app.slint";
+
+export component RNavDrawerHeader inherits Rectangle {
+    in property <int> theme-index: -1;
+    in property <bool> rtl;
+    in property <string> close-label;
+    callback header-focus(bool);
+    callback dismiss();
+    height: 40px;
+    RHamburger { theme-index: root.theme-index;
+        x: root.rtl ? root.width - 46px : 14px; y: 5px;
+        width: 32px; height: 30px; aria-label: root.close-label;
+        changed focused => { root.header-focus(self.focused); }
+        activate => { root.dismiss(); }
+    }
+}
+
+export component RNavDrawerBody inherits Rectangle {
+    in property <int> theme-index: -1;
+    in property <string> title;
+    in property <bool> rtl;
+    in property <bool> small;
+    in property <bool> tabbable;
+    in property <bool> reduced-motion;
+    in property <bool> multiple: true;
+    in property <bool> controlled-open-categories;
+    in property <bool> controlled-selected-value;
+    in property <bool> controlled-selected-category;
+    in-out property <[string]> open-categories;
+    callback category-toggle(string,bool);
+    in-out property <[NavEntry]> entries;
+    in-out property <string> selected-value;
+    in-out property <string> selected-category;
+    out property <bool> updating: nav.updating;
+    out property <string> focus-value: nav.focus-value;
+    callback item-select(string,string);
+    callback secondary(string,string,bool);
+    callback split-focus(string,int);
+    in property <bool> first;
+    in property <bool> last;
+    in property <bool> external-tips;
+    out property <NavTip> tip;
+    private property <length> inset: S.spacing-horizontal-x-x-l(root.theme-index) + 1px;
+    public function clear-tip() { tip.shown = false; }
+    changed entries => { clear-tip(); }
+    public function scroll-to-bottom() { scroll.content-y = min(0px,scroll.height - scroll.content-height); }
+    public function scroll-to-top() { scroll.content-y = 0px; }
+    out property <length> scroll-offset: -scroll.content-y;
+    function follow(pos:length) {
+        let y = nav.y + pos;
+        let top = y + scroll.content-y;
+        let bottom = top + nav.row-height;
+        let h = scroll.height;
+        if h > 0px && (top < 0px || bottom > h) {
+            let target = top >= h || bottom <= 0px ? y + (nav.row-height - h) / 2
+                : top < 0px ? y : y + nav.row-height - h;
+            scroll.scroll-to({x: 0px, y: target}, instant);
+        }
+    }
+    clip: true;
+    scroll := Flickable {
+        changed content-y => { root.clear-tip(); }
+        content-height: nav.y + nav.height + (root.last ? root.inset : 0px);
+        content-width: self.width;
+        if root.title != "": RAppItemStatic { theme-index: root.theme-index;
+            x: 4px; y: root.first ? root.inset : 0px; width: parent.width - 8px;
+            label: root.title; rtl: root.rtl; small: root.small; reduced-motion: root.reduced-motion;
+        }
+        nav := RNav {
+            reveal-row(pos) => { root.follow(pos); }
+            theme-index: root.theme-index;
+            x: root.rtl ? 4px : 10px; y: (root.first ? root.inset : 0px) + (root.title == "" ? 0px : 40px);
+            external-tips: root.external-tips;
+            tip-change(t) => {
+                if t.shown || t.owner == root.tip.owner { root.tip = t; }
+            }
+            category-toggle(v,b) => { root.clear-tip(); root.category-toggle(v,b); }
+            width: parent.width - 14px;
+            multiple: root.multiple; open-categories <=> root.open-categories;
+            controlled-open-categories: root.controlled-open-categories;
+            controlled-selected-value: root.controlled-selected-value;
+            controlled-selected-category: root.controlled-selected-category;
+            entries <=> root.entries; selected-value <=> root.selected-value;
+            selected-category <=> root.selected-category;
+            small: root.small; rtl: root.rtl; reduced-motion: root.reduced-motion;
+            row-gap: S.spacing-vertical-x-x-s(root.theme-index); arrow-navigation: true; tabbable: root.tabbable;
+            secondary(v,k,b) => { root.secondary(v,k,b); }
+            split-focus(v,i) => { root.split-focus(v,i); }
+            item-select(v,c) => { root.item-select(v,c); }
+        }
+    }
+}
+
+export component RNavDrawerFooter inherits RNavItem {
+    width: 100%;
+}
+
+export component RNavDrawer inherits RInlineDrawer {
+    in property <string> navigation-label;
+    accessible-role: groupbox; accessible-id: "rufluent:navigation"; accessible-label: navigation-label;
+    in property <bool> small;
+    in property <bool> tabbable;
+    in property <string> title;
+    in property <string> close-label;
+    in property <NavLink> footer;
+    in property <bool> show-header: true;
+    in property <bool> multiple: true;
+    in property <bool> controlled-open-categories;
+    in property <bool> controlled-selected-value;
+    in property <bool> controlled-selected-category;
+    in-out property <[string]> open-categories;
+    callback category-toggle(string,bool);
+    in-out property <[NavEntry]> entries;
+    in-out property <string> selected-value;
+    in-out property <string> selected-category;
+    callback item-select(string,string);
+    callback secondary(string,string,bool);
+    callback split-focus(string,int);
+    callback open-change(bool);
+    out property <bool> header-focused;
+    private property <bool> footer-focused;
+    out property <bool> updating: body.updating;
+    out property <string> focus-value: footer-focused ? footer.value : body.focus-value;
+    private property <length> head: show-header ? 40px : 0px;
+    private property <length> foot: footer.value == "" ? 0px : S.line-height-base300(root.theme-index) + (small ? 8px : 20px);
+    // Keep rows clipped by Flickable, but let the overlay reach the window edges.
+    clip: self.progress < 1;
+    public function scroll-to-bottom() { body.scroll-to-bottom(); }
+    public function scroll-to-top() { body.scroll-to-top(); }
+    out property <length> scroll-offset: body.scroll-offset;
+    changed open => { body.clear-tip(); }
+    fill: S.color-neutral-background4(root.theme-index);
+    custom-width: self.size == DrawerSize.small ? 260px : 0px;
+    if show-header: RNavDrawerHeader { theme-index: root.theme-index;
+        x: 0px; y: 0px; width: root.width - root.edge;
+        close-label: root.close-label; rtl: root.rtl;
+        header-focus(v) => { root.header-focused = v; }
+        dismiss => { root.open-change(false); }
+    }
+    body := RNavDrawerBody { theme-index: root.theme-index;
+        category-toggle(v,b) => { root.category-toggle(v,b); }
+        tabbable: root.tabbable; first: !root.show-header; last: root.foot == 0px; external-tips: true;
+        x: 0px; y: root.head; width: root.width - root.edge;
+        height: max(0px,root.height - root.head - root.foot);
+        multiple: root.multiple; open-categories <=> root.open-categories;
+        controlled-open-categories: root.controlled-open-categories;
+        controlled-selected-value: root.controlled-selected-value;
+        controlled-selected-category: root.controlled-selected-category;
+        entries <=> root.entries; selected-value <=> root.selected-value;
+        selected-category <=> root.selected-category;
+        small: root.small; rtl: root.rtl; title: root.title;
+        reduced-motion: root.reduced-motion;
+        secondary(v,k,b) => { root.secondary(v,k,b); }
+        split-focus(v,i) => { root.split-focus(v,i); }
+        item-select(v,c) => { root.item-select(v,c); }
+    }
+    if show-header && body.scroll-offset > 0px: Rectangle {
+        x: 0px; y: root.head - self.height; width: root.width - root.edge;
+        height: S.stroke-width-thin(root.theme-index); background: S.color-neutral-stroke1(root.theme-index);
+    }
+    if foot > 0px: RNavDrawerFooter { theme-index: root.theme-index;
+        x: 0px; y: root.height - root.foot; width: root.width - root.edge;
+        focused(v) => { root.footer-focused = true; }
+        focus-left(v) => { root.footer-focused = false; }
+        link: root.footer; small: root.small; rtl: root.rtl;
+        reduced-motion: root.reduced-motion; selected: root.selected-value == root.footer.value;
+        activated => {
+            if !root.controlled-selected-value { root.selected-value = root.footer.value; }
+            if !root.controlled-selected-category { root.selected-category = ""; }
+            root.item-select(root.footer.value,"");
+        }
+    }
+    if root.open && body.tip.shown: RTooltip { theme-index: root.theme-index;
+        // The inherited drawer content starts after the one-pixel separator.
+        x: -body.absolute-position.x; y: root.head - body.absolute-position.y;
+        width: root.available; height: root.height;
+        anchor-x: body.tip.left; anchor-y: body.tip.top;
+        anchor-width: 28px; anchor-height: body.tip.height;
+        relationship: label; content: body.tip.label; rtl: root.rtl;
+        controlled: true; open: true;
+    }
+}

@@ -1,0 +1,68 @@
+import { FluentFonts } from "typography.slint";
+import { Scoped as S } from "../tokens/scoped.slint";
+export enum DividerAppearance { standard, brand, subtle, strong }
+export enum DividerAlignment { center, start, end }
+export component RDivider inherits Rectangle {
+    in property <string> lang: FluentFonts.language;
+    in property <string> font-context;
+    in property <string> font-family: font-context != "" ? font-context : S.face-base(root.theme-index, FluentFonts.text-face(root.lang, root.text));
+    in property <int> theme-index: -1;
+    in property <DividerAppearance> appearance;
+    in property <DividerAlignment> align-content;
+    in property <bool> inset;
+    in property <bool> vertical;
+    in property <bool> rtl;
+    in property <string> text;
+    in property <length> content-width;
+    in property <length> content-height;
+    in property <color> foreground: appearance == DividerAppearance.brand ? S.color-brand-foreground1(root.theme-index) :
+        appearance == DividerAppearance.subtle ? S.color-neutral-foreground3(root.theme-index) :
+        appearance == DividerAppearance.strong ? S.color-neutral-foreground1(root.theme-index) : S.color-neutral-foreground2(root.theme-index);
+    in property <color> stroke: appearance == DividerAppearance.brand ? S.color-brand-stroke1(root.theme-index) :
+        appearance == DividerAppearance.subtle ? S.color-neutral-stroke3(root.theme-index) :
+        appearance == DividerAppearance.strong ? S.color-neutral-stroke1(root.theme-index) : S.color-neutral-stroke2(root.theme-index);
+    private property <bool> custom: content-height > 0px || content-width > 0px;
+    private property <bool> filled: custom || text != "";
+    private property <length> edge: inset ? 12px : 0px;
+    private property <length> spacing: filled ? 12px : 0px;
+    private property <length> thin: max(1,floor(S.stroke-width-thin(root.theme-index) / 1phx))*1phx;
+    private property <length> cw: custom ? content-width : text == "" ? 0px : min(caption.preferred-width,max(0px,self.width - (vertical ? 0px : 2*edge + 40px)));
+    private property <length> ch: custom ? content-height : text == "" ? 0px : max(1,round(caption.preferred-height/S.line-height-base200(root.theme-index)))*S.line-height-base200(root.theme-index);
+    private property <length> space: max(0px,(vertical ? self.height - ch : self.width - cw) - 2*(edge + spacing));
+    private property <bool> reverse: rtl && !vertical;
+    private property <length> first: !filled ? space : align-content == DividerAlignment.center ? space/2 :
+        (align-content == DividerAlignment.start) != reverse ? 8px : space - 8px;
+    private property <length> pos: edge + first + spacing;
+    min-height: vertical ? (filled ? 84px : 20px) + 2*edge : thin;
+    preferred-height: vertical ? self.min-height : max(thin,ch);
+    preferred-width: vertical ? max(thin,custom ? content-width : caption.preferred-width) :
+        2*(edge + spacing) + 16px + (custom ? content-width : caption.preferred-width);
+    horizontal-stretch: vertical ? 0 : 1;
+    vertical-stretch: vertical ? 1 : 0;
+    pure function snap-x(p:length) -> length { return round((self.absolute-position.x+p)/1phx)*1phx - self.absolute-position.x; }
+    pure function snap-y(p:length) -> length { return round((self.absolute-position.y+p)/1phx)*1phx - self.absolute-position.y; }
+    for i in (root.filled ? 2 : 1): Rectangle {
+        private property <length> a: i == 0 ? root.edge : root.pos + (root.vertical ? root.ch : root.cw) + root.spacing;
+        private property <length> b: i == 0 ? root.edge + root.first : (root.vertical ? root.height : root.width) - root.edge;
+        x: root.snap-x(root.vertical ? (root.width - root.thin)/2 : a);
+        y: root.snap-y(root.vertical ? a : (root.height - root.thin)/2);
+        width: root.vertical ? root.thin : max(0px,root.snap-x(b) - self.x);
+        height: root.vertical ? max(0px,root.snap-y(b) - self.y) : root.thin;
+        background: root.stroke;
+    }
+    Rectangle {
+        x: root.vertical ? (root.width - root.cw)/2 : root.pos;
+        y: root.vertical ? root.pos : (root.height - root.ch)/2;
+        width: root.cw; height: root.ch;
+        caption := Text {
+            text: root.custom ? "" : root.text; color: root.foreground;
+            width: parent.width; height: parent.height;
+            font-family: root.font-family; font-size: S.font-size-base200(root.theme-index); font-weight: S.font-weight-regular(root.theme-index);
+            line-height-factor: S.line-height-base200(root.theme-index) / (self.font-metrics.ascent - self.font-metrics.descent);
+            wrap: word-wrap; vertical-alignment: center;
+            horizontal-alignment: root.vertical || root.align-content == DividerAlignment.center ? center :
+                (root.align-content == DividerAlignment.start) != root.reverse ? left : right;
+        }
+        @children
+    }
+}

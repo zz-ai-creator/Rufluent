@@ -1,0 +1,31 @@
+import { RRadioGroupProvider,RRadio } from "../base/radio.slint";
+import { RFieldContextProvider } from "../base/field.slint";
+import { RFluentProvider } from "../base/provider.slint";
+export component Choices inherits Window {
+    width:424px; height:128px;
+    in property <int> scheme;
+    in property <bool> reverse;
+    in property <bool> controlled;
+    in property <bool> disabled;
+    in-out property <string> value <=> group.value;
+    out property <bool> valid:group.valid;
+    out property <int> active:group.index;
+    out property <string> events;
+    RFluentProvider {
+        theme-index:root.scheme; rtl:root.reverse;
+        RFieldContextProvider {
+            label:"Appearance"; required:true; hint:"Choose one";
+            group := RRadioGroupProvider {
+                x:16px; y:16px; width:392px; height:96px;
+                controlled:root.controlled; enabled:!root.disabled;
+                options:[{label:"Day",value:"day"},{label:"Night",value:"night"},{label:"System",value:"system",disabled:true},{label:"Auto",value:"auto"}];
+                selected(v) => { root.events += "/" + v; }
+                for n in [0,1,2,3]: RRadio {
+                    group-index:n; width:self.preferred-width; height:self.preferred-height;
+                    x:root.reverse ? parent.width - self.width - mod(n,2)*196px : mod(n,2)*196px;
+                    y:floor(n/2)*48px;
+                }
+            }
+        }
+    }
+}

@@ -1,0 +1,93 @@
+import { Scoped as S } from "../tokens/scoped.slint";
+import { Tokens as T } from "../tokens/theme.slint";
+
+export struct PresenceEntry { key:string, leaving:bool, started:duration, appear:bool }
+export component RPresenceGroup inherits Rectangle {
+    in property <int> theme-index: -1;
+    in property <[string]> keys;
+    in property <duration> enter-duration: S.duration-normal(root.theme-index);
+    in property <duration> exit-duration: enter-duration;
+    in property <bool> reduced-motion: T.reduced-motion;
+    in property <duration> sample-time: -1ms;
+    out property <[PresenceEntry]> items: [];
+    out property <bool> busy;
+    private property <bool> first: true;
+    private property <duration> stamp;
+    private property <duration> deadline: -1ms;
+    private property <duration> earliest;
+    private property <duration> exit-span: reduced-motion ? 1ms : max(0ms,exit-duration);
+    private property <[PresenceEntry]> staging: [];
+    private property <int> row-index;
+    private property <int> scan;
+    private property <int> marker;
+    private property <int> phase;
+    pure function now() -> duration { return sample-time >= 0ms ? sample-time : animation-tick(); }
+    public pure function alpha(item:PresenceEntry) -> float {
+        if !item.appear && !item.leaving { return 1; }
+        let span = item.leaving ? exit-span : reduced-motion ? 1ms : enter-duration;
+        let t = span <= 0ms ? 1 : clamp((now() - item.started)/span,0,1);
+        let u = t - t*(1-t)*(0.02*t - 0.01);
+        let eased = u*u*(3 - 2*u);
+        return item.leaving ? 1 - eased : eased;
+    }
+    // Build the next order, then walk the previous order backwards. Removed
+    // keys stay immediately before the next surviving sibling, or at the end.
+    function step() {
+        if !busy { return; }
+        if phase == 0 {
+            if row-index >= keys.length {
+                phase = 1; row-index = items.length - 1; marker = staging.length; scan = 0; return;
+            }
+            if scan < staging.length {
+                if staging[scan].key == keys[row-index] { row-index += 1; scan = 0; }
+                else { scan += 1; }
+                return;
+            }
+            staging.push({key:keys[row-index],started:stamp,appear:!first});
+            row-index += 1; scan = 0; return;
+        }
+        if row-index < 0 {
+            items = staging; first = false; deadline = earliest; busy = false;
+            return;
+        }
+        let old = items[row-index];
+        if scan < staging.length {
+            if staging[scan].key != old.key { scan += 1; return; }
+            marker = scan;
+            if !old.leaving { staging[scan] = old; }
+        } else {
+            let start = old.leaving ? old.started : stamp;
+            let end = start + exit-span;
+            if end > stamp {
+                staging.insert(marker,{key:old.key,leaving:true,started:start});
+                earliest = earliest < 0ms ? end : min(earliest,end);
+            }
+        }
+        row-index -= 1; scan = 0;
+    }
+    function block() { step(); step(); step(); step(); step(); step(); step(); step(); }
+    function pump() { block(); block(); block(); block(); block(); block(); block(); block(); }
+    public function refresh() {
+        dirty = false; stamp = now(); staging = []; row-index = 0; scan = 0; phase = 0; earliest = -1ms; busy = true;
+        pump();
+    }
+    private property <int> key-count: keys.length;
+    private property <bool> dirty;
+    changed key-count => { dirty = true; }
+    for key[i] in keys: Rectangle {
+        width: 0px; height: 0px;
+        private property <string> observed: key;
+        changed observed => { root.dirty = true; }
+    }
+    Timer { running: root.dirty; interval: 1ms; triggered => { root.refresh(); } }
+    init => { refresh(); }
+    changed keys => { refresh(); }
+    changed sample-time => { if deadline >= 0ms && now() >= deadline { refresh(); } }
+    changed exit-span => { if deadline >= 0ms { refresh(); } }
+    Timer { running: root.busy; interval: 1ms; triggered => { root.pump(); } }
+    Timer {
+        running: !root.busy && root.sample-time < 0ms && root.deadline >= 0ms;
+        interval: 8ms;
+        triggered => { if root.now() >= root.deadline { root.refresh(); } }
+    }
+}

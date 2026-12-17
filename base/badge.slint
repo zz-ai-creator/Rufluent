@@ -1,0 +1,221 @@
+import { FluentFonts } from "typography.slint";
+import { Scoped as S } from "../tokens/scoped.slint";
+import { BadgeTokens as B, RBadgeDisc, BadgeSize, BadgeColor, BadgeAppearance } from "../tokens/badges.slint";
+export { BadgeSize, BadgeColor, BadgeAppearance }
+export enum BadgeShape { circular, rounded, square }
+export enum PresenceStatus { available, away, blocked, busy, do-not-disturb, offline, out-of-office, unknown }
+
+export component RBadge inherits Rectangle {
+    in property <string> lang: FluentFonts.language;
+    in property <string> font-context;
+    in property <string> font-family: font-context != "" ? font-context : S.face-base(root.theme-index, FluentFonts.text-face(root.lang, root.text));
+    in property <int> theme-index: -1;
+    in property <BadgeSize> size: medium;
+    in property <BadgeColor> tone;
+    in property <BadgeAppearance> appearance;
+    in property <BadgeShape> shape;
+    in property <image> icon;
+    in property <bool> icon-after;
+    in property <bool> rtl;
+    // A child node is present even when its intrinsic width is zero.
+    in property <length> content-width: -1px;
+    out property <bool> custom-content: content-width >= 0px;
+    out property <string> content-family: caption.font-family;
+    out property <int> content-weight: caption.font-weight;
+    out property <length> content-size: caption.font-size;
+    out property <color> foreground: B.scoped(appearance,tone,theme-index).ink;
+    private property <bool> icon-right: icon-after != rtl;
+    in property <string> text;
+    in property <bool> has-text-slot: custom-content || text != "";
+    in property <string> label: text;
+    private property <bool> tiny: size == BadgeSize.tiny;
+    private property <bool> xs: size == BadgeSize.extra-small;
+    private property <bool> sm: size == BadgeSize.small;
+    private property <bool> xl: size == BadgeSize.extra-large;
+    private property <length> extent: tiny ? 6px : xs ? 10px : sm ? 16px : xl ? 32px : size == BadgeSize.large ? 24px : 20px;
+    private property <length> glyph: icon.width == 0 ? 0px : tiny || xs ? extent : xl ? 20px : size == BadgeSize.large ? 16px : 12px;
+    private property <length> nudge: S.spacing-horizontal-x-x-s(theme-index);
+    private property <length> pad: nudge + (sm ? nudge : xl ? S.spacing-horizontal-s-nudge(theme-index) : S.spacing-horizontal-x-s(theme-index));
+    private property <length> gap: glyph > 0px && has-text-slot ? (nudge + (xl ? S.spacing-horizontal-x-s(theme-index) : nudge)) : 0px;
+    metric := Text { visible: false; text: root.text; font-family: root.font-family; font-weight: S.font-weight-semibold(root.theme-index); font-size: caption.font-size*16; }
+    private property <length> advance: custom-content ? content-width : text == "" ? 0px : round(metric.preferred-width / 16px)*1px;
+    private property <length> content: advance + gap + glyph;
+    private property <length> left: (self.width - content)/2 + (gap == 0px ? 0px : icon-right ? nudge/2 : -nudge/2);
+    preferred-width: tiny || xs ? extent : max(extent,content + 2*pad - (glyph > 0px ? (!has-text-slot ? 2*nudge : nudge) : 0px));
+    preferred-height: extent;
+    width: self.preferred-width; height: self.preferred-height;
+    accessible-role: AccessibleRole.text; accessible-label: label;
+    private property <bool> disc: shape == BadgeShape.circular && self.width == self.height && self.width <= 10px;
+    private property <color> surface: B.scoped(appearance,tone,root.theme-index).fill;
+    private property <bool> square-path: shape == BadgeShape.square && self.width == self.height && mod(1px/1phx,1) != 0;
+    background: disc || square-path ? transparent : surface;
+    if root.square-path: Path {
+        viewbox-width: 1; viewbox-height: 1;
+        commands: "M0 0H1V1H0Z"; fill: root.surface;
+    }
+    if root.disc: RBadgeDisc { fill: root.surface; }
+    private property <color> stroke: B.scoped(appearance,tone,root.theme-index).stroke;
+    border-radius: shape == BadgeShape.square ? 0px : shape == BadgeShape.circular ? self.height/2 :
+        tiny || xs || sm ? S.border-radius-small(root.theme-index) : S.border-radius-medium(root.theme-index);
+    // A single-path icon may supply vector data alongside the image for fractional scales.
+    in property <string> icon-commands;
+    private property <bool> vector-glyph: glyph > 0px && icon-commands != "" && mod(1px/1phx,1) != 0;
+    if root.vector-glyph: Path {
+        x: root.icon-left;
+        width: root.glyph; height: root.glyph;
+        viewbox-width: root.icon.width; viewbox-height: root.icon.height;
+        commands: root.icon-commands; fill: B.scoped(root.appearance,root.tone,root.theme-index).ink;
+    }
+    if root.glyph > 0px && !root.vector-glyph: Image {
+        x: root.icon-left;
+        width: root.glyph; height: root.glyph; source: root.icon;
+        colorize: B.scoped(root.appearance,root.tone,root.theme-index).ink;
+    }
+    in property <length> tracking: scale-percent == 125 && size == BadgeSize.medium ? -0.15px : 0px;
+    private property <int> scale-percent: round(100px / 1phx);
+    // Segoe UI baseline rounding differs between DirectWrite and Skia at fractional DPI.
+    private property <length> baseline: tiny ? -1px + (scale-percent == 150 || scale-percent == 200 ? 1phx : 0phx) :
+        xs ? (scale-percent >= 150 ? -1phx : 0phx) :
+        sm ? 0phx : scale-percent == 150 ? 1phx :
+        scale-percent == 175 && size == BadgeSize.medium ? -1phx : 0phx;
+    // Keep subpixel centering for the 4px face when Skia rounds its advances.
+    private property <length> caption-left: sm && scale-percent == 125 && text.character-count == 1 ? left + 0.25px :
+        !tiny ? left :
+        (scale-percent == 125 || scale-percent == 200) ?
+            floor(left/1px)*1px + (left < 0px ? 0.25px : -0.25px) : floor(left/1px)*1px;
+    out property <length> content-left: left + (icon-right ? 0px : glyph + gap);
+    out property <length> icon-left: left + (icon-right ? advance + gap : 0px);
+    Rectangle {
+        x: root.content-left; y: 0px;
+        width: root.advance; height: root.height;
+        visible: root.custom-content;
+        @children
+    }
+    caption := Text {
+        visible: !root.custom-content;
+        letter-spacing: root.tracking;
+        x: root.caption-left + (root.icon-right ? 0px : root.glyph + root.gap);
+        y: root.baseline;
+        height: parent.height; vertical-alignment: center;
+        font-family: root.font-family; font-weight: S.font-weight-semibold(root.theme-index);
+        font-size: root.tiny ? 4px : root.xs ? 6px : root.sm ? S.font-size-base100(root.theme-index) : S.font-size-base200(root.theme-index);
+        text: root.text; color: B.scoped(root.appearance,root.tone,root.theme-index).ink;
+    }
+    // Fluent uses a separate ::after border above the background.
+    private property <bool> vector-stroke: mod(1px/1phx,1) != 0 && stroke != transparent;
+    pure function contour(inset:float) -> string {
+        let w = self.width/1px - inset;
+        let h = self.height/1px - inset;
+        let r = max(0,self.border-radius/1px - inset);
+        let arc = " A" + r + " " + r + " 0 0 1 ";
+        return r == 0 ? "M" + inset + " " + inset + "H" + w + "V" + h + "H" + inset + "Z" :
+            "M" + (inset+r) + " " + inset + " H" + (w - r) + arc + w + " " + (inset+r) +
+            " V" + (h - r) + arc + (w - r) + " " + h + " H" + (inset+r) +
+            arc + inset + " " + (h - r) + " V" + (inset+r) + arc + (inset+r) + " " + inset + "Z";
+    }
+    if root.vector-stroke: Path {
+        viewbox-width: root.width/1px; viewbox-height: root.height/1px;
+        commands: root.contour(0) + root.contour(S.stroke-width-thin(root.theme-index)/1px);
+        fill-rule: evenodd; fill: root.stroke;
+    }
+    if !root.vector-stroke && root.stroke != transparent: Rectangle {
+        // Align the circular stroke centerline half a stroke inside the outer edge.
+        border-radius: root.shape == BadgeShape.circular ? root.border-radius - self.border-width/2 : root.border-radius;
+        border-color: root.stroke; border-width: S.stroke-width-thin(root.theme-index);
+    }
+}
+
+// host/counter.rs preserves binary64 before the Slint float conversion.
+// An empty display switches back to the ordinary count and overflow-count.
+export struct CounterValue { display: string, zero: bool }
+export component RCounterBadge inherits RBadge {
+    in property <CounterValue> precise-value;
+    in property <float> count;
+    in property <float> overflow-count: 99;
+    in property <bool> dot;
+    in property <bool> show-zero;
+    in property <string> children;
+    private property <bool> precise: precise-value.display != "";
+    private property <bool> zero: precise ? precise-value.zero : count == 0;
+    text: self.custom-content ? "" : children != "" ? children :
+        dot || (zero && !show-zero) ? "" : precise ? precise-value.display :
+        count > overflow-count ? overflow-count + "+" : "" + count;
+    // Compensate for the different glyph advance rounding in Skia at sub-8px sizes.
+    tracking: self.text.character-count <= 1 ? 0px :
+        1px == 1.25phx && self.size == BadgeSize.small ? -0.25px :
+        1px != 1phx ? (self.size == BadgeSize.tiny ?
+            (1px == 1.25phx ? -0.2px : 1px == 1.5phx ? 0.05px : 1px == 2phx ? -0.1px : 0px) : 0px) :
+        self.size == BadgeSize.tiny ? 0.125px : self.size == BadgeSize.extra-small ? -0.25px : 0px;
+    visible: dot || self.custom-content || self.text != "";
+    width: !self.visible ? 0px : dot ? 6px : self.preferred-width;
+    height: !self.visible ? 0px : dot ? 6px : self.preferred-height;
+}
+export global PresenceMetrics {
+    pure public function extent(size: BadgeSize) -> length {
+        return size == BadgeSize.tiny ? 6px : size == BadgeSize.extra-small ? 10px :
+        size == BadgeSize.small ? 12px : size == BadgeSize.medium ? 16px : size == BadgeSize.large ? 20px : 28px;
+    }
+}
+
+export global PresenceNames {
+    pure public function label(status: PresenceStatus, out-of-office: bool) -> string {
+        return (status == PresenceStatus.available ? "available" : status == PresenceStatus.away ? "away" :
+        status == PresenceStatus.blocked ? "blocked" : status == PresenceStatus.busy ? "busy" :
+        status == PresenceStatus.do-not-disturb ? "do not disturb" : status == PresenceStatus.offline ? "offline" :
+        status == PresenceStatus.out-of-office ? "out of office" : "unknown") +
+        (out-of-office && status != PresenceStatus.out-of-office ? " out of office" : "");
+    }
+}
+
+export component RPresenceBadge inherits Rectangle {
+    in property <int> theme-index: -1;
+    in property <BadgeSize> size: medium;
+    in property <PresenceStatus> status;
+    in property <bool> out-of-office;
+    in property <bool> aria-hidden;
+    in property <string> label: PresenceNames.label(status,out-of-office);
+    private property <bool> oof: status == PresenceStatus.out-of-office || (out-of-office && (status == PresenceStatus.away || status == PresenceStatus.offline));
+    private property <length> extent: PresenceMetrics.extent(size);
+    private property <image> standard-icon: oof ? B.presence-oof-regular(size) :
+        status == PresenceStatus.available ? (out-of-office ? B.presence-available-regular(size) : B.presence-available-filled(size)) :
+        status == PresenceStatus.away ? B.presence-away-filled(size) :
+        status == PresenceStatus.blocked ? B.presence-blocked-regular(size) :
+        status == PresenceStatus.busy ? (out-of-office ? B.presence-unknown-regular(size) : B.presence-busy-filled(size)) :
+        status == PresenceStatus.do-not-disturb ? (out-of-office ? B.presence-dnd-regular(size) : B.presence-dnd-filled(size)) :
+        status == PresenceStatus.offline ? B.presence-offline-regular(size) : B.presence-unknown-regular(size);
+    in property <image> icon: standard-icon;
+    private property <string> path-data: oof ? B.presence-oof-regular-path(size) :
+        status == PresenceStatus.available ? (out-of-office ? B.presence-available-regular-path(size) : B.presence-available-filled-path(size)) :
+        status == PresenceStatus.away ? B.presence-away-filled-path(size) :
+        status == PresenceStatus.blocked ? B.presence-blocked-regular-path(size) :
+        status == PresenceStatus.busy ? (out-of-office ? B.presence-unknown-regular-path(size) : B.presence-busy-filled-path(size)) :
+        status == PresenceStatus.do-not-disturb ? (out-of-office ? B.presence-dnd-regular-path(size) : B.presence-dnd-filled-path(size)) :
+        status == PresenceStatus.offline ? B.presence-offline-regular-path(size) : B.presence-unknown-regular-path(size);
+    private property <color> ink: oof ? S.color-palette-berry-foreground3(root.theme-index) :
+        status == PresenceStatus.available ? S.color-palette-light-green-foreground3(root.theme-index) :
+        status == PresenceStatus.away ? S.color-palette-marigold-background3(root.theme-index) :
+        status == PresenceStatus.offline || status == PresenceStatus.unknown ? S.color-neutral-foreground3(root.theme-index) : S.color-palette-red-background3(root.theme-index);
+    preferred-width: extent; preferred-height: extent;
+    if !root.aria-hidden: Rectangle {
+        accessible-role: image; accessible-label: root.label;
+    }
+    Rectangle {
+        x: root.size == BadgeSize.tiny ? 0px : 1px; y: self.x;
+        width: parent.width - 2*self.x; height: parent.height - 2*self.x;
+        border-radius: self.height/2; background: S.color-neutral-background1(root.theme-index);
+    }
+    // PresenceBusy10Filled is a solid circle. Avoid resampling the 10px SVG at 6px.
+    private property <bool> tiny-disc: size == BadgeSize.tiny && icon == B.presence-busy-filled(size);
+    if root.tiny-disc: Rectangle { border-radius: self.height/2; background: root.ink; }
+    private property <bool> available-vector: 1px == 1phx && status == PresenceStatus.available && !out-of-office;
+    private property <bool> vector: icon == standard-icon && !tiny-disc &&
+        (available-vector || mod(1px/1phx,1) != 0);
+    if root.vector: Path {
+        // The tiny 10-unit glyph maps to six pixels. Preserve outer arc coverage.
+        x: root.available-vector && root.size == BadgeSize.tiny ? -0.04phx : 0px;
+        y: self.x; width: parent.width - 2*self.x; height: parent.height - 2*self.x;
+        commands: root.path-data; fill: root.ink;
+        viewbox-width: root.icon.width; viewbox-height: root.icon.height;
+    }
+    if !root.tiny-disc && !root.vector: Image { accessible-role: none; width: 100%; height: 100%; source: root.icon; colorize: root.ink; }
+}

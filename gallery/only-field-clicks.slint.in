@@ -1,0 +1,87 @@
+import { RTagPicker } from "../base/tag-picker.slint";
+import { RFluentProvider } from "../base/provider.slint";
+import { RField, RInput } from "../base/field.slint";
+import { RTextArea } from "../base/inputs.slint";
+import { RSelect } from "../base/select.slint";
+import { RSpinButton } from "../base/spin.slint";
+import { RSlider } from "../base/slider.slint";
+import { RCheckBox } from "../base/checkbox.slint";
+import { RSwitch } from "../base/switch.slint";
+import { RSearchBox } from "../base/search.slint";
+import { REditableCombobox, RFluentDropdown } from "../base/combobox.slint";
+
+export component FieldClicksDemo inherits Window {
+    width: 640px; height: 724px;
+    in property <int> scheme;
+    in property <bool> rtl;
+    in property <bool> disabled;
+    RFluentProvider {
+        theme-index: root.scheme; rtl: root.rtl;
+        RField {
+            x: 20px; y: 14px; width: 280px; height: self.preferred-height;
+            label: "Input"; required: true;
+            RInput { enabled: !root.disabled; placeholder: "Enter text"; }
+        }
+        RField {
+            x: 20px; y: 118px; width: 280px; height: self.preferred-height;
+            label: "Textarea"; required: true; control-height: 64px;
+            RTextArea { enabled: !root.disabled; hint: "Notes"; height: 64px; }
+        }
+        RField {
+            x: 20px; y: 222px; width: 280px; height: self.preferred-height;
+            label: "Select"; required: true;
+            RSelect { enabled: !root.disabled; options: [{value:"a",label:"First"},{value:"b",label:"Second"}]; }
+        }
+        RField {
+            x: 20px; y: 326px; width: 280px; height: self.preferred-height;
+            label: "SpinButton"; required: true;
+            RSpinButton { enabled: !root.disabled; value: 42; }
+        }
+        RField {
+            x: 20px; y: 430px; width: 280px; height: self.preferred-height;
+            label: "Slider"; required: true;
+            RSlider { enabled: !root.disabled; value: 50; }
+        }
+        RField {
+            x: 340px; y: 14px; width: 280px; height: self.preferred-height;
+            label: "Checkbox"; required: true;
+            RCheckBox { enabled: !root.disabled;  }
+        }
+        RField {
+            x: 340px; y: 118px; width: 280px; height: self.preferred-height;
+            label: "Switch"; required: true;
+            RSwitch { enabled: !root.disabled;  }
+        }
+        RField {
+            x: 340px; y: 222px; width: 280px; height: self.preferred-height;
+            label: "SearchBox"; required: true;
+            RSearchBox { enabled: !root.disabled; placeholder: "Search"; }
+        }
+        RField {
+            x: 340px; y: 326px; width: 280px; height: self.preferred-height;
+            label: "Combobox"; required: true;
+            REditableCombobox { enabled: !root.disabled; placeholder: "Choose"; items: [{value:"a",text:"First"},{value:"b",text:"Second"}]; }
+        }
+        RField {
+            x: 340px; y: 430px; width: 280px; height: self.preferred-height;
+            label: "Dropdown"; required: true;
+            RFluentDropdown { enabled: !root.disabled; placeholder: "Choose"; items: [{value:"a",text:"First"},{value:"b",text:"Second"}]; }
+        }
+        RField {
+            x: 340px; y: 534px; width: 280px; height: self.preferred-height;
+            label: "TagPickerButton"; required: true;
+            RTagPicker {
+                disabled: root.disabled; button: true; placeholder: "Choose";
+                options: [{value:"a",text:"First"},{value:"b",text:"Second"}];
+            }
+        }
+        RField {
+            x: 20px; y: 534px; width: 280px; height: self.preferred-height;
+            label: "TagPickerInput"; required: true;
+            RTagPicker {
+                disabled: root.disabled; placeholder: "Choose";
+                options: [{value:"a",text:"First"},{value:"b",text:"Second"}];
+            }
+        }
+    }
+}

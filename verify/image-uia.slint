@@ -1,0 +1,23 @@
+import { RImage } from "../base/image.slint";
+
+export component ImageAccessibility inherits Window {
+    width: 640px; height: 48px;
+    private property <int> phase;
+    forward-focus: keys;
+    keys := FocusScope {
+        key-pressed(e) => {
+            if e.text == " " {
+                root.phase = mod(root.phase + 1, 4);
+                return accept;
+            }
+            return reject;
+        }
+    }
+    for name[i] in ["Mountain lake", "", "Hidden", "Original", "", ["Lake","湖","","Lake"][root.phase], "水面", "Forest"]: RImage {
+        x: i*80px; y: 0px; image-width: 80px; image-height: 48px;
+        source: @image-url("../gallery/landscape.svg");
+        alt: name;
+        aria-label: i == 3 ? "湖泊" : i == 4 ? "호수" : i == 7 && root.phase == 2 ? "森" : "";
+        aria-hidden: i == 2 || (i == 6 && root.phase == 1);
+    }
+}

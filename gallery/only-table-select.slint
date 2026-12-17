@@ -1,0 +1,39 @@
+import { RTable, TableRecord, TableSelection, TableSort, TableSize } from "../base/table.slint";
+import { Fluent as F } from "../tokens/fluent.slint";
+
+component FileSelection inherits RTable {
+    aria-label: (self.size == TableSize.medium ? "medium" : self.size == TableSize.small ? "small" : "extra-small") +
+        (self.selection == TableSelection.single ? "radio" : "checkbox");
+    width: 280px;
+    columns: ["File"]; sortable: true;
+    private property <bool> design;
+    private property <bool> assets;
+    private property <bool> export-file;
+    private property <TableRecord> d: { id:"D", selection-label:"Design", cells:[{text:"Design"}], selected:design };
+    private property <TableRecord> a: { id:"A", selection-label:"Assets", cells:[{text:"Assets"}], selected:assets };
+    private property <TableRecord> e: { id:"E", selection-label:"Export", cells:[{text:"Export"}], selected:export-file };
+    selected-count: (design ? 1 : 0) + (assets ? 1 : 0) + (export-file ? 1 : 0);
+    rows: self.direction == TableSort.none ? [d,a,e] : self.direction == TableSort.ascending ? [a,d,e] : [e,d,a];
+    pure function describe(r:TableRecord) -> string { return r.id + (r.selected ? "1" : "0"); }
+    out property <string> state: describe(self.rows[0])+describe(self.rows[1])+describe(self.rows[2]);
+    select-all(v) => { design = v; assets = v; export-file = v; }
+    select-row(id,v) => {
+        if self.selection == TableSelection.single { design = false; assets = false; export-file = false; }
+        if id == "D" { design = v; } else if id == "A" { assets = v; } else { export-file = v; }
+    }
+}
+export component TableSelectExamples inherits Window {
+    width: 640px; height: 560px; background: F.color-neutral-background1;
+    in property <bool> dark;
+    in property <bool> rtl;
+    in property <bool> flex;
+    title: "Table/" + a.state + "/" + b.state + "/" + c.state + "/" + d.state + "/" + e.state + "/" + f.state;
+    init => { F.scheme = dark ? 1 : 0; }
+    changed dark => { F.scheme = dark ? 1 : 0; }
+    a := FileSelection { x: 20px; y: 16px; rtl: root.rtl; flex: root.flex; selection: multiple; }
+    b := FileSelection { x: 340px; y: 16px; rtl: root.rtl; flex: root.flex; selection: single; }
+    c := FileSelection { x: 20px; y: 208px; rtl: root.rtl; flex: root.flex; size: small; selection: multiple; subtle: true; }
+    d := FileSelection { x: 340px; y: 208px; rtl: root.rtl; flex: root.flex; size: small; selection: single; subtle: true; }
+    e := FileSelection { x: 20px; y: 380px; rtl: root.rtl; flex: root.flex; size: extra-small; selection: multiple; }
+    f := FileSelection { x: 340px; y: 380px; rtl: root.rtl; flex: root.flex; size: extra-small; selection: single; }
+}

@@ -1,0 +1,43 @@
+import { CounterValue, RCounterBadge } from "../base/badge.slint";
+import { RSwitch } from "../base/switch.slint";
+import { Scoped as S } from "../tokens/scoped.slint";
+
+// Mock binary64 host values keep the Gallery independent of rustc.
+export component PreciseCounters inherits Window {
+    in property <int> scheme;
+    in property <[CounterValue]> numbers: [
+        {display:"0",zero:true}, {display:"16777217",zero:false},
+        {display:"99+",zero:false}, {display:"0.30000000000000004",zero:false},
+        {display:"5e-324",zero:false}, {display:"1e+21",zero:false}
+    ];
+    title: "CounterBadge";
+    width: 540px; height: 392px;
+    background: S.color-neutral-background1(scheme);
+    default-font-family: S.face-base(scheme,"Segoe UI");
+    default-font-size: S.font-size-base300(scheme);
+    for caption[i] in ["Count","Overflow limit","CounterBadge"]: Text {
+        x: [24px,204px,352px][i]; y: 18px; height: 24px;
+        color: S.color-neutral-foreground1(root.scheme);
+        font-weight: S.font-weight-semibold(root.scheme); text: caption;
+    }
+    for value[i] in root.numbers: Rectangle {
+        x: 24px; y: 50px + i*44px; width: parent.width - 48px; height: 44px;
+        Text {
+            x: 0px; text: ["−0","16777217","99.00000000000001","0.1 + 0.2","5e−324","1e+21"][i];
+            color: S.color-neutral-foreground1(root.scheme);
+        }
+        Text {
+            x: 180px; text: ["99","16777217","99","99","99","1e+21"][i];
+            color: S.color-neutral-foreground2(root.scheme);
+        }
+        RCounterBadge {
+            x: 328px; theme-index: root.scheme; precise-value: value;
+            show-zero: show.checked; dot: dot-mode.checked;
+            children: override-mode.checked ? "Pinned" : "";
+        }
+        Rectangle { y: parent.height - 1px; height: 1px; background: S.color-neutral-stroke2(root.scheme); }
+    }
+    show := RSwitch { x: 16px; y: 332px; text: "Show zero"; theme-index: root.scheme; }
+    dot-mode := RSwitch { x: 194px; y: 332px; text: "Dot"; theme-index: root.scheme; }
+    override-mode := RSwitch { x: 332px; y: 332px; text: "Children"; theme-index: root.scheme; }
+}

@@ -1,0 +1,572 @@
+import { RValidationMessages } from "validation.slint";
+import { FluentFonts } from "typography.slint";
+import { Scoped as S } from "../tokens/scoped.slint";
+import { Tokens as T } from "../tokens/theme.slint";
+
+export enum RadioLayout { vertical, horizontal, horizontal-stacked }
+export struct RadioOption { value:string, label:string, disabled:bool, indicator:image }
+
+export component RRadio inherits Rectangle {
+    in property <string> lang: FluentFonts.language;
+    in property <string> font-context;
+    in property <string> font-family: font-context != "" ? font-context : S.face-base(theme-index, FluentFonts.text-face(lang, label));
+    in property <int> theme-index:-1;
+    in property <bool> rtl;
+    in property <string> description;
+    in property <string> label;
+    in property <string> value;
+    in property <image> indicator;
+    in property <bool> enabled: true;
+    in property <bool> below;
+    in property <bool> grouped;
+    in property <bool> required;
+    in property <int> group-index:-1;
+    callback group-activate(int);
+    in property <bool> show-focus;
+    in-out property <bool> checked;
+    callback selected(string);
+    private property <bool> over: enabled && hit.has-hover;
+    private property <bool> down: over && hit.pressed;
+    private property <bool> keyboard;
+    private property <bool> armed;
+    private property <color> ink: !enabled ? S.color-neutral-foreground-disabled(root.theme-index) : down ? S.color-compound-brand-foreground1-pressed(root.theme-index) :
+        over ? S.color-compound-brand-foreground1-hover(root.theme-index) : S.color-compound-brand-foreground1(root.theme-index);
+    preferred-width: label == "" ? 32px : below ? max(32px,advance + 16px) : advance + 44px;
+    preferred-height: below && label != "" ? 64px : 32px;
+    forward-focus: keys;
+    accessible-role: radio-button;
+    accessible-item-index: group-index;
+    accessible-label: label; accessible-description:description;
+    accessible-enabled: enabled;
+    accessible-checkable: true;
+    accessible-checked: checked;
+    accessible-action-default => { choose(); }
+    function choose() {
+        if enabled {
+            if !grouped { keys.focus(); if checked { return; } checked = true; }
+            if grouped { group-activate(group-index); }
+            selected(value);
+        }
+    }
+    if show-focus || (keys.has-focus && keyboard): Path {
+        // Blink rounds the CSS box first, then scales the whole outline.
+        // Preserve fractional coverage on both sides of the stroke.
+        private property <length> left: round(root.absolute-position.x / 1px)*1px - root.absolute-position.x - 2px;
+        private property <length> right: round((root.absolute-position.x + root.width)/1px)*1px - root.absolute-position.x + 2px;
+        private property <length> top: -2px;
+        private property <float> line: S.stroke-width-thick(root.theme-index)/1px;
+        x: root.snap(left);
+        y: round((root.absolute-position.y + top)/1phx)*1phx - root.absolute-position.y;
+        width: right - left; height: root.height + 4px;
+        viewbox-width: self.width/1px; viewbox-height: self.height/1px;
+        fill: S.color-stroke-focus2(root.theme-index);
+        pure function outline(inset:float) -> string {
+            let radius = max(0,S.border-radius-medium(root.theme-index)/1px - inset);
+            let start = (left - self.x)/1px + inset;
+            let upper = (top - self.y)/1px + inset;
+            let dx = self.width/1px - 2*inset - 2*radius;
+            let dy = self.height/1px - 2*inset - 2*radius;
+            let arc = " a" + radius + " " + radius + (inset > 0 ? " 0 0 1 " : " 0 0 0 ");
+            let origin = "M" + (start + radius) + " " + upper;
+            if inset > 0 {
+                return origin + " h" + dx + arc + radius + " " + radius + " v" + dy +
+                    arc + (0 - radius) + " " + radius + " h-" + dx +
+                    arc + (0 - radius) + " -" + radius + " v-" + dy +
+                    arc + radius + " -" + radius + " Z";
+            }
+            return origin + arc + (0 - radius) + " " + radius + " v" + dy +
+                arc + radius + " " + radius + " h" + dx +
+                arc + radius + " -" + radius + " v-" + dy +
+                arc + (0 - radius) + " -" + radius + " Z";
+        }
+        commands: self.outline(0) + " " + self.outline(line);
+    }
+    pure function snap(xpos:length) -> length {
+        return round((self.absolute-position.x + xpos)/1phx)*1phx - self.absolute-position.x;
+    }
+    Rectangle {
+        width: 16px; height: 16px; border-radius: 8px;
+        x: root.snap(root.below ? (parent.width - self.width)/2 : root.rtl ? parent.width - 24px : 8px); y: 8px;
+        property <color> ring-ink: !root.enabled ? S.color-neutral-stroke-disabled(root.theme-index) :
+            root.checked ? (root.down ? S.color-compound-brand-stroke-pressed(root.theme-index) : root.over ? S.color-compound-brand-stroke-hover(root.theme-index) : S.color-compound-brand-stroke(root.theme-index)) :
+            root.down ? S.color-neutral-stroke-accessible-pressed(root.theme-index) : root.over ? S.color-neutral-stroke-accessible-hover(root.theme-index) : S.color-neutral-stroke-accessible(root.theme-index);
+        property <length> line:S.stroke-width-thin(root.theme-index);
+        border-width:self.line == 1px ? 0px : self.line;
+        border-color:self.ring-ink;
+        // Opposite windings preserve both antialiased edges on the standard 16px indicator.
+        if self.line == 1px: Path {
+            width:16px; height:16px; fill:parent.ring-ink;
+            viewbox-width:16; viewbox-height:16;
+            commands:"M8 0 A8 8 0 1 1 8 16 A8 8 0 1 1 8 0 Z M8 1 A7 7 0 1 0 8 15 A7 7 0 1 0 8 1 Z";
+        }
+        if root.checked && root.indicator.width == 0: Rectangle {
+            width: 10px; height: 10px; border-radius: 5px; background: root.ink;
+        }
+        if root.checked && root.indicator.width > 0: Image {
+            width: 12px; height: 12px; source: root.indicator; colorize: root.ink;
+        }
+    }
+    // Retain subpixel advances when adjacent radio labels share a row.
+    metric := Text {
+        visible: false; text: root.label; font-family:root.font-family;
+        font-size: S.font-size-base300(root.theme-index) * 16; font-weight: S.font-weight-regular(root.theme-index);
+    }
+    private property <length> advance: metric.preferred-width / 16;
+    caption := Text {
+        text: root.label; font-size: S.font-size-base300(root.theme-index); font-family:root.font-family;
+        font-weight: S.font-weight-regular(root.theme-index);
+        color: !root.enabled ? S.color-neutral-foreground-disabled(root.theme-index) : root.checked || root.down ? S.color-neutral-foreground1(root.theme-index) :
+            root.over ? S.color-neutral-foreground2(root.theme-index) : S.color-neutral-foreground3(root.theme-index);
+        x: root.snap(root.below ? max(8px,(parent.width - root.advance)/2) : root.rtl ? 8px : 36px); width: max(0px,parent.width - self.x - (root.rtl && !root.below ? 35px : 7px));
+        y: (root.below ? 36px : 6px) + (self.font-family == "Arial" && self.font-size == 15px ? 0px : T.text-offset); height: 20px;
+        horizontal-alignment: left; vertical-alignment: center; overflow: elide;
+    }
+    keys := FocusScope {
+        enabled: root.enabled && !root.grouped;
+        focus-gained(reason) => { root.keyboard = reason == FocusReason.tab-navigation; }
+        focus-lost => { root.armed = false; }
+        key-released(e) => {
+            if e.text == Key.Space && root.armed {
+                root.armed = false;
+                root.choose();
+                return accept;
+            }
+            return reject;
+        }
+        key-pressed(e) => {
+            if e.text == Key.Space { root.keyboard = true; root.armed = true; return accept; }
+            return reject;
+        }
+    }
+    hit := TouchArea {
+        enabled: root.enabled;
+        clicked => { root.keyboard = false; root.choose(); }
+    }
+}
+
+export struct RadioIndex {
+    order: [int], ranks: [int], selected: int, restored: int,
+}
+struct RadioKey { value:string, disabled:bool }
+
+global RadioNames {
+    in-out property <int> counter;
+}
+
+export component RRadioGroupProvider inherits Rectangle {
+    in property <string> lang: FluentFonts.language;
+    in property <int> theme-index:-1;
+    in property <bool> rtl;
+    in property <string> description;
+    in property <string> field-description;
+    out property <string> effective-description: field-description +
+        (field-description != "" && description != "" ? " " : "") + description;
+    in property <bool> invalid;
+    in property <bool> controlled;
+    in property <[RadioOption]> options;
+    // Opt in with a nonnegative revision. Rebuild on every value/disabled
+    // mutation or reorder, then publish a new revision with the model.
+    in property <int> model-revision: -1;
+    callback navigation-index(string,string) -> RadioIndex;
+    out property <bool> using-index;
+    in property <RadioLayout> layout;
+    in property <bool> enabled: true;
+    in property <bool> required;
+    in property <string> label;
+    private property <string> generated-name;
+    in property <string> name: generated-name;
+    in property <string> default-value;
+    in-out property <string> value: default-value;
+    // An empty string is also a legal radio value. Keep absence distinct.
+    in property <bool> default-empty-value-selected;
+    in-out property <bool> empty-value-selected: default-empty-value-selected;
+    out property <bool> has-value: value != "" || empty-value-selected;
+    out property <bool> focused: keys.has-focus;
+    out property <bool> value-missing: enabled && required && first >= 0 && selection < 0;
+    in-out property <string> custom-validity;
+    out property <bool> will-validate: enabled && first >= 0;
+    out property <bool> custom-error: custom-validity != "";
+    out property <bool> valid: !value-missing && !custom-error;
+    out property <string> validation-message: !will-validate ? "" : custom-error ? custom-validity :
+        value-missing ? RValidationMessages.missing-radio(lang) : "";
+    callback validation-failed();
+    public function check-validity() -> bool {
+        // Host bindings can change before Slint runs the value change handler.
+        if indexed-value != value || indexed-presence != has-value { sync-value(); }
+        if will-validate && !valid { validation-failed(); return false; }
+        return true;
+    }
+    out property <bool> submits-value: enabled && name != "" && selection >= 0 && selection < options.length && !options[selection].disabled;
+    out property <int> selected-index: selection;
+    private property <int> selection: -1;
+    out property <bool> stacked:layout==RadioLayout.horizontal-stacked;
+    out property <int> index: active >= 0 ? active : first;
+    callback selected(string);
+    private property <int> active: -1;
+    private property <int> first: -1;
+    private property <int> last: -1;
+    // Build the enabled tab order during the existing batched scan.
+    private property <[int]> tab-order: [];
+    private property <[int]> ranks: [];
+    function adjacent(back:bool) -> int {
+        if index < 0 || index >= ranks.length { return -1; }
+        let rank = ranks[index] + (back ? -1 : 1);
+        return rank >= 0 && rank < tab-order.length ? tab-order[rank] : -1;
+    }
+    private property <int> scan;
+    private property <int> remaining;
+    private property <[int]> pending-keys: [];
+    out property <bool> indexing: remaining > 0;
+    private property <bool> keyboard;
+    private property <bool> armed;
+    private property <bool> pending-choice;
+    private property <bool> reverse-entry;
+    private property <string> focused-value;
+    private property <bool> restoring-focus;
+    private property <int> restored-index: -1;
+    private property <bool> checked-enabled: selection >= 0 && selection < options.length && !options[selection].disabled;
+    out property <bool> vertical: layout == RadioLayout.vertical;
+    // Keyborg keeps native input focus transitions in pointer mode for
+    // one second after a click. Scrolling still follows keyboard navigation.
+    private property <duration> pointer-at: -1s;
+    private property <bool> pointer-mode;
+    out property <bool> navigating: focused && keyboard;
+    out property <bool> show-focus: navigating && !pointer-mode;
+    preferred-height: vertical ? options.length*32px : layout == RadioLayout.horizontal-stacked ? 64px : 32px;
+    forward-focus: keys;
+    accessible-role: groupbox;
+    accessible-item-count: options.length;
+    accessible-delegate-focus: focused ? index : -1;
+    accessible-label: label; accessible-description:effective-description;
+    accessible-enabled: enabled;
+    public function activate(i:int) {
+        if enabled && i>=0 && i<options.length && !options[i].disabled {
+            pointer-at = animation-tick(); pointer-mode = true;
+            keyboard=false; keys.focus(); choose(i);
+        }
+    }
+    // Native form reset restores checkedness without firing a change event.
+    // The next click is compared with the last value observed before reset.
+    private property <bool> reset-pending;
+    private property <string> observed-value;
+    private property <bool> observed-selection;
+    public function reset-form() {
+        if controlled { return; }
+        if !reset-pending {
+            observed-value = value;
+            observed-selection = has-value;
+        }
+        reset-pending = true;
+        empty-value-selected = default-empty-value-selected;
+        value = default-value;
+        restoring-focus = focused;
+        synchronize();
+    }
+    function choose(i:int) {
+        if !enabled || i < 0 || i >= options.length || options[i].disabled { return; }
+        if i != index { armed = false; }
+        focused-value = options[i].value; active = i; pending-choice = controlled && !checked-enabled;
+        let next=options[i].value;
+        let notify = reset-pending ? !observed-selection || observed-value != next : !has-value || value != next;
+        reset-pending = false;
+        if !controlled && (!has-value || value != next) {
+            empty-value-selected = next == "";
+            value = next;
+            selection = i;
+            indexed-value = next; indexed-presence = true;
+        }
+        if notify { selected(next); }
+    }
+    function navigate(delta:int) {
+        if tab-order.length == 0 || index < 0 || index >= ranks.length { return; }
+        let rank = mod(ranks[index] + tab-order.length + delta,tab-order.length);
+        choose(tab-order[rank]);
+    }
+    // Queue both Space edges with navigation so a move can cancel the matching release.
+    // Values -1 and 1 navigate, 2 arms Space and 0 releases it.
+    function apply-input(delta:int) {
+        if delta == 2 { armed = true; }
+        else if delta == 0 {
+            if armed { armed = false; choose(index); }
+        } else { navigate(delta); }
+    }
+    function dispatch(delta:int) {
+        if indexing || pending-keys.length > 0 { pending-keys.push(delta); }
+        else { apply-input(delta); }
+    }
+    function inspect() {
+        if remaining <= 0 || scan >= options.length { return; }
+        remaining -= 1;
+        let i = scan;
+        scan += 1;
+        ranks.push(tab-order.length);
+        let row = options[i];
+        if has-value && row.value == value { selection = i; }
+        if row.disabled { return; }
+        if restoring-focus && row.value == focused-value { restored-index = i; }
+        tab-order.push(i);
+        last = i;
+        if first < 0 { first = i; }
+        if selection == i { active = i; }
+    }
+    function eight() { inspect(); inspect(); inspect(); inspect(); inspect(); inspect(); inspect(); inspect(); }
+    function batch() {
+        eight(); eight(); eight(); eight(); eight(); eight(); eight(); eight();
+        if !indexing && restoring-focus {
+            if restored-index >= 0 { active = restored-index; }
+            restoring-focus = false;
+        }
+        if !indexing && reverse-entry {
+            active = checked-enabled ? selection : last;
+            reverse-entry = false;
+        }
+        if !indexing && focused && index >= 0 && index < options.length { focused-value = options[index].value; }
+    }
+    private property <string> indexed-value;
+    private property <bool> indexed-presence;
+    function synchronize() {
+        indexed-value = value; indexed-presence = has-value;
+        restored-index = -1; reverse-entry = false; tab-order = []; ranks = []; pending-choice = false; pending-keys = [];
+        selection = -1; first = -1; last = -1; active = -1; scan = 0;
+        remaining = 0;
+        using-index = false;
+        if model-revision >= 0 && options.length > 0 {
+            let cache = navigation-index(value,focused-value);
+            if cache.ranks.length == options.length && cache.order.length <= options.length &&
+                (!has-value || cache.selected == -1 ||
+                    (cache.selected >= 0 && cache.selected < options.length && options[cache.selected].value == value)) {
+                using-index = true;
+                tab-order = cache.order;
+                ranks = cache.ranks;
+                if tab-order.length > 0 {
+                    first = tab-order[0];
+                    last = tab-order[tab-order.length - 1];
+                }
+                if has-value { selection = cache.selected; }
+                if checked-enabled { active = selection; }
+                if restoring-focus && cache.restored >= 0 && cache.restored < options.length &&
+                    !options[cache.restored].disabled && options[cache.restored].value == focused-value {
+                    active = cache.restored;
+                }
+                restoring-focus = false;
+                if focused && index >= 0 && index < options.length { focused-value = options[index].value; }
+                return;
+            }
+        }
+        remaining = options.length; batch();
+    }
+    // A local choice already has its exact index. Keep the cached order
+    // and queued input instead of starting a second scan on value change.
+    function sync-value() {
+        if has-value && selection >= 0 && selection < options.length &&
+            options[selection].value == value { return; }
+        if reset-pending { restoring-focus = focused; }
+        synchronize();
+    }
+    init => {
+        RadioNames.counter += 1;
+        generated-name = "radiogroup-" + RadioNames.counter;
+        synchronize();
+    }
+    changed controlled => { synchronize(); }
+    // Model row writes do not replace the model. Watch navigation fields in
+    // blocks so a label or icon change does not rebuild the keyboard order.
+    private property <int> row-count: options.length;
+    private property <bool> rows-dirty;
+    changed model-revision => { rows-dirty = true; }
+    changed row-count => { rows-dirty = true; }
+    changed options => { rows-dirty = true; }
+    function enter-unscanned(i:int,back:bool) {
+        active = i;
+        pointer-mode = false; reverse-entry = back;
+        keys.focus();
+        keyboard = true;
+    }
+    changed rows-dirty => {
+        if rows-dirty { rows-dirty = false; restoring-focus = focused; synchronize(); }
+    }
+    changed value => { sync-value(); }
+    changed empty-value-selected => { sync-value(); }
+    function advance() {
+        if indexing { batch(); }
+        else if pending-keys.length > 0 {
+            let delta = pending-keys[0];
+            pending-keys.remove(0);
+            if focused && enabled {
+                apply-input(delta);
+            }
+        }
+    }
+    // Tab must decide synchronously whether to leave the group. Drain
+    // earlier input first, bounding the work for very large models.
+    function advance-eight() {
+        advance(); advance(); advance(); advance();
+        advance(); advance(); advance(); advance();
+    }
+    function advance-block() {
+        advance-eight(); advance-eight(); advance-eight(); advance-eight();
+        advance-eight(); advance-eight(); advance-eight(); advance-eight();
+    }
+    function finish-input() {
+        if pending-keys.length > 0 { advance-block(); }
+        if pending-keys.length > 0 { advance-block(); }
+    }
+    Timer {
+        interval: 1ms; running: root.indexing || root.pending-keys.length > 0;
+        triggered => { root.advance(); }
+    }
+    keys := FocusScope {
+        enabled: root.enabled && (root.first >= 0 || root.active >= 0);
+        focus-gained(reason) => {
+            root.keyboard = reason == FocusReason.tab-navigation;
+            if root.keyboard { root.pointer-mode = false; }
+            if root.active < 0 { root.active = root.first; }
+            if root.index >= 0 && root.index < root.options.length { root.focused-value = root.options[root.index].value; }
+        }
+        focus-lost => {
+            root.armed = false; root.pending-choice = false; root.pending-keys = []; root.reverse-entry = false; root.restoring-focus = false;
+            if root.checked-enabled { root.active = root.selection; }
+        }
+        key-released(e) => {
+            if e.text == Key.Space {
+                root.dispatch(0);
+                return accept;
+            }
+            return reject;
+        }
+        key-pressed(e) => {
+            if e.text == Key.Tab || e.text == Key.Backtab {
+                root.pointer-mode = false;
+                root.finish-input();
+                let back = e.text == Key.Backtab || e.modifiers.shift;
+                let target = root.checked-enabled ? root.selection : root.pending-choice ? root.adjacent(back) : root.index;
+                root.pending-choice = false;
+                if target >= 0 && target < root.options.length && !root.options[target].disabled &&
+                    (back ? target < root.index : target > root.index) {
+                    root.armed = false; root.focused-value = root.options[target].value; root.active = target; root.keyboard = true; return accept;
+                }
+                return reject;
+            }
+            if e.text == Key.Space { root.keyboard = true; root.dispatch(2); return accept; }
+            if e.text == Key.UpArrow || e.text == Key.LeftArrow || e.text == Key.DownArrow || e.text == Key.RightArrow {
+                root.keyboard = true;
+                if animation-tick() - root.pointer-at >= 1s { root.pointer-mode = false; }
+                root.dispatch(e.text == Key.UpArrow || (root.rtl ? e.text == Key.RightArrow : e.text == Key.LeftArrow) ? -1 : 1); return accept;
+            }
+            return reject;
+        }
+    }
+    for block in (root.using-index ? 0 : ceil(root.row-count / 8)): watch := Rectangle {
+        width: 0px; height: 0px;
+        pure function item(offset:int) -> RadioKey {
+            let i = block * 8 + offset;
+            if i >= root.row-count { return {value:"",disabled:true}; }
+            let row = root.options[i];
+            return {value:row.value, disabled:row.disabled};
+        }
+        private property <{a:RadioKey,b:RadioKey,c:RadioKey,d:RadioKey,e:RadioKey,f:RadioKey,g:RadioKey,h:RadioKey}> snapshot: {
+            a:item(0), b:item(1), c:item(2), d:item(3),
+            e:item(4), f:item(5), g:item(6), h:item(7)
+        };
+        changed snapshot => { root.rows-dirty = true; }
+        // Only blocks with an enabled option participate while the scanned
+        // prefix is entirely disabled. Native traversal chooses the block.
+        private property <int> entry: !snapshot.a.disabled ? 0 : !snapshot.b.disabled ? 1 :
+            !snapshot.c.disabled ? 2 : !snapshot.d.disabled ? 3 : !snapshot.e.disabled ? 4 :
+            !snapshot.f.disabled ? 5 : !snapshot.g.disabled ? 6 : !snapshot.h.disabled ? 7 : -1;
+        if root.indexing && root.enabled && root.first < 0 && root.active < 0 && watch.entry >= 0: Rectangle {
+            FocusScope {
+                focus-gained(reason) => { root.enter-unscanned(block*8 + watch.entry,false); }
+            }
+            FocusScope {
+                focus-gained(reason) => { root.enter-unscanned(block*8 + watch.entry,true); }
+            }
+        }
+    }
+    // On the first reverse entry an unchecked radio group starts at the last enabled item.
+    FocusScope {
+        enabled: root.enabled && root.active < 0 && root.last >= 0;
+        focus-gained(reason) => {
+            root.pointer-mode = false; root.reverse-entry = root.indexing; root.active = root.last; keys.focus(); root.keyboard = true;
+        }
+    }
+    @children
+}
+
+component RGroupItem inherits RRadio {
+    in property <RadioOption> data;
+    grouped:true; label:data.label; value:data.value; indicator:data.indicator;
+}
+
+export component RRadioGroup inherits RRadioGroupProvider {
+    in property <string> font-context;
+    // Opt-in fixed-height vertical viewport. Keep normal groups intrinsically sized.
+    in property <bool> scrollable;
+    private property <bool> windowed: root.vertical && scrollable;
+    out property <length> scroll-top: windowed ? -view.content-y : 0px;
+    out property <length> scroll-height: windowed ? view.content-height : self.preferred-height;
+    preferred-width: windowed ? 240px : max(column.preferred-width,row.preferred-width);
+    function reveal() {
+        if !windowed { return; }
+        let limit = max(0px,view.content-height - view.height);
+        let offset = clamp(-view.content-y,0px,limit);
+        let top = root.index*32px;
+        if root.navigating && root.index >= 0 && (top < offset || top + 32px > offset + view.height) {
+            view.content-y = -clamp(round((top + 16px - view.height/2)/1px)*1px,0px,limit);
+        } else { view.content-y = -offset; }
+    }
+    private property <int> focus-row: root.navigating ? root.index : -1;
+    changed focus-row => { reveal(); }
+    changed windowed => { reveal(); }
+    view := Flickable {
+        visible: root.windowed; width: root.windowed ? parent.width : 0px;
+        height: root.windowed ? parent.height : 0px;
+        content-width: self.width;
+        content-height: max(self.height,root.options.length*32px + (root.options.length > 0 ? 2px : 0px));
+        changed height => { root.reveal(); }
+        changed content-height => { root.reveal(); }
+        private property <int> start: max(0,floor(-self.content-y / 32px)-1);
+        private property <int> count: root.windowed ? max(0,min(root.options.length - start,ceil(self.height / 32px)+3)) : 0;
+        for slot in view.count: RGroupItem { lang: root.lang; font-context: root.font-context;
+            group-index: view.start + slot;
+            data: root.options[self.group-index];
+            x: root.rtl ? view.width - self.width : 0px; y: self.group-index * 32px + root.scroll-top - round(root.scroll-top/1phx)*1phx;
+            width: self.preferred-width; height: 32px;
+            theme-index: root.theme-index; rtl: root.rtl; description: root.effective-description; required: root.required;
+            enabled: root.enabled && !self.data.disabled;
+            checked: root.has-value && root.value == self.data.value;
+            show-focus: root.show-focus && root.index == self.group-index;
+            group-activate(n) => { root.activate(n); }
+        }
+    }
+    column := VerticalLayout {
+        x: 0px; y: 0px; width: min(parent.width,self.preferred-width); height: self.preferred-height;
+        alignment: start;
+        for option[i] in root.vertical && !root.windowed ? root.options : []: Rectangle {
+            width: item.preferred-width; height:item.preferred-height;
+            item := RGroupItem { lang: root.lang; font-context: root.font-context;
+                x:root.rtl ? column.width - self.width : 0px;
+                width:self.preferred-width; height:self.preferred-height;
+                theme-index:root.theme-index; rtl:root.rtl; description:root.effective-description; required:root.required;
+                data:option; group-index:i; enabled:root.enabled && !option.disabled;
+                checked:root.has-value && root.value == option.value; show-focus:root.show-focus && root.index==i;
+                group-activate(n) => { root.activate(n); }
+            }
+        }
+    }
+    row := HorizontalLayout {
+        x: 0px; y: 0px; width: self.preferred-width; height: self.preferred-height;
+        for option[i] in root.vertical ? [] : root.options: Rectangle {
+            width:row-item.preferred-width; height:row-item.preferred-height;
+            row-item := RGroupItem { lang: root.lang; font-context: root.font-context;
+                x:root.rtl ? row.width - self.width - 2*parent.x : 0px;
+                width:self.preferred-width; height:self.preferred-height;
+                theme-index:root.theme-index; rtl:root.rtl; description:root.effective-description; required:root.required;
+                data:option; group-index:i; enabled:root.enabled && !option.disabled;
+                checked:root.has-value && root.value == option.value; show-focus:root.show-focus && root.index==i;
+                below:root.layout == RadioLayout.horizontal-stacked;
+                group-activate(n) => { root.activate(n); }
+            }
+        }
+    }
+}

@@ -1,0 +1,174 @@
+import { RTextEditing } from "inputs.slint";
+import { FluentFonts } from "typography.slint";
+import { RInput, FieldSize, InputAppearance } from "field.slint";
+import { Scoped as S } from "../tokens/scoped.slint";
+
+// Search20Regular.svg path data. See icons/README.md for attribution.
+component RSearchGlyph inherits Path {
+    viewbox-width: 20; viewbox-height: 20;
+    commands: "M13.73 14.44a6.5 6.5 0 1 1 .7-.7l3.42 3.4a.5.5 0 0 1-.63.77l-.07-.06zm-.71-.71A5.5 5.5 0 0 0 15 9.5a5.5 5.5 0 1 0-1.98 4.23";
+}
+
+// Dismiss20Regular.svg path data. See icons/README.md for attribution.
+component RSearchDismissGlyph inherits Path {
+    viewbox-width: 20; viewbox-height: 20;
+    commands: "m4.09 4.22.06-.07a.5.5 0 0 1 .63-.06l.07.06L10 9.29l5.15-5.14a.5.5 0 0 1 .63-.06l.07.06c.18.17.2.44.06.63l-.06.07L10.71 10l5.14 5.15c.18.17.2.44.06.63l-.06.07a.5.5 0 0 1-.63.06l-.07-.06L10 10.71l-5.15 5.14a.5.5 0 0 1-.63.06l-.07-.06a.5.5 0 0 1-.06-.63l.06-.07L9.29 10 4.15 4.85a.5.5 0 0 1-.06-.63l.06-.07z";
+}
+
+export component RSearchBox inherits Rectangle {
+    in property <string> lang: FluentFonts.language;
+    in property <string> font-context;
+    in property <string> font-family: font-context != "" ? font-context : S.face-base(theme-index, FluentFonts.text-face(lang, form-value == "" ? placeholder : form-value));
+    in property <int> theme-index:-1;
+    in property <FieldSize> size: medium;
+    in property <InputAppearance> appearance;
+    in property <bool> enabled: true;
+    in property <bool> read-only;
+    in property <bool> required;
+    in property <bool> rtl;
+    in property <bool> controlled;
+    in property <string> name;
+    in-out property <string> custom-validity <=> input.custom-validity;
+    in property <string> pattern;
+    in property <bool> pattern-enabled: pattern != "";
+    out property <bool> pattern-mismatch: input.pattern-mismatch;
+    out property <bool> custom-error: input.custom-error;
+    out property <bool> will-validate: input.will-validate;
+    out property <bool> valid: input.valid;
+    out property <string> validation-message: input.validation-message;
+    out property <string> active-custom-message: input.active-custom-message;
+    callback validation-failed();
+    public function check-validity() -> bool { return input.check-validity(); }
+    in property <int> min-length: -1;
+    out property <bool> too-short: input.too-short;
+    public function reset-form() { input.reset-form(); }
+    in property <int> max-length: -1;
+    in property <string> default-value;
+    private property <string> initial-text;
+    private property <bool> mounted;
+    // Host properties arrive after construction. Snapshot once on the first event loop turn.
+    Timer {
+        interval: 1ms;
+        running: !root.mounted;
+        triggered => {
+            root.initial-text = root.default-value;
+            root.mounted = true;
+        }
+    }
+    out property <bool> value-missing: enabled && !read-only && required && form-value == "";
+    out property <bool> submits-value: enabled && name != "";
+    in property <bool> invalid;
+    in property <bool> show-icon: true;
+    in property <bool> dismissible: true;
+    in property <string> placeholder;
+    in property <string> label;
+    in property <string> clear-label: "clear";
+    in property <string> description;
+    in property <string> field-description;
+    out property <string> effective-description: field-description +
+        (field-description != "" && description != "" ? " " : "") + description;
+    in property <string> after;
+    // The React slots use the same scalable 20-unit path at all three sizes.
+    private property <image> default-icon: @image-url("../icons/fluent/Search20Regular.svg");
+    in property <image> icon: default-icon;
+    private property <image> default-dismiss-icon: @image-url("../icons/fluent/Dismiss20Regular.svg");
+    in property <image> dismiss-icon: default-dismiss-icon;
+    in-out property <string> value: RTextEditing.normalize-lines(mounted ? initial-text : default-value,false);
+    out property <string> form-value: input.form-value;
+    changed value => { if input.value != value { input.value = value; } }
+    function request-edit(next:string) {
+        if !controlled { value = next; }
+        edited(next);
+        if input.value != value { input.value = value; }
+    }
+    out property <bool> input-focused: input.focused;
+    out property <bool> focused: input-focused || dismiss-focus.has-focus;
+    callback edited(string);
+    callback submitted(string);
+    callback dismissed();
+    forward-focus: input;
+    max-width: 468px;
+    preferred-height: input.preferred-height;
+    private property <bool> small: size == FieldSize.small;
+    private property <bool> large: size == FieldSize.large;
+    private property <bool> writable: enabled && !read-only;
+    private property <length> glyph: small ? 16px : large ? 24px : 20px;
+    private property <length> inset: (small ? S.spacing-horizontal-s-nudge(theme-index) : large ? S.spacing-horizontal-m-nudge(theme-index) : S.spacing-horizontal-s(theme-index)) + (appearance == InputAppearance.underline ? 0px : 1px);
+    private property <length> suffix-gap: S.spacing-horizontal-x-s(theme-index);
+    private property <length> suffix-width: after == "" ? 0px : suffix.preferred-width + (dismissible ? suffix-gap : 0px);
+    private property <length> leading: (show-icon ? glyph : 0px) + S.spacing-horizontal-s-nudge(theme-index);
+    private property <length> trailing: focused ? S.spacing-horizontal-m(theme-index) + suffix-width + (dismissible ? glyph : 0px) : 0px;
+    public function clear() {
+        if writable {
+            let previous = form-value;
+            request-edit(""); input.focus();
+            if form-value != previous { input.move-to-end(); }
+        }
+    }
+    public function set-selection-offsets(anchor:int, focus:int) { input.set-selection-offsets(anchor,focus); }
+    public pure function selection-start-byte() -> int { return input.selection-start-byte(); }
+    public pure function selection-end-byte() -> int { return input.selection-end-byte(); }
+    public pure function selection-backward() -> bool { return input.selection-backward(); }
+    public function copy() { input.copy(); }
+    public function cut() { input.cut(); }
+    public function paste() { input.paste(); }
+    public function undo() { input.undo(); }
+    public function redo() { input.redo(); }
+    public function select-all() { input.select-all(); }
+    input := RInput {
+        pattern:root.pattern; pattern-enabled:root.pattern-enabled;
+        lang: root.lang; font-family: root.font-family;
+        rtl:root.rtl; value:root.value; name:root.name;
+        theme-index:root.theme-index; required:root.required; min-length:root.min-length; max-length:root.max-length;
+        x: 0px; y: 0px; width: parent.width; height: parent.height;
+        size: root.size; appearance: root.appearance;
+        label: root.label; placeholder: root.placeholder; description: root.effective-description;
+        enabled: root.enabled; read-only: root.read-only; invalid: root.invalid;
+        content-inset: root.inset; content-focused: dismiss-focus.has-focus;
+        start-space: root.rtl ? root.trailing : root.leading;
+        end-space: root.rtl ? root.leading : root.trailing;
+        validation-failed => { root.validation-failed(); }
+        edited(s) => { root.request-edit(s); }
+        submitted(s) => { root.submitted(s); }
+        press(e) => {
+            if e.text == Key.Escape && root.writable && root.form-value != "" {
+                root.clear();
+                if root.controlled { self.move-to-end(); }
+                return true;
+            }
+            return false;
+        }
+    }
+    if root.show-icon: Rectangle {
+        x: root.rtl ? parent.width - root.inset - root.glyph : root.inset; width: root.glyph; height: root.glyph;
+        private property <color> ink: root.enabled ? S.color-neutral-foreground3(root.theme-index) : S.color-neutral-foreground-disabled(root.theme-index);
+        if root.icon == root.default-icon: RSearchGlyph { fill: parent.ink; }
+        if root.icon != root.default-icon: Image { width: 100%; height: 100%; source: root.icon; colorize: parent.ink; }
+    }
+    suffix := Text {
+        visible: root.focused; text: root.after; font-family:root.font-context != "" ? root.font-context : S.face-base(root.theme-index, FluentFonts.text-face(root.lang, root.after));
+        x: root.rtl ? root.inset + (root.dismissible ? root.glyph + root.suffix-gap : 0px) : parent.width - root.inset - root.suffix-width - (root.dismissible ? root.glyph : 0px);
+        color: S.color-neutral-foreground3(root.theme-index); font-size: root.small ? S.font-size-base200(root.theme-index) : root.large ? S.font-size-base400(root.theme-index) : S.font-size-base300(root.theme-index);
+    }
+    dismiss-focus := FocusScope {
+        enabled:root.enabled && root.dismissible;
+        focus-on-tab-navigation:false; focus-on-click:false;
+        width:0px; height:0px;
+    }
+    if root.focused && root.dismissible: Rectangle {
+        x: root.rtl ? root.inset : parent.width - root.inset - root.glyph; width: root.glyph; height: root.glyph;
+        accessible-role: button; accessible-label: root.clear-label; accessible-enabled: root.writable;
+        accessible-action-default => { if root.writable { root.dismissed(); root.clear(); } }
+        if root.dismiss-icon == root.default-dismiss-icon: RSearchDismissGlyph { fill: S.color-neutral-foreground3(root.theme-index); }
+        if root.dismiss-icon != root.default-dismiss-icon: Image { width: 100%; height: 100%; source: root.dismiss-icon; colorize: S.color-neutral-foreground3(root.theme-index); }
+        TouchArea {
+            enabled: root.enabled; mouse-cursor:root.writable ? pointer : default;
+            pointer-event(e) => {
+                if e.kind == PointerEventKind.down && e.button == PointerEventButton.left {
+                    dismiss-focus.focus();
+                }
+            }
+            clicked => { if root.writable { root.dismissed(); root.clear(); } }
+        }
+    }
+}

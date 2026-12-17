@@ -1,0 +1,519 @@
+import { FluentFonts } from "typography.slint";
+import { RTableSizer, ColumnBox, ColumnSize } from "table-size.slint";
+export { RDataGridCell, RDataGridSelectionCell, RDataGridHeaderCell, GridCellFocus } from "table.slint";
+import { RTableRow, RTableHeader, TableSelection, TableAppearance, TableRecord, TableSort, TableSize } from "table.slint";
+import { Scoped as S } from "../tokens/scoped.slint";
+
+export component RDataGridHeader inherits RTableHeader {
+    managed-focus: true;
+    flex: true;
+}
+component RGridRing inherits Rectangle {
+    in property <int> theme-index: -1;
+    in property <bool> browser-outline;
+    in property <int> column;
+    in property <int> count;
+    in property <[ColumnBox]> boxes;
+    private property <bool> sized: column > 0 && column <= count && boxes.length == count;
+    private property <length> offset: sized ? boxes[column - 1].offset : (column - 1)*span;
+    in property <bool> rtl;
+    in property <bool> selection;
+    in property <bool> radio;
+    private property <length> lead: selection ? 44px : 0px;
+    // Round edges independently. Rounding the shared span drifts on fractional columns.
+    pure function snap-x(p:length) -> length { return round((self.absolute-position.x+p)/1phx)*1phx - self.absolute-position.x; }
+    pure function snap-y(p:length) -> length { return round((self.absolute-position.y+p)/1phx)*1phx - self.absolute-position.y; }
+    private property <length> span: sized ? boxes[column - 1].span : (self.width - lead)/max(1,count);
+    Rectangle {
+        property <length> start: root.column < 0 ? -2px : root.column == 0 ? (root.radio ? -2px : 4px) : root.lead + root.offset - 2px;
+        property <length> extent: root.column < 0 ? root.width + 4px : root.column == 0 ? (root.radio ? 48px : 36px) : root.span + 4px;
+        property <length> left: root.rtl ? parent.width - self.start - self.extent : self.start;
+        property <length> top: root.column == 0 ? (parent.height - 36px)/2 : -2px;
+        x: root.snap-x(self.left);
+        y: root.snap-y(self.top);
+        width: root.snap-x(self.left + self.extent) - self.x;
+        height: root.snap-y(parent.height - self.top) - self.y;
+        border-width: root.browser-outline ? 1px : S.stroke-width-thick(root.theme-index);
+        border-color: root.browser-outline ? white : S.color-stroke-focus2(root.theme-index);
+        border-radius: root.browser-outline ? 5px : S.border-radius-medium(root.theme-index) + (root.column == 0 ? 0px : 2px);
+        if root.browser-outline: Rectangle {
+            x: 1px; y: 1px; width: parent.width - 2px; height: parent.height - 2px;
+            border-width: 2px; border-radius: 4px; border-color: #101010;
+        }
+    }
+}
+
+export component RDataGridRow inherits RTableRow {
+    in property <bool> ring;
+    in property <int> ring-column;
+    if root.ring: RGridRing {
+        theme-index: root.theme-index;
+        x: 0px; y: 0px; width: parent.width;
+        height: parent.height - (root.ring-column < 0 || root.size == TableSize.extra-small ? 0px : S.stroke-width-thin(root.theme-index));
+        selection: root.selection != TableSelection.none; rtl: root.rtl;
+        boxes: root.boxes; radio: root.selection == TableSelection.single; column: root.ring-column; count: root.record.cells.length;
+    }
+    managed-focus: true;
+    flex: true;
+}
+
+export component RDataGridBody inherits VerticalLayout {
+    in property <string> lang: FluentFonts.language;
+    in property <string> font-context;
+    in property <int> theme-index: -1;
+    in property <[ColumnBox]> boxes;
+    in property <[TableRecord]> rows;
+    in property <TableSelection> selection;
+    in property <TableAppearance> selection-appearance: brand;
+    in property <bool> subtle-selection;
+    in property <TableSize> size;
+    in property <bool> rtl;
+    in property <int> cursor: -1;
+    in property <int> column;
+    callback point(int,int);
+    in property <int> action-row: -1;
+    in property <int> action-index: -1;
+    in property <bool> action-keyboard;
+    callback action(string,string);
+    callback action-point(int,int);
+    callback action-step(int);
+    callback action-focus(int,int);
+    callback select-row(string,bool);
+    callback activated(string);
+    height: self.preferred-height;
+    in property <int> visible-start;
+    in property <int> visible-end: rows.length;
+    in property <int> active-row: -1;
+    in property <int> active-column: -1;
+    in property <int> first-row;
+    in property <int> limit: -1;
+    private property <int> start: clamp(first-row,0,rows.length);
+    out property <int> rendered-count: limit < 0 ? rows.length - start : min(limit,rows.length - start);
+    for local-index in root.rendered-count: RDataGridRow { lang: root.lang; font-context: root.font-context;
+        private property <int> source-index: root.start + local-index;
+        accessible-id: self.source-index < root.visible-start || self.source-index >= root.visible-end ?
+            "rufluent:grid-overscan" : "rufluent:grid-row";
+        accessible-item-index: self.source-index + 1;
+        accessible-delegate-focus: root.active-row == self.source-index + 1 ? root.active-column : -1;
+        theme-index: root.theme-index;
+        z: root.cursor == self.source-index+1 ? 1 : 0;
+        selection-appearance: root.selection-appearance;
+        selection-focused: root.cursor == self.source-index+1;
+        subtle: root.subtle-selection;
+        boxes: root.boxes; record: root.rows[self.source-index]; size: root.size; rtl: root.rtl; selection: root.selection;
+        action-target: root.action-row == self.source-index+1 ? root.action-index : -1;
+        action-keyboard: root.action-keyboard;
+        action(id,key) => { root.action(id,key); }
+        action-point(k) => { root.action-point(self.source-index+1,k); }
+        action-step(dir) => { root.action-step(dir); }
+        action-focus(id,k) => { root.action-focus(self.source-index+1,k); }
+        point(c) => { root.point(self.source-index+1,c); }
+        select-row(id,v) => { root.select-row(id,v); }
+        activated(id) => { root.activated(id); }
+        ring: root.cursor == self.source-index+1; ring-column: root.column;
+    }
+}
+
+export enum GridFocusMode { cell, composite, row-unstable, none }
+
+// Stable Slint 1.19 lacks the experimental model search macros. Watch only
+// ID bindings, and bypass the scan entirely when the caller has an index.
+component RGridIdentity inherits Rectangle {
+    in property <[TableRecord]> rows;
+    in property <[string]> ids;
+    in property <string> key;
+    in property <int> hint: -1;
+    private property <int> match: -1;
+    pure function id(i:int) -> string {
+        if i < 0 { return ""; }
+        if i < ids.length { return ids[i]; }
+        if i < rows.length { return rows[i].id; }
+        return "";
+    }
+    out property <int> index: key == "" ? -1 : id(hint) == key ? hint : id(match) == key ? match : -1;
+    width: 0px; height: 0px;
+    // A binding per block keeps in-place model edits observable without
+    // creating one hidden Slint component per source record.
+    private property <int> count: max(rows.length,ids.length);
+    pure function find-eight(start:int) -> int {
+        if start >= count { return -1; }
+        if id(start) == key { return start; }
+        if id(start+1) == key { return start+1; }
+        if id(start+2) == key { return start+2; }
+        if id(start+3) == key { return start+3; }
+        if id(start+4) == key { return start+4; }
+        if id(start+5) == key { return start+5; }
+        if id(start+6) == key { return start+6; }
+        if id(start+7) == key { return start+7; }
+        return -1;
+    }
+    pure function find-block(start:int) -> int {
+        let a = find-eight(start);
+        if a >= 0 { return a; }
+        let b = find-eight(start+8);
+        if b >= 0 { return b; }
+        let c = find-eight(start+16);
+        if c >= 0 { return c; }
+        return find-eight(start+24);
+    }
+    for i in root.key == "" || root.id(root.hint) == root.key ? 0 : ceil(root.count/32): Rectangle {
+        private property <int> found: root.find-block(i*32);
+        init => { if found >= 0 { root.match = found; } }
+        changed found => { if found >= 0 { root.match = found; } }
+    }
+}
+
+export component RTableRowIdContextProvider inherits Rectangle {
+    in property <int> theme-index: -1;
+    in property <bool> rtl;
+    in property <[TableRecord]> rows;
+    in property <string> row-id;
+    in property <int> row-index: -1;
+    identity := RGridIdentity { rows: root.rows; key: root.row-id; hint: root.row-index; }
+    out property <int> index: identity.index;
+    out property <bool> present: index >= 0;
+    out property <TableRecord> record: present ? rows[index] : {id:"",disabled:true};
+    Rectangle { visible: root.present; @children }
+}
+
+export component RColumnIdContextProvider inherits Rectangle {
+    in property <int> theme-index: -1;
+    in property <bool> rtl;
+    in property <[string]> column-ids;
+    in property <string> column-id;
+    in property <[ColumnBox]> boxes;
+    in property <length> available;
+    in property <int> column-index: -1;
+    identity := RGridIdentity { ids: root.column-ids; key: root.column-id; hint: root.column-index; }
+    out property <int> index: identity.index;
+    out property <bool> present: index >= 0;
+    private property <bool> sized: present && boxes.length == column-ids.length;
+    out property <length> span: !present ? 0px : sized ? boxes[index].span : available/max(1,column-ids.length);
+    out property <length> offset: !present ? 0px : sized ? boxes[index].offset : index*span;
+    width: span; x: rtl ? available - offset - span : offset;
+    Rectangle { visible: root.present; @children }
+}
+
+export component RDataGridContextProvider inherits Rectangle {
+    in property <int> theme-index: -1;
+    in property <[string]> columns;
+    in property <[TableRecord]> rows;
+    in property <TableSelection> selection;
+    in property <TableAppearance> selection-appearance: brand;
+    in property <bool> subtle-selection;
+    in property <TableSize> size;
+    in property <bool> rtl;
+    in property <bool> sortable;
+    in property <[bool]> sortable-columns;
+    pure function can-sort(i:int) -> bool {
+        return sortable && i >= 0 && i < columns.length && (i >= sortable-columns.length || sortable-columns[i]);
+    }
+    in property <int> selected-count;
+    in property <string> select-label: "Select all";
+    in property <int> selectable-count: rows.length;
+    in property <[string]> column-ids;
+    in-out property <string> sort-id;
+    in property <bool> controlled-sort;
+    in-out property <int> sorted-column: -1;
+    out property <bool> keyed: column-ids.length > 0 && column-ids.length == columns.length;
+    sorted := RGridIdentity { ids: root.column-ids; key: root.keyed ? root.sort-id : ""; }
+    out property <int> sort-index: keyed && sort-id != "" ? sorted.index : sorted-column;
+    // Counts include only IDs in the current model, regardless of viewport.
+    in property <bool> first-selected-present: selected-count > 0;
+    out property <bool> some-selected: selection != TableSelection.none && selected-count > 0;
+    out property <bool> all-selected: selection == TableSelection.single ? first-selected-present :
+        selection == TableSelection.multiple && selectable-count > 0 && selected-count == selectable-count;
+    out property <bool> mixed: selection == TableSelection.multiple && some-selected && !all-selected;
+    callback sort-requested(string,TableSort);
+    in-out property <TableSort> direction;
+    callback sort(int,TableSort);
+    callback select-row(string,bool);
+    callback select-all(bool);
+    callback activated(string);
+    in property <GridFocusMode> focus-mode;
+    private property <bool> sequential: focus-mode == GridFocusMode.row-unstable || focus-mode == GridFocusMode.none;
+    private property <bool> composite: focus-mode == GridFocusMode.composite;
+    private property <bool> keyboard;
+    private property <bool> browser-outline;
+    private property <int> r;
+    private property <int> c: first(0);
+    callback action(string,string);
+    private property <int> target: -1;
+    private property <int> active-row: -1;
+    out property <int> focused-action: -1;
+    private property <int> remaining;
+    private property <int> increment;
+    private property <int> candidate;
+    function skip-disabled() {
+        if remaining <= 0 || r <= 0 || r > rows.length || candidate >= rows[r - 1].actions.length { remaining = 0; return; }
+        let items = rows[r - 1].actions;
+        if !items[candidate].disabled {
+            target = candidate; remaining = 0;
+        } else {
+            candidate = mod(candidate + increment + items.length,items.length);
+            remaining -= 1;
+        }
+    }
+    Timer { running: root.remaining > 0; interval: 1ms; triggered => { root.skip-disabled(); } }
+    public function step-action(dir:int) {
+        keyboard = true;
+        remaining = 0;
+        if dir == 0 { target = -1; keys.focus(); keyboard = true; return; }
+        if r <= 0 || r > rows.length { return; }
+        remaining = rows[r - 1].actions.length;
+        if remaining > 0 {
+            increment = dir;
+            candidate = mod(target + dir + remaining,remaining);
+            skip-disabled();
+        }
+    }
+    // Track changes to the active action even when a model is edited in place.
+    private property <bool> invalid-action: target >= 0 && (r > rows.length || r < 1 ||
+        target >= rows[r - 1].actions.length || rows[r - 1].actions[target].disabled);
+    changed invalid-action => { if invalid-action { step-action(0); } }
+    out property <int> focused-row: keys.has-focus || focused-action >= 0 ? min(r,rows.length) : -1;
+    out property <int> focused-column: (keys.has-focus || focused-action >= 0) && c >= 0 ? max(first(focused-row),min(c,columns.length)) : -1;
+    pure function first(row:int) -> int {
+        return selection == TableSelection.none || (row == 0 && selection == TableSelection.single) ? 1 : 0;
+    }
+    private property <bool> radio-focus;
+    public function release-grid-focus() {
+        radio-focus = false;
+        keys.clear-focus();
+    }
+    function move(row:int,col:int) {
+        radio-focus = false;
+        r = clamp(row,0,rows.length);
+        c = col < 0 && r > 0 ? -1 : clamp(col,first(r),columns.length);
+    }
+    public function point(row:int,col:int) {
+        browser-outline = false;
+        target = -1; remaining = 0;
+        if sequential && row > 0 && col > 0 {
+            if focus-mode == GridFocusMode.none { keys.clear-focus(); return; }
+            keys.focus(); keyboard = false; move(row,-1); return;
+        }
+        keys.focus(); keyboard = false; move(row,col);
+        radio-focus = selection == TableSelection.single && row > 0 && col == 0;
+    }
+    function advance(back:bool) -> bool {
+        let row = focused-row;
+        let col = focused-column;
+        let stop = focus-mode == GridFocusMode.none ? 0 : -1;
+        let tail = selection == TableSelection.none ? -1 : 0;
+        let end = columns.length;
+        if row == 0 {
+            if back && col > first(0) { move(0,col - 1); return true; }
+            if !back && col < end { move(0,col+1); return true; }
+            if !back && rows.length > 0 && stop <= tail { move(1,stop); return true; }
+        } else if back {
+            if col > stop { move(row,stop); return true; }
+            if row > 1 { move(row - 1,tail); return true; }
+            if end >= first(0) { move(0,end); return true; }
+        } else {
+            if col < tail { move(row,tail); return true; }
+            if row < rows.length { move(row+1,stop); return true; }
+        }
+        return false;
+    }
+    public function order(index:int,d:TableSort) {
+        if !can-sort(index) { return; }
+        let id = keyed ? column-ids[index] : columns[index];
+        if !controlled-sort {
+            if keyed { sort-id = id; } else { sorted-column = index; }
+            direction = d;
+        }
+        sort-requested(id,d); sort(index,d);
+    }
+    in property <bool> resizable;
+    in property <bool> auto-fit: true;
+    in property <[ColumnSize]> column-sizes;
+    out property <[ColumnBox]> boxes: sizing.boxes;
+
+    out property <length> cell-width: max(0px,content-width - lead);
+    out property <length> content-width: resizable ? sizing.total + lead : self.width;
+    private property <length> lead: selection == TableSelection.none ? 0px : 44px;
+    callback column-resized(int,length);
+    callback resize-ended(int);
+    public function reset-widths() { sizing.reset(); }
+    public function set-column-width(i:int,w:length) {
+        if i >= 0 && i < boxes.length {
+            let value = max(sizing.minimum(i),w);
+            sizing.resize(i,value);
+            column-resized(i,value);
+        }
+    }
+    sizing := RTableSizer {
+        theme-index: root.theme-index;
+        visible: false; count: root.resizable ? root.columns.length : 0;
+        fit: root.auto-fit; options: root.column-sizes; available: root.width - root.lead;
+    }
+
+    private property <bool> exiting-forward;
+    forward-focus: keys;
+    keys := FocusScope {
+        enabled: root.columns.length > 0;
+        changed has-focus => { if !self.has-focus { root.exiting-forward = false; } }
+        focus-gained(reason) => {
+            if reason != FocusReason.window-activation {
+                root.keyboard = reason == FocusReason.tab-navigation;
+                root.radio-focus = false;
+                if root.sequential && root.keyboard { root.move(0,root.first(0)); }
+            }
+        }
+        key-pressed(e) => {
+            root.browser-outline = false;
+            let row = root.focused-row;
+            let col = root.focused-column;
+            let last = root.columns.length;
+            // Space on a checked radio does not dispatch another row selection.
+            if e.text == Key.Space && root.radio-focus && row > 0 && root.rows[row - 1].selected {
+                return accept;
+            }
+            if e.text == Key.Return && row > 0 && col == root.rows[row - 1].action-column + 1 && root.rows[row - 1].actions.length > 0 {
+                root.step-action(1); return accept;
+            }
+            if e.text == Key.Tab || e.text == Key.Backtab {
+                if root.sequential {
+                    let back = e.text == Key.Backtab || e.modifiers.shift;
+                    if root.advance(back) { root.keyboard = true; return accept; }
+                    root.exiting-forward = !back;
+                }
+                return reject;
+            }
+            root.keyboard = true;
+            if root.sequential && e.text != Key.Space && e.text != Key.Return {
+                if e.modifiers.control && e.text == Key.Home { root.move(0,root.first(0)); }
+                else if e.modifiers.control && e.text == Key.End && root.selection != TableSelection.none { root.move(root.rows.length,0); }
+                else { return reject; }
+                return accept;
+            }
+            if root.composite && (e.text == Key.UpArrow || e.text == Key.DownArrow) {
+                let dest = row + (e.text == Key.DownArrow ? 1 : -1);
+                if dest >= 0 && dest <= root.rows.length { root.move(dest,-1); }
+            } else if root.composite && row > 0 && col < 0 && (e.text == Key.Return || e.text == Key.RightArrow) {
+                root.move(row,root.first(row));
+            } else if root.composite && row > 0 && col >= 0 && e.text == Key.Escape {
+                root.move(row,-1);
+            } else if root.composite && row > 0 && (e.text == Key.LeftArrow || e.text == Key.RightArrow) {
+                let step = (e.text == Key.RightArrow) != root.rtl ? 1 : -1;
+                if col >= 0 && col+step >= root.first(row) && col+step <= last { root.move(row,col+step); }
+                else if e.text == Key.LeftArrow { root.move(row,-1); }
+            } else if e.text == Key.UpArrow || e.text == Key.DownArrow {
+                root.move(row + (e.text == Key.DownArrow ? 1 : -1),col);
+            } else if e.text == Key.LeftArrow || e.text == Key.RightArrow {
+                // Tabster Grid rejects a DOM neighbour overlapping the current horizontal extent.
+                let next = (e.text == Key.RightArrow) != root.rtl;
+                if !root.rtl { root.move(row,col + (next ? 1 : -1)); }
+                else if next && col == last && row < root.rows.length { root.move(row+1,root.first(row+1)); }
+                else if !next && col == root.first(row) && row > 0 { root.move(row - 1,last); }
+            } else if e.text == Key.Home || e.text == Key.End {
+                let home = e.text == Key.Home;
+                if e.modifiers.control { root.move(home ? 0 : root.rows.length,home ? root.first(0) : last); }
+                else if root.composite && row > 0 {
+                    if col >= 0 { root.move(row,home ? root.first(row) : last); }
+                }
+                else if !root.rtl { root.move(row,home ? root.first(row) : last); }
+                else if home && row > 0 && col == root.first(row) { root.move(row - 1,max(root.first(row - 1),col+1)); }
+                else if !home && row < root.rows.length && col == last { root.move(row+1,last - 1); }
+            } else if e.text == Key.Space || e.text == Key.Return {
+                if row == 0 {
+                    if col == 0 && e.text == Key.Space { root.select-all(!root.all-selected); }
+                    else if col > 0 && root.can-sort(col - 1) {
+                        root.order(col - 1,root.sort-index == col - 1 && root.direction == TableSort.ascending ? TableSort.descending : TableSort.ascending);
+                    }
+                } else if e.text == Key.Space && root.selection != TableSelection.none && !root.rows[row - 1].disabled {
+                    root.select-row(root.rows[row - 1].id,root.selection == TableSelection.single || !root.rows[row - 1].selected);
+                } else { return reject; }
+            } else { return reject; }
+            return accept;
+        }
+    }
+    // Tab enters through keys. Reverse traversal must start at the final stop,
+    // even when a pointer moved focus away from a different cell.
+    FocusScope {
+        focus-on-click: false;
+        focus-on-tab-navigation: root.sequential && !root.exiting-forward && !keys.has-focus && keys.enabled;
+        focus-gained(reason) => {
+            if reason == FocusReason.tab-navigation {
+                keys.focus();
+                if root.rows.length > 0 && (root.selection != TableSelection.none || root.focus-mode == GridFocusMode.row-unstable) {
+                    root.move(root.rows.length,root.selection == TableSelection.none ? -1 : 0);
+                } else { root.move(0,root.columns.length); }
+                root.keyboard = true;
+            }
+        }
+    }
+    out property <int> action-row: r;
+    out property <int> action-index: target;
+    out property <bool> by-key: keyboard;
+    out property <int> cursor: keyboard && focused-action < 0 ? focused-row : -1;
+    public function header-point(i:int) {
+        if can-sort(i) || focused-row != 0 || focused-column != i+1 { point(0,i+1); }
+        else { browser-outline = keyboard; }
+    }
+    public function action-point(row:int,k:int) {
+        if row < 1 || row > rows.length { return; }
+        remaining = 0; keyboard = false;
+        move(row,rows[row - 1].action-column + 1); target = k;
+    }
+    public function action-focus(row:int,k:int) {
+        if k >= 0 { active-row = row; focused-action = k; }
+        else if active-row == row { focused-action = -1; active-row = -1; }
+    }
+    @children
+    if keyboard && focused-row == 0: RGridRing {
+        theme-index: root.theme-index;
+        browser-outline: root.browser-outline;
+        x: root.rtl ? root.width - root.content-width : 0px; width: root.content-width; boxes: root.boxes;
+        y: 0px; height: 32px; selection: root.selection != TableSelection.none; rtl: root.rtl;
+        column: root.focused-column; count: root.columns.length;
+    }
+}
+
+export component RFluentDataGrid inherits RDataGridContextProvider {
+    in property <string> aria-label;
+    accessible-role: groupbox; accessible-id: root.selection == TableSelection.multiple ? "rufluent:grid-multi" : "rufluent:grid";
+    accessible-label: root.aria-label;
+    accessible-item-count: root.rows.length + 1;
+    accessible-delegate-focus: root.focused-row;
+    in property <string> lang: FluentFonts.language;
+    in property <string> font-context;
+    height: header.height + body.height;
+    out property <int> resizing: header.resizing;
+    header := RDataGridHeader {
+        accessible-delegate-focus: root.focused-row == 0 ? root.focused-column : -1;
+        lang: root.lang; font-context: root.font-context;
+        theme-index: root.theme-index;
+        x: body.x; width: root.content-width;
+        boxes: root.boxes; fit: root.auto-fit;
+        resize(i,w) => { root.set-column-width(i,w); }
+        ended(i) => { root.resize-ended(i); }
+        y: 0px; select-label: root.select-label; columns: root.columns; sortable: root.sortable; sortable-columns: root.sortable-columns; selection: root.selection;
+        size: root.size; rtl: root.rtl; direction: root.direction; sorted-column: root.sort-index;
+        subtle-selection: root.subtle-selection; selection-focused: root.by-key && root.focused-row == 0;
+        all-selected: root.all-selected;
+        mixed: root.mixed;
+        select-all(v) => { root.point(0,0); root.select-all(v); }
+        blank-header-clicked => { root.release-grid-focus(); }
+        header-point(i) => { root.header-point(i); }
+        sort(i,d) => { root.order(i,d); }
+    }
+    body := RDataGridBody {
+        active-row: root.focused-row; active-column: root.focused-column;
+        lang: root.lang; font-context: root.font-context;
+        theme-index: root.theme-index;
+        x: root.rtl ? root.width - root.content-width : 0px; width: root.content-width; boxes: root.boxes;
+        y: header.height; rows: root.rows; selection: root.selection; size: root.size; rtl: root.rtl;
+        selection-appearance: root.selection-appearance; subtle-selection: root.subtle-selection;
+        action-row: root.action-row; action-index: root.action-index; action-keyboard: root.by-key;
+        action(id,key) => { root.action(id,key); }
+        action-point(row,k) => { root.action-point(row,k); }
+        action-step(dir) => { root.step-action(dir); }
+        action-focus(row,k) => { root.action-focus(row,k); }
+        cursor: root.by-key && root.focused-action < 0 ? root.focused-row : -1; column: root.focused-column;
+        point(row,col) => { root.point(row,col); }
+        select-row(id,v) => { root.select-row(id,v); }
+        activated(id) => { root.activated(id); }
+    }
+}

@@ -1,0 +1,19 @@
+import { REditableCombobox, ComboSize } from "../base/combobox.slint";
+import { Scoped as S } from "../tokens/scoped.slint";
+export component DropdownFocus inherits Window {
+    width: 560px; height: 192px;
+    in property <int> scheme;
+    in property <bool> editable;
+    background: S.color-neutral-background1(root.scheme);
+    private property <int> current: -1;
+    title: "Button/" + current;
+    for i in 6: REditableCombobox {
+        button-trigger: !root.editable;
+        x: 20px + mod(i,2)*280px; y: floor(i/2)*64px + 32px - self.height/2;
+        width: 250px; theme-index: root.scheme; rtl: mod(i,2)==1;
+        size: [ComboSize.small,ComboSize.medium,ComboSize.large][floor(i/2)];
+        items: [{value:"Review",text:"Review"}]; selected-index: 0; clearable: true;
+        changed focused => { if self.focused { root.current = i*2; } }
+        changed clear-focused => { if self.clear-focused { root.current = i*2+1; } }
+    }
+}

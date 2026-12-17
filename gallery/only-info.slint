@@ -1,0 +1,28 @@
+import { RInfoButton, RInfoLabel, FieldSize } from "../base/info.slint";
+import { RFluentButton } from "../base/fluent-buttons.slint";
+import { Fluent as F } from "../tokens/fluent.slint";
+export component InfoExample inherits Window {
+    width: 560px; height: 250px; background: F.color-neutral-background1;
+    in property <bool> dark;
+    in property <bool> rtl;
+    in property <bool> standalone;
+    in property <bool> required;
+    in property <FieldSize> size: medium;
+    in property <int> top: 138;
+    in property <string> info: "This name is visible to everyone who can open this project.";
+    changed dark => { F.scheme = dark ? 1 : 0; }
+    title: "Info/" + ((standalone ? icon.open : field.open) ? "1" : "0") + ((standalone ? icon.focused : field.focused) ? "1" : "0");
+    TouchArea {
+        pointer-event(e) => { if e.kind == PointerEventKind.down { field.outside-press(); icon.outside-press(); } }
+    }
+    field := RInfoLabel {
+        visible: !root.standalone; x: 150px; y: root.top*1px; width: 260px; info-max-width: self.width; viewport-width: root.width;
+        text: "Name"; size: root.size; rtl: root.rtl; required: root.required; info: root.standalone ? "" : root.info;
+    }
+    icon := RInfoButton {
+        visible: root.standalone; enabled: root.standalone;
+        x: root.rtl ? 410px - self.width : 150px; y: root.top*1px;
+        info: root.info; size: root.size; rtl: root.rtl; viewport-width: root.width;
+    }
+    RFluentButton { x: 220px; y: 205px; width: 100px; height: 32px; label: "Next"; }
+}

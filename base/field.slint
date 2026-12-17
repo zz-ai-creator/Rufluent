@@ -1,0 +1,568 @@
+import { FluentFonts } from "typography.slint";
+import { Fluent } from "../tokens/fluent.slint";
+import { RFluentButton, ButtonSize } from "fluent-buttons.slint";
+import { Scoped as S } from "../tokens/scoped.slint";
+import { Tokens as T } from "../tokens/theme.slint";
+import { RTextField, RTextEditing } from "inputs.slint";
+import { RFieldFrame } from "frame.slint";
+import { RShadow } from "shadow.slint";
+
+export enum FieldSize { small, medium, large }
+export enum ValidationState { none, error, warning, success }
+export enum InputAppearance { outline, underline, filled-darker, filled-lighter, filled-darker-shadow, filled-lighter-shadow }
+
+// Chromium's normal Japanese line breaking allows small kana and the
+// prolonged sound mark at line start. Keep these hints out of accessible names.
+export global LabelBreaks {
+    // The Windows Teams stack resolves Han and kana through YaHei UI
+    // before Chromium's locale-specific fallback.
+    pure public function theme-face(index:int, localized:string) -> string {
+        let scheme = index < 0 ? Fluent.scheme : index;
+        // The custom Arial stack still falls back for Han and kana.
+        // Use the theme face for Latin text and the separate required mark.
+        if S.ui-font == "" && (localized == "Microsoft YaHei" || localized == "Yu Gothic") {
+            return scheme >= 2 && scheme <= 6 ? "Microsoft YaHei UI" : localized;
+        }
+        return S.face-base(index,localized);
+    }
+    pure public function japanese(value:string) -> string {
+        return value.replace-all("ぁ","\u{200b}ぁ").replace-all("ぃ","\u{200b}ぃ").replace-all("ぅ","\u{200b}ぅ").replace-all("ぇ","\u{200b}ぇ")
+            .replace-all("ぉ","\u{200b}ぉ").replace-all("っ","\u{200b}っ").replace-all("ゃ","\u{200b}ゃ").replace-all("ゅ","\u{200b}ゅ")
+            .replace-all("ょ","\u{200b}ょ").replace-all("ゎ","\u{200b}ゎ").replace-all("ゕ","\u{200b}ゕ").replace-all("ゖ","\u{200b}ゖ")
+            .replace-all("ァ","\u{200b}ァ").replace-all("ィ","\u{200b}ィ").replace-all("ゥ","\u{200b}ゥ").replace-all("ェ","\u{200b}ェ")
+            .replace-all("ォ","\u{200b}ォ").replace-all("ッ","\u{200b}ッ").replace-all("ャ","\u{200b}ャ").replace-all("ュ","\u{200b}ュ")
+            .replace-all("ョ","\u{200b}ョ").replace-all("ヮ","\u{200b}ヮ").replace-all("ヵ","\u{200b}ヵ").replace-all("ヶ","\u{200b}ヶ")
+            .replace-all("ー","\u{200b}ー");
+    }
+}
+
+export component RLabel inherits Rectangle {
+    in property <int> theme-index: -1;
+    in property <bool> rtl;
+    in property <FieldSize> size: medium;
+    in property <string> text;
+    in property <bool> enabled: true;
+    in property <bool> required;
+    in property <string> required-text: "*";
+    in property <string> lang: FluentFonts.language;
+    in property <string> font-context;
+    in property <string> font-family: font-context != "" ? font-context : LabelBreaks.theme-face(theme-index,FluentFonts.text-face(lang,text));
+    in property <bool> break-before-required;
+    private property <string> marker-family: S.face-base(theme-index,"Segoe UI");
+    // Set when both inline strings form a single left-to-right run inside RTL.
+    in property <bool> ltr-run;
+    private property <bool> inline-ltr: rtl && required && ltr-run;
+    in property <bool> semibold;
+    in property <length> activation-padding;
+    callback activate();
+    private property <bool> large: size == FieldSize.large;
+    private property <bool> small: size == FieldSize.small;
+    private property <length> label-size: small ? S.font-size-base200(theme-index) : large ? S.font-size-base400(theme-index) : S.font-size-base300(theme-index);
+    private property <length> gap: required ? S.spacing-horizontal-x-s(theme-index) : 0px;
+    private property <length> advance: measure.preferred-width/64;
+    private property <length> mark-width: required ? measure-mark.preferred-width/64 : 0px;
+    preferred-width: advance + gap + mark-width;
+    // Slint 1.19.1 can reuse the old intrinsic width when only the string
+    // changes. Both modes measure the same unconstrained width. Changing
+    // the mode invalidates the hidden paragraph without changing the caption.
+    private property <bool> remeasure;
+    changed text => { remeasure = !remeasure; }
+    measure := Text {
+        wrap: root.remeasure ? word-wrap : no-wrap;
+        visible: false; text: root.text; font-family: caption.font-family;
+        font-size: root.label-size*64; font-weight: caption.font-weight;
+    }
+    measure-mark := Text {
+        visible: false; text: root.required ? root.required-text : ""; font-family: root.marker-family;
+        font-size: root.label-size*64; font-weight: caption.font-weight;
+    }
+    in property <bool> wrap-label: true;
+    private property <bool> wrapping: wrap-label && self.width > 0px && self.width < self.preferred-width;
+    private property <length> leading: small ? S.line-height-base200(theme-index) : large ? S.line-height-base400(theme-index) : S.line-height-base300(theme-index);
+    preferred-height: wrapping ? max(1,round(lines.preferred-height/leading))*leading : leading;
+    // Calibrate line spacing for fonts whose native leading differs from ascent minus descent.
+    stride := Text {
+        visible: false; accessible-role: none;
+        text: "M\nM\nM\nM\nM\nM\nM\nM\nM\nM\nM\nM\nM\nM\nM\nM";
+        font-family: root.font-family; font-size: root.label-size; font-weight: caption.font-weight;
+        line-height-factor: root.leading/max(1phx,self.font-metrics.ascent - self.font-metrics.descent);
+    }
+    private property <float> factor: stride.line-height-factor*16*leading/max(1phx,stride.preferred-height);
+    private property <string> marker-run: (break-before-required ? "\u{200b}" : "") + "\u{00a0}" + required-text;
+    private property <string> paragraph: text + (required ? marker-run : "");
+    private property <bool> separate-tail;
+    lines := Text {
+        visible: false; width: parent.width;
+        text: root.separate-tail ? root.text + "\u{00a0}*" : root.paragraph;
+        font-size: root.label-size; font-family: caption.font-family; font-weight: caption.font-weight;
+        wrap: word-wrap;
+        line-height-factor: root.factor;
+    }
+    // Read the shaped end position once per layout. Keep the read-only
+    // measurement out of the focus chain and unmount it after the callback.
+    private property <bool> top-align: wrapping && large && caption.font-family == "Arial" && self.preferred-height == 2*leading;
+    private property <bool> reverse-run;
+    private property <length> row-end;
+    private property <bool> measured;
+    private property <{w:length, content:string, family:string, size:length, weight:int, rtl:bool, dpi:float}> layout-key:
+        {w: self.width, content: paragraph, family: caption.font-family, size: label-size, weight: caption.font-weight, rtl: rtl, dpi: 1px/1phx};
+    changed layout-key => { separate-tail = false; measured = false; }
+    if root.wrapping && root.required && !root.measured: TextInput {
+        visible: false; enabled: false; read-only: true; accessible-role: none;
+        width: root.width; height: root.preferred-height;
+        font-size: root.label-size; font-family: caption.font-family; font-weight: caption.font-weight;
+        private property <bool> reverse;
+        horizontal-alignment: self.reverse ? right : left; vertical-alignment: center;
+        wrap: word-wrap; text: root.paragraph;
+        init => {
+            // Slint clamps UTF-8 offsets at the end of the string.
+            let end = self.text.character-count*4;
+            self.set-selection-offsets(end,end);
+            // The logical end of a right-to-left run is its left edge.
+            if root.row-end < root.suffix {
+                self.reverse = true;
+                self.set-selection-offsets(end,end);
+            }
+            // When a mixed-direction marker itself was split, keep it intact
+            // after the last word, including the browser's inline overflow.
+            if root.row-end < root.suffix - 0.5phx && !root.break-before-required && root.required-text != "*" {
+                root.separate-tail = true;
+                // Use the standard asterisk for line breaking only.
+                self.text = lines.text;
+                self.set-selection-offsets(end,end);
+            }
+            root.reverse-run = self.reverse;
+            root.measured = true;
+        }
+        cursor-position-changed(p) => { root.row-end = self.reverse ? self.width - p.x : p.x; }
+    }
+    suffix-run := Text {
+        visible: false; text: root.required ? "\u{00a0}" + (root.separate-tail ? "*" : root.required-text) : ""; font-family: root.font-family;
+        font-size: root.label-size*256; font-weight: caption.font-weight;
+    }
+    private property <length> suffix: (suffix-run.preferred-width - 0.5phx)/256;
+    private property <length> last-width: max(0px,ceil((row-end - suffix)/1px*64)*1px/64);
+    private property <length> required-x: wrapping ?
+        (rtl ? self.width - last-width - gap - mark-width : last-width + gap) : mark.x;
+    // At 100% these Windows faces place the shaped run one pixel above
+    // Chromium. Keep the separately drawn Segoe UI marker on its own baseline.
+    private property <bool> adjust-baseline: (font-family == "Yu Gothic" && (label-size == 14px || label-size == 12px || label-size == 15px)) ||
+        (font-family == "Microsoft YaHei UI" && label-size == 14px);
+    // Both portions use the same shaping and line breaks. Exclude only the
+    // placeholder mark from the last row, then draw it in the required color.
+    for final in (root.wrapping && root.required ? [false,true] : []): Rectangle {
+        x: final && root.rtl ? root.width - self.width : 0px;
+        y: final ? root.height - root.leading : 0px;
+        width: final ? (root.last-width < 0.5phx ? 0px : min(root.last-width + min(root.gap/2,root.suffix/4),root.width)) : root.width;
+        height: final ? root.leading : max(0px,root.height - root.leading);
+        clip: true;
+        Text {
+            accessible-role: none;
+            x: (final ? ((root.rtl ? root.suffix : 0px) - (root.reverse-run ? root.suffix : 0px)) : 0px) - parent.x;
+            y: caption.y - parent.y + (root.adjust-baseline && 1px == 1phx ? 1phx : 0px)
+                - (root.small && root.marker-family == "Arial" && (root.font-family == "Yu Gothic" || root.font-family == "Microsoft YaHei") ? 1phx : 0px);
+            width: root.width; height: root.height;
+            font-size: root.label-size; font-family: caption.font-family; font-weight: caption.font-weight;
+            horizontal-alignment: root.rtl ? right : left; vertical-alignment: root.top-align && !final ? top : center;
+            line-height-factor: root.factor;
+            wrap: word-wrap; text: lines.text; color: caption.color;
+        }
+    }
+    if root.wrapping && root.required: Rectangle {
+        width: parent.width; height: root.leading;
+        y: parent.height - self.height;
+        Text {
+            accessible-role: none;
+            x: root.required-x;
+            width: root.mark-width*4; height: parent.height*4;
+            transform-origin: {x:0px,y:0px}; transform-scale: 0.25;
+            // The required marker can use Arial while the caption uses a CJK fallback.
+            y: root.marker-family == "Arial" && root.label-size == 15px ? 0px : caption.y;
+            vertical-alignment: center;
+            font-family: root.marker-family; font-size: root.label-size*4; font-weight: caption.font-weight;
+            text: root.required-text; color: root.mark-ink;
+        }
+    }
+    in property <color> foreground: S.color-neutral-foreground1(theme-index);
+    private property <color> mark-ink: enabled ? S.color-palette-red-foreground3(theme-index) : S.color-neutral-foreground-disabled(theme-index);
+    accessible-role: AccessibleRole.text; accessible-label: text;
+    caption := Text {
+        accessible-role: none;
+        visible: !root.wrapping || !root.required;
+        wrap: root.wrapping ? word-wrap : no-wrap;
+        line-height-factor: root.wrapping ? root.factor : 1;
+        horizontal-alignment: root.rtl && !root.inline-ltr ? right : left;
+        private property <length> available: root.wrapping ? parent.width : max(0px,parent.width - root.mark-width - root.gap);
+        x: root.inline-ltr ? max(0px,self.available - root.advance) : root.rtl ? parent.width - self.available : 0px;
+        width: root.inline-ltr ? min(root.advance,self.available)*4 : self.available;
+        transform-origin: {x:0px,y:0px}; transform-scale: root.inline-ltr ? 0.25 : 1;
+        y: root.small || (self.font-family == "Arial" && root.label-size == 15px) ? 0px : T.text-offset; height: root.inline-ltr ? parent.height*4 : parent.height; vertical-alignment: root.top-align ? top : center; overflow: root.wrapping ? clip : elide;
+        font-size: root.label-size*(root.inline-ltr ? 4 : 1);
+        font-family:root.font-family; font-weight: root.large || root.semibold ? S.font-weight-semibold(root.theme-index) : S.font-weight-regular(root.theme-index);
+        color: root.enabled ? root.foreground : S.color-neutral-foreground-disabled(root.theme-index);
+        text: root.text;
+    }
+    mark := Text {
+        visible: !root.wrapping;
+        accessible-role: none;
+        private property <length> offset: min(caption.available,root.advance) + root.gap;
+        x: root.inline-ltr ? parent.width - root.mark-width - root.gap : root.rtl ? parent.width - self.offset - root.mark-width : self.offset;
+        y: caption.y; width: root.mark-width*4; height: parent.height*4;
+        transform-origin: {x:0px,y:0px}; transform-scale: 0.25;
+        vertical-alignment: center; font-family: root.marker-family;
+        font-size: root.label-size*4; font-weight: caption.font-weight;
+        color: root.mark-ink;
+        text: root.required ? root.required-text : "";
+    }
+    TouchArea {
+        y: -root.activation-padding;
+        height: root.height + 2*root.activation-padding;
+        enabled: root.enabled;
+        clicked => { root.activate(); }
+    }
+}
+
+export component RFieldContextProvider inherits Rectangle {
+    in property <int> theme-index: -1;
+    in property <bool> rtl;
+    in property <FieldSize> size: medium;
+    in property <string> label;
+    in property <bool> required;
+    in property <string> hint;
+    in property <string> message;
+    in property <ValidationState> validation: message == "" ? ValidationState.none : ValidationState.error;
+    out property <bool> invalid: validation == ValidationState.error;
+    out property <string> description: message + (message != "" && hint != "" ? " " : "") + hint;
+    @children
+}
+export component RField inherits RFieldContextProvider {
+    // Label slot overrides do not change the control's required state.
+    in property <bool> label-slot: self.label != "";
+    in property <bool> label-required: self.required;
+    in property <string> label-required-text: "*";
+    in property <string> label-font-family: S.face-base(self.theme-index,"Segoe UI");
+    in property <bool> label-break-before-required;
+    // Empty slots retain their grid gap. A validation icon also creates a line box.
+    in property <bool> hint-slot:self.hint != "";
+    in property <image> validation-icon;
+    in property <string> validation-icon-path;
+    in property <bool> show-validation-icon: validation-icon-path != "" || validation-icon.width > 0 || self.validation != ValidationState.none;
+    in property <color> validation-icon-color: self.invalid ? S.color-palette-red-foreground1(self.theme-index) :
+        self.validation == ValidationState.warning ? S.color-palette-dark-orange-foreground1(self.theme-index) :
+        self.validation == ValidationState.success ? S.color-palette-green-foreground1(self.theme-index) :
+        S.color-neutral-foreground3(self.theme-index);
+    in property <bool> message-slot:self.message != "";
+    in property <bool> message-alert: self.validation == ValidationState.error || self.validation == ValidationState.warning;
+    out property <bool> live-message: message-slot && message-alert;
+    in property <bool> horizontal;
+    in property <length> control-height: self.size == FieldSize.small ? 24px : self.size == FieldSize.large ? 40px : 32px;
+    in property <length> control-min-width;
+    callback label-clicked();
+    private property <bool> has-icon: message-slot && show-validation-icon;
+    private property <length> row-gap: S.spacing-vertical-x-x-s(self.theme-index);
+    private property <length> icon-space: has-icon ? 12px + S.spacing-horizontal-x-s(self.theme-index) : 0px;
+    private property <length> secondary-leading: S.line-height-base200(self.theme-index);
+    // Chrome resolves percentage grid tracks in 1/64 CSS pixel units.
+    private property <length> column: horizontal ? floor(self.width/1px*0.33*64)/64*1px : 0px;
+    private property <length> label-height: self.label != "" || (label-required && label-required-text != "") ? caption.preferred-height : 0px;
+    private property <length> start: horizontal || !label-slot ? 0px : label-height + 2*label-pad + (self.size == FieldSize.large ? S.spacing-vertical-x-s(self.theme-index) : S.spacing-vertical-x-x-s(self.theme-index));
+    private property <length> label-pad: horizontal ?
+        (self.size == FieldSize.small ? S.spacing-vertical-x-s(self.theme-index) : self.size == FieldSize.large ? 9px : S.spacing-vertical-s-nudge(self.theme-index)) :
+        self.size == FieldSize.large ? 1px : S.spacing-vertical-x-x-s(self.theme-index);
+    preferred-height: max(horizontal && label-slot ? label-height + 2*label-pad : 0px, stack-height);
+    private property <length> stack-height: start + control-height + (message-slot ? msg.height + row-gap : 0px) + (hint-slot ? note.height + row-gap : 0px);
+    caption := RLabel {
+        theme-index:root.theme-index;
+        x: root.rtl ? parent.width - self.width : 0px; y: root.label-pad;
+        width: min(self.preferred-width,root.horizontal ? max(0px,root.column - S.spacing-horizontal-m(root.theme-index)) : parent.width);
+        height: root.label-height; visible: root.label-slot;
+        text: root.label; size: root.size; rtl: root.rtl;
+        required: root.label-required && root.label-required-text != "";
+        required-text: root.label-required-text;
+        font-family: root.label-font-family;
+        break-before-required: root.label-break-before-required;
+        activation-padding: root.label-pad;
+        activate => { root.label-clicked(); }
+    }
+    slot := Rectangle {
+        x: root.rtl ? parent.width - root.column - self.width : root.column; y: root.start; width: max(root.control-min-width,parent.width - root.column); height: root.control-height;
+        @children
+    }
+    status-icon := Rectangle {
+        visible: root.has-icon;
+        accessible-role: none;
+        x: slot.x + (root.rtl ? slot.width - self.width : 0px); y: msg.y + (root.message == "" ? 0px : (root.secondary-leading - self.height)/2 - (msg.font-family == "Arial" ? 1px : 0px)); width: 12px; height: 12px;
+        if root.validation-icon-path == "" && root.validation-icon.width > 0: Image {
+            width: parent.width; height: parent.height;
+            source: root.validation-icon;
+            colorize: root.validation-icon-color;
+        }
+        // Keep fractional positions for the bundled 12 px Fluent paths (icons/README.md).
+        if root.validation-icon-path != "" || root.validation-icon.width == 0: Path {
+            viewbox-width: 12; viewbox-height: 12;
+            fill: root.validation-icon-color;
+            commands: root.validation-icon-path != "" ? root.validation-icon-path : root.invalid ? "M4.59 1.09a2 2 0 0 1 2.82 0l3.5 3.5a2 2 0 0 1 0 2.82l-3.5 3.5a2 2 0 0 1-2.82 0l-3.5-3.5a2 2 0 0 1 0-2.83zm3.26 3.06a.5.5 0 0 0-.7 0L6 5.29 4.85 4.15a.5.5 0 0 0-.7.7L5.29 6 4.15 7.15a.5.5 0 0 0 .7.7L6 6.71l1.15 1.14a.5.5 0 1 0 .7-.7L6.71 6l1.14-1.15a.5.5 0 0 0 0-.7" :
+                root.validation == ValidationState.warning ? "M4.28 1.97a2 2 0 0 1 3.43 0l3 5A2 2 0 0 1 9 10H3A2 2 0 0 1 1.3 6.98zM6 6.75a.75.75 0 1 0 0 1.5.75.75 0 0 0 0-1.5M6 3.5a.5.5 0 0 0-.5.5v1.5a.5.5 0 0 0 1 0V4a.5.5 0 0 0-.5-.5" :
+                "M1 6a5 5 0 1 1 10 0A5 5 0 0 1 1 6m7.35-.9a.5.5 0 1 0-.7-.7L5.5 6.54 4.35 5.4a.5.5 0 1 0-.7.7l1.5 1.5c.2.2.5.2.7 0z";
+        }
+    }
+    msg := Text {
+        visible:root.message-slot;
+        accessible-role: text;
+        accessible-label: root.message;
+        accessible-live-region: root.live-message ? assertive : off;
+        x: slot.x + (root.rtl ? 0px : root.icon-space); y: slot.y + slot.height + root.row-gap;
+        width: max(0px,slot.width - root.icon-space); height: !root.message-slot || root.message == "" ? (root.has-icon ? 12px : 0px) : max(1,round(self.preferred-height/root.secondary-leading))*root.secondary-leading;
+        font-weight: S.font-weight-regular(root.theme-index);
+        line-height-factor: root.secondary-leading/max(1phx,self.font-metrics.ascent - self.font-metrics.descent);
+        horizontal-alignment: root.rtl ? right : left;
+        text: root.message; font-family:S.face-base(root.theme-index,"Segoe UI"); font-size: S.font-size-base200(root.theme-index); wrap: word-wrap;
+        color: root.invalid ? S.color-palette-red-foreground1(root.theme-index) : S.color-neutral-foreground3(root.theme-index); vertical-alignment: center;
+    }
+    note := Text {
+        visible:root.hint-slot;
+        x: slot.x; y: msg.y + (root.message-slot ? msg.height + root.row-gap : 0px);
+        horizontal-alignment: root.rtl ? right : left;
+        width: slot.width; height: !root.hint-slot || root.hint == "" ? 0px : max(1,round(self.preferred-height/root.secondary-leading))*root.secondary-leading;
+        font-weight: S.font-weight-regular(root.theme-index);
+        line-height-factor: root.secondary-leading/max(1phx,self.font-metrics.ascent - self.font-metrics.descent); vertical-alignment: center;
+        font-family:S.face-base(root.theme-index,"Segoe UI"); font-size: S.font-size-base200(root.theme-index); text: root.hint; wrap: word-wrap; color: S.color-neutral-foreground3(root.theme-index);
+    }
+}
+export component RInput inherits Rectangle {
+    in property <int> theme-index: -1;
+    in property <FieldSize> size: medium;
+    in property <InputAppearance> appearance;
+    in property <bool> enabled: true;
+    in property <bool> rtl;
+    in property <bool> required;
+    in property <bool> read-only;
+    in property <bool> invalid;
+    in property <InputType> input-type;
+    in property <string> label;
+    in property <string> description;
+    in property <string> field-description;
+    out property <string> effective-description: field-description +
+        (field-description != "" && description != "" ? " " : "") + description;
+    in property <string> placeholder;
+    in property <string> lang: FluentFonts.language;
+    in property <string> font-context;
+    in property <string> font-family: font-context != "" ? font-context : LabelBreaks.theme-face(theme-index,FluentFonts.text-face(lang,form-value != "" ? form-value : placeholder));
+    in property <[int]> word-boundaries;
+    in property <[int]> word-ends;
+    in property <string> segmented-text;
+    in property <string> before;
+    in property <string> after;
+    // Reserve logical slots for interactive children, independent of input.disabled.
+    in property <image> before-button-icon;
+    in property <string> before-button-label;
+    in property <bool> before-button-enabled: true;
+    callback before-activated();
+    private property <bool> has-button: before-button-icon.width > 0;
+    out property <bool> before-focused;
+    changed has-button => { if !has-button { before-focused = false; } }
+    private property <bool> release-before;
+    in property <length> before-content-width: has-button ? 24px : 0px;
+    in property <length> after-content-width;
+    in property <bool> content-focused;
+    callback dismiss-content-focus();
+    out property <bool> focus-within: focused || content-focused || before-focused;
+    out property <length> before-x: rtl ? self.width - slot-pad - before-content-width : slot-pad;
+    out property <length> after-x: rtl ? slot-pad : self.width - slot-pad - after-content-width;
+    in property <image> before-icon;
+    in property <image> after-icon;
+    in property <length> icon-size: small ? 16px : large ? 24px : 20px;
+    private property <bool> has-before-icon: before-icon.width > 0;
+    private property <bool> has-after-icon: after-icon.width > 0;
+    in property <string> name;
+    in property <bool> controlled;
+    in-out property <string> custom-validity <=> edit.custom-validity;
+    in property <string> pattern;
+    in property <bool> pattern-enabled: pattern != "";
+    out property <bool> pattern-mismatch: pattern-enabled && form-value != "" &&
+        (pattern == "" || RTextEditing.pattern-mismatch(pattern,form-value));
+    out property <bool> custom-error: edit.custom-error;
+    out property <bool> will-validate: edit.will-validate;
+    out property <bool> valid: edit.valid;
+    out property <string> validation-message: edit.validation-message;
+    out property <string> active-custom-message: edit.active-custom-message;
+    callback validation-failed();
+    public function check-validity() -> bool { return edit.check-validity(); }
+    in property <int> min-length: -1;
+    out property <bool> too-short: edit.too-short;
+    public function reset-form() { edit.reset-form(); }
+    in property <int> max-length: -1;
+    in property <string> default-value;
+    out property <bool> value-missing: edit.value-missing;
+    out property <bool> submits-value: edit.submits-value;
+    in-out property <string> value <=> edit.value;
+    out property <string> form-value: edit.form-value;
+    out property <bool> focused: edit.focused;
+    in property <length> content-inset: (small ? S.spacing-horizontal-s(root.theme-index) : S.spacing-horizontal-m(root.theme-index) + (large ? S.spacing-horizontal-s-nudge(root.theme-index) : 0px)) + (line ? 0px : 1px);
+    in property <length> start-space;
+    in property <length> end-space;
+    callback press(KeyEvent) -> bool;
+    callback edited(string);
+    callback accepted(string);
+    callback submitted(string);
+    forward-focus: edit;
+    public function move-to-end() { edit.move-to-end(); }
+    public function set-selection-offsets(anchor:int, focus:int) { edit.set-selection-offsets(anchor,focus); }
+    public pure function selection-start-byte() -> int { return edit.selection-start-byte(); }
+    public pure function selection-end-byte() -> int { return edit.selection-end-byte(); }
+    public pure function selection-backward() -> bool { return edit.selection-backward(); }
+    public function select-all() { edit.select-all(); }
+    public function copy() { edit.copy(); }
+    public function paste() { edit.paste(); }
+    public function cut() { edit.cut(); }
+    public function undo() { edit.undo(); }
+    public function redo() { edit.redo(); }
+    private property <bool> small: size == FieldSize.small;
+    private property <bool> large: size == FieldSize.large;
+    private property <bool> line: appearance == InputAppearance.underline;
+    private property <bool> filled: !line && appearance != InputAppearance.outline;
+    private property <bool> shadow: appearance == InputAppearance.filled-darker-shadow || appearance == InputAppearance.filled-lighter-shadow;
+    private property <bool> error: invalid && !focused;
+    private property <color> fill: !enabled || line ? transparent :
+        appearance == InputAppearance.filled-darker || appearance == InputAppearance.filled-darker-shadow ? S.color-neutral-background3(root.theme-index) : S.color-neutral-background1(root.theme-index);
+    private property <color> transparent-edge: edit.over || focus-within ? S.color-transparent-stroke-interactive(root.theme-index) : S.color-transparent-stroke(root.theme-index);
+    private property <color> edge: !enabled ? S.color-neutral-stroke-disabled(root.theme-index) : error ? S.color-palette-red-border2(root.theme-index) :
+        filled ? transparent-edge : edit.down || focus-within ? S.color-neutral-stroke-accessible-pressed(root.theme-index) : edit.over ? S.color-neutral-stroke-accessible-hover(root.theme-index) : S.color-neutral-stroke-accessible(root.theme-index);
+    // Intrinsic 20-character input width in Chrome, without padding or borders.
+    private property <length> text-width: edit.face == "Arial" ?
+        (small ? 146px : large ? 195px : 192px) : (small ? 145px : large ? 181px : 159px);
+    out property <length> natural-width: text-width + 2*content-inset + before-space + after-space;
+    preferred-height: small ? 24px : large ? 40px : 32px;
+    if root.shadow && root.enabled: RShadow { theme-index:root.theme-index; fill: root.fill; }
+    // A fully transparent source drops its Skia shadow. Clip the source out of
+    // the disabled field so the parent surface remains visible through it.
+    for side in root.shadow && !root.enabled ? 4 : 0: Rectangle {
+        private property <length> margin: 8px;
+        x: side == 3 ? root.width : -margin;
+        y: side == 0 ? -margin : side == 1 ? root.height : 0px;
+        width: side < 2 ? root.width + 2*margin : margin;
+        height: side < 2 ? margin : root.height;
+        clip: true;
+        RShadow {
+            x: -parent.x; y: -parent.y; width: root.width; height: root.height;
+            theme-index: root.theme-index;
+        }
+    }
+    RFieldFrame {
+        stroke:1px; ring:2px; fractional-box: true;
+        fill: root.fill; radius: root.line ? 0px : S.border-radius-medium(root.theme-index);
+        outline: root.line ? transparent : !root.enabled ? S.color-neutral-stroke-disabled(root.theme-index) : root.error ? S.color-palette-red-border2(root.theme-index) :
+            root.filled ? transparent-edge : edit.down || root.focus-within ? S.color-neutral-stroke1-pressed(root.theme-index) : edit.over ? S.color-neutral-stroke1-hover(root.theme-index) : S.color-neutral-stroke1(root.theme-index);
+        baseline: root.edge; focused: root.focus-within && root.enabled; animated: T.animated;
+        focus-color: edit.down ? S.color-compound-brand-stroke-pressed(root.theme-index) : S.color-compound-brand-stroke(root.theme-index);
+    }
+    // The wrapper and the input each contribute one gap next to a content slot.
+    private property <length> slot-gap: large ? S.spacing-horizontal-s-nudge(theme-index) : S.spacing-horizontal-x-x-s(theme-index);
+    private property <length> slot-pad: (line ? 0px : 1px) + (small ? S.spacing-horizontal-s-nudge(theme-index) : large ? S.spacing-horizontal-m(theme-index) : S.spacing-horizontal-m-nudge(theme-index));
+    private property <length> slot-extra: slot-pad + 2*slot-gap - content-inset;
+    // Keep fractional advances when positioning the trailing slot.
+    before-measure := Text {
+        visible: false; text: root.before; font-family: edit.face; font-size: edit.text-size*64;
+    }
+    after-measure := Text {
+        visible: false; text: root.after; font-family: edit.face; font-size: edit.text-size*64;
+    }
+    private property <length> before-space: before-content-width > 0px ? before-content-width + slot-extra : has-before-icon ? icon-size + slot-extra : before == "" ? 0px : prefix.width + slot-extra;
+    private property <length> after-space: after-content-width > 0px ? after-content-width + slot-extra : has-after-icon ? icon-size + slot-extra : after == "" ? 0px : suffix.width + slot-extra;
+    if root.has-before-icon && root.before-content-width <= 0px: Image {
+        x: root.rtl ? parent.width - root.slot-pad - self.width : root.slot-pad;
+        y: round((parent.height - self.height - (root.line ? 1px : 0px))/2phx)*1phx;
+        width: root.icon-size; height: root.icon-size;
+        source: root.before-icon; colorize: prefix.color;
+    }
+    if root.has-after-icon && root.after-content-width <= 0px: Image {
+        x: root.rtl ? root.slot-pad : parent.width - root.slot-pad - self.width;
+        y: round((parent.height - self.height - (root.line ? 1px : 0px))/2phx)*1phx;
+        width: root.icon-size; height: root.icon-size;
+        source: root.after-icon; colorize: prefix.color;
+    }
+    prefix := Text {
+        visible: !root.has-before-icon && root.before-content-width <= 0px;
+        x: root.rtl ? parent.width - root.slot-pad - self.width : root.slot-pad;
+        width: before-measure.preferred-width/64; height: parent.height;
+        y: edit.text-shift; vertical-alignment: center; text: root.before;
+        font-family: edit.face; font-size: edit.text-size;
+        color: root.enabled ? S.color-neutral-foreground3(root.theme-index) : S.color-neutral-foreground-disabled(root.theme-index);
+    }
+    suffix := Text {
+        visible: !root.has-after-icon && root.after-content-width <= 0px;
+        x: root.rtl ? root.slot-pad : parent.width - root.slot-pad - self.width;
+        width: after-measure.preferred-width/64; height: parent.height;
+        y: edit.text-shift; vertical-alignment: center; text: root.after;
+        font-family: edit.face; font-size: edit.text-size; color: prefix.color;
+    }
+    // React renders the decorations outside the editable input element.
+    for leading in (root.before-space != 0px || root.after-space != 0px ? [true,false] : []): TouchArea {
+        private property <length> reserved: leading ? root.before-space : root.after-space;
+        enabled: self.reserved > 0px;
+        width: self.enabled ? root.content-inset + self.reserved - root.slot-gap : 0px;
+        x: leading != root.rtl ? 0px : parent.width - self.width;
+        height: parent.height;
+        pointer-event(e) => {
+            if e.kind == PointerEventKind.down && e.button == PointerEventButton.left {
+                edit.clear-focus();
+                if root.before-focused { root.release-before = !root.release-before; }
+                root.dismiss-content-focus();
+            }
+        }
+    }
+    // Keep the button before the editor in Slint's native focus order.
+    if root.has-button: RFluentButton {
+        enabled: root.before-button-enabled;
+        private property <bool> release: root.release-before;
+        changed release => { self.clear-focus(); }
+        changed focused => { root.before-focused = self.focused; }
+        x: root.before-x; y: (parent.height - self.height)/2;
+        width: self.preferred-width; height: self.preferred-height;
+        theme-index: root.theme-index; size: ButtonSize.small; appearance: subtle;
+        aria-label: root.before-button-label; icon: root.before-button-icon;
+        activate => { root.before-activated(); }
+    }
+    private property <length> trim-before: before-space == 0px ? 0px : content-inset + before-space - slot-gap;
+    private property <length> trim-after: after-space == 0px ? 0px : content-inset + after-space - slot-gap;
+    edit := RTextField {
+        pattern-invalid: root.pattern-mismatch;
+        lang:root.lang;
+        name:root.name; required:root.required; default-value:root.default-value; min-length:root.min-length; max-length:root.max-length; controlled:root.controlled;
+        face: root.font-family;
+        word-boundaries: root.word-boundaries; word-ends: root.word-ends; segmented-text: root.segmented-text;
+        ink:S.color-neutral-foreground1(root.theme-index); disabled-ink:S.color-neutral-foreground-disabled(root.theme-index);
+        selection-fill:S.color-brand-background(root.theme-index); selection-ink:S.color-neutral-foreground-on-brand(root.theme-index);
+        alignment:root.rtl ? right : left; rtl-display:root.rtl; directional-edges: true;
+        x: root.rtl ? root.trim-after : root.trim-before; y: 0px;
+        width: max(0px,parent.width - root.trim-before - root.trim-after); height: parent.height;
+        custom-frame: true; enabled: root.enabled; read-only: root.read-only;
+        label: root.label; description: root.effective-description; hint: root.placeholder; input-type: root.input-type;
+        inset: root.content-inset;
+        press(event) => {
+            if root.press(event) { return true; }
+            if root.enabled && event.text == Key.Return && root.check-validity() {
+                root.submitted(root.form-value);
+            }
+            return false;
+        }
+        start-space: root.start-space - self.x + (root.rtl ? root.after-space : root.before-space);
+        end-space: root.end-space - (root.rtl ? root.trim-before : root.trim-after) + (root.rtl ? root.before-space : root.after-space);
+        text-size: root.small ? S.font-size-base200(root.theme-index) : root.large ? S.font-size-base400(root.theme-index) : S.font-size-base300(root.theme-index);
+        text-shift: root.small || (self.face == "Arial" && self.text-size == 15px) ? 0px : T.text-offset;
+        placeholder-color: S.color-neutral-foreground4(root.theme-index);
+        validation-failed => { root.validation-failed(); }
+        draft(s) => { root.edited(s); }
+        commit(s) => { root.accepted(s); }
+    }
+    if (root.content-focused || root.before-focused) && !root.enabled: TouchArea {
+        x: edit.x; width: edit.width; height: parent.height;
+        pointer-event(e) => {
+            if e.kind == PointerEventKind.down && e.button == PointerEventButton.left {
+                root.release-before = !root.release-before;
+                root.dismiss-content-focus();
+            }
+        }
+    }
+    @children
+}

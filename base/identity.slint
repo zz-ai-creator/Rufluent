@@ -1,0 +1,29 @@
+// One counter per Slint window. The provider changes the namespace, not the sequence.
+global IdSequence {
+    in-out property <int> next;
+    public function allocate() -> int { let id = next; next += 1; return id; }
+    pure function digit(n:int) -> string {
+        return ["0","1","2","3","4","5","6","7","8","9","a","b","c","d","e","f","g","h","i","j","k","l","m","n","o","p","q","r","s","t","u","v"][mod(n,32)];
+    }
+    public pure function encode(n:int) -> string {
+        return (n >= 1073741824 ? digit(floor(n / 1073741824)) : "") +
+            (n >= 33554432 ? digit(floor(n / 33554432)) : "") +
+            (n >= 1048576 ? digit(floor(n / 1048576)) : "") +
+            (n >= 32768 ? digit(floor(n / 32768)) : "") +
+            (n >= 1024 ? digit(floor(n / 1024)) : "") +
+            (n >= 32 ? digit(floor(n / 32)) : "") + digit(n);
+    }
+}
+export component RIdPrefixProvider inherits Rectangle {
+    in property <string> prefix;
+    @children
+}
+export component RId inherits Rectangle {
+    width: 0px; height: 0px;
+    in property <string> namespace;
+    in property <string> prefix: "fui-";
+    in property <string> provided;
+    private property <int> serial;
+    init => { serial = IdSequence.allocate(); }
+    out property <string> value: provided != "" ? provided : namespace + prefix + "_r_" + IdSequence.encode(serial) + "_";
+}

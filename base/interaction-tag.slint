@@ -1,0 +1,186 @@
+import { Scoped as S } from "../tokens/scoped.slint";
+import { RTag, TagSize, TagAppearance } from "tag-core.slint";
+export { TagSize, TagAppearance }
+
+component RTagAction inherits Rectangle {
+    in property <int> theme-index: -1;
+    in property <TagSize> size;
+    in property <TagAppearance> appearance;
+    in property <bool> disabled;
+    in property <bool> selected;
+    in property <bool> circular;
+    in property <bool> rtl;
+    in property <bool> split: true;
+    in property <bool> trailing;
+    in property <string> label;
+    in property <bool> grouped;
+    in property <bool> show-focus;
+    out property <bool> focused: keys.has-focus;
+    out property <bool> over: hit.has-hover && !disabled;
+    out property <bool> down: !disabled && (armed || (hit.pressed && over));
+    private property <bool> keyboard;
+    private property <bool> armed;
+    callback activate();
+    public function invoke() { if !disabled { activate(); } }
+    forward-focus: keys;
+    in property <bool> checkable;
+    accessible-checkable: checkable && !trailing;
+    accessible-checked: checkable && !trailing && selected;
+    accessible-role: button; accessible-label: label; accessible-enabled: !disabled;
+    accessible-action-default => { root.invoke(); }
+    private property <bool> brand: appearance == TagAppearance.brand;
+    private property <bool> outline: appearance == TagAppearance.outline;
+    private property <bool> flat-left: split && trailing != rtl;
+    private property <bool> flat-right: split && trailing == rtl;
+    private property <length> radius: circular ? self.height/2 : S.border-radius-medium(root.theme-index);
+    out property <color> ink: disabled ? S.color-neutral-foreground-disabled(root.theme-index) : selected ? S.color-neutral-foreground-on-brand(root.theme-index) :
+        brand ? (down ? S.color-compound-brand-foreground1-pressed(root.theme-index) : over ? S.color-compound-brand-foreground1-hover(root.theme-index) : S.color-brand-foreground2(root.theme-index)) :
+        trailing ? icon-ink : down ? S.color-neutral-foreground2-pressed(root.theme-index) : over ? S.color-neutral-foreground2-hover(root.theme-index) : S.color-neutral-foreground2(root.theme-index);
+    out property <color> icon-ink: disabled ? S.color-neutral-foreground-disabled(root.theme-index) : selected ? S.color-neutral-foreground-on-brand(root.theme-index) :
+        down ? S.color-neutral-foreground2-brand-pressed(root.theme-index) : over ? S.color-neutral-foreground2-brand-hover(root.theme-index) : S.color-neutral-foreground2(root.theme-index);
+    private property <color> fill: disabled ? (outline ? transparent : S.color-neutral-background-disabled(root.theme-index)) :
+        selected ? (down ? S.color-brand-background-pressed(root.theme-index) : over ? S.color-brand-background-hover(root.theme-index) : S.color-brand-background(root.theme-index)) :
+        brand ? (down ? S.color-brand-background2-pressed(root.theme-index) : over ? S.color-brand-background2-hover(root.theme-index) : S.color-brand-background2(root.theme-index)) :
+        outline ? (down ? S.color-subtle-background-pressed(root.theme-index) : over ? S.color-subtle-background-hover(root.theme-index) : S.color-subtle-background(root.theme-index)) :
+        down ? S.color-neutral-background3-pressed(root.theme-index) : over ? S.color-neutral-background3-hover(root.theme-index) : S.color-neutral-background3(root.theme-index);
+    private property <length> edge: S.stroke-width-thin(root.theme-index);
+    private property <bool> sides-only: trailing && !disabled && !outline && !selected;
+    private property <color> stroke: disabled ? (outline ? S.color-neutral-stroke-disabled(root.theme-index) : S.color-transparent-stroke-disabled(root.theme-index)) :
+        selected ? S.color-brand-stroke1(root.theme-index) : outline ? S.color-neutral-stroke1(root.theme-index) : S.color-transparent-stroke(root.theme-index);
+    height: size == TagSize.medium ? 32px : size == TagSize.small ? 24px : 20px;
+    horizontal-stretch: 0;
+    Rectangle {
+        clip: true;
+        Rectangle {
+            x: root.split && !root.trailing && root.rtl ? -root.edge : 0px;
+            width: root.width + (root.split && !root.trailing ? root.edge : 0px);
+            y: root.sides-only ? -root.edge : 0px; height: root.height - 2*self.y;
+            border-top-left-radius: root.flat-left ? 0px : root.radius;
+            border-bottom-left-radius: self.border-top-left-radius;
+            border-top-right-radius: root.flat-right ? 0px : root.radius;
+            border-bottom-right-radius: self.border-top-right-radius;
+            background: root.fill; border-width: S.stroke-width-thin(root.theme-index); border-color: root.stroke;
+        }
+    }
+    if root.trailing: Rectangle {
+        x: root.rtl ? root.width - self.width : 0px; width: root.edge;
+        background: root.disabled ? S.color-neutral-stroke-disabled(root.theme-index) : root.selected ? S.color-neutral-stroke-on-brand2(root.theme-index) :
+            root.brand ? S.color-brand-stroke2(root.theme-index) : S.color-neutral-stroke1(root.theme-index);
+    }
+    @children
+    keys := FocusScope {
+        enabled: !root.disabled && !root.grouped;
+        focus-gained(reason) => { root.keyboard = reason == FocusReason.tab-navigation; }
+        focus-lost => { root.armed = false; }
+        key-pressed(e) => {
+            if e.text == Key.Space { root.armed = true; return accept; }
+            if e.text == Key.Return || (root.trailing && (e.text == Key.Delete || e.text == Key.Backspace)) { root.invoke(); return accept; }
+            return reject;
+        }
+        key-released(e) => {
+            if e.text == Key.Space && root.armed { root.armed = false; root.invoke(); return accept; }
+            return reject;
+        }
+    }
+    hit := TouchArea {
+        y: (root.height - self.height)/2; height: max(24px,root.height);
+        mouse-cursor: root.disabled ? not-allowed : pointer;
+        clicked => {
+            if keys.enabled { root.keyboard = false; keys.focus(); }
+            root.invoke();
+        }
+    }
+    if root.show-focus || (root.keyboard && root.focused): Rectangle {
+        x: -2px; y: -2px; width: root.width + 4px; height: root.height + 4px;
+        border-width: S.stroke-width-thick(root.theme-index); border-color: S.color-stroke-focus2(root.theme-index);
+        border-top-left-radius: root.flat-left ? 0px : root.radius + 2px;
+        border-bottom-left-radius: self.border-top-left-radius;
+        border-top-right-radius: root.flat-right ? 0px : root.radius + 2px;
+        border-bottom-right-radius: self.border-top-right-radius;
+    }
+}
+export component RInteractionTagPrimary inherits RTagAction {
+    in property <string> text;
+    in property <string> secondary;
+    in property <image> icon;
+    in property <image> photo;
+    in property <string> initials;
+    split: false;
+    label: text + (secondary == "" ? "" : " " + secondary);
+    private property <length> trim: self.split ? S.stroke-width-thin(root.theme-index) - 1px : 0px;
+    preferred-width: body.preferred-width - trim;
+    body := RTag {
+        theme-index: root.theme-index;
+        content-only: true;
+        x: root.rtl ? -root.trim : 0px; width: root.width + root.trim; height: root.height; size: root.size; rtl: root.rtl; circular: root.circular;
+        text: root.text; secondary: root.secondary; icon: root.icon; initials: root.initials; photo: root.photo;
+        ink: root.ink; icon-ink: root.appearance == TagAppearance.outline ? root.icon-ink : root.ink;
+    }
+}
+export component RInteractionTagSecondary inherits RTagAction {
+    in property <image> icon: @image-url("../icons/fluent/Dismiss20Regular.svg");
+    trailing: true;
+    preferred-width: (self.size == TagSize.medium ? 30px : 22px) + 2*S.stroke-width-thin(root.theme-index);
+    Image {
+        source: root.icon; colorize: root.ink;
+        width: root.size == TagSize.medium ? 20px : root.size == TagSize.small ? 16px : 12px;
+        height: self.width;
+    }
+}
+export component RInteractionTag inherits Rectangle {
+    in property <int> theme-index: -1;
+    in property <TagSize> size;
+    in property <TagAppearance> appearance;
+    in property <string> text;
+    in property <string> secondary;
+    in property <string> value: text;
+    in property <string> dismiss-label: "Remove " + text;
+    in property <image> icon;
+    in property <image> photo;
+    in property <string> initials;
+    in property <bool> circular;
+    in property <bool> rtl;
+    in property <bool> disabled;
+    in property <bool> dismissible;
+    in property <bool> grouped;
+    in property <int> focus-part: -1;
+    in-out property <bool> selected;
+    in property <bool> selectable;
+    in property <bool> group-selectable;
+    callback activated(string);
+    callback selection-changed(string,bool);
+    callback dismiss(string);
+    private property <length> snapped-start: round(self.absolute-position.x/1phx)*1phx - self.absolute-position.x;
+    private property <length> snapped-end: round((self.absolute-position.x + self.width)/1phx)*1phx - self.absolute-position.x;
+    preferred-width: (grouped ? main.preferred-width : round(main.preferred-width/1phx)*1phx) + (dismissible ? remove.preferred-width : 0px);
+    height: size == TagSize.medium ? 32px : size == TagSize.small ? 24px : 20px;
+    horizontal-stretch: 0;
+    forward-focus: main;
+    main := RInteractionTagPrimary {
+        checkable: root.selectable || (root.grouped && root.group-selectable);
+        theme-index: root.theme-index;
+        x: root.snapped-start + (root.rtl && root.dismissible ? remove.width : 0px); y: 0px;
+        width: root.snapped-end - root.snapped-start - (root.dismissible ? remove.width : 0px);
+        appearance: root.appearance; size: root.size; disabled: root.disabled; selected: root.selected;
+        text: root.text; secondary: root.secondary; icon: root.icon; photo: root.photo; initials: root.initials;
+        rtl: root.rtl; circular: root.circular; split: root.dismissible;
+        grouped: root.grouped; show-focus: root.focus-part == 0;
+
+        z: self.focused || self.show-focus ? 1 : 0;
+        activate => {
+            if root.selectable {
+                root.selected = !root.selected;
+                root.selection-changed(root.value,root.selected);
+            }
+            root.activated(root.value);
+        }
+    }
+    remove := RInteractionTagSecondary {
+        theme-index: root.theme-index;
+        visible: root.dismissible; x: root.rtl ? root.snapped-start : root.snapped-end - self.width; y: 0px;
+        width: self.preferred-width; size: root.size; appearance: root.appearance;
+        label: main.label + (root.dismiss-label == "" ? "" : " " + root.dismiss-label); disabled: !root.dismissible || root.disabled; selected: root.selected;
+        rtl: root.rtl; circular: root.circular; grouped: root.grouped; show-focus: root.focus-part == 1;
+        activate => { root.dismiss(root.value); }
+    }
+}

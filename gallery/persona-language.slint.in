@@ -1,0 +1,21 @@
+import { RCaption1 } from "../base/typography.slint";
+import { Scoped as S } from "../tokens/scoped.slint";
+import { RPersona } from "../base/persona.slint";
+
+export component Profile inherits Rectangle {
+    in property <[string]> labels;
+    out property <string> face: person.font-family;
+    out property <bool> words: person.keep-words;
+    out property <string> locale: person.lang;
+    RCaption1 {
+        text: root.locale + "  ·  " + root.face;
+        color: S.color-neutral-foreground2(root.theme-index);
+        width: parent.width; height: 20px;
+    }
+    person := RPersona {
+        y: 32px; width: parent.width; height: self.preferred-height;
+        name: root.labels[0]; secondary-text: root.labels[1];
+        tertiary-text: root.labels[2]; quaternary-text: root.labels[3];
+        presence: true;
+    }
+}

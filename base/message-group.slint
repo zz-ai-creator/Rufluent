@@ -1,0 +1,55 @@
+import { Scoped as S } from "../tokens/scoped.slint";
+import { RMessageBar, MessageIntent, MessageLayout } from "message-bar.slint";
+
+export enum MessageAnimation { exit-only, both }
+export struct MessageEntry {
+    id: string, hidden: bool, intent: MessageIntent, layout: MessageLayout,
+    heading: string, message: string, action: string, secondary: string,
+    dismissible: bool, square: bool, hide-icon: bool
+}
+
+// Keep each slot stable until exited(id). The owner can then remove the row.
+export component RMessageBarGroup inherits VerticalLayout {
+    in property <int> theme-index: -1;
+    in-out property <[MessageEntry]> items;
+    public function hide(index:int) {
+        if index >= 0 && index < items.length { items[index].hidden = true; }
+    }
+    public function show(index:int) {
+        if index >= 0 && index < items.length { items[index].hidden = false; }
+    }
+    in property <MessageAnimation> animate-mode;
+    in property <bool> reduced-motion;
+    in property <bool> rtl;
+    in property <string> dismiss-label: "Close";
+    callback invoked(string,int);
+    callback dismiss(string);
+    callback exited(string);
+    alignment: start;
+    for entry in root.items: VerticalLayout {
+        private property <float> alpha: entry.hidden ? 0 : 1;
+        animate alpha {
+            duration: !entry.hidden && root.animate-mode == MessageAnimation.exit-only ? 0ms : root.reduced-motion ? 1ms : S.duration-gentle(root.theme-index);
+            easing: S.curve-linear(root.theme-index);
+        }
+        changed alpha => {
+            if entry.hidden && self.alpha == 0 { root.exited(entry.id); }
+        }
+        if alpha > 0 || !entry.hidden: Rectangle {
+            height: bar.height;
+            opacity: parent.alpha;
+            bar := RMessageBar {
+                theme-index: root.theme-index;
+                y: entry.hidden || root.animate-mode == MessageAnimation.exit-only ? 0px : (parent.opacity - 1)*self.height;
+                width: parent.width;
+                intent: entry.intent; layout: entry.layout; square: entry.square;
+                heading: entry.heading; message: entry.message; show-icon: !entry.hide-icon;
+                action: entry.action; secondary: entry.secondary;
+                rtl: root.rtl; dismiss-label: root.dismiss-label;
+                dismissible: entry.dismissible;
+                dismiss => { if !entry.hidden { root.dismiss(entry.id); } }
+                invoked(i) => { if !entry.hidden { root.invoked(entry.id,i); } }
+            }
+        }
+    }
+}

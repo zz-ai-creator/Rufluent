@@ -1,0 +1,23 @@
+import { Fluent as F } from "../tokens/fluent.slint";
+import { RSplitNavMenu } from "../base/nav-menu.slint";
+export component NavigationMenu inherits Window {
+    in property <bool> rtl;
+    in property <bool> small;
+    in property <bool> dark;
+    changed dark => { F.scheme = dark ? 1 : 0; }
+    width: 320px; height: 360px; background: F.color-neutral-background4;
+    out property <string> events;
+    out property <bool> expanded: item.expanded;
+    out property <string> cursor: item.command-index >= 0 ? item.commands[item.command-index].label :
+        item.focused-index == 0 ? "Saved" : item.focused-index == 1 ? "Save" :
+        item.focused-index == 2 ? "More" : item.focused-index == 3 ? "Pin" : "";
+    item := RSplitNavMenu {
+        x: root.rtl ? 4px : 10px; width: 305px; y: 25px;
+        small: root.small; rtl: root.rtl; arrow-navigation: true; standalone-cycle: true;
+        link: {value:"Saved",label:"Saved",split:{action:"Save",menu:"More",toggle:"Pin"}};
+        commands: [{label:"Rename",id:"Rename"},{label:"Duplicate",id:"Duplicate"},{label:"Archive",id:"Archive"}];
+        command(v) => { root.events += v; }
+        action => { root.events += "Save"; }
+        toggled(v) => { root.events += "Pin"; }
+    }
+}

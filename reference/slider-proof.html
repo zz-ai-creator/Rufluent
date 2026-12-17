@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Rufluent · Slider</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f5f5f5;color:#242424;font:14px "Segoe UI","Microsoft YaHei UI",sans-serif}
+header,main,footer{padding:0 3vw}
+header{padding-top:20px;background:white;border-bottom:1px solid #ddd}
+h1{font-size:24px;margin:0 0 16px}
+h2{font-size:16px;font-weight:600}
+nav{display:flex;gap:16px;align-items:center;flex-wrap:wrap;padding:0 0 16px}
+select,button{font:inherit;padding:6px 12px;border-radius:5px;border:1px solid #ccc;background:white;margin-left:4px}
+button{cursor:pointer}button[aria-pressed=true]{background:#0f6cbd;color:white;border-color:#0f6cbd}
+main{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;padding-top:10px}
+section{min-width:0}
+.view{overflow:auto;border:1px solid #ddd;background:#fff}
+img{display:block;width:100%;height:auto}
+.pixels img{width:auto;max-width:none}
+.pixels .view{max-height:72vh}
+footer{margin:18px 0;color:#555;line-height:1.7}
+#stats{color:#242424;font-variant-numeric:tabular-nums;font-weight:600}
+@media(max-width:800px){main{grid-template-columns:1fr}nav{gap:10px}}
+</style>
+<header>
+<h1>Slider comparison</h1>
+<nav>
+<label>Scale <select id="scale"></select></label>
+<label>Theme <select id="theme"></select></label>
+<label>State <select id="frame"><option value="base">Initial</option><option value="focus0">Horizontal keyboard focus</option><option value="focus9">Vertical keyboard focus</option><option value="press4">Horizontal press</option><option value="press11">Vertical press</option><option value="final">Drag end</option></select></label>
+<label><input type="checkbox" id="rtl"> Right to left</label>
+<button id="pixels" aria-pressed="false">Actual size</button>
+</nav>
+</header>
+<main>
+<section><h2>Fluent UI React 9.75.0</h2><div class="view"><img id="react" alt="Chrome Reference"></div></section>
+<section><h2>Rufluent · Slint 1.19.1</h2><div class="view"><img id="native" alt="Skia Software Native"></div></section>
+</main>
+<footer>
+<p id="stats" aria-live="polite"></p>
+<p>Each group has eight horizontal and eight vertical sliders. The last two are disabled. Both sides use the same input sequence. Use actual size for synchronized scrolling. Set browser zoom to 100%.</p>
+<p>Each frame compares 16 full controls, rails and thumbs across 48 regions. Error is the mean absolute RGB channel difference per region, ranging from 0 to 255. Each region must score below 10.</p>
+</footer>
+<script>
+const files=/*SCREENS*/;
+const el=id=>document.getElementById(id);
+for(const n of Object.keys(files))el('scale').add(new Option(n+'%',n));
+for(const s of ['Web Light','Web Dark','Teams Light','Teams Dark','Teams Light v2.1','Teams Dark v2.1','Teams High Contrast','Studio','Studio Ocean'])el('theme').add(new Option(s));
+function render(){
+ const key=(2*el('theme').selectedIndex+Number(el('rtl').checked))+'-'+el('frame').value;
+ const frame=files[el('scale').value][key];
+ for(const id of ['react','native'])el(id).src='data:image/png;base64,'+frame[id];
+ el('stats').textContent='Peak error in this frame Control '+frame.root.toFixed(3)+' Rail '+frame.rail.toFixed(3)+' Thumb '+frame.thumb.toFixed(3);
+}
+el('pixels').onclick=()=>el('pixels').setAttribute('aria-pressed',document.body.classList.toggle('pixels'));
+const panes=document.querySelectorAll('.view');
+panes.forEach((pane,i)=>pane.onscroll=()=>panes[1-i].scrollTo(pane.scrollLeft,pane.scrollTop));
+document.onchange=render;render();
+</script></html>

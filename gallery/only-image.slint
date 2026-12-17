@@ -1,0 +1,28 @@
+import { RImage, ImageFitMode, ImageShape } from "../base/image.slint";
+import { Scoped as S } from "../tokens/scoped.slint";
+export component ImageGallery inherits Window {
+    width: 840px; height: 708px;
+    in property <bool> dark;
+    in property <bool> rtl;
+    in property <bool> bordered: true;
+    in property <bool> shadow: true;
+    in property <int> scheme: dark ? 1 : 0;
+    background: S.color-neutral-background1(root.scheme);
+    for mode[i] in [ImageFitMode.default,ImageFitMode.center,ImageFitMode.contain,ImageFitMode.cover,ImageFitMode.none]: Rectangle {
+        x: i*168px; y: 0px; width: 168px; height: 708px;
+        Text { y: -1px;
+            text: ["Default","Center","Contain","Cover","None"][i]; height: 48px;
+            color: S.color-neutral-foreground1(root.scheme); font-family: S.face-base(root.scheme,"Segoe UI"); font-size: S.font-size-base300(root.scheme);
+            horizontal-alignment: center; vertical-alignment: center;
+        }
+        for style[j] in [ImageShape.square,ImageShape.rounded,ImageShape.circular,ImageShape.circular,ImageShape.rounded]: RImage {
+            rtl: root.rtl; theme-index: root.scheme;
+            x: (parent.width - self.width)/2; y: 64px + j*132px;
+            source: @image-url("landscape.svg"); alt: "Mountain lake";
+            block: j == 4; svg-meet: true; shape: style; fit: mode; shadow: root.shadow; bordered: root.bordered;
+            container-width: j == 3 ? 96px : 136px; container-height: 96px;
+            image-width: j == 4 ? 80px : j == 1 ? -1px : self.container-width;
+            image-height: (j == 1 && i > 0) || j == 4 ? -1px : 96px;
+        }
+    }
+}

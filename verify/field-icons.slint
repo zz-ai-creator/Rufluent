@@ -1,0 +1,24 @@
+import { RField, ValidationState } from "../base/field.slint";
+import { Scoped as S } from "../tokens/scoped.slint";
+export component FieldIconProbe inherits Window {
+    width: 768px; height: 432px;
+    private property <image> empty;
+    in property <string> custom-path;
+    for theme in 9: Rectangle {
+        x: 0px; y: theme*48px; height: 48px; width: parent.width;
+        background: S.color-neutral-background1(theme);
+        for i in 12: RField {
+            private property <int> variant: mod(i,6);
+            x: i*64px + 4px; y: 0px; width: 56px; height: self.preferred-height;
+            theme-index:theme; rtl:i>=6; control-height:24px;
+            validation: [ValidationState.error,ValidationState.warning,ValidationState.success,
+                ValidationState.none,ValidationState.error,ValidationState.warning][variant];
+            message-slot:true;
+            message:variant>=4 ? "" : "Aa";
+            validation-icon-path:variant==3 ? root.custom-path : "";
+            validation-icon:variant==3 ? @image-url("../icons/fluent/Warning12Filled.svg") : root.empty;
+            show-validation-icon:variant!=5;
+            Rectangle {}
+        }
+    }
+}

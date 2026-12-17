@@ -1,0 +1,24 @@
+import { RTeachingPopover } from "../base/teaching.slint";
+import { Fluent as F } from "../tokens/fluent.slint";
+export component TeachingDemo inherits Window {
+    width:416px; height:340px; background:F.color-neutral-background1;
+    in property <bool> brand;
+    in property <bool> single;
+    in property <bool> dark;
+    in property <bool> vertical;
+    in property <bool> rtl;
+    changed dark => { F.scheme = dark ? 1 : 0; }
+    out property <bool> expanded:pop.open;
+    out property <string> part:pop.focused-part;
+    out property <string> result;
+    TouchArea { clicked => { pop.dismiss(false); } }
+    pop := RTeachingPopover {
+        x:160px; y:16px; width:96px; height:32px; open:true;
+        viewport-width:root.width; viewport-height:root.height;
+        brand:root.brand; vertical:root.vertical; rtl:root.rtl;
+        label:"Explore"; hint:"Tip"; heading:"Organize your workspace";
+        description:"Pin the tools you use most.";
+        action(first) => { root.result = first ? "primary" : "secondary"; }
+        primary:"Got it"; secondary:root.single ? "" : "Later";
+    }
+}

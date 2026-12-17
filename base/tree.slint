@@ -1,0 +1,496 @@
+import { FluentFonts } from "typography.slint";
+import { RFluentButton, ButtonAppearance, ButtonSize } from "fluent-buttons.slint";
+import { QueryText } from "query-text.slint";
+import { Scoped as S } from "../tokens/scoped.slint";
+import { RAvatar } from "avatar.slint";
+import { RSelectionIndicator } from "selection-indicator.slint";
+export enum TreeSelection { none, single, multiselect }
+export enum TreeAppearance { subtle, subtle-alpha, transparent }
+export enum TreeActionVisibility { automatic, shown, hidden }
+export struct TreeAction { value:string, label:string, icon:image, disabled:bool, disabled-focusable:bool }
+export struct TreeNode {
+    actions:[TreeAction], action-visibility:TreeActionVisibility,
+    checked:bool, mixed:bool, value:string, search-text:string, label:string, parent-index:int, level:int, branch:bool, open:bool,
+    icon:image, after:image, aside:string, persona:bool, description:string, photo:image, initials:string,
+}
+
+export component RTreeProvider inherits Rectangle {
+    in property <int> theme-index: -1;
+    in property <bool> rtl;
+    in property <TreeSelection> selection;
+    in property <TreeAppearance> appearance;
+    in property <bool> small;
+    in property <bool> reduced-motion;
+    in property <int> level: 1;
+    out property <length> gap: S.spacing-vertical-x-x-s(theme-index);
+    out property <length> subtree-inset: level > 1 ? gap : 0px;
+    out property <length> row-step: (small && selection == TreeSelection.none ? 24px : 32px) + gap;
+    callback open-change(string,bool);
+    callback invoked(string);
+    callback check-change(string,bool);
+    public function activate(n:TreeNode) {
+        if n.branch { open-change(n.value,!n.open); }
+        else { invoked(n.value); }
+    }
+}
+export component RTreeRootReset inherits Rectangle {
+    out property <int> level: 1;
+}
+export component RTreeItemProvider inherits Rectangle {
+    in property <TreeNode> node;
+    in property <int> level: max(1,node.level);
+    out property <int> child-level: level + 1;
+}
+export component RTreeItemLayout inherits Rectangle {
+    in property <string> lang: FluentFonts.language;
+    in property <string> font-context;
+    in property <string> font-family: root.font-context != "" ? root.font-context : S.face-base(root.theme-index,FluentFonts.text-face(root.lang,root.node.label));
+    in property <string> description-font-family: root.font-context != "" ? root.font-context : S.face-base(root.theme-index,FluentFonts.text-face(root.lang,root.node.description));
+    in property <string> aside-font-family: root.font-context != "" ? root.font-context : S.face-base(root.theme-index,FluentFonts.text-face(root.lang,root.node.aside));
+    in property <int> theme-index: -1;
+    in property <TreeNode> node;
+    in property <int> level: max(1,node.level);
+    in property <TreeSelection> selection;
+    in property <bool> small;
+    in property <bool> rtl;
+    in property <bool> hovered;
+    in property <bool> pressed;
+    in property <bool> reduced-motion;
+    in property <bool> person;
+    in property <TreeAppearance> appearance;
+    private property <color> ink: pressed ? S.color-neutral-foreground2-pressed(root.theme-index) :
+        hovered ? S.color-neutral-foreground2-hover(root.theme-index) : S.color-neutral-foreground2(root.theme-index);
+    private property <length> indent: max(1,level)*S.spacing-horizontal-x-x-l(root.theme-index);
+    // The one-pixel Segoe UI adjustment does not apply to custom Arial themes.
+    private property <length> baseline-shift: !small && root.font-family == "Segoe UI" ? -1px :
+        root.font-family == "Microsoft YaHei" && fs >= 14phx && fs < 21phx ? -1phx : 0px;
+    private property <length> fs: small ? S.font-size-base200(root.theme-index) : S.font-size-base300(root.theme-index);
+    private property <length> line: small ? S.line-height-base200(root.theme-index) : S.line-height-base300(root.theme-index);
+    private property <length> gap: small ? 2px : 4px;
+    private property <length> content-start: indent + (selection == TreeSelection.none ? 0px : 32px);
+    private property <length> first-line: max(selection == TreeSelection.none ? 0px : 32px,line + 10px);
+    private property <length> start: content-start + (person ? 46px : 2px + (node.icon.width > 0 ? 20px + gap : 0px));
+    in property <length> actions-width;
+    private property <length> tail: actions-width > 0px ? actions-width : node.aside == "" ? 2px : aside.preferred-width + 24px;
+    private property <bool> alpha: appearance == TreeAppearance.subtle-alpha;
+    height: person ? (node.description == "" ? max(32px,line + 20px) : first-line + 26px) :
+        small && selection == TreeSelection.none ? 24px : 32px;
+    background: appearance == TreeAppearance.transparent ? transparent :
+        pressed ? (alpha ? S.color-subtle-background-light-alpha-pressed(root.theme-index) : S.color-subtle-background-pressed(root.theme-index)) :
+        hovered ? (alpha ? S.color-subtle-background-light-alpha-hover(root.theme-index) : S.color-subtle-background-hover(root.theme-index)) : S.color-subtle-background(root.theme-index);
+    pure function pos(offset:length,w:length) -> length { return rtl ? self.width - offset - w : offset; }
+    if node.branch: Image {
+        accessible-role: none;
+        x: root.pos(root.indent - 18px,self.width); width: 12px; height: 12px;
+        source: @image-url("../icons/fluent/ChevronRight12Regular.svg");
+        colorize: root.pressed ? S.color-neutral-foreground3-pressed(root.theme-index) : root.hovered ? S.color-neutral-foreground3-hover(root.theme-index) : S.color-neutral-foreground3(root.theme-index);
+        transform-rotation: root.node.open ? 90deg : root.rtl ? 180deg : 0deg;
+        animate transform-rotation { duration: root.reduced-motion ? 0ms : S.duration-normal(root.theme-index); easing: S.curve-easy-ease-max(root.theme-index); }
+    }
+    if !person && node.icon.width > 0: Image {
+        accessible-role: none;
+        x: root.pos(root.content-start,self.width); width: 20px; height: 20px;
+        source: root.node.icon; colorize: S.color-neutral-foreground2(root.theme-index);
+    }
+    if person: RAvatar { lang: root.lang; font-context: root.font-context; aria-hidden: true; theme-index: root.theme-index;
+        x: root.pos(root.content-start + 2px,self.width); size: root.small ? 24 : 32;
+        name: root.node.label; initials: root.node.initials; photo: root.node.photo; rtl: root.rtl;
+    }
+    // Seed paragraph direction for leading neutral characters without changing the model.
+    pure function display(value:string) -> string {
+        return rtl && value != "" ? "\u{200f}" + value : value;
+    }
+    main := Text {
+        accessible-role: none;
+        width: max(0px,parent.width - root.start - root.tail - (root.node.after.width > 0 ? root.gap + 22px : 0px));
+        x: root.pos(root.start,self.width); height: root.line;
+        y: (root.person && root.node.description != "" ? 10px + (root.first-line - root.line - 10px)/2 : (parent.height - self.height)/2) + root.baseline-shift;
+        text: root.display(root.node.label); font-size: root.fs; color: root.ink; font-family: root.font-family;
+        horizontal-alignment: root.rtl ? right : left; vertical-alignment: center; overflow: elide;
+    }
+    if !person && node.after.width > 0: Image {
+        accessible-role: none;
+        x: root.pos(root.start + min(main.width,main.preferred-width) + 2px + root.gap,self.width);
+        width: 20px; height: 20px; source: root.node.after; colorize: S.color-neutral-foreground2(root.theme-index);
+    }
+    if person && node.description != "": Text {
+        accessible-role: none;
+        x: main.x; width: main.width; height: 16px; y: root.first-line +
+            (self.font-family == "Microsoft YaHei" && self.font-size == 18phx ? 1phx : 0px);
+        text: root.display(root.node.description); font-size: S.font-size-base200(root.theme-index); color: root.ink; font-family: root.description-font-family;
+        horizontal-alignment: root.rtl ? right : left; vertical-alignment: center; overflow: elide;
+    }
+    aside := Text {
+        visible: root.actions-width == 0px;
+        accessible-role: none;
+        x: root.rtl ? 12px : parent.width - self.width - 11px; y: root.baseline-shift; height: parent.height;
+        font-size: root.fs; font-family: root.aside-font-family; vertical-alignment: center; text: root.display(root.node.aside); color: root.ink;
+    }
+}
+export component RTreeItemPersonaLayout inherits RTreeItemLayout { person: true; }
+
+export component RTreeItem inherits Rectangle {
+    in property <string> lang: FluentFonts.language;
+    in property <string> font-context;
+    in property <int> theme-index: -1;
+    in property <TreeNode> node;
+    in property <int> level: max(1,node.level);
+    in property <TreeSelection> selection;
+    in property <string> mixed-description: "partially checked";
+    in property <bool> small;
+    in property <bool> rtl;
+    in property <bool> keyboard;
+    in property <bool> reduced-motion;
+    in property <TreeAppearance> appearance;
+    callback activate();
+    callback select();
+    in property <int> item-index;
+    accessible-item-index: item-index;
+    // The selector precedes the action buttons when selection is enabled.
+    private property <int> action-offset: selection == TreeSelection.none ? 0 : 1;
+    in property <bool> selector-active;
+    accessible-delegate-focus: selector-active ? 0 : action-index >= 0 ? action-index + action-offset : -1;
+    accessible-item-selectable: selection != TreeSelection.none;
+    accessible-item-selected: node.checked;
+    accessible-checkable: selection == TreeSelection.multiselect;
+    accessible-checked: node.checked;
+    accessible-role: list-item; accessible-label: node.label; accessible-description:
+        node.mixed && selection == TreeSelection.multiselect ?
+            (node.description == "" ? mixed-description : node.description + ", " + mixed-description) : node.description;
+    accessible-expandable: node.branch; accessible-expanded: node.open;
+    accessible-action-default => { root.activate(); }
+    in property <int> action-index: -1;
+    in property <bool> action-keyboard;
+    in property <bool> action-down;
+    private property <bool> pointer-action-down;
+    changed actions-visible => { if !actions-visible { pointer-action-down = false; } }
+    callback action-focus(int);
+    callback action-invoked(string);
+    private property <length> inset: S.spacing-horizontal-s(theme-index);
+    callback action-visibility-change(bool);
+    private property <bool> wants-actions: node.actions.length > 0 &&
+        (keyboard || action-index >= 0 || hit.has-hover || indicator.hovered || tools.has-hover);
+    changed wants-actions => { action-visibility-change(wants-actions); }
+    out property <bool> actions-visible: node.actions.length > 0 &&
+        (node.action-visibility == TreeActionVisibility.shown ||
+         (node.action-visibility == TreeActionVisibility.automatic && wants-actions));
+    height: layout.height;
+    layout := RTreeItemLayout { lang: root.lang; font-context: root.font-context; theme-index: root.theme-index;
+        width: parent.width; node: root.node; level: root.level; person: root.node.persona; rtl: root.rtl;
+        appearance: root.appearance; reduced-motion: root.reduced-motion; small: root.small;
+        selection: root.selection;
+        actions-width: root.actions-visible ? root.node.actions.length * 24px + 2 * root.inset : 0px;
+        hovered: hit.has-hover || indicator.hovered || tools.has-hover; pressed: hit.pressed || indicator.pressed || tools.pressed || root.pointer-action-down;
+    }
+    if keyboard: Rectangle {
+        x: -2px; y: -2px; width: parent.width + 4px; height: parent.height + 4px;
+        border-width: 2px; border-radius: S.border-radius-medium(root.theme-index) + 2px; border-color: S.color-stroke-focus2(root.theme-index);
+    }
+    hit := TouchArea { mouse-cursor: pointer; clicked => { root.activate(); } }
+    indicator := RSelectionIndicator { theme-index: root.theme-index; delegate-index: 0;
+        visible: root.selection != TreeSelection.none; enabled: self.visible; managed-focus: true;
+        private property <length> pad: max(1,root.level)*S.spacing-horizontal-x-x-l(root.theme-index);
+        x: root.rtl ? parent.width - pad - self.width : pad; y: 0px;
+        width: 32px; height: 32px; single: root.selection == TreeSelection.single;
+        checked: root.node.checked; mixed: root.node.mixed; label: root.node.label;
+        toggle => { root.select(); }
+    }
+    tools := TouchArea {
+        visible: root.actions-visible; enabled: self.visible;
+        width: root.node.actions.length * 24px;
+        height: 24px;
+        x: root.rtl ? root.inset : parent.width - self.width - root.inset;
+        y: (parent.height - self.height)/2;
+        // Disabled buttons leave pointer handling to the strip. Focus the
+        // owning row without triggering its default action.
+        pointer-event(e) => {
+            if e.kind == PointerEventKind.down && e.button == PointerEventButton.left {
+                root.action-focus(-1);
+            }
+        }
+        for action[j] in (root.actions-visible ? root.node.actions : []): RFluentButton {
+            theme-index: root.theme-index; size: ButtonSize.small; appearance: ButtonAppearance.subtle;
+            icon: action.icon; aria-label: action.label; enabled: !action.disabled;
+            disabled-focusable: action.disabled-focusable;
+            accessible-item-index: j + root.action-offset;
+            x: (root.rtl ? root.node.actions.length - j - 1 : j) * 24px;
+            y: 0px; width: 24px; height: 24px;
+            grouped: true; focus-stop: false; tabbable: false;
+            retained-focus-ring: root.action-index == j && root.action-keyboard;
+            press-proxy: root.action-index == j && root.action-down;
+            pointer-press-change(down) => { root.pointer-action-down = down; }
+            group-point => { root.action-focus(j); }
+            activate => { root.action-invoked(action.value); }
+        }
+    }
+}
+// FlatTreeItem and TreeItem share the same implementation upstream.
+export component RFlatTreeItem inherits RTreeItem {}
+
+export component RFlatTree inherits FocusScope {
+    in property <string> lang: FluentFonts.language;
+    in property <string> font-context;
+    in property <int> theme-index: -1;
+    in property <[TreeNode]> rows;
+    in property <TreeSelection> selection;
+    in property <string> mixed-description: "partially checked";
+    in property <bool> small;
+    in property <bool> rtl;
+    in property <bool> reduced-motion;
+    in property <TreeAppearance> appearance;
+    in property <string> label;
+    callback open-change(string,bool);
+    callback invoked(string);
+    callback check-change(string,bool);
+    in property <bool> selection-pending;
+    in property <bool> treegrid;
+    callback action-invoked(string,string);
+    callback action-visibility-change(string,bool);
+    out property <int> focused-action: -1;
+    private property <bool> action-down;
+    private property <int> previous-action: -1;
+    function leave-actions() {
+        if focused-action >= 0 { previous-action = focused-action; }
+        focused-action = -1; action-down = false;
+    }
+    changed current => { previous-action = -1; }
+    function tab-to-action() -> bool {
+        if rows[current].action-visibility == TreeActionVisibility.hidden { return false; }
+        let actions = rows[current].actions;
+        if previous-action >= 0 && previous-action < actions.length && can-focus(actions[previous-action]) {
+            focused-action = previous-action; keyboard = true;
+            return true;
+        }
+        return move-action(1);
+    }
+    pure function can-focus(action:TreeAction) -> bool {
+        return !action.disabled || action.disabled-focusable;
+    }
+    // Reuse the same search for entry, wrapping and treegrid edges.
+    private property <int> candidate;
+    private property <int> stride;
+    private property <int> to-scan;
+    function scan-action() {
+        if to-scan == 0 { return; }
+        let actions = rows[current].actions;
+        let next = candidate + stride;
+        if treegrid && (next < 0 || next >= actions.length) { to-scan = 0; return; }
+        candidate = mod(next + actions.length,actions.length);
+        if can-focus(actions[candidate]) {
+            focused-action = candidate;
+            action-down = false; keyboard = true; to-scan = 0;
+        } else { to-scan -= 1; }
+    }
+    function scan-eight() {
+        scan-action(); scan-action(); scan-action(); scan-action();
+        scan-action(); scan-action(); scan-action(); scan-action();
+    }
+    function scan-block() {
+        scan-eight(); if to-scan > 0 { scan-eight(); }
+        if to-scan > 0 { scan-eight(); } if to-scan > 0 { scan-eight(); }
+    }
+    function scan-page() {
+        scan-block(); if to-scan > 0 { scan-block(); }
+        if to-scan > 0 { scan-block(); } if to-scan > 0 { scan-block(); }
+    }
+    function move-action(delta:int) -> bool {
+        if rows[current].action-visibility == TreeActionVisibility.hidden { return false; }
+        let count = rows[current].actions.length;
+        if count == 0 { return false; }
+        let previous = focused-action;
+        candidate = previous; stride = delta; to-scan = count;
+        scan-page();
+        if to-scan > 0 { scan-page(); }
+        if to-scan > 0 { scan-page(); }
+        if to-scan > 0 { scan-page(); }
+        // The physical left key at the treegrid boundary returns to the row.
+        if treegrid && previous >= 0 && previous == focused-action && (delta == 1) == rtl {
+            leave-actions();
+        }
+        return focused-action >= 0;
+    }
+    function fire-action() {
+        if current < 0 || current >= rows.length || rows[current].action-visibility == TreeActionVisibility.hidden { return; }
+        let row = rows[current];
+        if focused-action >= 0 && focused-action < row.actions.length && !row.actions[focused-action].disabled
+            && !row.actions[focused-action].disabled-focusable {
+            action-invoked(row.value,row.actions[focused-action].value);
+        }
+    }
+    private property <bool> selector-focus;
+    private property <bool> selector-armed;
+    private property <string> armed-value;
+    changed selection => { selector-armed = false; selector-focus = false; }
+    out property <int> focused-selector: self.has-focus && selector-focus && rows.length > 0 ? current : -1;
+    function check(i:int) {
+        if selection == TreeSelection.none || i < 0 || i >= rows.length { return; }
+        if selection == TreeSelection.single && !selection-pending && rows[i].checked { return; }
+        check-change(rows[i].value,!rows[i].checked);
+    }
+    in-out property <int> current;
+    out property <int> focused-index: self.has-focus && !selector-focus && focused-action < 0 && rows.length > 0 ? current : -1;
+    private property <bool> keyboard;
+    accessible-role: tree; accessible-label: label;
+    accessible-item-count: rows.length;
+    accessible-delegate-focus: self.has-focus && rows.length > 0 ? current : -1;
+    enabled: rows.length > 0;
+    height: stack.preferred-height;
+    changed rows => {
+        current = clamp(current,0,max(0,rows.length - 1));
+        if focused-action >= 0 && (rows.length == 0 ||
+            rows[current].action-visibility == TreeActionVisibility.hidden ||
+            focused-action >= rows[current].actions.length ||
+            !can-focus(rows[current].actions[focused-action])) {
+            // Removing the active button must not retarget Enter to its row.
+            leave-actions();
+            if self.has-focus { self.clear-focus(); }
+        }
+        if rows.length == 0 { cancel-navigation(); }
+        else if remaining > 0 { scan = current; remaining = rows.length; }
+    }
+    function choose(i:int) {
+        if i < 0 || i >= rows.length { return; }
+        let item = rows[i];
+        if item.branch { open-change(item.value,!item.open); }
+        else { invoked(item.value); }
+    }
+    focus-gained(reason) => { selector-focus = false; keyboard = reason == FocusReason.tab-navigation; }
+    // React Tree matches one ASCII word character per key, starting after the current row.
+    private property <string> initial;
+    private property <int> scan;
+    private property <[string]> navigation-queue: [];
+    out property <bool> navigation-pending: remaining > 0 || navigation-queue.length > 0;
+    function cancel-navigation() { remaining = 0; navigation-queue = []; }
+    private property <int> remaining;
+    function examine() {
+        if remaining <= 0 { return; }
+        scan = mod(scan + 1, rows.length);
+        let node = rows[scan];
+        let text = node.search-text != "" ? node.search-text :
+            node.persona && node.photo.width == 0 && node.initials != "" ? node.initials : node.label;
+        if QueryText.matches-initial(text,initial) {
+            current = scan; keyboard = true; selector-focus = false; remaining = 0;
+        } else { remaining -= 1; }
+    }
+    function batch() { examine(); examine(); examine(); examine(); examine(); examine(); examine(); examine(); }
+    Timer {
+        interval: 1ms; running: root.navigation-pending;
+        triggered => {
+            if !root.has-focus || root.rows.length == 0 { root.cancel-navigation(); }
+            else if root.remaining > 0 { root.batch(); }
+            else if root.navigation-queue.length > 0 {
+                let key = root.navigation-queue[0];
+                root.navigation-queue.remove(0);
+                root.navigate(key);
+            }
+        }
+    }
+    focus-lost(reason) => { leave-actions(); cancel-navigation(); selector-armed = false; }
+    key-released(e) => {
+        if action-down && e.text == Key.Space { action-down = false; fire-action(); return accept; }
+        if e.text == Key.Space && selector-armed {
+            selector-armed = false;
+            if selector-focus && current >= 0 && current < rows.length && rows[current].value == armed-value { check(current); }
+            return accept;
+        }
+        return reject;
+    }
+    key-pressed(e) => {
+        // Leave history shortcuts to the host, as in React TreeItem.
+        if e.modifiers.alt && (e.text == Key.LeftArrow || e.text == Key.RightArrow) { return reject; }
+        if current < 0 || current >= rows.length { return reject; }
+        // A pointer click on the embedded input leaves focus on the input.
+        // Only a radio group handles arrow keys here, in visible DOM order.
+        if selector-focus && selection != TreeSelection.none {
+            if e.text == Key.Space {
+                if !selector-armed { armed-value = rows[current].value; selector-armed = true; }
+                return accept;
+            }
+            if selection == TreeSelection.single {
+                let forward = e.text == Key.DownArrow || e.text == (rtl ? Key.LeftArrow : Key.RightArrow);
+                let backward = e.text == Key.UpArrow || e.text == (rtl ? Key.RightArrow : Key.LeftArrow);
+                if forward || backward {
+                    selector-armed = false;
+                    current = mod(current + rows.length + (forward ? 1 : -1),rows.length);
+                    check(current);
+                    return accept;
+                }
+            }
+            return reject;
+        }
+        if focused-action >= 0 {
+            keyboard = true;
+            if e.text == Key.Return { fire-action(); return accept; }
+            if e.text == Key.Space { action-down = true; return accept; }
+            if e.text == Key.Tab && e.modifiers.shift { leave-actions(); return accept; }
+            if e.text == Key.LeftArrow || e.text == Key.RightArrow {
+                let forward = (e.text == Key.RightArrow) != rtl;
+                move-action(forward ? 1 : -1);
+                return accept;
+            }
+            if e.text != Key.UpArrow && e.text != Key.DownArrow && e.text != Key.Home && e.text != Key.End { return reject; }
+            leave-actions();
+        }
+        if e.text == Key.Tab && !e.modifiers.shift && tab-to-action() {
+            cancel-navigation(); return accept;
+        }
+        let chars = "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789_";
+        let search = !e.modifiers.control && !e.modifiers.alt && !e.modifiers.meta &&
+            e.text.character-count == 1 && chars.replace-all(e.text,"") != chars;
+        if !search && !(e.text == Key.Space && selection != TreeSelection.none)
+            && !navigation-key(e.text) { return reject; }
+        if navigation-pending { navigation-queue.push(e.text); }
+        else { navigate(e.text); }
+        return accept;
+    }
+    pure function navigation-key(key:string) -> bool {
+        return key == Key.DownArrow || key == Key.UpArrow || key == Key.Home || key == Key.End
+            || key == Key.Return || key == Key.RightArrow || key == Key.LeftArrow;
+    }
+    function navigate(key:string) {
+        if current < 0 || current >= rows.length { return; }
+        let item = rows[current];
+        if key == Key.Space { check(current); return; }
+        if !navigation-key(key) {
+            initial = key.to-lowercase(); scan = current; remaining = rows.length; batch(); return;
+        }
+        selector-focus = false; keyboard = true;
+        if key == Key.DownArrow { current = min(current + 1,rows.length - 1); }
+        else if key == Key.UpArrow { current = max(0,current - 1); }
+        else if key == Key.Home { current = 0; }
+        else if key == Key.End { current = rows.length - 1; }
+        else if key == Key.Return { choose(current); }
+        else if key == Key.RightArrow {
+            if item.branch && !item.open { choose(current); }
+            else if treegrid { move-action(1); }
+            else if item.open && current+1 < rows.length && rows[current+1].level > item.level { current += 1; }
+        } else if key == Key.LeftArrow {
+            if item.open { choose(current); }
+            else if item.level > 1 && item.parent-index >= 0 && item.parent-index < current { current = item.parent-index; }
+        }
+    }
+    stack := VerticalLayout {
+        spacing: S.spacing-vertical-x-x-s(root.theme-index);
+        for item[i] in root.rows: RFlatTreeItem { lang: root.lang; font-context: root.font-context; theme-index: root.theme-index;
+            item-index: i; mixed-description: root.mixed-description; node: item; selection: root.selection; small: root.small; rtl: root.rtl; appearance: root.appearance;
+            reduced-motion: root.reduced-motion; keyboard: root.keyboard && root.focused-index == i;
+            selector-active: root.focused-selector == i;
+            action-index: root.current == i ? root.focused-action : -1;
+            action-keyboard: root.keyboard; action-down: root.action-down;
+            action-focus(j) => {
+                root.cancel-navigation(); root.action-down = false; root.selector-armed = false; root.focus(); root.selector-focus = false;
+                root.current = i;
+                // Disabled native buttons do not switch keyboard modality.
+                if j >= 0 { root.keyboard = false; }
+                root.focused-action = j;
+            }
+            action-visibility-change(show) => { root.action-visibility-change(item.value,show); }
+            action-invoked(v) => { root.action-invoked(item.value,v); }
+            select => {
+                root.leave-actions(); root.cancel-navigation(); root.selector-armed = false; root.focus(); root.keyboard = false; root.selector-focus = true;
+                root.current = i; root.check(i);
+            }
+            activate => { root.leave-actions(); root.cancel-navigation(); root.selector-armed = false; root.focus(); root.selector-focus = false; root.keyboard = false; root.current = i; root.choose(i); }
+        }
+    }
+}

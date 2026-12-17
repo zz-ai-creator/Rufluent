@@ -1,0 +1,38 @@
+import { RTreeProvider, RTreeItemProvider, RTreeRootReset, RTreeItem } from "../base/tree.slint";
+import { Scoped as S } from "../tokens/scoped.slint";
+export component Forest inherits Window {
+    width: 360px; height: 200px;
+    in property <int> scheme;
+    in property <bool> rtl;
+    in property <bool> small;
+    in-out property <bool> expanded: true;
+    in-out property <bool> marked;
+    out property <string> last;
+    background: S.color-neutral-background1(scheme);
+    forest := RTreeProvider {
+        x: 20px; y: 20px; width: 320px; height: 160px;
+        theme-index: root.scheme; rtl: root.rtl; small: root.small;
+        reduced-motion: true; selection: multiselect;
+        open-change(id,v) => { root.expanded = v; root.last = id; }
+        invoked(id) => { root.last = id; }
+        check-change(id,v) => { root.marked = v; root.last = id; }
+        RTreeItemProvider {
+            node: {value:"folder",label:"Folder",branch:true,open:root.expanded,checked:root.marked};
+            RTreeItem { y: 0px; }
+            if root.expanded: RTreeItemProvider {
+                node: {value:"branch",label:"Branch",branch:true,open:true,checked:root.marked};
+                RTreeItem { y: 1*forest.row-step; activate => { root.last = "custom"; } }
+                RTreeItem { y: 2*forest.row-step; node: {value:"leaf",label:"Document",checked:root.marked}; }
+                RTreeRootReset {
+                    RTreeProvider {
+                        selection: single; reduced-motion: true;
+                        invoked(id) => { root.last = "inner-" + id; }
+                        check-change(id,v) => { root.last = "inner-check"; }
+                        RTreeItem { y: 3*forest.row-step; node: {value:"file",label:"Independent"}; }
+                    }
+                }
+            }
+        }
+        RTreeItem { y: 4*forest.row-step; node: {value:"end",label:"Sibling",checked:root.marked}; }
+    }
+}

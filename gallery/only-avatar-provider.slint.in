@@ -1,0 +1,38 @@
+import { Scoped as S } from "../tokens/scoped.slint";
+import { RAvatarGroupProvider, RAvatarGroupSlot, RAvatarGroupItem, RAvatarGroupPopover, AvatarPerson } from "../base/avatar.slint";
+export component AvatarGroups inherits Window {
+    width: 948px; height: 616px;
+    in property <int> scheme;
+    in property <bool> rtl;
+    private property <int> open-row: -1;
+    background: S.color-neutral-background1(root.scheme);
+    in property <[AvatarPerson]> people: [
+        {name:"Ada Lovelace", initials: "A", tone:forest},
+        {name:"Grace Hopper", initials:"G", tone:beige},
+        {name:"Alan Turing", initials:"A", tone:pink}
+    ];
+    for px[j] in [16,20,24,28,32,36,48,56,64,72,96]: Rectangle {
+        x: 0px; width: parent.width; y: [8,34,64,98,136,178,224,282,348,422,504][j]*1px; height: px*1px;
+        for k in 3: RAvatarGroupProvider {
+            x: [12,368,694][k]*1px; y: 0px; width: self.preferred-width; height: self.preferred-height;
+            label: "Team"; size: px; theme-index: root.scheme; rtl: root.rtl;
+            spread: k == 0; pie: k == 2; slots: 3;
+            for member[i] in root.people: RAvatarGroupSlot {
+                group-index: i;
+                RAvatarGroupItem { person: member; }
+            }
+        }
+        RAvatarGroupProvider {
+            x: 826px; y: 0px; width: self.preferred-width; height: self.preferred-height;
+            size: px; theme-index: root.scheme; rtl: root.rtl; slots: 1;
+            RAvatarGroupPopover {
+                members: root.people; above: j > 7;
+                controlled: true; external-open: root.open-row == j;
+                open-change(value) => {
+                    if value { root.open-row = j; }
+                    else if root.open-row == j { root.open-row = -1; }
+                }
+            }
+        }
+    }
+}

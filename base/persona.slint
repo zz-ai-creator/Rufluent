@@ -1,0 +1,245 @@
+import { AvatarTokens as A } from "../tokens/avatar.slint";
+import { Scoped as S } from "../tokens/scoped.slint";
+import { Tokens as T } from "../tokens/theme.slint";
+import { RAvatarDefaults, RAvatar, AvatarColor, AvatarActive, AvatarEffect } from "avatar.slint";
+import { RPresenceBadge, PresenceNames, PresenceStatus, BadgeSize } from "badge.slint";
+import { RTextVisual, FluentFonts } from "typography.slint";
+export enum PersonaSize { extra-small, small, medium, large, extra-large, huge }
+export enum PersonaPosition { after, before, below }
+component RPersonaLine inherits RTextVisual {
+    in property <length> leading;
+    in property <bool> single;
+    // A CSS grid track normally reserves the longest unbreakable word.
+    in property <bool> keep-words;
+    out property <length> word-width: !single && keep-words &&
+        self.text.replace-all(" ","") != self.text ? words.preferred-width : 0px;
+    words := Text {
+        visible: false; accessible-role: none;
+        text: root.text.replace-all(" ","\n");
+        font-family: root.font-family; font-size: root.font-size; font-weight: root.font-weight;
+    }
+    wrap: single ? no-wrap : word-wrap;
+    overflow: single ? elide : clip;
+    line-height: leading;
+    baseline-offset: self.font-size == 12px ? 0px :
+        self.font-family == "Arial" && self.font-size == 15px && 1px == 1phx ? 0px : T.text-offset;
+    height: self.text == "" ? 0px : single ? leading : max(1,round(self.preferred-height / leading))*leading;
+}
+// Coordinates are relative to the Persona, including media and text alignment.
+export struct PersonaBox { left: length, top: length, extent: length, block-size: length, alignment: float }
+export component RPersonaSlot inherits Rectangle {
+    in property <PersonaBox> placement;
+    x: placement.left + (placement.extent - self.width)*placement.alignment; y: placement.top;
+    visible: placement.block-size > 0px && placement.extent > 0px;
+    width: placement.extent; height: placement.block-size;
+    @children
+}
+// Keep reading order independent of screen coordinates and RTL mirroring.
+component RPersonaTextNodes inherits Rectangle {
+    in property <[PersonaBox]> boxes;
+    in property <[string]> values;
+    for value[i] in root.values: Rectangle {
+        x: root.boxes[i].left; y: root.boxes[i].top;
+        width: root.boxes[i].extent; height: root.boxes[i].block-size;
+        if value != "": Rectangle {
+            accessible-role: text; accessible-label: value;
+        }
+    }
+}
+
+export component RPersona inherits Rectangle {
+    // Negative means a normal text line. Zero removes it. A positive height
+    // reserves space for child content, which can bind its own preferred size.
+    in property <length> primary-height: -1px;
+    in property <length> secondary-height: -1px;
+    in property <length> tertiary-height: -1px;
+    in property <length> quaternary-height: -1px;
+    in property <length> content-width;
+    private property <bool> slotted: primary-height >= 0px || secondary-height >= 0px ||
+        tertiary-height >= 0px || quaternary-height >= 0px;
+    private property <float> align-factor: below ? 0.5 : end ? 1 : 0;
+    out property <PersonaBox> media-box: {left: coin.x, top: coin.y, extent: coin.width, block-size: coin.height};
+    out property <PersonaBox> primary-box: {left: labels.x, top: labels.y, extent: labels.width, alignment: align-factor, block-size: title-h};
+    out property <PersonaBox> secondary-box: {left: labels.x, top: labels.y + second.y, extent: labels.width, alignment: align-factor, block-size: second-full};
+    out property <PersonaBox> tertiary-box: {left: labels.x, top: labels.y + third.y, extent: labels.width, alignment: align-factor, block-size: third-h};
+    out property <PersonaBox> quaternary-box: {left: labels.x, top: labels.y + fourth.y, extent: labels.width, alignment: align-factor, block-size: fourth-h};
+    in property <int> theme-index: -1;
+    in property <bool> single-line;
+    // A scoped language hint is independent of text direction and theme.
+    in property <string> lang: FluentFonts.language;
+    in property <string> font-context;
+    in property <bool> keep-words: !FluentFonts.matches-language(lang,"zh") &&
+        !FluentFonts.matches-language(lang,"ja") && !FluentFonts.matches-language(lang,"ko");
+    in property <bool> custom-media;
+    in property <color> primary-color: S.color-neutral-foreground1(root.theme-index);
+    in property <color> optional-color: S.color-neutral-foreground2(root.theme-index);
+    in property <string> name;
+    in property <string> font-family: font-context != "" ? font-context : default-family;
+    private property <string> default-family: S.face-base(root.theme-index,
+        FluentFonts.text-face(root.lang,
+            primary-text + secondary-text + tertiary-text + quaternary-text));
+    pure function line-face(sample:string) -> string {
+        if (font-context != "" || font-family != default-family) { return font-family; }
+        return S.face-base(theme-index,FluentFonts.text-face(lang,sample));
+    }
+    in property <[{kind:int,value:string}]> primary-runs;
+    in property <[{kind:int,value:string}]> primary-flow;
+    in property <[{kind:int,value:string}]> secondary-runs;
+    in property <[{kind:int,value:string}]> secondary-flow;
+    in property <[{kind:int,value:string}]> tertiary-runs;
+    in property <[{kind:int,value:string}]> tertiary-flow;
+    in property <[{kind:int,value:string}]> quaternary-runs;
+    in property <[{kind:int,value:string}]> quaternary-flow;
+    in property <string> primary-text: name;
+    in property <string> secondary-text;
+    in property <string> tertiary-text;
+    in property <string> quaternary-text;
+    in property <PersonaSize> size: medium;
+    in property <PersonaPosition> text-position;
+    in property <bool> center;
+    in property <bool> rtl;
+    in property <bool> presence-only;
+    in property <bool> presence;
+    in property <PresenceStatus> status;
+    in property <bool> out-of-office;
+    in property <bool> show-avatar: true;
+    in property <bool> reduced-motion;
+    in property <AvatarActive> avatar-active: unset;
+    in property <AvatarEffect> avatar-active-appearance: ring;
+    in property <image> photo;
+    out property <string> automatic-initials: RAvatarDefaults.initials(root.name,root.avatar-size,root.rtl);
+    in property <string> initials: self.automatic-initials;
+    in property <AvatarColor> tone: neutral;
+    in property <string> id-for-color: root.name;
+    out property <int> automatic-color-slot: RAvatarDefaults.color-slot(root.id-for-color);
+    in property <int> color-slot: self.automatic-color-slot;
+    out property <AvatarColor> resolved-tone: root.tone == AvatarColor.colorful ? A.from-slot(root.color-slot) : root.tone;
+    in property <bool> square;
+    in property <color> surface: S.color-neutral-background1(root.theme-index);
+    private property <bool> huge: size == PersonaSize.huge;
+    private property <bool> large-title: huge || size == PersonaSize.extra-large;
+    private property <bool> xs: size == PersonaSize.extra-small;
+    private property <bool> sm: size == PersonaSize.small;
+    private property <bool> md: size == PersonaSize.medium;
+    private property <bool> below: text-position == PersonaPosition.below;
+    private property <bool> end: (text-position == PersonaPosition.before) != rtl;
+    private property <bool> media: custom-media || (presence-only ? presence : show-avatar);
+    in property <int> avatar-size: xs ? 20 : sm ? 28 : md ? 32 : huge ? 56 : large-title ? 40 : 36;
+    private property <length> diameter: !media ? 0px : custom-media || !presence-only ? avatar-size*1px :
+        xs ? 6px : sm ? 10px : md ? 12px : large-title ? 20px : 16px;
+    private property <length> gap: !media ? 0px : xs || (sm && presence-only) ? S.spacing-horizontal-s-nudge(root.theme-index) :
+        sm || md ? S.spacing-horizontal-s(root.theme-index) : huge ? S.spacing-horizontal-m(root.theme-index) : S.spacing-horizontal-m-nudge(root.theme-index);
+    private property <bool> caption: presence-only && xs && (secondary-height < 0px ? secondary-text == "" : secondary-height == 0px) &&
+        (tertiary-height < 0px ? tertiary-text == "" : tertiary-height == 0px) &&
+        (quaternary-height < 0px ? quaternary-text == "" : quaternary-height == 0px);
+    private property <length> title-h: primary-height >= 0px ? primary-height : title.height;
+    private property <length> title-leading: caption ? S.line-height-base200(root.theme-index) : large-title ? S.line-height-base400(root.theme-index) : S.line-height-base300(root.theme-index);
+    private property <bool> body: huge && !presence-only;
+    private property <length> line-h: body ? S.line-height-base300(root.theme-index) : S.line-height-base200(root.theme-index);
+    private property <length> second-full: secondary-height >= 0px ? secondary-height : second.height;
+    private property <length> second-h: second-full == 0px ? 0px : second-full - 2px;
+    private property <length> fourth-h: quaternary-height >= 0px ? quaternary-height : fourth.height;
+    private property <length> third-h: tertiary-height >= 0px ? tertiary-height : third.height;
+    private property <length> lines: title-h + second-h + third-h + fourth-h;
+    preferred-height: below ? diameter + gap + lines : max(diameter, lines);
+    preferred-width: below ? max(diameter, label-width) : diameter + gap + label-width;
+    private property <length> label-width: max(content-width,title.preferred-width,second.preferred-width,third.preferred-width,fourth.preferred-width);
+    in property <bool> avatar-aria-hidden;
+    in property <string> avatar-aria-label;
+    in property <string> presence-label: PresenceNames.label(status,out-of-office);
+    private property <[PersonaBox]> text-boxes: [primary-box,secondary-box,tertiary-box,quaternary-box];
+    private property <[string]> text-values: [title.text,second.text,third.text,fourth.text];
+    if root.text-position == PersonaPosition.before: RPersonaTextNodes {
+        boxes: root.text-boxes; values: root.text-values;
+    }
+    coin := Rectangle {
+        visible: root.media;
+        width: root.diameter; height: self.width;
+        x: root.below ? (root.width - self.width)/2 : root.end ? root.width - self.width : 0px;
+        y: root.below ? 0px : root.center ? (root.preferred-height - self.height)/2 :
+            root.presence-only && !root.large-title ? max(0px,(root.title-h - self.height)/2) : 0px;
+        if root.media && !root.custom-media && root.presence-only: RPresenceBadge {
+            theme-index: root.theme-index;
+            size: root.xs ? tiny : root.sm ? extra-small : root.md ? small : root.large-title ? large : medium;
+            label: root.presence-label; status: root.status; out-of-office: root.out-of-office;
+        }
+        if root.media && !root.custom-media && !root.presence-only: RAvatar { lang: root.lang; font-context: root.font-context;
+            theme-index: root.theme-index;
+            reduced-motion: root.reduced-motion; active: root.avatar-active; effect: root.avatar-active-appearance;
+            aria-hidden: root.avatar-aria-hidden;
+            aria-label: root.avatar-aria-label == "" ? self.default-label : root.avatar-aria-label;
+            badge-label: root.presence-label;
+            size: root.avatar-size; rtl: root.rtl; photo: root.photo; name: root.name;
+            square: root.square; initials: root.initials; tone: root.resolved-tone;
+            presence: root.presence; status: root.status; out-of-office: root.out-of-office; surface: root.surface;
+        }
+    }
+    if root.text-position != PersonaPosition.before: RPersonaTextNodes {
+        boxes: root.text-boxes; values: root.text-values;
+    }
+    labels := Rectangle {
+        x: root.below || root.end ? 0px : root.diameter + root.gap;
+        y: root.below ? root.diameter + root.gap : root.center ? (root.preferred-height - root.lines)/2 : 0px;
+        width: max(title.word-width,second.word-width,third.word-width,fourth.word-width,root.width - (root.below ? 0px : root.diameter + root.gap)); height: root.lines;
+        title := RPersonaLine {
+            theme-index: root.theme-index;
+            lang: root.lang; rtl: root.rtl;
+            font-family: root.line-face(self.text);
+            font-runs: root.primary-height >= 0px ? [] : root.primary-runs;
+            font-flow: root.primary-height >= 0px ? [] : root.primary-flow;
+            single: root.single-line; keep-words: root.keep-words;
+            text: root.primary-height >= 0px ? "" : root.primary-text; width: parent.width; leading: root.title-leading; color: root.primary-color;
+            horizontal-alignment: self.height > self.leading ? (root.rtl ? TextHorizontalAlignment.right : TextHorizontalAlignment.left) : root.below ? TextHorizontalAlignment.center : root.end ? right : left;
+            font-size: root.caption ? S.font-size-base200(root.theme-index) : root.large-title ? S.font-size-base400(root.theme-index) : S.font-size-base300(root.theme-index);
+            font-weight: root.large-title ? S.font-weight-semibold(root.theme-index) : S.font-weight-regular(root.theme-index);
+            y: 0px;
+        }
+        second := RPersonaLine {
+            theme-index: root.theme-index;
+            lang: root.lang; rtl: root.rtl;
+            font-family: root.line-face(self.text);
+            font-runs: root.secondary-height >= 0px ? [] : root.secondary-runs;
+            font-flow: root.secondary-height >= 0px ? [] : root.secondary-flow;
+            single: root.single-line; keep-words: root.keep-words;
+            text: root.secondary-height >= 0px ? "" : root.secondary-text; width: parent.width; leading: root.line-h;
+            horizontal-alignment: self.height > self.leading ? (root.rtl ? TextHorizontalAlignment.right : TextHorizontalAlignment.left) : root.below ? TextHorizontalAlignment.center : root.end ? right : left;
+            font-size: root.body ? S.font-size-base300(root.theme-index) : S.font-size-base200(root.theme-index);
+            color: root.optional-color;
+            y: root.title-h - 2px;
+        }
+        third := RPersonaLine {
+            theme-index: root.theme-index;
+            lang: root.lang; rtl: root.rtl;
+            font-family: root.line-face(self.text);
+            font-runs: root.tertiary-height >= 0px ? [] : root.tertiary-runs;
+            font-flow: root.tertiary-height >= 0px ? [] : root.tertiary-flow;
+            single: root.single-line; keep-words: root.keep-words;
+            text: root.tertiary-height >= 0px ? "" : root.tertiary-text; width: parent.width; leading: root.line-h;
+            horizontal-alignment: self.height > self.leading ? (root.rtl ? TextHorizontalAlignment.right : TextHorizontalAlignment.left) : root.below ? TextHorizontalAlignment.center : root.end ? right : left;
+            font-size: root.body ? S.font-size-base300(root.theme-index) : S.font-size-base200(root.theme-index);
+            color: root.optional-color;
+            y: root.title-h + root.second-h;
+        }
+        fourth := RPersonaLine {
+            theme-index: root.theme-index;
+            lang: root.lang; rtl: root.rtl;
+            font-family: root.line-face(self.text);
+            font-runs: root.quaternary-height >= 0px ? [] : root.quaternary-runs;
+            font-flow: root.quaternary-height >= 0px ? [] : root.quaternary-flow;
+            single: root.single-line; keep-words: root.keep-words;
+            text: root.quaternary-height >= 0px ? "" : root.quaternary-text; width: parent.width; leading: root.line-h;
+            horizontal-alignment: self.height > self.leading ? (root.rtl ? TextHorizontalAlignment.right : TextHorizontalAlignment.left) : root.below ? TextHorizontalAlignment.center : root.end ? right : left;
+            font-size: root.body ? S.font-size-base300(root.theme-index) : S.font-size-base200(root.theme-index);
+            color: root.optional-color;
+            y: root.title-h + root.second-h + root.third-h;
+        }
+    }
+    Rectangle {
+        // Without text slots, children still occupy the avatar box.
+        visible: root.slotted || root.media;
+        x: root.slotted ? 0px : coin.x; y: root.slotted ? 0px : coin.y;
+        width: root.slotted ? root.width : coin.width;
+        height: root.slotted ? root.height : coin.height;
+        @children
+    }
+}

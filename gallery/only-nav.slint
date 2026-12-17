@@ -1,0 +1,35 @@
+import { Fluent as F } from "../tokens/fluent.slint";
+import { RNav, NavKind } from "../base/nav.slint";
+export component Navigation inherits Window {
+    in property <bool> dark;
+    in property <bool> rtl;
+    in property <bool> small;
+    in property <bool> multiple: true;
+    width: 300px; height: 480px; background: F.color-neutral-background1;
+    init => { F.scheme = dark ? 1 : 0; }
+    changed dark => { F.scheme = dark ? 1 : 0; }
+    private property <string> events;
+    private property <bool> tools: nav.is-open("Tools");
+    private property <bool> view: nav.is-open("View");
+    title: "Nav/" + nav.focus-value + "/" + events + "/" +
+        ((nav.selected-category == "Tools" && !tools) || (nav.selected-category == "View" && !view) ? nav.selected-category : nav.selected-value)
+        + "/" + (tools ? "Tools" : "") + (view ? "View" : "");
+    nav := RNav {
+        navigation-label: "Workspace";
+        x: 20px; y: 20px; rtl: root.rtl; small: root.small; multiple: root.multiple;
+        selected-value: "Home";
+        entries: [
+            {kind:NavKind.header,link:{label:"Workspace"}},
+            {link:{value:"Home",label:"Home",icon:@image-url("../icons/fluent/Home20Regular.svg")}},
+            {link:{value:"Saved",label:"Saved",icon:@image-url("../icons/fluent/Save20Regular.svg")}},
+            {kind:NavKind.divider},
+            {kind:NavKind.category,link:{value:"Tools",label:"Tools",icon:@image-url("../icons/fluent/Edit20Regular.svg")},
+             children:[{value:"Brush",label:"Brush"},{value:"Pencil",label:"Pencil"}]},
+            {kind:NavKind.category,link:{value:"View",label:"View",icon:@image-url("../icons/fluent/Eye20Regular.svg")},
+             children:[{value:"Preview",label:"Preview"},{value:"Output",label:"Output"}]},
+            {link:{value:"Help",label:"Help"}}
+        ];
+        item-select(v,c) => { root.events += v; }
+        category-toggle(c,o) => { root.events += c; }
+    }
+}

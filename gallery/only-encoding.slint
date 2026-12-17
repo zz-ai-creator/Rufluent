@@ -1,0 +1,18 @@
+import { Scoped as S } from "../tokens/scoped.slint";
+import { RMenuItem, MenuChoice } from "../base/fluent-menu.slint";
+export component EncodingGallery inherits Window {
+    width: 420px; height: 192px;
+    title: "Rufluent · UTF-8";
+    background: S.color-neutral-background1(0);
+    in property <string> label: "夜航 ひかり 안녕 😀";
+    init => { S.ui-font = "Microsoft YaHei UI"; }
+    Text {
+        x: 24px; y: 14px; width: 372px; height: 40px;
+        text: root.label; font-family: S.face-base(0,"Segoe UI"); font-size: 22px;
+        color: S.color-neutral-foreground1(0); vertical-alignment: center;
+    }
+    for name[i] in ["保存项目","ひかり","안녕"]: RMenuItem {
+        x: 16px; y: 62px + i*36px; width: 388px; height: 32px;
+        item: {id:""+i, label:name, kind:MenuChoice.checkbox, checked:true};
+    }
+}

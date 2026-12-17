@@ -1,0 +1,22 @@
+
+. "$PSScriptRoot/../tools/utf8.ps1"
+$ErrorActionPreference='Stop'
+$repo=Split-Path $PSScriptRoot
+$viewer=if($env:SLINT_VIEWER){$env:SLINT_VIEWER}else{"$repo/.local/bin/slint-viewer.exe"}
+$old=$env:SLINT_SCALE_FACTOR
+try {
+    Push-Location $repo
+    $env:SLINT_SCALE_FACTOR='1'
+    node reference/spinner.cjs
+    if($LASTEXITCODE){throw 'Spinner reference failed'}
+    node reference/spinner.cjs --grayscale
+    if($LASTEXITCODE){throw 'Spinner grayscale comparison failed'}
+    $dir="$repo/.local/spinner"
+    foreach($case in (Read-VmUtf8 "$dir/tests.json" -Raw|ConvertFrom-Json)){
+        $case|Select-Object dark,rtl,reduced,phase|ConvertTo-Json|Write-VmUtf8 "$dir/state.json"
+        & $viewer --edition 1.19 --style fluent --backend winit-skia-software --load-data "$dir/state.json" --screenshot "$dir/native-$($case.id).png" gallery/only-spinner.slint
+        if($LASTEXITCODE){throw 'Spinner render failed'}
+    }
+    python reference/spinner.py
+    if($LASTEXITCODE){throw 'Spinner comparison failed'}
+}finally{$env:SLINT_SCALE_FACTOR=$old;Pop-Location}

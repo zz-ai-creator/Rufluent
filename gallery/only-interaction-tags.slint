@@ -1,0 +1,35 @@
+import { RInteractionTag, TagSize, TagAppearance } from "../base/interaction-tag.slint";
+import { Scoped as S } from "../tokens/scoped.slint";
+import { Fluent as F } from "../tokens/fluent.slint";
+export component InteractionTags inherits Window {
+    width: 1120px; height: 432px; background: S.color-neutral-background1(root.scheme);
+    in property <int> scheme: -1;
+    in property <bool> dark;
+    in property <bool> rtl;
+    in property <bool> circular;
+    private property <image> empty;
+    private property <int> actions;
+    private property <int> removals;
+    private property <bool> state;
+    title: "Actions/" + actions + "/" + removals + "/" + (state ? "on" : "off");
+    init => { F.scheme = dark ? 1 : 0; }
+    changed dark => { F.scheme = dark ? 1 : 0; }
+    for row in 9: Rectangle {
+        x: 0px; y: 8px + row*48px; width: 1120px; height: 32px;
+        for col in 8: RInteractionTag { theme-index: root.scheme;
+            x: 8px + col*140px; y: 0px; width: self.preferred-width;
+            appearance: [TagAppearance.filled,TagAppearance.outline,TagAppearance.brand][mod(row,3)];
+            size: [TagSize.medium,TagSize.small,TagSize.extra-small][floor(row/3)];
+            text: "Design"; rtl: root.rtl; circular: root.circular;
+            dismissible: col != 1; selectable: true; selected: col == 5; disabled: col == 6;
+            icon: col == 2 || col == 3 ? @image-url("../icons/fluent/Star20Regular.svg") : root.empty;
+            initials: col == 4 ? (row >= 6 ? "D" : "DS") : "";
+            secondary: (col == 7 || col == 3) && row < 3 ? "Team" : "";
+            private property <bool> gone;
+            visible: !self.gone;
+            activated(v) => { root.actions += 1; }
+            selection-changed(v,on) => { root.state = on; }
+            dismiss(v) => { root.removals += 1; self.gone = true; }
+        }
+    }
+}

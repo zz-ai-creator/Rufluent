@@ -1,0 +1,36 @@
+import { RMessageBarGroup, MessageAnimation } from "../base/message-group.slint";
+import { MessageIntent } from "../base/message-bar.slint";
+import { RFluentButton } from "../base/fluent-buttons.slint";
+import { Fluent as F } from "../tokens/fluent.slint";
+export component MessageGroupGallery inherits Window {
+    width: 480px; height: 232px;
+    in property <bool> dark;
+    in property <bool> both: true;
+    in property <bool> reduced;
+    private property <string> log;
+    title: "Group/" + log;
+    init => { F.scheme = dark ? 1 : 0; }
+    changed dark => { F.scheme = dark ? 1 : 0; }
+    background: F.color-neutral-background1;
+    group := RMessageBarGroup {
+        x: 20px; y: 48px; width: 440px;
+        animate-mode: root.both ? MessageAnimation.both : MessageAnimation.exit-only;
+        reduced-motion: root.reduced;
+        items: [
+            {id:"a",intent:MessageIntent.success,heading:"Saved",message:"Project settings",dismissible:true},
+            {id:"b",intent:MessageIntent.warning,heading:"Review",message:"Project settings",dismissible:true},
+            {id:"c",intent:MessageIntent.error,heading:"Failed",message:"Project settings",dismissible:true}
+        ];
+        dismiss(id) => {
+            if id == "a" { group.hide(0); }
+            if id == "b" { group.hide(1); }
+            if id == "c" { group.hide(2); }
+            root.log += id;
+        }
+        exited(id) => { root.log += "-" + id; }
+    }
+    RFluentButton {
+        x: 20px; y: 180px; width: 96px; height: 32px; label: "Restore";
+        activate => { group.show(0); group.show(1); group.show(2); root.log += "+"; }
+    }
+}

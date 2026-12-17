@@ -1,0 +1,22 @@
+import { Fluent as F } from "../tokens/fluent.slint";
+import { RMenuActionList } from "../base/fluent-menu.slint";
+export component SplitExample inherits Window {
+    width: 300px; height: 220px; background: F.color-neutral-background1;
+    in property <bool> dark;
+    in property <bool> rtl;
+    in property <bool> disabled;
+    changed dark => { F.scheme = dark ? 1 : 0; }
+    private property <string> events;
+    function log(id:string) { events += (events == "" ? "" : "-") + id; }
+    title: "Split/" + list.active + "/" + events;
+    list := RMenuActionList {
+        x: 24px; y: 20px; width: 252px; height: self.preferred-height;
+        rtl: root.rtl; aria-label: "Actions";
+        items: [{id:"guide",label:"Guide",href:"#guide",hint:"F1"},
+            {id:"save",label:"Save"},{id:"copy",label:"Copy",disabled:root.disabled,split-end:true},
+            {id:"build",label:"Build"},{id:"run",label:"Run",split-end:true},
+            {id:"locked",label:"Locked",href:"#locked",disabled:true},{id:"close",label:"Close"}];
+        navigate(url) => { root.log(url == "#guide" ? "guide" : "locked"); }
+        invoked(id) => { if id != "guide" && id != "locked" { root.log(id); } }
+    }
+}

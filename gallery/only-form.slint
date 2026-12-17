@@ -1,0 +1,30 @@
+import { RField, RInput, FieldSize, ValidationState, InputAppearance } from "../base/field.slint";
+import { Fluent as F } from "../tokens/fluent.slint";
+export component FormGallery inherits Window {
+    width: 990px; height: 600px; background: F.color-neutral-background1;
+    in property <bool> dark;
+    in property <bool> horizontal;
+    in property <InputAppearance> appearance;
+    private property <string> last;
+    title: "Form/" + last;
+    default-font-family: "Segoe UI";
+    init => { F.scheme = dark ? 1 : 0; }
+    changed dark => { F.scheme = dark ? 1 : 0; }
+    for sz[i] in [FieldSize.small,FieldSize.medium,FieldSize.large]: Rectangle {
+        x: 20px+i*324px; y: 12px; width: 300px; height: 580px;
+        for state[j] in [ValidationState.none,ValidationState.error,ValidationState.warning,ValidationState.success,ValidationState.none]: field := RField {
+            x: 0px; y: j*116px; width: 300px; height: self.preferred-height;
+            size: sz; validation: state; label: "Name"; required: j==1; hint: "Shown in your profile"; horizontal: root.horizontal;
+            control-min-width: input.natural-width;
+            message-slot:true; message: ["","Required","Check spelling","Available",""][j];
+            label-clicked => { if input.enabled { input.focus(); } }
+            input := RInput {
+                size: sz; enabled: j!=4; appearance: root.appearance;
+                invalid: field.invalid; label: field.label; description: field.description; placeholder: "Enter name";
+                value: ["","","Taylor","Alex","Robin"][j];
+                edited(s) => { root.last = i + "/" + j + "/" + s; }
+                accepted(s) => { root.last = "accepted/" + s; }
+            }
+        }
+    }
+}

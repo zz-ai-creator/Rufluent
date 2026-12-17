@@ -1,0 +1,676 @@
+import { RValidationMessages } from "validation.slint";
+import { RTextEditing } from "inputs.slint";
+import { FluentFonts } from "typography.slint";
+import { QueryText } from "query-text.slint";
+import { Scoped as S } from "../tokens/scoped.slint";
+import { RTag, TagSize, TagEntry } from "tag-core.slint";
+import { RShadow } from "shadow.slint";
+export { TagEntry }
+export enum PickerSize { medium, large, extra-large }
+export struct PickerOption { value:string, text:string, secondary:string, media:image, group:string, disabled:bool, selected:bool }
+
+export component RTagPickerOption inherits Rectangle {
+    in property <int> theme-index: -1;
+    in property <PickerOption> item;
+    in property <bool> rtl;
+    in property <bool> active;
+    in property <int> index;
+    callback choose();
+    accessible-role: list-item; accessible-item-index: index;
+    accessible-label: item.text + (dual ? " " + item.secondary : "");
+    accessible-item-selected: item.selected; accessible-item-selectable: !item.disabled;
+    accessible-enabled: !item.disabled;
+    accessible-action-default => { if !item.disabled { choose(); } }
+    private property <bool> dual: item.secondary != "";
+    private property <length> media: item.media.width > 0 ? 24px : 0px;
+    private property <color> ink: touch.pressed ? S.color-neutral-foreground1-pressed(root.theme-index) :
+        touch.has-hover ? S.color-neutral-foreground1-hover(root.theme-index) : S.color-neutral-foreground1(root.theme-index);
+    private property <length> pad-y: S.spacing-vertical-s-nudge(root.theme-index);
+    private property <length> pad-x: S.spacing-horizontal-s(root.theme-index);
+    private property <length> line: S.line-height-base300(root.theme-index);
+    height: 2*pad-y + line + (dual ? S.line-height-base200(root.theme-index) : 0px);
+    border-radius: S.border-radius-medium(root.theme-index);
+    background: touch.pressed ? S.color-neutral-background1-pressed(root.theme-index) : touch.has-hover ? S.color-neutral-background1-hover(root.theme-index) : transparent;
+    if media > 0px: Image {
+        width: 20px; height: 20px; x: root.rtl ? parent.width - root.pad-x - self.width : root.pad-x;
+        // The icon occupies a line box spanning both grid rows.
+        y: root.dual ? round((parent.height - root.line - 4px)/2/1phx)*1phx : (parent.height - self.height)/2;
+        source: root.item.media; colorize: root.ink;
+    }
+    title := Text {
+        x: root.pad-x + (root.rtl ? 0px : root.media); width: parent.width - 2*root.pad-x - root.media;
+        y: root.pad-y - (self.font-family == "Arial" ? 0px : 1px); height: root.line; text: root.item.text; color: root.ink;
+        font-family: S.face-base(root.theme-index,"Segoe UI"); font-size: S.font-size-base300(root.theme-index); vertical-alignment: center;
+        horizontal-alignment: root.rtl ? right : left; overflow: elide;
+    }
+    if dual: Text {
+        x: title.x; width: title.width; y: root.pad-y + root.line; height: S.line-height-base200(root.theme-index); text: root.item.secondary;
+        color: root.ink; font-family: S.face-base(root.theme-index,"Segoe UI"); font-size: S.font-size-base200(root.theme-index); vertical-alignment: center;
+        horizontal-alignment: root.rtl ? right : left; overflow: elide;
+    }
+    if active: Rectangle {
+        x: -2px; y: -2px; width: parent.width + 4px; height: parent.height + 4px;
+        border-radius: S.border-radius-medium(root.theme-index); border-width: S.stroke-width-thick(root.theme-index); border-color: S.color-stroke-focus2(root.theme-index);
+    }
+    touch := TouchArea { mouse-cursor: pointer; clicked => { if !root.item.disabled { root.choose(); } } }
+}
+
+export component RTagPickerOptionGroup inherits VerticalLayout {
+    in property <int> theme-index: -1;
+    in property <string> label;
+    in property <bool> rtl;
+    in property <bool> divider;
+    spacing: S.spacing-horizontal-x-x-s(root.theme-index);
+    if divider: Rectangle {
+        height: 2*S.spacing-horizontal-x-s(root.theme-index) + S.stroke-width-thin(root.theme-index);
+        Rectangle { x: -4px; y: 4px; width: parent.width + 8px; height: S.stroke-width-thin(root.theme-index); background: S.color-neutral-stroke2(root.theme-index); }
+    }
+    if label != "": Rectangle {
+        height: S.line-height-base200(root.theme-index) + 2*S.spacing-horizontal-s(root.theme-index);
+        Text {
+            x: S.spacing-horizontal-s-nudge(root.theme-index); width: parent.width - 2*self.x; text: root.label;
+            font-family: S.face-base(root.theme-index,"Segoe UI"); font-weight: S.font-weight-semibold(root.theme-index); font-size: S.font-size-base200(root.theme-index); color: S.color-neutral-foreground3(root.theme-index);
+            horizontal-alignment: root.rtl ? right : left; vertical-alignment: center;
+        }
+    }
+    @children
+}
+
+export component RTagPickerList inherits Rectangle {
+    in property <int> theme-index: -1;
+    in property <[PickerOption]> options;
+    in property <int> active: -1;
+    in property <bool> focus-visible: true;
+    in property <bool> rtl;
+    in property <length> max-panel-height: 400px;
+    callback choose(int);
+    accessible-role: list; accessible-item-count: options.length;
+    private property <length> inset: S.spacing-horizontal-x-s(root.theme-index);
+    height: min(max-panel-height,stack.preferred-height + 2*inset);
+    RShadow { theme-index: root.theme-index; level:16; }
+    Rectangle {
+        x: -1px; y: -1px; width: root.width + 2px; height: root.height + 2px;
+        border-radius: S.border-radius-medium(root.theme-index) + 1px;
+        border-width: 1px; border-color: S.color-transparent-stroke(root.theme-index);
+    }
+    accessible-delegate-focus: active;
+    out property <length> scroll-top: -view.content-y;
+    out property <length> scroll-height: view.content-height;
+    private property <bool> ready;
+    changed options => { ready = false; }
+    changed height => { ready = false; }
+    Timer { interval: 1ms; running: !root.ready; triggered => { root.ready = true; } }
+    view := Flickable {
+        content-height: stack.preferred-height + 2*root.inset; content-width: self.width;
+        stack := VerticalLayout {
+            x: root.inset; y: root.inset; width: root.width - 2*root.inset; height: self.preferred-height; spacing: S.spacing-horizontal-x-x-s(root.theme-index);
+            for opt[i] in root.options: RTagPickerOptionGroup {
+                theme-index: root.theme-index;
+                label: i == 0 || root.options[i - 1].group != opt.group ? opt.group : "";
+                divider: i > 0 && self.label != ""; rtl: root.rtl;
+                RTagPickerOption {
+                    theme-index: root.theme-index;
+                    item: opt; index: i; active: root.focus-visible && root.active == i; rtl: root.rtl;
+                    private property <bool> current: root.ready && self.active;
+                    changed current => {
+                        if self.current {
+                            let top = self.absolute-position.y - view.absolute-position.y;
+                            let edge = min(2px,max(0px,(view.height - self.height)/2));
+                            if top < edge { view.content-y = min(0px,view.content-y - top + edge); }
+                            else if top + self.height > view.height - edge {
+                                view.content-y = max(view.height - view.content-height,view.content-y - top - self.height + view.height - edge);
+                            }
+                        }
+                    }
+                    choose => { root.choose(i); }
+                }
+            }
+        }
+    }
+}
+
+export component RTagPickerGroup inherits Rectangle {
+    in property <int> theme-index: -1;
+    in property <[TagEntry]> selected;
+    in property <int> current: -1;
+    in property <bool> rtl;
+    in property <bool> disabled;
+    in property <PickerSize> size;
+    callback dismiss(int);
+    // Flexbox rounds each child origin. Compute horizontal positions in 1/64px
+    // units to retain the advance used by RTag across a wrapped row.
+    preferred-width: flow.preferred-width/64;
+    preferred-height: flow.preferred-height;
+    flow := FlexboxLayout {
+        x: 0px; y: 0px; width: root.width*64; height: self.preferred-height;
+        spacing-horizontal: (root.size == PickerSize.medium ? S.spacing-horizontal-x-s(root.theme-index) :
+            root.size == PickerSize.large ? S.spacing-horizontal-s-nudge(root.theme-index) : S.spacing-horizontal-s(root.theme-index))*64;
+        spacing-vertical: root.size == PickerSize.medium ? S.spacing-horizontal-x-s(root.theme-index) : S.spacing-horizontal-s-nudge(root.theme-index);
+        flex-direction: root.rtl ? row-reverse : row;
+        cross-axis-line-alignment: start;
+        for i in root.selected.length: Rectangle {
+            width: tag.preferred-width*64; height: tag.height;
+            tag := RTag {
+                theme-index: root.theme-index;
+                x: parent.x/64 - parent.x; y:0px;
+                private property <TagEntry> entry: root.selected[i];
+                text: entry.text; value: entry.value; icon: entry.icon; initials: entry.initials; photo: entry.photo;
+                size: root.size == PickerSize.medium ? TagSize.extra-small : root.size == PickerSize.large ? TagSize.small : TagSize.medium;
+                dismissible: true; grouped: true; rtl: root.rtl; disabled: root.disabled || entry.disabled;
+                width: self.preferred-width; show-focus: i == root.current;
+                dismiss(v) => { root.dismiss(i); }
+            }
+        }
+    }
+}
+
+export component RTagPickerInput inherits TextInput {
+    in property <string> lang: FluentFonts.language;
+    in property <string> name;
+    in property <int> min-length: -1;
+    in property <int> max-length: -1;
+    in property <string> pattern;
+    in property <bool> pattern-enabled: pattern != "";
+    in-out property <string> custom-validity;
+    callback validation-failed();
+    out property <string> form-value: self.text;
+    out property <bool> submits-value: self.enabled && name != "";
+    out property <bool> will-validate: self.enabled && !self.read-only;
+    out property <bool> value-missing: will-validate && required && form-value == "";
+    out property <bool> pattern-mismatch: pattern-enabled && form-value != "" &&
+        (pattern == "" || RTextEditing.pattern-mismatch(pattern,form-value));
+    out property <bool> custom-error: custom-validity != "";
+    private property <string> previous;
+    private property <string> user-text;
+    private property <int> replace-start: -1;
+    private property <int> units: min-length > 0 ? RTextEditing.utf16-length(form-value) : 0;
+    private property <int> measured: units > 0 ? units : form-value.character-count;
+    out property <bool> too-short: will-validate && form-value != "" && user-text == form-value && measured < min-length;
+    out property <bool> valid: !value-missing && !pattern-mismatch && !custom-error && !too-short;
+    callback draft(string);
+    public function reset-form() { user-text = ""; }
+    changed text => {
+        previous = self.text;
+        if self.text != user-text { user-text = ""; }
+    }
+    callback handle-key(KeyEvent) -> bool;
+    key-pressed(e) => {
+        if handle-key(e) { return accept; }
+        let caret = self.cursor-position-byte-offset;
+        if e.text == Key.Backspace && self.enabled && !self.read-only &&
+            !e.modifiers.control && !e.modifiers.alt && !e.modifiers.meta && !e.modifiers.shift &&
+            caret == self.anchor-position-byte-offset {
+            let span = RTextEditing.emoji-backspace(self.text,caret);
+            if span > 0 && span <= caret { self.set-selection-offsets(caret - span,caret); }
+        }
+        previous = self.text;
+        replace-start = min(self.cursor-position-byte-offset,self.anchor-position-byte-offset);
+        return reject;
+    }
+    // A host text replacement must bypass keyboard shortcut normalization.
+    public function replace-draft(raw:string) {
+        if !self.enabled || self.read-only { return; }
+        previous = self.text;
+        replace-start = 0;
+        self.text = RTextEditing.normalize-lines(raw,false);
+        self.set-selection-offsets(2147483647,2147483647);
+        self.edited();
+    }
+    edited => {
+        if max-length >= 0 {
+            let limited = RTextEditing.limit-edit(previous,self.text,self.cursor-position-byte-offset,max-length,replace-start);
+            replace-start = -1;
+            if limited.clipped {
+                self.text = limited.text;
+                self.set-selection-offsets(limited.caret,limited.caret);
+            } else if self.text.character-count > max-length && self.text.character-count > previous.character-count {
+                self.text = previous;
+            }
+        }
+        if self.text == previous { return; }
+        previous = self.text;
+        user-text = self.text;
+        draft(self.text);
+    }
+    out property <string> validation-message: !will-validate ? "" : custom-error ? custom-validity :
+        value-missing ? RValidationMessages.missing(lang) :
+        pattern-mismatch ? RValidationMessages.pattern(lang) :
+        too-short ? RValidationMessages.short-text(lang,min-length,measured) : "";
+    public function check-validity() -> bool {
+        if will-validate && !valid { validation-failed(); return false; }
+        return true;
+    }
+    in property <string> description;
+    in property <string> field-description;
+    out property <string> effective-description: field-description +
+        (field-description != "" && description != "" ? " " : "") + description;
+    in property <bool> invalid;
+    in property <bool> required;
+    in property <string> label;
+    accessible-label: root.label;
+    accessible-description: root.effective-description;
+    in property <int> theme-index: -1;
+    font-family: S.face-base(root.theme-index,"Segoe UI"); vertical-alignment: center;
+    font-size: S.font-size-base300(root.theme-index); color: S.color-neutral-foreground1(root.theme-index);
+    selection-background-color: S.color-brand-background(root.theme-index); selection-foreground-color: S.color-neutral-foreground-on-brand(root.theme-index);
+}
+export component RTagPickerButton inherits FocusScope {
+    in property <int> theme-index: -1;
+    accessible-role: button;
+    callback toggle();
+    TouchArea { enabled: root.enabled; mouse-cursor: pointer; clicked => { root.focus(); root.toggle(); } }
+}
+
+export component RTagPickerControl inherits Rectangle {
+    in property <int> theme-index: -1;
+    in property <bool> focused;
+    in property <bool> disabled;
+    in property <bool> rtl;
+    in property <PickerSize> size;
+    callback toggle();
+    private property <length> glyph: size == PickerSize.medium ? 16px : size == PickerSize.large ? 20px : 24px;
+    out property <length> edge: S.stroke-width-thin(root.theme-index);
+    out property <length> start-pad: edge + S.spacing-horizontal-m(root.theme-index);
+    out property <length> end-pad: start-pad + glyph + (size == PickerSize.extra-large ?
+        S.spacing-horizontal-s-nudge(root.theme-index) : S.spacing-horizontal-x-x-s(root.theme-index));
+    in property <bool> populated;
+    in property <length> content-height;
+    height: 2*edge + max(content-height,size == PickerSize.medium ? 32px : size == PickerSize.large ? 40px : populated ? 48px : 44px);
+    border-radius: S.border-radius-medium(root.theme-index);
+    Rectangle {
+        border-radius: S.border-radius-medium(root.theme-index); border-width: S.stroke-width-thin(root.theme-index);
+        border-color: root.disabled ? S.color-neutral-stroke-disabled(root.theme-index) : root.focused || touch.pressed ? S.color-neutral-stroke1-pressed(root.theme-index) :
+            touch.has-hover ? S.color-neutral-stroke1-hover(root.theme-index) : S.color-neutral-stroke1(root.theme-index);
+    }
+    background: disabled ? S.color-neutral-background-disabled(root.theme-index) : S.color-neutral-background1(root.theme-index);
+    clip: true;
+    Rectangle {
+        x:self.height; y:parent.height - self.height; width: parent.width - 2*self.height; height:S.stroke-width-thin(root.theme-index);
+        background: root.disabled ? S.color-neutral-stroke-disabled(root.theme-index) : touch.has-hover ? S.color-neutral-stroke-accessible-hover(root.theme-index) : S.color-neutral-stroke-accessible(root.theme-index);
+    }
+    Rectangle {
+        y: parent.height - self.height; height:S.stroke-width-thick(root.theme-index); width: root.focused ? parent.width : 0px;
+        background: touch.pressed ? S.color-compound-brand-stroke-pressed(root.theme-index) : S.color-compound-brand-stroke(root.theme-index);
+        animate width { duration: root.focused ? S.duration-normal(root.theme-index) : S.duration-ultra-fast(root.theme-index); }
+    }
+    Image {
+        y: root.edge + ((root.size == PickerSize.medium ? 32px : root.size == PickerSize.large ? 40px : 44px) - self.height)/2;
+        x: root.rtl ? root.start-pad : parent.width - self.width - root.start-pad; width: root.glyph; height: self.width;
+        colorize: root.disabled ? S.color-neutral-foreground-disabled(root.theme-index) : S.color-neutral-stroke-accessible(root.theme-index);
+        source: @image-url("../icons/fluent/ChevronDownRegular.svg");
+    }
+    touch := TouchArea { enabled: !root.disabled; clicked => { root.toggle(); } }
+    @children
+}
+
+export component RTagPicker inherits Rectangle {
+    in property <int> theme-index: -1;
+    in property <[PickerOption]> options;
+    in property <[TagEntry]> selected;
+    in property <PickerSize> size;
+    in property <bool> disabled;
+    in property <bool> button;
+    in property <bool> rtl;
+    in property <string> placeholder;
+    in property <string> label;
+    in property <string> description;
+    in property <string> field-description;
+    in property <bool> invalid;
+    in property <string> lang: FluentFonts.language;
+    in property <string> name;
+    in property <int> min-length: -1;
+    in property <int> max-length: -1;
+    in property <string> pattern;
+    in property <bool> pattern-enabled: pattern != "";
+    in-out property <string> custom-validity;
+    callback validation-failed();
+    in property <bool> read-only;
+    out property <string> form-value: input.form-value;
+    out property <bool> submits-value: input.submits-value;
+    out property <bool> will-validate: input.will-validate;
+    out property <bool> value-missing: input.value-missing;
+    out property <bool> pattern-mismatch: input.pattern-mismatch;
+    out property <bool> custom-error: input.custom-error;
+    out property <bool> valid: input.valid;
+    out property <bool> too-short: input.too-short;
+    public function reset-form() { input.reset-form(); }
+    public function replace-draft(raw:string) { input.replace-draft(raw); }
+    public function set-selection-offsets(start:int,end:int) { input.set-selection-offsets(start,end); }
+    out property <string> validation-message: input.validation-message;
+    public function check-validity() -> bool { return input.check-validity(); }
+    callback input-event(string);
+    in property <bool> required;
+    in property <length> max-panel-height: viewport-height > 0px ? viewport-height * 0.8 : 400px;
+    in-out property <string> query;
+    in property <bool> controlled-open;
+    in property <bool> default-open;
+    in-out property <bool> open: default-open && !disabled;
+    in property <bool> disable-auto-focus;
+    out property <int> active: open && !disable-auto-focus && options.length > 0 ? 0 : -1;
+    out property <int> tag-index: -1;
+    in property <bool> keyboard-mode;
+    private property <bool> keyboard: keyboard-mode;
+    out property <bool> focused: input.has-focus || trigger.has-focus;
+    callback option-select(string);
+    callback dismiss(string);
+    callback edited(string);
+    callback open-change(bool);
+    height: control.height;
+    function set-open(show:bool) {
+        if disabled || open == show { return; }
+        open-change(show);
+        if !show && !button { query = ""; }
+        if !controlled-open { open = show; }
+    }
+    changed open => {
+        if open {
+            tag-index = -1;
+            if !disable-auto-focus && active < 0 && options.length > 0 && query == "" { active = 0; }
+        }
+        else { active = -1; searching = false; trimming = false; }
+    }
+    changed focused => { if !focused { set-open(false); tag-index = -1; } }
+    changed disabled => { if disabled { if !controlled-open { open = false; } tag-index = -1; } }
+    private property <bool> searching;
+    private property <int> scan;
+    private property <string> typed;
+    private property <string> last-key;
+    private property <string> needle;
+    private property <int> remaining;
+    private property <bool> repeat-search;
+    private property <bool> expire;
+    expiry := Timer {
+        interval: 500ms; running: root.expire;
+        triggered => { root.typed = ""; root.expire = false; }
+    }
+    function match-next() {
+        if !searching { return; }
+        if remaining <= 0 || options.length == 0 {
+            if repeat-search && options.length > 0 {
+                needle = last-key; remaining = options.length;
+                scan = mod(active + 1,options.length); repeat-search = false;
+            } else { active = -1; searching = false; return; }
+        }
+        scan = mod(scan,options.length);
+        if options[scan].text.to-lowercase().starts-with(needle) {
+            active = scan; searching = false;
+        } else { scan += 1; remaining -= 1; }
+    }
+    function type-key(key:string) {
+        last-key = key.to-lowercase();
+        typed += last-key; expire = true; expiry.restart();
+        if !open { set-open(true); if open && !disable-auto-focus { active = options.length > 0 ? 0 : -1; } return; }
+        trimming = false; needle = typed; remaining = options.length;
+        repeat-search = typed.character-count > 1 && typed.replace-all(last-key,"") == "";
+        scan = typed.character-count == 1 ? active + 1 : max(0,active);
+        searching = true; batch();
+    }
+    function batch() {
+        if trimming {
+            needle = QueryText.trim-batch(needle);
+            trimming = QueryText.edge-space(needle) != "";
+            if trimming { return; }
+            if needle == "" { searching = false; return; }
+        }
+        match-next(); match-next(); match-next(); match-next(); match-next(); match-next(); match-next(); match-next(); }
+    private property <bool> trimming;
+    function match-query() {
+        active = -1; scan = 0; needle = query.to-lowercase(); repeat-search = false;
+        remaining = options.length; searching = open && needle != ""; trimming = searching;
+        batch();
+    }
+    Timer { interval: 1ms; running: root.searching; triggered => { root.batch(); } }
+    changed options => {
+        if query != "" && open { match-query(); }
+        else if active >= options.length { active = -1; }
+    }
+    private property <int> selected-count: selected.length;
+    changed selected-count => { tag-index = min(tag-index,selected-count - 1); }
+    public function enter() { if button { trigger.focus(); } else { input.focus(); } }
+    public function activate-label() {
+        if disabled || button { return; }
+        keyboard = false;
+        enter();
+        if !open { set-open(true); }
+    }
+    function toggle() { keyboard = false; enter(); set-open(!open); }
+    function choose(i:int) {
+        if !disabled && i >= 0 && i < options.length {
+            let value = options[i].value;
+            if !button { query = ""; set-open(false); } enter(); if !options[i].disabled { option-select(value); }
+        }
+    }
+    function remove(i:int) {
+        if !disabled && i >= 0 && i < selected.length && !selected[i].disabled {
+            let value = selected[i].value;
+            enter(); dismiss(value);
+        }
+    }
+    private property <length> caret-x;
+    private property <bool> extending;
+    // Slint reports the caret in pixels but accepts UTF-8 offsets for selection.
+    // Probe the same run only on navigation, without allocating per-character items.
+    probe := TextInput {
+        visible: false; enabled: false; read-only: true; accessible-role: none;
+        width: input.width; height: input.height;
+        font-size: input.font-size; font-family: input.font-family;
+        horizontal-alignment: input.horizontal-alignment; text: root.query;
+        private property <length> caret;
+        private property <int> lo;
+        private property <int> hi;
+        private property <bool> forward;
+        cursor-position-changed(pos) => { self.caret = pos.x; }
+        function bisect() {
+            if self.hi - self.lo <= 1 { return; }
+            let mid = floor((self.lo + self.hi)/2);
+            self.set-selection-offsets(0,mid);
+            if self.forward ? self.caret <= root.caret-x : self.caret < root.caret-x {
+                self.lo = mid;
+            } else { self.hi = mid; }
+        }
+        function four() { self.bisect(); self.bisect(); self.bisect(); self.bisect(); }
+        function navigate(e:KeyEvent) -> bool {
+            let left = e.text == Key.LeftArrow;
+            self.set-selection-offsets(0,0);
+            let start = self.caret;
+            if !root.extending && root.selected.length > 0 && abs(root.caret-x - start) < 0.1px &&
+                (left || e.text == Key.Backspace) {
+                root.set-open(false);
+                root.tag-index = root.selected.length - 1;
+                return true;
+            }
+            if !root.rtl || root.extending || e.text == Key.Backspace { return false; }
+            self.lo = 0; self.hi = root.query.character-count * 4;
+            self.set-selection-offsets(0,self.hi);
+            if self.caret <= start || self.hi > 65535 { return false; }
+            self.forward = left;
+            self.four(); self.four(); self.four(); self.four();
+            let dest = left ? self.hi : self.lo;
+            input.set-selection-offsets(dest,dest);
+            return true;
+        }
+    }
+    private property <bool> typing;
+    private property <int> armed-tag: -1;
+    private property <string> armed-value;
+    changed tag-index => { if tag-index != armed-tag { armed-tag = -1; } }
+    function press(e:KeyEvent) -> bool {
+        keyboard = true; searching = false; trimming = false; expire = false;
+        if !button && e.text == Key.Space {
+            if tag-index >= 0 && tag-index < selected.length {
+                armed-tag = tag-index;
+                armed-value = selected[tag-index].value;
+                return true;
+            }
+            if !open || typing { return false; }
+            if active >= 0 { choose(active); } else { set-open(false); }
+            return true;
+        }
+        if e.text == Key.DownArrow || e.text == Key.UpArrow || e.text == Key.Home ||
+            e.text == Key.End || e.text == Key.PageDown || e.text == Key.PageUp ||
+            e.text == Key.Return || e.text == Key.Escape { typing = false; }
+        if e.text == Key.Escape { set-open(false); return true; }
+        if e.text == Key.Tab { set-open(false); return false; }
+        if e.text == Key.DownArrow || e.text == Key.UpArrow {
+            if !open { set-open(true); return true; }
+            if options.length > 0 {
+                active = e.text == Key.DownArrow ? min(active+1,options.length - 1) : max(0,active - 1);
+            }
+            return true;
+        }
+        if open && (e.text == Key.PageDown || e.text == Key.PageUp) {
+            if options.length > 0 { active = clamp(max(0,active) + (e.text == Key.PageDown ? 10 : -10),0,options.length - 1); }
+            return true;
+        }
+        if open && (e.text == Key.Home || e.text == Key.End) {
+            active = e.text == Key.End || options.length == 0 ? options.length - 1 : 0; return true;
+        }
+        if e.text == Key.Return || (button && e.text == Key.Space) {
+            if tag-index >= 0 { remove(tag-index); }
+            else if open && active >= 0 { choose(active); }
+            else if !button || !open {
+                // Input and combobox key handlers both request opening on Enter
+                // before React commits the batched change. Button has one handler.
+                if !button && !open && !disabled {
+                    open-change(true);
+                    open-change(true);
+                    if !controlled-open { open = true; }
+                } else { set-open(!open); }
+                if open && !disable-auto-focus && options.length > 0 { active = 0; }
+                else if !open && !button { query = ""; }
+            }
+            return true;
+        }
+        if tag-index >= 0 && (e.text == Key.Delete || e.text == Key.Backspace) {
+            remove(tag-index); return true;
+        }
+        if tag-index >= 0 && e.text == (rtl ? Key.LeftArrow : Key.RightArrow) {
+            tag-index = tag-index + 1 >= selected.length ? (rtl ? tag-index : -1) : tag-index + 1; return true;
+        }
+        if !button && query == "" && selected.length > 0 && (e.text == Key.Backspace || e.text == Key.LeftArrow || (tag-index >= 0 && rtl && e.text == Key.RightArrow)) {
+            set-open(false); tag-index = tag-index < 0 ? selected.length - 1 : max(e.text == Key.RightArrow ? -1 : 0,tag-index - 1); return true;
+        }
+        if !button && query != "" && tag-index < 0 &&
+            (e.text == Key.LeftArrow || e.text == Key.RightArrow || e.text == Key.Backspace) {
+            let modified = e.modifiers.shift || e.modifiers.control || e.modifiers.alt || e.modifiers.meta;
+            let handled = !modified && probe.navigate(e);
+            extending = e.modifiers.shift;
+            return handled;
+        }
+        // The shared TextInput still owns native focus while a tag has logical focus.
+        if tag-index >= 0 && e.text != Key.Tab && e.text != Key.Backtab { return true; }
+        // Slint also represents navigation and modifier keys as single characters.
+        let special = Key.Backspace + Key.Tab + Key.Return + Key.Escape + Key.Backtab + Key.Delete +
+            Key.Shift + Key.Control + Key.Alt + Key.AltGr + Key.CapsLock + Key.ShiftR +
+            Key.ControlR + Key.Meta + Key.MetaR + Key.Space + Key.UpArrow + Key.DownArrow +
+            Key.LeftArrow + Key.RightArrow + Key.F1 + Key.F2 + Key.F3 + Key.F4 +
+            Key.F5 + Key.F6 + Key.F7 + Key.F8 + Key.F9 + Key.F10 +
+            Key.F11 + Key.F12 + Key.F13 + Key.F14 + Key.F15 + Key.F16 +
+            Key.F17 + Key.F18 + Key.F19 + Key.F20 + Key.F21 + Key.F22 +
+            Key.F23 + Key.F24 + Key.Insert + Key.Home + Key.End + Key.PageUp +
+            Key.PageDown + Key.ScrollLock + Key.Pause + Key.SysReq + Key.Stop + Key.Menu +
+            Key.Back;
+        if !e.modifiers.control && !e.modifiers.alt && !e.modifiers.meta &&
+            e.text.character-count == 1 && special.replace-all(e.text,"") == special {
+            if button { type-key(e.text); return true; }
+            typing = true;
+            if !open { set-open(true); }
+        }
+        return false;
+    }
+    if open: TouchArea {
+        x: 0px - root.absolute-position.x; y: 0px - root.absolute-position.y;
+        width: root.viewport-width; height: root.viewport-height;
+        clicked => { root.set-open(false); input.clear-focus(); trigger.clear-focus(); }
+    }
+    in property <length> viewport-width;
+    in property <length> viewport-height;
+    control := RTagPickerControl {
+        theme-index: root.theme-index;
+        width: parent.width; y:0px; size: root.size; populated: root.selected.length > 0; disabled: root.disabled; rtl: root.rtl; focused: root.focused;
+        private property <length> available: max(0px,self.width - self.end-pad - self.start-pad);
+        private property <length> tag-padding: root.size == PickerSize.medium ? S.spacing-vertical-s-nudge(root.theme-index) : S.spacing-vertical-s(root.theme-index);
+        private property <length> group-height: self.populated ? group.height + 2*self.tag-padding : 0px;
+        private property <length> input-padding: root.size == PickerSize.medium ? S.spacing-vertical-s-nudge(root.theme-index) :
+            root.size == PickerSize.large ? S.spacing-vertical-m-nudge(root.theme-index) : S.spacing-vertical-m(root.theme-index);
+        private property <length> line-height: S.line-height-base300(root.theme-index) + 2*self.input-padding;
+        private property <bool> wrap-input: self.populated && !root.button &&
+            (self.group-height > self.line-height + 4px || group.preferred-width + 26px > self.available);
+        content-height: self.wrap-input ? self.group-height + self.line-height : max(self.group-height,self.line-height);
+        toggle => { root.toggle(); }
+        group := RTagPickerGroup {
+            theme-index: root.theme-index;
+            selected: root.selected; current: root.keyboard ? root.tag-index : -1; size: root.size; rtl: root.rtl; disabled: root.disabled;
+            x: root.rtl ? parent.width - self.width - parent.start-pad : parent.start-pad; y: parent.edge + parent.tag-padding;
+            width: parent.available; height: self.preferred-height;
+            dismiss(i) => { root.keyboard = false; root.tag-index = i; root.remove(i); }
+        }
+        field := Rectangle {
+            private property <length> start: control.start-pad + (root.selected.length > 0 && !control.wrap-input ? group.preferred-width + 2px : 0px);
+            x: root.rtl ? parent.end-pad : self.start; width: max(0px,parent.width - self.start - parent.end-pad);
+            y: parent.wrap-input ? parent.group-height + parent.edge : (parent.height - self.height)/2;
+            height: parent.line-height; clip:true;
+            if root.query == "" && (!root.button || root.selected.length == 0): Text {
+                width: parent.width; height: parent.height; y: input.font-family == "Arial" ? 0px : -1px;
+                text: root.placeholder; font-family: S.face-base(root.theme-index,"Segoe UI"); font-size: input.font-size;
+                color: root.disabled ? S.color-neutral-foreground-disabled(root.theme-index) : S.color-neutral-foreground4(root.theme-index);
+                vertical-alignment: center; horizontal-alignment: root.rtl ? right : left; overflow: elide;
+            }
+            input := RTagPickerInput {
+                theme-index: root.theme-index;
+                enabled: !root.disabled && !root.button; visible: !root.button;
+                width: parent.width; height: parent.height; y: input.font-family == "Arial" ? 0px : -1px; text <=> root.query;
+                label: root.label; description: root.description; field-description: root.field-description;
+                invalid: root.invalid; required: root.required;
+                name: root.name; lang: root.lang; read-only: root.read-only;
+                min-length: root.min-length; max-length: root.max-length;
+                pattern: root.pattern; pattern-enabled: root.pattern-enabled && !root.button;
+                custom-validity <=> root.custom-validity;
+                validation-failed => { root.validation-failed(); }
+                accessible-placeholder-text: root.placeholder;
+                horizontal-alignment: root.rtl ? right : left;
+                handle-key(e) => { return root.press(e); }
+                key-released(e) => {
+                    if e.text == Key.Space && root.armed-tag >= 0 {
+                        let i = root.armed-tag;
+                        root.armed-tag = -1;
+                        if i == root.tag-index && i < root.selected.length && root.selected[i].value == root.armed-value {
+                            root.remove(i);
+                        }
+                        return accept;
+                    }
+                    return reject;
+                }
+                cursor-position-changed(p) => { root.caret-x = p.x; }
+                draft(s) => { root.extending = false; root.input-event(s); root.edited(s); root.match-query(); }
+            }
+            trigger := RTagPickerButton {
+                theme-index: root.theme-index;
+                enabled: !root.disabled && root.button; visible: root.button; accessible-label: root.label;
+                toggle => { root.toggle(); }
+                key-pressed(e) => { root.press(e) ? accept : reject }
+            }
+            if !root.button && !root.open && root.query == "": TouchArea {
+                enabled: !root.disabled; mouse-cursor: text; clicked => { root.keyboard = false; root.enter(); root.set-open(true); }
+            }
+        }
+    }
+    out property <length> panel-x: panel.absolute-position.x;
+    out property <length> panel-y: panel.absolute-position.y;
+    out property <length> panel-height: panel.height;
+    out property <length> scroll-top: panel.scroll-top;
+    out property <length> scroll-height: panel.scroll-height;
+    private property <length> above: self.absolute-position.y - 2px;
+    private property <length> below: viewport-height - self.absolute-position.y - self.height - 2px;
+    panel := RTagPickerList {
+        theme-index: root.theme-index;
+        visible: root.open;
+        x: root.viewport-width <= 0px ? 0px :
+            clamp(root.absolute-position.x,0px,max(0px,root.viewport-width - self.width)) - root.absolute-position.x;
+        y: root.viewport-height > 0px && root.below < self.height && root.above > root.below ?
+            -self.height - 2px : root.height + 2px;
+        width: root.width; rtl: root.rtl; options: root.open ? root.options : [];
+        active: root.active; focus-visible: root.keyboard; max-panel-height: root.max-panel-height;
+        choose(i) => { root.choose(i); }
+    }
+}

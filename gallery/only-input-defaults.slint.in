@@ -1,0 +1,39 @@
+import { RInput } from "../base/field.slint";
+import { RTextArea } from "../base/inputs.slint";
+import { RSelect } from "../base/select.slint";
+import { RSpinButton } from "../base/spin.slint";
+import { RFluentProvider, InputDefaultAppearance } from "../base/provider.slint";
+import { InputDefaultsGroup } from "input-defaults-group.slint";
+export component InputDefaultsDemo inherits Window {
+    width: 880px; height: 224px;
+    in property <int> scheme;
+    private property <bool> explicit-fill: mode == InputDefaultAppearance.outline;
+    in property <bool> rtl;
+    in property <InputDefaultAppearance> mode: filled-darker;
+    in property <InputDefaultAppearance> inner-mode: filled-lighter;
+    RFluentProvider {
+        theme-index: root.scheme; rtl: root.rtl; input-default-appearance: root.mode;
+        Rectangle {
+            x: 0px; width: 220px;
+            RInput { x: 10px; y: 12px; width: 200px; height: 32px; value: "Alpha"; }
+            RTextArea { x: 10px; y: 56px; width: 200px; height: 68px; value: "Notes"; }
+            RSelect { x: 10px; y: 136px; width: 200px; height: 32px; options: [{value:"a",label:"Local"}]; }
+            RSpinButton { x: 10px; y: 180px; width: 200px; height: 32px; value: 42; }
+        }
+        RFluentProvider {
+            x: 220px; width: 220px;
+            InputDefaultsGroup {}
+        }
+        RFluentProvider {
+            x: 440px; width: 220px; input-default-appearance: root.inner-mode;
+            InputDefaultsGroup {}
+        }
+        Rectangle {
+            x: 660px; width: 220px;
+            RInput { x: 10px; y: 12px; width: 200px; height: 32px; value: "Alpha"; appearance: root.explicit-fill ? filled-darker : outline; }
+            RTextArea { x: 10px; y: 56px; width: 200px; height: 68px; value: "Notes"; appearance: root.explicit-fill ? filled-darker : outline; }
+            RSelect { x: 10px; y: 136px; width: 200px; height: 32px; options: [{value:"a",label:"Local"}]; appearance: root.explicit-fill ? filled-darker : outline; }
+            RSpinButton { x: 10px; y: 180px; width: 200px; height: 32px; value: 42; appearance: root.explicit-fill ? filled-darker : outline; }
+        }
+    }
+}

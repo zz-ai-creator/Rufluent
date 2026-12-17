@@ -1,0 +1,41 @@
+import { RInput } from "../base/field.slint";
+import { RFluentButton } from "../base/fluent-buttons.slint";
+
+export component InputActionsDemo inherits Window {
+    width: 320px; height: 100px;
+    in property <bool> rtl;
+    in property <bool> leading;
+    in property <bool> leading-disabled;
+    out property <int> searches;
+    in property <bool> disabled;
+    in property <bool> read-only;
+    in property <bool> button-disabled;
+    out property <string> current: editor.value;
+    out property <string> target: previous.focused ? "previous" : editor.before-focused ? "search" : next.focused ? "next" : action.focused ? "button" : editor.focused ? "input" : "";
+    out property <bool> within: editor.focus-within;
+    out property <int> count;
+    previous := RFluentButton {
+        visible: root.leading; enabled: root.leading; x: 20px; y: 60px; height: 32px; width: 96px; label: "Previous";
+    }
+    editor := RInput {
+        x: 20px; y: 20px; width: 280px; height: 32px;
+        enabled: !root.disabled; read-only: root.read-only; rtl: root.rtl;
+        label: "Search"; placeholder: "Search";
+        before-icon: @image-url("../icons/fluent/Search20Regular.svg");
+        before-button-icon: root.leading ? @image-url("../icons/fluent/Search16Regular.svg") : @image-url("");
+        before-button-enabled: !root.leading-disabled; before-button-label: "Search";
+        before-activated => { root.searches += 1; }
+        after-content-width: action.width; content-focused: action.focused;
+        dismiss-content-focus => { action.clear-focus(); previous.clear-focus(); next.clear-focus(); }
+        action := RFluentButton {
+            x: editor.after-x; y: (parent.height - self.height)/2;
+            width: self.preferred-width; height: self.preferred-height;
+            size: small; appearance: subtle; enabled: !root.button-disabled;
+            aria-label: "Clear"; icon: @image-url("../icons/fluent/Dismiss16Regular.svg");
+            activate => { root.count += 1; editor.value = ""; }
+        }
+    }
+    next := RFluentButton {
+        x: 204px; y: 60px; height: 32px; width: 96px; label: "Next";
+    }
+}

@@ -1,0 +1,38 @@
+import { Scoped as S } from "../tokens/scoped.slint";
+import { RToaster, ToastPosition } from "../base/toaster.slint";
+import { ToastIntent } from "../base/toast.slint";
+import { Fluent as F } from "../tokens/fluent.slint";
+export component ToasterExamples inherits Window {
+    width: 1024px; height: 520px; background: S.color-neutral-background2(root.scheme);
+    in property <int> scheme: -1;
+    in property <bool> rtl;
+    in property <bool> dark;
+    title: "Toaster/" + manager.showing + "/" + manager.waiting;
+    changed dark => { F.scheme = dark ? 1 : 0; }
+    init => {
+        origin.focus();
+        F.scheme = dark ? 1 : 0;
+        add("One",ToastPosition.top-start);
+        add("Two",ToastPosition.top);
+        add("Three",ToastPosition.top-end);
+        add("Four",ToastPosition.bottom-start);
+        add("Five",ToastPosition.bottom);
+        add("Six",ToastPosition.bottom-end);
+        add("Seven",ToastPosition.top-start);
+        add("Eight",ToastPosition.bottom-end);
+    }
+    function add(name:string,pos:ToastPosition) {
+        manager.enqueue({heading:name,trigger:"Dismiss",intent:ToastIntent.info},pos,0,-1ms);
+    }
+    origin := FocusScope {
+        key-pressed(e) => {
+            if e.text == Key.F6 { manager.focus-latest(); return accept; }
+            return reject;
+        }
+    }
+    manager := RToaster {
+        theme-index: root.scheme;
+        rtl: root.rtl;
+        restore-focus => { origin.focus(); }
+    }
+}

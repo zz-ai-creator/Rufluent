@@ -1,0 +1,26 @@
+import { RInput, FieldSize, InputAppearance } from "../base/field.slint";
+import { Scoped as S } from "../tokens/scoped.slint";
+
+export component InputSlotsDemo inherits Window {
+    width: 720px; height: 180px;
+    in property <int> scheme;
+    in property <bool> rtl;
+    in property <bool> disabled;
+    in property <bool> icons;
+    in property <InputAppearance> appearance;
+    background: S.color-neutral-background1(root.scheme);
+    for i in 3: Rectangle {
+        x: 0px; y: i*60px; height: 60px; width: parent.width;
+        for j in 3: RInput {
+            x: j*240px + 10px; y: 10px; width: 220px; height: self.preferred-height;
+            size: i == 0 ? FieldSize.small : i == 1 ? FieldSize.medium : FieldSize.large;
+            theme-index: root.scheme; rtl: root.rtl; enabled: !root.disabled;
+            appearance: root.appearance;
+            before: j == 1 ? "" : "USD"; after: j == 0 ? "" : "kg";
+            icon-size: 20px;
+            before-icon: root.icons && j != 1 ? @image-url("../icons/fluent/Search20Regular.svg") : @image-url("");
+            after-icon: root.icons && j != 0 ? @image-url("../icons/fluent/Dismiss20Regular.svg") : @image-url("");
+            value: "123";
+        }
+    }
+}
