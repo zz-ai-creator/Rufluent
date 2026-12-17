@@ -43,3 +43,59 @@ python tools/performance_report.py quickjs
 每轮检查输入框、更新后的全部行、恢复后的首尾行、按钮事件参数顺序和输入值保留。视觉输出目录保留原始步骤和 PNG，报告按参考帧顺序记录差异像素数。这些检查仅验证正确性，不能说明帧延迟或阻塞期间能否滚动。
 
 采集参考图后，使用候选构建运行 `python tools/performance_candidate.py CLI RUVIS quickjs`。脚本逐像素对照正式入口的十帧参考图并保存差异。复测另一个引擎时，全程使用 `v8`。
+
+## Windows 桌面无障碍
+
+使用[性能样例](../examples/performance/App.ruvue)构建的普通桌面程序。UIA 客户端独立运行，需要 Windows x64、带 WPF 的 .NET Framework 4.x 和 Python。请在仓库根目录执行，每次使用新的 JSON 路径。
+
+```powershell
+python tools/desktop_uia.py --build-only
+python tools/desktop_calibrate.py
+python tools/desktop_uia.py --pid 1234 --out .local/m10/desktop/inspect-01.json
+python tools/desktop_uia.py --binary $app --exercise --out .local/m10/desktop/run-01.json
+```
+
+将 1234 替换为进程号，或将 $app 设为普通桌面程序路径。指定 PID 时保留原进程，指定程序时启动并关闭一次性实例。各引擎及渲染器在性能计时之外分别运行。实际 GPU 选择和回退情况由宿主证据确认，UIA 不能识别 GPU。
+
+只读检查要求目标进程仅有一个可见的 Performance 窗口、一个名为 Search 且 ValuePattern 为空的编辑框，以及完整可见的前 17 行按钮。部分可见的下一行和系统标题栏会增加控件总数。交互模式通过 UIA 请求焦点，只向指定窗口发送键盘消息，检查数字 7、退格、Tab 和空格，再通过 InvokePattern 调用 Item 001。行名、焦点状态与事件通知分别验证。期间请勿操作该窗口。焦点事件订阅按进程过滤，不模拟全局键鼠输入。
+
+校准使用独立的 WPF 窗口，并以错误的可访问名称作为反例。校准结果和应用证据分开保存。提前失败后未执行的检查仍属未验证。窗口消息不能证明物理键盘、输入法组合、读屏播报或上屏延迟。应用回调另有[原生场景](../examples/performance/test.json)。
+
+### 桌面矩阵
+
+构建目录应包含四组构建和打包审计 JSON、应用程序，以及存放冻结组件源码的 lib 目录。文件名采用 build-fluent-ENGINE-RENDERER.json 和 audit-fluent-ENGINE-RENDERER.json。引擎为 quickjs 和 v8，渲染器为 software 和 gles。默认与工作区源码核对。验证冻结提交时，对两条矩阵命令都添加相同的 `--revision COMMIT`。第一条命令不会编译或启动窗口。
+
+```powershell
+python tools/desktop_matrix.py $builds --verify-only
+python tools/desktop_matrix.py $builds --out .local/m10/desktop/run-02
+python tools/desktop_report.py .local/m10/desktop/run-02
+```
+
+工具核对源码、可执行文件和包内 DLL 哈希后，依次启动各应用。每轮单独保留清单、结果文件和汇总。只有焦点属性变化不能通过独立 UIA 焦点事件检查。执行失败和未执行的检查分别列出。
+
+加上 `--pair-host` 可要求提供对应的 result-fluent-ENGINE-RENDERER.json。每个程序检查首轮及五轮复测的工况、渲染器、1× 下的 800 × 600 窗口和完成计数。此项把独立计时结果关联到 UIA 所用程序，渲染器信息仅来自计时运行。
+
+键盘探针按下后等待 80 ms 再向目标窗口发送抬起消息。诊断参数 `--exercise --immediate` 会连续排入两条消息，不计入正式矩阵。结合 keyboardValue、valueLength 和焦点状态可以区分字符未写入与窗口失焦。托管 UIA 焦点回调、原生 UIA 焦点回调和 HasKeyboardFocus 属性变化分别记录。
+
+### Windows 桌面结果
+
+[UIA 实测记录](../catalog/desktop-uia.json)覆盖冻结提交 f7aa976 的四个程序。每个程序的 SHA-256 都与相应桌面计时程序一致。800 × 600 窗口把 Search 暴露为 Edit，另有 18 个行按钮，包含末尾部分可见的一行。四组均通过输入、退格、Tab、空格、焦点保持、InvokePattern、名称和值通知。Search 与 Row 001 的 HasKeyboardFocus 属性变化均已收到。两个目标的独立焦点事件在托管和原生 UIA 监听器中都未收到，四组均保留失败。输入法组合和读屏输出尚未验证。
+
+独立的 QuickJS 软件对照按 0、80、80、0 ms 间隔发送按下和抬起消息，字段长度依次为 0、1、1、0。该结果表明窗口消息时序会影响探针结果，无法据此推断物理键盘丢字。汇总时可给报告命令增加 `--catalog NEW.json --timing A.json B.json C.json D.json` 并按顺序提供四份对照记录。矩阵未通过时仍生成报告并返回非零退出码。
+
+### 监听器注册顺序
+
+[焦点对照记录](../catalog/desktop-focus.json)保留了全部 16 次应用启动，使用与首轮相同的四个程序。两种模式都在首次查询控件树前订阅原生焦点事件。添加 `--listen-first` 时，父进程等待两个监听器都注册完成后才启动目标程序。另一种模式在窗口已创建后接入。探针独立查询当前焦点，并在进程和名称过滤前统计回调次数。
+
+原生 UIA 在全部 16 次记录中均收到 Search 和 Row 001。托管监听器在启动前订阅的 8 次中均记录到两个名称，启动后订阅的 8 次均未记录到。启动前订阅的一次记录中，名称在断言超时后才出现，另一次在批量更新时按钮失焦。启动后订阅的一次回放在 Tab 步骤中断。完整检查通过率分别为 6/8 和 0/8。尚不能确认后接入客户端的通知可靠性。[首轮矩阵](../catalog/desktop-uia.json)在查询控件树后才订阅，单独保留该轮失败记录。
+
+在计时之外执行以下命令。矩阵和对照工具在存在失败时会返回非零退出码。即使检查未通过也保留每轮结果，每次运行使用新目录。
+
+```powershell
+$common = @($builds, '--revision', 'f7aa976', '--pair-host')
+python tools/desktop_matrix.py @common --listen-first --out .local/m10/desktop/a1
+python tools/desktop_matrix.py @common --out .local/m10/desktop/b1
+python tools/desktop_matrix.py @common --out .local/m10/desktop/b2
+python tools/desktop_matrix.py @common --listen-first --out .local/m10/desktop/a2
+python tools/desktop_focus.py .local/m10/desktop/a1 .local/m10/desktop/b1 .local/m10/desktop/b2 .local/m10/desktop/a2 --out .local/m10/desktop/focus.json
+```
