@@ -1,11 +1,11 @@
 <template>
-  <Window width="144px" height="160px">
+  <window width="144px" height="160px">
     <div class="page">
-      <div class="box"><Text class="label">After</Text></div>
-      <div class="box"><Text class="label nowrap">After</Text></div>
-      <div class="box"><Text>After</Text></div>
+      <div class="box"><text class="label">After</text></div>
+      <div class="box"><text class="label nowrap">After</text></div>
+      <div class="box"><text>After</text></div>
     </div>
-  </Window>
+  </window>
 </template>
 <style scoped>
 .page { flex-direction: column; padding: 16px; gap: 16px; color: #242424; background: #ffffff; font-family: 'Segoe UI', 'Segoe UI Web (West European)', -apple-system, BlinkMacSystemFont, Roboto, 'Helvetica Neue', sans-serif; font-size: 14px; font-weight: 600; line-height: 20px; }

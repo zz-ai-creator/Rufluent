@@ -1,0 +1,26 @@
+<script setup lang="ts">
+import RTheme from '../../../crates/rufluent/components/RTheme.ruvue'
+import RSpinButton from '../../../crates/rufluent/components/forms/RSpinButton.ruvue'
+const lastNumber = ref<number>(0)
+const lastEdit = ref("")
+function changed(value: number) { lastNumber.value = value }
+function edited(text: string) { lastEdit.value = text }
+</script>
+<template>
+  <window width="288px" height="432px" title="SpinButton">
+    <RTheme>
+      <div class="row"><RSpinButton ariaLabel="Amount" @change="changed" @displayChange="edited" :min="0" :max="5" :defaultValue="2" :step="0.25" :stepPage="2"/></div>
+      <div class="row"><RSpinButton ariaLabel="Small" size="small" :min="0" :defaultValue="0"/></div>
+      <div class="row"><RSpinButton ariaLabel="Limit" :max="5" :defaultValue="5"/></div>
+      <div class="row"><RSpinButton ariaLabel="Read only" readOnly :defaultValue="12"/></div>
+      <div class="row"><RSpinButton ariaLabel="Disabled" disabled :defaultValue="7"/></div>
+      <div class="row"><RSpinButton ariaLabel="Default"/></div>
+      <div class="row"><RSpinButton ariaLabel="Underline" appearance="underline" :defaultValue="9"/></div>
+      <div class="row"><RSpinButton ariaLabel="Darker" appearance="filled-darker" :defaultValue="4"/></div>
+      <div class="row"><RSpinButton ariaLabel="Lighter" appearance="filled-lighter" :defaultValue="3"/></div>
+    </RTheme>
+  </window>
+</template>
+<style scoped>
+.row { width: 288px; height: 48px; align-items: center; padding: 0 24px; }
+</style>

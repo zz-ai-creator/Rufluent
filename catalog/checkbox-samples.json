@@ -1,0 +1,556 @@
+{
+  "checkbox-binary-quickjs": {
+    "counts": {
+      "checked": 112,
+      "center": 48,
+      "top": 14
+    },
+    "groups": [
+      {
+        "label": "Large",
+        "site": "center",
+        "web": [
+          254,
+          254,
+          255
+        ],
+        "native": [
+          252,
+          253,
+          254
+        ],
+        "cases": [
+          "light-1/rest/Large",
+          "light-1/hover/Large",
+          "light-1/press/Large",
+          "light-1/checked/Large",
+          "light-1/space/Large",
+          "light-1/field/Large",
+          "light-1/locked/Large"
+        ]
+      },
+      {
+        "label": "Round",
+        "site": "top",
+        "web": [
+          17,
+          109,
+          189
+        ],
+        "native": [
+          19,
+          110,
+          190
+        ],
+        "cases": [
+          "light-1/rest/Round",
+          "light-1/hover/Round",
+          "light-1/press/Round",
+          "light-1/checked/Round",
+          "light-1/space/Round",
+          "light-1/field/Round",
+          "light-1/locked/Round"
+        ]
+      },
+      {
+        "label": "Locked",
+        "site": "center",
+        "web": [
+          189,
+          189,
+          189
+        ],
+        "native": [
+          190,
+          190,
+          190
+        ],
+        "cases": [
+          "light-2/rest/Locked",
+          "light-2/hover/Locked",
+          "light-2/press/Locked",
+          "light-2/checked/Locked",
+          "light-2/space/Locked",
+          "light-2/field/Locked",
+          "light-2/locked/Locked"
+        ]
+      },
+      {
+        "label": "Large",
+        "site": "center",
+        "web": [
+          244,
+          248,
+          252
+        ],
+        "native": [
+          243,
+          248,
+          252
+        ],
+        "cases": [
+          "light-2/rest/Large",
+          "light-2/hover/Large",
+          "light-2/press/Large",
+          "light-2/checked/Large",
+          "light-2/space/Large",
+          "light-2/field/Large",
+          "light-2/locked/Large"
+        ]
+      },
+      {
+        "label": "Access",
+        "site": "center",
+        "web": [
+          254,
+          254,
+          255
+        ],
+        "native": [
+          252,
+          253,
+          254
+        ],
+        "cases": [
+          "light-2/checked/Access",
+          "light-2/field/Access",
+          "light-2/locked/Access"
+        ]
+      },
+      {
+        "label": "Large",
+        "site": "center",
+        "web": [
+          36,
+          37,
+          37
+        ],
+        "native": [
+          37,
+          38,
+          39
+        ],
+        "cases": [
+          "dark-1/rest/Large",
+          "dark-1/hover/Large",
+          "dark-1/press/Large",
+          "dark-1/checked/Large",
+          "dark-1/space/Large",
+          "dark-1/field/Large",
+          "dark-1/locked/Large"
+        ]
+      },
+      {
+        "label": "Round",
+        "site": "top",
+        "web": [
+          71,
+          157,
+          243
+        ],
+        "native": [
+          71,
+          156,
+          242
+        ],
+        "cases": [
+          "dark-1/rest/Round",
+          "dark-1/hover/Round",
+          "dark-1/press/Round",
+          "dark-1/checked/Round",
+          "dark-1/space/Round",
+          "dark-1/field/Round",
+          "dark-1/locked/Round"
+        ]
+      },
+      {
+        "label": "Locked",
+        "site": "center",
+        "web": [
+          92,
+          92,
+          92
+        ],
+        "native": [
+          91,
+          91,
+          91
+        ],
+        "cases": [
+          "dark-2/rest/Locked",
+          "dark-2/hover/Locked",
+          "dark-2/press/Locked",
+          "dark-2/checked/Locked",
+          "dark-2/space/Locked",
+          "dark-2/field/Locked",
+          "dark-2/locked/Locked"
+        ]
+      },
+      {
+        "label": "Large",
+        "site": "center",
+        "web": [
+          37,
+          41,
+          46
+        ],
+        "native": [
+          38,
+          42,
+          46
+        ],
+        "cases": [
+          "dark-2/rest/Large",
+          "dark-2/hover/Large",
+          "dark-2/press/Large",
+          "dark-2/checked/Large",
+          "dark-2/space/Large",
+          "dark-2/field/Large",
+          "dark-2/locked/Large"
+        ]
+      },
+      {
+        "label": "Access",
+        "site": "center",
+        "web": [
+          36,
+          37,
+          37
+        ],
+        "native": [
+          37,
+          38,
+          39
+        ],
+        "cases": [
+          "dark-2/checked/Access",
+          "dark-2/field/Access",
+          "dark-2/locked/Access"
+        ]
+      }
+    ]
+  },
+  "checkbox-binary-v8": {
+    "counts": {
+      "checked": 112,
+      "center": 48,
+      "top": 14
+    },
+    "groups": [
+      {
+        "label": "Large",
+        "site": "center",
+        "web": [
+          254,
+          254,
+          255
+        ],
+        "native": [
+          252,
+          253,
+          254
+        ],
+        "cases": [
+          "light-1/rest/Large",
+          "light-1/hover/Large",
+          "light-1/press/Large",
+          "light-1/checked/Large",
+          "light-1/space/Large",
+          "light-1/field/Large",
+          "light-1/locked/Large"
+        ]
+      },
+      {
+        "label": "Round",
+        "site": "top",
+        "web": [
+          17,
+          109,
+          189
+        ],
+        "native": [
+          19,
+          110,
+          190
+        ],
+        "cases": [
+          "light-1/rest/Round",
+          "light-1/hover/Round",
+          "light-1/press/Round",
+          "light-1/checked/Round",
+          "light-1/space/Round",
+          "light-1/field/Round",
+          "light-1/locked/Round"
+        ]
+      },
+      {
+        "label": "Locked",
+        "site": "center",
+        "web": [
+          189,
+          189,
+          189
+        ],
+        "native": [
+          190,
+          190,
+          190
+        ],
+        "cases": [
+          "light-2/rest/Locked",
+          "light-2/hover/Locked",
+          "light-2/press/Locked",
+          "light-2/checked/Locked",
+          "light-2/space/Locked",
+          "light-2/field/Locked",
+          "light-2/locked/Locked"
+        ]
+      },
+      {
+        "label": "Large",
+        "site": "center",
+        "web": [
+          244,
+          248,
+          252
+        ],
+        "native": [
+          243,
+          248,
+          252
+        ],
+        "cases": [
+          "light-2/rest/Large",
+          "light-2/hover/Large",
+          "light-2/press/Large",
+          "light-2/checked/Large",
+          "light-2/space/Large",
+          "light-2/field/Large",
+          "light-2/locked/Large"
+        ]
+      },
+      {
+        "label": "Access",
+        "site": "center",
+        "web": [
+          254,
+          254,
+          255
+        ],
+        "native": [
+          252,
+          253,
+          254
+        ],
+        "cases": [
+          "light-2/checked/Access",
+          "light-2/field/Access",
+          "light-2/locked/Access"
+        ]
+      },
+      {
+        "label": "Large",
+        "site": "center",
+        "web": [
+          36,
+          37,
+          37
+        ],
+        "native": [
+          37,
+          38,
+          39
+        ],
+        "cases": [
+          "dark-1/rest/Large",
+          "dark-1/hover/Large",
+          "dark-1/press/Large",
+          "dark-1/checked/Large",
+          "dark-1/space/Large",
+          "dark-1/field/Large",
+          "dark-1/locked/Large"
+        ]
+      },
+      {
+        "label": "Round",
+        "site": "top",
+        "web": [
+          71,
+          157,
+          243
+        ],
+        "native": [
+          71,
+          156,
+          242
+        ],
+        "cases": [
+          "dark-1/rest/Round",
+          "dark-1/hover/Round",
+          "dark-1/press/Round",
+          "dark-1/checked/Round",
+          "dark-1/space/Round",
+          "dark-1/field/Round",
+          "dark-1/locked/Round"
+        ]
+      },
+      {
+        "label": "Locked",
+        "site": "center",
+        "web": [
+          92,
+          92,
+          92
+        ],
+        "native": [
+          91,
+          91,
+          91
+        ],
+        "cases": [
+          "dark-2/rest/Locked",
+          "dark-2/hover/Locked",
+          "dark-2/press/Locked",
+          "dark-2/checked/Locked",
+          "dark-2/space/Locked",
+          "dark-2/field/Locked",
+          "dark-2/locked/Locked"
+        ]
+      },
+      {
+        "label": "Large",
+        "site": "center",
+        "web": [
+          37,
+          41,
+          46
+        ],
+        "native": [
+          38,
+          42,
+          46
+        ],
+        "cases": [
+          "dark-2/rest/Large",
+          "dark-2/hover/Large",
+          "dark-2/press/Large",
+          "dark-2/checked/Large",
+          "dark-2/space/Large",
+          "dark-2/field/Large",
+          "dark-2/locked/Large"
+        ]
+      },
+      {
+        "label": "Access",
+        "site": "center",
+        "web": [
+          36,
+          37,
+          37
+        ],
+        "native": [
+          37,
+          38,
+          39
+        ],
+        "cases": [
+          "dark-2/checked/Access",
+          "dark-2/field/Access",
+          "dark-2/locked/Access"
+        ]
+      }
+    ]
+  },
+  "checkbox-mixed-quickjs": {
+    "counts": {
+      "checked": 112,
+      "center": 6
+    },
+    "groups": [
+      {
+        "label": "Access",
+        "site": "center",
+        "web": [
+          254,
+          254,
+          255
+        ],
+        "native": [
+          252,
+          253,
+          254
+        ],
+        "cases": [
+          "light-2/checked/Access",
+          "light-2/field/Access",
+          "light-2/locked/Access"
+        ]
+      },
+      {
+        "label": "Access",
+        "site": "center",
+        "web": [
+          36,
+          37,
+          37
+        ],
+        "native": [
+          37,
+          38,
+          39
+        ],
+        "cases": [
+          "dark-2/checked/Access",
+          "dark-2/field/Access",
+          "dark-2/locked/Access"
+        ]
+      }
+    ]
+  },
+  "checkbox-mixed-v8": {
+    "counts": {
+      "checked": 112,
+      "center": 6
+    },
+    "groups": [
+      {
+        "label": "Access",
+        "site": "center",
+        "web": [
+          254,
+          254,
+          255
+        ],
+        "native": [
+          252,
+          253,
+          254
+        ],
+        "cases": [
+          "light-2/checked/Access",
+          "light-2/field/Access",
+          "light-2/locked/Access"
+        ]
+      },
+      {
+        "label": "Access",
+        "site": "center",
+        "web": [
+          36,
+          37,
+          37
+        ],
+        "native": [
+          37,
+          38,
+          39
+        ],
+        "cases": [
+          "dark-2/checked/Access",
+          "dark-2/field/Access",
+          "dark-2/locked/Access"
+        ]
+      }
+    ]
+  }
+}

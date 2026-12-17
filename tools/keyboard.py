@@ -93,7 +93,7 @@ def main():
     if not all((args.control,args.cli,args.ruvis)):
         parser.error("Replay requires --control, --cli and --ruvis")
     entry = Path("examples/fields/App.ruvue" if args.control=="select" else "examples/events/App.ruvue")
-    sources = [Path("tools/keyboard.py"),matrix,entry,Path("tools/preview.py"),Path("crates/rufluent/icons/ChevronDown.ruvue"),*Path("crates/rufluent/components").glob("*.ruvue"),
+    sources = [Path("tools/keyboard.py"),matrix,entry,Path("tools/preview.py"),Path("crates/rufluent/icons/RChevronDown.ruvue"),*Path("crates/rufluent/components").glob("*.ruvue"),
                *(Path("tools/reference")/s for s in ("keyboard.cjs","app.jsx","events.jsx","package-lock.json"))]
     ref = read(reference)
     report = dict(engine=args.engine, browser=ref["browser"],version=ref["version"],

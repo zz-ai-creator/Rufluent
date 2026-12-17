@@ -1,3 +1,5 @@
+// Ruvue resolves the component imports in App.ruvue through this Cargo dependency.
+use rufluent as _;
 use std::process::{Command, ExitCode};
 
 fn main() -> ExitCode {
@@ -5,8 +7,8 @@ fn main() -> ExitCode {
     let mut command = Command::new(cli);
     command
         .arg(std::env::args().nth(1).unwrap_or_else(|| "check".into()))
-        .arg(concat!(env!("CARGO_MANIFEST_DIR"), "/App.ruvue"))
-        .args(["--backend", "ruvis"]);
+        .arg("--manifest-path")
+        .arg(concat!(env!("CARGO_MANIFEST_DIR"), "/Cargo.toml"));
     if let Some(path) = std::env::var_os("RUVIS") {
         command.arg("--ruvis-path").arg(path);
     }
@@ -23,16 +25,9 @@ fn main() -> ExitCode {
 #[cfg(test)]
 mod tests {
     #[test]
-    fn pilot_sources_have_templates_and_styles() {
-        for component in [
-            rufluent::BUTTON,
-            rufluent::INPUT,
-            rufluent::SELECT,
-            rufluent::THEME,
-            rufluent::FIELD_SURFACE,
-        ] {
-            assert!(component.contains("<template>"));
-            assert!(component.contains("<style scoped>"));
-        }
+    fn gallery_uses_the_cargo_dependency() {
+        let app = include_str!("App.ruvue");
+        assert!(app.contains(r#"from "rufluent""#));
+        assert!(!app.contains("../"));
     }
 }

@@ -14,7 +14,7 @@ if ref["version"] != "9.75.0" or len(ref["cases"]) != 6:
     raise ValueError("Incomplete Tab reference")
 sources = [entry,Path("tools/select_tab.py"),Path("tools/reference/select-tab.cjs"),
            Path("tools/reference/app.jsx"),Path("tools/reference/package-lock.json"),
-           Path("tools/preview.py"),Path("crates/rufluent/icons/ChevronDown.ruvue"),*Path("crates/rufluent/components").glob("*.ruvue")]
+           Path("tools/preview.py"),Path("crates/rufluent/icons/RChevronDown.ruvue"),*Path("crates/rufluent/components").glob("*.ruvue")]
 report = dict(cliSha256=digest(Path(cli)),sources={p.as_posix():digest(p) for p in sources},
               version=ref["version"],browser=ref["browser"],cases={})
 failed = []

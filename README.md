@@ -2,18 +2,22 @@
 
 [简体中文](README.zh-CN.md)
 
+[Cargo & Gallery](docs/gallery.md)
+
 Rufluent is an experimental Rust workspace for Fluent UI components built with Ruvue and CSS Lite. The reference is [Fluent UI React 9.75.0](catalog/react-v9.json). The first three pilots are under evaluation.
 
 Explore [Web, Teams, Teams v2.1 and high contrast](examples/themes/App.ruvue). The [Rust theme API](crates/rufluent/src/theme.rs) exposes 459 tokens per theme and 17 typography styles.
 
 ```sh
 cargo test --workspace --locked
-cargo run --locked -p rufluent-gallery
+cargo run --locked -p rufluent-gallery -- run
 ```
 
-The launcher checks [App.ruvue](apps/gallery/App.ruvue) with the Ruvue CLI. Set RUVUE to the CLI path and RUVIS to the Ruvis checkout. Pass `-- render` to capture a preview. See the [pilot guide](docs/m10.md) for headless execution, [component sources](crates/rufluent/components), [standalone Button](examples/button/App.ruvue), [inventory](catalog/inventory.json) and [measurements](catalog/pilot.json).
+The launcher checks [App.ruvue](apps/gallery/src/App.ruvue) with the Ruvue CLI. Set RUVUE to the CLI path and RUVIS to the Ruvis checkout. Pass `-- render` to capture a preview. See the [pilot guide](docs/m10.md) for headless execution, [component sources](crates/rufluent/components), [standalone RButton](examples/button/App.ruvue), [inventory](catalog/inventory.json) and [measurements](catalog/pilot.json).
 
 [Pilot acceptance](docs/m10-acceptance.md) · [Forms and foundations](docs/m10-7.md) · [Performance](docs/performance.md)
+
+Import controls with the R prefix, for example RButton, RInput, RText and RRadioGroup. See `rufluentExports` in the [inventory](catalog/inventory.json) for the name mapping. The built-in elements are `<window>` and `<text>`.
 
 ## License
 

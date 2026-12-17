@@ -1,0 +1,7 @@
+<script setup lang="ts">
+const props = defineProps<{ label: string }>()
+const value = computed<string>(() => props.label + " cell")
+</script>
+<template>
+  <text>{{ value }}</text>
+</template>

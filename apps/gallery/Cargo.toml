@@ -1,5 +1,6 @@
 [package]
 name = "rufluent-gallery"
+description = "Interactive component explorer for Rufluent"
 version.workspace = true
 edition.workspace = true
 license.workspace = true
@@ -11,3 +12,13 @@ workspace = true
 
 [dependencies]
 rufluent = { path = "../../crates/rufluent" }
+
+[package.metadata.ruvue]
+entry = "src/App.ruvue"
+scenario = "smoke.json"
+
+[package.metadata.ruvue.runtime]
+engine = "quickjs"
+
+[package.metadata.ruvue.renderer]
+backend = "software"

@@ -2,12 +2,12 @@
 const value = ref("Alex")
 </script>
 <template>
-  <Window width="240px" height="80px" class="page">
+  <window width="240px" height="80px" class="page">
     <div class="field">
       <input class="editor" v-model="value" accessible-label="Name"/>
       <div class="line"/>
     </div>
-  </Window>
+  </window>
 </template>
 <style scoped>
 .page { padding: 16px; }

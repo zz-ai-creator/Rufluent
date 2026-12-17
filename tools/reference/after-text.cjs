@@ -5,7 +5,7 @@ async function run(){
   fs.mkdirSync(root,{recursive:true})
   const source=fs.readFileSync('../../examples/probes/AfterText.ruvue','utf8')
   const style=source.split('<style scoped>')[1].split('</style>')[0]
-  const markup=source.split('<Window width="144px" height="160px">')[1].split('</Window>')[0].replaceAll('Text','span')
+  const markup=source.split('<window width="144px" height="160px">')[1].split('</window>')[0].replace(/<(\/?)text\b/g,'<$1span')
   const browser=await chromium.launch({channel:'chrome',headless:true})
   try{
     const report={browser:browser.version(),cases:{},frames:{}}

@@ -1,0 +1,10 @@
+<script setup lang="ts">
+import RButton from '../RButton.ruvue'
+const props = withDefaults(defineProps<{ label: string; disabled?: boolean }>(), { disabled: false })
+const popover = inject('rufluent.Popover')
+const expanded = computed<boolean>(() => popover.opened.value)
+function activate() { if (!props.disabled) popover.toggle() }
+</script>
+<template>
+  <RButton :label="label" :disabled="disabled" :aria-expanded="expanded" @pressed="activate"/>
+</template>

@@ -5,10 +5,10 @@ import json
 import re
 import sys
 
-ROOT = Path(".local/m10/performance")
+ROOT = Path(".local/m11/performance")
 APP = Path("examples/performance/App.ruvue")
 COMPONENTS = Path("crates/rufluent/components")
-FILES = [APP, *(COMPONENTS / (name + ".ruvue") for name in ("Theme", "Input", "FieldSurface", "Button"))]
+FILES = [APP, *(COMPONENTS / ("R"+name+".ruvue") for name in ("Theme", "Input", "FieldSurface", "Button"))]
 VARIANTS = ("baseline", "control", "no-fill", "no-border", "square", "clip", "no-ink", "no-text")
 
 
@@ -19,8 +19,12 @@ def sha(data):
 def button(source, variant):
     # The workload uses secondary enabled buttons. Keep all geometry and event handlers.
     if variant == "baseline":
+        # Remove only the optional theme defaults introduced after the frozen workload.
+        source = re.sub(r"var\((--[\w-]+), light-dark\(#[\da-f]+, #[\da-f]+\)\)", r"var(\1)", source)
         data = source.replace(".action { max-width: 100%; color: var(--ink, #242424);", ".action { max-width: 100%;").encode()
-        blob = b"blob %d" % len(data) + bytes([0]) + data
+        # Authenticate the original Git blob before emitting its lowercase markup.
+        original = data.replace(b"<text ", b"<Text ").replace(b"</text>", b"</Text>")
+        blob = b"blob %d" % len(original) + bytes([0]) + original
         if hashlib.sha1(blob).hexdigest() != "da27c918f50ce3b044f9ebbc8c72009c3a52b506":
             raise ValueError("Different Button from 6a2fd2c")
         return data.decode()
@@ -39,7 +43,7 @@ def button(source, variant):
         if variant == "no-ink" and line.startswith(".label {"):
             line = line.replace(".label {", ".label { color: transparent;")
         if variant == "no-text":
-            line = line.replace('<Text class="label">{{ label }}</Text>', '<Text class="label">{{ "" }}</Text>')
+            line = line.replace('<text class="label">{{ label }}</text>', '<text class="label">{{ "" }}</text>')
         lines.append(line)
     result = "".join(lines)
     if variant != "control" and result == source:
@@ -57,9 +61,9 @@ def generate(check=False):
         directory = ROOT / variant
         files = dict(sources)
         files["App.ruvue"] = app.encode()
-        files["Button.ruvue"] = button(sources["Button.ruvue"].decode(), variant).encode()
+        files["RButton.ruvue"] = button(sources["RButton.ruvue"].decode(), variant).encode()
         if variant == "control":
-            assert files["Button.ruvue"] == sources["Button.ruvue"]
+            assert files["RButton.ruvue"] == sources["RButton.ruvue"]
         if not check:
             directory.mkdir(parents=True, exist_ok=True)
         for name, data in files.items():

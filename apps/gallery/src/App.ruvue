@@ -1,0 +1,131 @@
+<script setup lang="ts">
+import { RTheme, RButton, RInput, RSelect, RSwitch, RCheckbox, RTabList, RTab, RPresenceBadge, RProgressBar, RTitle2, RSubtitle1, RCaption1, RBody1Strong } from "rufluent"
+
+const query = ref("")
+const page = ref("Buttons")
+const theme = ref("System")
+const disabled = ref(false)
+const checked = ref(true)
+const name = ref("Alex")
+const mode = ref("Auto")
+const count = ref(0)
+const language = ref("English")
+const rtl = computed<boolean>(() => language.value === "Arabic")
+const search = computed<string>(() => query.value.trim().toLowerCase())
+const showButtons = computed<boolean>(() => "buttons actions primary outline".includes(search.value))
+const showFields = computed<boolean>(() => "fields input select form".includes(search.value))
+const showOptions = computed<boolean>(() => "options switch checkbox".includes(search.value))
+const showStatus = computed<boolean>(() => "status progressbar badge feedback".includes(search.value))
+const showText = computed<boolean>(() => "typography text language rtl".includes(search.value))
+const selected = computed<string>(() => {
+  if (!search.value) return page.value
+  if (showButtons.value) return "Buttons"
+  if (showFields.value) return "Fields"
+  if (showOptions.value) return "Options"
+  if (showStatus.value) return "Status"
+  if (showText.value) return "Typography"
+  return "No results"
+})
+const message = computed<string>(() => "Actions invoked: " + count.value)
+const progress = computed<number>(() => count.value % 11)
+const greeting = computed<string>(() => {
+  if (language.value === "Arabic") return "مرحبا بالعالم"
+  if (language.value === "Chinese") return "你好，世界"
+  if (language.value === "Japanese") return "こんにちは世界"
+  return "Hello, world"
+})
+function navigate(label: string) {
+  page.value = label
+  query.value = ""
+}
+function activate(label: string) { count.value++ }
+function clear(label: string) { query.value = "" }
+</script>
+<template>
+  <window width="960px" height="640px" title="Rufluent Gallery">
+    <RTheme>
+      <div class="shell" :class="{ light: theme === 'Light', dark: theme === 'Dark' }">
+        <div class="rail">
+          <RSubtitle1><text>Rufluent</text></RSubtitle1>
+          <RCaption1><text>Component gallery</text></RCaption1>
+          <RInput ariaLabel="Search components" placeholder="Search components" v-model="query"/>
+          <div class="nav">
+            <RButton v-show="showButtons" label="Buttons" appearance="subtle" @pressed="navigate"/>
+            <RButton v-show="showFields" label="Fields" appearance="subtle" @pressed="navigate"/>
+            <RButton v-show="showOptions" label="Options" appearance="subtle" @pressed="navigate"/>
+            <RButton v-show="showStatus" label="Status" appearance="subtle" @pressed="navigate"/>
+            <RButton v-show="showText" label="Typography" appearance="subtle" @pressed="navigate"/>
+          </div>
+          <RButton label="Clear search" appearance="outline" @pressed="clear"/>
+        </div>
+        <div class="main">
+          <div class="toolbar">
+            <RTabList ariaLabel="Theme" v-model="theme">
+              <RTab label="System" value="System"/>
+              <RTab label="Light" value="Light"/>
+              <RTab label="Dark" value="Dark"/>
+            </RTabList>
+            <RSwitch label="Disable examples" v-model="disabled"/>
+          </div>
+          <RTitle2><text>{{ selected }}</text></RTitle2>
+          <div class="card">
+            <div v-show="selected === 'Buttons'" class="column">
+              <RBody1Strong><text>Button appearances</text></RBody1Strong>
+              <div class="row">
+                <RButton label="Primary" appearance="primary" :disabled="disabled" @pressed="activate"/>
+                <RButton label="Secondary" :disabled="disabled" @pressed="activate"/>
+                <RButton label="Outline" appearance="outline" :disabled="disabled" @pressed="activate"/>
+                <RButton label="Subtle" appearance="subtle" :disabled="disabled" @pressed="activate"/>
+              </div>
+              <text>{{ message }}</text>
+            </div>
+            <div v-show="selected === 'Fields'" class="column">
+              <RBody1Strong><text>Input and Select</text></RBody1Strong>
+              <div class="field"><RInput ariaLabel="Name" v-model="name" :disabled="disabled"/></div>
+              <div class="field"><RSelect ariaLabel="Mode" v-model="mode" :disabled="disabled"/></div>
+              <text>{{ name }}</text>
+              <text>{{ mode }}</text>
+            </div>
+            <div v-show="selected === 'Options'" class="column">
+              <RBody1Strong><text>Shared selection</text></RBody1Strong>
+              <RCheckbox label="Checked" v-model="checked" :disabled="disabled"/>
+              <RSwitch label="Enabled" v-model="checked" :disabled="disabled"/>
+            </div>
+            <div v-show="selected === 'Status'" class="column">
+              <div class="row"><RPresenceBadge status="available"/><text>Available</text><RPresenceBadge status="away"/><text>Away</text><RPresenceBadge status="busy"/><text>Busy</text></div>
+              <div class="field"><RProgressBar ariaLabel="Completion" :value="progress" :max="10"/></div>
+              <RButton label="Advance" :disabled="disabled" @pressed="activate"/>
+            </div>
+            <div v-show="selected === 'Typography'" class="column">
+              <RTabList ariaLabel="Sample language" v-model="language">
+                <RTab label="English" value="English"/>
+                <RTab label="Chinese" value="Chinese"/>
+                <RTab label="Japanese" value="Japanese"/>
+                <RTab label="Arabic" value="Arabic"/>
+              </RTabList>
+              <div class="sample" :class="{ rtl }"><RTitle2><text>{{ greeting }}</text></RTitle2></div>
+              <RBody1Strong><text>{{ greeting }}</text></RBody1Strong>
+              <RCaption1><text>{{ greeting }}</text></RCaption1>
+            </div>
+            <text v-show="selected === 'No results'">Try another component name.</text>
+          </div>
+        </div>
+      </div>
+    </RTheme>
+  </window>
+</template>
+<style scoped>
+.shell { width: 100%; height: 100%; background: var(--surface); color: var(--ink); }
+.light { color-scheme: light; }
+.dark { color-scheme: dark; }
+.rail { width: 240px; height: 100%; flex-direction: column; padding: 28px 20px; gap: 14px; background: var(--fieldDarker); }
+.nav { flex-direction: column; gap: 6px; flex: 1 1 auto; align-items: flex-start; }
+.main { flex: 1 1 auto; flex-direction: column; padding: 24px 32px; gap: 24px; }
+.toolbar { width: 100%; align-items: center; justify-content: space-between; }
+.card { border: 1px solid #d1d1d1; border-color: var(--stroke); border-radius: 8px; padding: 28px; min-height: 288px; }
+.column { width: 100%; flex-direction: column; gap: 20px; align-items: flex-start; }
+.row { align-items: center; gap: 12px; }
+.field { width: 288px; flex-direction: column; }
+.sample { width: 100%; }
+.rtl { direction: rtl; justify-content: flex-end; }
+</style>

@@ -1,7 +1,7 @@
 {
   "sources": {
     "catalog/themes.json": "f4485812bc860e8f1d04ff650aca74d7f5d2cde2422b655111c907104ac71496",
-    "crates/rufluent/components/Button.ruvue": "ff75ab57140535c14de947781f0b04c62da8b95303c06ca4a6ce94cb8ce08527",
+    "crates/rufluent/components/Button.ruvue": "78218c51ab9b5ed54524073bbe3bc66dd2c8cfdb61424deac27437ad8f47ba23",
     "crates/rufluent/components/FieldSurface.ruvue": "777a67d627dfb0fa4e96da77c597162730f625aba445b43e0be06e73212b8b07",
     "crates/rufluent/components/Input.ruvue": "2ec8b5b975c9e64ac11b4ee2ec4fc6b6619f1fc8af6fd02378cafac5891161a9",
     "crates/rufluent/components/Select.ruvue": "95fd51b2f019ee69f78e3cda8381c98cc858e514c052038302fac8b892e779a6",
@@ -66,7 +66,7 @@
             ]
           ]
         },
-        "changedPixels": 230
+        "changedPixels": 221
       },
       "Web name": {
         "peakContrast": [
@@ -158,7 +158,7 @@
             ]
           ]
         },
-        "changedPixels": 257
+        "changedPixels": 240
       },
       "Teams name": {
         "peakContrast": [
@@ -250,7 +250,7 @@
             ]
           ]
         },
-        "changedPixels": 374
+        "changedPixels": 375
       },
       "Teams v2.1 name": {
         "peakContrast": [
@@ -303,7 +303,7 @@
           21.0,
           21.0
         ],
-        "maxError": 0.859375,
+        "maxError": 0.140625,
         "samples": {
           "canvas": [
             [
@@ -342,7 +342,7 @@
             ]
           ]
         },
-        "changedPixels": 570
+        "changedPixels": 3
       },
       "High contrast name": {
         "peakContrast": [
@@ -436,7 +436,7 @@
             ]
           ]
         },
-        "changedPixels": 458
+        "changedPixels": 622
       },
       "Web name": {
         "peakContrast": [
@@ -528,7 +528,7 @@
             ]
           ]
         },
-        "changedPixels": 550
+        "changedPixels": 561
       },
       "Teams name": {
         "peakContrast": [
@@ -620,7 +620,7 @@
             ]
           ]
         },
-        "changedPixels": 828
+        "changedPixels": 967
       },
       "Teams v2.1 name": {
         "peakContrast": [
@@ -673,7 +673,7 @@
           21.0,
           21.0
         ],
-        "maxError": 0.859375,
+        "maxError": 0.140625,
         "samples": {
           "canvas": [
             [
@@ -712,7 +712,7 @@
             ]
           ]
         },
-        "changedPixels": 1425
+        "changedPixels": 6
       },
       "High contrast name": {
         "peakContrast": [
@@ -806,7 +806,7 @@
             ]
           ]
         },
-        "changedPixels": 230
+        "changedPixels": 221
       },
       "Web name": {
         "peakContrast": [
@@ -898,7 +898,7 @@
             ]
           ]
         },
-        "changedPixels": 257
+        "changedPixels": 240
       },
       "Teams name": {
         "peakContrast": [
@@ -990,7 +990,7 @@
             ]
           ]
         },
-        "changedPixels": 375
+        "changedPixels": 376
       },
       "Teams v2.1 name": {
         "peakContrast": [
@@ -1043,7 +1043,7 @@
           21.0,
           21.0
         ],
-        "maxError": 0.859375,
+        "maxError": 0.140625,
         "samples": {
           "canvas": [
             [
@@ -1082,7 +1082,7 @@
             ]
           ]
         },
-        "changedPixels": 570
+        "changedPixels": 3
       },
       "High contrast name": {
         "peakContrast": [
@@ -1176,7 +1176,7 @@
             ]
           ]
         },
-        "changedPixels": 458
+        "changedPixels": 622
       },
       "Web name": {
         "peakContrast": [
@@ -1268,7 +1268,7 @@
             ]
           ]
         },
-        "changedPixels": 550
+        "changedPixels": 561
       },
       "Teams name": {
         "peakContrast": [
@@ -1360,7 +1360,7 @@
             ]
           ]
         },
-        "changedPixels": 831
+        "changedPixels": 978
       },
       "Teams v2.1 name": {
         "peakContrast": [
@@ -1413,7 +1413,7 @@
           21.0,
           21.0
         ],
-        "maxError": 0.859375,
+        "maxError": 0.140625,
         "samples": {
           "canvas": [
             [
@@ -1452,7 +1452,7 @@
             ]
           ]
         },
-        "changedPixels": 1425
+        "changedPixels": 6
       },
       "High contrast name": {
         "peakContrast": [

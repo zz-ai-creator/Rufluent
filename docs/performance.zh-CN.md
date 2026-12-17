@@ -89,6 +89,8 @@ python tools/desktop_report.py .local/m10/desktop/run-02
 
 原生 UIA 在全部 16 次记录中均收到 Search 和 Row 001。托管监听器在启动前订阅的 8 次中均记录到两个名称，启动后订阅的 8 次均未记录到。启动前订阅的一次记录中，名称在断言超时后才出现，另一次在批量更新时按钮失焦。启动后订阅的一次回放在 Tab 步骤中断。完整检查通过率分别为 6/8 和 0/8。尚不能确认后接入客户端的通知可靠性。[首轮矩阵](../catalog/desktop-uia.json)在查询控件树后才订阅，单独保留该轮失败记录。
 
+新版探针用 `managedRouting` 分别统计目标进程号尚未确定、其他进程、元素失效、目标进程匹配和缓存读取异常的回调。两个指定控件仍须分别收到焦点事件。早期记录没有这组分类计数。
+
 在计时之外执行以下命令。矩阵和对照工具在存在失败时会返回非零退出码。即使检查未通过也保留每轮结果，每次运行使用新目录。
 
 ```powershell
@@ -99,3 +101,11 @@ python tools/desktop_matrix.py @common --out .local/m10/desktop/b2
 python tools/desktop_matrix.py @common --listen-first --out .local/m10/desktop/a2
 python tools/desktop_focus.py .local/m10/desktop/a1 .local/m10/desktop/b1 .local/m10/desktop/b2 .local/m10/desktop/a2 --out .local/m10/desktop/focus.json
 ```
+
+### 候选窗口联合复验
+
+[首组记录](../catalog/desktop-focus-candidate.json)与[独占前台复测](../catalog/desktop-focus-quiet.json)使用同一批重新构建的四个程序、冻结的 f7aa976 示例和同一探针。每组依次执行启动前、启动后、启动后、启动前订阅，每轮分别覆盖 QuickJS 和 V8 的软件及 GLES 窗口。按键保持 80 毫秒，21 项检查必须全部通过。
+
+首组通过 11/16。两次空格未切换行名，两次输入后编辑框失焦（其中一次退格未通过），另一次未取得编辑焦点。未执行的检查单列为缺失。独占前台复测通过 16/16，其中启动后订阅 8/8。原生与托管监听器都收到了 Search 和 Row 001 两个名称。前台状态只在输入前采样，不能据此断定首组失败的原因。
+
+这些结果仅覆盖单个探针在首次查询控件树前注册两个监听器的场景。另一客户端已遍历控件树后再接入、输入法组合与真实读屏仍待验证。候选程序没有复用旧程序的性能数据。

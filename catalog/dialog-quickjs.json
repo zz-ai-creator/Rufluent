@@ -1,0 +1,1387 @@
+{
+  "engine": "quickjs",
+  "version": "9.75.0",
+  "browser": "159.0.8154.59",
+  "cliSha256": "8345c717103b99cbd0374da6978593389cddc3a0fde76a8627a578abf84dfd69",
+  "sources": {
+    "catalog/dialog-react.json": "ac66f4deef5808b4ab78e576702883668eb74efa64a4ffbe71258f1448c9110c",
+    "examples/dialog/App.ruvue": "3b19e3c959372ee7ba84dc691ea3832a5ca4e27281dce0b38da4ea02f593df22",
+    "examples/dialog/Example.ruvue": "2d76044cc7eb7cd489c313784d18d3b53d8b2f80e60952f6287f49285be60e83",
+    "examples/dialog/test.json": "e8100194b3b1fc7b3ca9d4bd954a6928821a2df01924a79b7de64487f005265b",
+    "tools/dialog.py": "84c64c375f45badd2496b6a86138ee6f349cd7ce7118a425c26032903506ba40",
+    "tools/preview.py": "77d19d5823b1c66f26911b0f5eb45f061332560c4773998e5d6f829a4b676243",
+    "crates/rufluent/components/Button.ruvue": "78218c51ab9b5ed54524073bbe3bc66dd2c8cfdb61424deac27437ad8f47ba23",
+    "crates/rufluent/components/Theme.ruvue": "9722f7d9752969c9ee2a418fa242b703df13e8fd1b1ecc86a7dc30f2956e384b",
+    "crates/rufluent/components/overlay/Dialog.ruvue": "2b335757304416c5359a774c121731eae16b40dcb3c14a308783b05f2181d077",
+    "crates/rufluent/components/overlay/DialogActions.ruvue": "b44a8eb636f89f6fdeb7cc06e479746ae5843188433a7842984b94b9aab58f36",
+    "crates/rufluent/components/overlay/DialogBody.ruvue": "4c111d3e2af25fbce3de8bb877885dd510c55baf9561bbc5ee3450d38ea4e641",
+    "crates/rufluent/components/overlay/DialogContent.ruvue": "9ccea2c3f13ceb7fd97bfa7a278d2b7f00641aeb4fed38e64eb0fdd0de0b9fa2",
+    "crates/rufluent/components/overlay/DialogSurface.ruvue": "6dab10b7d850cc6cf7e47661936c520a58b81dc0f575eb595294c24d1fa95ee1",
+    "crates/rufluent/components/overlay/DialogTitle.ruvue": "afbf7945f627b7e44b54bd948bfeae823ee6098b68e04734cf536fe1c75b1a5f",
+    "crates/rufluent/components/overlay/DialogTrigger.ruvue": "1ae55aaf4f9a2a4f11ed185569a0b3c27dfdcc347b1da45abbb1e7dc984acf3e",
+    "tools/reference/dialog.cjs": "2159f6c7e384ecab264b5193c4e51e85e5d9f68071a8f86feb03bb407c97f6c9",
+    "tools/reference/dialog.jsx": "12b3a7ece48c69f04ba414c2fa176668c8fc0ae6f60dbe9c144fe8e9ffc55019",
+    "tools/reference/stable.cjs": "c8ad7ca241ac44693449bdefa43a9a9eed466e94f1b415799598702ef31a607c",
+    "tools/reference/package-lock.json": "a3e002df9d629a3cf0c1761b0410df6fec4904d21507d502060c96c027c85a1c"
+  },
+  "cases": {
+    "light-1": [
+      {
+        "action": "Tab",
+        "events": [],
+        "ok": true,
+        "buttons": {
+          "Open": {
+            "bounds": {
+              "height": 32.0,
+              "width": 96.0,
+              "x": 16.0,
+              "y": 16.0
+            },
+            "focused": true
+          },
+          "After": {
+            "bounds": {
+              "height": 32.0,
+              "width": 96.0,
+              "x": 128.0,
+              "y": 16.0
+            },
+            "focused": false
+          }
+        }
+      },
+      {
+        "action": "Enter",
+        "events": [
+          true
+        ],
+        "ok": true,
+        "buttons": {
+          "Cancel": {
+            "bounds": {
+              "height": 32.0,
+              "width": 96.0,
+              "x": 475.0,
+              "y": 320.0
+            },
+            "focused": true
+          },
+          "Save": {
+            "bounds": {
+              "height": 32.0,
+              "width": 96.0,
+              "x": 579.0,
+              "y": 320.0
+            },
+            "focused": false
+          }
+        },
+        "native": "5251581662c1f589df870fe61284645c272128857b8c56e5a6d065ce0992f7d2",
+        "changedPixels": 57018,
+        "samples": {
+          "backdrop": [
+            [
+              153,
+              153,
+              153
+            ],
+            [
+              153,
+              153,
+              153
+            ]
+          ],
+          "surface": [
+            [
+              255,
+              255,
+              255
+            ],
+            [
+              255,
+              255,
+              255
+            ]
+          ],
+          "primary": [
+            [
+              15,
+              108,
+              189
+            ],
+            [
+              15,
+              108,
+              189
+            ]
+          ]
+        }
+      },
+      {
+        "action": "Tab",
+        "events": [
+          true
+        ],
+        "ok": true,
+        "buttons": {
+          "Cancel": {
+            "bounds": {
+              "height": 32.0,
+              "width": 96.0,
+              "x": 475.0,
+              "y": 320.0
+            },
+            "focused": false
+          },
+          "Save": {
+            "bounds": {
+              "height": 32.0,
+              "width": 96.0,
+              "x": 579.0,
+              "y": 320.0
+            },
+            "focused": true
+          }
+        }
+      },
+      {
+        "action": "Tab",
+        "events": [
+          true
+        ],
+        "ok": true,
+        "buttons": {
+          "Cancel": {
+            "bounds": {
+              "height": 32.0,
+              "width": 96.0,
+              "x": 475.0,
+              "y": 320.0
+            },
+            "focused": true
+          },
+          "Save": {
+            "bounds": {
+              "height": 32.0,
+              "width": 96.0,
+              "x": 579.0,
+              "y": 320.0
+            },
+            "focused": false
+          }
+        }
+      },
+      {
+        "action": "Shift+Tab",
+        "events": [
+          true
+        ],
+        "ok": true,
+        "buttons": {
+          "Cancel": {
+            "bounds": {
+              "height": 32.0,
+              "width": 96.0,
+              "x": 475.0,
+              "y": 320.0
+            },
+            "focused": false
+          },
+          "Save": {
+            "bounds": {
+              "height": 32.0,
+              "width": 96.0,
+              "x": 579.0,
+              "y": 320.0
+            },
+            "focused": true
+          }
+        }
+      },
+      {
+        "action": "Escape",
+        "events": [
+          true,
+          false
+        ],
+        "ok": true,
+        "buttons": {
+          "Open": {
+            "bounds": {
+              "height": 32.0,
+              "width": 96.0,
+              "x": 16.0,
+              "y": 16.0
+            },
+            "focused": true
+          },
+          "After": {
+            "bounds": {
+              "height": 32.0,
+              "width": 96.0,
+              "x": 128.0,
+              "y": 16.0
+            },
+            "focused": false
+          }
+        }
+      },
+      {
+        "action": "Enter",
+        "events": [
+          true,
+          false,
+          true
+        ],
+        "ok": true,
+        "buttons": {
+          "Cancel": {
+            "bounds": {
+              "height": 32.0,
+              "width": 96.0,
+              "x": 475.0,
+              "y": 320.0
+            },
+            "focused": true
+          },
+          "Save": {
+            "bounds": {
+              "height": 32.0,
+              "width": 96.0,
+              "x": 579.0,
+              "y": 320.0
+            },
+            "focused": false
+          }
+        }
+      },
+      {
+        "action": "Enter",
+        "events": [
+          true,
+          false,
+          true,
+          false
+        ],
+        "ok": true,
+        "buttons": {
+          "Open": {
+            "bounds": {
+              "height": 32.0,
+              "width": 96.0,
+              "x": 16.0,
+              "y": 16.0
+            },
+            "focused": true
+          },
+          "After": {
+            "bounds": {
+              "height": 32.0,
+              "width": 96.0,
+              "x": 128.0,
+              "y": 16.0
+            },
+            "focused": false
+          }
+        }
+      },
+      {
+        "action": "open",
+        "events": [
+          true,
+          false,
+          true,
+          false,
+          true
+        ],
+        "ok": true,
+        "buttons": {
+          "Cancel": {
+            "bounds": {
+              "height": 32.0,
+              "width": 96.0,
+              "x": 475.0,
+              "y": 320.0
+            },
+            "focused": true
+          },
+          "Save": {
+            "bounds": {
+              "height": 32.0,
+              "width": 96.0,
+              "x": 579.0,
+              "y": 320.0
+            },
+            "focused": false
+          }
+        }
+      },
+      {
+        "action": "outside",
+        "events": [
+          true,
+          false,
+          true,
+          false,
+          true,
+          false
+        ],
+        "ok": false,
+        "buttons": {
+          "Open": {
+            "bounds": {
+              "height": 32.0,
+              "width": 96.0,
+              "x": 16.0,
+              "y": 16.0
+            },
+            "focused": true
+          },
+          "After": {
+            "bounds": {
+              "height": 32.0,
+              "width": 96.0,
+              "x": 128.0,
+              "y": 16.0
+            },
+            "focused": false
+          }
+        },
+        "failure": [
+          {
+            "action": "assertFocused",
+            "code": "RV9401",
+            "message": "Step 15 {\"assertFocused\":null}: Expected no focused element",
+            "severity": "error",
+            "step": 15
+          }
+        ]
+      }
+    ],
+    "light-2": [
+      {
+        "action": "Tab",
+        "events": [],
+        "ok": true,
+        "buttons": {
+          "Open": {
+            "bounds": {
+              "height": 32.0,
+              "width": 96.0,
+              "x": 16.0,
+              "y": 16.0
+            },
+            "focused": true
+          },
+          "After": {
+            "bounds": {
+              "height": 32.0,
+              "width": 96.0,
+              "x": 128.0,
+              "y": 16.0
+            },
+            "focused": false
+          }
+        }
+      },
+      {
+        "action": "Enter",
+        "events": [
+          true
+        ],
+        "ok": true,
+        "buttons": {
+          "Cancel": {
+            "bounds": {
+              "height": 32.0,
+              "width": 96.0,
+              "x": 475.0,
+              "y": 320.0
+            },
+            "focused": true
+          },
+          "Save": {
+            "bounds": {
+              "height": 32.0,
+              "width": 96.0,
+              "x": 579.0,
+              "y": 320.0
+            },
+            "focused": false
+          }
+        },
+        "native": "dce83a09a31c6d2bdad4c4cc146692a1889bebf8011649652f36620e4f598c1e",
+        "changedPixels": 213497,
+        "samples": {
+          "backdrop": [
+            [
+              153,
+              153,
+              153
+            ],
+            [
+              153,
+              153,
+              153
+            ]
+          ],
+          "surface": [
+            [
+              255,
+              255,
+              255
+            ],
+            [
+              255,
+              255,
+              255
+            ]
+          ],
+          "primary": [
+            [
+              15,
+              108,
+              189
+            ],
+            [
+              15,
+              108,
+              189
+            ]
+          ]
+        }
+      },
+      {
+        "action": "Tab",
+        "events": [
+          true
+        ],
+        "ok": true,
+        "buttons": {
+          "Cancel": {
+            "bounds": {
+              "height": 32.0,
+              "width": 96.0,
+              "x": 475.0,
+              "y": 320.0
+            },
+            "focused": false
+          },
+          "Save": {
+            "bounds": {
+              "height": 32.0,
+              "width": 96.0,
+              "x": 579.0,
+              "y": 320.0
+            },
+            "focused": true
+          }
+        }
+      },
+      {
+        "action": "Tab",
+        "events": [
+          true
+        ],
+        "ok": true,
+        "buttons": {
+          "Cancel": {
+            "bounds": {
+              "height": 32.0,
+              "width": 96.0,
+              "x": 475.0,
+              "y": 320.0
+            },
+            "focused": true
+          },
+          "Save": {
+            "bounds": {
+              "height": 32.0,
+              "width": 96.0,
+              "x": 579.0,
+              "y": 320.0
+            },
+            "focused": false
+          }
+        }
+      },
+      {
+        "action": "Shift+Tab",
+        "events": [
+          true
+        ],
+        "ok": true,
+        "buttons": {
+          "Cancel": {
+            "bounds": {
+              "height": 32.0,
+              "width": 96.0,
+              "x": 475.0,
+              "y": 320.0
+            },
+            "focused": false
+          },
+          "Save": {
+            "bounds": {
+              "height": 32.0,
+              "width": 96.0,
+              "x": 579.0,
+              "y": 320.0
+            },
+            "focused": true
+          }
+        }
+      },
+      {
+        "action": "Escape",
+        "events": [
+          true,
+          false
+        ],
+        "ok": true,
+        "buttons": {
+          "Open": {
+            "bounds": {
+              "height": 32.0,
+              "width": 96.0,
+              "x": 16.0,
+              "y": 16.0
+            },
+            "focused": true
+          },
+          "After": {
+            "bounds": {
+              "height": 32.0,
+              "width": 96.0,
+              "x": 128.0,
+              "y": 16.0
+            },
+            "focused": false
+          }
+        }
+      },
+      {
+        "action": "Enter",
+        "events": [
+          true,
+          false,
+          true
+        ],
+        "ok": true,
+        "buttons": {
+          "Cancel": {
+            "bounds": {
+              "height": 32.0,
+              "width": 96.0,
+              "x": 475.0,
+              "y": 320.0
+            },
+            "focused": true
+          },
+          "Save": {
+            "bounds": {
+              "height": 32.0,
+              "width": 96.0,
+              "x": 579.0,
+              "y": 320.0
+            },
+            "focused": false
+          }
+        }
+      },
+      {
+        "action": "Enter",
+        "events": [
+          true,
+          false,
+          true,
+          false
+        ],
+        "ok": true,
+        "buttons": {
+          "Open": {
+            "bounds": {
+              "height": 32.0,
+              "width": 96.0,
+              "x": 16.0,
+              "y": 16.0
+            },
+            "focused": true
+          },
+          "After": {
+            "bounds": {
+              "height": 32.0,
+              "width": 96.0,
+              "x": 128.0,
+              "y": 16.0
+            },
+            "focused": false
+          }
+        }
+      },
+      {
+        "action": "open",
+        "events": [
+          true,
+          false,
+          true,
+          false,
+          true
+        ],
+        "ok": true,
+        "buttons": {
+          "Cancel": {
+            "bounds": {
+              "height": 32.0,
+              "width": 96.0,
+              "x": 475.0,
+              "y": 320.0
+            },
+            "focused": true
+          },
+          "Save": {
+            "bounds": {
+              "height": 32.0,
+              "width": 96.0,
+              "x": 579.0,
+              "y": 320.0
+            },
+            "focused": false
+          }
+        }
+      },
+      {
+        "action": "outside",
+        "events": [
+          true,
+          false,
+          true,
+          false,
+          true,
+          false
+        ],
+        "ok": false,
+        "buttons": {
+          "Open": {
+            "bounds": {
+              "height": 32.0,
+              "width": 96.0,
+              "x": 16.0,
+              "y": 16.0
+            },
+            "focused": true
+          },
+          "After": {
+            "bounds": {
+              "height": 32.0,
+              "width": 96.0,
+              "x": 128.0,
+              "y": 16.0
+            },
+            "focused": false
+          }
+        },
+        "failure": [
+          {
+            "action": "assertFocused",
+            "code": "RV9401",
+            "message": "Step 15 {\"assertFocused\":null}: Expected no focused element",
+            "severity": "error",
+            "step": 15
+          }
+        ]
+      }
+    ],
+    "dark-1": [
+      {
+        "action": "Tab",
+        "events": [],
+        "ok": true,
+        "buttons": {
+          "Open": {
+            "bounds": {
+              "height": 32.0,
+              "width": 96.0,
+              "x": 16.0,
+              "y": 16.0
+            },
+            "focused": true
+          },
+          "After": {
+            "bounds": {
+              "height": 32.0,
+              "width": 96.0,
+              "x": 128.0,
+              "y": 16.0
+            },
+            "focused": false
+          }
+        }
+      },
+      {
+        "action": "Enter",
+        "events": [
+          true
+        ],
+        "ok": true,
+        "buttons": {
+          "Cancel": {
+            "bounds": {
+              "height": 32.0,
+              "width": 96.0,
+              "x": 475.0,
+              "y": 320.0
+            },
+            "focused": true
+          },
+          "Save": {
+            "bounds": {
+              "height": 32.0,
+              "width": 96.0,
+              "x": 579.0,
+              "y": 320.0
+            },
+            "focused": false
+          }
+        },
+        "native": "d51d11583971cda66af0bd141a77f21c967e4a10896463d9b1fcd2cb89cbcefd",
+        "changedPixels": 21508,
+        "samples": {
+          "backdrop": [
+            [
+              20,
+              20,
+              20
+            ],
+            [
+              20,
+              20,
+              20
+            ]
+          ],
+          "surface": [
+            [
+              41,
+              41,
+              41
+            ],
+            [
+              41,
+              41,
+              41
+            ]
+          ],
+          "primary": [
+            [
+              17,
+              94,
+              163
+            ],
+            [
+              17,
+              94,
+              163
+            ]
+          ]
+        }
+      },
+      {
+        "action": "Tab",
+        "events": [
+          true
+        ],
+        "ok": true,
+        "buttons": {
+          "Cancel": {
+            "bounds": {
+              "height": 32.0,
+              "width": 96.0,
+              "x": 475.0,
+              "y": 320.0
+            },
+            "focused": false
+          },
+          "Save": {
+            "bounds": {
+              "height": 32.0,
+              "width": 96.0,
+              "x": 579.0,
+              "y": 320.0
+            },
+            "focused": true
+          }
+        }
+      },
+      {
+        "action": "Tab",
+        "events": [
+          true
+        ],
+        "ok": true,
+        "buttons": {
+          "Cancel": {
+            "bounds": {
+              "height": 32.0,
+              "width": 96.0,
+              "x": 475.0,
+              "y": 320.0
+            },
+            "focused": true
+          },
+          "Save": {
+            "bounds": {
+              "height": 32.0,
+              "width": 96.0,
+              "x": 579.0,
+              "y": 320.0
+            },
+            "focused": false
+          }
+        }
+      },
+      {
+        "action": "Shift+Tab",
+        "events": [
+          true
+        ],
+        "ok": true,
+        "buttons": {
+          "Cancel": {
+            "bounds": {
+              "height": 32.0,
+              "width": 96.0,
+              "x": 475.0,
+              "y": 320.0
+            },
+            "focused": false
+          },
+          "Save": {
+            "bounds": {
+              "height": 32.0,
+              "width": 96.0,
+              "x": 579.0,
+              "y": 320.0
+            },
+            "focused": true
+          }
+        }
+      },
+      {
+        "action": "Escape",
+        "events": [
+          true,
+          false
+        ],
+        "ok": true,
+        "buttons": {
+          "Open": {
+            "bounds": {
+              "height": 32.0,
+              "width": 96.0,
+              "x": 16.0,
+              "y": 16.0
+            },
+            "focused": true
+          },
+          "After": {
+            "bounds": {
+              "height": 32.0,
+              "width": 96.0,
+              "x": 128.0,
+              "y": 16.0
+            },
+            "focused": false
+          }
+        }
+      },
+      {
+        "action": "Enter",
+        "events": [
+          true,
+          false,
+          true
+        ],
+        "ok": true,
+        "buttons": {
+          "Cancel": {
+            "bounds": {
+              "height": 32.0,
+              "width": 96.0,
+              "x": 475.0,
+              "y": 320.0
+            },
+            "focused": true
+          },
+          "Save": {
+            "bounds": {
+              "height": 32.0,
+              "width": 96.0,
+              "x": 579.0,
+              "y": 320.0
+            },
+            "focused": false
+          }
+        }
+      },
+      {
+        "action": "Enter",
+        "events": [
+          true,
+          false,
+          true,
+          false
+        ],
+        "ok": true,
+        "buttons": {
+          "Open": {
+            "bounds": {
+              "height": 32.0,
+              "width": 96.0,
+              "x": 16.0,
+              "y": 16.0
+            },
+            "focused": true
+          },
+          "After": {
+            "bounds": {
+              "height": 32.0,
+              "width": 96.0,
+              "x": 128.0,
+              "y": 16.0
+            },
+            "focused": false
+          }
+        }
+      },
+      {
+        "action": "open",
+        "events": [
+          true,
+          false,
+          true,
+          false,
+          true
+        ],
+        "ok": true,
+        "buttons": {
+          "Cancel": {
+            "bounds": {
+              "height": 32.0,
+              "width": 96.0,
+              "x": 475.0,
+              "y": 320.0
+            },
+            "focused": true
+          },
+          "Save": {
+            "bounds": {
+              "height": 32.0,
+              "width": 96.0,
+              "x": 579.0,
+              "y": 320.0
+            },
+            "focused": false
+          }
+        }
+      },
+      {
+        "action": "outside",
+        "events": [
+          true,
+          false,
+          true,
+          false,
+          true,
+          false
+        ],
+        "ok": false,
+        "buttons": {
+          "Open": {
+            "bounds": {
+              "height": 32.0,
+              "width": 96.0,
+              "x": 16.0,
+              "y": 16.0
+            },
+            "focused": true
+          },
+          "After": {
+            "bounds": {
+              "height": 32.0,
+              "width": 96.0,
+              "x": 128.0,
+              "y": 16.0
+            },
+            "focused": false
+          }
+        },
+        "failure": [
+          {
+            "action": "assertFocused",
+            "code": "RV9401",
+            "message": "Step 15 {\"assertFocused\":null}: Expected no focused element",
+            "severity": "error",
+            "step": 15
+          }
+        ]
+      }
+    ],
+    "dark-2": [
+      {
+        "action": "Tab",
+        "events": [],
+        "ok": true,
+        "buttons": {
+          "Open": {
+            "bounds": {
+              "height": 32.0,
+              "width": 96.0,
+              "x": 16.0,
+              "y": 16.0
+            },
+            "focused": true
+          },
+          "After": {
+            "bounds": {
+              "height": 32.0,
+              "width": 96.0,
+              "x": 128.0,
+              "y": 16.0
+            },
+            "focused": false
+          }
+        }
+      },
+      {
+        "action": "Enter",
+        "events": [
+          true
+        ],
+        "ok": true,
+        "buttons": {
+          "Cancel": {
+            "bounds": {
+              "height": 32.0,
+              "width": 96.0,
+              "x": 475.0,
+              "y": 320.0
+            },
+            "focused": true
+          },
+          "Save": {
+            "bounds": {
+              "height": 32.0,
+              "width": 96.0,
+              "x": 579.0,
+              "y": 320.0
+            },
+            "focused": false
+          }
+        },
+        "native": "325b64550f3500d0b53b3d62bbf5a1b2938073e3a7e66f20f21be287ebeb4238",
+        "changedPixels": 87951,
+        "samples": {
+          "backdrop": [
+            [
+              20,
+              20,
+              20
+            ],
+            [
+              20,
+              20,
+              20
+            ]
+          ],
+          "surface": [
+            [
+              41,
+              41,
+              41
+            ],
+            [
+              41,
+              41,
+              41
+            ]
+          ],
+          "primary": [
+            [
+              17,
+              94,
+              163
+            ],
+            [
+              17,
+              94,
+              163
+            ]
+          ]
+        }
+      },
+      {
+        "action": "Tab",
+        "events": [
+          true
+        ],
+        "ok": true,
+        "buttons": {
+          "Cancel": {
+            "bounds": {
+              "height": 32.0,
+              "width": 96.0,
+              "x": 475.0,
+              "y": 320.0
+            },
+            "focused": false
+          },
+          "Save": {
+            "bounds": {
+              "height": 32.0,
+              "width": 96.0,
+              "x": 579.0,
+              "y": 320.0
+            },
+            "focused": true
+          }
+        }
+      },
+      {
+        "action": "Tab",
+        "events": [
+          true
+        ],
+        "ok": true,
+        "buttons": {
+          "Cancel": {
+            "bounds": {
+              "height": 32.0,
+              "width": 96.0,
+              "x": 475.0,
+              "y": 320.0
+            },
+            "focused": true
+          },
+          "Save": {
+            "bounds": {
+              "height": 32.0,
+              "width": 96.0,
+              "x": 579.0,
+              "y": 320.0
+            },
+            "focused": false
+          }
+        }
+      },
+      {
+        "action": "Shift+Tab",
+        "events": [
+          true
+        ],
+        "ok": true,
+        "buttons": {
+          "Cancel": {
+            "bounds": {
+              "height": 32.0,
+              "width": 96.0,
+              "x": 475.0,
+              "y": 320.0
+            },
+            "focused": false
+          },
+          "Save": {
+            "bounds": {
+              "height": 32.0,
+              "width": 96.0,
+              "x": 579.0,
+              "y": 320.0
+            },
+            "focused": true
+          }
+        }
+      },
+      {
+        "action": "Escape",
+        "events": [
+          true,
+          false
+        ],
+        "ok": true,
+        "buttons": {
+          "Open": {
+            "bounds": {
+              "height": 32.0,
+              "width": 96.0,
+              "x": 16.0,
+              "y": 16.0
+            },
+            "focused": true
+          },
+          "After": {
+            "bounds": {
+              "height": 32.0,
+              "width": 96.0,
+              "x": 128.0,
+              "y": 16.0
+            },
+            "focused": false
+          }
+        }
+      },
+      {
+        "action": "Enter",
+        "events": [
+          true,
+          false,
+          true
+        ],
+        "ok": true,
+        "buttons": {
+          "Cancel": {
+            "bounds": {
+              "height": 32.0,
+              "width": 96.0,
+              "x": 475.0,
+              "y": 320.0
+            },
+            "focused": true
+          },
+          "Save": {
+            "bounds": {
+              "height": 32.0,
+              "width": 96.0,
+              "x": 579.0,
+              "y": 320.0
+            },
+            "focused": false
+          }
+        }
+      },
+      {
+        "action": "Enter",
+        "events": [
+          true,
+          false,
+          true,
+          false
+        ],
+        "ok": true,
+        "buttons": {
+          "Open": {
+            "bounds": {
+              "height": 32.0,
+              "width": 96.0,
+              "x": 16.0,
+              "y": 16.0
+            },
+            "focused": true
+          },
+          "After": {
+            "bounds": {
+              "height": 32.0,
+              "width": 96.0,
+              "x": 128.0,
+              "y": 16.0
+            },
+            "focused": false
+          }
+        }
+      },
+      {
+        "action": "open",
+        "events": [
+          true,
+          false,
+          true,
+          false,
+          true
+        ],
+        "ok": true,
+        "buttons": {
+          "Cancel": {
+            "bounds": {
+              "height": 32.0,
+              "width": 96.0,
+              "x": 475.0,
+              "y": 320.0
+            },
+            "focused": true
+          },
+          "Save": {
+            "bounds": {
+              "height": 32.0,
+              "width": 96.0,
+              "x": 579.0,
+              "y": 320.0
+            },
+            "focused": false
+          }
+        }
+      },
+      {
+        "action": "outside",
+        "events": [
+          true,
+          false,
+          true,
+          false,
+          true,
+          false
+        ],
+        "ok": false,
+        "buttons": {
+          "Open": {
+            "bounds": {
+              "height": 32.0,
+              "width": 96.0,
+              "x": 16.0,
+              "y": 16.0
+            },
+            "focused": true
+          },
+          "After": {
+            "bounds": {
+              "height": 32.0,
+              "width": 96.0,
+              "x": 128.0,
+              "y": 16.0
+            },
+            "focused": false
+          }
+        },
+        "failure": [
+          {
+            "action": "assertFocused",
+            "code": "RV9401",
+            "message": "Step 15 {\"assertFocused\":null}: Expected no focused element",
+            "severity": "error",
+            "step": 15
+          }
+        ]
+      }
+    ]
+  },
+  "issues": [
+    [
+      "light-1",
+      9,
+      "Step 15 {\"assertFocused\":null}: Expected no focused element"
+    ],
+    [
+      "light-2",
+      9,
+      "Step 15 {\"assertFocused\":null}: Expected no focused element"
+    ],
+    [
+      "dark-1",
+      9,
+      "Step 15 {\"assertFocused\":null}: Expected no focused element"
+    ],
+    [
+      "dark-2",
+      9,
+      "Step 15 {\"assertFocused\":null}: Expected no focused element"
+    ]
+  ]
+}

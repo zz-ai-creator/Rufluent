@@ -29,7 +29,7 @@ def resolve(prop):
 
 
 for token,spec in catalog["typography"].items():
-    name = token[0].upper()+token[1:]
+    name = "R"+token[0].upper()+token[1:]
     if spec["fontFamily"]!="var(--fontFamilyBase)":
         raise ValueError("Unexpected preset family")
     size,weight,height = [resolve(spec[k]) for k in ("fontSize","fontWeight","lineHeight")]
@@ -51,8 +51,8 @@ const nowrap = computed<boolean>(() => !props.wrap)
 </style>
 """)
     imports.append(f"import {name} from '../../{folder.as_posix()}/{name}.ruvue'")
-    examples.append(f"    <{name}><Text>{name}</Text></{name}>")
-    constant = re.sub(r"(?<!^)([A-Z])",r"_\1",name).upper()
+    examples.append(f"    <{name}><text>{name[1:]}</text></{name}>")
+    constant = re.sub(r"(?<!^)([A-Z])",r"_\1",name[1:]).upper()
     rust.append(f'pub const {constant}: &str = include_str!("../components/typography/{name}.ruvue");')
 formatted = subprocess.run(["rustfmt","--emit","stdout"],input="\n".join(rust)+"\n",
                            text=True,capture_output=True,check=True)

@@ -1,0 +1,18 @@
+<script setup lang="ts">
+import Cell from './SlotCell.ruvue'
+const visible = ref(false)
+function toggle() { visible.value = !visible.value }
+</script>
+<template>
+  <window width="320px" height="240px">
+    <div class="column">
+      <div aria-label="Toggle" @click="toggle"><text>Toggle</text></div>
+      <Cell label="First"/>
+      <Cell label="Second"/>
+      <Cell v-if="visible" label="Third"/>
+    </div>
+  </window>
+</template>
+<style scoped>
+.column { flex-direction: column; }
+</style>

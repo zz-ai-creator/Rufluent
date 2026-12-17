@@ -4,6 +4,7 @@ from pathlib import Path
 import sys
 
 from check_pilot import regressions
+from checkbox_samples import classify as checkbox_samples
 from performance_checks import issues as performance_issues
 from evidence import digest
 from lifetime import dynamic_issues
@@ -245,6 +246,29 @@ for engine in ("quickjs","v8"):
             for row in case["rows"]:
                 if max(row["inkError"],row["edgeError"])>1:
                     open_cases.append(engine+": "+suite+" "+key+" "+row["reference"]["text"])
+    dialog=read("dialog-"+engine)
+    verify_files("dialog-"+engine,dialog["sources"])
+    web_dialog=read("dialog-react")
+    if (dialog["engine"]!=engine or dialog["version"]!="9.75.0" or web_dialog["version"]!="9.75.0"
+            or set(dialog["cases"])!={"light-1","light-2","dark-1","dark-2"}):
+        failures.append(engine+": invalid dialog matrix")
+    for key,trace in dialog["cases"].items():
+        refs=web_dialog["cases"][key]
+        if len(trace)!=10 or len(refs)!=10 or refs[-1].get("focusHistory")!=[None]*3:
+            failures.append(engine+": incomplete dialog trace "+key)
+            continue
+        for sample,ref in zip(trace,refs):
+            if sample["action"]!=ref["action"]:
+                failures.append(engine+": incorrect dialog sequence "+key)
+            if ref["open"] and (ref["modal"]!="true" or ref["title"]!="Save changes?"):
+                failures.append(engine+": missing browser dialog semantics")
+            if not sample["ok"] or sample["events"]!=[change[0] for change in ref["changes"]]:
+                open_cases.append(engine+": dialog "+key+" "+sample["action"])
+        frames=refs[1]["frames"]
+        if len(frames)!=5 or len(set(frames))!=1 or set(trace[1].get("samples",{}))!={"backdrop","surface","primary"}:
+            failures.append(engine+": missing dialog samples "+key)
+    if dialog["issues"] and not any(msg.startswith(engine+": dialog ") for msg in open_cases):
+        open_cases.append(engine+": dialog differences "+str(len(dialog["issues"])))
     relations=read("relations-"+engine)
     verify_files("relations-"+engine,relations["sources"])
     web=read("relations-react")
@@ -296,6 +320,12 @@ for engine in ("quickjs","v8"):
     links=read("field-links-"+engine)
     verify_files("field-links-"+engine,links["sources"])
     refs=read("field-links-react")["rows"]
+    if set(links.get("activation", {})) != set(links["cases"]):
+        failures.append(engine+": missing Field label activation evidence")
+    for key, item in links.get("activation", {}).items():
+        for method in ("named", "pointer"):
+            if item.get(method) is not True:
+                open_cases.append(f"{engine}: {key} Field label {method} activation")
     if set(links["cases"])!={"light-1","light-2","dark-1","dark-2"} or links["engine"]!=engine:
         failures.append(engine+": incomplete field link matrix")
     for key,controls in links["cases"].items():
@@ -537,6 +567,8 @@ for engine in ("quickjs","v8"):
     for mode in ("binary","mixed"):
         sample = "checkbox-"+mode+"-"+engine
         check = read(sample)
+        if checkbox_samples(check) != read("checkbox-samples").get(sample):
+            failures.append(sample+": stale sample classification")
         verify_files(sample,check["sources"])
         if (check["engine"]!=engine or check["version"]!="9.75.0" or
                 set(check["cases"])!={"light-1","light-2","dark-1","dark-2"}):
@@ -682,6 +714,370 @@ for ratio,rows in widths["cases"].items():
                 failures.append("Incorrect intrinsic width record")
             if any(delta):
                 open_cases.append(engine+": intrinsic width "+ratio+" "+row["text"])
+popover=read("popover-quickjs")
+popover_web=read("popover-react")
+verify_files("popover-quickjs",popover["sources"])
+if (popover["version"]!="9.75.0" or popover_web["version"]!="9.75.0" or popover["engine"]!="quickjs"
+        or set(popover["cases"])!={"light-1","light-2","dark-1","dark-2"}):
+    failures.append("Invalid popover reference or matrix")
+for key,case in popover["cases"].items():
+    refs=popover_web["cases"][key]
+    rows=case["rows"]
+    if (len(rows)!=10 or len(refs)!=10 or sum("frames" in r for r in refs)!=4
+            or case.get("failure") or case["events"]!=refs[-1]["events"]):
+        failures.append("Incomplete popover replay "+key)
+    for i,(row,ref) in enumerate(zip(rows,refs)):
+        label=f"popover {key} step {i+1}"
+        if row["action"]!=ref["action"] or set(row["buttons"])!=set(ref["boxes"])-{"surface"}:
+            failures.append(label+": missing button inspection")
+        if row["focus"]!=[ref["focus"]]:
+            open_cases.append(label+": focus")
+        for name,button in row["buttons"].items():
+            expected=ref["boxes"][name]
+            if button["role"]!="Button" or (expected["expanded"] is not None and
+                    button["expanded"]!=(expected["expanded"]=="true")):
+                open_cases.append(label+": trigger semantics "+name)
+            if any(abs(button["bounds"][k]-expected[k])>1 for k in ("x","y","width","height")):
+                open_cases.append(label+": geometry "+name)
+        if "frames" in ref:
+            if (ref["role"]!="group" or len(ref["frames"])!=5 or len(set(ref["frames"]))!=1
+                    or not row.get("native")):
+                failures.append(label+": incomplete capture")
+            a,b=row["labelInk"]
+            scale=int(key.split("-")[1])
+            if not a or not b or max(abs(x-y) for x,y in zip(a,b,strict=True))>scale:
+                open_cases.append(label+": Review ink")
+            if row["fill"][0]!=row["fill"][1]:
+                open_cases.append(label+": surface fill")
+drawer=read("drawer-quickjs")
+drawer_web=read("drawer-react")
+verify_files("drawer-quickjs",drawer["sources"])
+if (drawer["engine"]!="quickjs" or drawer["version"]!="9.75.0" or drawer_web["version"]!="9.75.0"
+        or set(drawer["cases"])!={"light-1","light-2","dark-1","dark-2"}):
+    failures.append("Incomplete drawer matrix")
+for key,rows in drawer["cases"].items():
+    refs=drawer_web["cases"][key]
+    if len(rows)!=19 or len(refs)!=19 or sum("frames" in ref for ref in refs)!=7:
+        failures.append("Incomplete drawer sequence "+key)
+        continue
+    for i,(row,ref) in enumerate(zip(rows,refs)):
+        if row["action"]!=ref["action"]:
+            failures.append("Unexpected drawer action "+key)
+        if not row["ok"] or row["changes"]!=ref["changes"]:
+            open_cases.append(f"drawer {key} step {i+1} {row['action']}")
+        if "panel" in ref["boxes"]:
+            if set(row["buttons"])!={"Close","Apply","Cancel"}:
+                failures.append("Missing drawer action bounds "+key)
+            for label,button in row["buttons"].items():
+                if any(abs(button["bounds"][k]-ref["boxes"][label][k])>1 for k in ("x","y","width","height")):
+                    open_cases.append("drawer geometry "+key+" "+label)
+        if "frames" in ref:
+            if len(ref["frames"])!=5 or len(set(ref["frames"]))!=1 or not row.get("native"):
+                failures.append("Missing drawer capture "+key)
+            expected={"surface","primary"} if ref["action"]=="Full" else {"surface","primary","outside"}
+            if set(row["colors"])!=expected:
+                failures.append("Incomplete drawer colors "+key)
+            if any(a!=b for a,b in row["colors"].values()):
+                open_cases.append("drawer colors "+key+" "+ref["action"])
+avatar_web = read("avatar-react")
+for engine in ("quickjs","v8"):
+    sample = "avatar-" + engine
+    avatar = read(sample)
+    verify_files(sample,avatar["sources"])
+    if (avatar["engine"]!=engine or avatar["version"]!=avatar_web["version"] or avatar["version"]!="9.75.0"
+            or set(avatar["cases"])!={"light-1","light-2","dark-1","dark-2"}):
+        failures.append(sample + ": incomplete matrix")
+    missing = 0
+    differences = []
+    for key,case in avatar["cases"].items():
+        ref = avatar_web["cases"][key]
+        scale = int(key[-1])
+        if len(ref["hashes"])!=5 or len(set(ref["hashes"]))!=1 or len(case["rows"])!=48 or not case["image"]:
+            failures.append(sample + ": incomplete capture " + key)
+        for i,(row,web) in enumerate(zip(case["rows"],ref["rows"],strict=True)):
+            if web["role"]!="img" or not web["label"]:
+                failures.append(sample + ": incomplete web semantics")
+            missing += row["role"]!="Image" or row["label"]!=web["label"]
+            def avatar_edges(box):
+                return box["x"],box["y"],box["x"]+box["width"],box["y"]+box["height"]
+            delta = max(abs(a-b) for a,b in zip(avatar_edges(row["box"]),avatar_edges(web["box"])))
+            ink_error = max(abs(a-b) for a,b in zip(*row["ink"]))/scale
+            fill = list(map(int,web["fill"][4:-1].split(",")))
+            if delta!=row["edgeError"] or ink_error!=row["inkError"]:
+                failures.append(sample + ": inconsistent geometry")
+            if row["fills"]!=[fill,fill]:
+                differences.append([key,i,"interior",row["fills"]])
+            if row["text"]!=web["text"] or max(delta,ink_error)>1 or row["samples"]!=[fill,fill]:
+                differences.append([key,i,row["text"],delta,ink_error,row["samples"]])
+    if differences!=avatar["issues"] or missing!=avatar["semanticsMissing"]:
+        failures.append(sample + ": inconsistent results")
+    if missing:
+        open_cases.append(f"{sample} image role and name ({missing})")
+    open_cases.extend(f"{sample} {case}" for case in differences)
+
+edge_data = read("avatar-edges")
+verify_files("avatar-edges",edge_data["sources"])
+edge_differences = []
+if set(edge_data["cases"])!={e+"-"+k for e in ("quickjs","v8") for k in avatar_web["cases"]}:
+    failures.append("avatar-edges: incomplete matrix")
+for name,rows in edge_data["cases"].items():
+    engine,key = name.split("-",1)
+    native = read("avatar-"+engine)["cases"][key]["rows"]
+    scale = int(key[-1])
+    for i,(row,ref,original) in enumerate(zip(rows,avatar_web["cases"][key]["rows"],native,strict=True)):
+        fill = list(map(int,ref["fill"][4:-1].split(",")))
+        points = [[144*(i%6)*scale+(a+c)//2,144*(i//6)*scale+b+scale] for a,b,c,d in original["ink"]]
+        if row["points"]!=points or (ref["radius"]=="10000px")!=("outside" in row):
+            failures.append(name+": inconsistent avatar samples")
+        if row["fixed"]!=[fill,fill] or row.get("outside",0) or row.get("maxPhysicalDistance",0)>scale:
+            edge_differences.append([name,i])
+if edge_differences!=edge_data["issues"]:
+    failures.append("avatar-edges: inconsistent verdict")
+open_cases.extend(f"avatar-edges {case}" for case in edge_differences)
+
+icon_web = read("avatar-icon-react")
+for engine in ("quickjs","v8"):
+    sample = "avatar-icon-"+engine
+    report = read(sample)
+    verify_files(sample,report["sources"])
+    if (report["engine"]!=engine or report["version"]!=icon_web["version"] or report["version"]!="9.75.0"
+            or set(report["cases"])!={"light-1","light-2","dark-1","dark-2"}):
+        failures.append(sample+": incomplete matrix")
+    differences = []
+    for key,case in report["cases"].items():
+        ref = icon_web["cases"][key]
+        if len(ref["hashes"])!=5 or len(set(ref["hashes"]))!=1 or len(case["rows"])!=18 or not case["image"]:
+            failures.append(sample+": incomplete capture "+key)
+        for i,(row,web) in enumerate(zip(case["rows"],ref["rows"],strict=True)):
+            if web["text"] or web["path"] not in Path("crates/rufluent/icons/RPerson.ruvue").read_text():
+                failures.append(sample+": incorrect fallback")
+            delta = max(abs(a-b) for field in ("box","icon")
+                        for a,b in zip(avatar_edges(row[field]),avatar_edges(web[field])))
+            extent = max(abs(a-b) for a,b in zip(*row["ink"]))/int(key[-1])
+            fill = list(map(int,web["fill"][4:-1].split(",")))
+            if delta!=row["edgeError"] or extent!=row["inkError"]:
+                failures.append(sample+": inconsistent geometry")
+            if max(delta,extent)>1 or row["samples"]!=[fill,fill]:
+                differences.append([key,i,delta,extent,row["samples"]])
+    if report["issues"]!=differences:
+        failures.append(sample+": inconsistent verdict")
+    open_cases.extend(f"{sample} {case}" for case in differences)
+
+presence_web = read("presence-badge-react")
+presence_source = Path("crates/rufluent/components/feedback/RPresenceBadge.ruvue").read_text()
+presence_paths = [line.split('viewBox="')[1].split('"')[0:1] + [line.split(' d="')[1].split('"')[0]]
+                  for line in presence_source.splitlines() if '<svg ' in line]
+if len(presence_paths)!=40:
+    failures.append("presence-badge: incomplete icon set")
+for engine in ("quickjs","v8"):
+    sample = "presence-badge-"+engine
+    report = read(sample)
+    verify_files(sample,report["sources"])
+    if (report["engine"]!=engine or report["version"]!=presence_web["version"] or report["version"]!="9.75.0"
+            or set(report["cases"])!={"light-1","light-2","dark-1","dark-2"}):
+        failures.append(sample+": incomplete matrix")
+    differences = []
+    missing = 0
+    for key,case in report["cases"].items():
+        ref = presence_web["cases"][key]
+        axes = {(w["status"],w["outOfOffice"],w["size"]) for w in ref["rows"]}
+        if (len(axes)!=96 or len(ref["hashes"])!=5 or len(set(ref["hashes"]))!=1 or len(case["rows"])!=96
+                or len(set(case["images"]))!=4 or len(case["fullCaptures"])!=3
+                or len(set(case["fullCaptures"]))!=1 or len(case["fullCaptures"][0])!=64):
+            failures.append(sample+": incomplete capture "+key)
+        for i,(row,web) in enumerate(zip(case["rows"],ref["rows"],strict=True)):
+            if (not 0<=row["asset"]<40 or presence_paths[row["asset"]]!=[web["viewBox"],web["path"]]
+                    or web["role"]!="img" or not web["label"]):
+                failures.append(sample+": incorrect icon or reference semantics")
+            missing += row["role"]!="Image" or row["label"]!=web["label"]
+            frame = web["box"]
+            inset = 0 if web["size"]=="tiny" else 1
+            inner = dict(x=frame["x"]+inset,y=frame["y"]+inset,width=frame["width"]-2*inset,height=frame["height"]-2*inset)
+            delta = max(abs(a-b) for field,expected in (("box",frame),("icon",web["icon"]),("backing",inner))
+                        for a,b in zip(avatar_edges(row[field]),avatar_edges(expected)))
+            extent = max(abs(a-b) for a,b in zip(*row["ink"]))/int(key[-1])
+            if delta!=row["edgeError"] or extent!=row["inkError"] or len(row["solidPixels"])!=2:
+                failures.append(sample+": inconsistent geometry")
+            if max(delta,extent)>1 or not min(row["solidPixels"]):
+                differences.append([key,i,delta,extent,row["solidPixels"]])
+    if report["issues"]!=differences or report["semanticsMissing"]!=missing:
+        failures.append(sample+": inconsistent verdict")
+    if missing:
+        open_cases.append(f"{sample} image role and name ({missing})")
+    open_cases.extend(f"{sample} {case}" for case in differences)
+
+for engine in ("quickjs","v8"):
+    sample = "presence-updates-"+engine
+    updates = read(sample)
+    verify_files(sample,updates["sources"])
+    original = read("presence-badge-"+engine)
+    if (updates["engine"]!=engine or set(updates["cases"])!=set(original["cases"])
+            or updates["cliSha256"]!=original["cliSha256"]):
+        failures.append(sample+": inconsistent baseline")
+    differences = []
+    for key,case in updates["cases"].items():
+        if case["activations"]!=[["Rotate"]]*4 or len(case["captures"])!=5:
+            failures.append(sample+": incomplete update sequence")
+        for i,frame in enumerate(case["captures"]):
+            if len(frame["image"])!=64 or frame["changedPixels"]<0:
+                failures.append(sample+": invalid capture")
+            if frame["changedPixels"]:
+                differences.append([key,i,frame["changedPixels"]])
+    if differences!=updates["issues"]:
+        failures.append(sample+": inconsistent update results")
+    open_cases.extend(f"{sample} {case}" for case in differences)
+
+slot_web = read("presence-slot-react")
+for engine in ("quickjs","v8"):
+    sample = "presence-slot-"+engine
+    report = read(sample)
+    verify_files(sample,report["sources"])
+    if (report["engine"]!=engine or report["version"]!=slot_web["version"] or report["version"]!="9.75.0"
+            or set(report["cases"])!={"light-1","light-2","dark-1","dark-2"}):
+        failures.append(sample+": incomplete matrix")
+    differences = []
+    for key,case in report["cases"].items():
+        ref = slot_web["cases"][key]
+        if len(ref["hashes"])!=5 or len(set(ref["hashes"]))!=1 or len(case["rows"])!=16 or not case["image"]:
+            failures.append(sample+": incomplete capture "+key)
+        for i,(row,web) in enumerate(zip(case["rows"],ref["rows"],strict=True)):
+            matches = [n for n in presence_web["cases"][key]["rows"]
+                       if (n["status"],n["outOfOffice"])==(web["status"],web["outOfOffice"])]
+            if (len(matches)!=6 or any(n["color"]!=web["color"] for n in matches)
+                    or row["expected"]!=list(map(int,web["color"][4:-1].split(",")))
+                    or len(row["mismatched"])!=2 or web["path"]!="M0 0H20V20H0Z"):
+                failures.append(sample+": inconsistent reference color")
+            if any(row["mismatched"]):
+                differences.append([key,i,row["mismatched"]])
+    if differences!=report["issues"]:
+        failures.append(sample+": inconsistent results")
+    open_cases.extend(f"{sample} {case}" for case in differences)
+
+divider_web = read("divider-react")
+for engine in ("quickjs","v8"):
+    sample = "divider-" + engine
+    divider = read(sample)
+    verify_files(sample,divider["sources"])
+    if (divider["engine"]!=engine or divider["version"]!=divider_web["version"] or divider["version"]!="9.75.0"
+            or set(divider["cases"])!={"light-1","light-2","dark-1","dark-2"}):
+        failures.append(sample + ": incomplete matrix")
+    missing = 0
+    differences = []
+    for key,case in divider["cases"].items():
+        ref = divider_web["cases"][key]
+        scale = int(key[-1])
+        if (len(ref["hashes"])!=5 or len(set(ref["hashes"]))!=1 or len(case["rows"])!=16
+                or len(case["styles"])!=12 or not case["image"]):
+            failures.append(sample + ": incomplete capture " + key)
+        if case["styleErrors"]:
+            open_cases.append(sample + " " + key + " caption style")
+        for i,(row,web) in enumerate(zip(case["rows"],ref["rows"],strict=True)):
+            missing += row["orientation"]!=web["orientation"]
+            if (row["role"].lower()!=web["role"] or bool(row["labelledBy"])!=web["labelled"]
+                    or len(row["segments"])!=1+int(web["labelled"])
+                    or (web["labelled"] and (row["text"]!=web["text"] or len(row["caption"])!=2))):
+                failures.append(sample + ": inconsistent content " + key)
+            stroke = list(map(int,web["stroke"][4:-1].split(",")))
+            for j,segment in enumerate(row["segments"]):
+                bounds = segment["bounds"]
+                delta = max(abs(a-b) for a,b in zip(*bounds))/scale if all(bounds) else None
+                if delta!=segment["error"]:
+                    failures.append(sample + ": inconsistent stroke " + key)
+                if delta is None or delta>1 or segment["colors"]!=[stroke]*2 or segment["thickness"]!=[scale]*2:
+                    differences.append([key,i,"stroke",j])
+            if row["edgeError"]>1:
+                differences.append([key,i,"geometry"])
+            if row["caption"] and max(abs(a-b) for a,b in zip(*row["caption"]))>scale:
+                differences.append([key,i,"caption"])
+    if differences!=divider["issues"] or missing!=divider["orientationMissing"]:
+        failures.append(sample + ": inconsistent results")
+    if missing:
+        open_cases.append(f"{sample} orientation ({missing})")
+    open_cases.extend(f"{sample} {case}" for case in differences)
+
+badge_web = read("badge-react")
+for engine in ("quickjs","v8"):
+    sample = "badge-" + engine
+    badge = read(sample)
+    verify_files(sample, badge["sources"])
+    if (badge["engine"] != engine or badge["version"] != "9.75.0" or badge_web["version"] != "9.75.0"
+            or set(badge["cases"]) != {"light-1","light-2","dark-1","dark-2"}):
+        failures.append(sample + ": incomplete matrix")
+    differences = []
+    for key, case in badge["cases"].items():
+        ref = badge_web["cases"][key]
+        if (len(ref["hashes"]) != 5 or len(set(ref["hashes"])) != 1 or len(case["rows"]) != 41
+                or len(case["styles"]) != 40 or not case["image"]):
+            failures.append(sample + ": invalid capture " + key)
+        for i,(row,web) in enumerate(zip(case["rows"],ref["rows"],strict=True)):
+            if (row["text"] != web["text"] or set(row["samples"]) != {"top","fill"}
+                    or (row["mark"] is None)!=(web["mark"] is None)):
+                failures.append(sample + ": content mismatch " + key)
+            def badge_edges(box):
+                return box["x"],box["y"],box["x"]+box["width"],box["y"]+box["height"]
+            delta = max(abs(a-b) for a,b in zip(badge_edges(web),badge_edges(row["box"])))
+            if row["mark"] and web["mark"]:
+                delta = max(delta, *(abs(a-b) for a,b in zip(row["mark"],web["mark"],strict=True)))
+            if delta!=row["edgeError"]:
+                failures.append(sample + ": inconsistent geometry " + key)
+            if max(delta,row["inkError"])>1 or any(a!=b for a,b in row["samples"].values()):
+                differences.append([key,i,delta,row["inkError"],row["samples"]])
+                open_cases.append(f"{sample} {key} case {i}")
+    if differences != badge["issues"]:
+        failures.append(sample + ": inconsistent differences")
+badge_edges_report = read("badge-edges")
+verify_files("badge-edges",badge_edges_report["sources"])
+if set(badge_edges_report["cases"]) != {e+"-"+k for e in ("quickjs","v8") for k in badge_web["cases"]}:
+    failures.append("Incomplete badge edge matrix")
+edge_issues = []
+for label, rows in badge_edges_report["cases"].items():
+    engine,key = label.split("-",1)
+    scale = int(key[-1])
+    for i,(row,web) in enumerate(zip(rows,badge_web["cases"][key]["rows"],strict=True)):
+        maximum = 0
+        for y,a,b in row["changes"]:
+            if not 0<=y<40*scale or a==b:
+                failures.append("Invalid badge scanline "+label)
+            maximum = max(maximum,240*scale if a is None or b is None else max(abs(x-z) for x,z in zip(a,b,strict=True)))
+        if row["radius"] != web["radius"] or row["maximum"] != maximum/scale:
+            failures.append("Invalid badge edge result "+label)
+        if maximum>scale:
+            edge_issues.append([engine,key,i,maximum/scale])
+            open_cases.append(f"{label} badge profile {i}")
+if edge_issues!=badge_edges_report["issues"]:
+    failures.append("Invalid badge edge issue list")
+counter_web = read("counter-badge-react")
+for engine in ("quickjs","v8"):
+    sample = "counter-badge-" + engine
+    counter = read(sample)
+    verify_files(sample, counter["sources"])
+    if (counter["engine"] != engine or counter["version"] != "9.75.0" or counter_web["version"] != "9.75.0"
+            or set(counter["cases"]) != {"light-1","light-2","dark-1","dark-2"}):
+        failures.append(sample + ": incomplete matrix")
+    differences = []
+    for key, case in counter["cases"].items():
+        ref = counter_web["cases"][key]
+        if (len(ref["hashes"]) != 5 or len(set(ref["hashes"])) != 1 or len(case["rows"]) != 28
+                or not case["styles"] or not case["image"]):
+            failures.append(sample + ": invalid capture " + key)
+        for i,(row,web) in enumerate(zip(case["rows"],ref["rows"],strict=True)):
+            if web is None:
+                if row is not None or i not in (0,20):
+                    failures.append(sample + ": zero visibility " + key)
+                continue
+            if (row["mark"] is None) != (web["mark"] is None):
+                failures.append(sample + ": missing icon " + key)
+            elif row["mark"] is not None:
+                error = max(abs(a-b) for a,b in zip(row["mark"], web["mark"], strict=True))
+                if error > row["edgeError"]:
+                    failures.append(sample + ": unreported icon displacement " + key)
+            if row["text"] != web["text"] or len(row["samples"]) != (2 if web["background"].startswith("rgb(") else 0):
+                failures.append(sample + ": content or sample missing " + key)
+            if max(row["inkError"],row["edgeError"]) > 1 or row["samples"][:1] != row["samples"][1:]:
+                differences.append([key,i,row["edgeError"],row["inkError"],row["samples"]])
+                open_cases.append(f"{sample} {key} case {i}")
+    if differences != counter["issues"]:
+        failures.append(sample + ": inconsistent differences")
 context = read("context")
 verify_files("context",context["sources"])
 for engine in ("quickjs","v8"):

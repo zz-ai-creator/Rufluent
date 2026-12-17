@@ -1,0 +1,31 @@
+<script setup lang="ts">
+import RMenuItemSurface from './RMenuItemSurface.ruvue'
+const menu = inject('rufluent.Menu', null)
+const props = withDefaults(defineProps<{ name: string; value: string; label: string; disabled?: boolean }>(), { disabled: false })
+const list = inject('rufluent.MenuList')
+const checked = computed<boolean>(() => list.contains(props.name, props.value))
+const emit = defineEmits<{ activate: [value: string] }>()
+function activate() {
+  if (props.disabled) return
+  list.select(props.name, props.value, false)
+  emit('activate', props.value)
+}
+</script>
+<template>
+  <div class="option" role="menuitemcheckbox" :aria-label="label" :aria-disabled="disabled" :aria-checked="checked" @click="activate">
+    <RMenuItemSurface :disabled="disabled">
+      <template #checkmark>
+        <div class="check">
+          <svg v-if="checked" class="glyph" viewBox="0 0 16 16"><path fill="currentColor" d="M14.05 3.49c.28.3.27.77-.04 1.06l-7.93 7.47A.85.85 0 0 1 4.9 12L2.22 9.28a.75.75 0 1 1 1.06-1.06l2.24 2.27 7.47-7.04a.75.75 0 0 1 1.06.04"/></svg>
+        </div>
+      </template>
+      <slot><text>{{ label }}</text></slot>
+    </RMenuItemSurface>
+  </div>
+</template>
+<style scoped>
+.option { max-width: 290px; min-height: 32px; flex-shrink: 0; border-radius: 2px; }
+.option:focus-visible { outline: none; box-shadow: 0 0 0 2px var(--focusStroke, light-dark(#000000, #ffffff)); }
+.check { width: 16px; height: 16px; flex: none; }
+.glyph { width: 16px; height: 16px; }
+</style>

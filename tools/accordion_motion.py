@@ -11,8 +11,8 @@ reference = Path("catalog/accordion-motion.json")
 ref = json.loads(reference.read_text())
 root = Path(".local/m10/accordion")
 files = [entry,entry.with_name("Sections.ruvue"),reference,Path("tools/accordion_motion.py"),
-         Path("tools/preview.py"),Path("crates/rufluent/components/Theme.ruvue"),
-         *sorted(Path("crates/rufluent/components/disclosure").glob("Accordion*.ruvue")),
+         Path("tools/preview.py"),Path("crates/rufluent/components/RTheme.ruvue"),
+         *sorted(Path("crates/rufluent/components/disclosure").glob("RAccordion*.ruvue")),
          *[Path("tools/reference")/p for p in ("accordion.jsx","accordion-motion.cjs","stable.cjs","package-lock.json")]]
 report = dict(version=ref["version"],engine=engine,cliSha256=digest(Path(cli)),
               sources={p.as_posix():digest(p) for p in files},cases={},issues=[])

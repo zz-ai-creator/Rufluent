@@ -18,7 +18,7 @@ labels = dict(button="Save", input="Name", select="Mode")
 for theme in ("light", "dark"):
     trace = {}
     def run(action, case, steps=None, app="App"):
-        command = [cli, action, f"apps/gallery/{app}.ruvue", "--backend", "ruvis",
+        command = [cli, action, f"apps/fixtures/{app}.ruvue", "--backend", "ruvis",
                    "--ruvis-path", ruvis, "--theme", theme, "--scale", str(scale), "--json"]
         if steps:
             scenario = out / f"{theme}-{case}.json"

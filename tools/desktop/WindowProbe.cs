@@ -208,17 +208,22 @@ class WindowProbe {
         for (int i=1; i<=17; ++i) if (!names.Contains(prefix + " " + i.ToString("D3"))) return false;
         return true;
     }
-    static int managedReceived;
+    static int managedReceived, beforePid, otherProcess, unavailable, matchedProcess, cacheErrors;
     static void FocusChanged(object source, AutomationFocusChangedEventArgs e) {
         Interlocked.Increment(ref managedReceived);
         try {
             var element = (AutomationElement)source;
-            if (pid<=0 || element.Cached.ProcessId != pid) return;
+            if (pid<=0) { Interlocked.Increment(ref beforePid); return; }
+            if (element.Cached.ProcessId != pid) { Interlocked.Increment(ref otherProcess); return; }
             var name = element.Cached.Name;
-            lock (notifications) notifications.Add("focusRole:"+element.Cached.ControlType.ProgrammaticName);
+            var type = element.Cached.ControlType.ProgrammaticName;
+            Interlocked.Increment(ref matchedProcess);
+            lock (notifications) notifications.Add("focusRole:"+type);
             if (name!="Search" && name!="Row 001" && name!="Item 001") return;
             lock (notifications) notifications.Add("focus:"+name);
-        } catch (ElementNotAvailableException) {}
+        } catch (ElementNotAvailableException) { Interlocked.Increment(ref unavailable); }
+        catch (InvalidOperationException) { Interlocked.Increment(ref cacheErrors); }
+        catch (COMException) { Interlocked.Increment(ref cacheErrors); }
     }
     static bool HasFocusEvent(string label) {
         lock (notifications) return notifications.Contains("focus:"+label);
@@ -335,7 +340,6 @@ class WindowProbe {
         } catch (Exception e) { errors.Add(e.GetType().Name + ": " + e.Message); }
         finally {
             if (client!=null) {
-                results["managedCallbacks"] = managedReceived;
                 results["nativeCallbacks"] = native.Received;
                 results["nativeMatched"] = native.Matched;
                 results["lookupErrors"] = native.LookupErrors;
@@ -344,6 +348,10 @@ class WindowProbe {
                 lock (native.Events) results["nativeFocusEvents"] = native.Events.ToArray();
             }
             Automation.RemoveAllEventHandlers();
+            if (client != null) {
+                results["managedCallbacks"] = managedReceived;
+                results["managedRouting"] = new { beforePid, otherProcess, unavailable, matchedProcess, cacheErrors };
+            }
         }
         lock (notifications) {
             Console.WriteLine(new JavaScriptSerializer().Serialize(new {

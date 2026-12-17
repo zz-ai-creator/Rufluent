@@ -1,0 +1,28 @@
+<script setup lang="ts">
+const props = withDefaults(defineProps<{ label: string; ariaLabel?: string; size?: string; current?: boolean; disabled?: boolean }>(), { ariaLabel: "", size: "medium", current: false, disabled: false })
+const name = computed<string>(() => props.ariaLabel || props.label)
+const small = computed<boolean>(() => props.size === "small")
+const large = computed<boolean>(() => props.size === "large")
+const emit = defineEmits<{ pressed: [label: string] }>()
+function activate() {
+  if (!props.current && !props.disabled) emit('pressed', props.label)
+}
+</script>
+<template>
+  <div class="action" :class="{ small: small, large: large, current: current }" :disabled="disabled" :aria-label="name" @click="activate">
+    <slot name="icon"/>
+    <slot><text>{{ label }}</text></slot>
+  </div>
+</template>
+<style scoped>
+.action { flex-direction: row; align-items: center; justify-content: center; gap: 4px; height: 32px; border-width: 1px; border-color: transparent; border-radius: 4px; padding: 6px; font-size: 14px; line-height: 20px; color: var(--mutedInk, light-dark(#424242, #d6d6d6)); white-space: nowrap; }
+.small { height: 24px; font-size: 12px; line-height: 16px; }
+.large { height: 40px; font-size: 16px; line-height: 22px; padding: 8px; }
+.action:hover { background: var(--subtleHover, light-dark(#f5f5f5, #383838)); color: var(--mutedHover, light-dark(#242424, #ffffff)); }
+.action:active { background: var(--subtlePressed, light-dark(#e0e0e0, #2e2e2e)); color: var(--mutedPressed, light-dark(#242424, #ffffff)); }
+.current { font-weight: 600; }
+.current:hover { background: transparent; color: var(--mutedInk, light-dark(#424242, #d6d6d6)); }
+.current:active { background: transparent; color: var(--mutedInk, light-dark(#424242, #d6d6d6)); }
+.action:disabled { color: var(--disabledInk, light-dark(#bdbdbd, #5c5c5c)); background: transparent; }
+.action:focus-visible { outline: 2px solid var(--focusStroke, light-dark(#000000, #ffffff)); outline-offset: -2px; }
+</style>

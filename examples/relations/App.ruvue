@@ -1,9 +1,9 @@
 <script setup lang="ts">
-import Theme from '../../crates/rufluent/components/Theme.ruvue'
+import RTheme from '../../crates/rufluent/components/RTheme.ruvue'
 import Stack from './Stack.ruvue'
 </script>
 <template>
-  <Window width="400px" height="360px">
-    <Theme><Stack/></Theme>
-  </Window>
+  <window width="400px" height="360px">
+    <RTheme><Stack/></RTheme>
+  </window>
 </template>

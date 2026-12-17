@@ -12,7 +12,7 @@ entry = Path("examples/progress/App.ruvue")
 root = Path(".local/m10/progress")
 ref = json.loads((root/"reference.json").read_text())
 files = [entry,entry.with_name("Progress.ruvue"),Path("tools/progress.py"),Path("tools/preview.py"),
-         *[Path("crates/rufluent/components")/p for p in ("Button.ruvue","Theme.ruvue","feedback/ProgressBar.ruvue")],
+         *[Path("crates/rufluent/components")/p for p in ("RButton.ruvue","RTheme.ruvue","feedback/RProgressBar.ruvue")],
          *[Path("tools/reference")/p for p in ("progress.cjs","progress.jsx","stable.cjs","package-lock.json")]]
 report = dict(version=ref["version"],engine=engine,browser=ref["browser"],cliSha256=digest(Path(cli)),
               sources={p.as_posix():digest(p) for p in files},cases={},issues=[])

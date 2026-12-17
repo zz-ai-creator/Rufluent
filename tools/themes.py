@@ -13,7 +13,7 @@ entry = Path("examples/themes/App.ruvue")
 root = Path(".local/m10/themes")
 sources = [Path(__file__).resolve().relative_to(Path.cwd()), entry, entry.with_name("Sample.ruvue"), Path("catalog/themes.json"),
            *Path("crates/rufluent/themes").glob("*"), Path("tools/reference/themes.jsx"), Path("tools/reference/themes.cjs"),
-           Path("tools/reference/package-lock.json"), Path("tools/preview.py"),Path("crates/rufluent/icons/ChevronDown.ruvue"),*Path("crates/rufluent/components").glob("*.ruvue")]
+           Path("tools/reference/package-lock.json"), Path("tools/preview.py"),Path("crates/rufluent/icons/RChevronDown.ruvue"),*Path("crates/rufluent/components").glob("*.ruvue")]
 report = {"sources": {p.as_posix(): digest(p) for p in sorted(sources)}, "cases": {}}
 failures = []
 for theme in ("light", "dark"):

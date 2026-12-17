@@ -56,6 +56,13 @@ def validate(report):
             if (failed != verdict["failed"] or missing != verdict["missing"]
                     or verdict["passed"] != (not failed and not missing and not verdict["errors"])):
                 raise ValueError("Inconsistent UIA verdict")
+            if "managedRouting" in result:
+                counts = result["managedRouting"]
+                if (set(counts) != {"beforePid","otherProcess","unavailable","matchedProcess","cacheErrors"}
+                        or any(type(n) is not int or n<0 for n in counts.values())
+                        or sum(counts.values())!=result["managedCallbacks"]
+                        or counts["matchedProcess"]!=sum(x.startswith("focusRole:") for x in case["notifications"])):
+                    raise ValueError("Inconsistent managed routing counters")
             if result["keyHoldMs"] != 80:
                 raise ValueError("Wrong key timing")
             for key, label in (("nativeEditorEvent","Search"),("nativeTabEvent","Row 001")):

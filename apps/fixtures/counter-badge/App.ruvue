@@ -1,0 +1,6 @@
+<script setup>
+import Content from '../../../examples/counter-badge/Content.ruvue'
+</script>
+<template>
+  <window title="CounterBadge" width="200px" height="1120px"><Content/></window>
+</template>

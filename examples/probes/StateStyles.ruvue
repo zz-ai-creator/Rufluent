@@ -10,11 +10,11 @@ const h = ref(false)
 function toggle() { a.value = !a.value }
 </script>
 <template>
-  <Window width="180px" height="80px" class="page">
+  <window width="180px" height="80px" class="page">
     <div class="box" :class="{ a:a, b:b, c:c, d:d, e:e, f:f, g:g, h:h }" @click="toggle" accessible-label="Test">
-      <Text>Test</Text>
+      <text>Test</text>
     </div>
-  </Window>
+  </window>
 </template>
 <style scoped>
 .page { color-scheme: light dark; color: light-dark(#222222, #ffffff); }

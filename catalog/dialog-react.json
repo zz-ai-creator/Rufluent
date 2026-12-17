@@ -1,0 +1,2642 @@
+{
+  "browser": "159.0.8154.59",
+  "version": "9.75.0",
+  "cases": {
+    "light-1": [
+      {
+        "action": "Tab",
+        "open": false,
+        "focus": "Open",
+        "changes": [],
+        "boxes": {
+          "Open": {
+            "x": 16,
+            "y": 16,
+            "width": 96,
+            "height": 32,
+            "fontSize": "14px",
+            "fontWeight": "600"
+          },
+          "After": {
+            "x": 128,
+            "y": 16,
+            "width": 96,
+            "height": 32,
+            "fontSize": "14px",
+            "fontWeight": "600"
+          }
+        }
+      },
+      {
+        "action": "Enter",
+        "open": true,
+        "focus": "Cancel",
+        "changes": [
+          [
+            true,
+            "triggerClick"
+          ]
+        ],
+        "boxes": {
+          "Open": {
+            "x": 16,
+            "y": 16,
+            "width": 96,
+            "height": 32,
+            "fontSize": "14px",
+            "fontWeight": "600"
+          },
+          "After": {
+            "x": 128,
+            "y": 16,
+            "width": 96,
+            "height": 32,
+            "fontSize": "14px",
+            "fontWeight": "600"
+          },
+          "fui-DialogSurface": {
+            "x": 100,
+            "y": 223,
+            "width": 600,
+            "height": 154,
+            "fontSize": "14px",
+            "fontWeight": "400"
+          },
+          "fui-DialogTitle": {
+            "x": 125,
+            "y": 248,
+            "width": 550,
+            "height": 28,
+            "fontSize": "20px",
+            "fontWeight": "600"
+          },
+          "fui-DialogContent": {
+            "x": 123,
+            "y": 282,
+            "width": 554,
+            "height": 32,
+            "fontSize": "14px",
+            "fontWeight": "400"
+          },
+          "fui-DialogActions": {
+            "x": 475,
+            "y": 320,
+            "width": 200,
+            "height": 32,
+            "fontSize": "14px",
+            "fontWeight": "400"
+          },
+          "Cancel": {
+            "x": 475,
+            "y": 320,
+            "width": 96,
+            "height": 32,
+            "fontSize": "14px",
+            "fontWeight": "600"
+          },
+          "Save": {
+            "x": 579,
+            "y": 320,
+            "width": 96,
+            "height": 32,
+            "fontSize": "14px",
+            "fontWeight": "600"
+          }
+        },
+        "modal": "true",
+        "title": "Save changes?",
+        "frames": [
+          "6ca638a5eb5a03597b0f4b3f7877b6278a479cb936288398d6f1e583b69bf41e",
+          "6ca638a5eb5a03597b0f4b3f7877b6278a479cb936288398d6f1e583b69bf41e",
+          "6ca638a5eb5a03597b0f4b3f7877b6278a479cb936288398d6f1e583b69bf41e",
+          "6ca638a5eb5a03597b0f4b3f7877b6278a479cb936288398d6f1e583b69bf41e",
+          "6ca638a5eb5a03597b0f4b3f7877b6278a479cb936288398d6f1e583b69bf41e"
+        ]
+      },
+      {
+        "action": "Tab",
+        "open": true,
+        "focus": "Save",
+        "changes": [
+          [
+            true,
+            "triggerClick"
+          ]
+        ],
+        "boxes": {
+          "Open": {
+            "x": 16,
+            "y": 16,
+            "width": 96,
+            "height": 32,
+            "fontSize": "14px",
+            "fontWeight": "600"
+          },
+          "After": {
+            "x": 128,
+            "y": 16,
+            "width": 96,
+            "height": 32,
+            "fontSize": "14px",
+            "fontWeight": "600"
+          },
+          "fui-DialogSurface": {
+            "x": 100,
+            "y": 223,
+            "width": 600,
+            "height": 154,
+            "fontSize": "14px",
+            "fontWeight": "400"
+          },
+          "fui-DialogTitle": {
+            "x": 125,
+            "y": 248,
+            "width": 550,
+            "height": 28,
+            "fontSize": "20px",
+            "fontWeight": "600"
+          },
+          "fui-DialogContent": {
+            "x": 123,
+            "y": 282,
+            "width": 554,
+            "height": 32,
+            "fontSize": "14px",
+            "fontWeight": "400"
+          },
+          "fui-DialogActions": {
+            "x": 475,
+            "y": 320,
+            "width": 200,
+            "height": 32,
+            "fontSize": "14px",
+            "fontWeight": "400"
+          },
+          "Cancel": {
+            "x": 475,
+            "y": 320,
+            "width": 96,
+            "height": 32,
+            "fontSize": "14px",
+            "fontWeight": "600"
+          },
+          "Save": {
+            "x": 579,
+            "y": 320,
+            "width": 96,
+            "height": 32,
+            "fontSize": "14px",
+            "fontWeight": "600"
+          }
+        },
+        "modal": "true",
+        "title": "Save changes?"
+      },
+      {
+        "action": "Tab",
+        "open": true,
+        "focus": "Cancel",
+        "changes": [
+          [
+            true,
+            "triggerClick"
+          ]
+        ],
+        "boxes": {
+          "Open": {
+            "x": 16,
+            "y": 16,
+            "width": 96,
+            "height": 32,
+            "fontSize": "14px",
+            "fontWeight": "600"
+          },
+          "After": {
+            "x": 128,
+            "y": 16,
+            "width": 96,
+            "height": 32,
+            "fontSize": "14px",
+            "fontWeight": "600"
+          },
+          "fui-DialogSurface": {
+            "x": 100,
+            "y": 223,
+            "width": 600,
+            "height": 154,
+            "fontSize": "14px",
+            "fontWeight": "400"
+          },
+          "fui-DialogTitle": {
+            "x": 125,
+            "y": 248,
+            "width": 550,
+            "height": 28,
+            "fontSize": "20px",
+            "fontWeight": "600"
+          },
+          "fui-DialogContent": {
+            "x": 123,
+            "y": 282,
+            "width": 554,
+            "height": 32,
+            "fontSize": "14px",
+            "fontWeight": "400"
+          },
+          "fui-DialogActions": {
+            "x": 475,
+            "y": 320,
+            "width": 200,
+            "height": 32,
+            "fontSize": "14px",
+            "fontWeight": "400"
+          },
+          "Cancel": {
+            "x": 475,
+            "y": 320,
+            "width": 96,
+            "height": 32,
+            "fontSize": "14px",
+            "fontWeight": "600"
+          },
+          "Save": {
+            "x": 579,
+            "y": 320,
+            "width": 96,
+            "height": 32,
+            "fontSize": "14px",
+            "fontWeight": "600"
+          }
+        },
+        "modal": "true",
+        "title": "Save changes?"
+      },
+      {
+        "action": "Shift+Tab",
+        "open": true,
+        "focus": "Save",
+        "changes": [
+          [
+            true,
+            "triggerClick"
+          ]
+        ],
+        "boxes": {
+          "Open": {
+            "x": 16,
+            "y": 16,
+            "width": 96,
+            "height": 32,
+            "fontSize": "14px",
+            "fontWeight": "600"
+          },
+          "After": {
+            "x": 128,
+            "y": 16,
+            "width": 96,
+            "height": 32,
+            "fontSize": "14px",
+            "fontWeight": "600"
+          },
+          "fui-DialogSurface": {
+            "x": 100,
+            "y": 223,
+            "width": 600,
+            "height": 154,
+            "fontSize": "14px",
+            "fontWeight": "400"
+          },
+          "fui-DialogTitle": {
+            "x": 125,
+            "y": 248,
+            "width": 550,
+            "height": 28,
+            "fontSize": "20px",
+            "fontWeight": "600"
+          },
+          "fui-DialogContent": {
+            "x": 123,
+            "y": 282,
+            "width": 554,
+            "height": 32,
+            "fontSize": "14px",
+            "fontWeight": "400"
+          },
+          "fui-DialogActions": {
+            "x": 475,
+            "y": 320,
+            "width": 200,
+            "height": 32,
+            "fontSize": "14px",
+            "fontWeight": "400"
+          },
+          "Cancel": {
+            "x": 475,
+            "y": 320,
+            "width": 96,
+            "height": 32,
+            "fontSize": "14px",
+            "fontWeight": "600"
+          },
+          "Save": {
+            "x": 579,
+            "y": 320,
+            "width": 96,
+            "height": 32,
+            "fontSize": "14px",
+            "fontWeight": "600"
+          }
+        },
+        "modal": "true",
+        "title": "Save changes?"
+      },
+      {
+        "action": "Escape",
+        "open": false,
+        "focus": "Open",
+        "changes": [
+          [
+            true,
+            "triggerClick"
+          ],
+          [
+            false,
+            "escapeKeyDown"
+          ]
+        ],
+        "boxes": {
+          "Open": {
+            "x": 16,
+            "y": 16,
+            "width": 96,
+            "height": 32,
+            "fontSize": "14px",
+            "fontWeight": "600"
+          },
+          "After": {
+            "x": 128,
+            "y": 16,
+            "width": 96,
+            "height": 32,
+            "fontSize": "14px",
+            "fontWeight": "600"
+          }
+        }
+      },
+      {
+        "action": "Enter",
+        "open": true,
+        "focus": "Cancel",
+        "changes": [
+          [
+            true,
+            "triggerClick"
+          ],
+          [
+            false,
+            "escapeKeyDown"
+          ],
+          [
+            true,
+            "triggerClick"
+          ]
+        ],
+        "boxes": {
+          "Open": {
+            "x": 16,
+            "y": 16,
+            "width": 96,
+            "height": 32,
+            "fontSize": "14px",
+            "fontWeight": "600"
+          },
+          "After": {
+            "x": 128,
+            "y": 16,
+            "width": 96,
+            "height": 32,
+            "fontSize": "14px",
+            "fontWeight": "600"
+          },
+          "fui-DialogSurface": {
+            "x": 100,
+            "y": 223,
+            "width": 600,
+            "height": 154,
+            "fontSize": "14px",
+            "fontWeight": "400"
+          },
+          "fui-DialogTitle": {
+            "x": 125,
+            "y": 248,
+            "width": 550,
+            "height": 28,
+            "fontSize": "20px",
+            "fontWeight": "600"
+          },
+          "fui-DialogContent": {
+            "x": 123,
+            "y": 282,
+            "width": 554,
+            "height": 32,
+            "fontSize": "14px",
+            "fontWeight": "400"
+          },
+          "fui-DialogActions": {
+            "x": 475,
+            "y": 320,
+            "width": 200,
+            "height": 32,
+            "fontSize": "14px",
+            "fontWeight": "400"
+          },
+          "Cancel": {
+            "x": 475,
+            "y": 320,
+            "width": 96,
+            "height": 32,
+            "fontSize": "14px",
+            "fontWeight": "600"
+          },
+          "Save": {
+            "x": 579,
+            "y": 320,
+            "width": 96,
+            "height": 32,
+            "fontSize": "14px",
+            "fontWeight": "600"
+          }
+        },
+        "modal": "true",
+        "title": "Save changes?"
+      },
+      {
+        "action": "Enter",
+        "open": false,
+        "focus": "Open",
+        "changes": [
+          [
+            true,
+            "triggerClick"
+          ],
+          [
+            false,
+            "escapeKeyDown"
+          ],
+          [
+            true,
+            "triggerClick"
+          ],
+          [
+            false,
+            "triggerClick"
+          ]
+        ],
+        "boxes": {
+          "Open": {
+            "x": 16,
+            "y": 16,
+            "width": 96,
+            "height": 32,
+            "fontSize": "14px",
+            "fontWeight": "600"
+          },
+          "After": {
+            "x": 128,
+            "y": 16,
+            "width": 96,
+            "height": 32,
+            "fontSize": "14px",
+            "fontWeight": "600"
+          }
+        }
+      },
+      {
+        "action": "open",
+        "open": true,
+        "focus": "Cancel",
+        "changes": [
+          [
+            true,
+            "triggerClick"
+          ],
+          [
+            false,
+            "escapeKeyDown"
+          ],
+          [
+            true,
+            "triggerClick"
+          ],
+          [
+            false,
+            "triggerClick"
+          ],
+          [
+            true,
+            "triggerClick"
+          ]
+        ],
+        "boxes": {
+          "Open": {
+            "x": 16,
+            "y": 16,
+            "width": 96,
+            "height": 32,
+            "fontSize": "14px",
+            "fontWeight": "600"
+          },
+          "After": {
+            "x": 128,
+            "y": 16,
+            "width": 96,
+            "height": 32,
+            "fontSize": "14px",
+            "fontWeight": "600"
+          },
+          "fui-DialogSurface": {
+            "x": 100,
+            "y": 223,
+            "width": 600,
+            "height": 154,
+            "fontSize": "14px",
+            "fontWeight": "400"
+          },
+          "fui-DialogTitle": {
+            "x": 125,
+            "y": 248,
+            "width": 550,
+            "height": 28,
+            "fontSize": "20px",
+            "fontWeight": "600"
+          },
+          "fui-DialogContent": {
+            "x": 123,
+            "y": 282,
+            "width": 554,
+            "height": 32,
+            "fontSize": "14px",
+            "fontWeight": "400"
+          },
+          "fui-DialogActions": {
+            "x": 475,
+            "y": 320,
+            "width": 200,
+            "height": 32,
+            "fontSize": "14px",
+            "fontWeight": "400"
+          },
+          "Cancel": {
+            "x": 475,
+            "y": 320,
+            "width": 96,
+            "height": 32,
+            "fontSize": "14px",
+            "fontWeight": "600"
+          },
+          "Save": {
+            "x": 579,
+            "y": 320,
+            "width": 96,
+            "height": 32,
+            "fontSize": "14px",
+            "fontWeight": "600"
+          }
+        },
+        "modal": "true",
+        "title": "Save changes?"
+      },
+      {
+        "action": "outside",
+        "open": false,
+        "focus": null,
+        "changes": [
+          [
+            true,
+            "triggerClick"
+          ],
+          [
+            false,
+            "escapeKeyDown"
+          ],
+          [
+            true,
+            "triggerClick"
+          ],
+          [
+            false,
+            "triggerClick"
+          ],
+          [
+            true,
+            "triggerClick"
+          ],
+          [
+            false,
+            "backdropClick"
+          ]
+        ],
+        "boxes": {
+          "Open": {
+            "x": 16,
+            "y": 16,
+            "width": 96,
+            "height": 32,
+            "fontSize": "14px",
+            "fontWeight": "600"
+          },
+          "After": {
+            "x": 128,
+            "y": 16,
+            "width": 96,
+            "height": 32,
+            "fontSize": "14px",
+            "fontWeight": "600"
+          }
+        },
+        "focusHistory": [
+          null,
+          null,
+          null
+        ]
+      }
+    ],
+    "light-2": [
+      {
+        "action": "Tab",
+        "open": false,
+        "focus": "Open",
+        "changes": [],
+        "boxes": {
+          "Open": {
+            "x": 16,
+            "y": 16,
+            "width": 96,
+            "height": 32,
+            "fontSize": "14px",
+            "fontWeight": "600"
+          },
+          "After": {
+            "x": 128,
+            "y": 16,
+            "width": 96,
+            "height": 32,
+            "fontSize": "14px",
+            "fontWeight": "600"
+          }
+        }
+      },
+      {
+        "action": "Enter",
+        "open": true,
+        "focus": "Cancel",
+        "changes": [
+          [
+            true,
+            "triggerClick"
+          ]
+        ],
+        "boxes": {
+          "Open": {
+            "x": 16,
+            "y": 16,
+            "width": 96,
+            "height": 32,
+            "fontSize": "14px",
+            "fontWeight": "600"
+          },
+          "After": {
+            "x": 128,
+            "y": 16,
+            "width": 96,
+            "height": 32,
+            "fontSize": "14px",
+            "fontWeight": "600"
+          },
+          "fui-DialogSurface": {
+            "x": 100,
+            "y": 223,
+            "width": 600,
+            "height": 154,
+            "fontSize": "14px",
+            "fontWeight": "400"
+          },
+          "fui-DialogTitle": {
+            "x": 125,
+            "y": 248,
+            "width": 550,
+            "height": 28,
+            "fontSize": "20px",
+            "fontWeight": "600"
+          },
+          "fui-DialogContent": {
+            "x": 123,
+            "y": 282,
+            "width": 554,
+            "height": 32,
+            "fontSize": "14px",
+            "fontWeight": "400"
+          },
+          "fui-DialogActions": {
+            "x": 475,
+            "y": 320,
+            "width": 200,
+            "height": 32,
+            "fontSize": "14px",
+            "fontWeight": "400"
+          },
+          "Cancel": {
+            "x": 475,
+            "y": 320,
+            "width": 96,
+            "height": 32,
+            "fontSize": "14px",
+            "fontWeight": "600"
+          },
+          "Save": {
+            "x": 579,
+            "y": 320,
+            "width": 96,
+            "height": 32,
+            "fontSize": "14px",
+            "fontWeight": "600"
+          }
+        },
+        "modal": "true",
+        "title": "Save changes?",
+        "frames": [
+          "a8ce37c21919431f611aff7e66c9bd4ecddbb4053cf46595737baa60f9340871",
+          "a8ce37c21919431f611aff7e66c9bd4ecddbb4053cf46595737baa60f9340871",
+          "a8ce37c21919431f611aff7e66c9bd4ecddbb4053cf46595737baa60f9340871",
+          "a8ce37c21919431f611aff7e66c9bd4ecddbb4053cf46595737baa60f9340871",
+          "a8ce37c21919431f611aff7e66c9bd4ecddbb4053cf46595737baa60f9340871"
+        ]
+      },
+      {
+        "action": "Tab",
+        "open": true,
+        "focus": "Save",
+        "changes": [
+          [
+            true,
+            "triggerClick"
+          ]
+        ],
+        "boxes": {
+          "Open": {
+            "x": 16,
+            "y": 16,
+            "width": 96,
+            "height": 32,
+            "fontSize": "14px",
+            "fontWeight": "600"
+          },
+          "After": {
+            "x": 128,
+            "y": 16,
+            "width": 96,
+            "height": 32,
+            "fontSize": "14px",
+            "fontWeight": "600"
+          },
+          "fui-DialogSurface": {
+            "x": 100,
+            "y": 223,
+            "width": 600,
+            "height": 154,
+            "fontSize": "14px",
+            "fontWeight": "400"
+          },
+          "fui-DialogTitle": {
+            "x": 125,
+            "y": 248,
+            "width": 550,
+            "height": 28,
+            "fontSize": "20px",
+            "fontWeight": "600"
+          },
+          "fui-DialogContent": {
+            "x": 123,
+            "y": 282,
+            "width": 554,
+            "height": 32,
+            "fontSize": "14px",
+            "fontWeight": "400"
+          },
+          "fui-DialogActions": {
+            "x": 475,
+            "y": 320,
+            "width": 200,
+            "height": 32,
+            "fontSize": "14px",
+            "fontWeight": "400"
+          },
+          "Cancel": {
+            "x": 475,
+            "y": 320,
+            "width": 96,
+            "height": 32,
+            "fontSize": "14px",
+            "fontWeight": "600"
+          },
+          "Save": {
+            "x": 579,
+            "y": 320,
+            "width": 96,
+            "height": 32,
+            "fontSize": "14px",
+            "fontWeight": "600"
+          }
+        },
+        "modal": "true",
+        "title": "Save changes?"
+      },
+      {
+        "action": "Tab",
+        "open": true,
+        "focus": "Cancel",
+        "changes": [
+          [
+            true,
+            "triggerClick"
+          ]
+        ],
+        "boxes": {
+          "Open": {
+            "x": 16,
+            "y": 16,
+            "width": 96,
+            "height": 32,
+            "fontSize": "14px",
+            "fontWeight": "600"
+          },
+          "After": {
+            "x": 128,
+            "y": 16,
+            "width": 96,
+            "height": 32,
+            "fontSize": "14px",
+            "fontWeight": "600"
+          },
+          "fui-DialogSurface": {
+            "x": 100,
+            "y": 223,
+            "width": 600,
+            "height": 154,
+            "fontSize": "14px",
+            "fontWeight": "400"
+          },
+          "fui-DialogTitle": {
+            "x": 125,
+            "y": 248,
+            "width": 550,
+            "height": 28,
+            "fontSize": "20px",
+            "fontWeight": "600"
+          },
+          "fui-DialogContent": {
+            "x": 123,
+            "y": 282,
+            "width": 554,
+            "height": 32,
+            "fontSize": "14px",
+            "fontWeight": "400"
+          },
+          "fui-DialogActions": {
+            "x": 475,
+            "y": 320,
+            "width": 200,
+            "height": 32,
+            "fontSize": "14px",
+            "fontWeight": "400"
+          },
+          "Cancel": {
+            "x": 475,
+            "y": 320,
+            "width": 96,
+            "height": 32,
+            "fontSize": "14px",
+            "fontWeight": "600"
+          },
+          "Save": {
+            "x": 579,
+            "y": 320,
+            "width": 96,
+            "height": 32,
+            "fontSize": "14px",
+            "fontWeight": "600"
+          }
+        },
+        "modal": "true",
+        "title": "Save changes?"
+      },
+      {
+        "action": "Shift+Tab",
+        "open": true,
+        "focus": "Save",
+        "changes": [
+          [
+            true,
+            "triggerClick"
+          ]
+        ],
+        "boxes": {
+          "Open": {
+            "x": 16,
+            "y": 16,
+            "width": 96,
+            "height": 32,
+            "fontSize": "14px",
+            "fontWeight": "600"
+          },
+          "After": {
+            "x": 128,
+            "y": 16,
+            "width": 96,
+            "height": 32,
+            "fontSize": "14px",
+            "fontWeight": "600"
+          },
+          "fui-DialogSurface": {
+            "x": 100,
+            "y": 223,
+            "width": 600,
+            "height": 154,
+            "fontSize": "14px",
+            "fontWeight": "400"
+          },
+          "fui-DialogTitle": {
+            "x": 125,
+            "y": 248,
+            "width": 550,
+            "height": 28,
+            "fontSize": "20px",
+            "fontWeight": "600"
+          },
+          "fui-DialogContent": {
+            "x": 123,
+            "y": 282,
+            "width": 554,
+            "height": 32,
+            "fontSize": "14px",
+            "fontWeight": "400"
+          },
+          "fui-DialogActions": {
+            "x": 475,
+            "y": 320,
+            "width": 200,
+            "height": 32,
+            "fontSize": "14px",
+            "fontWeight": "400"
+          },
+          "Cancel": {
+            "x": 475,
+            "y": 320,
+            "width": 96,
+            "height": 32,
+            "fontSize": "14px",
+            "fontWeight": "600"
+          },
+          "Save": {
+            "x": 579,
+            "y": 320,
+            "width": 96,
+            "height": 32,
+            "fontSize": "14px",
+            "fontWeight": "600"
+          }
+        },
+        "modal": "true",
+        "title": "Save changes?"
+      },
+      {
+        "action": "Escape",
+        "open": false,
+        "focus": "Open",
+        "changes": [
+          [
+            true,
+            "triggerClick"
+          ],
+          [
+            false,
+            "escapeKeyDown"
+          ]
+        ],
+        "boxes": {
+          "Open": {
+            "x": 16,
+            "y": 16,
+            "width": 96,
+            "height": 32,
+            "fontSize": "14px",
+            "fontWeight": "600"
+          },
+          "After": {
+            "x": 128,
+            "y": 16,
+            "width": 96,
+            "height": 32,
+            "fontSize": "14px",
+            "fontWeight": "600"
+          }
+        }
+      },
+      {
+        "action": "Enter",
+        "open": true,
+        "focus": "Cancel",
+        "changes": [
+          [
+            true,
+            "triggerClick"
+          ],
+          [
+            false,
+            "escapeKeyDown"
+          ],
+          [
+            true,
+            "triggerClick"
+          ]
+        ],
+        "boxes": {
+          "Open": {
+            "x": 16,
+            "y": 16,
+            "width": 96,
+            "height": 32,
+            "fontSize": "14px",
+            "fontWeight": "600"
+          },
+          "After": {
+            "x": 128,
+            "y": 16,
+            "width": 96,
+            "height": 32,
+            "fontSize": "14px",
+            "fontWeight": "600"
+          },
+          "fui-DialogSurface": {
+            "x": 100,
+            "y": 223,
+            "width": 600,
+            "height": 154,
+            "fontSize": "14px",
+            "fontWeight": "400"
+          },
+          "fui-DialogTitle": {
+            "x": 125,
+            "y": 248,
+            "width": 550,
+            "height": 28,
+            "fontSize": "20px",
+            "fontWeight": "600"
+          },
+          "fui-DialogContent": {
+            "x": 123,
+            "y": 282,
+            "width": 554,
+            "height": 32,
+            "fontSize": "14px",
+            "fontWeight": "400"
+          },
+          "fui-DialogActions": {
+            "x": 475,
+            "y": 320,
+            "width": 200,
+            "height": 32,
+            "fontSize": "14px",
+            "fontWeight": "400"
+          },
+          "Cancel": {
+            "x": 475,
+            "y": 320,
+            "width": 96,
+            "height": 32,
+            "fontSize": "14px",
+            "fontWeight": "600"
+          },
+          "Save": {
+            "x": 579,
+            "y": 320,
+            "width": 96,
+            "height": 32,
+            "fontSize": "14px",
+            "fontWeight": "600"
+          }
+        },
+        "modal": "true",
+        "title": "Save changes?"
+      },
+      {
+        "action": "Enter",
+        "open": false,
+        "focus": "Open",
+        "changes": [
+          [
+            true,
+            "triggerClick"
+          ],
+          [
+            false,
+            "escapeKeyDown"
+          ],
+          [
+            true,
+            "triggerClick"
+          ],
+          [
+            false,
+            "triggerClick"
+          ]
+        ],
+        "boxes": {
+          "Open": {
+            "x": 16,
+            "y": 16,
+            "width": 96,
+            "height": 32,
+            "fontSize": "14px",
+            "fontWeight": "600"
+          },
+          "After": {
+            "x": 128,
+            "y": 16,
+            "width": 96,
+            "height": 32,
+            "fontSize": "14px",
+            "fontWeight": "600"
+          }
+        }
+      },
+      {
+        "action": "open",
+        "open": true,
+        "focus": "Cancel",
+        "changes": [
+          [
+            true,
+            "triggerClick"
+          ],
+          [
+            false,
+            "escapeKeyDown"
+          ],
+          [
+            true,
+            "triggerClick"
+          ],
+          [
+            false,
+            "triggerClick"
+          ],
+          [
+            true,
+            "triggerClick"
+          ]
+        ],
+        "boxes": {
+          "Open": {
+            "x": 16,
+            "y": 16,
+            "width": 96,
+            "height": 32,
+            "fontSize": "14px",
+            "fontWeight": "600"
+          },
+          "After": {
+            "x": 128,
+            "y": 16,
+            "width": 96,
+            "height": 32,
+            "fontSize": "14px",
+            "fontWeight": "600"
+          },
+          "fui-DialogSurface": {
+            "x": 100,
+            "y": 223,
+            "width": 600,
+            "height": 154,
+            "fontSize": "14px",
+            "fontWeight": "400"
+          },
+          "fui-DialogTitle": {
+            "x": 125,
+            "y": 248,
+            "width": 550,
+            "height": 28,
+            "fontSize": "20px",
+            "fontWeight": "600"
+          },
+          "fui-DialogContent": {
+            "x": 123,
+            "y": 282,
+            "width": 554,
+            "height": 32,
+            "fontSize": "14px",
+            "fontWeight": "400"
+          },
+          "fui-DialogActions": {
+            "x": 475,
+            "y": 320,
+            "width": 200,
+            "height": 32,
+            "fontSize": "14px",
+            "fontWeight": "400"
+          },
+          "Cancel": {
+            "x": 475,
+            "y": 320,
+            "width": 96,
+            "height": 32,
+            "fontSize": "14px",
+            "fontWeight": "600"
+          },
+          "Save": {
+            "x": 579,
+            "y": 320,
+            "width": 96,
+            "height": 32,
+            "fontSize": "14px",
+            "fontWeight": "600"
+          }
+        },
+        "modal": "true",
+        "title": "Save changes?"
+      },
+      {
+        "action": "outside",
+        "open": false,
+        "focus": null,
+        "changes": [
+          [
+            true,
+            "triggerClick"
+          ],
+          [
+            false,
+            "escapeKeyDown"
+          ],
+          [
+            true,
+            "triggerClick"
+          ],
+          [
+            false,
+            "triggerClick"
+          ],
+          [
+            true,
+            "triggerClick"
+          ],
+          [
+            false,
+            "backdropClick"
+          ]
+        ],
+        "boxes": {
+          "Open": {
+            "x": 16,
+            "y": 16,
+            "width": 96,
+            "height": 32,
+            "fontSize": "14px",
+            "fontWeight": "600"
+          },
+          "After": {
+            "x": 128,
+            "y": 16,
+            "width": 96,
+            "height": 32,
+            "fontSize": "14px",
+            "fontWeight": "600"
+          }
+        },
+        "focusHistory": [
+          null,
+          null,
+          null
+        ]
+      }
+    ],
+    "dark-1": [
+      {
+        "action": "Tab",
+        "open": false,
+        "focus": "Open",
+        "changes": [],
+        "boxes": {
+          "Open": {
+            "x": 16,
+            "y": 16,
+            "width": 96,
+            "height": 32,
+            "fontSize": "14px",
+            "fontWeight": "600"
+          },
+          "After": {
+            "x": 128,
+            "y": 16,
+            "width": 96,
+            "height": 32,
+            "fontSize": "14px",
+            "fontWeight": "600"
+          }
+        }
+      },
+      {
+        "action": "Enter",
+        "open": true,
+        "focus": "Cancel",
+        "changes": [
+          [
+            true,
+            "triggerClick"
+          ]
+        ],
+        "boxes": {
+          "Open": {
+            "x": 16,
+            "y": 16,
+            "width": 96,
+            "height": 32,
+            "fontSize": "14px",
+            "fontWeight": "600"
+          },
+          "After": {
+            "x": 128,
+            "y": 16,
+            "width": 96,
+            "height": 32,
+            "fontSize": "14px",
+            "fontWeight": "600"
+          },
+          "fui-DialogSurface": {
+            "x": 100,
+            "y": 223,
+            "width": 600,
+            "height": 154,
+            "fontSize": "14px",
+            "fontWeight": "400"
+          },
+          "fui-DialogTitle": {
+            "x": 125,
+            "y": 248,
+            "width": 550,
+            "height": 28,
+            "fontSize": "20px",
+            "fontWeight": "600"
+          },
+          "fui-DialogContent": {
+            "x": 123,
+            "y": 282,
+            "width": 554,
+            "height": 32,
+            "fontSize": "14px",
+            "fontWeight": "400"
+          },
+          "fui-DialogActions": {
+            "x": 475,
+            "y": 320,
+            "width": 200,
+            "height": 32,
+            "fontSize": "14px",
+            "fontWeight": "400"
+          },
+          "Cancel": {
+            "x": 475,
+            "y": 320,
+            "width": 96,
+            "height": 32,
+            "fontSize": "14px",
+            "fontWeight": "600"
+          },
+          "Save": {
+            "x": 579,
+            "y": 320,
+            "width": 96,
+            "height": 32,
+            "fontSize": "14px",
+            "fontWeight": "600"
+          }
+        },
+        "modal": "true",
+        "title": "Save changes?",
+        "frames": [
+          "1de09023e507014ff98c3f75158a69ada5c32535f446b390c3aca99dc996348d",
+          "1de09023e507014ff98c3f75158a69ada5c32535f446b390c3aca99dc996348d",
+          "1de09023e507014ff98c3f75158a69ada5c32535f446b390c3aca99dc996348d",
+          "1de09023e507014ff98c3f75158a69ada5c32535f446b390c3aca99dc996348d",
+          "1de09023e507014ff98c3f75158a69ada5c32535f446b390c3aca99dc996348d"
+        ]
+      },
+      {
+        "action": "Tab",
+        "open": true,
+        "focus": "Save",
+        "changes": [
+          [
+            true,
+            "triggerClick"
+          ]
+        ],
+        "boxes": {
+          "Open": {
+            "x": 16,
+            "y": 16,
+            "width": 96,
+            "height": 32,
+            "fontSize": "14px",
+            "fontWeight": "600"
+          },
+          "After": {
+            "x": 128,
+            "y": 16,
+            "width": 96,
+            "height": 32,
+            "fontSize": "14px",
+            "fontWeight": "600"
+          },
+          "fui-DialogSurface": {
+            "x": 100,
+            "y": 223,
+            "width": 600,
+            "height": 154,
+            "fontSize": "14px",
+            "fontWeight": "400"
+          },
+          "fui-DialogTitle": {
+            "x": 125,
+            "y": 248,
+            "width": 550,
+            "height": 28,
+            "fontSize": "20px",
+            "fontWeight": "600"
+          },
+          "fui-DialogContent": {
+            "x": 123,
+            "y": 282,
+            "width": 554,
+            "height": 32,
+            "fontSize": "14px",
+            "fontWeight": "400"
+          },
+          "fui-DialogActions": {
+            "x": 475,
+            "y": 320,
+            "width": 200,
+            "height": 32,
+            "fontSize": "14px",
+            "fontWeight": "400"
+          },
+          "Cancel": {
+            "x": 475,
+            "y": 320,
+            "width": 96,
+            "height": 32,
+            "fontSize": "14px",
+            "fontWeight": "600"
+          },
+          "Save": {
+            "x": 579,
+            "y": 320,
+            "width": 96,
+            "height": 32,
+            "fontSize": "14px",
+            "fontWeight": "600"
+          }
+        },
+        "modal": "true",
+        "title": "Save changes?"
+      },
+      {
+        "action": "Tab",
+        "open": true,
+        "focus": "Cancel",
+        "changes": [
+          [
+            true,
+            "triggerClick"
+          ]
+        ],
+        "boxes": {
+          "Open": {
+            "x": 16,
+            "y": 16,
+            "width": 96,
+            "height": 32,
+            "fontSize": "14px",
+            "fontWeight": "600"
+          },
+          "After": {
+            "x": 128,
+            "y": 16,
+            "width": 96,
+            "height": 32,
+            "fontSize": "14px",
+            "fontWeight": "600"
+          },
+          "fui-DialogSurface": {
+            "x": 100,
+            "y": 223,
+            "width": 600,
+            "height": 154,
+            "fontSize": "14px",
+            "fontWeight": "400"
+          },
+          "fui-DialogTitle": {
+            "x": 125,
+            "y": 248,
+            "width": 550,
+            "height": 28,
+            "fontSize": "20px",
+            "fontWeight": "600"
+          },
+          "fui-DialogContent": {
+            "x": 123,
+            "y": 282,
+            "width": 554,
+            "height": 32,
+            "fontSize": "14px",
+            "fontWeight": "400"
+          },
+          "fui-DialogActions": {
+            "x": 475,
+            "y": 320,
+            "width": 200,
+            "height": 32,
+            "fontSize": "14px",
+            "fontWeight": "400"
+          },
+          "Cancel": {
+            "x": 475,
+            "y": 320,
+            "width": 96,
+            "height": 32,
+            "fontSize": "14px",
+            "fontWeight": "600"
+          },
+          "Save": {
+            "x": 579,
+            "y": 320,
+            "width": 96,
+            "height": 32,
+            "fontSize": "14px",
+            "fontWeight": "600"
+          }
+        },
+        "modal": "true",
+        "title": "Save changes?"
+      },
+      {
+        "action": "Shift+Tab",
+        "open": true,
+        "focus": "Save",
+        "changes": [
+          [
+            true,
+            "triggerClick"
+          ]
+        ],
+        "boxes": {
+          "Open": {
+            "x": 16,
+            "y": 16,
+            "width": 96,
+            "height": 32,
+            "fontSize": "14px",
+            "fontWeight": "600"
+          },
+          "After": {
+            "x": 128,
+            "y": 16,
+            "width": 96,
+            "height": 32,
+            "fontSize": "14px",
+            "fontWeight": "600"
+          },
+          "fui-DialogSurface": {
+            "x": 100,
+            "y": 223,
+            "width": 600,
+            "height": 154,
+            "fontSize": "14px",
+            "fontWeight": "400"
+          },
+          "fui-DialogTitle": {
+            "x": 125,
+            "y": 248,
+            "width": 550,
+            "height": 28,
+            "fontSize": "20px",
+            "fontWeight": "600"
+          },
+          "fui-DialogContent": {
+            "x": 123,
+            "y": 282,
+            "width": 554,
+            "height": 32,
+            "fontSize": "14px",
+            "fontWeight": "400"
+          },
+          "fui-DialogActions": {
+            "x": 475,
+            "y": 320,
+            "width": 200,
+            "height": 32,
+            "fontSize": "14px",
+            "fontWeight": "400"
+          },
+          "Cancel": {
+            "x": 475,
+            "y": 320,
+            "width": 96,
+            "height": 32,
+            "fontSize": "14px",
+            "fontWeight": "600"
+          },
+          "Save": {
+            "x": 579,
+            "y": 320,
+            "width": 96,
+            "height": 32,
+            "fontSize": "14px",
+            "fontWeight": "600"
+          }
+        },
+        "modal": "true",
+        "title": "Save changes?"
+      },
+      {
+        "action": "Escape",
+        "open": false,
+        "focus": "Open",
+        "changes": [
+          [
+            true,
+            "triggerClick"
+          ],
+          [
+            false,
+            "escapeKeyDown"
+          ]
+        ],
+        "boxes": {
+          "Open": {
+            "x": 16,
+            "y": 16,
+            "width": 96,
+            "height": 32,
+            "fontSize": "14px",
+            "fontWeight": "600"
+          },
+          "After": {
+            "x": 128,
+            "y": 16,
+            "width": 96,
+            "height": 32,
+            "fontSize": "14px",
+            "fontWeight": "600"
+          }
+        }
+      },
+      {
+        "action": "Enter",
+        "open": true,
+        "focus": "Cancel",
+        "changes": [
+          [
+            true,
+            "triggerClick"
+          ],
+          [
+            false,
+            "escapeKeyDown"
+          ],
+          [
+            true,
+            "triggerClick"
+          ]
+        ],
+        "boxes": {
+          "Open": {
+            "x": 16,
+            "y": 16,
+            "width": 96,
+            "height": 32,
+            "fontSize": "14px",
+            "fontWeight": "600"
+          },
+          "After": {
+            "x": 128,
+            "y": 16,
+            "width": 96,
+            "height": 32,
+            "fontSize": "14px",
+            "fontWeight": "600"
+          },
+          "fui-DialogSurface": {
+            "x": 100,
+            "y": 223,
+            "width": 600,
+            "height": 154,
+            "fontSize": "14px",
+            "fontWeight": "400"
+          },
+          "fui-DialogTitle": {
+            "x": 125,
+            "y": 248,
+            "width": 550,
+            "height": 28,
+            "fontSize": "20px",
+            "fontWeight": "600"
+          },
+          "fui-DialogContent": {
+            "x": 123,
+            "y": 282,
+            "width": 554,
+            "height": 32,
+            "fontSize": "14px",
+            "fontWeight": "400"
+          },
+          "fui-DialogActions": {
+            "x": 475,
+            "y": 320,
+            "width": 200,
+            "height": 32,
+            "fontSize": "14px",
+            "fontWeight": "400"
+          },
+          "Cancel": {
+            "x": 475,
+            "y": 320,
+            "width": 96,
+            "height": 32,
+            "fontSize": "14px",
+            "fontWeight": "600"
+          },
+          "Save": {
+            "x": 579,
+            "y": 320,
+            "width": 96,
+            "height": 32,
+            "fontSize": "14px",
+            "fontWeight": "600"
+          }
+        },
+        "modal": "true",
+        "title": "Save changes?"
+      },
+      {
+        "action": "Enter",
+        "open": false,
+        "focus": "Open",
+        "changes": [
+          [
+            true,
+            "triggerClick"
+          ],
+          [
+            false,
+            "escapeKeyDown"
+          ],
+          [
+            true,
+            "triggerClick"
+          ],
+          [
+            false,
+            "triggerClick"
+          ]
+        ],
+        "boxes": {
+          "Open": {
+            "x": 16,
+            "y": 16,
+            "width": 96,
+            "height": 32,
+            "fontSize": "14px",
+            "fontWeight": "600"
+          },
+          "After": {
+            "x": 128,
+            "y": 16,
+            "width": 96,
+            "height": 32,
+            "fontSize": "14px",
+            "fontWeight": "600"
+          }
+        }
+      },
+      {
+        "action": "open",
+        "open": true,
+        "focus": "Cancel",
+        "changes": [
+          [
+            true,
+            "triggerClick"
+          ],
+          [
+            false,
+            "escapeKeyDown"
+          ],
+          [
+            true,
+            "triggerClick"
+          ],
+          [
+            false,
+            "triggerClick"
+          ],
+          [
+            true,
+            "triggerClick"
+          ]
+        ],
+        "boxes": {
+          "Open": {
+            "x": 16,
+            "y": 16,
+            "width": 96,
+            "height": 32,
+            "fontSize": "14px",
+            "fontWeight": "600"
+          },
+          "After": {
+            "x": 128,
+            "y": 16,
+            "width": 96,
+            "height": 32,
+            "fontSize": "14px",
+            "fontWeight": "600"
+          },
+          "fui-DialogSurface": {
+            "x": 100,
+            "y": 223,
+            "width": 600,
+            "height": 154,
+            "fontSize": "14px",
+            "fontWeight": "400"
+          },
+          "fui-DialogTitle": {
+            "x": 125,
+            "y": 248,
+            "width": 550,
+            "height": 28,
+            "fontSize": "20px",
+            "fontWeight": "600"
+          },
+          "fui-DialogContent": {
+            "x": 123,
+            "y": 282,
+            "width": 554,
+            "height": 32,
+            "fontSize": "14px",
+            "fontWeight": "400"
+          },
+          "fui-DialogActions": {
+            "x": 475,
+            "y": 320,
+            "width": 200,
+            "height": 32,
+            "fontSize": "14px",
+            "fontWeight": "400"
+          },
+          "Cancel": {
+            "x": 475,
+            "y": 320,
+            "width": 96,
+            "height": 32,
+            "fontSize": "14px",
+            "fontWeight": "600"
+          },
+          "Save": {
+            "x": 579,
+            "y": 320,
+            "width": 96,
+            "height": 32,
+            "fontSize": "14px",
+            "fontWeight": "600"
+          }
+        },
+        "modal": "true",
+        "title": "Save changes?"
+      },
+      {
+        "action": "outside",
+        "open": false,
+        "focus": null,
+        "changes": [
+          [
+            true,
+            "triggerClick"
+          ],
+          [
+            false,
+            "escapeKeyDown"
+          ],
+          [
+            true,
+            "triggerClick"
+          ],
+          [
+            false,
+            "triggerClick"
+          ],
+          [
+            true,
+            "triggerClick"
+          ],
+          [
+            false,
+            "backdropClick"
+          ]
+        ],
+        "boxes": {
+          "Open": {
+            "x": 16,
+            "y": 16,
+            "width": 96,
+            "height": 32,
+            "fontSize": "14px",
+            "fontWeight": "600"
+          },
+          "After": {
+            "x": 128,
+            "y": 16,
+            "width": 96,
+            "height": 32,
+            "fontSize": "14px",
+            "fontWeight": "600"
+          }
+        },
+        "focusHistory": [
+          null,
+          null,
+          null
+        ]
+      }
+    ],
+    "dark-2": [
+      {
+        "action": "Tab",
+        "open": false,
+        "focus": "Open",
+        "changes": [],
+        "boxes": {
+          "Open": {
+            "x": 16,
+            "y": 16,
+            "width": 96,
+            "height": 32,
+            "fontSize": "14px",
+            "fontWeight": "600"
+          },
+          "After": {
+            "x": 128,
+            "y": 16,
+            "width": 96,
+            "height": 32,
+            "fontSize": "14px",
+            "fontWeight": "600"
+          }
+        }
+      },
+      {
+        "action": "Enter",
+        "open": true,
+        "focus": "Cancel",
+        "changes": [
+          [
+            true,
+            "triggerClick"
+          ]
+        ],
+        "boxes": {
+          "Open": {
+            "x": 16,
+            "y": 16,
+            "width": 96,
+            "height": 32,
+            "fontSize": "14px",
+            "fontWeight": "600"
+          },
+          "After": {
+            "x": 128,
+            "y": 16,
+            "width": 96,
+            "height": 32,
+            "fontSize": "14px",
+            "fontWeight": "600"
+          },
+          "fui-DialogSurface": {
+            "x": 100,
+            "y": 223,
+            "width": 600,
+            "height": 154,
+            "fontSize": "14px",
+            "fontWeight": "400"
+          },
+          "fui-DialogTitle": {
+            "x": 125,
+            "y": 248,
+            "width": 550,
+            "height": 28,
+            "fontSize": "20px",
+            "fontWeight": "600"
+          },
+          "fui-DialogContent": {
+            "x": 123,
+            "y": 282,
+            "width": 554,
+            "height": 32,
+            "fontSize": "14px",
+            "fontWeight": "400"
+          },
+          "fui-DialogActions": {
+            "x": 475,
+            "y": 320,
+            "width": 200,
+            "height": 32,
+            "fontSize": "14px",
+            "fontWeight": "400"
+          },
+          "Cancel": {
+            "x": 475,
+            "y": 320,
+            "width": 96,
+            "height": 32,
+            "fontSize": "14px",
+            "fontWeight": "600"
+          },
+          "Save": {
+            "x": 579,
+            "y": 320,
+            "width": 96,
+            "height": 32,
+            "fontSize": "14px",
+            "fontWeight": "600"
+          }
+        },
+        "modal": "true",
+        "title": "Save changes?",
+        "frames": [
+          "3bc4e3ae358d2b2225f7576796b5693cfc4c48dd033f384a05112ff3ef28dec4",
+          "3bc4e3ae358d2b2225f7576796b5693cfc4c48dd033f384a05112ff3ef28dec4",
+          "3bc4e3ae358d2b2225f7576796b5693cfc4c48dd033f384a05112ff3ef28dec4",
+          "3bc4e3ae358d2b2225f7576796b5693cfc4c48dd033f384a05112ff3ef28dec4",
+          "3bc4e3ae358d2b2225f7576796b5693cfc4c48dd033f384a05112ff3ef28dec4"
+        ]
+      },
+      {
+        "action": "Tab",
+        "open": true,
+        "focus": "Save",
+        "changes": [
+          [
+            true,
+            "triggerClick"
+          ]
+        ],
+        "boxes": {
+          "Open": {
+            "x": 16,
+            "y": 16,
+            "width": 96,
+            "height": 32,
+            "fontSize": "14px",
+            "fontWeight": "600"
+          },
+          "After": {
+            "x": 128,
+            "y": 16,
+            "width": 96,
+            "height": 32,
+            "fontSize": "14px",
+            "fontWeight": "600"
+          },
+          "fui-DialogSurface": {
+            "x": 100,
+            "y": 223,
+            "width": 600,
+            "height": 154,
+            "fontSize": "14px",
+            "fontWeight": "400"
+          },
+          "fui-DialogTitle": {
+            "x": 125,
+            "y": 248,
+            "width": 550,
+            "height": 28,
+            "fontSize": "20px",
+            "fontWeight": "600"
+          },
+          "fui-DialogContent": {
+            "x": 123,
+            "y": 282,
+            "width": 554,
+            "height": 32,
+            "fontSize": "14px",
+            "fontWeight": "400"
+          },
+          "fui-DialogActions": {
+            "x": 475,
+            "y": 320,
+            "width": 200,
+            "height": 32,
+            "fontSize": "14px",
+            "fontWeight": "400"
+          },
+          "Cancel": {
+            "x": 475,
+            "y": 320,
+            "width": 96,
+            "height": 32,
+            "fontSize": "14px",
+            "fontWeight": "600"
+          },
+          "Save": {
+            "x": 579,
+            "y": 320,
+            "width": 96,
+            "height": 32,
+            "fontSize": "14px",
+            "fontWeight": "600"
+          }
+        },
+        "modal": "true",
+        "title": "Save changes?"
+      },
+      {
+        "action": "Tab",
+        "open": true,
+        "focus": "Cancel",
+        "changes": [
+          [
+            true,
+            "triggerClick"
+          ]
+        ],
+        "boxes": {
+          "Open": {
+            "x": 16,
+            "y": 16,
+            "width": 96,
+            "height": 32,
+            "fontSize": "14px",
+            "fontWeight": "600"
+          },
+          "After": {
+            "x": 128,
+            "y": 16,
+            "width": 96,
+            "height": 32,
+            "fontSize": "14px",
+            "fontWeight": "600"
+          },
+          "fui-DialogSurface": {
+            "x": 100,
+            "y": 223,
+            "width": 600,
+            "height": 154,
+            "fontSize": "14px",
+            "fontWeight": "400"
+          },
+          "fui-DialogTitle": {
+            "x": 125,
+            "y": 248,
+            "width": 550,
+            "height": 28,
+            "fontSize": "20px",
+            "fontWeight": "600"
+          },
+          "fui-DialogContent": {
+            "x": 123,
+            "y": 282,
+            "width": 554,
+            "height": 32,
+            "fontSize": "14px",
+            "fontWeight": "400"
+          },
+          "fui-DialogActions": {
+            "x": 475,
+            "y": 320,
+            "width": 200,
+            "height": 32,
+            "fontSize": "14px",
+            "fontWeight": "400"
+          },
+          "Cancel": {
+            "x": 475,
+            "y": 320,
+            "width": 96,
+            "height": 32,
+            "fontSize": "14px",
+            "fontWeight": "600"
+          },
+          "Save": {
+            "x": 579,
+            "y": 320,
+            "width": 96,
+            "height": 32,
+            "fontSize": "14px",
+            "fontWeight": "600"
+          }
+        },
+        "modal": "true",
+        "title": "Save changes?"
+      },
+      {
+        "action": "Shift+Tab",
+        "open": true,
+        "focus": "Save",
+        "changes": [
+          [
+            true,
+            "triggerClick"
+          ]
+        ],
+        "boxes": {
+          "Open": {
+            "x": 16,
+            "y": 16,
+            "width": 96,
+            "height": 32,
+            "fontSize": "14px",
+            "fontWeight": "600"
+          },
+          "After": {
+            "x": 128,
+            "y": 16,
+            "width": 96,
+            "height": 32,
+            "fontSize": "14px",
+            "fontWeight": "600"
+          },
+          "fui-DialogSurface": {
+            "x": 100,
+            "y": 223,
+            "width": 600,
+            "height": 154,
+            "fontSize": "14px",
+            "fontWeight": "400"
+          },
+          "fui-DialogTitle": {
+            "x": 125,
+            "y": 248,
+            "width": 550,
+            "height": 28,
+            "fontSize": "20px",
+            "fontWeight": "600"
+          },
+          "fui-DialogContent": {
+            "x": 123,
+            "y": 282,
+            "width": 554,
+            "height": 32,
+            "fontSize": "14px",
+            "fontWeight": "400"
+          },
+          "fui-DialogActions": {
+            "x": 475,
+            "y": 320,
+            "width": 200,
+            "height": 32,
+            "fontSize": "14px",
+            "fontWeight": "400"
+          },
+          "Cancel": {
+            "x": 475,
+            "y": 320,
+            "width": 96,
+            "height": 32,
+            "fontSize": "14px",
+            "fontWeight": "600"
+          },
+          "Save": {
+            "x": 579,
+            "y": 320,
+            "width": 96,
+            "height": 32,
+            "fontSize": "14px",
+            "fontWeight": "600"
+          }
+        },
+        "modal": "true",
+        "title": "Save changes?"
+      },
+      {
+        "action": "Escape",
+        "open": false,
+        "focus": "Open",
+        "changes": [
+          [
+            true,
+            "triggerClick"
+          ],
+          [
+            false,
+            "escapeKeyDown"
+          ]
+        ],
+        "boxes": {
+          "Open": {
+            "x": 16,
+            "y": 16,
+            "width": 96,
+            "height": 32,
+            "fontSize": "14px",
+            "fontWeight": "600"
+          },
+          "After": {
+            "x": 128,
+            "y": 16,
+            "width": 96,
+            "height": 32,
+            "fontSize": "14px",
+            "fontWeight": "600"
+          }
+        }
+      },
+      {
+        "action": "Enter",
+        "open": true,
+        "focus": "Cancel",
+        "changes": [
+          [
+            true,
+            "triggerClick"
+          ],
+          [
+            false,
+            "escapeKeyDown"
+          ],
+          [
+            true,
+            "triggerClick"
+          ]
+        ],
+        "boxes": {
+          "Open": {
+            "x": 16,
+            "y": 16,
+            "width": 96,
+            "height": 32,
+            "fontSize": "14px",
+            "fontWeight": "600"
+          },
+          "After": {
+            "x": 128,
+            "y": 16,
+            "width": 96,
+            "height": 32,
+            "fontSize": "14px",
+            "fontWeight": "600"
+          },
+          "fui-DialogSurface": {
+            "x": 100,
+            "y": 223,
+            "width": 600,
+            "height": 154,
+            "fontSize": "14px",
+            "fontWeight": "400"
+          },
+          "fui-DialogTitle": {
+            "x": 125,
+            "y": 248,
+            "width": 550,
+            "height": 28,
+            "fontSize": "20px",
+            "fontWeight": "600"
+          },
+          "fui-DialogContent": {
+            "x": 123,
+            "y": 282,
+            "width": 554,
+            "height": 32,
+            "fontSize": "14px",
+            "fontWeight": "400"
+          },
+          "fui-DialogActions": {
+            "x": 475,
+            "y": 320,
+            "width": 200,
+            "height": 32,
+            "fontSize": "14px",
+            "fontWeight": "400"
+          },
+          "Cancel": {
+            "x": 475,
+            "y": 320,
+            "width": 96,
+            "height": 32,
+            "fontSize": "14px",
+            "fontWeight": "600"
+          },
+          "Save": {
+            "x": 579,
+            "y": 320,
+            "width": 96,
+            "height": 32,
+            "fontSize": "14px",
+            "fontWeight": "600"
+          }
+        },
+        "modal": "true",
+        "title": "Save changes?"
+      },
+      {
+        "action": "Enter",
+        "open": false,
+        "focus": "Open",
+        "changes": [
+          [
+            true,
+            "triggerClick"
+          ],
+          [
+            false,
+            "escapeKeyDown"
+          ],
+          [
+            true,
+            "triggerClick"
+          ],
+          [
+            false,
+            "triggerClick"
+          ]
+        ],
+        "boxes": {
+          "Open": {
+            "x": 16,
+            "y": 16,
+            "width": 96,
+            "height": 32,
+            "fontSize": "14px",
+            "fontWeight": "600"
+          },
+          "After": {
+            "x": 128,
+            "y": 16,
+            "width": 96,
+            "height": 32,
+            "fontSize": "14px",
+            "fontWeight": "600"
+          }
+        }
+      },
+      {
+        "action": "open",
+        "open": true,
+        "focus": "Cancel",
+        "changes": [
+          [
+            true,
+            "triggerClick"
+          ],
+          [
+            false,
+            "escapeKeyDown"
+          ],
+          [
+            true,
+            "triggerClick"
+          ],
+          [
+            false,
+            "triggerClick"
+          ],
+          [
+            true,
+            "triggerClick"
+          ]
+        ],
+        "boxes": {
+          "Open": {
+            "x": 16,
+            "y": 16,
+            "width": 96,
+            "height": 32,
+            "fontSize": "14px",
+            "fontWeight": "600"
+          },
+          "After": {
+            "x": 128,
+            "y": 16,
+            "width": 96,
+            "height": 32,
+            "fontSize": "14px",
+            "fontWeight": "600"
+          },
+          "fui-DialogSurface": {
+            "x": 100,
+            "y": 223,
+            "width": 600,
+            "height": 154,
+            "fontSize": "14px",
+            "fontWeight": "400"
+          },
+          "fui-DialogTitle": {
+            "x": 125,
+            "y": 248,
+            "width": 550,
+            "height": 28,
+            "fontSize": "20px",
+            "fontWeight": "600"
+          },
+          "fui-DialogContent": {
+            "x": 123,
+            "y": 282,
+            "width": 554,
+            "height": 32,
+            "fontSize": "14px",
+            "fontWeight": "400"
+          },
+          "fui-DialogActions": {
+            "x": 475,
+            "y": 320,
+            "width": 200,
+            "height": 32,
+            "fontSize": "14px",
+            "fontWeight": "400"
+          },
+          "Cancel": {
+            "x": 475,
+            "y": 320,
+            "width": 96,
+            "height": 32,
+            "fontSize": "14px",
+            "fontWeight": "600"
+          },
+          "Save": {
+            "x": 579,
+            "y": 320,
+            "width": 96,
+            "height": 32,
+            "fontSize": "14px",
+            "fontWeight": "600"
+          }
+        },
+        "modal": "true",
+        "title": "Save changes?"
+      },
+      {
+        "action": "outside",
+        "open": false,
+        "focus": null,
+        "changes": [
+          [
+            true,
+            "triggerClick"
+          ],
+          [
+            false,
+            "escapeKeyDown"
+          ],
+          [
+            true,
+            "triggerClick"
+          ],
+          [
+            false,
+            "triggerClick"
+          ],
+          [
+            true,
+            "triggerClick"
+          ],
+          [
+            false,
+            "backdropClick"
+          ]
+        ],
+        "boxes": {
+          "Open": {
+            "x": 16,
+            "y": 16,
+            "width": 96,
+            "height": 32,
+            "fontSize": "14px",
+            "fontWeight": "600"
+          },
+          "After": {
+            "x": 128,
+            "y": 16,
+            "width": 96,
+            "height": 32,
+            "fontSize": "14px",
+            "fontWeight": "600"
+          }
+        },
+        "focusHistory": [
+          null,
+          null,
+          null
+        ]
+      }
+    ]
+  }
+}

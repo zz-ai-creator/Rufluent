@@ -7,5 +7,5 @@ const checked = computed<boolean>(() => group.model.value === props.value)
 function choose() { group.select(props.value) }
 </script>
 <template>
-  <div role="radio" :aria-label="label" :aria-checked="checked" @click="choose"><Text>{{ label }}</Text></div>
+  <div role="radio" :aria-label="label" :aria-checked="checked" @click="choose"><text>{{ label }}</text></div>
 </template>

@@ -1,0 +1,9 @@
+<script setup lang="ts">
+import RTheme from '../../../crates/rufluent/components/RTheme.ruvue'
+import Sections from '../../../examples/accordion/Sections.ruvue'
+const primary = ref<string[]>([])
+const optional = ref<string[]>([])
+</script>
+<template>
+  <window title="Sections" width="420px" height="360px"><RTheme><Sections v-model:primary="primary" v-model:optional="optional" multiple/></RTheme></window>
+</template>

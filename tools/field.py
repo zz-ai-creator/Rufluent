@@ -12,7 +12,7 @@ root = Path(".local/m10/field")
 entry = Path("examples/field/App.ruvue")
 reference = json.loads((root/"reference.json").read_text())
 files = [*sorted(entry.parent.glob("*.ruvue")),Path("tools/field.py"),Path("tools/preview.py"),
-         *[Path("crates/rufluent/components")/n for n in ("Theme.ruvue","FieldSurface.ruvue","forms/Field.ruvue","forms/Label.ruvue")],
+         *[Path("crates/rufluent/components")/n for n in ("RTheme.ruvue","RFieldSurface.ruvue","forms/RField.ruvue","forms/RLabel.ruvue")],
          *[Path("tools/reference")/n for n in ("field.jsx","field.cjs","stable.cjs","package-lock.json")]]
 report = dict(engine=engine,cliSha256=digest(Path(cli)),sources={p.as_posix():digest(p) for p in files},
               version=reference["version"],browser=reference["browser"],cases={},issues=[])

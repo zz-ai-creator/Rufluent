@@ -87,13 +87,36 @@ rows["Label"]["variants"]["default"].update(
 foundation_reports = ["catalog/foundations-quickjs.json","catalog/foundations-v8.json"]
 for key,props,gaps in [
     ("Text",["size","weight"],"decoration, fonts, truncation and wrapping"),
-    ("Badge",[],"size, color, appearance, shape and icons"),
-    ("Divider",[],"vertical, content, alignment and separator semantics"),
-    ("Avatar",["initials","shape","size"],"name, presence, image, palette and accessibility")]:
+    ("Badge",["size","color","appearance","shape","iconPosition"],"forced colors, font-relative icons and tiny glyph samples"),
+    ("Divider",["alignContent","appearance","inset","vertical"],"orientation semantics, caption style inspection and RTL"),
+    ("Avatar",["name","initials","shape","size","color","idForColor","rtl"],"presence, image, custom icons, status, edge samples and accessibility")]:
     rows[key]["migration"] = "partial"
     rows[key]["variants"]["default"].update(parity="open",blocker=gaps,
-        implementation=dict(props=props,slots=["default"] if key in ("Text","Badge") else []),
+        implementation=dict(props=props,slots={"Divider":["default"],"Badge":["default","icon"],"Text":["default"]}.get(key,[])),
         reproduction="examples/foundations/App.ruvue",evidence=foundation_reports)
+rows["Avatar"]["variants"]["default"].update(
+    reproduction="examples/avatar/App.ruvue",
+    evidence=foundation_reports+["catalog/avatar-react.json","catalog/avatar-quickjs.json","catalog/avatar-v8.json","catalog/avatar-edges.json","catalog/avatar-icon-react.json","catalog/avatar-icon-quickjs.json","catalog/avatar-icon-v8.json"])
+rows["Divider"]["variants"]["default"].update(
+    reproduction="examples/divider/App.ruvue",
+    evidence=foundation_reports+["catalog/divider-react.json","catalog/divider-quickjs.json","catalog/divider-v8.json"])
+rows["Badge"]["variants"]["default"].update(
+    reproduction="examples/badge/App.ruvue",
+    evidence=foundation_reports+["catalog/badge-edges.json","catalog/badge-react.json","catalog/badge-quickjs.json","catalog/badge-v8.json"])
+rows["PresenceBadge"]["migration"] = "partial"
+rows["PresenceBadge"]["variants"]["default"].update(
+    parity="open", blocker="image role, accessible name, forced colors and subpixel-only colors",
+    implementation=dict(props=["status","size","outOfOffice"],slots=["icon"]),
+    reproduction="examples/presence-badge/App.ruvue",
+    evidence=["catalog/presence-badge-react.json","catalog/presence-badge-quickjs.json","catalog/presence-badge-v8.json",
+              "catalog/presence-slot-react.json","catalog/presence-slot-quickjs.json","catalog/presence-slot-v8.json",
+              "catalog/presence-updates-quickjs.json","catalog/presence-updates-v8.json"])
+rows["CounterBadge"]["migration"] = "partial"
+rows["CounterBadge"]["variants"]["default"].update(
+    parity="open", blocker="tiny glyph samples, font-relative icons and forced colors",
+    implementation=dict(props=["count","overflowCount","showZero","dot","size","shape","appearance","color","iconPosition"],slots=["default","icon"]),
+    reproduction="examples/counter-badge/App.ruvue",
+    evidence=["catalog/counter-badge-react.json","catalog/counter-badge-quickjs.json","catalog/counter-badge-v8.json"])
 rows["Switch"]["migration"] = "partial"
 rows["Switch"]["variants"]["default"].update(
     parity="open", implementation=dict(props=["label","disabled","size"],model="boolean"),
@@ -200,6 +223,45 @@ for key in ("MenuItemCheckbox","MenuItemRadio","MenuItemSwitch"):
         reproduction="examples/menu-choices/App.ruvue",
         blocker="controlled checkedValues across multiple groups and custom indicators",
         evidence=["catalog/menu-choices-quickjs.json","catalog/menu-choices-v8.json"])
+for key in ("Dialog","DialogTrigger","DialogSurface","DialogBody","DialogTitle","DialogContent","DialogActions"):
+    impl = dict(props=[],slots=["default"])
+    if key=="Dialog":
+        impl.update(model="boolean",events=["openChange"])
+    elif key=="DialogTrigger":
+        impl.update(props=["label","appearance","action","disabled"],slots=[])
+    rows[key]["migration"]="partial"
+    rows[key]["variants"]["default"].update(
+        parity="open",implementation=impl,reproduction="examples/dialog/App.ruvue",
+        blocker="intrinsic modal viewport, dialog naming, trigger composition, non-modal and alert behavior",
+        evidence=["catalog/dialog-react.json","catalog/dialog-quickjs.json","catalog/dialog-v8.json"])
+for key in ("Drawer","DrawerHeader","DrawerHeaderTitle","DrawerBody","DrawerFooter","OverlayDrawer","InlineDrawer"):
+    impl = dict(props=[],slots=["default"])
+    if key in ("Drawer","OverlayDrawer","InlineDrawer"):
+        impl["props"]=["position","size"]
+        if key!="OverlayDrawer":
+            impl["props"].append("separator")
+        if key=="Drawer":
+            impl["props"].append("type")
+        if key=="OverlayDrawer":
+            impl["events"]=["openChange"]
+    if key=="DrawerHeaderTitle":
+        impl["slots"].append("action")
+    rows[key]["migration"]="partial"
+    rows[key]["variants"]["default"].update(
+        parity="open",implementation=impl,reproduction="examples/drawer/App.ruvue",
+        blocker="automatic viewport, lazy mounting, modal semantics, focus restoration and motion",
+        evidence=["catalog/drawer-react.json","catalog/drawer-quickjs.json"])
+for key in ("Popover","PopoverTrigger","PopoverSurface"):
+    impl=dict(props=[],slots=["default"])
+    if key=="Popover":
+        impl.update(props=["size","appearance"],model="boolean",events=["openChange"])
+    if key=="PopoverTrigger":
+        impl.update(props=["label","disabled"],slots=[])
+    rows[key]["migration"]="partial"
+    rows[key]["variants"]["default"].update(
+        parity="open",implementation=impl,reproduction="examples/popover/App.ruvue",
+        blocker="initial focus, above-center placement, arrows, focus trap and automatic sizing",
+        evidence=["catalog/popover-react.json","catalog/popover-quickjs.json"])
 assert len(rows) == len(react["components"])
 def digest(path):
     return hashlib.sha256(path.read_bytes().replace(b"\r\n", b"\n")).hexdigest()
@@ -223,5 +285,12 @@ data = dict(primitives={"Icon":dict(migration="partial",slots=["default"],eviden
     themes=list(json.loads((catalog/"themes.json").read_text())["themes"]),
     icons={p.as_posix():digest(p) for p in sorted(Path("crates/rufluent/icons").rglob("*.svg"))},
     rights=["LICENSE","crates/rufluent/icons/LICENSE.txt",*[p.as_posix() for p in sorted(Path("licenses").glob("*.txt"))]])
+data["rufluentExports"] = {name[1:]:name for name in re.findall(
+    r"default as (R\w+)", Path("crates/rufluent/src/index.ts").read_text(encoding="utf8"))}
+for original, public in data["rufluentExports"].items():
+    if original in rows:
+        rows[original]["rufluentExport"] = public
+    elif original in data["primitives"]:
+        data["primitives"][original]["rufluentExport"] = public
 (catalog/"inventory.json").write_text(json.dumps(data, indent=2, ensure_ascii=False)+"\n", encoding="utf8", newline="\n")
 print(len(rows),len(data["icons"]))

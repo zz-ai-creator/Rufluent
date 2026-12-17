@@ -2,13 +2,13 @@
 const value = ref("")
 </script>
 <template>
-  <Window width="240px" height="160px">
+  <window width="240px" height="160px">
     <div>
-      <label for="name"><Text>Name</Text></label>
+      <label for="name"><text>Name</text></label>
       <input v-model="value" id="name" class="entry" aria-label="Name" aria-required="true" aria-describedby="hint"/>
-      <Text id="hint">Public name</Text>
+      <text id="hint">Public name</text>
     </div>
-  </Window>
+  </window>
 </template>
 <style scoped>
 .entry { flex-grow: 1; height: 32px; }

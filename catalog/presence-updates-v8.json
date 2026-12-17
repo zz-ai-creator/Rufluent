@@ -1,0 +1,166 @@
+{
+  "engine": "v8",
+  "cliSha256": "8345c717103b99cbd0374da6978593389cddc3a0fde76a8627a578abf84dfd69",
+  "cases": {
+    "light-1": {
+      "activations": [
+        [
+          "Rotate"
+        ],
+        [
+          "Rotate"
+        ],
+        [
+          "Rotate"
+        ],
+        [
+          "Rotate"
+        ]
+      ],
+      "captures": [
+        {
+          "image": "4d4709e5b26dbc9b9a994adb2d1046705575fe26559e32c16b3193453e7ec4b1",
+          "changedPixels": 0
+        },
+        {
+          "image": "3d45d25bf536422ef4493363757080343e03021108e362b5e8f6fa55497c0412",
+          "changedPixels": 0
+        },
+        {
+          "image": "4d4709e5b26dbc9b9a994adb2d1046705575fe26559e32c16b3193453e7ec4b1",
+          "changedPixels": 0
+        },
+        {
+          "image": "3d45d25bf536422ef4493363757080343e03021108e362b5e8f6fa55497c0412",
+          "changedPixels": 0
+        },
+        {
+          "image": "4d4709e5b26dbc9b9a994adb2d1046705575fe26559e32c16b3193453e7ec4b1",
+          "changedPixels": 0
+        }
+      ]
+    },
+    "light-2": {
+      "activations": [
+        [
+          "Rotate"
+        ],
+        [
+          "Rotate"
+        ],
+        [
+          "Rotate"
+        ],
+        [
+          "Rotate"
+        ]
+      ],
+      "captures": [
+        {
+          "image": "58239f3d3f632cca0b5df33177799f217905849d36bddeffcc08cf1c5d7fc37b",
+          "changedPixels": 0
+        },
+        {
+          "image": "6421ea9c51abc217a5fc3febdeca8db6411b3926138534445cc53041e590b492",
+          "changedPixels": 0
+        },
+        {
+          "image": "58239f3d3f632cca0b5df33177799f217905849d36bddeffcc08cf1c5d7fc37b",
+          "changedPixels": 0
+        },
+        {
+          "image": "6421ea9c51abc217a5fc3febdeca8db6411b3926138534445cc53041e590b492",
+          "changedPixels": 0
+        },
+        {
+          "image": "58239f3d3f632cca0b5df33177799f217905849d36bddeffcc08cf1c5d7fc37b",
+          "changedPixels": 0
+        }
+      ]
+    },
+    "dark-1": {
+      "activations": [
+        [
+          "Rotate"
+        ],
+        [
+          "Rotate"
+        ],
+        [
+          "Rotate"
+        ],
+        [
+          "Rotate"
+        ]
+      ],
+      "captures": [
+        {
+          "image": "946ac06406c50f4decdbc60567dad22e0ba99227561fd09ff07690da4ec1d082",
+          "changedPixels": 0
+        },
+        {
+          "image": "9f763db19b3474635e2626da84f339916d3b44fe0e745a722fd984150a5f98e8",
+          "changedPixels": 0
+        },
+        {
+          "image": "946ac06406c50f4decdbc60567dad22e0ba99227561fd09ff07690da4ec1d082",
+          "changedPixels": 0
+        },
+        {
+          "image": "9f763db19b3474635e2626da84f339916d3b44fe0e745a722fd984150a5f98e8",
+          "changedPixels": 0
+        },
+        {
+          "image": "946ac06406c50f4decdbc60567dad22e0ba99227561fd09ff07690da4ec1d082",
+          "changedPixels": 0
+        }
+      ]
+    },
+    "dark-2": {
+      "activations": [
+        [
+          "Rotate"
+        ],
+        [
+          "Rotate"
+        ],
+        [
+          "Rotate"
+        ],
+        [
+          "Rotate"
+        ]
+      ],
+      "captures": [
+        {
+          "image": "d16a6545bdb8c8c8700617fb101dec8f5692ec9ac2e0d37cac12ef97a3826f95",
+          "changedPixels": 0
+        },
+        {
+          "image": "96a8728589afbb092dda75213fb79c4f9d170a0c6f5ee6ba2bd9d30ebe4c2edd",
+          "changedPixels": 0
+        },
+        {
+          "image": "d16a6545bdb8c8c8700617fb101dec8f5692ec9ac2e0d37cac12ef97a3826f95",
+          "changedPixels": 0
+        },
+        {
+          "image": "96a8728589afbb092dda75213fb79c4f9d170a0c6f5ee6ba2bd9d30ebe4c2edd",
+          "changedPixels": 0
+        },
+        {
+          "image": "d16a6545bdb8c8c8700617fb101dec8f5692ec9ac2e0d37cac12ef97a3826f95",
+          "changedPixels": 0
+        }
+      ]
+    }
+  },
+  "issues": [],
+  "sources": {
+    "catalog/presence-badge-v8.json": "53ab72ba73cff17bb7ee881ce9d0670ab3c7b4c8a951dab69f1a3714b65d26db",
+    "examples/presence-badge/Updates.ruvue": "f1a49c465dc529bbe42521942f25f756ee5a7041f460cd4c739f10d89f81b1b3",
+    "apps/fixtures/presence-badge/Updates.ruvue": "2067209ffa172f3fb217a3b756fd52740a18f23f108d0857bebf29da18490a92",
+    "crates/rufluent/components/Button.ruvue": "78218c51ab9b5ed54524073bbe3bc66dd2c8cfdb61424deac27437ad8f47ba23",
+    "tools/presence_updates.py": "45745b60503b56b29e456234ea3e2aa8a4128709609cb000ef81ff56a7007389"
+  }
+}

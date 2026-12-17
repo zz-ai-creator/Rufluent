@@ -1,5 +1,5 @@
 <template>
-  <Window width="128px" height="128px">
+  <window width="128px" height="128px">
     <div class="panel">
       <div class="row">
         <div class="disk"/>
@@ -14,15 +14,15 @@
         <div class="disk solid border clip"/>
       </div>
       <div class="row labeled">
-        <Text class="caption">Round</Text>
+        <text class="caption">Round</text>
         <div class="disk solid border"/>
       </div>
       <div class="row labeled dark">
-        <Text class="caption">Round</Text>
+        <text class="caption">Round</text>
         <div class="disk solid border"/>
       </div>
     </div>
-  </Window>
+  </window>
 </template>
 <style scoped>
 .panel { flex-direction: column; }

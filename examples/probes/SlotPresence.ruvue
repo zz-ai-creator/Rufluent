@@ -2,10 +2,10 @@
 import Entry from './SlotEntry.ruvue'
 </script>
 <template>
-  <Window width="320px" height="120px" class="page">
+  <window width="320px" height="120px" class="page">
     <Entry/>
-    <Entry><template #before><Text>$</Text></template></Entry>
-  </Window>
+    <Entry><template #before><text>$</text></template></Entry>
+  </window>
 </template>
 <style scoped>
 .page { flex-direction: column; }

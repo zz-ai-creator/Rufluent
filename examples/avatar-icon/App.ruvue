@@ -1,0 +1,37 @@
+<script setup lang="ts">
+import RTheme from '../../crates/rufluent/components/RTheme.ruvue'
+import RAvatar from '../../crates/rufluent/components/foundations/RAvatar.ruvue'
+const rows = ref([
+  { id: "0", name: "123 456", color: "neutral", size: 16, shape: "circular" },
+  { id: "1", name: "123 456", color: "brand", size: 20, shape: "square" },
+  { id: "2", name: "123 456", color: "neutral", size: 24, shape: "circular" },
+  { id: "3", name: "123 456", color: "brand", size: 28, shape: "square" },
+  { id: "4", name: "123 456", color: "neutral", size: 32, shape: "circular" },
+  { id: "5", name: "123 456", color: "brand", size: 36, shape: "square" },
+  { id: "6", name: "123 456", color: "neutral", size: 40, shape: "circular" },
+  { id: "7", name: "123 456", color: "neutral", size: 48, shape: "circular" },
+  { id: "8", name: "123 456", color: "neutral", size: 56, shape: "circular" },
+  { id: "9", name: "123 456", color: "neutral", size: 64, shape: "circular" },
+  { id: "10", name: "123 456", color: "neutral", size: 72, shape: "circular" },
+  { id: "11", name: "123 456", color: "neutral", size: 96, shape: "circular" },
+  { id: "12", name: "123 456", color: "neutral", size: 120, shape: "circular" },
+  { id: "13", name: "123 456", color: "neutral", size: 128, shape: "circular" },
+  { id: "14", name: "", color: "neutral", size: 32, shape: "circular" },
+  { id: "15", name: "张三", color: "neutral", size: 32, shape: "circular" },
+  { id: "16", name: "محمد", color: "neutral", size: 32, shape: "circular" },
+  { id: "17", name: "(Team)", color: "neutral", size: 32, shape: "circular" },
+])
+</script>
+<template>
+  <window title="Avatar" width="864px" height="432px"><RTheme>
+    <div class="grid">
+      <div v-for="row in rows" :key="row.id" class="cell">
+        <RAvatar :name="row.name" :color="row.color" :size="row.size" :shape="row.shape"/>
+      </div>
+    </div>
+  </RTheme></window>
+</template>
+<style scoped>
+.grid { width: 864px; flex-wrap: wrap; }
+.cell { width: 144px; height: 144px; align-items: center; justify-content: center; }
+</style>

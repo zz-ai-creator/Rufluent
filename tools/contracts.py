@@ -19,7 +19,7 @@ updates = {
                        ("update:modelValue", ["Auto"]), ("change", ["Auto"])],
 }
 report = {"cliSha256":digest(Path(cli)), "engine":engine, "cases":{}, "sources":{}}
-files = {Path("tools/contracts.py"),Path("tools/preview.py"),Path("crates/rufluent/icons/ChevronDown.ruvue")} | set(Path("crates/rufluent/components").glob("*.ruvue"))
+files = {Path("tools/contracts.py"),Path("tools/preview.py"),Path("crates/rufluent/icons/RChevronDown.ruvue")} | set(Path("crates/rufluent/components").glob("*.ruvue"))
 for case in cases:
     scenario = Path("examples") / (case + ".json")
     files.add(scenario)

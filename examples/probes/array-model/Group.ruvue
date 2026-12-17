@@ -4,5 +4,5 @@ const count = computed<string>(() => String(model.value.length))
 function add() { model.value = [...model.value, "two"] }
 </script>
 <template>
-  <div aria-label="Add" @click="add"><Text>{{ count }}</Text></div>
+  <div aria-label="Add" @click="add"><text>{{ count }}</text></div>
 </template>

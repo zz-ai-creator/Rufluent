@@ -13,8 +13,8 @@ entry = Path("examples/checkbox-field")/("Mixed.ruvue" if mode=="mixed" else "Ap
 root = Path(".local/m10")/mode
 web = json.loads((root/"reference.json").read_text())
 files = [entry,entry.with_name("Permissions.ruvue"),Path("tools/checkbox_field.py"),Path("tools/preview.py"),
-         Path("crates/rufluent/components/Theme.ruvue"),
-         *[Path("crates/rufluent/components/forms")/n for n in ("Label.ruvue","Field.ruvue","Checkbox.ruvue")],
+         Path("crates/rufluent/components/RTheme.ruvue"),
+         *[Path("crates/rufluent/components/forms")/n for n in ("RLabel.ruvue","RField.ruvue","RCheckbox.ruvue")],
          *[Path("tools/reference")/n for n in ("mixed.cjs","mixed.jsx","stable.cjs","package-lock.json")]]
 report = dict(version=web["version"],browser=web["browser"],engine=engine,cliSha256=digest(Path(cli)),
               sources={p.as_posix():digest(p) for p in files},cases={},issues=[])

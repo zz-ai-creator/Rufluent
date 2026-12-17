@@ -1,0 +1,855 @@
+{
+  "cliSha256": "4fcbf84644cec7b0edb046aa80f4ec49d685d8b43a5b561e991479cf8555b06b",
+  "sources": {
+    "tools/gallery_checks.py": "6303780b6e736b4f106c0e905f3a2d38c072e6387e635e701720fa2bc174c9bf",
+    "apps/gallery/src/App.ruvue": "77dd5086d2496643cf3fdb2febb3ea6c94380cf84029e19c456ec934fedb9508",
+    "apps/gallery/smoke.json": "c310e4f7b760edfe74cd588475b279810f96111a19b84f04b68a44721d83a4e5",
+    "apps/gallery/pointer.json": "80b0f2bd4c43a76c7522e7153d7b1660ab9b6c295a6d2531995eeeee7cd92f99",
+    "apps/gallery/Cargo.toml": "54254d8135efada2a8555267f0f4d5cb1978df3c6968f8da2f76b3f51d5640f6",
+    "crates/rufluent/Cargo.toml": "57af1f5883aaea9567017c96897d9f163bb68239b4ff2bb1eb38d2042fa3c027",
+    "crates/rufluent/src/index.ts": "2a564a5092c680a57120abd9a50e3f3f9a5c5b73387f5067376ffe32d94607aa",
+    "crates/rufluent/components/disclosure/RAccordion.ruvue": "f4582654c0390ef366bf714fbfbf380717ec281592db0830c4cdc5918a659482",
+    "crates/rufluent/components/disclosure/RAccordionHeader.ruvue": "42bb9c9e783cabdf63719cabaf3b5ebc664fdc12a36f71e511b9a7eae61b86f7",
+    "crates/rufluent/components/disclosure/RAccordionItem.ruvue": "e5b02fb1dac1ebf641c5188611237f865cef1b43dad64cb278abf778983ce92b",
+    "crates/rufluent/components/disclosure/RAccordionPanel.ruvue": "bc9823b81439da307639e433f75e14d31f34265882863916449418523f3d6402",
+    "crates/rufluent/components/feedback/RCounterBadge.ruvue": "164fc08377a8c482ef055a30b9007a7b34b298c71eaec9e69a6442466fe986ff",
+    "crates/rufluent/components/feedback/RPresenceBadge.ruvue": "babf4c1588ddcd2888924569985aa5f6ca671613fa9abc42a922c476b412192b",
+    "crates/rufluent/components/feedback/RProgressBar.ruvue": "0d3ee9195f6522631c28e9ff6bec8687e0999b383f3eeeec069ece686c047397",
+    "crates/rufluent/components/forms/RCheckbox.ruvue": "76671a83ef8d7134c2e3771d00102c6f61161c359ecd259c09af15a154b63cdb",
+    "crates/rufluent/components/forms/RField.ruvue": "6290cf5bc2569cc53d9819c88be16cba0bfa550a9b1deef2ab90154775d922b5",
+    "crates/rufluent/components/forms/RLabel.ruvue": "b8a9962cc355ddfc69f69b263c7f411a2482db5c99590be93fd39c501fc4e7f9",
+    "crates/rufluent/components/forms/RRadio.ruvue": "6bb98b9e363cf13ac87d68331c0e6351ce9ebe30a7e57f4ce97d8246e08a2abb",
+    "crates/rufluent/components/forms/RRadioGroup.ruvue": "1f50768aecc5dd329a92266400a5661f6e0bb3100fbe901316079adf53a546b2",
+    "crates/rufluent/components/forms/RSpinButton.ruvue": "8f62ace04ab866910048d43f6d4d512b24b7b0f77c374c72443f96f0fcc560bf",
+    "crates/rufluent/components/forms/RSwitch.ruvue": "74ee6ae23fd7857919231df3b08f8452e6c03bc11e8e0bcb0e1027dc978f1f65",
+    "crates/rufluent/components/foundations/RAvatar.ruvue": "c2053e745b92ae5b0b21bb32ae039d198d139e54febe54adcadcb103b31fe49a",
+    "crates/rufluent/components/foundations/RBadge.ruvue": "039ea07de2d6d8216aa3d3902d941ddd714f2cb2f0b28435916581b561fe1054",
+    "crates/rufluent/components/foundations/RDivider.ruvue": "5bcd48c2e92ed7bdf96fff13b395e641e4c2b95a712545adafc824cce802fa4d",
+    "crates/rufluent/components/foundations/RIcon.ruvue": "bb97659374aef6fdef42ce8cee1444d0c5edb63f0ac742e08c3043310aaf7733",
+    "crates/rufluent/components/foundations/RText.ruvue": "f0f0c9c43f261ba0cb9dad851da9aa9cb3156961fc2f5afbb40c5ac1c4367617",
+    "crates/rufluent/components/navigation/RBreadcrumb.ruvue": "786d683a12b400b7816d031b9a02e17e8e663244fa60e987266590293cf46d8b",
+    "crates/rufluent/components/navigation/RBreadcrumbButton.ruvue": "de334c4c905c8e3dae98b05fcfca6de1337270ae331a86115f0ce7170a891532",
+    "crates/rufluent/components/navigation/RBreadcrumbDivider.ruvue": "f60584bec1c93045d41e6f18587ad0c587f0146a4d11163a3ca4570ce28eb0fc",
+    "crates/rufluent/components/navigation/RBreadcrumbItem.ruvue": "dadad99e90b82f8bc94c654a24e3441374b6b149f96a0cd5542681e847467863",
+    "crates/rufluent/components/navigation/RTab.ruvue": "39d52d757434170d0cc2daf0c89bb7e0dd58879895049b2687bd9b9e6f94e7e3",
+    "crates/rufluent/components/navigation/RTabList.ruvue": "3186bc299ae01cb387c0d1b515f1f62e482ef95d6fa5196d7b1d052a26002909",
+    "crates/rufluent/components/overlay/RDialog.ruvue": "2b335757304416c5359a774c121731eae16b40dcb3c14a308783b05f2181d077",
+    "crates/rufluent/components/overlay/RDialogActions.ruvue": "b44a8eb636f89f6fdeb7cc06e479746ae5843188433a7842984b94b9aab58f36",
+    "crates/rufluent/components/overlay/RDialogBody.ruvue": "4c111d3e2af25fbce3de8bb877885dd510c55baf9561bbc5ee3450d38ea4e641",
+    "crates/rufluent/components/overlay/RDialogContent.ruvue": "9ccea2c3f13ceb7fd97bfa7a278d2b7f00641aeb4fed38e64eb0fdd0de0b9fa2",
+    "crates/rufluent/components/overlay/RDialogSurface.ruvue": "a079089e77141bf17110cf236a58382e4c171b7cadf3c777599d1b7b14792424",
+    "crates/rufluent/components/overlay/RDialogTitle.ruvue": "afbf7945f627b7e44b54bd948bfeae823ee6098b68e04734cf536fe1c75b1a5f",
+    "crates/rufluent/components/overlay/RDialogTrigger.ruvue": "38753d684e65262f317013bd908a51973ec385a20f613a0e91146babb3d4b352",
+    "crates/rufluent/components/overlay/RDrawer.ruvue": "d10a8098f3b01aa5f8fbdbceb1589b60d5819db43172f2d048e71440650a1c93",
+    "crates/rufluent/components/overlay/RDrawerBody.ruvue": "5b14410f61aa56e7a3568ba74b06c263fbef70fb4e2ea661f97dc767747853bc",
+    "crates/rufluent/components/overlay/RDrawerFooter.ruvue": "18bdc47e826bbab6fcd4a022a4cae056f344bd20b8c77f4c3a384e75a7ba0f1c",
+    "crates/rufluent/components/overlay/RDrawerHeader.ruvue": "aebdc97788b9fb7f6872bb102dc9862a57fa0f72dcc6eade798efb64d3b75384",
+    "crates/rufluent/components/overlay/RDrawerHeaderTitle.ruvue": "66850dfa17e91793fb13944a4dfc3d52eda62b62c3818ca95eb3236742040ae0",
+    "crates/rufluent/components/overlay/RInlineDrawer.ruvue": "53e1ffc25afb69084570ab63765ad13d7d41967c06716f58f61d62b8c7e6b421",
+    "crates/rufluent/components/overlay/RMenu.ruvue": "3a592c46f5d5c746e287048e3f4225ed536977c8c87ba4a06e4e15b912af48fa",
+    "crates/rufluent/components/overlay/RMenuDivider.ruvue": "96f4b2afcb4f725cf70d7183c15c6bf4bdb739816dd32871caa1b59e54a2b8d4",
+    "crates/rufluent/components/overlay/RMenuGroup.ruvue": "4763e14b413ef68380f82f727c233f47fa56f6cf31192d732445bb40e22ee733",
+    "crates/rufluent/components/overlay/RMenuGroupHeader.ruvue": "b1814223a3122915f231a96a2d2c57bc5f0daa87696983c30411cedddc0bcaaa",
+    "crates/rufluent/components/overlay/RMenuItem.ruvue": "24bef793c120cd901979313f69935a75135e8c9fbce29380051cca0173e60ed3",
+    "crates/rufluent/components/overlay/RMenuItemCheckbox.ruvue": "0d661bd4e134bca347cf4879e1bdcf2ee5fe74e33fbca6bd4b0820a9aea61fc6",
+    "crates/rufluent/components/overlay/RMenuItemRadio.ruvue": "91c4441ee6576f5773210b16047c9cdaeb8fb8dfbc453169db48eb2765e2087d",
+    "crates/rufluent/components/overlay/RMenuItemSurface.ruvue": "ee4343366a4ded49188826ea19892fb591e35b2d295565c394ad017d9e038d52",
+    "crates/rufluent/components/overlay/RMenuItemSwitch.ruvue": "2dc96d6679da3ee1234b669871df451a5db223503c4d6c7aea760866d57eed5a",
+    "crates/rufluent/components/overlay/RMenuList.ruvue": "a6619445d785deaff39d98f53d8647dc59bc5aeeb06c24fe09b3c2aa70aba1d1",
+    "crates/rufluent/components/overlay/RMenuPopover.ruvue": "bd4342c3ee29c51a791e2a063c6ba6562cdd8c4d8d424231fa0e05f345d53590",
+    "crates/rufluent/components/overlay/RMenuSubTrigger.ruvue": "bdf8f436d7c5485060b6e35226c4c5b19d4282264a4308c64af5c61e42cd7d51",
+    "crates/rufluent/components/overlay/RMenuTrigger.ruvue": "018091d94ce8a696a7e904581fd22eff4355b0b30c6ea9bf844b6cfe1eae888a",
+    "crates/rufluent/components/overlay/ROverlayDrawer.ruvue": "d1a6f8c9c7e4c1291bca7691effd6431864f4eaf74b2aec3addcf128d75a1a41",
+    "crates/rufluent/components/overlay/RPopover.ruvue": "76226c2f12a2b74f0b11ad491762e6eaf0d79d125dc50ea2266b689887d657bb",
+    "crates/rufluent/components/overlay/RPopoverSurface.ruvue": "b343688250b37066998b03c41e5561f3624ba4fa9135db93612c8576b99d0105",
+    "crates/rufluent/components/overlay/RPopoverTrigger.ruvue": "4b15e7db1f8bd2d50d704b7ada1fa6e740e5a586431d6314f6fe2d433e414c4c",
+    "crates/rufluent/components/RButton.ruvue": "39d0018155fec45f32d802f14a26796700c6258dae5856066c083a9c1cd319c4",
+    "crates/rufluent/components/RFieldSurface.ruvue": "cd9f701ac408f80be2aecec363e754ba4f03a151031bf34b63e9a36f353af11e",
+    "crates/rufluent/components/RInput.ruvue": "6d2ecd3b28a088b55270b7ad60caa7c0161485f64b1c1a5da26a8475e485ff14",
+    "crates/rufluent/components/RSelect.ruvue": "8b695ab47b51bcaea17dad0aba81e185b90ff6a8d9658666dc726c330f0d622a",
+    "crates/rufluent/components/RTheme.ruvue": "9722f7d9752969c9ee2a418fa242b703df13e8fd1b1ecc86a7dc30f2956e384b",
+    "crates/rufluent/components/typography/RBody1.ruvue": "4f01d330305327b2d8eaeae24b84aaf4665f96d5434b7530d37e24ad31d35029",
+    "crates/rufluent/components/typography/RBody1Strong.ruvue": "dd4c577ef4e23db216f76b3232869343c6b763dc7ddddbcab32f5175904fe2b7",
+    "crates/rufluent/components/typography/RBody1Stronger.ruvue": "56c57af2457d72e858c1eb343f4e8af26e0546f65ca0528ff313c5abb401af04",
+    "crates/rufluent/components/typography/RBody2.ruvue": "caeba71788a913949c152ea75b93c62aa21d713dee57df7d74943054f6b0f93d",
+    "crates/rufluent/components/typography/RCaption1.ruvue": "437a447e67cab4b5cb9ff55811189a3ffb0812974da6cbd5044f68f7ea9d9012",
+    "crates/rufluent/components/typography/RCaption1Strong.ruvue": "33919593965314faf3e507bf788a0f950843ec6dd774b9fef37ef1fcdf6b5479",
+    "crates/rufluent/components/typography/RCaption1Stronger.ruvue": "33328f0498307b6fa45bc13c0f9c0e1f2d784d9b3d5f0261464bbdf6bdf73747",
+    "crates/rufluent/components/typography/RCaption2.ruvue": "1b59e56f459a7e84b8f6d85d831f2517e24d00272c55e0072840814ca7c67065",
+    "crates/rufluent/components/typography/RCaption2Strong.ruvue": "0e5f00d518b2be78927f1e56330a31d695c137e3da1f7e4638f78106ae486ab3",
+    "crates/rufluent/components/typography/RDisplay.ruvue": "d2329621b68c3c0fbda2a6348e803d404a4b9e185e9196dd83bcadd3563f63bc",
+    "crates/rufluent/components/typography/RLargeTitle.ruvue": "3dca2e16a53fb1fe3e3fb7a759c2a334de31fec107b8492ca3196a4344404db6",
+    "crates/rufluent/components/typography/RSubtitle1.ruvue": "0df0503b88d11abd58da96b449dd0236f5faab0da51b976f9ad51232875c09ed",
+    "crates/rufluent/components/typography/RSubtitle2.ruvue": "2e636a23948f47a18aa2f5868954f52ed4d9238a78132ffced584c942c53f524",
+    "crates/rufluent/components/typography/RSubtitle2Stronger.ruvue": "f53e412201c6b2d2344c3a2c33354dcd3268ea3317537decff957050246b979f",
+    "crates/rufluent/components/typography/RTitle1.ruvue": "0bf69193456d2c6463a99ad18b396884787a2e2ac4c34e98184d3319a1639272",
+    "crates/rufluent/components/typography/RTitle2.ruvue": "f2ba2d1ad199c2f8f6f7fb72be7e1da5a58b3027eb142abd6096810170a54f92",
+    "crates/rufluent/components/typography/RTitle3.ruvue": "c40e4b858b2e40e2701532e6da0b59500c59d864e36cdcb6da6d42a86c61d4f8",
+    "crates/rufluent/icons/RArrow.ruvue": "65c258acfccc0a85fbcbecb0d19c751644e44cb1034f3a67b185e3ae26cc4be3",
+    "crates/rufluent/icons/RChevronDown.ruvue": "e489a87e57521a5b1bee71c52071b368b27afd571e09f110974f9a7cf72d9202",
+    "crates/rufluent/icons/RPerson.ruvue": "30d56b76aa362281996f705ab6cc4b7410d1c848fe81f0dfde5ba49175180f37",
+    "crates/rufluent/themes/RHighContrast.ruvue": "a4f4d8f36b18cc4e3579b918ad9342387dfb222981eee88250fce24fd14eca55",
+    "crates/rufluent/themes/RTeams.ruvue": "81a3e751ebc43de0493334ab54416b695f69fc9766725849668b5b45a32159e1",
+    "crates/rufluent/themes/RTeamsV21.ruvue": "9590f4f809787020a96615815bed130f6ae8a96b3731e0fe0baeeb0043300d3b"
+  },
+  "cases": {
+    "quickjs-smoke": {
+      "steps": 33,
+      "events": [
+        {
+          "args": [
+            "select"
+          ],
+          "key": "",
+          "name": "update:modelValue",
+          "sequence": 1,
+          "site": 3
+        },
+        {
+          "args": [
+            "Fields"
+          ],
+          "key": "",
+          "name": "pressed",
+          "sequence": 2,
+          "site": 6
+        },
+        {
+          "args": [
+            "Robin"
+          ],
+          "key": "",
+          "name": "update:modelValue",
+          "sequence": 3,
+          "site": 24
+        },
+        {
+          "args": [
+            "Options"
+          ],
+          "key": "",
+          "name": "pressed",
+          "sequence": 4,
+          "site": 7
+        },
+        {
+          "args": [
+            false
+          ],
+          "key": "",
+          "name": "update:modelValue",
+          "sequence": 5,
+          "site": 30
+        },
+        {
+          "args": [
+            false
+          ],
+          "key": "",
+          "name": "change",
+          "sequence": 6,
+          "site": 30
+        },
+        {
+          "args": [
+            "Buttons"
+          ],
+          "key": "",
+          "name": "pressed",
+          "sequence": 7,
+          "site": 5
+        },
+        {
+          "args": [
+            "Primary"
+          ],
+          "key": "",
+          "name": "pressed",
+          "sequence": 8,
+          "site": 19
+        },
+        {
+          "args": [
+            true
+          ],
+          "key": "",
+          "name": "update:modelValue",
+          "sequence": 9,
+          "site": 15
+        },
+        {
+          "args": [
+            false
+          ],
+          "key": "",
+          "name": "update:modelValue",
+          "sequence": 10,
+          "site": 15
+        },
+        {
+          "args": [
+            "Dark"
+          ],
+          "key": "",
+          "name": "update:modelValue",
+          "sequence": 11,
+          "site": 14
+        },
+        {
+          "args": [
+            "Dark"
+          ],
+          "key": "",
+          "name": "tabSelect",
+          "sequence": 12,
+          "site": 14
+        },
+        {
+          "args": [
+            "Light"
+          ],
+          "key": "",
+          "name": "update:modelValue",
+          "sequence": 13,
+          "site": 14
+        },
+        {
+          "args": [
+            "Light"
+          ],
+          "key": "",
+          "name": "tabSelect",
+          "sequence": 14,
+          "site": 14
+        },
+        {
+          "args": [
+            "Status"
+          ],
+          "key": "",
+          "name": "pressed",
+          "sequence": 15,
+          "site": 8
+        },
+        {
+          "args": [
+            "Advance"
+          ],
+          "key": "",
+          "name": "pressed",
+          "sequence": 16,
+          "site": 37
+        },
+        {
+          "args": [
+            "Typography"
+          ],
+          "key": "",
+          "name": "pressed",
+          "sequence": 17,
+          "site": 9
+        },
+        {
+          "args": [
+            "Arabic"
+          ],
+          "key": "",
+          "name": "update:modelValue",
+          "sequence": 18,
+          "site": 42
+        },
+        {
+          "args": [
+            "Arabic"
+          ],
+          "key": "",
+          "name": "tabSelect",
+          "sequence": 19,
+          "site": 42
+        },
+        {
+          "args": [
+            "Fields"
+          ],
+          "key": "",
+          "name": "pressed",
+          "sequence": 20,
+          "site": 6
+        }
+      ]
+    },
+    "quickjs-pointer": {
+      "steps": 31,
+      "events": [
+        {
+          "args": [
+            "select"
+          ],
+          "key": "",
+          "name": "update:modelValue",
+          "sequence": 1,
+          "site": 3
+        },
+        {
+          "args": [
+            "Fields"
+          ],
+          "key": "",
+          "name": "pressed",
+          "sequence": 2,
+          "site": 6
+        },
+        {
+          "args": [
+            "Robin"
+          ],
+          "key": "",
+          "name": "update:modelValue",
+          "sequence": 3,
+          "site": 24
+        },
+        {
+          "args": [
+            "Options"
+          ],
+          "key": "",
+          "name": "pressed",
+          "sequence": 4,
+          "site": 7
+        },
+        {
+          "args": [
+            false
+          ],
+          "key": "",
+          "name": "update:modelValue",
+          "sequence": 5,
+          "site": 30
+        },
+        {
+          "args": [
+            false
+          ],
+          "key": "",
+          "name": "change",
+          "sequence": 6,
+          "site": 30
+        },
+        {
+          "args": [
+            "Buttons"
+          ],
+          "key": "",
+          "name": "pressed",
+          "sequence": 7,
+          "site": 5
+        },
+        {
+          "args": [
+            "Primary"
+          ],
+          "key": "",
+          "name": "pressed",
+          "sequence": 8,
+          "site": 19
+        },
+        {
+          "args": [
+            true
+          ],
+          "key": "",
+          "name": "update:modelValue",
+          "sequence": 9,
+          "site": 15
+        },
+        {
+          "args": [
+            false
+          ],
+          "key": "",
+          "name": "update:modelValue",
+          "sequence": 10,
+          "site": 15
+        },
+        {
+          "args": [
+            "Dark"
+          ],
+          "key": "",
+          "name": "update:modelValue",
+          "sequence": 11,
+          "site": 14
+        },
+        {
+          "args": [
+            "Dark"
+          ],
+          "key": "",
+          "name": "tabSelect",
+          "sequence": 12,
+          "site": 14
+        },
+        {
+          "args": [
+            "Light"
+          ],
+          "key": "",
+          "name": "update:modelValue",
+          "sequence": 13,
+          "site": 14
+        },
+        {
+          "args": [
+            "Light"
+          ],
+          "key": "",
+          "name": "tabSelect",
+          "sequence": 14,
+          "site": 14
+        },
+        {
+          "args": [
+            "Status"
+          ],
+          "key": "",
+          "name": "pressed",
+          "sequence": 15,
+          "site": 8
+        },
+        {
+          "args": [
+            "Advance"
+          ],
+          "key": "",
+          "name": "pressed",
+          "sequence": 16,
+          "site": 37
+        },
+        {
+          "args": [
+            "Typography"
+          ],
+          "key": "",
+          "name": "pressed",
+          "sequence": 17,
+          "site": 9
+        },
+        {
+          "args": [
+            "Arabic"
+          ],
+          "key": "",
+          "name": "update:modelValue",
+          "sequence": 18,
+          "site": 42
+        },
+        {
+          "args": [
+            "Arabic"
+          ],
+          "key": "",
+          "name": "tabSelect",
+          "sequence": 19,
+          "site": 42
+        },
+        {
+          "args": [
+            "Fields"
+          ],
+          "key": "",
+          "name": "pressed",
+          "sequence": 20,
+          "site": 6
+        }
+      ]
+    },
+    "quickjs-visual": {
+      "home": "a9e59e8e3822faa9b6fa0221da8cfd8d7a0b1508a0535082ed939a656330f082",
+      "dark": "945ae2d686de7e7279e85fabc653b12d546ce6ee5e4439846f2fe1271f7603bb",
+      "light": "b97800c0ea757b03874436cdd2b1ce738b7df25a2d566242e717adc37fb2012c",
+      "English": "6569e5ed32cebc86ce91d530dc40155ba6dea0f9002b77bf1484932a5abb1524",
+      "Chinese": "87743de181686d6103de43aae6ab32557efd34ec109ee52947095830ba7a68dd",
+      "Japanese": "91306db004192567629157ca83b52c810b42aa44a11d7533f9263b2a3e77867f",
+      "Arabic": "b7ed55dfb7085fcff85251658191d000ff5dbf68b3bf249284c01372e744a1c0"
+    },
+    "v8-smoke": {
+      "steps": 33,
+      "events": [
+        {
+          "args": [
+            "select"
+          ],
+          "key": "",
+          "name": "update:modelValue",
+          "sequence": 1,
+          "site": 3
+        },
+        {
+          "args": [
+            "Fields"
+          ],
+          "key": "",
+          "name": "pressed",
+          "sequence": 2,
+          "site": 6
+        },
+        {
+          "args": [
+            "Robin"
+          ],
+          "key": "",
+          "name": "update:modelValue",
+          "sequence": 3,
+          "site": 24
+        },
+        {
+          "args": [
+            "Options"
+          ],
+          "key": "",
+          "name": "pressed",
+          "sequence": 4,
+          "site": 7
+        },
+        {
+          "args": [
+            false
+          ],
+          "key": "",
+          "name": "update:modelValue",
+          "sequence": 5,
+          "site": 30
+        },
+        {
+          "args": [
+            false
+          ],
+          "key": "",
+          "name": "change",
+          "sequence": 6,
+          "site": 30
+        },
+        {
+          "args": [
+            "Buttons"
+          ],
+          "key": "",
+          "name": "pressed",
+          "sequence": 7,
+          "site": 5
+        },
+        {
+          "args": [
+            "Primary"
+          ],
+          "key": "",
+          "name": "pressed",
+          "sequence": 8,
+          "site": 19
+        },
+        {
+          "args": [
+            true
+          ],
+          "key": "",
+          "name": "update:modelValue",
+          "sequence": 9,
+          "site": 15
+        },
+        {
+          "args": [
+            false
+          ],
+          "key": "",
+          "name": "update:modelValue",
+          "sequence": 10,
+          "site": 15
+        },
+        {
+          "args": [
+            "Dark"
+          ],
+          "key": "",
+          "name": "update:modelValue",
+          "sequence": 11,
+          "site": 14
+        },
+        {
+          "args": [
+            "Dark"
+          ],
+          "key": "",
+          "name": "tabSelect",
+          "sequence": 12,
+          "site": 14
+        },
+        {
+          "args": [
+            "Light"
+          ],
+          "key": "",
+          "name": "update:modelValue",
+          "sequence": 13,
+          "site": 14
+        },
+        {
+          "args": [
+            "Light"
+          ],
+          "key": "",
+          "name": "tabSelect",
+          "sequence": 14,
+          "site": 14
+        },
+        {
+          "args": [
+            "Status"
+          ],
+          "key": "",
+          "name": "pressed",
+          "sequence": 15,
+          "site": 8
+        },
+        {
+          "args": [
+            "Advance"
+          ],
+          "key": "",
+          "name": "pressed",
+          "sequence": 16,
+          "site": 37
+        },
+        {
+          "args": [
+            "Typography"
+          ],
+          "key": "",
+          "name": "pressed",
+          "sequence": 17,
+          "site": 9
+        },
+        {
+          "args": [
+            "Arabic"
+          ],
+          "key": "",
+          "name": "update:modelValue",
+          "sequence": 18,
+          "site": 42
+        },
+        {
+          "args": [
+            "Arabic"
+          ],
+          "key": "",
+          "name": "tabSelect",
+          "sequence": 19,
+          "site": 42
+        },
+        {
+          "args": [
+            "Fields"
+          ],
+          "key": "",
+          "name": "pressed",
+          "sequence": 20,
+          "site": 6
+        }
+      ]
+    },
+    "v8-pointer": {
+      "steps": 31,
+      "events": [
+        {
+          "args": [
+            "select"
+          ],
+          "key": "",
+          "name": "update:modelValue",
+          "sequence": 1,
+          "site": 3
+        },
+        {
+          "args": [
+            "Fields"
+          ],
+          "key": "",
+          "name": "pressed",
+          "sequence": 2,
+          "site": 6
+        },
+        {
+          "args": [
+            "Robin"
+          ],
+          "key": "",
+          "name": "update:modelValue",
+          "sequence": 3,
+          "site": 24
+        },
+        {
+          "args": [
+            "Options"
+          ],
+          "key": "",
+          "name": "pressed",
+          "sequence": 4,
+          "site": 7
+        },
+        {
+          "args": [
+            false
+          ],
+          "key": "",
+          "name": "update:modelValue",
+          "sequence": 5,
+          "site": 30
+        },
+        {
+          "args": [
+            false
+          ],
+          "key": "",
+          "name": "change",
+          "sequence": 6,
+          "site": 30
+        },
+        {
+          "args": [
+            "Buttons"
+          ],
+          "key": "",
+          "name": "pressed",
+          "sequence": 7,
+          "site": 5
+        },
+        {
+          "args": [
+            "Primary"
+          ],
+          "key": "",
+          "name": "pressed",
+          "sequence": 8,
+          "site": 19
+        },
+        {
+          "args": [
+            true
+          ],
+          "key": "",
+          "name": "update:modelValue",
+          "sequence": 9,
+          "site": 15
+        },
+        {
+          "args": [
+            false
+          ],
+          "key": "",
+          "name": "update:modelValue",
+          "sequence": 10,
+          "site": 15
+        },
+        {
+          "args": [
+            "Dark"
+          ],
+          "key": "",
+          "name": "update:modelValue",
+          "sequence": 11,
+          "site": 14
+        },
+        {
+          "args": [
+            "Dark"
+          ],
+          "key": "",
+          "name": "tabSelect",
+          "sequence": 12,
+          "site": 14
+        },
+        {
+          "args": [
+            "Light"
+          ],
+          "key": "",
+          "name": "update:modelValue",
+          "sequence": 13,
+          "site": 14
+        },
+        {
+          "args": [
+            "Light"
+          ],
+          "key": "",
+          "name": "tabSelect",
+          "sequence": 14,
+          "site": 14
+        },
+        {
+          "args": [
+            "Status"
+          ],
+          "key": "",
+          "name": "pressed",
+          "sequence": 15,
+          "site": 8
+        },
+        {
+          "args": [
+            "Advance"
+          ],
+          "key": "",
+          "name": "pressed",
+          "sequence": 16,
+          "site": 37
+        },
+        {
+          "args": [
+            "Typography"
+          ],
+          "key": "",
+          "name": "pressed",
+          "sequence": 17,
+          "site": 9
+        },
+        {
+          "args": [
+            "Arabic"
+          ],
+          "key": "",
+          "name": "update:modelValue",
+          "sequence": 18,
+          "site": 42
+        },
+        {
+          "args": [
+            "Arabic"
+          ],
+          "key": "",
+          "name": "tabSelect",
+          "sequence": 19,
+          "site": 42
+        },
+        {
+          "args": [
+            "Fields"
+          ],
+          "key": "",
+          "name": "pressed",
+          "sequence": 20,
+          "site": 6
+        }
+      ]
+    },
+    "v8-visual": {
+      "home": "a9e59e8e3822faa9b6fa0221da8cfd8d7a0b1508a0535082ed939a656330f082",
+      "dark": "945ae2d686de7e7279e85fabc653b12d546ce6ee5e4439846f2fe1271f7603bb",
+      "light": "b97800c0ea757b03874436cdd2b1ce738b7df25a2d566242e717adc37fb2012c",
+      "English": "6569e5ed32cebc86ce91d530dc40155ba6dea0f9002b77bf1484932a5abb1524",
+      "Chinese": "87743de181686d6103de43aae6ab32557efd34ec109ee52947095830ba7a68dd",
+      "Japanese": "91306db004192567629157ca83b52c810b42aa44a11d7533f9263b2a3e77867f",
+      "Arabic": "b7ed55dfb7085fcff85251658191d000ff5dbf68b3bf249284c01372e744a1c0"
+    }
+  }
+}

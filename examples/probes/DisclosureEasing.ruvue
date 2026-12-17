@@ -3,11 +3,11 @@ const open = ref(false)
 function toggle() { open.value = !open.value }
 </script>
 <template>
-  <Window width="260px" height="120px" class="stack">
-    <div aria-label="Details" @click="toggle"><Text>Details</Text></div>
-    <div class="panel" :class="{ open: open }"><Text>Content</Text></div>
-    <div aria-label="Next" @click="toggle"><Text>Next</Text></div>
-  </Window>
+  <window width="260px" height="120px" class="stack">
+    <div aria-label="Details" @click="toggle"><text>Details</text></div>
+    <div class="panel" :class="{ open: open }"><text>Content</text></div>
+    <div aria-label="Next" @click="toggle"><text>Next</text></div>
+  </window>
 </template>
 <style scoped>
 .stack { flex-direction: column; }

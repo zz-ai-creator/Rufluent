@@ -2,10 +2,10 @@
 const name = ref("")
 </script>
 <template>
-  <Window width="240px" height="120px" class="column">
-    <label for="name"><Text>Name</Text></label>
+  <window width="240px" height="120px" class="column">
+    <label for="name"><text>Name</text></label>
     <input id="name" class="entry" v-model="name" aria-label="Name"/>
-  </Window>
+  </window>
 </template>
 <style scoped>
 .column { flex-direction: column; }

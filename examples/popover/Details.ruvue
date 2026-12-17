@@ -1,0 +1,12 @@
+<script setup>
+import RButton from '../../crates/rufluent/components/RButton.ruvue'
+</script>
+<template>
+  <div class="details">
+    <text>Details</text>
+    <RButton label="Review"/>
+  </div>
+</template>
+<style scoped>
+.details { flex-direction: column; align-items: flex-start; gap: 8px; }
+</style>

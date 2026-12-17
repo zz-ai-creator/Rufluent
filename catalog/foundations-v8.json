@@ -1,21 +1,22 @@
 {
   "engine": "v8",
-  "cliSha256": "d984ecbea29e342e5d620df023cc307ee1082d5b498df94bd73ebc321853f778",
+  "cliSha256": "8345c717103b99cbd0374da6978593389cddc3a0fde76a8627a578abf84dfd69",
   "browser": "159.0.8154.59",
   "version": "9.75.0",
   "sources": {
+    "crates/rufluent/icons/Person.ruvue": "30d56b76aa362281996f705ab6cc4b7410d1c848fe81f0dfde5ba49175180f37",
     "examples/foundations/App.ruvue": "f0cb9bad94c89dde20641231aaeb133b3f5e5f49492fc33357561bef5f1d0ca7",
     "examples/foundations/Content.ruvue": "2161becbdec40663e01a888171ff86120599f63847ba3159cd78ed7862890965",
-    "crates/rufluent/components/foundations/Avatar.ruvue": "5795cb6b69ce22185f55163f303392d3d8157682f7c25ccdcae4de6515936268",
-    "crates/rufluent/components/foundations/Badge.ruvue": "0ea86832c21e3a3cb3d4a2ee333a51724aecd8e80ba07b194ee99452c6d16158",
-    "crates/rufluent/components/foundations/Divider.ruvue": "119acd23541799a68610b26f28135002538fc2260ac98dddfe2c145f8d0e00f6",
+    "crates/rufluent/components/foundations/Avatar.ruvue": "85e10d6210638cb933a336fa31b270f2734aa3ec18a759a58396a0011a39d70b",
+    "crates/rufluent/components/foundations/Badge.ruvue": "18e83a31cf006ddf0975f980c6d47d1d9d0b0b25f7feac0401ae85df0f8193c5",
+    "crates/rufluent/components/foundations/Divider.ruvue": "47aa4306546f5fee1a3c20019664db02590ce81ca66651b280c243cb80767289",
     "crates/rufluent/components/foundations/Icon.ruvue": "bb97659374aef6fdef42ce8cee1444d0c5edb63f0ac742e08c3043310aaf7733",
     "crates/rufluent/components/foundations/Text.ruvue": "f0f0c9c43f261ba0cb9dad851da9aa9cb3156961fc2f5afbb40c5ac1c4367617",
     "crates/rufluent/icons/Arrow.ruvue": "65c258acfccc0a85fbcbecb0d19c751644e44cb1034f3a67b185e3ae26cc4be3",
     "crates/rufluent/components/Theme.ruvue": "9722f7d9752969c9ee2a418fa242b703df13e8fd1b1ecc86a7dc30f2956e384b",
-    "tools/foundations.py": "de8a758c6e4751485de20704f2b284375da1ac8973c03dfd2008fe0dad0a23af",
+    "tools/foundations.py": "87f78b7e5bda9a522fbbb980fb117fa1a1048eff4bde596db3189f98098a7ee0",
     "tools/preview.py": "77d19d5823b1c66f26911b0f5eb45f061332560c4773998e5d6f829a4b676243",
-    "tools/reference/foundations.cjs": "dde866621dcc6695c034dadd0efb84b31ae0ada510da4338b8d2a1da668af9e4",
+    "tools/reference/foundations.cjs": "f9adab89555762c4b0019dc88f1e04d0ae67a4a0dfd0a4e45a5414758d3d0996",
     "tools/reference/foundations.jsx": "1df009087f54e30d2c47e71daa385bf2558365cbefed7557ca6804ec29b8c1fb",
     "tools/reference/stable.cjs": "c8ad7ca241ac44693449bdefa43a9a9eed466e94f1b415799598702ef31a607c",
     "tools/reference/package-lock.json": "a3e002df9d629a3cf0c1761b0410df6fec4904d21507d502060c96c027c85a1c"
@@ -50,7 +51,7 @@
         {
           "assertStyle": {
             "label": "AM",
-            "color": "#242424",
+            "color": "#616161",
             "fontSize": 14,
             "fontWeight": 600
           }
@@ -58,7 +59,7 @@
         {
           "assertStyle": {
             "label": "AM",
-            "color": "#242424",
+            "color": "#616161",
             "fontSize": 14,
             "fontWeight": 600
           }
@@ -71,7 +72,7 @@
         "5dc68d28d18f63415d6a70a5e2431984575b5e6d13b6f3d1302a3f808f983bfb",
         "5dc68d28d18f63415d6a70a5e2431984575b5e6d13b6f3d1302a3f808f983bfb"
       ],
-      "nativeSha256": "c82650f19a61378adb4332c204ae89e82e89f228e13535e6dd2e934c78731314",
+      "nativeSha256": "8542d3359750a498191bdca9c297cf9391ef78dbe2730f17dc75a1a5ab31aee4",
       "rows": [
         {
           "name": "body",
@@ -317,6 +318,7 @@
             "y": 260,
             "width": 32,
             "height": 32,
+            "initialsColor": "rgb(97, 97, 97)",
             "color": "rgb(36, 36, 36)",
             "backgroundColor": "rgba(0, 0, 0, 0)",
             "fontSize": "14px",
@@ -362,7 +364,7 @@
               230
             ]
           ],
-          "changedPixels": 271
+          "changedPixels": 261
         },
         {
           "name": "square",
@@ -371,6 +373,7 @@
             "y": 304,
             "width": 40,
             "height": 40,
+            "initialsColor": "rgb(97, 97, 97)",
             "color": "rgb(36, 36, 36)",
             "backgroundColor": "rgba(0, 0, 0, 0)",
             "fontSize": "14px",
@@ -416,7 +419,7 @@
               230
             ]
           ],
-          "changedPixels": 169
+          "changedPixels": 159
         }
       ]
     },
@@ -449,7 +452,7 @@
         {
           "assertStyle": {
             "label": "AM",
-            "color": "#242424",
+            "color": "#616161",
             "fontSize": 14,
             "fontWeight": 600
           }
@@ -457,7 +460,7 @@
         {
           "assertStyle": {
             "label": "AM",
-            "color": "#242424",
+            "color": "#616161",
             "fontSize": 14,
             "fontWeight": 600
           }
@@ -470,7 +473,7 @@
         "9d0b13b6b2f18e115ebc8a1d5897d02d1cbf75a0b847aff98bf289f5cd76ddce",
         "9d0b13b6b2f18e115ebc8a1d5897d02d1cbf75a0b847aff98bf289f5cd76ddce"
       ],
-      "nativeSha256": "f872fa5f9e34cdf747386ae14d1d277dc4193f61ea44a62751b0d030b1f87adf",
+      "nativeSha256": "5faea2760ac8131cfa499bd60ca4b1def656e8cb0019473ea358918713d2f7ee",
       "rows": [
         {
           "name": "body",
@@ -716,6 +719,7 @@
             "y": 260,
             "width": 32,
             "height": 32,
+            "initialsColor": "rgb(97, 97, 97)",
             "color": "rgb(36, 36, 36)",
             "backgroundColor": "rgba(0, 0, 0, 0)",
             "fontSize": "14px",
@@ -761,7 +765,7 @@
               230
             ]
           ],
-          "changedPixels": 735
+          "changedPixels": 574
         },
         {
           "name": "square",
@@ -770,6 +774,7 @@
             "y": 304,
             "width": 40,
             "height": 40,
+            "initialsColor": "rgb(97, 97, 97)",
             "color": "rgb(36, 36, 36)",
             "backgroundColor": "rgba(0, 0, 0, 0)",
             "fontSize": "14px",
@@ -815,7 +820,7 @@
               230
             ]
           ],
-          "changedPixels": 553
+          "changedPixels": 392
         }
       ]
     },
@@ -848,7 +853,7 @@
         {
           "assertStyle": {
             "label": "AM",
-            "color": "#ffffff",
+            "color": "#adadad",
             "fontSize": 14,
             "fontWeight": 600
           }
@@ -856,7 +861,7 @@
         {
           "assertStyle": {
             "label": "AM",
-            "color": "#ffffff",
+            "color": "#adadad",
             "fontSize": 14,
             "fontWeight": 600
           }
@@ -869,7 +874,7 @@
         "81c9522455340453afa6425915a9e4f07cadf4ac666980a6b59b18f7a1469c7e",
         "81c9522455340453afa6425915a9e4f07cadf4ac666980a6b59b18f7a1469c7e"
       ],
-      "nativeSha256": "b1863ed1b5132bcb8464c4e6ed0b22d555f2aa5f87dc9ebfaf501e702c8f8ff2",
+      "nativeSha256": "a270978a815e0491a38e00c90ae01c998fe418f157f79efbc09590e95861de2d",
       "rows": [
         {
           "name": "body",
@@ -1115,6 +1120,7 @@
             "y": 260,
             "width": 32,
             "height": 32,
+            "initialsColor": "rgb(173, 173, 173)",
             "color": "rgb(255, 255, 255)",
             "backgroundColor": "rgba(0, 0, 0, 0)",
             "fontSize": "14px",
@@ -1160,7 +1166,7 @@
               51
             ]
           ],
-          "changedPixels": 241
+          "changedPixels": 231
         },
         {
           "name": "square",
@@ -1169,6 +1175,7 @@
             "y": 304,
             "width": 40,
             "height": 40,
+            "initialsColor": "rgb(173, 173, 173)",
             "color": "rgb(255, 255, 255)",
             "backgroundColor": "rgba(0, 0, 0, 0)",
             "fontSize": "14px",
@@ -1214,7 +1221,7 @@
               51
             ]
           ],
-          "changedPixels": 173
+          "changedPixels": 163
         }
       ]
     },
@@ -1247,7 +1254,7 @@
         {
           "assertStyle": {
             "label": "AM",
-            "color": "#ffffff",
+            "color": "#adadad",
             "fontSize": 14,
             "fontWeight": 600
           }
@@ -1255,7 +1262,7 @@
         {
           "assertStyle": {
             "label": "AM",
-            "color": "#ffffff",
+            "color": "#adadad",
             "fontSize": 14,
             "fontWeight": 600
           }
@@ -1268,7 +1275,7 @@
         "77408c7201f6dee40ddefdcf1d83590159d4c9a0ac024f1ed44306459abaa2b3",
         "77408c7201f6dee40ddefdcf1d83590159d4c9a0ac024f1ed44306459abaa2b3"
       ],
-      "nativeSha256": "d4723024556b43215ba631726beb3870f10a9b06db4ed6ff4a6c0743b8b40ebb",
+      "nativeSha256": "c200b329a24d7b92db517be44e5b9c85764957cc78eb0c064892c132d1751aaf",
       "rows": [
         {
           "name": "body",
@@ -1514,6 +1521,7 @@
             "y": 260,
             "width": 32,
             "height": 32,
+            "initialsColor": "rgb(173, 173, 173)",
             "color": "rgb(255, 255, 255)",
             "backgroundColor": "rgba(0, 0, 0, 0)",
             "fontSize": "14px",
@@ -1559,7 +1567,7 @@
               51
             ]
           ],
-          "changedPixels": 691
+          "changedPixels": 530
         },
         {
           "name": "square",
@@ -1568,6 +1576,7 @@
             "y": 304,
             "width": 40,
             "height": 40,
+            "initialsColor": "rgb(173, 173, 173)",
             "color": "rgb(255, 255, 255)",
             "backgroundColor": "rgba(0, 0, 0, 0)",
             "fontSize": "14px",
@@ -1613,7 +1622,7 @@
               51
             ]
           ],
-          "changedPixels": 559
+          "changedPixels": 398
         }
       ]
     }

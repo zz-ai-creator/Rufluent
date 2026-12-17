@@ -11,7 +11,7 @@
         24.0
       ],
       "maxError": 0.0,
-      "changedPixels": 144
+      "changedPixels": 125
     },
     "light-1-mediumPlain-button": {
       "expected": [
@@ -23,7 +23,7 @@
         32.0
       ],
       "maxError": 0.0,
-      "changedPixels": 194
+      "changedPixels": 191
     },
     "light-1-largePlain-button": {
       "expected": [
@@ -35,7 +35,7 @@
         40.0
       ],
       "maxError": 0.0,
-      "changedPixels": 221
+      "changedPixels": 230
     },
     "light-1-constrained-button": {
       "expected": [
@@ -47,7 +47,7 @@
         72.0
       ],
       "maxError": 0.0,
-      "changedPixels": 1401
+      "changedPixels": 16
     },
     "light-2-smallPlain-button": {
       "expected": [
@@ -59,7 +59,7 @@
         24.0
       ],
       "maxError": 0.0,
-      "changedPixels": 443
+      "changedPixels": 389
     },
     "light-2-mediumPlain-button": {
       "expected": [
@@ -71,7 +71,7 @@
         32.0
       ],
       "maxError": 0.0,
-      "changedPixels": 397
+      "changedPixels": 487
     },
     "light-2-largePlain-button": {
       "expected": [
@@ -83,7 +83,7 @@
         40.0
       ],
       "maxError": 0.0,
-      "changedPixels": 443
+      "changedPixels": 487
     },
     "light-2-constrained-button": {
       "expected": [
@@ -95,7 +95,7 @@
         72.0
       ],
       "maxError": 0.0,
-      "changedPixels": 2886
+      "changedPixels": 213
     },
     "dark-1-smallPlain-button": {
       "expected": [
@@ -107,7 +107,7 @@
         24.0
       ],
       "maxError": 0.0,
-      "changedPixels": 148
+      "changedPixels": 129
     },
     "dark-1-mediumPlain-button": {
       "expected": [
@@ -119,7 +119,7 @@
         32.0
       ],
       "maxError": 0.0,
-      "changedPixels": 197
+      "changedPixels": 199
     },
     "dark-1-largePlain-button": {
       "expected": [
@@ -143,7 +143,7 @@
         72.0
       ],
       "maxError": 0.0,
-      "changedPixels": 1417
+      "changedPixels": 20
     },
     "dark-2-smallPlain-button": {
       "expected": [
@@ -155,7 +155,7 @@
         24.0
       ],
       "maxError": 0.0,
-      "changedPixels": 442
+      "changedPixels": 382
     },
     "dark-2-mediumPlain-button": {
       "expected": [
@@ -167,7 +167,7 @@
         32.0
       ],
       "maxError": 0.0,
-      "changedPixels": 396
+      "changedPixels": 479
     },
     "dark-2-largePlain-button": {
       "expected": [
@@ -179,7 +179,7 @@
         40.0
       ],
       "maxError": 0.0,
-      "changedPixels": 447
+      "changedPixels": 471
     },
     "dark-2-constrained-button": {
       "expected": [
@@ -191,14 +191,14 @@
         72.0
       ],
       "maxError": 0.0,
-      "changedPixels": 2907
+      "changedPixels": 204
     }
   },
   "sources": {
     "examples/sizes/App.ruvue": "9dfbc64db20af5e53fa5707421d730f983182c55fdfec9a9d76b85d398c1546e",
     "tools/preview.py": "77d19d5823b1c66f26911b0f5eb45f061332560c4773998e5d6f829a4b676243",
     "crates/rufluent/icons/ChevronDown.ruvue": "e489a87e57521a5b1bee71c52071b368b27afd571e09f110974f9a7cf72d9202",
-    "crates/rufluent/components/Button.ruvue": "ff75ab57140535c14de947781f0b04c62da8b95303c06ca4a6ce94cb8ce08527",
+    "crates/rufluent/components/Button.ruvue": "78218c51ab9b5ed54524073bbe3bc66dd2c8cfdb61424deac27437ad8f47ba23",
     "crates/rufluent/components/FieldSurface.ruvue": "777a67d627dfb0fa4e96da77c597162730f625aba445b43e0be06e73212b8b07",
     "crates/rufluent/components/Input.ruvue": "2ec8b5b975c9e64ac11b4ee2ec4fc6b6619f1fc8af6fd02378cafac5891161a9",
     "crates/rufluent/components/Select.ruvue": "95fd51b2f019ee69f78e3cda8381c98cc858e514c052038302fac8b892e779a6",

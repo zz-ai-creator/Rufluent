@@ -3,12 +3,12 @@ const opened = ref(false)
 function toggle() { opened.value = !opened.value }
 </script>
 <template>
-  <Window width="320px" height="180px">
+  <window width="320px" height="180px">
     <div>
-      <div accessible-label="Actions" @click="toggle"><Text>Actions</Text></div>
+      <div accessible-label="Actions" @click="toggle"><text>Actions</text></div>
       <dialog popover="auto" v-model="opened" width="138px" height="110px">
-        <Text>Copy</Text>
+        <text>Copy</text>
       </dialog>
     </div>
-  </Window>
+  </window>
 </template>

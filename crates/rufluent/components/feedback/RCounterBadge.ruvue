@@ -1,0 +1,47 @@
+<script setup lang="ts">
+const props = withDefaults(defineProps<{ iconPosition?: string; count?: number; overflowCount?: number; showZero?: boolean; dot?: boolean; color?: string; appearance?: string; size?: string; shape?: string }>(), { iconPosition: "before", count: 0, overflowCount: 99, showZero: false, dot: false, color: "brand", appearance: "filled", size: "medium", shape: "circular" })
+const after = computed<boolean>(() => props.iconPosition === "after")
+const visible = computed<boolean>(() => props.count !== 0 || props.showZero || props.dot)
+const caption = computed<string>(() => props.dot ? "" : props.count > props.overflowCount ? props.overflowCount + "+" : "" + props.count)
+const danger = computed<boolean>(() => props.color === "danger")
+const important = computed<boolean>(() => props.color === "important")
+const informative = computed<boolean>(() => props.color === "informative")
+const ghost = computed<boolean>(() => props.appearance === "ghost")
+const tiny = computed<boolean>(() => props.size === "tiny")
+const extraSmall = computed<boolean>(() => props.size === "extra-small")
+const small = computed<boolean>(() => props.size === "small")
+const large = computed<boolean>(() => props.size === "large")
+const extraLarge = computed<boolean>(() => props.size === "extra-large")
+const rounded = computed<boolean>(() => props.shape === "rounded")
+const compact = computed<boolean>(() => props.shape === "rounded" && (props.size === "tiny" || props.size === "extra-small" || props.size === "small"))
+</script>
+<template>
+  <div class="badge" :class="{ hidden: !visible, custom: !!$slots.default, danger: danger, important: important, informative: informative, ghost: ghost, rounded: rounded, compact: compact }">
+    <div class="content" :class="{ tiny: tiny, extraSmall: extraSmall, small: small, large: large, extraLarge: extraLarge, dot: dot, after: after }">
+      <div v-if="!!$slots.icon" class="icon" :class="{ trailing: after, withContent: !!$slots.default }"><slot name="icon"/></div>
+      <slot><text v-if="!dot">{{ caption }}</text></slot>
+    </div>
+  </div>
+</template>
+<style scoped>
+.hidden { display: none; }
+.custom { display: flex; }
+.badge { border-radius: 10000px; color: var(--onBrand, light-dark(#ffffff, #ffffff)); background: var(--brand, light-dark(#0f6cbd, #115ea3)); --ghostInk: light-dark(#0f6cbd,#479ef5); }
+.content { --glyphSize: 12px; --iconGap: 4px; --contentGap: 4px; min-width: 20px; height: 20px; padding: 0px 6px; align-items: center; justify-content: center; font-size: 12px; line-height: 16px; font-weight: 600; }
+.danger { background: #d13438; --ghostInk: light-dark(#d13438,#e37d80); }
+.important { background: var(--ink, light-dark(#242424, #ffffff)); color: var(--surface, light-dark(#ffffff, #292929)); --ghostInk: var(--ink, light-dark(#242424, #ffffff)); }
+.informative { background: light-dark(#ebebeb,#000000); color: light-dark(#616161,#adadad); --ghostInk: light-dark(#616161,#adadad); }
+.ghost { background: transparent; color: var(--ghostInk); }
+.tiny { --glyphSize: 6px; min-width: 0px; width: 6px; height: 6px; padding: 0px; font-size: 4px; line-height: 4px; }
+.extraSmall { --glyphSize: 10px; min-width: 0px; width: 10px; height: 10px; padding: 0px; font-size: 6px; line-height: 6px; }
+.small { min-width: 16px; height: 16px; padding: 0px 4px; font-size: 10px; line-height: 14px; }
+.large { --glyphSize: 16px; min-width: 24px; height: 24px; }
+.extraLarge { --glyphSize: 20px; --iconGap: 6px; --contentGap: 6px; min-width: 32px; height: 32px; padding: 0px 8px; }
+.rounded { border-radius: 4px; }
+.compact { border-radius: 2px; }
+.dot { --iconGap: -2px; width: 6px; min-width: 0px; height: 6px; padding: 0px; }
+.after { flex-direction: row-reverse; }
+.icon { margin-left: -2px; margin-right: var(--iconGap); font-size: var(--glyphSize); line-height: var(--glyphSize); align-items: center; flex: none; }
+.withContent { --iconGap: var(--contentGap); }
+.trailing { margin-left: var(--iconGap); margin-right: -2px; }
+</style>

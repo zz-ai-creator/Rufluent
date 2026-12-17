@@ -1,0 +1,72 @@
+<script setup lang="ts">
+import RTheme from '../../crates/rufluent/components/RTheme.ruvue'
+import RCounterBadge from '../../crates/rufluent/components/feedback/RCounterBadge.ruvue'
+const rows0 = ref([
+  { id: "0", showZero: false, count: 0, overflowCount: 99, color: "brand", shape: "circular", dot: false, size: "medium", appearance: "filled" },
+  { id: "1", showZero: true, count: 0, overflowCount: 99, color: "brand", shape: "circular", dot: false, size: "medium", appearance: "filled" },
+  { id: "2", showZero: false, count: 7, overflowCount: 99, color: "brand", shape: "circular", dot: false, size: "medium", appearance: "filled" },
+  { id: "3", showZero: false, count: 99, overflowCount: 99, color: "brand", shape: "circular", dot: false, size: "medium", appearance: "filled" },
+  { id: "4", showZero: false, count: 100, overflowCount: 99, color: "brand", shape: "circular", dot: false, size: "medium", appearance: "filled" },
+  { id: "5", showZero: false, count: 10, overflowCount: 9, color: "danger", shape: "circular", dot: false, size: "medium", appearance: "filled" },
+  { id: "6", showZero: false, count: 8, overflowCount: 99, color: "important", shape: "rounded", dot: false, size: "medium", appearance: "filled" },
+  { id: "7", showZero: false, count: 5, overflowCount: 99, color: "informative", shape: "circular", dot: false, size: "medium", appearance: "filled" },
+  { id: "8", showZero: false, count: 0, overflowCount: 99, color: "brand", shape: "circular", dot: true, size: "medium", appearance: "filled" },
+  { id: "9", showZero: false, count: 6, overflowCount: 99, color: "danger", shape: "circular", dot: true, size: "medium", appearance: "filled" },
+  { id: "10", showZero: false, count: 4, overflowCount: 99, color: "brand", shape: "circular", dot: false, size: "tiny", appearance: "filled" },
+  { id: "11", showZero: false, count: 3, overflowCount: 99, color: "brand", shape: "circular", dot: false, size: "extra-small", appearance: "filled" },
+  { id: "12", showZero: false, count: 6, overflowCount: 99, color: "brand", shape: "rounded", dot: false, size: "small", appearance: "filled" },
+  { id: "13", showZero: false, count: 42, overflowCount: 99, color: "brand", shape: "circular", dot: false, size: "large", appearance: "filled" },
+  { id: "14", showZero: false, count: 54, overflowCount: 99, color: "brand", shape: "circular", dot: false, size: "extra-large", appearance: "filled" },
+  { id: "15", showZero: false, count: 8, overflowCount: 99, color: "brand", shape: "circular", dot: false, size: "medium", appearance: "ghost" },
+  { id: "16", showZero: false, count: 9, overflowCount: 99, color: "danger", shape: "circular", dot: false, size: "medium", appearance: "ghost" }
+])
+const rows17 = ref([
+  { id: "17", count: 101, children: "New" },
+  { id: "18", count: 0, children: "Zero" }
+])
+const rows20 = ref([
+  { id: "20", count: 0, iconPosition: "before", size: "medium", dot: false },
+  { id: "21", count: 12, iconPosition: "before", size: "medium", dot: false },
+  { id: "22", count: 13, iconPosition: "after", size: "medium", dot: false },
+  { id: "23", count: 14, iconPosition: "before", size: "extra-large", dot: false },
+  { id: "24", count: 15, iconPosition: "after", size: "extra-large", dot: false },
+  { id: "25", count: 0, iconPosition: "before", size: "medium", dot: true }
+])
+</script>
+<template>
+  <window title="CounterBadge" width="200px" height="1120px"><RTheme>
+    <div class="row" v-for="row in rows0" :key="row.id">
+      <RCounterBadge :showZero="row.showZero" :count="row.count" :overflowCount="row.overflowCount" :color="row.color" :shape="row.shape" :dot="row.dot" :size="row.size" :appearance="row.appearance">
+      </RCounterBadge>
+    </div>
+    <div class="row" v-for="row in rows17" :key="row.id">
+      <RCounterBadge :count="row.count">
+        <text>{{ row.children }}</text>
+      </RCounterBadge>
+    </div>
+    <div class="row">
+      <RCounterBadge :count="-1">
+      </RCounterBadge>
+    </div>
+    <div class="row" v-for="row in rows20" :key="row.id">
+      <RCounterBadge :count="row.count" :iconPosition="row.iconPosition" :size="row.size" :dot="row.dot">
+        <template #icon><div class="mark"/></template>
+      </RCounterBadge>
+    </div>
+    <div class="row">
+      <RCounterBadge color="danger">
+        <template #icon><div class="mark"/></template>
+        <text>Mail</text>
+      </RCounterBadge>
+    </div>
+    <div class="row">
+      <RCounterBadge :count="0" :showZero="true" size="small" iconPosition="after">
+        <template #icon><div class="mark"/></template>
+      </RCounterBadge>
+    </div>
+  </RTheme></window>
+</template>
+<style scoped>
+.row { height: 40px; align-items: center; padding-left: 16px; }
+.mark { width: 8px; height: 8px; background: #a855f7; }
+</style>

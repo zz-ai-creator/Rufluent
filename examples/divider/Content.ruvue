@@ -1,0 +1,44 @@
+<script setup>
+import RTheme from '../../crates/rufluent/components/RTheme.ruvue'
+import RDivider from '../../crates/rufluent/components/foundations/RDivider.ruvue'
+</script>
+<template>
+  <RTheme>
+    <div class="pair">
+      <div class="cell"><RDivider/></div>
+      <div class="cell"><RDivider vertical/></div>
+    </div>
+    <div class="pair">
+      <div class="cell"><RDivider inset appearance="strong"/></div>
+      <div class="cell"><RDivider vertical inset appearance="strong"/></div>
+    </div>
+    <div class="pair">
+      <div class="cell"><RDivider appearance="subtle" alignContent="start"><text>H Start</text></RDivider></div>
+      <div class="cell"><RDivider vertical appearance="subtle" alignContent="start"><text>V Start</text></RDivider></div>
+    </div>
+    <div class="pair">
+      <div class="cell"><RDivider appearance="brand"><text>H Center</text></RDivider></div>
+      <div class="cell"><RDivider vertical appearance="brand"><text>V Center</text></RDivider></div>
+    </div>
+    <div class="pair">
+      <div class="cell"><RDivider appearance="strong" alignContent="end"><text>H End</text></RDivider></div>
+      <div class="cell"><RDivider vertical appearance="strong" alignContent="end"><text>V End</text></RDivider></div>
+    </div>
+    <div class="pair">
+      <div class="cell"><RDivider inset alignContent="start"><text>H First</text></RDivider></div>
+      <div class="cell"><RDivider vertical inset alignContent="start"><text>V First</text></RDivider></div>
+    </div>
+    <div class="pair">
+      <div class="cell"><RDivider inset appearance="subtle"><text>H Middle</text></RDivider></div>
+      <div class="cell"><RDivider vertical inset appearance="subtle"><text>V Middle</text></RDivider></div>
+    </div>
+    <div class="pair">
+      <div class="cell"><RDivider inset appearance="brand" alignContent="end"><text>H Last</text></RDivider></div>
+      <div class="cell"><RDivider vertical inset appearance="brand" alignContent="end"><text>V Last</text></RDivider></div>
+    </div>
+  </RTheme>
+</template>
+<style scoped>
+.pair { height: 128px; flex: none; }
+.cell { width: 240px; }
+</style>

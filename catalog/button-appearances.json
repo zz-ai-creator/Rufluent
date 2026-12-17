@@ -41,7 +41,7 @@
             ]
           ]
         },
-        "changedPixels": 205
+        "changedPixels": 179
       },
       "Secondary-rest": {
         "maxError": 0.0,
@@ -83,7 +83,7 @@
             ]
           ]
         },
-        "changedPixels": 194
+        "changedPixels": 191
       },
       "Outline-rest": {
         "maxError": 0.0,
@@ -125,7 +125,7 @@
             ]
           ]
         },
-        "changedPixels": 194
+        "changedPixels": 175
       },
       "Subtle-rest": {
         "maxError": 0.0,
@@ -167,7 +167,7 @@
             ]
           ]
         },
-        "changedPixels": 178
+        "changedPixels": 177
       },
       "Transparent-rest": {
         "maxError": 0.0,
@@ -209,7 +209,7 @@
             ]
           ]
         },
-        "changedPixels": 178
+        "changedPixels": 177
       },
       "Square-rest": {
         "maxError": 0.0,
@@ -251,7 +251,7 @@
             ]
           ]
         },
-        "changedPixels": 178
+        "changedPixels": 175
       },
       "Circular-rest": {
         "maxError": 0.0,
@@ -293,7 +293,7 @@
             ]
           ]
         },
-        "changedPixels": 186
+        "changedPixels": 183
       },
       "Disabled-rest": {
         "maxError": 0.0,
@@ -335,7 +335,7 @@
             ]
           ]
         },
-        "changedPixels": 197
+        "changedPixels": 185
       },
       "Primary-hover0": {
         "maxError": 0.0,
@@ -377,7 +377,7 @@
             ]
           ]
         },
-        "changedPixels": 205
+        "changedPixels": 179
       },
       "Secondary-hover1": {
         "maxError": 0.0,
@@ -419,7 +419,7 @@
             ]
           ]
         },
-        "changedPixels": 194
+        "changedPixels": 191
       },
       "Outline-hover2": {
         "maxError": 0.0,
@@ -461,7 +461,7 @@
             ]
           ]
         },
-        "changedPixels": 186
+        "changedPixels": 175
       },
       "Subtle-hover3": {
         "maxError": 0.0,
@@ -503,7 +503,7 @@
             ]
           ]
         },
-        "changedPixels": 186
+        "changedPixels": 175
       },
       "Transparent-hover4": {
         "maxError": 0.0,
@@ -545,7 +545,7 @@
             ]
           ]
         },
-        "changedPixels": 178
+        "changedPixels": 177
       }
     },
     "dark": {
@@ -589,7 +589,7 @@
             ]
           ]
         },
-        "changedPixels": 205
+        "changedPixels": 179
       },
       "Secondary-rest": {
         "maxError": 0.0,
@@ -631,7 +631,7 @@
             ]
           ]
         },
-        "changedPixels": 197
+        "changedPixels": 199
       },
       "Outline-rest": {
         "maxError": 0.0,
@@ -673,7 +673,7 @@
             ]
           ]
         },
-        "changedPixels": 197
+        "changedPixels": 179
       },
       "Subtle-rest": {
         "maxError": 0.0,
@@ -715,7 +715,7 @@
             ]
           ]
         },
-        "changedPixels": 181
+        "changedPixels": 184
       },
       "Transparent-rest": {
         "maxError": 0.0,
@@ -757,7 +757,7 @@
             ]
           ]
         },
-        "changedPixels": 181
+        "changedPixels": 184
       },
       "Square-rest": {
         "maxError": 0.0,
@@ -799,7 +799,7 @@
             ]
           ]
         },
-        "changedPixels": 177
+        "changedPixels": 179
       },
       "Circular-rest": {
         "maxError": 0.0,
@@ -841,7 +841,7 @@
             ]
           ]
         },
-        "changedPixels": 221
+        "changedPixels": 223
       },
       "Disabled-rest": {
         "maxError": 0.0,
@@ -883,7 +883,7 @@
             ]
           ]
         },
-        "changedPixels": 194
+        "changedPixels": 180
       },
       "Primary-hover0": {
         "maxError": 0.0,
@@ -925,7 +925,7 @@
             ]
           ]
         },
-        "changedPixels": 205
+        "changedPixels": 179
       },
       "Secondary-hover1": {
         "maxError": 0.0,
@@ -967,7 +967,7 @@
             ]
           ]
         },
-        "changedPixels": 201
+        "changedPixels": 203
       },
       "Outline-hover2": {
         "maxError": 0.0,
@@ -1009,7 +1009,7 @@
             ]
           ]
         },
-        "changedPixels": 185
+        "changedPixels": 179
       },
       "Subtle-hover3": {
         "maxError": 0.0,
@@ -1051,7 +1051,7 @@
             ]
           ]
         },
-        "changedPixels": 185
+        "changedPixels": 179
       },
       "Transparent-hover4": {
         "maxError": 0.0,
@@ -1093,13 +1093,13 @@
             ]
           ]
         },
-        "changedPixels": 175
+        "changedPixels": 182
       }
     }
   },
   "sources": {
     "examples/appearances/App.ruvue": "7cd3fb9af8fc8ff0d0a2dd94d6b093d6e3828cd54e8ead027d71429a103ff3f4",
-    "crates/rufluent/components/Button.ruvue": "ff75ab57140535c14de947781f0b04c62da8b95303c06ca4a6ce94cb8ce08527",
+    "crates/rufluent/components/Button.ruvue": "78218c51ab9b5ed54524073bbe3bc66dd2c8cfdb61424deac27437ad8f47ba23",
     "crates/rufluent/components/Theme.ruvue": "9722f7d9752969c9ee2a418fa242b703df13e8fd1b1ecc86a7dc30f2956e384b",
     "tools/reference/appearances.jsx": "a2d32d8d5b66bfc1eba4ad14f5f8c7b87425541303b04ffb1e431e7c8bf67fc1",
     "tools/reference/appearances.cjs": "1a2fc257c217df9d1c5ff331c7fd1dad809da751389a472986585b3e07f9a221",

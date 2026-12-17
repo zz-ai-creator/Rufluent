@@ -1,18 +1,18 @@
 <script setup>
-import Button from '../../crates/rufluent/components/Button.ruvue'
-import ProgressBar from '../../crates/rufluent/components/feedback/ProgressBar.ruvue'
+import RButton from '../../crates/rufluent/components/RButton.ruvue'
+import RProgressBar from '../../crates/rufluent/components/feedback/RProgressBar.ruvue'
 const current = ref(25)
 function advance() { current.value = current.value + 25 }
 </script>
 <template>
   <div class="stack">
-    <ProgressBar ariaLabel="Transfer" :value="current" :max="100"/>
-    <ProgressBar ariaLabel="Empty" :value="0"/>
-    <ProgressBar ariaLabel="Half" :value="0.5" thickness="large"/>
-    <ProgressBar ariaLabel="Warning" :value="3" :max="4" color="warning" shape="square"/>
-    <ProgressBar ariaLabel="Complete" :value="1" color="success"/>
-    <ProgressBar ariaLabel="Error" :value="1" :max="4" color="error"/>
-    <Button label="Advance" @pressed="advance"/>
+    <RProgressBar ariaLabel="Transfer" :value="current" :max="100"/>
+    <RProgressBar ariaLabel="Empty" :value="0"/>
+    <RProgressBar ariaLabel="Half" :value="0.5" thickness="large"/>
+    <RProgressBar ariaLabel="Warning" :value="3" :max="4" color="warning" shape="square"/>
+    <RProgressBar ariaLabel="Complete" :value="1" color="success"/>
+    <RProgressBar ariaLabel="Error" :value="1" :max="4" color="error"/>
+    <RButton label="Advance" @pressed="advance"/>
   </div>
 </template>
 <style scoped>

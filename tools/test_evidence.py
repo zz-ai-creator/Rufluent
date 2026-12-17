@@ -28,7 +28,7 @@ class CaptureTests(unittest.TestCase):
             verify(self.root, 1, "native")
 
     def test_stale(self):
-        self.data["sources"].pop("apps/gallery/App.ruvue")
+        self.data["sources"].pop("apps/fixtures/App.ruvue")
         self.manifest.write_text(json.dumps(self.data))
         with self.assertRaisesRegex(ValueError, "Stale"):
             verify(self.root, 1, "native")

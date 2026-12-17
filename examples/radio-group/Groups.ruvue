@@ -1,30 +1,30 @@
 <script setup>
-import RadioGroup from '../../crates/rufluent/components/forms/RadioGroup.ruvue'
-import Radio from '../../crates/rufluent/components/forms/Radio.ruvue'
+import RRadioGroup from '../../crates/rufluent/components/forms/RRadioGroup.ruvue'
+import RRadio from '../../crates/rufluent/components/forms/RRadio.ruvue'
 const first = ref("b")
 const second = ref("b")
 const third = ref("b")
 </script>
 <template>
   <div class="stack">
-    <RadioGroup layout="vertical" ariaLabel="vertical" v-model="first">
-      <Radio label="One 0" value="a"/>
-      <Radio label="Two 0" value="b"/>
-      <Radio label="Off 0" value="c" disabled/>
-      <Radio label="End 0" value="d"/>
-    </RadioGroup>
-    <RadioGroup layout="horizontal" ariaLabel="horizontal" v-model="second">
-      <Radio label="One 1" value="a"/>
-      <Radio label="Two 1" value="b"/>
-      <Radio label="Off 1" value="c" disabled/>
-      <Radio label="End 1" value="d"/>
-    </RadioGroup>
-    <RadioGroup layout="horizontal-stacked" ariaLabel="horizontal-stacked" v-model="third">
-      <Radio label="One 2" value="a"/>
-      <Radio label="Two 2" value="b"/>
-      <Radio label="Off 2" value="c" disabled/>
-      <Radio label="End 2" value="d"/>
-    </RadioGroup>
+    <RRadioGroup layout="vertical" ariaLabel="vertical" v-model="first">
+      <RRadio label="One 0" value="a"/>
+      <RRadio label="Two 0" value="b"/>
+      <RRadio label="Off 0" value="c" disabled/>
+      <RRadio label="End 0" value="d"/>
+    </RRadioGroup>
+    <RRadioGroup layout="horizontal" ariaLabel="horizontal" v-model="second">
+      <RRadio label="One 1" value="a"/>
+      <RRadio label="Two 1" value="b"/>
+      <RRadio label="Off 1" value="c" disabled/>
+      <RRadio label="End 1" value="d"/>
+    </RRadioGroup>
+    <RRadioGroup layout="horizontal-stacked" ariaLabel="horizontal-stacked" v-model="third">
+      <RRadio label="One 2" value="a"/>
+      <RRadio label="Two 2" value="b"/>
+      <RRadio label="Off 2" value="c" disabled/>
+      <RRadio label="End 2" value="d"/>
+    </RRadioGroup>
   </div>
 </template>
 <style scoped>

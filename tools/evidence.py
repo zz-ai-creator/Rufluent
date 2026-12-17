@@ -15,8 +15,8 @@ def digest(path):
 
 def sources(side):
     if side == "native":
-        paths = [Path("tools/native.py"), *Path("apps/gallery").glob("*.ruvue"),
-                 Path("tools/preview.py"),Path("crates/rufluent/icons/ChevronDown.ruvue"),*Path("crates/rufluent/components").glob("*.ruvue")]
+        paths = [Path("tools/native.py"), *Path("apps/fixtures").glob("*.ruvue"),
+                 Path("tools/preview.py"),Path("crates/rufluent/icons/RChevronDown.ruvue"),*Path("crates/rufluent/components").glob("*.ruvue")]
     elif side == "react":
         paths = [Path("tools/reference") / name for name in
                  ("package.json", "package-lock.json", "app.jsx", "capture.cjs", "stable.cjs")]

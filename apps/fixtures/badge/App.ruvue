@@ -1,0 +1,33 @@
+<script setup lang="ts">
+import RTheme from '../../../crates/rufluent/components/RTheme.ruvue'
+import RBadge from '../../../crates/rufluent/components/foundations/RBadge.ruvue'
+const colors = ref([
+  { id: "brand", name: "Brand" },
+  { id: "danger", name: "Danger" },
+  { id: "important", name: "Important" },
+  { id: "informative", name: "Informative" },
+  { id: "severe", name: "Severe" },
+  { id: "subtle", name: "Subtle" },
+  { id: "success", name: "Success" },
+  { id: "warning", name: "Warning" }
+])
+</script>
+<template>
+  <window title="Badge" width="540px" height="440px">
+    <RTheme>
+      <div class="table">
+        <div class="row" v-for="item in colors" :key="item.id">
+          <div class="cell"><RBadge :color="item.id"><text>{{ item.name }}</text></RBadge></div>
+          <div class="cell"><RBadge :color="item.id" appearance="tint" shape="rounded"><text>{{ item.name }}</text></RBadge></div>
+          <div class="cell"><RBadge :color="item.id" appearance="outline" shape="square"><text>{{ item.name }}</text></RBadge></div>
+          <div class="cell"><RBadge :color="item.id" appearance="ghost"><text>{{ item.name }}</text></RBadge></div>
+        </div>
+      </div>
+    </RTheme>
+  </window>
+</template>
+<style scoped>
+.table { flex-direction: column; padding: 24px; gap: 16px; }
+.row { height: 32px; align-items: center; }
+.cell { width: 120px; align-items: center; }
+</style>

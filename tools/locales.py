@@ -13,7 +13,7 @@ ref = Path("catalog/react-variants.json")
 fixtures = json.loads(ref.read_text(encoding="utf8"))
 root = Path(".local/m10/variants")
 sources = [ref, *Path("examples/locales").glob("*.ruvue"),
-           Path("tools/preview.py"),Path("crates/rufluent/icons/ChevronDown.ruvue"),*Path("crates/rufluent/components").glob("*.ruvue")]
+           Path("tools/preview.py"),Path("crates/rufluent/icons/RChevronDown.ruvue"),*Path("crates/rufluent/components").glob("*.ruvue")]
 report = {"sources":{p.as_posix():digest(p) for p in sorted(sources)}, "results":{}}
 errors = []
 

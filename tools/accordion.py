@@ -15,8 +15,8 @@ entry = Path("examples/accordion")/("Multiple.ruvue" if multiple else "App.ruvue
 root = Path(".local/m10/accordion"+suffix)
 web = json.loads((root/"reference.json").read_text())
 files = [entry,entry.with_name("Sections.ruvue"),Path("tools/accordion.py"),Path("tools/preview.py"),
-         Path("crates/rufluent/components/Theme.ruvue"),
-         *sorted(Path("crates/rufluent/components/disclosure").glob("Accordion*.ruvue")),
+         Path("crates/rufluent/components/RTheme.ruvue"),
+         *sorted(Path("crates/rufluent/components/disclosure").glob("RAccordion*.ruvue")),
          *[Path("tools/reference")/n for n in ("accordion.cjs","accordion.jsx","stable.cjs","package-lock.json")]]
 report = dict(version=web["version"],browser=web["browser"],engine=engine,cliSha256=digest(Path(cli)),
               sources={p.as_posix():digest(p) for p in files},cases={},issues=[])

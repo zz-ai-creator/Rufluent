@@ -1,21 +1,21 @@
 <script setup lang="ts">
-import Theme from '../../crates/rufluent/components/Theme.ruvue'
-import MenuList from '../../crates/rufluent/components/overlay/MenuList.ruvue'
-import MenuItemCheckbox from '../../crates/rufluent/components/overlay/MenuItemCheckbox.ruvue'
+import RTheme from '../../crates/rufluent/components/RTheme.ruvue'
+import RMenuList from '../../crates/rufluent/components/overlay/RMenuList.ruvue'
+import RMenuItemCheckbox from '../../crates/rufluent/components/overlay/RMenuItemCheckbox.ruvue'
 const items = ref<string[]>(["Grid"])
 function reject(next: string[]) {}
 </script>
 <template>
-  <Window width="400px" height="360px">
-    <Theme>
+  <window width="400px" height="360px">
+    <RTheme>
       <div class="panel">
-        <MenuList checkedName="View" :checkedItems="items" @update:checkedItems="reject">
-          <MenuItemCheckbox name="View" value="Grid" label="Grid"/>
-          <MenuItemCheckbox name="View" value="Guides" label="Guides"/>
-        </MenuList>
+        <RMenuList checkedName="View" :checkedItems="items" @update:checkedItems="reject">
+          <RMenuItemCheckbox name="View" value="Grid" label="Grid"/>
+          <RMenuItemCheckbox name="View" value="Guides" label="Guides"/>
+        </RMenuList>
       </div>
-    </Theme>
-  </Window>
+    </RTheme>
+  </window>
 </template>
 <style scoped>
 .panel { flex-direction: column; padding: 16px; }

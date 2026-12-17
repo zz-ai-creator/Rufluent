@@ -1,7 +1,0 @@
-<script setup>
-import Theme from '../../../crates/rufluent/components/Theme.ruvue'
-import Groups from '../../../examples/radio-group/Groups.ruvue'
-</script>
-<template>
-  <Window title="Radio groups" width="420px" height="320px"><Theme><Groups/></Theme></Window>
-</template>

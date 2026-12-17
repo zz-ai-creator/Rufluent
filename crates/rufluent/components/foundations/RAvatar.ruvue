@@ -1,0 +1,127 @@
+<script setup lang="ts">
+import RPerson from '../../icons/RPerson.ruvue'
+// Initials and palette selection adapted from @fluentui/react-avatar (Microsoft, MIT).
+// See licenses/react-components.txt.
+const props = withDefaults(defineProps<{ name?: string; initials?: string; shape?: string; size?: number; color?: string; idForColor?: string; rtl?: boolean }>(), { name: "", initials: "", shape: "circular", size: 32, color: "neutral", rtl: false })
+const letters = computed<string>(() => {
+  if (props.initials) return props.initials
+  const clean = props.name.replace(/[\(\[\{][^\)\]\}]*([\)\]\}]|$)/g, (match, end) => end ? "" : match)
+    .replace(/[\0-\u001F\!-/:-@\[-`\{-\u00BF\u0250-\u036F\uE000-\uFFFF]/g, "").replace(/\s+/g, " ").trim()
+  if (!clean || /[\u0600-\u06FF\u0750-\u077F\u08A0-\u08FF\u1100-\u11FF\u3130-\u318F\uA960-\uA97F\uAC00-\uD7AF\uD7B0-\uD7FF\u3040-\u309F\u30A0-\u30FF\u3400-\u4DBF\u4E00-\u9FFF\uF900-\uFAFF]/.test(Array.from(clean)[0]) || /^(?:\d[\d\s]*\d|\d[\d\s]*(?:ext|x)\s*\d+)$/i.test(clean)) return ""
+  const parts = clean.split(" ")
+  const first = Array.from(parts[0])[0].toUpperCase()
+  if (props.size <= 16 || parts.length < 2 || parts.length > 3) return first
+  const last = Array.from(parts[parts.length - 1])[0].toUpperCase()
+  return props.rtl ? last + first : first + last
+})
+const palette = computed<string>(() => {
+  if (props.color !== "colorful") return props.color
+  const id = props.idForColor ?? props.name
+  let hash = 0
+  for (let i = id.length - 1; i >= 0; i--) {
+    const code = id.charCodeAt(i)
+    const bits = i % 8
+    hash ^= (code << bits) + (code >> (8 - bits))
+  }
+  const colors = ["dark-red", "cranberry", "red", "pumpkin", "peach", "marigold", "gold", "brass", "brown", "forest", "seafoam", "dark-green", "light-teal", "teal", "steel", "blue", "royal-blue", "cornflower", "navy", "lavender", "purple", "grape", "lilac", "pink", "magenta", "plum", "beige", "mink", "platinum", "anchor"]
+  return colors[hash % colors.length]
+})
+const iconSide = computed<string>(() => (props.size <= 16 ? 12 : props.size <= 24 ? 16 : props.size <= 40 ? 20 : props.size <= 48 ? 24 : props.size <= 56 ? 28 : props.size <= 72 ? 32 : 48) + "px")
+const square = computed<boolean>(() => props.shape === "square")
+const side = computed<string>(() => props.size + "px")
+const tiny = computed<boolean>(() => props.size <= 24)
+const small = computed<boolean>(() => props.size === 28)
+const medium = computed<boolean>(() => props.size === 48)
+const large = computed<boolean>(() => props.size === 56)
+const bigger = computed<boolean>(() => props.size === 64 || props.size === 72)
+const huge = computed<boolean>(() => props.size === 96)
+const largest = computed<boolean>(() => props.size >= 120)
+const group0 = computed<boolean>(() => !["red", "pumpkin", "peach", "marigold", "gold", "brass", "brown", "forest", "seafoam", "dark-green", "light-teal", "teal", "steel", "blue", "royal-blue", "cornflower", "navy", "lavender", "purple", "grape", "lilac", "pink", "magenta", "plum", "beige", "mink", "platinum", "anchor"].includes(palette.value))
+const group1 = computed<boolean>(() => ["red", "pumpkin", "peach", "marigold"].includes(palette.value))
+const group2 = computed<boolean>(() => ["gold", "brass", "brown", "forest"].includes(palette.value))
+const group3 = computed<boolean>(() => ["seafoam", "dark-green", "light-teal", "teal"].includes(palette.value))
+const group4 = computed<boolean>(() => ["steel", "blue", "royal-blue", "cornflower"].includes(palette.value))
+const group5 = computed<boolean>(() => ["navy", "lavender", "purple", "grape"].includes(palette.value))
+const group6 = computed<boolean>(() => ["lilac", "pink", "magenta", "plum"].includes(palette.value))
+const group7 = computed<boolean>(() => ["beige", "mink", "platinum", "anchor"].includes(palette.value))
+</script>
+<template>
+  <div class="avatar" :style="{ width: side, height: side }" :class="{ tiny, small, medium, large, bigger, huge, largest }">
+    <div v-if="group0" class="surface neutral" :class="{ square, brand: palette === 'brand', darkred: palette === 'dark-red', cranberry: palette === 'cranberry' }">
+      <text v-if="!!letters">{{ letters }}</text>
+      <div v-if="!letters" :style="{ width: iconSide, height: iconSide }"><RPerson/></div>
+    </div>
+    <div v-if="group1" class="surface red" :class="{ square, pumpkin: palette === 'pumpkin', peach: palette === 'peach', marigold: palette === 'marigold' }">
+      <text v-if="!!letters">{{ letters }}</text>
+      <div v-if="!letters" :style="{ width: iconSide, height: iconSide }"><RPerson/></div>
+    </div>
+    <div v-if="group2" class="surface gold" :class="{ square, brass: palette === 'brass', brown: palette === 'brown', forest: palette === 'forest' }">
+      <text v-if="!!letters">{{ letters }}</text>
+      <div v-if="!letters" :style="{ width: iconSide, height: iconSide }"><RPerson/></div>
+    </div>
+    <div v-if="group3" class="surface seafoam" :class="{ square, darkgreen: palette === 'dark-green', lightteal: palette === 'light-teal', teal: palette === 'teal' }">
+      <text v-if="!!letters">{{ letters }}</text>
+      <div v-if="!letters" :style="{ width: iconSide, height: iconSide }"><RPerson/></div>
+    </div>
+    <div v-if="group4" class="surface steel" :class="{ square, blue: palette === 'blue', royalblue: palette === 'royal-blue', cornflower: palette === 'cornflower' }">
+      <text v-if="!!letters">{{ letters }}</text>
+      <div v-if="!letters" :style="{ width: iconSide, height: iconSide }"><RPerson/></div>
+    </div>
+    <div v-if="group5" class="surface navy" :class="{ square, lavender: palette === 'lavender', purple: palette === 'purple', grape: palette === 'grape' }">
+      <text v-if="!!letters">{{ letters }}</text>
+      <div v-if="!letters" :style="{ width: iconSide, height: iconSide }"><RPerson/></div>
+    </div>
+    <div v-if="group6" class="surface lilac" :class="{ square, pink: palette === 'pink', magenta: palette === 'magenta', plum: palette === 'plum' }">
+      <text v-if="!!letters">{{ letters }}</text>
+      <div v-if="!letters" :style="{ width: iconSide, height: iconSide }"><RPerson/></div>
+    </div>
+    <div v-if="group7" class="surface beige" :class="{ square, mink: palette === 'mink', platinum: palette === 'platinum', anchor: palette === 'anchor' }">
+      <text v-if="!!letters">{{ letters }}</text>
+      <div v-if="!letters" :style="{ width: iconSide, height: iconSide }"><RPerson/></div>
+    </div>
+  </div>
+</template>
+<style scoped>
+.avatar { font-size: 14px; line-height: 20px; font-weight: 600; --squareRadius: 4px; }
+.tiny { font-size: 10px; line-height: 14px; --squareRadius: 2px; }
+.small { font-size: 12px; line-height: 16px; }
+.medium { font-size: 16px; line-height: 22px; }
+.large { font-size: 16px; line-height: 22px; --squareRadius: 6px; }
+.bigger { font-size: 20px; line-height: 28px; --squareRadius: 6px; }
+.huge { font-size: 20px; line-height: 28px; --squareRadius: 8px; }
+.largest { font-size: 24px; line-height: 32px; --squareRadius: 8px; }
+.surface { flex: 1 1 auto; align-self: stretch; align-items: center; justify-content: center; border-radius: 10000px; background: var(--avatarFill); color: var(--avatarInk); }
+.square { border-radius: var(--squareRadius); }
+.neutral { --avatarInk: light-dark(#616161,#adadad); --avatarFill: light-dark(#e6e6e6,#333333); }
+.brand { --avatarInk: light-dark(#ffffff,#ffffff); --avatarFill: light-dark(#0f6cbd,#0f6cbd); }
+.darkred { --avatarInk: light-dark(#420610,#d69ca5); --avatarFill: light-dark(#d69ca5,#590815); }
+.cranberry { --avatarInk: light-dark(#6e0811,#eeacb2); --avatarFill: light-dark(#eeacb2,#6e0811); }
+.red { --avatarInk: light-dark(#751d1f,#f1bbbc); --avatarFill: light-dark(#f1bbbc,#751d1f); }
+.pumpkin { --avatarInk: light-dark(#712d09,#efc4ad); --avatarFill: light-dark(#efc4ad,#712d09); }
+.peach { --avatarInk: light-dark(#8f4e00,#ffddb3); --avatarFill: light-dark(#ffddb3,#8f4e00); }
+.marigold { --avatarInk: light-dark(#835b00,#f9e2ae); --avatarFill: light-dark(#f9e2ae,#835b00); }
+.gold { --avatarInk: light-dark(#6c5700,#ecdfa5); --avatarFill: light-dark(#ecdfa5,#6c5700); }
+.brass { --avatarInk: light-dark(#553e06,#e0cea2); --avatarFill: light-dark(#e0cea2,#553e06); }
+.brown { --avatarInk: light-dark(#50301a,#ddc3b0); --avatarFill: light-dark(#ddc3b0,#50301a); }
+.forest { --avatarInk: light-dark(#294903,#bdd99b); --avatarFill: light-dark(#bdd99b,#294903); }
+.seafoam { --avatarInk: light-dark(#00723b,#a8f0cd); --avatarFill: light-dark(#a8f0cd,#00723b); }
+.darkgreen { --avatarInk: light-dark(#063b06,#9ad29a); --avatarFill: light-dark(#9ad29a,#063b06); }
+.lightteal { --avatarInk: light-dark(#00666d,#a6e9ed); --avatarFill: light-dark(#a6e9ed,#00666d); }
+.teal { --avatarInk: light-dark(#02494c,#9bd9db); --avatarFill: light-dark(#9bd9db,#02494c); }
+.steel { --avatarInk: light-dark(#00333f,#94c8d4); --avatarFill: light-dark(#94c8d4,#00333f); }
+.blue { --avatarInk: light-dark(#004377,#a9d3f2); --avatarFill: light-dark(#a9d3f2,#004377); }
+.royalblue { --avatarInk: light-dark(#002c4e,#9abfdc); --avatarFill: light-dark(#9abfdc,#002c4e); }
+.cornflower { --avatarInk: light-dark(#2c3c85,#c8d1fa); --avatarFill: light-dark(#c8d1fa,#2c3c85); }
+.navy { --avatarInk: light-dark(#001665,#a3b2e8); --avatarFill: light-dark(#a3b2e8,#001665); }
+.lavender { --avatarInk: light-dark(#3f3682,#d2ccf8); --avatarFill: light-dark(#d2ccf8,#3f3682); }
+.purple { --avatarInk: light-dark(#341a51,#c6b1de); --avatarFill: light-dark(#c6b1de,#341a51); }
+.grape { --avatarInk: light-dark(#4c0d55,#d9a7e0); --avatarFill: light-dark(#d9a7e0,#4c0d55); }
+.lilac { --avatarInk: light-dark(#63276d,#e6bfed); --avatarFill: light-dark(#e6bfed,#63276d); }
+.pink { --avatarInk: light-dark(#80215d,#f7c0e3); --avatarFill: light-dark(#f7c0e3,#80215d); }
+.magenta { --avatarInk: light-dark(#6b0043,#eca5d1); --avatarFill: light-dark(#eca5d1,#6b0043); }
+.plum { --avatarInk: light-dark(#43002b,#d696c0); --avatarFill: light-dark(#d696c0,#5a003b); }
+.beige { --avatarInk: light-dark(#444241,#d7d4d4); --avatarFill: light-dark(#d7d4d4,#444241); }
+.mink { --avatarInk: light-dark(#343231,#cecccb); --avatarFill: light-dark(#cecccb,#343231); }
+.platinum { --avatarInk: light-dark(#3b4447,#cdd6d8); --avatarFill: light-dark(#cdd6d8,#3b4447); }
+.anchor { --avatarInk: light-dark(#202427,#bcc3c7); --avatarFill: light-dark(#bcc3c7,#202427); }
+</style>

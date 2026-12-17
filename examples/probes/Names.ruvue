@@ -1,12 +1,12 @@
 <script setup>
-import Theme from '../../crates/rufluent/components/Theme.ruvue'
-import Button from '../../crates/rufluent/components/Button.ruvue'
+import RTheme from '../../crates/rufluent/components/RTheme.ruvue'
+import RButton from '../../crates/rufluent/components/RButton.ruvue'
 </script>
 <template>
-  <Window width="320px" height="80px">
-    <Theme>
-      <Button label="Save"/>
-      <Button label="Save" ariaLabel="Send"/>
-    </Theme>
-  </Window>
+  <window width="320px" height="80px">
+    <RTheme>
+      <RButton label="Save"/>
+      <RButton label="Save" ariaLabel="Send"/>
+    </RTheme>
+  </window>
 </template>

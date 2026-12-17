@@ -1,0 +1,7 @@
+<script setup>
+import RTheme from '../../../crates/rufluent/components/RTheme.ruvue'
+import Progress from '../../../examples/progress/Progress.ruvue'
+</script>
+<template>
+  <window title="Progress" width="360px" height="200px"><RTheme><Progress/></RTheme></window>
+</template>

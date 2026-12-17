@@ -12,7 +12,7 @@ cli, ruvis = sys.argv[1:]
 entry = Path("examples/appearances/Fields.ruvue")
 root = Path(".local/m10/field-appearances")
 sources = [entry, Path("tools/reference/fields.jsx"), Path("tools/reference/fields.cjs"),
-           Path("tools/reference/package-lock.json"), Path("tools/preview.py"),Path("crates/rufluent/icons/ChevronDown.ruvue"),*Path("crates/rufluent/components").glob("*.ruvue")]
+           Path("tools/reference/package-lock.json"), Path("tools/preview.py"),Path("crates/rufluent/icons/RChevronDown.ruvue"),*Path("crates/rufluent/components").glob("*.ruvue")]
 report = {"sources": {p.as_posix(): digest(p) for p in sorted(sources)}, "cases": {}}
 failures = []
 def measure_text(image,x,y,w,h,scale):

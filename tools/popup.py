@@ -11,7 +11,7 @@ ref = Path("catalog/popup-react.json")
 web = json.loads(ref.read_text())
 sources = [ref,entry,Path("tools/popup.py"),Path("tools/reference/popup.cjs"),
            Path("tools/reference/app.jsx"),Path("tools/reference/package-lock.json"),
-           Path("tools/preview.py"),Path("crates/rufluent/icons/ChevronDown.ruvue"),*Path("crates/rufluent/components").glob("*.ruvue")]
+           Path("tools/preview.py"),Path("crates/rufluent/icons/RChevronDown.ruvue"),*Path("crates/rufluent/components").glob("*.ruvue")]
 report = dict(cliSha256=digest(Path(cli)),sources={p.as_posix():digest(p) for p in sources},cases={})
 if web["version"]!="9.75.0" or len(web["cases"])!=5:
     raise ValueError("Incomplete React popup reference")

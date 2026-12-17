@@ -1,0 +1,7 @@
+<script setup>
+import RTheme from '../../../crates/rufluent/components/RTheme.ruvue'
+import Tabs from '../../../examples/tabs/Tabs.ruvue'
+</script>
+<template>
+  <window title="Tabs" width="420px" height="360px"><RTheme><Tabs/></RTheme></window>
+</template>

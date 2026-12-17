@@ -2,9 +2,9 @@
 const value = ref("Alex")
 </script>
 <template>
-  <Window width="240px" height="80px" class="page">
+  <window width="240px" height="80px" class="page">
     <input class="field" v-model="value" accessible-label="Name"/>
-  </Window>
+  </window>
 </template>
 <style scoped>
 .page { padding: 16px; background: #292929; }

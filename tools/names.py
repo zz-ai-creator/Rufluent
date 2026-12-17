@@ -9,7 +9,7 @@ from evidence import digest
 cli, ruvis = sys.argv[1:]
 entry = Path("examples/probes/Names.ruvue")
 components = Path("crates/rufluent/components")
-sources = [entry, components/"Button.ruvue", components/"Theme.ruvue", Path("tools/names.py")]
+sources = [entry, components/"RButton.ruvue", components/"RTheme.ruvue", Path("tools/names.py")]
 result = subprocess.run([cli,"tree",str(entry),"--backend","ruvis","--ruvis-path",ruvis,"--json"],
                         capture_output=True,encoding="utf8",timeout=150)
 tree = json.loads(result.stdout)

@@ -3,7 +3,7 @@ const enabled = ref(false)
 function toggle() { enabled.value = true }
 </script>
 <template>
-  <Window width="240px" height="120px">
-    <div role="radio" aria-label="Read" :aria-checked="enabled" @click="toggle"><Text>Read</Text></div>
-  </Window>
+  <window width="240px" height="120px">
+    <div role="radio" aria-label="Read" :aria-checked="enabled" @click="toggle"><text>Read</text></div>
+  </window>
 </template>

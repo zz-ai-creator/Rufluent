@@ -1,0 +1,16 @@
+<script setup lang="ts">
+const opened = defineModel<boolean>({ default: false })
+const emit = defineEmits<{ openChange: [open: boolean] }>()
+function setOpen(next: boolean) {
+  if (opened.value === next) return
+  opened.value = next
+  emit('openChange', next)
+}
+provide('rufluent.Dialog', { setOpen })
+</script>
+<template>
+  <div class="dialog"><slot/></div>
+</template>
+<style scoped>
+.dialog { flex-direction: column; align-items: flex-start; }
+</style>

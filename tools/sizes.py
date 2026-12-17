@@ -21,7 +21,7 @@ cases = {"Small":"smallPlain", "Medium":"mediumPlain", "Large":"largePlain", "Lo
 if fields:
     cases = {"Small":"smallPlain", "Medium":"mediumPlain", "Large":"largePlain", "Error":"invalid"}
 report = {"reference":digest(ref), "results":{}, "sources":{str(p.as_posix()):digest(p)
-          for p in (source, Path("tools/preview.py"),Path("crates/rufluent/icons/ChevronDown.ruvue"),*sorted(Path("crates/rufluent/components").glob("*.ruvue")))}}
+          for p in (source, Path("tools/preview.py"),Path("crates/rufluent/icons/RChevronDown.ruvue"),*sorted(Path("crates/rufluent/components").glob("*.ruvue")))}}
 errors = []
 for theme in ("light", "dark"):
     for scale in (1,2):

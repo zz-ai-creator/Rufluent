@@ -11,8 +11,8 @@ entry = Path("examples/breadcrumb/App.ruvue")
 root = Path(".local/m10/breadcrumb")
 web = json.loads((root/"reference.json").read_text())
 files = [entry,entry.with_name("Trails.ruvue"),Path("tools/breadcrumb.py"),Path("tools/preview.py"),
-         Path("crates/rufluent/components/Theme.ruvue"),
-         *sorted(Path("crates/rufluent/components/navigation").glob("Breadcrumb*.ruvue")),
+         Path("crates/rufluent/components/RTheme.ruvue"),
+         *sorted(Path("crates/rufluent/components/navigation").glob("RBreadcrumb*.ruvue")),
          *[Path("tools/reference")/n for n in ("breadcrumb.cjs","breadcrumb.jsx","stable.cjs","package-lock.json")]]
 report = dict(version=web["version"],browser=web["browser"],engine=engine,cliSha256=digest(Path(cli)),
               sources={p.as_posix():digest(p) for p in files},cases={},issues=[])

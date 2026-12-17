@@ -1,0 +1,113 @@
+{
+  "sources": {
+    "catalog/spin-button-react.json": "133db0227aa8c20e9113ec6fe9ebca46c9e2aec53e3cbea9be1ffd221b3218d0",
+    "catalog/spin-button-native.json": "ae8635109c37af738447d885d78a9c8eadbf830c6ffb245ba4d805fa059bf72d",
+    "tools/spin_visual.py": "a1164abc24908bcc388064708e37636db8763ebaac5bb14065fd0ec2b490ec77"
+  },
+  "cases": {
+    "quickjs-light-1": {
+      "rgbDifferences": {
+        "outside": 0,
+        "corners": 82,
+        "editor": 524,
+        "arrows": 504,
+        "border": 0,
+        "fill": 0
+      },
+      "samples": [],
+      "native": "20a39c59feec2b4ef55f9ec36817578c06932eb6721cfea3da32ff819d2bf71c",
+      "web": "9c3c92b3f66cf83fed5d311475a2b6d5585f4fe2ee5371e81465151f90d51e1c"
+    },
+    "v8-light-1": {
+      "rgbDifferences": {
+        "outside": 0,
+        "corners": 82,
+        "editor": 524,
+        "arrows": 504,
+        "border": 0,
+        "fill": 0
+      },
+      "samples": [],
+      "native": "20a39c59feec2b4ef55f9ec36817578c06932eb6721cfea3da32ff819d2bf71c",
+      "web": "9c3c92b3f66cf83fed5d311475a2b6d5585f4fe2ee5371e81465151f90d51e1c"
+    },
+    "quickjs-light-2": {
+      "rgbDifferences": {
+        "outside": 0,
+        "corners": 136,
+        "editor": 1605,
+        "arrows": 1383,
+        "border": 0,
+        "fill": 0
+      },
+      "samples": [],
+      "native": "76d7cea40fb3d90910aaa5f740d04405dcba5ff4f93a9d3733525aa91671abcb",
+      "web": "5aaa04d28d9c043bbfc8247a183ef1021aabbd1cc4d56a67ccd03f04bd20d122"
+    },
+    "v8-light-2": {
+      "rgbDifferences": {
+        "outside": 0,
+        "corners": 136,
+        "editor": 1605,
+        "arrows": 1383,
+        "border": 0,
+        "fill": 0
+      },
+      "samples": [],
+      "native": "76d7cea40fb3d90910aaa5f740d04405dcba5ff4f93a9d3733525aa91671abcb",
+      "web": "5aaa04d28d9c043bbfc8247a183ef1021aabbd1cc4d56a67ccd03f04bd20d122"
+    },
+    "quickjs-dark-1": {
+      "rgbDifferences": {
+        "outside": 0,
+        "corners": 100,
+        "editor": 524,
+        "arrows": 501,
+        "border": 0,
+        "fill": 0
+      },
+      "samples": [],
+      "native": "ab42838648d869fc585c0086dd441490c9ee8723aaae1f47a779c5ced2eed555",
+      "web": "bd6070ecd3cd88600ef68b811dfb58c481ee2b0f65028745bf4dfefcd309be84"
+    },
+    "v8-dark-1": {
+      "rgbDifferences": {
+        "outside": 0,
+        "corners": 100,
+        "editor": 524,
+        "arrows": 501,
+        "border": 0,
+        "fill": 0
+      },
+      "samples": [],
+      "native": "ab42838648d869fc585c0086dd441490c9ee8723aaae1f47a779c5ced2eed555",
+      "web": "bd6070ecd3cd88600ef68b811dfb58c481ee2b0f65028745bf4dfefcd309be84"
+    },
+    "quickjs-dark-2": {
+      "rgbDifferences": {
+        "outside": 0,
+        "corners": 144,
+        "editor": 1619,
+        "arrows": 1354,
+        "border": 0,
+        "fill": 0
+      },
+      "samples": [],
+      "native": "3c46d467d575a776ec13f6129569d15c5677521fc8a70630e60c5428c2473a07",
+      "web": "10cced08d0b1c7acab88579f33026602364e03aeb2e868a0c4c9168f8414a834"
+    },
+    "v8-dark-2": {
+      "rgbDifferences": {
+        "outside": 0,
+        "corners": 144,
+        "editor": 1619,
+        "arrows": 1354,
+        "border": 0,
+        "fill": 0
+      },
+      "samples": [],
+      "native": "3c46d467d575a776ec13f6129569d15c5677521fc8a70630e60c5428c2473a07",
+      "web": "10cced08d0b1c7acab88579f33026602364e03aeb2e868a0c4c9168f8414a834"
+    }
+  }
+}

@@ -89,6 +89,8 @@ The [follow-up focus study](../catalog/desktop-focus.json) retains all 16 applic
 
 Native UIA reported Search and Row 001 in all 16 traces. The managed listener recorded both target names in all eight pre-launch traces and none of the eight post-launch traces. One pre-launch trace recorded the names after the assertion deadline. A separate pre-launch run lost button focus during the batch update. One post-launch trace stopped at Tab. The complete checks passed on six of eight pre-launch runs and zero of eight post-launch runs. These observations do not establish reliable delivery for clients that attach later. The earlier [initial matrix](../catalog/desktop-uia.json) subscribed after querying the tree and remains a separate failure record.
 
+New probe runs record managedRouting counters for callbacks before the PID is known, other processes, unavailable elements, target matches and cache errors. These counters never substitute for the two named focus events. Earlier captures lack this breakdown.
+
 Run the following outside timing sessions. The matrix and comparison commands return nonzero on failed checks. Retain each directory even when its checks fail. Use a fresh directory for every attempt.
 
 ```powershell
@@ -99,3 +101,11 @@ python tools/desktop_matrix.py @common --out .local/m10/desktop/b2
 python tools/desktop_matrix.py @common --listen-first --out .local/m10/desktop/a2
 python tools/desktop_focus.py .local/m10/desktop/a1 .local/m10/desktop/b1 .local/m10/desktop/b2 .local/m10/desktop/a2 --out .local/m10/desktop/focus.json
 ```
+
+### Candidate window retest
+
+The [initial run](../catalog/desktop-focus-candidate.json) and [exclusive foreground repeat](../catalog/desktop-focus-quiet.json) use the same four rebuilt binaries, frozen f7aa976 example and probe. Each series registers before, after, after and before launch. Every round covers QuickJS and V8 with software and GLES. Keys are held for 80 ms. All 21 checks are required.
+
+The first series passed 11/16 launches. Space failed to change row names twice. The editor lost focus after input twice, including one failed Backspace. One launch failed to focus the editor. Skipped checks are recorded as missing. The exclusive foreground repeat passed 16/16, including 8/8 late attachments. Both native and managed listeners recorded Search and Row 001. Foreground ownership was sampled only before input, so the cause of the initial failures remains uncertain.
+
+This covers a single probe registering both listeners before its first tree query. Attachment after another client traverses the tree, IME composition and screen reader output remain unverified. Timing results from earlier binaries do not apply to these builds.

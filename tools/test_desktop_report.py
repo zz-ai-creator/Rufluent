@@ -62,6 +62,28 @@ class FocusEvidence(unittest.TestCase):
         with self.assertRaises(ValueError):
             validate(self.data)
 
+    def test_rebuilt_window_evidence(self):
+        baseline = None
+        for key, expected in (("candidate",11),("quiet",16)):
+            data = json.loads(Path(f"catalog/desktop-focus-{key}.json").read_bytes())
+            validate(data)
+            if baseline is None:
+                baseline = data["configuration"]
+            self.assertEqual(data["configuration"],baseline)
+            self.assertEqual(data["configuration"]["host"],{})
+            cases = [c for r in data["runs"] for c in r["cases"].values()]
+            self.assertEqual(sum(c["summary"]["passed"] for c in cases),expected)
+            for case in cases:
+                self.assertIn("managedRouting",case["results"])
+                self.assertEqual(case["probe"],digest(source))
+
+    def test_managed_callback_accounting(self):
+        result = self.data["runs"][-1]["cases"]["v8-gles"]["results"]
+        result["managedRouting"] = dict(beforePid=0, otherProcess=0, unavailable=0,
+                                        matchedProcess=result["managedCallbacks"]+1, cacheErrors=0)
+        with self.assertRaisesRegex(ValueError, "routing counters"):
+            validate(self.data)
+
     def test_missing_native_callback(self):
         self.data["runs"][-1]["cases"]["v8-gles"]["results"]["nativeFocusEvents"] = []
         with self.assertRaises(ValueError):

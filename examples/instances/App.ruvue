@@ -1,7 +1,7 @@
 <script setup lang="ts">
-import Theme from '../../crates/rufluent/components/Theme.ruvue'
-import Input from '../../crates/rufluent/components/Input.ruvue'
-import Select from '../../crates/rufluent/components/Select.ruvue'
+import RTheme from '../../crates/rufluent/components/RTheme.ruvue'
+import RInput from '../../crates/rufluent/components/RInput.ruvue'
+import RSelect from '../../crates/rufluent/components/RSelect.ruvue'
 const first = ref("A")
 const second = ref("B")
 const left = ref("Auto")
@@ -15,21 +15,21 @@ function recordRight(next: string) { changes.value += " R:" + next }
 function toggle() { locked.value = !locked.value }
 </script>
 <template>
-  <Window width="380px" height="460px">
-    <Theme>
+  <window width="380px" height="460px">
+    <RTheme>
       <div class="stack">
-        <Input ariaLabel="First name" v-model="first"/>
-        <Input ariaLabel="Second name" v-model="second" :disabled="locked"/>
-        <Select ariaLabel="First mode" v-model="left" @change="recordLeft"/>
-        <Select ariaLabel="Second mode" v-model="right" :disabled="locked" @change="recordRight">
-          <template #icon><Text>More</Text></template>
-        </Select>
-        <Text :text="summary"/>
-        <Text :text="trace"/>
-        <div accessible-label="Toggle" @click="toggle"><Text>Toggle</Text></div>
+        <RInput ariaLabel="First name" v-model="first"/>
+        <RInput ariaLabel="Second name" v-model="second" :disabled="locked"/>
+        <RSelect ariaLabel="First mode" v-model="left" @change="recordLeft"/>
+        <RSelect ariaLabel="Second mode" v-model="right" :disabled="locked" @change="recordRight">
+          <template #icon><text>More</text></template>
+        </RSelect>
+        <text :text="summary"/>
+        <text :text="trace"/>
+        <div accessible-label="Toggle" @click="toggle"><text>Toggle</text></div>
       </div>
-    </Theme>
-  </Window>
+    </RTheme>
+  </window>
 </template>
 <style scoped>
 .stack { padding: 16px; gap: 12px; flex-direction: column; }

@@ -1,6 +1,6 @@
 <script setup>
-import Checkbox from '../../crates/rufluent/components/forms/Checkbox.ruvue'
-import Radio from '../../crates/rufluent/components/forms/Radio.ruvue'
+import RCheckbox from '../../crates/rufluent/components/forms/RCheckbox.ruvue'
+import RRadio from '../../crates/rufluent/components/forms/RRadio.ruvue'
 const read = ref(false)
 const write = ref(true)
 const locked = ref(true)
@@ -10,12 +10,12 @@ function record() { count.value++ }
 </script>
 <template>
   <div class="stack">
-    <Checkbox label="Read" v-model="read" @change="record"/>
-    <Checkbox label="Write" v-model="write"/>
-    <Checkbox label="Locked" v-model="locked" disabled/>
-    <Radio label="First" value="first" v-model="selected" @change="record"/>
-    <Radio label="Second" value="second" v-model="selected" @change="record"/>
-    <Radio label="Disabled" value="third" v-model="selected" @change="record" disabled/>
+    <RCheckbox label="Read" v-model="read" @change="record"/>
+    <RCheckbox label="Write" v-model="write"/>
+    <RCheckbox label="Locked" v-model="locked" disabled/>
+    <RRadio label="First" value="first" v-model="selected" @change="record"/>
+    <RRadio label="Second" value="second" v-model="selected" @change="record"/>
+    <RRadio label="Disabled" value="third" v-model="selected" @change="record" disabled/>
   </div>
 </template>
 <style scoped>

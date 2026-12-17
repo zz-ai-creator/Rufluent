@@ -2,7 +2,7 @@
 const value = ref("")
 </script>
 <template>
-  <Window width="240px" height="80px">
+  <window width="240px" height="80px">
     <input aria-label="Name" placeholder="Enter a name" v-model="value"/>
-  </Window>
+  </window>
 </template>

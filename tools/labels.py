@@ -12,8 +12,8 @@ cli, renderer = sys.argv[1:3]
 engine = sys.argv[3] if len(sys.argv)>3 else "quickjs"
 root = Path(".local/m10/labels")
 entry = Path("examples/label/App.ruvue")
-files = [entry,entry.with_name("Labels.ruvue"),Path("crates/rufluent/components/forms/Label.ruvue"),
-         Path("crates/rufluent/components/Theme.ruvue"), Path("tools/labels.py"),Path("tools/preview.py"),
+files = [entry,entry.with_name("Labels.ruvue"),Path("crates/rufluent/components/forms/RLabel.ruvue"),
+         Path("crates/rufluent/components/RTheme.ruvue"), Path("tools/labels.py"),Path("tools/preview.py"),
          *[Path("tools/reference")/name for name in ("labels.cjs","labels.jsx","stable.cjs","package-lock.json")]]
 ref = json.loads((root/"reference.json").read_text())
 if ref["version"]!="9.75.0" or set(ref["cases"])!={"light-1","light-2","dark-1","dark-2"}:

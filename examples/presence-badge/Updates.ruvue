@@ -1,0 +1,127 @@
+<script setup lang="ts">
+import RButton from '../../crates/rufluent/components/RButton.ruvue'
+import RTheme from '../../crates/rufluent/components/RTheme.ruvue'
+import RPresenceBadge from '../../crates/rufluent/components/feedback/RPresenceBadge.ruvue'
+const rows = ref([
+  { id: "0", status: "available", size: "tiny", outOfOffice: false },
+  { id: "1", status: "available", size: "extra-small", outOfOffice: false },
+  { id: "2", status: "available", size: "small", outOfOffice: false },
+  { id: "3", status: "available", size: "medium", outOfOffice: false },
+  { id: "4", status: "available", size: "large", outOfOffice: false },
+  { id: "5", status: "available", size: "extra-large", outOfOffice: false },
+  { id: "6", status: "away", size: "tiny", outOfOffice: false },
+  { id: "7", status: "away", size: "extra-small", outOfOffice: false },
+  { id: "8", status: "away", size: "small", outOfOffice: false },
+  { id: "9", status: "away", size: "medium", outOfOffice: false },
+  { id: "10", status: "away", size: "large", outOfOffice: false },
+  { id: "11", status: "away", size: "extra-large", outOfOffice: false },
+  { id: "12", status: "blocked", size: "tiny", outOfOffice: false },
+  { id: "13", status: "blocked", size: "extra-small", outOfOffice: false },
+  { id: "14", status: "blocked", size: "small", outOfOffice: false },
+  { id: "15", status: "blocked", size: "medium", outOfOffice: false },
+  { id: "16", status: "blocked", size: "large", outOfOffice: false },
+  { id: "17", status: "blocked", size: "extra-large", outOfOffice: false },
+  { id: "18", status: "busy", size: "tiny", outOfOffice: false },
+  { id: "19", status: "busy", size: "extra-small", outOfOffice: false },
+  { id: "20", status: "busy", size: "small", outOfOffice: false },
+  { id: "21", status: "busy", size: "medium", outOfOffice: false },
+  { id: "22", status: "busy", size: "large", outOfOffice: false },
+  { id: "23", status: "busy", size: "extra-large", outOfOffice: false },
+  { id: "24", status: "do-not-disturb", size: "tiny", outOfOffice: false },
+  { id: "25", status: "do-not-disturb", size: "extra-small", outOfOffice: false },
+  { id: "26", status: "do-not-disturb", size: "small", outOfOffice: false },
+  { id: "27", status: "do-not-disturb", size: "medium", outOfOffice: false },
+  { id: "28", status: "do-not-disturb", size: "large", outOfOffice: false },
+  { id: "29", status: "do-not-disturb", size: "extra-large", outOfOffice: false },
+  { id: "30", status: "offline", size: "tiny", outOfOffice: false },
+  { id: "31", status: "offline", size: "extra-small", outOfOffice: false },
+  { id: "32", status: "offline", size: "small", outOfOffice: false },
+  { id: "33", status: "offline", size: "medium", outOfOffice: false },
+  { id: "34", status: "offline", size: "large", outOfOffice: false },
+  { id: "35", status: "offline", size: "extra-large", outOfOffice: false },
+  { id: "36", status: "out-of-office", size: "tiny", outOfOffice: false },
+  { id: "37", status: "out-of-office", size: "extra-small", outOfOffice: false },
+  { id: "38", status: "out-of-office", size: "small", outOfOffice: false },
+  { id: "39", status: "out-of-office", size: "medium", outOfOffice: false },
+  { id: "40", status: "out-of-office", size: "large", outOfOffice: false },
+  { id: "41", status: "out-of-office", size: "extra-large", outOfOffice: false },
+  { id: "42", status: "unknown", size: "tiny", outOfOffice: false },
+  { id: "43", status: "unknown", size: "extra-small", outOfOffice: false },
+  { id: "44", status: "unknown", size: "small", outOfOffice: false },
+  { id: "45", status: "unknown", size: "medium", outOfOffice: false },
+  { id: "46", status: "unknown", size: "large", outOfOffice: false },
+  { id: "47", status: "unknown", size: "extra-large", outOfOffice: false },
+  { id: "48", status: "available", size: "tiny", outOfOffice: true },
+  { id: "49", status: "available", size: "extra-small", outOfOffice: true },
+  { id: "50", status: "available", size: "small", outOfOffice: true },
+  { id: "51", status: "available", size: "medium", outOfOffice: true },
+  { id: "52", status: "available", size: "large", outOfOffice: true },
+  { id: "53", status: "available", size: "extra-large", outOfOffice: true },
+  { id: "54", status: "away", size: "tiny", outOfOffice: true },
+  { id: "55", status: "away", size: "extra-small", outOfOffice: true },
+  { id: "56", status: "away", size: "small", outOfOffice: true },
+  { id: "57", status: "away", size: "medium", outOfOffice: true },
+  { id: "58", status: "away", size: "large", outOfOffice: true },
+  { id: "59", status: "away", size: "extra-large", outOfOffice: true },
+  { id: "60", status: "blocked", size: "tiny", outOfOffice: true },
+  { id: "61", status: "blocked", size: "extra-small", outOfOffice: true },
+  { id: "62", status: "blocked", size: "small", outOfOffice: true },
+  { id: "63", status: "blocked", size: "medium", outOfOffice: true },
+  { id: "64", status: "blocked", size: "large", outOfOffice: true },
+  { id: "65", status: "blocked", size: "extra-large", outOfOffice: true },
+  { id: "66", status: "busy", size: "tiny", outOfOffice: true },
+  { id: "67", status: "busy", size: "extra-small", outOfOffice: true },
+  { id: "68", status: "busy", size: "small", outOfOffice: true },
+  { id: "69", status: "busy", size: "medium", outOfOffice: true },
+  { id: "70", status: "busy", size: "large", outOfOffice: true },
+  { id: "71", status: "busy", size: "extra-large", outOfOffice: true },
+  { id: "72", status: "do-not-disturb", size: "tiny", outOfOffice: true },
+  { id: "73", status: "do-not-disturb", size: "extra-small", outOfOffice: true },
+  { id: "74", status: "do-not-disturb", size: "small", outOfOffice: true },
+  { id: "75", status: "do-not-disturb", size: "medium", outOfOffice: true },
+  { id: "76", status: "do-not-disturb", size: "large", outOfOffice: true },
+  { id: "77", status: "do-not-disturb", size: "extra-large", outOfOffice: true },
+  { id: "78", status: "offline", size: "tiny", outOfOffice: true },
+  { id: "79", status: "offline", size: "extra-small", outOfOffice: true },
+  { id: "80", status: "offline", size: "small", outOfOffice: true },
+  { id: "81", status: "offline", size: "medium", outOfOffice: true },
+  { id: "82", status: "offline", size: "large", outOfOffice: true },
+  { id: "83", status: "offline", size: "extra-large", outOfOffice: true },
+  { id: "84", status: "out-of-office", size: "tiny", outOfOffice: true },
+  { id: "85", status: "out-of-office", size: "extra-small", outOfOffice: true },
+  { id: "86", status: "out-of-office", size: "small", outOfOffice: true },
+  { id: "87", status: "out-of-office", size: "medium", outOfOffice: true },
+  { id: "88", status: "out-of-office", size: "large", outOfOffice: true },
+  { id: "89", status: "out-of-office", size: "extra-large", outOfOffice: true },
+  { id: "90", status: "unknown", size: "tiny", outOfOffice: true },
+  { id: "91", status: "unknown", size: "extra-small", outOfOffice: true },
+  { id: "92", status: "unknown", size: "small", outOfOffice: true },
+  { id: "93", status: "unknown", size: "medium", outOfOffice: true },
+  { id: "94", status: "unknown", size: "large", outOfOffice: true },
+  { id: "95", status: "unknown", size: "extra-large", outOfOffice: true },
+])
+const swapped = ref(false)
+function rotate() {
+  const previous = rows.value
+  const offset = swapped.value ? 47 : 49
+  rows.value = previous.map((item, index) => {
+    const next = previous[(index + offset) % previous.length]
+    return { id: item.id, status: next.status, size: next.size, outOfOffice: next.outOfOffice }
+  })
+  swapped.value = !swapped.value
+}
+</script>
+<template>
+  <window title="PresenceBadge" width="288px" height="800px"><RTheme>
+    <div class="grid">
+      <div v-for="row in rows" :key="row.id" class="cell">
+        <RPresenceBadge :status="row.status" :size="row.size" :outOfOffice="row.outOfOffice"/>
+      </div>
+    </div>
+    <RButton label="Rotate" @pressed="rotate"/>
+  </RTheme></window>
+</template>
+<style scoped>
+.grid { height: 768px; background: light-dark(#e0e0e0,#424242); width: 288px; flex-wrap: wrap; }
+.cell { width: 48px; height: 48px; align-items: center; justify-content: center; }
+</style>

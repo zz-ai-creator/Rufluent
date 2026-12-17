@@ -1,41 +1,41 @@
 <script setup>
-import Body1 from '../../crates/rufluent/components/typography/Body1.ruvue'
-import Body1Strong from '../../crates/rufluent/components/typography/Body1Strong.ruvue'
-import Body1Stronger from '../../crates/rufluent/components/typography/Body1Stronger.ruvue'
-import Body2 from '../../crates/rufluent/components/typography/Body2.ruvue'
-import Caption1 from '../../crates/rufluent/components/typography/Caption1.ruvue'
-import Caption1Strong from '../../crates/rufluent/components/typography/Caption1Strong.ruvue'
-import Caption1Stronger from '../../crates/rufluent/components/typography/Caption1Stronger.ruvue'
-import Caption2 from '../../crates/rufluent/components/typography/Caption2.ruvue'
-import Caption2Strong from '../../crates/rufluent/components/typography/Caption2Strong.ruvue'
-import Subtitle1 from '../../crates/rufluent/components/typography/Subtitle1.ruvue'
-import Subtitle2 from '../../crates/rufluent/components/typography/Subtitle2.ruvue'
-import Subtitle2Stronger from '../../crates/rufluent/components/typography/Subtitle2Stronger.ruvue'
-import Title1 from '../../crates/rufluent/components/typography/Title1.ruvue'
-import Title2 from '../../crates/rufluent/components/typography/Title2.ruvue'
-import Title3 from '../../crates/rufluent/components/typography/Title3.ruvue'
-import LargeTitle from '../../crates/rufluent/components/typography/LargeTitle.ruvue'
-import Display from '../../crates/rufluent/components/typography/Display.ruvue'
+import RBody1 from '../../crates/rufluent/components/typography/RBody1.ruvue'
+import RBody1Strong from '../../crates/rufluent/components/typography/RBody1Strong.ruvue'
+import RBody1Stronger from '../../crates/rufluent/components/typography/RBody1Stronger.ruvue'
+import RBody2 from '../../crates/rufluent/components/typography/RBody2.ruvue'
+import RCaption1 from '../../crates/rufluent/components/typography/RCaption1.ruvue'
+import RCaption1Strong from '../../crates/rufluent/components/typography/RCaption1Strong.ruvue'
+import RCaption1Stronger from '../../crates/rufluent/components/typography/RCaption1Stronger.ruvue'
+import RCaption2 from '../../crates/rufluent/components/typography/RCaption2.ruvue'
+import RCaption2Strong from '../../crates/rufluent/components/typography/RCaption2Strong.ruvue'
+import RSubtitle1 from '../../crates/rufluent/components/typography/RSubtitle1.ruvue'
+import RSubtitle2 from '../../crates/rufluent/components/typography/RSubtitle2.ruvue'
+import RSubtitle2Stronger from '../../crates/rufluent/components/typography/RSubtitle2Stronger.ruvue'
+import RTitle1 from '../../crates/rufluent/components/typography/RTitle1.ruvue'
+import RTitle2 from '../../crates/rufluent/components/typography/RTitle2.ruvue'
+import RTitle3 from '../../crates/rufluent/components/typography/RTitle3.ruvue'
+import RLargeTitle from '../../crates/rufluent/components/typography/RLargeTitle.ruvue'
+import RDisplay from '../../crates/rufluent/components/typography/RDisplay.ruvue'
 </script>
 <template>
   <div class="stack">
-    <Body1><Text>Body1</Text></Body1>
-    <Body1Strong><Text>Body1Strong</Text></Body1Strong>
-    <Body1Stronger><Text>Body1Stronger</Text></Body1Stronger>
-    <Body2><Text>Body2</Text></Body2>
-    <Caption1><Text>Caption1</Text></Caption1>
-    <Caption1Strong><Text>Caption1Strong</Text></Caption1Strong>
-    <Caption1Stronger><Text>Caption1Stronger</Text></Caption1Stronger>
-    <Caption2><Text>Caption2</Text></Caption2>
-    <Caption2Strong><Text>Caption2Strong</Text></Caption2Strong>
-    <Subtitle1><Text>Subtitle1</Text></Subtitle1>
-    <Subtitle2><Text>Subtitle2</Text></Subtitle2>
-    <Subtitle2Stronger><Text>Subtitle2Stronger</Text></Subtitle2Stronger>
-    <Title1><Text>Title1</Text></Title1>
-    <Title2><Text>Title2</Text></Title2>
-    <Title3><Text>Title3</Text></Title3>
-    <LargeTitle><Text>LargeTitle</Text></LargeTitle>
-    <Display><Text>Display</Text></Display>
+    <RBody1><text>Body1</text></RBody1>
+    <RBody1Strong><text>Body1Strong</text></RBody1Strong>
+    <RBody1Stronger><text>Body1Stronger</text></RBody1Stronger>
+    <RBody2><text>Body2</text></RBody2>
+    <RCaption1><text>Caption1</text></RCaption1>
+    <RCaption1Strong><text>Caption1Strong</text></RCaption1Strong>
+    <RCaption1Stronger><text>Caption1Stronger</text></RCaption1Stronger>
+    <RCaption2><text>Caption2</text></RCaption2>
+    <RCaption2Strong><text>Caption2Strong</text></RCaption2Strong>
+    <RSubtitle1><text>Subtitle1</text></RSubtitle1>
+    <RSubtitle2><text>Subtitle2</text></RSubtitle2>
+    <RSubtitle2Stronger><text>Subtitle2Stronger</text></RSubtitle2Stronger>
+    <RTitle1><text>Title1</text></RTitle1>
+    <RTitle2><text>Title2</text></RTitle2>
+    <RTitle3><text>Title3</text></RTitle3>
+    <RLargeTitle><text>LargeTitle</text></RLargeTitle>
+    <RDisplay><text>Display</text></RDisplay>
   </div>
 </template>
 <style scoped>

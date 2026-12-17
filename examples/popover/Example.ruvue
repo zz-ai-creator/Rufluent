@@ -1,0 +1,59 @@
+<script setup lang="ts">
+import RPopover from '../../crates/rufluent/components/overlay/RPopover.ruvue'
+import RPopoverTrigger from '../../crates/rufluent/components/overlay/RPopoverTrigger.ruvue'
+import RPopoverSurface from '../../crates/rufluent/components/overlay/RPopoverSurface.ruvue'
+import RButton from '../../crates/rufluent/components/RButton.ruvue'
+import Details from './Details.ruvue'
+const emit = defineEmits<{ changed: [label: string, open: boolean] }>()
+const showSmall = ref(false)
+function changeSmall(open: boolean) { emit('changed', 'Small', open) }
+function closeSmall() { changeSmall(false) }
+const showMedium = ref(false)
+function changeMedium(open: boolean) { emit('changed', 'Medium', open) }
+function closeMedium() { changeMedium(false) }
+const showLarge = ref(false)
+function changeLarge(open: boolean) { emit('changed', 'Large', open) }
+function closeLarge() { changeLarge(false) }
+const showDefault = ref(false)
+function changeDefault(open: boolean) { emit('changed', 'Default', open) }
+function closeDefault() { changeDefault(false) }
+</script>
+<template>
+  <div class="examples">
+    <div class="row">
+      <RPopover v-model="showSmall" size="small" appearance="inverted" @openChange="changeSmall">
+        <RPopoverTrigger label="Small"/>
+        <dialog class="host" popover="auto" width="122px" height="86px" gap="0px" v-model="showSmall" @close="closeSmall">
+          <RPopoverSurface><Details/></RPopoverSurface>
+        </dialog>
+      </RPopover>
+      <RPopover v-model="showMedium" @openChange="changeMedium">
+        <RPopoverTrigger label="Medium"/>
+        <dialog class="host" popover="auto" width="130px" height="94px" gap="0px" v-model="showMedium" @close="closeMedium">
+          <RPopoverSurface><Details/></RPopoverSurface>
+        </dialog>
+      </RPopover>
+      <RPopover v-model="showLarge" size="large" appearance="brand" @openChange="changeLarge">
+        <RPopoverTrigger label="Large"/>
+        <dialog class="host" popover="auto" width="138px" height="102px" gap="0px" v-model="showLarge" @close="closeLarge">
+          <RPopoverSurface><Details/></RPopoverSurface>
+        </dialog>
+      </RPopover>
+      <RButton label="After"/>
+    </div>
+    <div class="center">
+      <RPopover v-model="showDefault" @openChange="changeDefault">
+        <RPopoverTrigger label="Default"/>
+        <dialog class="host" popover="auto" width="130px" height="94px" gap="0px" v-model="showDefault" @close="closeDefault">
+          <RPopoverSurface><Details/></RPopoverSurface>
+        </dialog>
+      </RPopover>
+    </div>
+  </div>
+</template>
+<style scoped>
+.examples { flex-direction: column; padding: 24px; gap: 160px; }
+.row { flex-direction: row; gap: 56px; align-items: flex-start; }
+.center { align-self: center; }
+.host { overflow: visible; }
+</style>

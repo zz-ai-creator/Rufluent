@@ -1,22 +1,22 @@
 <script setup>
-import Typography from '../../crates/rufluent/components/foundations/Text.ruvue'
+import RText from '../../crates/rufluent/components/foundations/RText.ruvue'
 </script>
 <template>
   <div class="stack">
-    <Typography :size="100"><Text>Size 100</Text></Typography>
-    <Typography :size="200"><Text>Size 200</Text></Typography>
-    <Typography :size="300"><Text>Size 300</Text></Typography>
-    <Typography :size="400"><Text>Size 400</Text></Typography>
-    <Typography :size="500"><Text>Size 500</Text></Typography>
-    <Typography :size="600"><Text>Size 600</Text></Typography>
-    <Typography :size="700"><Text>Size 700</Text></Typography>
-    <Typography :size="800"><Text>Size 800</Text></Typography>
-    <Typography :size="900"><Text>Size 900</Text></Typography>
-    <Typography :size="1000"><Text>Size 1000</Text></Typography>
-    <Typography weight="regular"><Text>regular</Text></Typography>
-    <Typography weight="medium"><Text>medium</Text></Typography>
-    <Typography weight="semibold"><Text>semibold</Text></Typography>
-    <Typography weight="bold"><Text>bold</Text></Typography>
+    <RText :size="100"><text>Size 100</text></RText>
+    <RText :size="200"><text>Size 200</text></RText>
+    <RText :size="300"><text>Size 300</text></RText>
+    <RText :size="400"><text>Size 400</text></RText>
+    <RText :size="500"><text>Size 500</text></RText>
+    <RText :size="600"><text>Size 600</text></RText>
+    <RText :size="700"><text>Size 700</text></RText>
+    <RText :size="800"><text>Size 800</text></RText>
+    <RText :size="900"><text>Size 900</text></RText>
+    <RText :size="1000"><text>Size 1000</text></RText>
+    <RText weight="regular"><text>regular</text></RText>
+    <RText weight="medium"><text>medium</text></RText>
+    <RText weight="semibold"><text>semibold</text></RText>
+    <RText weight="bold"><text>bold</text></RText>
   </div>
 </template>
 <style scoped>

@@ -1,0 +1,3 @@
+<template>
+  <window width="80px" height="80px"><div role="img" aria-label="Ada Lovelace"/></window>
+</template>

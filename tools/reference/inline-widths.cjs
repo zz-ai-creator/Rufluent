@@ -5,7 +5,7 @@ async function run(){
   fs.mkdirSync(root,{recursive:true})
   const source=fs.readFileSync('../../examples/probes/InlineWidths.ruvue','utf8')
   const style=source.split('<style scoped>')[1].split('</style>')[0]
-  const markup=source.match(/<div[\s\S]*?<\/div>/)[0].replaceAll('Text','span').replace('{{ first }}',JSON.parse(source.match(/const first = ref\((.*)\)/)[1]))
+  const markup=source.match(/<div[\s\S]*?<\/div>/)[0].replace(/<(\/?)text\b/g,'<$1span').replace('{{ first }}',JSON.parse(source.match(/const first = ref\((.*)\)/)[1]))
   const browser=await chromium.launch({channel:'chrome',headless:true})
   try{
     const report={browser:browser.version(),cases:{},frames:{}}

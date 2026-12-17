@@ -1,0 +1,59 @@
+<script setup lang="ts">
+const props = withDefaults(defineProps<{ appearance?: string; size?: string; color?: string; shape?: string; iconPosition?: string }>(), { appearance: "filled", size: "medium", color: "brand", shape: "circular", iconPosition: "before" })
+const danger = computed<boolean>(() => props.color === "danger")
+const important = computed<boolean>(() => props.color === "important")
+const informative = computed<boolean>(() => props.color === "informative")
+const severe = computed<boolean>(() => props.color === "severe")
+const subtle = computed<boolean>(() => props.color === "subtle")
+const success = computed<boolean>(() => props.color === "success")
+const warning = computed<boolean>(() => props.color === "warning")
+const ghost = computed<boolean>(() => props.appearance === "ghost")
+const outline = computed<boolean>(() => props.appearance === "outline")
+const tint = computed<boolean>(() => props.appearance === "tint")
+const tiny = computed<boolean>(() => props.size === "tiny")
+const extraSmall = computed<boolean>(() => props.size === "extra-small")
+const small = computed<boolean>(() => props.size === "small")
+const large = computed<boolean>(() => props.size === "large")
+const extraLarge = computed<boolean>(() => props.size === "extra-large")
+const after = computed<boolean>(() => props.iconPosition === "after")
+const rounded = computed<boolean>(() => props.shape === "rounded")
+const square = computed<boolean>(() => props.shape === "square")
+const compact = computed<boolean>(() => props.shape === "rounded" && (props.size === "tiny" || props.size === "extra-small" || props.size === "small"))
+</script>
+<template>
+  <div class="brand" :class="{ danger: danger, important: important, informative: informative, severe: severe, subtle: subtle, success: success, warning: warning }">
+    <div class="surface" :class="{ ghost: ghost, outline: outline, tint: tint, square: square, rounded: rounded, compact: compact }">
+      <div class="content" :class="{ tiny: tiny, extraSmall: extraSmall, small: small, large: large, extraLarge: extraLarge, after: after }">
+        <div v-if="!!$slots.icon" class="icon" :class="{ trailing: after, alone: !$slots.default }"><slot name="icon"/></div>
+        <slot/>
+      </div>
+    </div>
+  </div>
+</template>
+<style scoped>
+.brand { --fill: var(--brand, light-dark(#0f6cbd, #115ea3)); --fillInk: var(--onBrand, light-dark(#ffffff, #ffffff)); --ghostInk: light-dark(#0f6cbd,#479ef5); --lineInk: light-dark(#0f6cbd,#479ef5); --lineStroke: light-dark(#0f6cbd,#479ef5); --tintFill: light-dark(#ebf3fc,#082338); --tintInk: light-dark(#115ea3,#62abf5); --tintStroke: light-dark(#b4d6fa,#0e4775); }
+.danger { --fill: #d13438; --fillInk: var(--onBrand, light-dark(#ffffff, #ffffff)); --ghostInk: light-dark(#d13438,#e37d80); --lineInk: light-dark(#d13438,#e37d80); --lineStroke: light-dark(#d13438,#e37d80); --tintFill: light-dark(#fdf6f6,#3f1011); --tintInk: light-dark(#bc2f32,#e37d80); --tintStroke: light-dark(#f1bbbc,#d13438); }
+.important { --fill: var(--ink, light-dark(#242424, #ffffff)); --fillInk: var(--surface, light-dark(#ffffff, #292929)); --ghostInk: var(--ink, light-dark(#242424, #ffffff)); --lineInk: light-dark(#616161,#adadad); --lineStroke: light-dark(#616161,#adadad); --tintFill: light-dark(#616161,#adadad); --tintInk: var(--surface, light-dark(#ffffff, #292929)); --tintStroke: transparent; }
+.informative { --fill: light-dark(#ebebeb,#000000); --fillInk: light-dark(#616161,#adadad); --ghostInk: light-dark(#616161,#adadad); --lineInk: light-dark(#616161,#adadad); --lineStroke: light-dark(#e0e0e0,#525252); --tintFill: light-dark(#f0f0f0,#0a0a0a); --tintInk: light-dark(#616161,#adadad); --tintStroke: light-dark(#e0e0e0,#525252); }
+.severe { --fill: #da3b01; --fillInk: var(--onBrand, light-dark(#ffffff, #ffffff)); --ghostInk: light-dark(#da3b01,#e9835e); --lineInk: light-dark(#da3b01,#e9835e); --lineStroke: light-dark(#da3b01,#e9835e); --tintFill: light-dark(#fdf6f3,#411200); --tintInk: light-dark(#c43501,#e9835e); --tintStroke: light-dark(#f4bfab,#da3b01); }
+.subtle { --fill: var(--surface, light-dark(#ffffff, #292929)); --fillInk: var(--ink, light-dark(#242424, #ffffff)); --ghostInk: #ffffff; --lineInk: #ffffff; --lineStroke: #ffffff; --tintFill: var(--surface, light-dark(#ffffff, #292929)); --tintInk: light-dark(#616161,#adadad); --tintStroke: light-dark(#e0e0e0,#525252); }
+.success { --fill: #107c10; --fillInk: var(--onBrand, light-dark(#ffffff, #ffffff)); --ghostInk: light-dark(#107c10,#9fd89f); --lineInk: light-dark(#107c10,#9fd89f); --lineStroke: light-dark(#107c10,#9fd89f); --tintFill: light-dark(#f1faf1,#052505); --tintInk: light-dark(#0e700e,#54b054); --tintStroke: light-dark(#9fd89f,#107c10); }
+.warning { --fill: #fde300; --fillInk: #242424; --ghostInk: light-dark(#817400,#fef7b2); --lineInk: light-dark(#817400,#fef7b2); --lineStroke: light-dark(#817400,#fef7b2); --tintFill: light-dark(#fffef5,#4c4400); --tintInk: light-dark(#817400,#feee66); --tintStroke: light-dark(#fef7b2,#fde300); }
+.surface { border-radius: 10000px; background: var(--fill); color: var(--fillInk); }
+.ghost { background: transparent; color: var(--ghostInk); }
+.outline { background: transparent; color: var(--lineInk); outline: 1px solid var(--lineStroke); outline-offset: -1px; }
+.tint { background: var(--tintFill); color: var(--tintInk); outline: 1px solid var(--tintStroke); outline-offset: -1px; }
+.square { border-radius: 0px; }
+.content { --glyphSize: 12px; --iconGap: 4px; min-width: 20px; height: 20px; padding: 0px 6px; align-items: center; justify-content: center; font-size: 12px; line-height: 16px; font-weight: 600; }
+.tiny { --glyphSize: 6px; min-width: 0px; width: 6px; height: 6px; padding: 0px; font-size: 4px; line-height: 4px; }
+.extraSmall { --glyphSize: 10px; min-width: 0px; width: 10px; height: 10px; padding: 0px; font-size: 6px; line-height: 6px; }
+.small { min-width: 16px; height: 16px; padding: 0px 4px; font-size: 10px; line-height: 14px; }
+.large { --glyphSize: 16px; min-width: 24px; height: 24px; }
+.extraLarge { --glyphSize: 20px; --iconGap: 6px; min-width: 32px; height: 32px; padding: 0px 8px; }
+.rounded { border-radius: 4px; }
+.compact { border-radius: 2px; }
+.after { flex-direction: row-reverse; }
+.icon { margin-left: -2px; margin-right: var(--iconGap); font-size: var(--glyphSize); line-height: var(--glyphSize); align-items: center; flex: none; }
+.trailing { margin-left: var(--iconGap); margin-right: -2px; }
+.alone { margin-left: -2px; margin-right: -2px; }
+</style>

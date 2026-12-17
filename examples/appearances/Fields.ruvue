@@ -1,25 +1,25 @@
 <script setup>
-import Input from '../../crates/rufluent/components/Input.ruvue'
-import Select from '../../crates/rufluent/components/Select.ruvue'
-import Theme from '../../crates/rufluent/components/Theme.ruvue'
+import RInput from '../../crates/rufluent/components/RInput.ruvue'
+import RSelect from '../../crates/rufluent/components/RSelect.ruvue'
+import RTheme from '../../crates/rufluent/components/RTheme.ruvue'
 const name = ref("Alex")
 const mode = ref("Auto")
 </script>
 <template>
-  <Window width="360px" height="400px">
-    <Theme>
+  <window width="360px" height="400px">
+    <RTheme>
       <div class="fields">
-        <Input appearance="outline" ariaLabel="outline input" v-model="name"/>
-        <Select appearance="outline" ariaLabel="outline select" v-model="mode"/>
-        <Input appearance="underline" ariaLabel="underline input" v-model="name"/>
-        <Select appearance="underline" ariaLabel="underline select" v-model="mode"/>
-        <Input appearance="filled-darker" ariaLabel="filled-darker input" v-model="name"/>
-        <Select appearance="filled-darker" ariaLabel="filled-darker select" v-model="mode"/>
-        <Input appearance="filled-lighter" ariaLabel="filled-lighter input" v-model="name"/>
-        <Select appearance="filled-lighter" ariaLabel="filled-lighter select" v-model="mode"/>
+        <RInput appearance="outline" ariaLabel="outline input" v-model="name"/>
+        <RSelect appearance="outline" ariaLabel="outline select" v-model="mode"/>
+        <RInput appearance="underline" ariaLabel="underline input" v-model="name"/>
+        <RSelect appearance="underline" ariaLabel="underline select" v-model="mode"/>
+        <RInput appearance="filled-darker" ariaLabel="filled-darker input" v-model="name"/>
+        <RSelect appearance="filled-darker" ariaLabel="filled-darker select" v-model="mode"/>
+        <RInput appearance="filled-lighter" ariaLabel="filled-lighter input" v-model="name"/>
+        <RSelect appearance="filled-lighter" ariaLabel="filled-lighter select" v-model="mode"/>
       </div>
-    </Theme>
-  </Window>
+    </RTheme>
+  </window>
 </template>
 <style scoped>
 .fields { background: var(--canvas); padding: 16px; gap: 16px; flex-direction: column; }

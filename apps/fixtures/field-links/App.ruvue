@@ -1,0 +1,18 @@
+<script setup lang="ts">
+import RTheme from '../../../crates/rufluent/components/RTheme.ruvue'
+import RField from '../../../crates/rufluent/components/forms/RField.ruvue'
+import RCheckbox from '../../../crates/rufluent/components/forms/RCheckbox.ruvue'
+</script>
+<template>
+  <window width="360px" height="360px">
+    <RTheme>
+      <RField label="Permissions" required hint="Local only" validationMessage="Select access">
+        <RCheckbox label="Access" ariaDescribedBy="extra"/>
+      </RField>
+      <RField label="Options" hint="Optional">
+        <RCheckbox label="Notify"/>
+      </RField>
+      <text id="extra">Details</text>
+    </RTheme>
+  </window>
+</template>

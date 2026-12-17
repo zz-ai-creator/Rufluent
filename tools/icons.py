@@ -12,8 +12,8 @@ root = Path(".local/m10/icons")
 entry = Path("examples/icons/App.ruvue")
 scenario = entry.with_name("test.json")
 sources = [entry,scenario,Path("tools/reference/icons.jsx"),Path("tools/reference/icons.cjs"),
-           Path("tools/reference/package-lock.json"),Path("crates/rufluent/components/Button.ruvue"),
-           Path("crates/rufluent/components/Theme.ruvue")]
+           Path("tools/reference/package-lock.json"),Path("crates/rufluent/components/RButton.ruvue"),
+           Path("crates/rufluent/components/RTheme.ruvue")]
 report = {"sources":{p.as_posix():digest(p) for p in sources}, "results":{}}
 errors = []
 

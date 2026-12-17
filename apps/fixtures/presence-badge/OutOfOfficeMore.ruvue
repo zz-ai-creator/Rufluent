@@ -1,0 +1,43 @@
+<script setup lang="ts">
+import RTheme from '../../../crates/rufluent/components/RTheme.ruvue'
+import RPresenceBadge from '../../../crates/rufluent/components/feedback/RPresenceBadge.ruvue'
+const rows = ref([
+  { id: "72", status: "do-not-disturb", size: "tiny", outOfOffice: true },
+  { id: "73", status: "do-not-disturb", size: "extra-small", outOfOffice: true },
+  { id: "74", status: "do-not-disturb", size: "small", outOfOffice: true },
+  { id: "75", status: "do-not-disturb", size: "medium", outOfOffice: true },
+  { id: "76", status: "do-not-disturb", size: "large", outOfOffice: true },
+  { id: "77", status: "do-not-disturb", size: "extra-large", outOfOffice: true },
+  { id: "78", status: "offline", size: "tiny", outOfOffice: true },
+  { id: "79", status: "offline", size: "extra-small", outOfOffice: true },
+  { id: "80", status: "offline", size: "small", outOfOffice: true },
+  { id: "81", status: "offline", size: "medium", outOfOffice: true },
+  { id: "82", status: "offline", size: "large", outOfOffice: true },
+  { id: "83", status: "offline", size: "extra-large", outOfOffice: true },
+  { id: "84", status: "out-of-office", size: "tiny", outOfOffice: true },
+  { id: "85", status: "out-of-office", size: "extra-small", outOfOffice: true },
+  { id: "86", status: "out-of-office", size: "small", outOfOffice: true },
+  { id: "87", status: "out-of-office", size: "medium", outOfOffice: true },
+  { id: "88", status: "out-of-office", size: "large", outOfOffice: true },
+  { id: "89", status: "out-of-office", size: "extra-large", outOfOffice: true },
+  { id: "90", status: "unknown", size: "tiny", outOfOffice: true },
+  { id: "91", status: "unknown", size: "extra-small", outOfOffice: true },
+  { id: "92", status: "unknown", size: "small", outOfOffice: true },
+  { id: "93", status: "unknown", size: "medium", outOfOffice: true },
+  { id: "94", status: "unknown", size: "large", outOfOffice: true },
+  { id: "95", status: "unknown", size: "extra-large", outOfOffice: true },
+])
+</script>
+<template>
+  <window title="PresenceBadge" width="288px" height="192px"><RTheme>
+    <div class="grid">
+      <div v-for="row in rows" :key="row.id" class="cell">
+        <RPresenceBadge :status="row.status" :size="row.size" :outOfOffice="row.outOfOffice"/>
+      </div>
+    </div>
+  </RTheme></window>
+</template>
+<style scoped>
+.grid { background: light-dark(#e0e0e0,#424242); width: 288px; flex-wrap: wrap; }
+.cell { width: 48px; height: 48px; align-items: center; justify-content: center; }
+</style>

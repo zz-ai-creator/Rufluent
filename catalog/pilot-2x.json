@@ -9,16 +9,16 @@
       "tools/reference/stable.cjs": "c8ad7ca241ac44693449bdefa43a9a9eed466e94f1b415799598702ef31a607c"
     },
     "native": {
-      "apps/gallery/App.ruvue": "a5df2eaef2958837fba644a95702eed64c7eaf87387e6c606c2a8a206972b8dd",
-      "apps/gallery/Disabled.ruvue": "952c52572d7df4ac39a6f8f8bc4b8d65ab57761f613331c1d6a4d1a381beee0f",
-      "apps/gallery/Pilot.ruvue": "7df926bedc84968aae605206376d7389e6e2f282d2c8eb0de2ea7a101c5e5963",
-      "crates/rufluent/components/Button.ruvue": "ff75ab57140535c14de947781f0b04c62da8b95303c06ca4a6ce94cb8ce08527",
-      "crates/rufluent/components/FieldSurface.ruvue": "777a67d627dfb0fa4e96da77c597162730f625aba445b43e0be06e73212b8b07",
-      "crates/rufluent/components/Input.ruvue": "2ec8b5b975c9e64ac11b4ee2ec4fc6b6619f1fc8af6fd02378cafac5891161a9",
-      "crates/rufluent/components/Select.ruvue": "95fd51b2f019ee69f78e3cda8381c98cc858e514c052038302fac8b892e779a6",
-      "crates/rufluent/components/Theme.ruvue": "9722f7d9752969c9ee2a418fa242b703df13e8fd1b1ecc86a7dc30f2956e384b",
-      "crates/rufluent/icons/ChevronDown.ruvue": "e489a87e57521a5b1bee71c52071b368b27afd571e09f110974f9a7cf72d9202",
-      "tools/native.py": "9575c342f4c9438bfd03765715db83ff1e344b2eb6e134d0bdc57080f3829dff",
+      "apps/fixtures/App.ruvue": "a26dceeb78d34698b597e17ff44330d7ec15c4f5ef784cf4674e112d0bb26b3b",
+      "apps/fixtures/Disabled.ruvue": "9f327567c74bc7c7501903ad246347bf3e09fcfb243ae90a74cc68dc863e73fc",
+      "apps/fixtures/Pilot.ruvue": "1d809ad9db01c25a897fa2395ffd4c77b04318e3c678aeab799c25ea51867d7d",
+      "crates/rufluent/components/RButton.ruvue": "a1688ec6ddabaa4a15d8fbb8d8dbab3ddbf27e2b21491bb1fcb8de7ef46a42e3",
+      "crates/rufluent/components/RFieldSurface.ruvue": "777a67d627dfb0fa4e96da77c597162730f625aba445b43e0be06e73212b8b07",
+      "crates/rufluent/components/RInput.ruvue": "f05d930ac6b4257ec03341771c170c081215c53c31c36a60ab8fe734ec30df42",
+      "crates/rufluent/components/RSelect.ruvue": "127227e65463920a552e56c5c626e8021f96b0cc7832cbe3173bcb64a374f5f7",
+      "crates/rufluent/components/RTheme.ruvue": "9722f7d9752969c9ee2a418fa242b703df13e8fd1b1ecc86a7dc30f2956e384b",
+      "crates/rufluent/icons/RChevronDown.ruvue": "e489a87e57521a5b1bee71c52071b368b27afd571e09f110974f9a7cf72d9202",
+      "tools/native.py": "14459b877c5ae0bfd0094b7744f3832e477f1da65935899a6b7f88e24a5e2e2e",
       "tools/preview.py": "77d19d5823b1c66f26911b0f5eb45f061332560c4773998e5d6f829a4b676243"
     }
   },
@@ -238,7 +238,7 @@
       "states": {
         "rest": {
           "button": {
-            "changedPixels": 397,
+            "changedPixels": 487,
             "fill": [
               [
                 255,
@@ -316,7 +316,7 @@
             ]
           },
           "select": {
-            "changedPixels": 522,
+            "changedPixels": 142,
             "fill": [
               [
                 255,
@@ -357,7 +357,7 @@
         },
         "button-focus": {
           "button": {
-            "changedPixels": 457,
+            "changedPixels": 547,
             "fill": [
               [
                 255,
@@ -435,7 +435,7 @@
             ]
           },
           "select": {
-            "changedPixels": 522,
+            "changedPixels": 142,
             "fill": [
               [
                 255,
@@ -476,7 +476,7 @@
         },
         "input-focus": {
           "button": {
-            "changedPixels": 397,
+            "changedPixels": 487,
             "fill": [
               [
                 255,
@@ -554,7 +554,7 @@
             ]
           },
           "select": {
-            "changedPixels": 522,
+            "changedPixels": 142,
             "fill": [
               [
                 255,
@@ -595,7 +595,7 @@
         },
         "select-focus": {
           "button": {
-            "changedPixels": 397,
+            "changedPixels": 487,
             "fill": [
               [
                 255,
@@ -673,7 +673,7 @@
             ]
           },
           "select": {
-            "changedPixels": 526,
+            "changedPixels": 146,
             "fill": [
               [
                 255,
@@ -714,7 +714,7 @@
         },
         "button-hover": {
           "button": {
-            "changedPixels": 417,
+            "changedPixels": 507,
             "fill": [
               [
                 245,
@@ -792,7 +792,7 @@
             ]
           },
           "select": {
-            "changedPixels": 522,
+            "changedPixels": 142,
             "fill": [
               [
                 255,
@@ -833,7 +833,7 @@
         },
         "button-press": {
           "button": {
-            "changedPixels": 417,
+            "changedPixels": 508,
             "fill": [
               [
                 224,
@@ -911,7 +911,7 @@
             ]
           },
           "select": {
-            "changedPixels": 522,
+            "changedPixels": 142,
             "fill": [
               [
                 255,
@@ -952,7 +952,7 @@
         },
         "input-hover": {
           "button": {
-            "changedPixels": 397,
+            "changedPixels": 487,
             "fill": [
               [
                 255,
@@ -1030,7 +1030,7 @@
             ]
           },
           "select": {
-            "changedPixels": 522,
+            "changedPixels": 142,
             "fill": [
               [
                 255,
@@ -1071,7 +1071,7 @@
         },
         "input-press": {
           "button": {
-            "changedPixels": 397,
+            "changedPixels": 487,
             "fill": [
               [
                 255,
@@ -1149,7 +1149,7 @@
             ]
           },
           "select": {
-            "changedPixels": 522,
+            "changedPixels": 142,
             "fill": [
               [
                 255,
@@ -1190,7 +1190,7 @@
         },
         "select-hover": {
           "button": {
-            "changedPixels": 397,
+            "changedPixels": 487,
             "fill": [
               [
                 255,
@@ -1268,7 +1268,7 @@
             ]
           },
           "select": {
-            "changedPixels": 522,
+            "changedPixels": 142,
             "fill": [
               [
                 255,
@@ -1309,7 +1309,7 @@
         },
         "select-press": {
           "button": {
-            "changedPixels": 397,
+            "changedPixels": 487,
             "fill": [
               [
                 255,
@@ -1387,7 +1387,7 @@
             ]
           },
           "select": {
-            "changedPixels": 526,
+            "changedPixels": 146,
             "fill": [
               [
                 255,
@@ -1428,7 +1428,7 @@
         },
         "disabled": {
           "button": {
-            "changedPixels": 431,
+            "changedPixels": 529,
             "fill": [
               [
                 240,
@@ -1506,7 +1506,7 @@
             ]
           },
           "select": {
-            "changedPixels": 497,
+            "changedPixels": 502,
             "fill": [
               [
                 255,
@@ -1549,27 +1549,25 @@
       "regions": {
         "rest": {
           "counts": {
-            "button.caption": 377,
+            "button.caption": 467,
             "button.corner": 20,
             "input.corner": 50,
             "input.text": 560,
             "select.corner": 50,
-            "select.icon": 94,
-            "select.text": 378
+            "select.icon": 92
           },
-          "changed": 1529
+          "changed": 1239
         },
         "button-focus": {
           "counts": {
-            "button.caption": 377,
+            "button.caption": 467,
             "button.corner": 80,
             "input.corner": 50,
             "input.text": 560,
             "select.corner": 50,
-            "select.icon": 94,
-            "select.text": 378
+            "select.icon": 92
           },
-          "changed": 1589,
+          "changed": 1299,
           "focusWidth": [
             [
               2.0,
@@ -1591,15 +1589,14 @@
         },
         "input-focus": {
           "counts": {
-            "button.caption": 377,
+            "button.caption": 467,
             "button.corner": 20,
             "input.corner": 46,
             "input.selection": 566,
             "select.corner": 50,
-            "select.icon": 94,
-            "select.text": 378
+            "select.icon": 92
           },
-          "changed": 1531,
+          "changed": 1241,
           "selectionBackground": [
             [
               51,
@@ -1615,101 +1612,94 @@
         },
         "select-focus": {
           "counts": {
-            "button.caption": 377,
+            "button.caption": 467,
             "button.corner": 20,
             "input.corner": 50,
             "input.text": 560,
             "select.corner": 54,
-            "select.icon": 94,
-            "select.text": 378
+            "select.icon": 92
           },
-          "changed": 1533,
+          "changed": 1243,
           "straightEdgeMismatch": 0
         },
         "button-hover": {
           "counts": {
-            "button.caption": 377,
+            "button.caption": 467,
             "button.corner": 40,
             "input.corner": 50,
             "input.text": 560,
             "select.corner": 50,
-            "select.icon": 94,
-            "select.text": 378
+            "select.icon": 92
           },
-          "changed": 1549
+          "changed": 1259
         },
         "button-press": {
           "counts": {
-            "button.caption": 377,
+            "button.caption": 468,
             "button.corner": 40,
             "input.corner": 50,
             "input.text": 560,
             "select.corner": 50,
-            "select.icon": 94,
-            "select.text": 378
+            "select.icon": 92
           },
-          "changed": 1549
+          "changed": 1260
         },
         "input-hover": {
           "counts": {
-            "button.caption": 377,
+            "button.caption": 467,
             "button.corner": 20,
             "input.corner": 46,
             "input.text": 560,
             "select.corner": 50,
-            "select.icon": 94,
-            "select.text": 378
+            "select.icon": 92
           },
-          "changed": 1525
+          "changed": 1235
         },
         "input-press": {
           "counts": {
-            "button.caption": 377,
+            "button.caption": 467,
             "button.corner": 20,
             "input.corner": 46,
             "input.text": 2113,
             "select.corner": 50,
-            "select.icon": 94,
-            "select.text": 378
+            "select.icon": 92
           },
-          "changed": 3078
+          "changed": 2788
         },
         "select-hover": {
           "counts": {
-            "button.caption": 377,
+            "button.caption": 467,
             "button.corner": 20,
             "input.corner": 50,
             "input.text": 560,
             "select.corner": 50,
-            "select.icon": 94,
-            "select.text": 378
+            "select.icon": 92
           },
-          "changed": 1529
+          "changed": 1239
         },
         "select-press": {
           "counts": {
-            "button.caption": 377,
+            "button.caption": 467,
             "button.corner": 20,
             "input.corner": 50,
             "input.text": 560,
             "select.corner": 54,
-            "select.icon": 94,
-            "select.text": 378
+            "select.icon": 92
           },
-          "changed": 1533,
+          "changed": 1243,
           "straightEdgeMismatch": 0
         },
         "disabled": {
           "counts": {
-            "button.caption": 383,
+            "button.caption": 481,
             "button.corner": 48,
             "input.corner": 20,
             "input.text": 566,
             "select.corner": 28,
             "select.icon": 116,
-            "select.text": 353
+            "select.text": 358
           },
-          "changed": 1514
+          "changed": 1617
         }
       }
     },
@@ -1914,7 +1904,7 @@
       "states": {
         "rest": {
           "button": {
-            "changedPixels": 396,
+            "changedPixels": 479,
             "fill": [
               [
                 41,
@@ -1992,7 +1982,7 @@
             ]
           },
           "select": {
-            "changedPixels": 521,
+            "changedPixels": 143,
             "fill": [
               [
                 41,
@@ -2033,7 +2023,7 @@
         },
         "button-focus": {
           "button": {
-            "changedPixels": 460,
+            "changedPixels": 543,
             "fill": [
               [
                 41,
@@ -2111,7 +2101,7 @@
             ]
           },
           "select": {
-            "changedPixels": 521,
+            "changedPixels": 143,
             "fill": [
               [
                 41,
@@ -2152,7 +2142,7 @@
         },
         "input-focus": {
           "button": {
-            "changedPixels": 396,
+            "changedPixels": 479,
             "fill": [
               [
                 41,
@@ -2230,7 +2220,7 @@
             ]
           },
           "select": {
-            "changedPixels": 521,
+            "changedPixels": 143,
             "fill": [
               [
                 41,
@@ -2271,7 +2261,7 @@
         },
         "select-focus": {
           "button": {
-            "changedPixels": 396,
+            "changedPixels": 479,
             "fill": [
               [
                 41,
@@ -2349,7 +2339,7 @@
             ]
           },
           "select": {
-            "changedPixels": 525,
+            "changedPixels": 147,
             "fill": [
               [
                 41,
@@ -2390,7 +2380,7 @@
         },
         "button-hover": {
           "button": {
-            "changedPixels": 440,
+            "changedPixels": 523,
             "fill": [
               [
                 61,
@@ -2468,7 +2458,7 @@
             ]
           },
           "select": {
-            "changedPixels": 521,
+            "changedPixels": 143,
             "fill": [
               [
                 41,
@@ -2509,7 +2499,7 @@
         },
         "button-press": {
           "button": {
-            "changedPixels": 428,
+            "changedPixels": 511,
             "fill": [
               [
                 31,
@@ -2587,7 +2577,7 @@
             ]
           },
           "select": {
-            "changedPixels": 521,
+            "changedPixels": 143,
             "fill": [
               [
                 41,
@@ -2628,7 +2618,7 @@
         },
         "input-hover": {
           "button": {
-            "changedPixels": 396,
+            "changedPixels": 479,
             "fill": [
               [
                 41,
@@ -2706,7 +2696,7 @@
             ]
           },
           "select": {
-            "changedPixels": 521,
+            "changedPixels": 143,
             "fill": [
               [
                 41,
@@ -2747,7 +2737,7 @@
         },
         "input-press": {
           "button": {
-            "changedPixels": 396,
+            "changedPixels": 479,
             "fill": [
               [
                 41,
@@ -2825,7 +2815,7 @@
             ]
           },
           "select": {
-            "changedPixels": 521,
+            "changedPixels": 143,
             "fill": [
               [
                 41,
@@ -2866,7 +2856,7 @@
         },
         "select-hover": {
           "button": {
-            "changedPixels": 396,
+            "changedPixels": 479,
             "fill": [
               [
                 41,
@@ -2944,7 +2934,7 @@
             ]
           },
           "select": {
-            "changedPixels": 533,
+            "changedPixels": 155,
             "fill": [
               [
                 41,
@@ -2985,7 +2975,7 @@
         },
         "select-press": {
           "button": {
-            "changedPixels": 396,
+            "changedPixels": 479,
             "fill": [
               [
                 41,
@@ -3063,7 +3053,7 @@
             ]
           },
           "select": {
-            "changedPixels": 531,
+            "changedPixels": 153,
             "fill": [
               [
                 41,
@@ -3104,7 +3094,7 @@
         },
         "disabled": {
           "button": {
-            "changedPixels": 419,
+            "changedPixels": 520,
             "fill": [
               [
                 20,
@@ -3182,7 +3172,7 @@
             ]
           },
           "select": {
-            "changedPixels": 484,
+            "changedPixels": 517,
             "fill": [
               [
                 41,
@@ -3225,27 +3215,25 @@
       "regions": {
         "rest": {
           "counts": {
-            "button.caption": 380,
+            "button.caption": 463,
             "button.corner": 16,
             "input.corner": 50,
             "input.text": 568,
             "select.corner": 50,
-            "select.icon": 94,
-            "select.text": 377
+            "select.icon": 93
           },
-          "changed": 1535
+          "changed": 1240
         },
         "button-focus": {
           "counts": {
-            "button.caption": 380,
+            "button.caption": 463,
             "button.corner": 80,
             "input.corner": 50,
             "input.text": 568,
             "select.corner": 50,
-            "select.icon": 94,
-            "select.text": 377
+            "select.icon": 93
           },
-          "changed": 1599,
+          "changed": 1304,
           "focusWidth": [
             [
               2.0,
@@ -3267,15 +3255,14 @@
         },
         "input-focus": {
           "counts": {
-            "button.caption": 380,
+            "button.caption": 463,
             "button.corner": 16,
             "input.corner": 52,
             "input.selection": 568,
             "select.corner": 50,
-            "select.icon": 94,
-            "select.text": 377
+            "select.icon": 93
           },
-          "changed": 1537,
+          "changed": 1242,
           "selectionBackground": [
             [
               8,
@@ -3291,101 +3278,94 @@
         },
         "select-focus": {
           "counts": {
-            "button.caption": 380,
+            "button.caption": 463,
             "button.corner": 16,
             "input.corner": 50,
             "input.text": 568,
             "select.corner": 54,
-            "select.icon": 94,
-            "select.text": 377
+            "select.icon": 93
           },
-          "changed": 1539,
+          "changed": 1244,
           "straightEdgeMismatch": 0
         },
         "button-hover": {
           "counts": {
-            "button.caption": 380,
+            "button.caption": 463,
             "button.corner": 60,
             "input.corner": 50,
             "input.text": 568,
             "select.corner": 50,
-            "select.icon": 94,
-            "select.text": 377
+            "select.icon": 93
           },
-          "changed": 1579
+          "changed": 1284
         },
         "button-press": {
           "counts": {
-            "button.caption": 380,
+            "button.caption": 463,
             "button.corner": 48,
             "input.corner": 50,
             "input.text": 568,
             "select.corner": 50,
-            "select.icon": 94,
-            "select.text": 377
+            "select.icon": 93
           },
-          "changed": 1567
+          "changed": 1272
         },
         "input-hover": {
           "counts": {
-            "button.caption": 380,
+            "button.caption": 463,
             "button.corner": 16,
             "input.corner": 58,
             "input.text": 568,
             "select.corner": 50,
-            "select.icon": 94,
-            "select.text": 377
+            "select.icon": 93
           },
-          "changed": 1543
+          "changed": 1248
         },
         "input-press": {
           "counts": {
-            "button.caption": 380,
+            "button.caption": 463,
             "button.corner": 16,
             "input.corner": 52,
             "input.text": 2124,
             "select.corner": 50,
-            "select.icon": 94,
-            "select.text": 377
+            "select.icon": 93
           },
-          "changed": 3093
+          "changed": 2798
         },
         "select-hover": {
           "counts": {
-            "button.caption": 380,
+            "button.caption": 463,
             "button.corner": 16,
             "input.corner": 50,
             "input.text": 568,
             "select.corner": 62,
-            "select.icon": 94,
-            "select.text": 377
+            "select.icon": 93
           },
-          "changed": 1547
+          "changed": 1252
         },
         "select-press": {
           "counts": {
-            "button.caption": 380,
+            "button.caption": 463,
             "button.corner": 16,
             "input.corner": 50,
             "input.text": 568,
             "select.corner": 60,
-            "select.icon": 94,
-            "select.text": 377
+            "select.icon": 93
           },
-          "changed": 1545,
+          "changed": 1250,
           "straightEdgeMismatch": 0
         },
         "disabled": {
           "counts": {
-            "button.caption": 375,
+            "button.caption": 476,
             "button.corner": 44,
             "input.corner": 8,
             "input.text": 557,
             "select.corner": 28,
             "select.icon": 116,
-            "select.text": 340
+            "select.text": 373
           },
-          "changed": 1468
+          "changed": 1602
         }
       }
     }

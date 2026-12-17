@@ -9,7 +9,7 @@ from evidence import digest
 cli,renderer = sys.argv[1:]
 root = Path(".local/m10/check-stroke")
 entry = Path("examples/probes/CheckStroke.ruvue")
-component = Path("crates/rufluent/components/forms/Checkbox.ruvue")
+component = Path("crates/rufluent/components/forms/RCheckbox.ruvue")
 if entry.read_text().split(' d="')[1].split('"')[0]!=component.read_text().split(' d="')[1].split('"')[0]:
     raise ValueError("Different icon source")
 files = [entry,component,Path("tools/reference/check-stroke.cjs"),Path("tools/reference/stable.cjs"),Path("tools/check_stroke.py")]

@@ -1,4 +1,4 @@
-# Button, Input and Select acceptance
+# RButton, RInput and RSelect acceptance
 
 [简体中文](m10-acceptance.zh-CN.md) · [Reproduction guide](m10.md)
 

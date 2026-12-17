@@ -1,9 +1,0 @@
-<script setup lang="ts">
-import Theme from '../../../crates/rufluent/components/Theme.ruvue'
-import Nested from '../../../examples/menu-advanced/Nested.ruvue'
-</script>
-<template>
-  <Window width="400px" height="360px">
-    <Theme><Nested/></Theme>
-  </Window>
-</template>

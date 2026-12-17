@@ -13,7 +13,7 @@ if ref["version"] != "9.75.0" or set(ref["tests"]) != set(cases):
     raise ValueError("Unexpected keyboard reference")
 sources = [Path("tools/keys.py"),Path("tools/reference/package-lock.json"),Path("examples/fields/App.ruvue"),Path("examples/fields/keys.json"),
            Path("tools/reference/keys.cjs"),Path("tools/reference/app.jsx"),
-           Path("tools/preview.py"),Path("crates/rufluent/icons/ChevronDown.ruvue"),*Path("crates/rufluent/components").glob("*.ruvue")]
+           Path("tools/preview.py"),Path("crates/rufluent/icons/RChevronDown.ruvue"),*Path("crates/rufluent/components").glob("*.ruvue")]
 report = dict(cliSha256=digest(Path(cli)), reference=ref["version"], browser=ref["browser"],
               sources={p.as_posix():digest(p) for p in sorted(sources)}, cases={})
 failed = []

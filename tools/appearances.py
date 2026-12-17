@@ -11,7 +11,7 @@ out = Path(".local/m10/appearances")
 entry = Path("examples/appearances/App.ruvue")
 labels = ["Primary","Secondary","Outline","Subtle","Transparent","Square","Circular","Disabled"]
 report = {"themes":{}, "sources":{p.as_posix():digest(p) for p in [
-    entry,Path("crates/rufluent/components/Button.ruvue"),Path("crates/rufluent/components/Theme.ruvue"),
+    entry,Path("crates/rufluent/components/RButton.ruvue"),Path("crates/rufluent/components/RTheme.ruvue"),
     Path("tools/reference/appearances.jsx"), Path("tools/reference/appearances.cjs"),Path("tools/reference/package-lock.json")]}}
 errors = []
 for theme in ("light","dark"):

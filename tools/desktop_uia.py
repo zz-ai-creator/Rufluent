@@ -17,7 +17,7 @@ entry = Path("examples/performance/App.ruvue")
 
 def workload_sources(library=Path(".")):
     components = Path("crates/rufluent/components")
-    return {p.as_posix():digest(library / p) for p in [entry, *(components/(name+".ruvue")
+    return {p.as_posix():digest(library / p) for p in [entry, *(components/("R"+name+".ruvue")
             for name in ("Theme","Input","FieldSurface","Button"))]}
 
 

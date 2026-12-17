@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import Input from '../../crates/rufluent/components/Input.ruvue'
+import RInput from '../../crates/rufluent/components/RInput.ruvue'
 const props = defineProps<{ label: string }>()
 const value = ref("Alex")
 const name = computed<string>(() => props.label + " name")
@@ -7,7 +7,7 @@ const name = computed<string>(() => props.label + " name")
 <template>
   <div class="stack">
     <slot/>
-    <div class="field"><Input :ariaLabel="name" v-model="value"/></div>
+    <div class="field"><RInput :ariaLabel="name" v-model="value"/></div>
   </div>
 </template>
 <style scoped>

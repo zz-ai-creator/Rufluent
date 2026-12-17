@@ -1,0 +1,17 @@
+<script setup lang="ts">
+const props = withDefaults(defineProps<{ size?: string; appearance?: string }>(), { size: "medium", appearance: "neutral" })
+const opened = defineModel<boolean>({ default: false })
+const emit = defineEmits<{ openChange: [open: boolean] }>()
+function toggle() {
+  const next = !opened.value
+  opened.value = next
+  emit('openChange', next)
+}
+provide('rufluent.Popover', { props, opened, toggle })
+</script>
+<template>
+  <div class="anchor"><slot/></div>
+</template>
+<style scoped>
+.anchor { flex-direction: column; align-items: flex-start; }
+</style>

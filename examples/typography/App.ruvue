@@ -1,7 +1,7 @@
 <script setup>
-import Theme from '../../crates/rufluent/components/Theme.ruvue'
+import RTheme from '../../crates/rufluent/components/RTheme.ruvue'
 import Presets from './Presets.ruvue'
 </script>
 <template>
-  <Window width="400px" height="640px"><Theme><Presets/></Theme></Window>
+  <window width="400px" height="640px"><RTheme><Presets/></RTheme></window>
 </template>

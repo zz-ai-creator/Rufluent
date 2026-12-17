@@ -1,4 +1,4 @@
-# Button、Input 与 Select 验收
+# RButton、RInput 与 RSelect 验收
 
 [English](m10-acceptance.md) · [复现指南](m10.zh-CN.md)
 

@@ -1,9 +1,9 @@
 <script setup lang="ts">
-import Theme from '../../crates/rufluent/components/Theme.ruvue'
+import RTheme from '../../crates/rufluent/components/RTheme.ruvue'
 import Groups from './Groups.ruvue'
 </script>
 <template>
-  <Window width="256px" height="360px">
-    <Theme><Groups/></Theme>
-  </Window>
+  <window width="256px" height="360px">
+    <RTheme><Groups/></RTheme>
+  </window>
 </template>

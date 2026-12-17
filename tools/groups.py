@@ -12,8 +12,8 @@ entry = Path("examples/menu-groups/App.ruvue")
 root = Path(".local/m10/groups")
 web = json.loads((root/"reference.json").read_text())
 files = [entry,entry.with_name("Groups.ruvue"),Path("tools/groups.py"),Path("tools/preview.py"),
-         Path("crates/rufluent/components/Theme.ruvue"),
-         *sorted(Path("crates/rufluent/components/overlay").glob("Menu*.ruvue")),
+         Path("crates/rufluent/components/RTheme.ruvue"),
+         *sorted(Path("crates/rufluent/components/overlay").glob("RMenu*.ruvue")),
          *[Path("tools/reference")/n for n in ("groups.cjs","groups.jsx","stable.cjs","package-lock.json")]]
 report = dict(version=web["version"],browser=web["browser"],engine=engine,cliSha256=digest(Path(cli)),
               sources={p.as_posix():digest(p) for p in files},cases={},issues=[])

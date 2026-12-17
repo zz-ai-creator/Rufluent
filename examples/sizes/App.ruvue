@@ -1,18 +1,18 @@
 <script setup>
-import Theme from '../../crates/rufluent/components/Theme.ruvue'
-import Button from '../../crates/rufluent/components/Button.ruvue'
+import RTheme from '../../crates/rufluent/components/RTheme.ruvue'
+import RButton from '../../crates/rufluent/components/RButton.ruvue'
 </script>
 <template>
-  <Window width="180px" height="360px">
-    <Theme>
+  <window width="180px" height="360px">
+    <RTheme>
       <div class="stack">
-        <Button size="small" label="Save" ariaLabel="Small"/>
-        <Button label="Save" ariaLabel="Medium"/>
-        <Button size="large" label="Save" ariaLabel="Large"/>
-        <Button label="Save the current document and continue" ariaLabel="Long"/>
+        <RButton size="small" label="Save" ariaLabel="Small"/>
+        <RButton label="Save" ariaLabel="Medium"/>
+        <RButton size="large" label="Save" ariaLabel="Large"/>
+        <RButton label="Save the current document and continue" ariaLabel="Long"/>
       </div>
-    </Theme>
-  </Window>
+    </RTheme>
+  </window>
 </template>
 <style scoped>
 .stack { padding: 16px; gap: 16px; flex-direction: column; align-items: flex-start; }

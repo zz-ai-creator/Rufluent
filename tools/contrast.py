@@ -10,9 +10,9 @@ from field_geometry import field_box
 cli, ruvis = sys.argv[1:]
 root = Path(".local/m10/contrast")
 entry = Path("examples/contrast/App.ruvue")
-sources = [entry,Path("tools/contrast.py"),Path("crates/rufluent/themes/HighContrast.ruvue"),
+sources = [entry,Path("tools/contrast.py"),Path("crates/rufluent/themes/RHighContrast.ruvue"),
            *[Path("tools/reference")/f for f in ("contrast.jsx","contrast.cjs","stable.cjs","package-lock.json")],
-           Path("tools/preview.py"),Path("crates/rufluent/icons/ChevronDown.ruvue"),*Path("crates/rufluent/components").glob("*.ruvue")]
+           Path("tools/preview.py"),Path("crates/rufluent/icons/RChevronDown.ruvue"),*Path("crates/rufluent/components").glob("*.ruvue")]
 report = dict(cliSha256=digest(Path(cli)),sources={p.as_posix():digest(p) for p in sorted(sources)},cases={},frames={},hashes={})
 for scale in (1,2):
     ref = json.loads((root/f"{scale}.json").read_text())

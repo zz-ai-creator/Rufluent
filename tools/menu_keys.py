@@ -10,9 +10,9 @@ entry = Path("examples/menu/App.ruvue")
 root = Path(".local/m10/menu-keys")
 ref = Path("catalog/menu-keys-react.json")
 web = json.loads(ref.read_text())
-files = [entry,entry.with_name("Before.ruvue"),entry.with_name("Commands.ruvue"),ref,Path("tools/menu_keys.py"),Path("crates/rufluent/components/Button.ruvue"),Path("tools/preview.py"),
-         Path("crates/rufluent/components/Theme.ruvue"),
-         *sorted(Path("crates/rufluent/components/overlay").glob("Menu*.ruvue")),
+files = [entry,entry.with_name("Before.ruvue"),entry.with_name("Commands.ruvue"),ref,Path("tools/menu_keys.py"),Path("crates/rufluent/components/RButton.ruvue"),Path("tools/preview.py"),
+         Path("crates/rufluent/components/RTheme.ruvue"),
+         *sorted(Path("crates/rufluent/components/overlay").glob("RMenu*.ruvue")),
          *[Path("tools/reference")/n for n in ("menu-keys.cjs","menu.jsx","stable.cjs","package-lock.json")]]
 report = dict(version=web["version"],browser=web["browser"],engine=engine,cliSha256=digest(Path(cli)),
               sources={p.as_posix():digest(p) for p in files},cases={},issues=[])

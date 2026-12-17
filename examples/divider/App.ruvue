@@ -1,0 +1,6 @@
+<script setup>
+import Content from './Content.ruvue'
+</script>
+<template>
+  <window title="Divider" width="480px" height="1024px"><Content/></window>
+</template>

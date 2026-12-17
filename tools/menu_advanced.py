@@ -14,8 +14,8 @@ web = json.loads(ref.read_text())
 assert web["version"]=="9.75.0"
 root = Path(".local/m10/menu-advanced")
 files = [ref,Path(__file__).resolve().relative_to(Path.cwd()),Path("tools/preview.py"),
-         *folder.glob("*.ruvue"), *Path("crates/rufluent/components/overlay").glob("Menu*.ruvue"),
-         Path("crates/rufluent/components/Theme.ruvue"),Path("crates/rufluent/icons/Arrow.ruvue"),
+         *folder.glob("*.ruvue"), *Path("crates/rufluent/components/overlay").glob("RMenu*.ruvue"),
+         Path("crates/rufluent/components/RTheme.ruvue"),Path("crates/rufluent/icons/RArrow.ruvue"),
          *[Path("tools/reference")/n for n in ("menu-advanced.cjs","menu-advanced.jsx","stable.cjs","package-lock.json")]]
 report = dict(engine=engine,cliSha256=digest(Path(cli)),mode=mode,version=web["version"],browser=web["browser"],
               sources={p.as_posix():digest(p) for p in sorted(files)},cases={},issues=[])

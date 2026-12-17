@@ -11,7 +11,7 @@ entry = Path("examples/radio-group/App.ruvue")
 root = Path(".local/m10/radio-group")
 web = json.loads((root/"reference.json").read_text())
 files = [entry,entry.with_name("Groups.ruvue"),Path("tools/radio_group.py"),Path("tools/preview.py"),
-         *[Path("crates/rufluent/components")/name for name in ("Theme.ruvue","forms/Radio.ruvue","forms/RadioGroup.ruvue")],
+         *[Path("crates/rufluent/components")/name for name in ("RTheme.ruvue","forms/RRadio.ruvue","forms/RRadioGroup.ruvue")],
          *[Path("tools/reference")/name for name in ("radio-group.cjs","radio-group.jsx","stable.cjs","package-lock.json")]]
 report = dict(sources={f.as_posix():digest(f) for f in files},cliSha256=digest(Path(cli)),engine=engine,
               version=web["version"],browser=web["browser"],cases={},issues=[])

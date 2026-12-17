@@ -8,13 +8,13 @@ function b() { value.value = "b" }
 function c() { value.value = "c" }
 </script>
 <template>
-  <Window width="220px" height="140px">
+  <window width="220px" height="140px">
     <div role="radiogroup" aria-label="Delivery" aria-orientation="vertical" class="column">
-      <div role="radio" aria-label="A" :aria-checked="first" @click="a"><Text>A</Text></div>
-      <div role="radio" aria-label="B" :aria-checked="second" @click="b"><Text>B</Text></div>
-      <div role="radio" aria-label="C" :aria-checked="last" @click="c"><Text>C</Text></div>
+      <div role="radio" aria-label="A" :aria-checked="first" @click="a"><text>A</text></div>
+      <div role="radio" aria-label="B" :aria-checked="second" @click="b"><text>B</text></div>
+      <div role="radio" aria-label="C" :aria-checked="last" @click="c"><text>C</text></div>
     </div>
-  </Window>
+  </window>
 </template>
 <style scoped>
 .column { flex-direction: column; }

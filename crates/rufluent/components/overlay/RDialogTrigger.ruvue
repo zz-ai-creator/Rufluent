@@ -1,0 +1,13 @@
+<script setup lang="ts">
+import RButton from '../RButton.ruvue'
+const props = withDefaults(defineProps<{ label: string; action?: string; appearance?: string; disabled?: boolean }>(), { action: "", appearance: "secondary", disabled: false })
+const dialog = inject('rufluent.Dialog')
+const inside = inject('rufluent.DialogSurface', false)
+function activate() {
+  if (props.disabled) return
+  dialog.setOpen(props.action ? props.action === "open" : !inside)
+}
+</script>
+<template>
+  <RButton :label="label" :appearance="appearance" :disabled="disabled" @pressed="activate"/>
+</template>

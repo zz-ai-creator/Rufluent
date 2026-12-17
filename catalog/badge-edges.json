@@ -1,0 +1,2517 @@
+{
+  "cases": {
+    "quickjs-light-1": [
+      {
+        "radius": "10000px",
+        "visible": true,
+        "changes": [],
+        "maximum": 0.0
+      },
+      {
+        "radius": "4px",
+        "visible": true,
+        "changes": [],
+        "maximum": 0.0
+      },
+      {
+        "radius": "0px",
+        "visible": true,
+        "changes": [],
+        "maximum": 0.0
+      },
+      {
+        "radius": "10000px",
+        "visible": true,
+        "changes": [],
+        "maximum": 0.0
+      },
+      {
+        "radius": "4px",
+        "visible": true,
+        "changes": [],
+        "maximum": 0.0
+      },
+      {
+        "radius": "0px",
+        "visible": true,
+        "changes": [],
+        "maximum": 0.0
+      },
+      {
+        "radius": "10000px",
+        "visible": true,
+        "changes": [],
+        "maximum": 0.0
+      },
+      {
+        "radius": "4px",
+        "visible": true,
+        "changes": [],
+        "maximum": 0.0
+      },
+      {
+        "radius": "4px",
+        "visible": true,
+        "changes": [],
+        "maximum": 0.0
+      },
+      {
+        "radius": "0px",
+        "visible": true,
+        "changes": [],
+        "maximum": 0.0
+      },
+      {
+        "radius": "10000px",
+        "visible": true,
+        "changes": [
+          [
+            19,
+            [
+              23,
+              112
+            ],
+            [
+              23,
+              111
+            ]
+          ],
+          [
+            24,
+            [
+              22,
+              112
+            ],
+            [
+              22,
+              111
+            ]
+          ]
+        ],
+        "maximum": 1.0
+      },
+      {
+        "radius": "4px",
+        "visible": true,
+        "changes": [],
+        "maximum": 0.0
+      },
+      {
+        "radius": "0px",
+        "visible": true,
+        "changes": [],
+        "maximum": 0.0
+      },
+      {
+        "radius": "10000px",
+        "visible": false,
+        "changes": [],
+        "maximum": 0.0
+      },
+      {
+        "radius": "4px",
+        "visible": true,
+        "changes": [
+          [
+            19,
+            [
+              23,
+              97
+            ],
+            [
+              23,
+              96
+            ]
+          ],
+          [
+            22,
+            [
+              22,
+              97
+            ],
+            [
+              22,
+              96
+            ]
+          ],
+          [
+            23,
+            [
+              22,
+              97
+            ],
+            [
+              22,
+              96
+            ]
+          ]
+        ],
+        "maximum": 1.0
+      },
+      {
+        "radius": "0px",
+        "visible": true,
+        "changes": [],
+        "maximum": 0.0
+      },
+      {
+        "radius": "0px",
+        "visible": true,
+        "changes": [],
+        "maximum": 0.0
+      },
+      {
+        "radius": "10000px",
+        "visible": true,
+        "changes": [],
+        "maximum": 0.0
+      },
+      {
+        "radius": "4px",
+        "visible": true,
+        "changes": [],
+        "maximum": 0.0
+      },
+      {
+        "radius": "0px",
+        "visible": true,
+        "changes": [],
+        "maximum": 0.0
+      },
+      {
+        "radius": "10000px",
+        "visible": true,
+        "changes": [],
+        "maximum": 0.0
+      },
+      {
+        "radius": "4px",
+        "visible": false,
+        "changes": [],
+        "maximum": 0.0
+      },
+      {
+        "radius": "0px",
+        "visible": true,
+        "changes": [],
+        "maximum": 0.0
+      },
+      {
+        "radius": "10000px",
+        "visible": true,
+        "changes": [],
+        "maximum": 0.0
+      },
+      {
+        "radius": "10000px",
+        "visible": true,
+        "changes": [],
+        "maximum": 0.0
+      },
+      {
+        "radius": "4px",
+        "visible": true,
+        "changes": [],
+        "maximum": 0.0
+      },
+      {
+        "radius": "0px",
+        "visible": true,
+        "changes": [],
+        "maximum": 0.0
+      },
+      {
+        "radius": "10000px",
+        "visible": true,
+        "changes": [],
+        "maximum": 0.0
+      },
+      {
+        "radius": "4px",
+        "visible": true,
+        "changes": [],
+        "maximum": 0.0
+      },
+      {
+        "radius": "0px",
+        "visible": true,
+        "changes": [],
+        "maximum": 0.0
+      },
+      {
+        "radius": "10000px",
+        "visible": true,
+        "changes": [],
+        "maximum": 0.0
+      },
+      {
+        "radius": "4px",
+        "visible": true,
+        "changes": [],
+        "maximum": 0.0
+      },
+      {
+        "radius": "2px",
+        "visible": true,
+        "changes": [],
+        "maximum": 0.0
+      },
+      {
+        "radius": "2px",
+        "visible": true,
+        "changes": [],
+        "maximum": 0.0
+      },
+      {
+        "radius": "2px",
+        "visible": true,
+        "changes": [],
+        "maximum": 0.0
+      },
+      {
+        "radius": "4px",
+        "visible": true,
+        "changes": [],
+        "maximum": 0.0
+      },
+      {
+        "radius": "4px",
+        "visible": true,
+        "changes": [],
+        "maximum": 0.0
+      },
+      {
+        "radius": "4px",
+        "visible": true,
+        "changes": [],
+        "maximum": 0.0
+      },
+      {
+        "radius": "10000px",
+        "visible": true,
+        "changes": [],
+        "maximum": 0.0
+      },
+      {
+        "radius": "10000px",
+        "visible": true,
+        "changes": [],
+        "maximum": 0.0
+      },
+      {
+        "radius": "10000px",
+        "visible": true,
+        "changes": [],
+        "maximum": 0.0
+      }
+    ],
+    "quickjs-light-2": [
+      {
+        "radius": "10000px",
+        "visible": true,
+        "changes": [],
+        "maximum": 0.0
+      },
+      {
+        "radius": "4px",
+        "visible": true,
+        "changes": [],
+        "maximum": 0.0
+      },
+      {
+        "radius": "0px",
+        "visible": true,
+        "changes": [],
+        "maximum": 0.0
+      },
+      {
+        "radius": "10000px",
+        "visible": true,
+        "changes": [],
+        "maximum": 0.0
+      },
+      {
+        "radius": "4px",
+        "visible": true,
+        "changes": [],
+        "maximum": 0.0
+      },
+      {
+        "radius": "0px",
+        "visible": true,
+        "changes": [],
+        "maximum": 0.0
+      },
+      {
+        "radius": "10000px",
+        "visible": true,
+        "changes": [],
+        "maximum": 0.0
+      },
+      {
+        "radius": "4px",
+        "visible": true,
+        "changes": [],
+        "maximum": 0.0
+      },
+      {
+        "radius": "4px",
+        "visible": true,
+        "changes": [],
+        "maximum": 0.0
+      },
+      {
+        "radius": "0px",
+        "visible": true,
+        "changes": [],
+        "maximum": 0.0
+      },
+      {
+        "radius": "10000px",
+        "visible": true,
+        "changes": [],
+        "maximum": 0.0
+      },
+      {
+        "radius": "4px",
+        "visible": true,
+        "changes": [],
+        "maximum": 0.0
+      },
+      {
+        "radius": "0px",
+        "visible": true,
+        "changes": [],
+        "maximum": 0.0
+      },
+      {
+        "radius": "10000px",
+        "visible": false,
+        "changes": [],
+        "maximum": 0.0
+      },
+      {
+        "radius": "4px",
+        "visible": true,
+        "changes": [
+          [
+            45,
+            [
+              44,
+              193
+            ],
+            [
+              44,
+              192
+            ]
+          ],
+          [
+            46,
+            [
+              44,
+              193
+            ],
+            [
+              44,
+              192
+            ]
+          ],
+          [
+            47,
+            [
+              45,
+              193
+            ],
+            [
+              45,
+              192
+            ]
+          ]
+        ],
+        "maximum": 0.5
+      },
+      {
+        "radius": "0px",
+        "visible": true,
+        "changes": [],
+        "maximum": 0.0
+      },
+      {
+        "radius": "0px",
+        "visible": true,
+        "changes": [],
+        "maximum": 0.0
+      },
+      {
+        "radius": "10000px",
+        "visible": true,
+        "changes": [],
+        "maximum": 0.0
+      },
+      {
+        "radius": "4px",
+        "visible": true,
+        "changes": [],
+        "maximum": 0.0
+      },
+      {
+        "radius": "0px",
+        "visible": true,
+        "changes": [],
+        "maximum": 0.0
+      },
+      {
+        "radius": "10000px",
+        "visible": true,
+        "changes": [],
+        "maximum": 0.0
+      },
+      {
+        "radius": "4px",
+        "visible": false,
+        "changes": [],
+        "maximum": 0.0
+      },
+      {
+        "radius": "0px",
+        "visible": true,
+        "changes": [],
+        "maximum": 0.0
+      },
+      {
+        "radius": "10000px",
+        "visible": true,
+        "changes": [],
+        "maximum": 0.0
+      },
+      {
+        "radius": "10000px",
+        "visible": true,
+        "changes": [],
+        "maximum": 0.0
+      },
+      {
+        "radius": "4px",
+        "visible": true,
+        "changes": [],
+        "maximum": 0.0
+      },
+      {
+        "radius": "0px",
+        "visible": true,
+        "changes": [],
+        "maximum": 0.0
+      },
+      {
+        "radius": "10000px",
+        "visible": true,
+        "changes": [],
+        "maximum": 0.0
+      },
+      {
+        "radius": "4px",
+        "visible": true,
+        "changes": [],
+        "maximum": 0.0
+      },
+      {
+        "radius": "0px",
+        "visible": true,
+        "changes": [],
+        "maximum": 0.0
+      },
+      {
+        "radius": "10000px",
+        "visible": true,
+        "changes": [],
+        "maximum": 0.0
+      },
+      {
+        "radius": "4px",
+        "visible": true,
+        "changes": [],
+        "maximum": 0.0
+      },
+      {
+        "radius": "2px",
+        "visible": true,
+        "changes": [],
+        "maximum": 0.0
+      },
+      {
+        "radius": "2px",
+        "visible": true,
+        "changes": [],
+        "maximum": 0.0
+      },
+      {
+        "radius": "2px",
+        "visible": true,
+        "changes": [],
+        "maximum": 0.0
+      },
+      {
+        "radius": "4px",
+        "visible": true,
+        "changes": [],
+        "maximum": 0.0
+      },
+      {
+        "radius": "4px",
+        "visible": true,
+        "changes": [],
+        "maximum": 0.0
+      },
+      {
+        "radius": "4px",
+        "visible": true,
+        "changes": [],
+        "maximum": 0.0
+      },
+      {
+        "radius": "10000px",
+        "visible": true,
+        "changes": [],
+        "maximum": 0.0
+      },
+      {
+        "radius": "10000px",
+        "visible": true,
+        "changes": [],
+        "maximum": 0.0
+      },
+      {
+        "radius": "10000px",
+        "visible": true,
+        "changes": [],
+        "maximum": 0.0
+      }
+    ],
+    "quickjs-dark-1": [
+      {
+        "radius": "10000px",
+        "visible": true,
+        "changes": [],
+        "maximum": 0.0
+      },
+      {
+        "radius": "4px",
+        "visible": true,
+        "changes": [],
+        "maximum": 0.0
+      },
+      {
+        "radius": "0px",
+        "visible": true,
+        "changes": [],
+        "maximum": 0.0
+      },
+      {
+        "radius": "10000px",
+        "visible": true,
+        "changes": [],
+        "maximum": 0.0
+      },
+      {
+        "radius": "4px",
+        "visible": true,
+        "changes": [],
+        "maximum": 0.0
+      },
+      {
+        "radius": "0px",
+        "visible": true,
+        "changes": [],
+        "maximum": 0.0
+      },
+      {
+        "radius": "10000px",
+        "visible": true,
+        "changes": [],
+        "maximum": 0.0
+      },
+      {
+        "radius": "4px",
+        "visible": true,
+        "changes": [],
+        "maximum": 0.0
+      },
+      {
+        "radius": "4px",
+        "visible": true,
+        "changes": [],
+        "maximum": 0.0
+      },
+      {
+        "radius": "0px",
+        "visible": true,
+        "changes": [],
+        "maximum": 0.0
+      },
+      {
+        "radius": "10000px",
+        "visible": true,
+        "changes": [
+          [
+            19,
+            [
+              22,
+              112
+            ],
+            [
+              22,
+              111
+            ]
+          ],
+          [
+            24,
+            [
+              22,
+              112
+            ],
+            [
+              22,
+              111
+            ]
+          ]
+        ],
+        "maximum": 1.0
+      },
+      {
+        "radius": "4px",
+        "visible": true,
+        "changes": [],
+        "maximum": 0.0
+      },
+      {
+        "radius": "0px",
+        "visible": true,
+        "changes": [],
+        "maximum": 0.0
+      },
+      {
+        "radius": "10000px",
+        "visible": true,
+        "changes": [
+          [
+            20,
+            [
+              22,
+              90
+            ],
+            [
+              22,
+              89
+            ]
+          ],
+          [
+            21,
+            [
+              22,
+              90
+            ],
+            [
+              22,
+              89
+            ]
+          ]
+        ],
+        "maximum": 1.0
+      },
+      {
+        "radius": "4px",
+        "visible": true,
+        "changes": [
+          [
+            19,
+            [
+              23,
+              97
+            ],
+            [
+              22,
+              96
+            ]
+          ],
+          [
+            22,
+            [
+              22,
+              97
+            ],
+            [
+              22,
+              96
+            ]
+          ],
+          [
+            23,
+            [
+              22,
+              97
+            ],
+            [
+              22,
+              96
+            ]
+          ]
+        ],
+        "maximum": 1.0
+      },
+      {
+        "radius": "0px",
+        "visible": true,
+        "changes": [],
+        "maximum": 0.0
+      },
+      {
+        "radius": "0px",
+        "visible": true,
+        "changes": [],
+        "maximum": 0.0
+      },
+      {
+        "radius": "10000px",
+        "visible": true,
+        "changes": [],
+        "maximum": 0.0
+      },
+      {
+        "radius": "4px",
+        "visible": true,
+        "changes": [],
+        "maximum": 0.0
+      },
+      {
+        "radius": "0px",
+        "visible": true,
+        "changes": [],
+        "maximum": 0.0
+      },
+      {
+        "radius": "10000px",
+        "visible": true,
+        "changes": [],
+        "maximum": 0.0
+      },
+      {
+        "radius": "4px",
+        "visible": true,
+        "changes": [],
+        "maximum": 0.0
+      },
+      {
+        "radius": "0px",
+        "visible": true,
+        "changes": [],
+        "maximum": 0.0
+      },
+      {
+        "radius": "10000px",
+        "visible": true,
+        "changes": [],
+        "maximum": 0.0
+      },
+      {
+        "radius": "10000px",
+        "visible": true,
+        "changes": [],
+        "maximum": 0.0
+      },
+      {
+        "radius": "4px",
+        "visible": true,
+        "changes": [],
+        "maximum": 0.0
+      },
+      {
+        "radius": "0px",
+        "visible": true,
+        "changes": [],
+        "maximum": 0.0
+      },
+      {
+        "radius": "10000px",
+        "visible": true,
+        "changes": [],
+        "maximum": 0.0
+      },
+      {
+        "radius": "4px",
+        "visible": true,
+        "changes": [],
+        "maximum": 0.0
+      },
+      {
+        "radius": "0px",
+        "visible": true,
+        "changes": [],
+        "maximum": 0.0
+      },
+      {
+        "radius": "10000px",
+        "visible": true,
+        "changes": [],
+        "maximum": 0.0
+      },
+      {
+        "radius": "4px",
+        "visible": true,
+        "changes": [],
+        "maximum": 0.0
+      },
+      {
+        "radius": "2px",
+        "visible": true,
+        "changes": [],
+        "maximum": 0.0
+      },
+      {
+        "radius": "2px",
+        "visible": true,
+        "changes": [],
+        "maximum": 0.0
+      },
+      {
+        "radius": "2px",
+        "visible": true,
+        "changes": [],
+        "maximum": 0.0
+      },
+      {
+        "radius": "4px",
+        "visible": true,
+        "changes": [],
+        "maximum": 0.0
+      },
+      {
+        "radius": "4px",
+        "visible": true,
+        "changes": [],
+        "maximum": 0.0
+      },
+      {
+        "radius": "4px",
+        "visible": true,
+        "changes": [],
+        "maximum": 0.0
+      },
+      {
+        "radius": "10000px",
+        "visible": true,
+        "changes": [],
+        "maximum": 0.0
+      },
+      {
+        "radius": "10000px",
+        "visible": true,
+        "changes": [],
+        "maximum": 0.0
+      },
+      {
+        "radius": "10000px",
+        "visible": true,
+        "changes": [],
+        "maximum": 0.0
+      }
+    ],
+    "quickjs-dark-2": [
+      {
+        "radius": "10000px",
+        "visible": true,
+        "changes": [],
+        "maximum": 0.0
+      },
+      {
+        "radius": "4px",
+        "visible": true,
+        "changes": [],
+        "maximum": 0.0
+      },
+      {
+        "radius": "0px",
+        "visible": true,
+        "changes": [],
+        "maximum": 0.0
+      },
+      {
+        "radius": "10000px",
+        "visible": true,
+        "changes": [],
+        "maximum": 0.0
+      },
+      {
+        "radius": "4px",
+        "visible": true,
+        "changes": [],
+        "maximum": 0.0
+      },
+      {
+        "radius": "0px",
+        "visible": true,
+        "changes": [],
+        "maximum": 0.0
+      },
+      {
+        "radius": "10000px",
+        "visible": true,
+        "changes": [],
+        "maximum": 0.0
+      },
+      {
+        "radius": "4px",
+        "visible": true,
+        "changes": [],
+        "maximum": 0.0
+      },
+      {
+        "radius": "4px",
+        "visible": true,
+        "changes": [],
+        "maximum": 0.0
+      },
+      {
+        "radius": "0px",
+        "visible": true,
+        "changes": [],
+        "maximum": 0.0
+      },
+      {
+        "radius": "10000px",
+        "visible": true,
+        "changes": [],
+        "maximum": 0.0
+      },
+      {
+        "radius": "4px",
+        "visible": true,
+        "changes": [],
+        "maximum": 0.0
+      },
+      {
+        "radius": "0px",
+        "visible": true,
+        "changes": [],
+        "maximum": 0.0
+      },
+      {
+        "radius": "10000px",
+        "visible": true,
+        "changes": [
+          [
+            40,
+            [
+              45,
+              179
+            ],
+            [
+              45,
+              178
+            ]
+          ],
+          [
+            41,
+            [
+              45,
+              179
+            ],
+            [
+              45,
+              178
+            ]
+          ],
+          [
+            42,
+            [
+              44,
+              179
+            ],
+            [
+              44,
+              178
+            ]
+          ],
+          [
+            43,
+            [
+              44,
+              179
+            ],
+            [
+              44,
+              178
+            ]
+          ],
+          [
+            44,
+            [
+              44,
+              179
+            ],
+            [
+              44,
+              178
+            ]
+          ]
+        ],
+        "maximum": 0.5
+      },
+      {
+        "radius": "4px",
+        "visible": true,
+        "changes": [
+          [
+            45,
+            [
+              44,
+              193
+            ],
+            [
+              44,
+              192
+            ]
+          ],
+          [
+            46,
+            [
+              44,
+              193
+            ],
+            [
+              44,
+              192
+            ]
+          ],
+          [
+            47,
+            [
+              45,
+              193
+            ],
+            [
+              45,
+              192
+            ]
+          ]
+        ],
+        "maximum": 0.5
+      },
+      {
+        "radius": "0px",
+        "visible": true,
+        "changes": [],
+        "maximum": 0.0
+      },
+      {
+        "radius": "0px",
+        "visible": true,
+        "changes": [],
+        "maximum": 0.0
+      },
+      {
+        "radius": "10000px",
+        "visible": true,
+        "changes": [],
+        "maximum": 0.0
+      },
+      {
+        "radius": "4px",
+        "visible": true,
+        "changes": [],
+        "maximum": 0.0
+      },
+      {
+        "radius": "0px",
+        "visible": true,
+        "changes": [],
+        "maximum": 0.0
+      },
+      {
+        "radius": "10000px",
+        "visible": true,
+        "changes": [],
+        "maximum": 0.0
+      },
+      {
+        "radius": "4px",
+        "visible": true,
+        "changes": [],
+        "maximum": 0.0
+      },
+      {
+        "radius": "0px",
+        "visible": true,
+        "changes": [],
+        "maximum": 0.0
+      },
+      {
+        "radius": "10000px",
+        "visible": true,
+        "changes": [],
+        "maximum": 0.0
+      },
+      {
+        "radius": "10000px",
+        "visible": true,
+        "changes": [],
+        "maximum": 0.0
+      },
+      {
+        "radius": "4px",
+        "visible": true,
+        "changes": [],
+        "maximum": 0.0
+      },
+      {
+        "radius": "0px",
+        "visible": true,
+        "changes": [],
+        "maximum": 0.0
+      },
+      {
+        "radius": "10000px",
+        "visible": true,
+        "changes": [],
+        "maximum": 0.0
+      },
+      {
+        "radius": "4px",
+        "visible": true,
+        "changes": [],
+        "maximum": 0.0
+      },
+      {
+        "radius": "0px",
+        "visible": true,
+        "changes": [],
+        "maximum": 0.0
+      },
+      {
+        "radius": "10000px",
+        "visible": true,
+        "changes": [],
+        "maximum": 0.0
+      },
+      {
+        "radius": "4px",
+        "visible": true,
+        "changes": [],
+        "maximum": 0.0
+      },
+      {
+        "radius": "2px",
+        "visible": true,
+        "changes": [],
+        "maximum": 0.0
+      },
+      {
+        "radius": "2px",
+        "visible": true,
+        "changes": [],
+        "maximum": 0.0
+      },
+      {
+        "radius": "2px",
+        "visible": true,
+        "changes": [],
+        "maximum": 0.0
+      },
+      {
+        "radius": "4px",
+        "visible": true,
+        "changes": [],
+        "maximum": 0.0
+      },
+      {
+        "radius": "4px",
+        "visible": true,
+        "changes": [],
+        "maximum": 0.0
+      },
+      {
+        "radius": "4px",
+        "visible": true,
+        "changes": [],
+        "maximum": 0.0
+      },
+      {
+        "radius": "10000px",
+        "visible": true,
+        "changes": [],
+        "maximum": 0.0
+      },
+      {
+        "radius": "10000px",
+        "visible": true,
+        "changes": [],
+        "maximum": 0.0
+      },
+      {
+        "radius": "10000px",
+        "visible": true,
+        "changes": [],
+        "maximum": 0.0
+      }
+    ],
+    "v8-light-1": [
+      {
+        "radius": "10000px",
+        "visible": true,
+        "changes": [],
+        "maximum": 0.0
+      },
+      {
+        "radius": "4px",
+        "visible": true,
+        "changes": [],
+        "maximum": 0.0
+      },
+      {
+        "radius": "0px",
+        "visible": true,
+        "changes": [],
+        "maximum": 0.0
+      },
+      {
+        "radius": "10000px",
+        "visible": true,
+        "changes": [],
+        "maximum": 0.0
+      },
+      {
+        "radius": "4px",
+        "visible": true,
+        "changes": [],
+        "maximum": 0.0
+      },
+      {
+        "radius": "0px",
+        "visible": true,
+        "changes": [],
+        "maximum": 0.0
+      },
+      {
+        "radius": "10000px",
+        "visible": true,
+        "changes": [],
+        "maximum": 0.0
+      },
+      {
+        "radius": "4px",
+        "visible": true,
+        "changes": [],
+        "maximum": 0.0
+      },
+      {
+        "radius": "4px",
+        "visible": true,
+        "changes": [],
+        "maximum": 0.0
+      },
+      {
+        "radius": "0px",
+        "visible": true,
+        "changes": [],
+        "maximum": 0.0
+      },
+      {
+        "radius": "10000px",
+        "visible": true,
+        "changes": [
+          [
+            19,
+            [
+              23,
+              112
+            ],
+            [
+              23,
+              111
+            ]
+          ],
+          [
+            24,
+            [
+              22,
+              112
+            ],
+            [
+              22,
+              111
+            ]
+          ]
+        ],
+        "maximum": 1.0
+      },
+      {
+        "radius": "4px",
+        "visible": true,
+        "changes": [],
+        "maximum": 0.0
+      },
+      {
+        "radius": "0px",
+        "visible": true,
+        "changes": [],
+        "maximum": 0.0
+      },
+      {
+        "radius": "10000px",
+        "visible": false,
+        "changes": [],
+        "maximum": 0.0
+      },
+      {
+        "radius": "4px",
+        "visible": true,
+        "changes": [
+          [
+            19,
+            [
+              23,
+              97
+            ],
+            [
+              23,
+              96
+            ]
+          ],
+          [
+            22,
+            [
+              22,
+              97
+            ],
+            [
+              22,
+              96
+            ]
+          ],
+          [
+            23,
+            [
+              22,
+              97
+            ],
+            [
+              22,
+              96
+            ]
+          ]
+        ],
+        "maximum": 1.0
+      },
+      {
+        "radius": "0px",
+        "visible": true,
+        "changes": [],
+        "maximum": 0.0
+      },
+      {
+        "radius": "0px",
+        "visible": true,
+        "changes": [],
+        "maximum": 0.0
+      },
+      {
+        "radius": "10000px",
+        "visible": true,
+        "changes": [],
+        "maximum": 0.0
+      },
+      {
+        "radius": "4px",
+        "visible": true,
+        "changes": [],
+        "maximum": 0.0
+      },
+      {
+        "radius": "0px",
+        "visible": true,
+        "changes": [],
+        "maximum": 0.0
+      },
+      {
+        "radius": "10000px",
+        "visible": true,
+        "changes": [],
+        "maximum": 0.0
+      },
+      {
+        "radius": "4px",
+        "visible": false,
+        "changes": [],
+        "maximum": 0.0
+      },
+      {
+        "radius": "0px",
+        "visible": true,
+        "changes": [],
+        "maximum": 0.0
+      },
+      {
+        "radius": "10000px",
+        "visible": true,
+        "changes": [],
+        "maximum": 0.0
+      },
+      {
+        "radius": "10000px",
+        "visible": true,
+        "changes": [],
+        "maximum": 0.0
+      },
+      {
+        "radius": "4px",
+        "visible": true,
+        "changes": [],
+        "maximum": 0.0
+      },
+      {
+        "radius": "0px",
+        "visible": true,
+        "changes": [],
+        "maximum": 0.0
+      },
+      {
+        "radius": "10000px",
+        "visible": true,
+        "changes": [],
+        "maximum": 0.0
+      },
+      {
+        "radius": "4px",
+        "visible": true,
+        "changes": [],
+        "maximum": 0.0
+      },
+      {
+        "radius": "0px",
+        "visible": true,
+        "changes": [],
+        "maximum": 0.0
+      },
+      {
+        "radius": "10000px",
+        "visible": true,
+        "changes": [],
+        "maximum": 0.0
+      },
+      {
+        "radius": "4px",
+        "visible": true,
+        "changes": [],
+        "maximum": 0.0
+      },
+      {
+        "radius": "2px",
+        "visible": true,
+        "changes": [],
+        "maximum": 0.0
+      },
+      {
+        "radius": "2px",
+        "visible": true,
+        "changes": [],
+        "maximum": 0.0
+      },
+      {
+        "radius": "2px",
+        "visible": true,
+        "changes": [],
+        "maximum": 0.0
+      },
+      {
+        "radius": "4px",
+        "visible": true,
+        "changes": [],
+        "maximum": 0.0
+      },
+      {
+        "radius": "4px",
+        "visible": true,
+        "changes": [],
+        "maximum": 0.0
+      },
+      {
+        "radius": "4px",
+        "visible": true,
+        "changes": [],
+        "maximum": 0.0
+      },
+      {
+        "radius": "10000px",
+        "visible": true,
+        "changes": [],
+        "maximum": 0.0
+      },
+      {
+        "radius": "10000px",
+        "visible": true,
+        "changes": [],
+        "maximum": 0.0
+      },
+      {
+        "radius": "10000px",
+        "visible": true,
+        "changes": [],
+        "maximum": 0.0
+      }
+    ],
+    "v8-light-2": [
+      {
+        "radius": "10000px",
+        "visible": true,
+        "changes": [],
+        "maximum": 0.0
+      },
+      {
+        "radius": "4px",
+        "visible": true,
+        "changes": [],
+        "maximum": 0.0
+      },
+      {
+        "radius": "0px",
+        "visible": true,
+        "changes": [],
+        "maximum": 0.0
+      },
+      {
+        "radius": "10000px",
+        "visible": true,
+        "changes": [],
+        "maximum": 0.0
+      },
+      {
+        "radius": "4px",
+        "visible": true,
+        "changes": [],
+        "maximum": 0.0
+      },
+      {
+        "radius": "0px",
+        "visible": true,
+        "changes": [],
+        "maximum": 0.0
+      },
+      {
+        "radius": "10000px",
+        "visible": true,
+        "changes": [],
+        "maximum": 0.0
+      },
+      {
+        "radius": "4px",
+        "visible": true,
+        "changes": [],
+        "maximum": 0.0
+      },
+      {
+        "radius": "4px",
+        "visible": true,
+        "changes": [],
+        "maximum": 0.0
+      },
+      {
+        "radius": "0px",
+        "visible": true,
+        "changes": [],
+        "maximum": 0.0
+      },
+      {
+        "radius": "10000px",
+        "visible": true,
+        "changes": [],
+        "maximum": 0.0
+      },
+      {
+        "radius": "4px",
+        "visible": true,
+        "changes": [],
+        "maximum": 0.0
+      },
+      {
+        "radius": "0px",
+        "visible": true,
+        "changes": [],
+        "maximum": 0.0
+      },
+      {
+        "radius": "10000px",
+        "visible": false,
+        "changes": [],
+        "maximum": 0.0
+      },
+      {
+        "radius": "4px",
+        "visible": true,
+        "changes": [
+          [
+            45,
+            [
+              44,
+              193
+            ],
+            [
+              44,
+              192
+            ]
+          ],
+          [
+            46,
+            [
+              44,
+              193
+            ],
+            [
+              44,
+              192
+            ]
+          ],
+          [
+            47,
+            [
+              45,
+              193
+            ],
+            [
+              45,
+              192
+            ]
+          ]
+        ],
+        "maximum": 0.5
+      },
+      {
+        "radius": "0px",
+        "visible": true,
+        "changes": [],
+        "maximum": 0.0
+      },
+      {
+        "radius": "0px",
+        "visible": true,
+        "changes": [],
+        "maximum": 0.0
+      },
+      {
+        "radius": "10000px",
+        "visible": true,
+        "changes": [],
+        "maximum": 0.0
+      },
+      {
+        "radius": "4px",
+        "visible": true,
+        "changes": [],
+        "maximum": 0.0
+      },
+      {
+        "radius": "0px",
+        "visible": true,
+        "changes": [],
+        "maximum": 0.0
+      },
+      {
+        "radius": "10000px",
+        "visible": true,
+        "changes": [],
+        "maximum": 0.0
+      },
+      {
+        "radius": "4px",
+        "visible": false,
+        "changes": [],
+        "maximum": 0.0
+      },
+      {
+        "radius": "0px",
+        "visible": true,
+        "changes": [],
+        "maximum": 0.0
+      },
+      {
+        "radius": "10000px",
+        "visible": true,
+        "changes": [],
+        "maximum": 0.0
+      },
+      {
+        "radius": "10000px",
+        "visible": true,
+        "changes": [],
+        "maximum": 0.0
+      },
+      {
+        "radius": "4px",
+        "visible": true,
+        "changes": [],
+        "maximum": 0.0
+      },
+      {
+        "radius": "0px",
+        "visible": true,
+        "changes": [],
+        "maximum": 0.0
+      },
+      {
+        "radius": "10000px",
+        "visible": true,
+        "changes": [],
+        "maximum": 0.0
+      },
+      {
+        "radius": "4px",
+        "visible": true,
+        "changes": [],
+        "maximum": 0.0
+      },
+      {
+        "radius": "0px",
+        "visible": true,
+        "changes": [],
+        "maximum": 0.0
+      },
+      {
+        "radius": "10000px",
+        "visible": true,
+        "changes": [],
+        "maximum": 0.0
+      },
+      {
+        "radius": "4px",
+        "visible": true,
+        "changes": [],
+        "maximum": 0.0
+      },
+      {
+        "radius": "2px",
+        "visible": true,
+        "changes": [],
+        "maximum": 0.0
+      },
+      {
+        "radius": "2px",
+        "visible": true,
+        "changes": [],
+        "maximum": 0.0
+      },
+      {
+        "radius": "2px",
+        "visible": true,
+        "changes": [],
+        "maximum": 0.0
+      },
+      {
+        "radius": "4px",
+        "visible": true,
+        "changes": [],
+        "maximum": 0.0
+      },
+      {
+        "radius": "4px",
+        "visible": true,
+        "changes": [],
+        "maximum": 0.0
+      },
+      {
+        "radius": "4px",
+        "visible": true,
+        "changes": [],
+        "maximum": 0.0
+      },
+      {
+        "radius": "10000px",
+        "visible": true,
+        "changes": [],
+        "maximum": 0.0
+      },
+      {
+        "radius": "10000px",
+        "visible": true,
+        "changes": [],
+        "maximum": 0.0
+      },
+      {
+        "radius": "10000px",
+        "visible": true,
+        "changes": [],
+        "maximum": 0.0
+      }
+    ],
+    "v8-dark-1": [
+      {
+        "radius": "10000px",
+        "visible": true,
+        "changes": [],
+        "maximum": 0.0
+      },
+      {
+        "radius": "4px",
+        "visible": true,
+        "changes": [],
+        "maximum": 0.0
+      },
+      {
+        "radius": "0px",
+        "visible": true,
+        "changes": [],
+        "maximum": 0.0
+      },
+      {
+        "radius": "10000px",
+        "visible": true,
+        "changes": [],
+        "maximum": 0.0
+      },
+      {
+        "radius": "4px",
+        "visible": true,
+        "changes": [],
+        "maximum": 0.0
+      },
+      {
+        "radius": "0px",
+        "visible": true,
+        "changes": [],
+        "maximum": 0.0
+      },
+      {
+        "radius": "10000px",
+        "visible": true,
+        "changes": [],
+        "maximum": 0.0
+      },
+      {
+        "radius": "4px",
+        "visible": true,
+        "changes": [],
+        "maximum": 0.0
+      },
+      {
+        "radius": "4px",
+        "visible": true,
+        "changes": [],
+        "maximum": 0.0
+      },
+      {
+        "radius": "0px",
+        "visible": true,
+        "changes": [],
+        "maximum": 0.0
+      },
+      {
+        "radius": "10000px",
+        "visible": true,
+        "changes": [
+          [
+            19,
+            [
+              22,
+              112
+            ],
+            [
+              22,
+              111
+            ]
+          ],
+          [
+            24,
+            [
+              22,
+              112
+            ],
+            [
+              22,
+              111
+            ]
+          ]
+        ],
+        "maximum": 1.0
+      },
+      {
+        "radius": "4px",
+        "visible": true,
+        "changes": [],
+        "maximum": 0.0
+      },
+      {
+        "radius": "0px",
+        "visible": true,
+        "changes": [],
+        "maximum": 0.0
+      },
+      {
+        "radius": "10000px",
+        "visible": true,
+        "changes": [
+          [
+            20,
+            [
+              22,
+              90
+            ],
+            [
+              22,
+              89
+            ]
+          ],
+          [
+            21,
+            [
+              22,
+              90
+            ],
+            [
+              22,
+              89
+            ]
+          ]
+        ],
+        "maximum": 1.0
+      },
+      {
+        "radius": "4px",
+        "visible": true,
+        "changes": [
+          [
+            19,
+            [
+              23,
+              97
+            ],
+            [
+              22,
+              96
+            ]
+          ],
+          [
+            22,
+            [
+              22,
+              97
+            ],
+            [
+              22,
+              96
+            ]
+          ],
+          [
+            23,
+            [
+              22,
+              97
+            ],
+            [
+              22,
+              96
+            ]
+          ]
+        ],
+        "maximum": 1.0
+      },
+      {
+        "radius": "0px",
+        "visible": true,
+        "changes": [],
+        "maximum": 0.0
+      },
+      {
+        "radius": "0px",
+        "visible": true,
+        "changes": [],
+        "maximum": 0.0
+      },
+      {
+        "radius": "10000px",
+        "visible": true,
+        "changes": [],
+        "maximum": 0.0
+      },
+      {
+        "radius": "4px",
+        "visible": true,
+        "changes": [],
+        "maximum": 0.0
+      },
+      {
+        "radius": "0px",
+        "visible": true,
+        "changes": [],
+        "maximum": 0.0
+      },
+      {
+        "radius": "10000px",
+        "visible": true,
+        "changes": [],
+        "maximum": 0.0
+      },
+      {
+        "radius": "4px",
+        "visible": true,
+        "changes": [],
+        "maximum": 0.0
+      },
+      {
+        "radius": "0px",
+        "visible": true,
+        "changes": [],
+        "maximum": 0.0
+      },
+      {
+        "radius": "10000px",
+        "visible": true,
+        "changes": [],
+        "maximum": 0.0
+      },
+      {
+        "radius": "10000px",
+        "visible": true,
+        "changes": [],
+        "maximum": 0.0
+      },
+      {
+        "radius": "4px",
+        "visible": true,
+        "changes": [],
+        "maximum": 0.0
+      },
+      {
+        "radius": "0px",
+        "visible": true,
+        "changes": [],
+        "maximum": 0.0
+      },
+      {
+        "radius": "10000px",
+        "visible": true,
+        "changes": [],
+        "maximum": 0.0
+      },
+      {
+        "radius": "4px",
+        "visible": true,
+        "changes": [],
+        "maximum": 0.0
+      },
+      {
+        "radius": "0px",
+        "visible": true,
+        "changes": [],
+        "maximum": 0.0
+      },
+      {
+        "radius": "10000px",
+        "visible": true,
+        "changes": [],
+        "maximum": 0.0
+      },
+      {
+        "radius": "4px",
+        "visible": true,
+        "changes": [],
+        "maximum": 0.0
+      },
+      {
+        "radius": "2px",
+        "visible": true,
+        "changes": [],
+        "maximum": 0.0
+      },
+      {
+        "radius": "2px",
+        "visible": true,
+        "changes": [],
+        "maximum": 0.0
+      },
+      {
+        "radius": "2px",
+        "visible": true,
+        "changes": [],
+        "maximum": 0.0
+      },
+      {
+        "radius": "4px",
+        "visible": true,
+        "changes": [],
+        "maximum": 0.0
+      },
+      {
+        "radius": "4px",
+        "visible": true,
+        "changes": [],
+        "maximum": 0.0
+      },
+      {
+        "radius": "4px",
+        "visible": true,
+        "changes": [],
+        "maximum": 0.0
+      },
+      {
+        "radius": "10000px",
+        "visible": true,
+        "changes": [],
+        "maximum": 0.0
+      },
+      {
+        "radius": "10000px",
+        "visible": true,
+        "changes": [],
+        "maximum": 0.0
+      },
+      {
+        "radius": "10000px",
+        "visible": true,
+        "changes": [],
+        "maximum": 0.0
+      }
+    ],
+    "v8-dark-2": [
+      {
+        "radius": "10000px",
+        "visible": true,
+        "changes": [],
+        "maximum": 0.0
+      },
+      {
+        "radius": "4px",
+        "visible": true,
+        "changes": [],
+        "maximum": 0.0
+      },
+      {
+        "radius": "0px",
+        "visible": true,
+        "changes": [],
+        "maximum": 0.0
+      },
+      {
+        "radius": "10000px",
+        "visible": true,
+        "changes": [],
+        "maximum": 0.0
+      },
+      {
+        "radius": "4px",
+        "visible": true,
+        "changes": [],
+        "maximum": 0.0
+      },
+      {
+        "radius": "0px",
+        "visible": true,
+        "changes": [],
+        "maximum": 0.0
+      },
+      {
+        "radius": "10000px",
+        "visible": true,
+        "changes": [],
+        "maximum": 0.0
+      },
+      {
+        "radius": "4px",
+        "visible": true,
+        "changes": [],
+        "maximum": 0.0
+      },
+      {
+        "radius": "4px",
+        "visible": true,
+        "changes": [],
+        "maximum": 0.0
+      },
+      {
+        "radius": "0px",
+        "visible": true,
+        "changes": [],
+        "maximum": 0.0
+      },
+      {
+        "radius": "10000px",
+        "visible": true,
+        "changes": [],
+        "maximum": 0.0
+      },
+      {
+        "radius": "4px",
+        "visible": true,
+        "changes": [],
+        "maximum": 0.0
+      },
+      {
+        "radius": "0px",
+        "visible": true,
+        "changes": [],
+        "maximum": 0.0
+      },
+      {
+        "radius": "10000px",
+        "visible": true,
+        "changes": [
+          [
+            40,
+            [
+              45,
+              179
+            ],
+            [
+              45,
+              178
+            ]
+          ],
+          [
+            41,
+            [
+              45,
+              179
+            ],
+            [
+              45,
+              178
+            ]
+          ],
+          [
+            42,
+            [
+              44,
+              179
+            ],
+            [
+              44,
+              178
+            ]
+          ],
+          [
+            43,
+            [
+              44,
+              179
+            ],
+            [
+              44,
+              178
+            ]
+          ],
+          [
+            44,
+            [
+              44,
+              179
+            ],
+            [
+              44,
+              178
+            ]
+          ]
+        ],
+        "maximum": 0.5
+      },
+      {
+        "radius": "4px",
+        "visible": true,
+        "changes": [
+          [
+            45,
+            [
+              44,
+              193
+            ],
+            [
+              44,
+              192
+            ]
+          ],
+          [
+            46,
+            [
+              44,
+              193
+            ],
+            [
+              44,
+              192
+            ]
+          ],
+          [
+            47,
+            [
+              45,
+              193
+            ],
+            [
+              45,
+              192
+            ]
+          ]
+        ],
+        "maximum": 0.5
+      },
+      {
+        "radius": "0px",
+        "visible": true,
+        "changes": [],
+        "maximum": 0.0
+      },
+      {
+        "radius": "0px",
+        "visible": true,
+        "changes": [],
+        "maximum": 0.0
+      },
+      {
+        "radius": "10000px",
+        "visible": true,
+        "changes": [],
+        "maximum": 0.0
+      },
+      {
+        "radius": "4px",
+        "visible": true,
+        "changes": [],
+        "maximum": 0.0
+      },
+      {
+        "radius": "0px",
+        "visible": true,
+        "changes": [],
+        "maximum": 0.0
+      },
+      {
+        "radius": "10000px",
+        "visible": true,
+        "changes": [],
+        "maximum": 0.0
+      },
+      {
+        "radius": "4px",
+        "visible": true,
+        "changes": [],
+        "maximum": 0.0
+      },
+      {
+        "radius": "0px",
+        "visible": true,
+        "changes": [],
+        "maximum": 0.0
+      },
+      {
+        "radius": "10000px",
+        "visible": true,
+        "changes": [],
+        "maximum": 0.0
+      },
+      {
+        "radius": "10000px",
+        "visible": true,
+        "changes": [],
+        "maximum": 0.0
+      },
+      {
+        "radius": "4px",
+        "visible": true,
+        "changes": [],
+        "maximum": 0.0
+      },
+      {
+        "radius": "0px",
+        "visible": true,
+        "changes": [],
+        "maximum": 0.0
+      },
+      {
+        "radius": "10000px",
+        "visible": true,
+        "changes": [],
+        "maximum": 0.0
+      },
+      {
+        "radius": "4px",
+        "visible": true,
+        "changes": [],
+        "maximum": 0.0
+      },
+      {
+        "radius": "0px",
+        "visible": true,
+        "changes": [],
+        "maximum": 0.0
+      },
+      {
+        "radius": "10000px",
+        "visible": true,
+        "changes": [],
+        "maximum": 0.0
+      },
+      {
+        "radius": "4px",
+        "visible": true,
+        "changes": [],
+        "maximum": 0.0
+      },
+      {
+        "radius": "2px",
+        "visible": true,
+        "changes": [],
+        "maximum": 0.0
+      },
+      {
+        "radius": "2px",
+        "visible": true,
+        "changes": [],
+        "maximum": 0.0
+      },
+      {
+        "radius": "2px",
+        "visible": true,
+        "changes": [],
+        "maximum": 0.0
+      },
+      {
+        "radius": "4px",
+        "visible": true,
+        "changes": [],
+        "maximum": 0.0
+      },
+      {
+        "radius": "4px",
+        "visible": true,
+        "changes": [],
+        "maximum": 0.0
+      },
+      {
+        "radius": "4px",
+        "visible": true,
+        "changes": [],
+        "maximum": 0.0
+      },
+      {
+        "radius": "10000px",
+        "visible": true,
+        "changes": [],
+        "maximum": 0.0
+      },
+      {
+        "radius": "10000px",
+        "visible": true,
+        "changes": [],
+        "maximum": 0.0
+      },
+      {
+        "radius": "10000px",
+        "visible": true,
+        "changes": [],
+        "maximum": 0.0
+      }
+    ]
+  },
+  "issues": [],
+  "sources": {
+    "catalog/badge-react.json": "048434939ab1558c4e773bd387646e6f25d11cb2dd6cc15dc91d372b1af5b0e4",
+    "tools/badge_edges.py": "653db44ebcdf5849365c0b40b32116840e8d299101e649a5a9d38bfc0e7bcbcb",
+    "catalog/badge-quickjs.json": "50396a0fa2fbfbb08b5690b2fbff7eb8a3f73ee076a9ab55148dc0089a39a637",
+    "catalog/badge-v8.json": "6a9ee74df5eaa83900d6bc076432432e132ecc20742ee3554c955f4d0ab0cb1e"
+  }
+}

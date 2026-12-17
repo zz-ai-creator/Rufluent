@@ -3,5 +3,5 @@ import Toggle from './Toggle.ruvue'
 const on = ref(true)
 </script>
 <template>
-  <Window width="240px" height="120px"><Toggle v-model="on"/></Window>
+  <window width="240px" height="120px"><Toggle v-model="on"/></window>
 </template>

@@ -19,7 +19,7 @@ ref = json.loads((root/"events-react.json").read_text(encoding="utf8"))
 if ref["version"] != "9.75.0" or ref["cases"].keys()!=cases.keys():
     raise ValueError("Unexpected reference")
 files = [entry,actions,Path("examples/probes/activation.rs"),Path("tools/reference/events.cjs"),Path("tools/reference/events.jsx"),
-         Path("tools/reference/package-lock.json"),Path("tools/preview.py"),Path("crates/rufluent/icons/ChevronDown.ruvue"),*Path("crates/rufluent/components").glob("*.ruvue")]
+         Path("tools/reference/package-lock.json"),Path("tools/preview.py"),Path("crates/rufluent/icons/RChevronDown.ruvue"),*Path("crates/rufluent/components").glob("*.ruvue")]
 report = dict(engine=engine, reference=ref["version"], browser=ref["browser"],
               sources={p.as_posix():digest(p) for p in sorted(files)},cases={})
 failures = []

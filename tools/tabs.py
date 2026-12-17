@@ -11,7 +11,7 @@ root = Path(".local/m10/tabs")
 ref = json.loads((root/"reference.json").read_text())
 entry = Path("examples/tabs/App.ruvue")
 files = [entry,entry.with_name("Tabs.ruvue"),Path("tools/tabs.py"),Path("tools/preview.py"),
-         *[Path("crates/rufluent/components")/n for n in ("Theme.ruvue","navigation/Tab.ruvue","navigation/TabList.ruvue")],
+         *[Path("crates/rufluent/components")/n for n in ("RTheme.ruvue","navigation/RTab.ruvue","navigation/RTabList.ruvue")],
          *[Path("tools/reference")/n for n in ("tabs.cjs","tabs.jsx","stable.cjs","package-lock.json")]]
 report = dict(engine=engine,cliSha256=digest(Path(cli)),browser=ref["browser"],version=ref["version"],
               sources={p.as_posix():digest(p) for p in files},cases={},issues=[])

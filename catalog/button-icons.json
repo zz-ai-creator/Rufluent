@@ -5,7 +5,7 @@
     "tools/reference/icons.jsx": "85b238cfeb319609f685a10aaa90413a620df822328d27d87e58728c140bd8ec",
     "tools/reference/icons.cjs": "a51571ff1ec77e66dd5f75c3022af07c6a8905c3422256f268a0201c2344d5ef",
     "tools/reference/package-lock.json": "a3e002df9d629a3cf0c1761b0410df6fec4904d21507d502060c96c027c85a1c",
-    "crates/rufluent/components/Button.ruvue": "ff75ab57140535c14de947781f0b04c62da8b95303c06ca4a6ce94cb8ce08527",
+    "crates/rufluent/components/Button.ruvue": "78218c51ab9b5ed54524073bbe3bc66dd2c8cfdb61424deac27437ad8f47ba23",
     "crates/rufluent/components/Theme.ruvue": "9722f7d9752969c9ee2a418fa242b703df13e8fd1b1ecc86a7dc30f2956e384b"
   },
   "results": {
@@ -44,7 +44,7 @@
           "position": "before"
         },
         "maxEdgeError": 0.484375,
-        "changedPixels": 183
+        "changedPixels": 16
       },
       "small after": {
         "native": {
@@ -80,7 +80,7 @@
           "position": "after"
         },
         "maxEdgeError": 0.484375,
-        "changedPixels": 183
+        "changedPixels": 60
       },
       "medium before": {
         "native": {
@@ -116,7 +116,7 @@
           "position": "before"
         },
         "maxEdgeError": 0.3125,
-        "changedPixels": 249
+        "changedPixels": 243
       },
       "medium after": {
         "native": {
@@ -152,7 +152,7 @@
           "position": "after"
         },
         "maxEdgeError": 0.3125,
-        "changedPixels": 249
+        "changedPixels": 255
       },
       "large before": {
         "native": {
@@ -188,7 +188,7 @@
           "position": "before"
         },
         "maxEdgeError": 0.4375,
-        "changedPixels": 285
+        "changedPixels": 71
       },
       "large after": {
         "native": {
@@ -224,7 +224,7 @@
           "position": "after"
         },
         "maxEdgeError": 0.4375,
-        "changedPixels": 275
+        "changedPixels": 72
       }
     },
     "light2": {
@@ -262,7 +262,7 @@
           "position": "before"
         },
         "maxEdgeError": 0.484375,
-        "changedPixels": 463
+        "changedPixels": 20
       },
       "small after": {
         "native": {
@@ -298,7 +298,7 @@
           "position": "after"
         },
         "maxEdgeError": 0.484375,
-        "changedPixels": 482
+        "changedPixels": 123
       },
       "medium before": {
         "native": {
@@ -334,7 +334,7 @@
           "position": "before"
         },
         "maxEdgeError": 0.3125,
-        "changedPixels": 508
+        "changedPixels": 601
       },
       "medium after": {
         "native": {
@@ -370,7 +370,7 @@
           "position": "after"
         },
         "maxEdgeError": 0.3125,
-        "changedPixels": 509
+        "changedPixels": 617
       },
       "large before": {
         "native": {
@@ -406,7 +406,7 @@
           "position": "before"
         },
         "maxEdgeError": 0.4375,
-        "changedPixels": 585
+        "changedPixels": 128
       },
       "large after": {
         "native": {
@@ -442,7 +442,7 @@
           "position": "after"
         },
         "maxEdgeError": 0.4375,
-        "changedPixels": 599
+        "changedPixels": 149
       }
     },
     "dark1": {
@@ -480,7 +480,7 @@
           "position": "before"
         },
         "maxEdgeError": 0.484375,
-        "changedPixels": 187
+        "changedPixels": 20
       },
       "small after": {
         "native": {
@@ -516,7 +516,7 @@
           "position": "after"
         },
         "maxEdgeError": 0.484375,
-        "changedPixels": 187
+        "changedPixels": 64
       },
       "medium before": {
         "native": {
@@ -552,7 +552,7 @@
           "position": "before"
         },
         "maxEdgeError": 0.3125,
-        "changedPixels": 251
+        "changedPixels": 250
       },
       "medium after": {
         "native": {
@@ -588,7 +588,7 @@
           "position": "after"
         },
         "maxEdgeError": 0.3125,
-        "changedPixels": 252
+        "changedPixels": 263
       },
       "large before": {
         "native": {
@@ -624,7 +624,7 @@
           "position": "before"
         },
         "maxEdgeError": 0.4375,
-        "changedPixels": 293
+        "changedPixels": 75
       },
       "large after": {
         "native": {
@@ -660,7 +660,7 @@
           "position": "after"
         },
         "maxEdgeError": 0.4375,
-        "changedPixels": 283
+        "changedPixels": 76
       }
     },
     "dark2": {
@@ -698,7 +698,7 @@
           "position": "before"
         },
         "maxEdgeError": 0.484375,
-        "changedPixels": 460
+        "changedPixels": 16
       },
       "small after": {
         "native": {
@@ -734,7 +734,7 @@
           "position": "after"
         },
         "maxEdgeError": 0.484375,
-        "changedPixels": 480
+        "changedPixels": 118
       },
       "medium before": {
         "native": {
@@ -770,7 +770,7 @@
           "position": "before"
         },
         "maxEdgeError": 0.3125,
-        "changedPixels": 508
+        "changedPixels": 593
       },
       "medium after": {
         "native": {
@@ -806,7 +806,7 @@
           "position": "after"
         },
         "maxEdgeError": 0.3125,
-        "changedPixels": 509
+        "changedPixels": 609
       },
       "large before": {
         "native": {
@@ -842,7 +842,7 @@
           "position": "before"
         },
         "maxEdgeError": 0.4375,
-        "changedPixels": 581
+        "changedPixels": 124
       },
       "large after": {
         "native": {
@@ -878,7 +878,7 @@
           "position": "after"
         },
         "maxEdgeError": 0.4375,
-        "changedPixels": 595
+        "changedPixels": 145
       }
     }
   },

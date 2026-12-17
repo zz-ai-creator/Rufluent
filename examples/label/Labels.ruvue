@@ -1,15 +1,15 @@
 <script setup>
-import Label from '../../crates/rufluent/components/forms/Label.ruvue'
+import RLabel from '../../crates/rufluent/components/forms/RLabel.ruvue'
 </script>
 <template>
   <div class="labels">
-    <Label size="small"><Text>Small</Text></Label>
-    <Label><Text>Medium</Text></Label>
-    <Label size="large"><Text>Large</Text></Label>
-    <Label weight="semibold"><Text>Semibold</Text></Label>
-    <Label required><Text>Required</Text></Label>
-    <Label disabled required><Text>Disabled</Text><template #required><Text>+</Text></template></Label>
-    <Label required><Text>Custom</Text><template #required><Text>!</Text></template></Label>
+    <RLabel size="small"><text>Small</text></RLabel>
+    <RLabel><text>Medium</text></RLabel>
+    <RLabel size="large"><text>Large</text></RLabel>
+    <RLabel weight="semibold"><text>Semibold</text></RLabel>
+    <RLabel required><text>Required</text></RLabel>
+    <RLabel disabled required><text>Disabled</text><template #required><text>+</text></template></RLabel>
+    <RLabel required><text>Custom</text><template #required><text>!</text></template></RLabel>
   </div>
 </template>
 <style scoped>

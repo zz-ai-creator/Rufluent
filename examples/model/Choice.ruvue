@@ -7,5 +7,5 @@ function choose() {
 }
 </script>
 <template>
-  <div accessible-label="Choose" @click="choose"><Text>Choose</Text></div>
+  <div accessible-label="Choose" @click="choose"><text>Choose</text></div>
 </template>

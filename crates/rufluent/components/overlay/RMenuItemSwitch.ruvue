@@ -1,0 +1,36 @@
+<script setup lang="ts">
+import RMenuItemSurface from './RMenuItemSurface.ruvue'
+const menu = inject('rufluent.Menu', null)
+const props = withDefaults(defineProps<{ name: string; value: string; label: string; disabled?: boolean }>(), { disabled: false })
+const list = inject('rufluent.MenuList')
+const checked = computed<boolean>(() => list.contains(props.name, props.value))
+const emit = defineEmits<{ activate: [value: string] }>()
+function activate() {
+  if (props.disabled) return
+  list.select(props.name, props.value, false)
+  emit('activate', props.value)
+}
+</script>
+<template>
+  <div class="option" role="menuitemcheckbox" :aria-label="label" :aria-disabled="disabled" :aria-checked="checked" @click="activate">
+    <RMenuItemSurface :disabled="disabled">
+      <template #switchIndicator>
+        <div class="track" :class="{ checked: checked }">
+          <svg class="thumb" viewBox="0 0 20 20"><path fill="currentColor" d="M10 2a8 8 0 1 0 0 16 8 8 0 0 0 0-16"/></svg>
+        </div>
+      </template>
+      <slot><text>{{ label }}</text></slot>
+    </RMenuItemSurface>
+  </div>
+</template>
+<style scoped>
+.option { max-width: 290px; min-height: 32px; flex-shrink: 0; border-radius: 2px; }
+.option:focus-visible { outline: none; box-shadow: 0 0 0 2px var(--focusStroke, light-dark(#000000, #ffffff)); }
+.track { flex: none; margin-right: 4px; width: 40px; height: 20px; border-width: 1px; border-radius: 10000px; border-color: var(--bottomStroke, light-dark(#616161, #adadad)); color: var(--bottomStroke, light-dark(#616161, #adadad)); }
+.track:hover { color: var(--bottomHover, light-dark(#575757, #bdbdbd)); border-color: var(--bottomHover, light-dark(#575757, #bdbdbd)); }
+.track:active { color: light-dark(#4d4d4d,#b3b3b3); border-color: light-dark(#4d4d4d,#b3b3b3); }
+.checked { background: var(--accent, light-dark(#0f6cbd, #479ef5)); border-color: transparent; color: light-dark(#ffffff,#242424); justify-content: flex-end; }
+.checked:hover { background: light-dark(#115ea3,#62abf5); border-color: transparent; color: light-dark(#ffffff,#242424); }
+.checked:active { background: var(--accentPressed, light-dark(#0f548c, #2886de)); border-color: transparent; color: light-dark(#ffffff,#242424); }
+.thumb { width: 18px; height: 18px; }
+</style>

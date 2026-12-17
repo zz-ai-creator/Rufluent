@@ -1,5 +1,5 @@
 <script setup>
-import Field from '../../crates/rufluent/components/forms/Field.ruvue'
+import RField from '../../crates/rufluent/components/forms/RField.ruvue'
 import Entry from './Entry.ruvue'
 const name = ref("")
 const account = ref("")
@@ -10,11 +10,11 @@ const props = withDefaults(defineProps<{ orientation?: string }>(), { orientatio
 </script>
 <template>
   <div class="stack">
-    <Field :orientation="orientation" controlId="name" label="Name" hint="Public name" required><Entry v-model="name" controlId="name" name="Name"/></Field>
-    <Field :orientation="orientation" controlId="account" label="Account" validationMessage="Already taken" hint="Use letters"><Entry v-model="account" controlId="account" name="Account" invalid/></Field>
-    <Field :orientation="orientation" controlId="alias" label="Alias" validationState="warning" validationMessage="Check spelling"><Entry v-model="alias" controlId="alias" name="Alias"/></Field>
-    <Field :orientation="orientation" controlId="domain" label="Domain" validationState="success" validationMessage="Available"><Entry v-model="domain" controlId="domain" name="Domain"/></Field>
-    <Field :orientation="orientation" controlId="note" label="Note" validationState="none" validationMessage="Optional"><Entry v-model="note" controlId="note" name="Note"/></Field>
+    <RField :orientation="orientation" controlId="name" label="Name" hint="Public name" required><Entry v-model="name" controlId="name" name="Name"/></RField>
+    <RField :orientation="orientation" controlId="account" label="Account" validationMessage="Already taken" hint="Use letters"><Entry v-model="account" controlId="account" name="Account" invalid/></RField>
+    <RField :orientation="orientation" controlId="alias" label="Alias" validationState="warning" validationMessage="Check spelling"><Entry v-model="alias" controlId="alias" name="Alias"/></RField>
+    <RField :orientation="orientation" controlId="domain" label="Domain" validationState="success" validationMessage="Available"><Entry v-model="domain" controlId="domain" name="Domain"/></RField>
+    <RField :orientation="orientation" controlId="note" label="Note" validationState="none" validationMessage="Optional"><Entry v-model="note" controlId="note" name="Note"/></RField>
   </div>
 </template>
 <style scoped>

@@ -10,7 +10,8 @@
         "catalog/foundations-v8.json"
       ],
       "reproduction": "examples/foundations/App.ruvue",
-      "blocker": "glyph coverage and accessible naming"
+      "blocker": "glyph coverage and accessible naming",
+      "rufluentExport": "RIcon"
     }
   },
   "requirements": {
@@ -137,7 +138,8 @@
             "catalog/accordion-multiple-v8.json"
           ]
         }
-      }
+      },
+      "rufluentExport": "RAccordion"
     },
     "AccordionHeader": {
       "export": "AccordionHeader",
@@ -212,7 +214,8 @@
             "catalog/accordion-multiple-v8.json"
           ]
         }
-      }
+      },
+      "rufluentExport": "RAccordionHeader"
     },
     "AccordionItem": {
       "export": "AccordionItem",
@@ -274,7 +277,8 @@
             "catalog/accordion-multiple-v8.json"
           ]
         }
-      }
+      },
+      "rufluentExport": "RAccordionItem"
     },
     "AccordionItemProvider": {
       "export": "AccordionItemProvider",
@@ -355,7 +359,8 @@
             "catalog/accordion-multiple-v8.json"
           ]
         }
-      }
+      },
+      "rufluentExport": "RAccordionPanel"
     },
     "AccordionProvider": {
       "export": "AccordionProvider",
@@ -663,22 +668,34 @@
           "states": [],
           "capabilities": [],
           "owner": "Rufluent",
-          "blocker": "name, presence, image, palette and accessibility",
+          "blocker": "presence, image, custom icons, status, edge samples and accessibility",
           "implementation": {
             "props": [
+              "name",
               "initials",
               "shape",
-              "size"
+              "size",
+              "color",
+              "idForColor",
+              "rtl"
             ],
             "slots": []
           },
-          "reproduction": "examples/foundations/App.ruvue",
+          "reproduction": "examples/avatar/App.ruvue",
           "evidence": [
             "catalog/foundations-quickjs.json",
-            "catalog/foundations-v8.json"
+            "catalog/foundations-v8.json",
+            "catalog/avatar-react.json",
+            "catalog/avatar-quickjs.json",
+            "catalog/avatar-v8.json",
+            "catalog/avatar-edges.json",
+            "catalog/avatar-icon-react.json",
+            "catalog/avatar-icon-quickjs.json",
+            "catalog/avatar-icon-v8.json"
           ]
         }
-      }
+      },
+      "rufluentExport": "RAvatar"
     },
     "AvatarGroup": {
       "export": "AvatarGroup",
@@ -1022,20 +1039,32 @@
           "states": [],
           "capabilities": [],
           "owner": "Rufluent",
-          "blocker": "size, color, appearance, shape and icons",
+          "blocker": "forced colors, font-relative icons and tiny glyph samples",
           "implementation": {
-            "props": [],
+            "props": [
+              "size",
+              "color",
+              "appearance",
+              "shape",
+              "iconPosition"
+            ],
             "slots": [
-              "default"
+              "default",
+              "icon"
             ]
           },
-          "reproduction": "examples/foundations/App.ruvue",
+          "reproduction": "examples/badge/App.ruvue",
           "evidence": [
             "catalog/foundations-quickjs.json",
-            "catalog/foundations-v8.json"
+            "catalog/foundations-v8.json",
+            "catalog/badge-edges.json",
+            "catalog/badge-react.json",
+            "catalog/badge-quickjs.json",
+            "catalog/badge-v8.json"
           ]
         }
-      }
+      },
+      "rufluentExport": "RBadge"
     },
     "Body1": {
       "export": "Body1",
@@ -1136,7 +1165,8 @@
             "catalog/typography-v8.json"
           ]
         }
-      }
+      },
+      "rufluentExport": "RBody1"
     },
     "Body1Strong": {
       "export": "Body1Strong",
@@ -1237,7 +1267,8 @@
             "catalog/typography-v8.json"
           ]
         }
-      }
+      },
+      "rufluentExport": "RBody1Strong"
     },
     "Body1Stronger": {
       "export": "Body1Stronger",
@@ -1338,7 +1369,8 @@
             "catalog/typography-v8.json"
           ]
         }
-      }
+      },
+      "rufluentExport": "RBody1Stronger"
     },
     "Body2": {
       "export": "Body2",
@@ -1439,7 +1471,8 @@
             "catalog/typography-v8.json"
           ]
         }
-      }
+      },
+      "rufluentExport": "RBody2"
     },
     "Breadcrumb": {
       "export": "Breadcrumb",
@@ -1502,7 +1535,8 @@
             "catalog/breadcrumb-v8.json"
           ]
         }
-      }
+      },
+      "rufluentExport": "RBreadcrumb"
     },
     "BreadcrumbButton": {
       "export": "BreadcrumbButton",
@@ -1579,7 +1613,8 @@
             "catalog/breadcrumb-v8.json"
           ]
         }
-      }
+      },
+      "rufluentExport": "RBreadcrumbButton"
     },
     "BreadcrumbDivider": {
       "export": "BreadcrumbDivider",
@@ -1628,7 +1663,8 @@
             "catalog/breadcrumb-v8.json"
           ]
         }
-      }
+      },
+      "rufluentExport": "RBreadcrumbDivider"
     },
     "BreadcrumbItem": {
       "export": "BreadcrumbItem",
@@ -1682,7 +1718,8 @@
             "catalog/breadcrumb-v8.json"
           ]
         }
-      }
+      },
+      "rufluentExport": "RBreadcrumbItem"
     },
     "BreadcrumbProvider": {
       "export": "BreadcrumbProvider",
@@ -1908,7 +1945,8 @@
           "reproduction": "examples/appearances/App.ruvue",
           "evidence": "catalog/button-appearances.json"
         }
-      }
+      },
+      "rufluentExport": "RButton"
     },
     "Caption1": {
       "export": "Caption1",
@@ -2009,7 +2047,8 @@
             "catalog/typography-v8.json"
           ]
         }
-      }
+      },
+      "rufluentExport": "RCaption1"
     },
     "Caption1Strong": {
       "export": "Caption1Strong",
@@ -2110,7 +2149,8 @@
             "catalog/typography-v8.json"
           ]
         }
-      }
+      },
+      "rufluentExport": "RCaption1Strong"
     },
     "Caption1Stronger": {
       "export": "Caption1Stronger",
@@ -2211,7 +2251,8 @@
             "catalog/typography-v8.json"
           ]
         }
-      }
+      },
+      "rufluentExport": "RCaption1Stronger"
     },
     "Caption2": {
       "export": "Caption2",
@@ -2312,7 +2353,8 @@
             "catalog/typography-v8.json"
           ]
         }
-      }
+      },
+      "rufluentExport": "RCaption2"
     },
     "Caption2Strong": {
       "export": "Caption2Strong",
@@ -2413,7 +2455,8 @@
             "catalog/typography-v8.json"
           ]
         }
-      }
+      },
+      "rufluentExport": "RCaption2Strong"
     },
     "Card": {
       "export": "Card",
@@ -3329,7 +3372,8 @@
             "catalog/checkbox-mixed-v8.json"
           ]
         }
-      }
+      },
+      "rufluentExport": "RCheckbox"
     },
     "ColorArea": {
       "export": "ColorArea",
@@ -3856,10 +3900,10 @@
           "icon"
         ]
       },
-      "migration": "unverified",
+      "migration": "partial",
       "variants": {
         "default": {
-          "parity": "unassessed",
+          "parity": "open",
           "contract": {
             "candidateProps": [
               "appearance",
@@ -3883,12 +3927,33 @@
           "states": [],
           "capabilities": [],
           "owner": "Rufluent",
-          "blocker": "unassessed",
-          "implementation": null,
-          "reproduction": null,
-          "evidence": []
+          "blocker": "tiny glyph samples, font-relative icons and forced colors",
+          "implementation": {
+            "props": [
+              "count",
+              "overflowCount",
+              "showZero",
+              "dot",
+              "size",
+              "shape",
+              "appearance",
+              "color",
+              "iconPosition"
+            ],
+            "slots": [
+              "default",
+              "icon"
+            ]
+          },
+          "reproduction": "examples/counter-badge/App.ruvue",
+          "evidence": [
+            "catalog/counter-badge-react.json",
+            "catalog/counter-badge-quickjs.json",
+            "catalog/counter-badge-v8.json"
+          ]
         }
-      }
+      },
+      "rufluentExport": "RCounterBadge"
     },
     "DataGrid": {
       "export": "DataGrid",
@@ -4336,10 +4401,10 @@
           "children"
         ]
       },
-      "migration": "unverified",
+      "migration": "partial",
       "variants": {
         "default": {
-          "parity": "unassessed",
+          "parity": "open",
           "contract": {
             "candidateProps": [
               "children",
@@ -4358,12 +4423,26 @@
           "states": [],
           "capabilities": [],
           "owner": "Rufluent",
-          "blocker": "unassessed",
-          "implementation": null,
-          "reproduction": null,
-          "evidence": []
+          "blocker": "intrinsic modal viewport, dialog naming, trigger composition, non-modal and alert behavior",
+          "implementation": {
+            "props": [],
+            "slots": [
+              "default"
+            ],
+            "model": "boolean",
+            "events": [
+              "openChange"
+            ]
+          },
+          "reproduction": "examples/dialog/App.ruvue",
+          "evidence": [
+            "catalog/dialog-react.json",
+            "catalog/dialog-quickjs.json",
+            "catalog/dialog-v8.json"
+          ]
         }
-      }
+      },
+      "rufluentExport": "RDialog"
     },
     "DialogActions": {
       "export": "DialogActions",
@@ -4385,10 +4464,10 @@
           "children"
         ]
       },
-      "migration": "unverified",
+      "migration": "partial",
       "variants": {
         "default": {
-          "parity": "unassessed",
+          "parity": "open",
           "contract": {
             "candidateProps": [
               "as",
@@ -4404,12 +4483,22 @@
           "states": [],
           "capabilities": [],
           "owner": "Rufluent",
-          "blocker": "unassessed",
-          "implementation": null,
-          "reproduction": null,
-          "evidence": []
+          "blocker": "intrinsic modal viewport, dialog naming, trigger composition, non-modal and alert behavior",
+          "implementation": {
+            "props": [],
+            "slots": [
+              "default"
+            ]
+          },
+          "reproduction": "examples/dialog/App.ruvue",
+          "evidence": [
+            "catalog/dialog-react.json",
+            "catalog/dialog-quickjs.json",
+            "catalog/dialog-v8.json"
+          ]
         }
-      }
+      },
+      "rufluentExport": "RDialogActions"
     },
     "DialogBody": {
       "export": "DialogBody",
@@ -4427,10 +4516,10 @@
           "children"
         ]
       },
-      "migration": "unverified",
+      "migration": "partial",
       "variants": {
         "default": {
-          "parity": "unassessed",
+          "parity": "open",
           "contract": {
             "candidateProps": [
               "as",
@@ -4444,12 +4533,22 @@
           "states": [],
           "capabilities": [],
           "owner": "Rufluent",
-          "blocker": "unassessed",
-          "implementation": null,
-          "reproduction": null,
-          "evidence": []
+          "blocker": "intrinsic modal viewport, dialog naming, trigger composition, non-modal and alert behavior",
+          "implementation": {
+            "props": [],
+            "slots": [
+              "default"
+            ]
+          },
+          "reproduction": "examples/dialog/App.ruvue",
+          "evidence": [
+            "catalog/dialog-react.json",
+            "catalog/dialog-quickjs.json",
+            "catalog/dialog-v8.json"
+          ]
         }
-      }
+      },
+      "rufluentExport": "RDialogBody"
     },
     "DialogContent": {
       "export": "DialogContent",
@@ -4467,10 +4566,10 @@
           "children"
         ]
       },
-      "migration": "unverified",
+      "migration": "partial",
       "variants": {
         "default": {
-          "parity": "unassessed",
+          "parity": "open",
           "contract": {
             "candidateProps": [
               "as",
@@ -4484,12 +4583,22 @@
           "states": [],
           "capabilities": [],
           "owner": "Rufluent",
-          "blocker": "unassessed",
-          "implementation": null,
-          "reproduction": null,
-          "evidence": []
+          "blocker": "intrinsic modal viewport, dialog naming, trigger composition, non-modal and alert behavior",
+          "implementation": {
+            "props": [],
+            "slots": [
+              "default"
+            ]
+          },
+          "reproduction": "examples/dialog/App.ruvue",
+          "evidence": [
+            "catalog/dialog-react.json",
+            "catalog/dialog-quickjs.json",
+            "catalog/dialog-v8.json"
+          ]
         }
-      }
+      },
+      "rufluentExport": "RDialogContent"
     },
     "DialogProvider": {
       "export": "DialogProvider",
@@ -4538,10 +4647,10 @@
           "children"
         ]
       },
-      "migration": "unverified",
+      "migration": "partial",
       "variants": {
         "default": {
-          "parity": "unassessed",
+          "parity": "open",
           "contract": {
             "candidateProps": [
               "as",
@@ -4558,12 +4667,22 @@
           "states": [],
           "capabilities": [],
           "owner": "Rufluent",
-          "blocker": "unassessed",
-          "implementation": null,
-          "reproduction": null,
-          "evidence": []
+          "blocker": "intrinsic modal viewport, dialog naming, trigger composition, non-modal and alert behavior",
+          "implementation": {
+            "props": [],
+            "slots": [
+              "default"
+            ]
+          },
+          "reproduction": "examples/dialog/App.ruvue",
+          "evidence": [
+            "catalog/dialog-react.json",
+            "catalog/dialog-quickjs.json",
+            "catalog/dialog-v8.json"
+          ]
         }
-      }
+      },
+      "rufluentExport": "RDialogSurface"
     },
     "DialogTitle": {
       "export": "DialogTitle",
@@ -4588,10 +4707,10 @@
           "children"
         ]
       },
-      "migration": "unverified",
+      "migration": "partial",
       "variants": {
         "default": {
-          "parity": "unassessed",
+          "parity": "open",
           "contract": {
             "candidateProps": [
               "action",
@@ -4606,12 +4725,22 @@
           "states": [],
           "capabilities": [],
           "owner": "Rufluent",
-          "blocker": "unassessed",
-          "implementation": null,
-          "reproduction": null,
-          "evidence": []
+          "blocker": "intrinsic modal viewport, dialog naming, trigger composition, non-modal and alert behavior",
+          "implementation": {
+            "props": [],
+            "slots": [
+              "default"
+            ]
+          },
+          "reproduction": "examples/dialog/App.ruvue",
+          "evidence": [
+            "catalog/dialog-react.json",
+            "catalog/dialog-quickjs.json",
+            "catalog/dialog-v8.json"
+          ]
         }
-      }
+      },
+      "rufluentExport": "RDialogTitle"
     },
     "DialogTrigger": {
       "export": "DialogTrigger",
@@ -4630,10 +4759,10 @@
           "children"
         ]
       },
-      "migration": "unverified",
+      "migration": "partial",
       "variants": {
         "default": {
-          "parity": "unassessed",
+          "parity": "open",
           "contract": {
             "candidateProps": [
               "action",
@@ -4647,12 +4776,25 @@
           "states": [],
           "capabilities": [],
           "owner": "Rufluent",
-          "blocker": "unassessed",
-          "implementation": null,
-          "reproduction": null,
-          "evidence": []
+          "blocker": "intrinsic modal viewport, dialog naming, trigger composition, non-modal and alert behavior",
+          "implementation": {
+            "props": [
+              "label",
+              "appearance",
+              "action",
+              "disabled"
+            ],
+            "slots": []
+          },
+          "reproduction": "examples/dialog/App.ruvue",
+          "evidence": [
+            "catalog/dialog-react.json",
+            "catalog/dialog-quickjs.json",
+            "catalog/dialog-v8.json"
+          ]
         }
-      }
+      },
+      "rufluentExport": "RDialogTrigger"
     },
     "Display": {
       "export": "Display",
@@ -4753,7 +4895,8 @@
             "catalog/typography-v8.json"
           ]
         }
-      }
+      },
+      "rufluentExport": "RDisplay"
     },
     "Divider": {
       "export": "Divider",
@@ -4813,18 +4956,29 @@
           "states": [],
           "capabilities": [],
           "owner": "Rufluent",
-          "blocker": "vertical, content, alignment and separator semantics",
+          "blocker": "orientation semantics, caption style inspection and RTL",
           "implementation": {
-            "props": [],
-            "slots": []
+            "props": [
+              "alignContent",
+              "appearance",
+              "inset",
+              "vertical"
+            ],
+            "slots": [
+              "default"
+            ]
           },
-          "reproduction": "examples/foundations/App.ruvue",
+          "reproduction": "examples/divider/App.ruvue",
           "evidence": [
             "catalog/foundations-quickjs.json",
-            "catalog/foundations-v8.json"
+            "catalog/foundations-v8.json",
+            "catalog/divider-react.json",
+            "catalog/divider-quickjs.json",
+            "catalog/divider-v8.json"
           ]
         }
-      }
+      },
+      "rufluentExport": "RDivider"
     },
     "Drawer": {
       "export": "Drawer",
@@ -4866,10 +5020,10 @@
           "children"
         ]
       },
-      "migration": "unverified",
+      "migration": "partial",
       "variants": {
         "default": {
-          "parity": "unassessed",
+          "parity": "open",
           "contract": {
             "candidateProps": [
               "as",
@@ -4889,12 +5043,26 @@
           "states": [],
           "capabilities": [],
           "owner": "Rufluent",
-          "blocker": "unassessed",
-          "implementation": null,
-          "reproduction": null,
-          "evidence": []
+          "blocker": "automatic viewport, lazy mounting, modal semantics, focus restoration and motion",
+          "implementation": {
+            "props": [
+              "position",
+              "size",
+              "separator",
+              "type"
+            ],
+            "slots": [
+              "default"
+            ]
+          },
+          "reproduction": "examples/drawer/App.ruvue",
+          "evidence": [
+            "catalog/drawer-react.json",
+            "catalog/drawer-quickjs.json"
+          ]
         }
-      }
+      },
+      "rufluentExport": "RDrawer"
     },
     "DrawerBody": {
       "export": "DrawerBody",
@@ -4912,10 +5080,10 @@
           "children"
         ]
       },
-      "migration": "unverified",
+      "migration": "partial",
       "variants": {
         "default": {
-          "parity": "unassessed",
+          "parity": "open",
           "contract": {
             "candidateProps": [
               "as",
@@ -4929,12 +5097,21 @@
           "states": [],
           "capabilities": [],
           "owner": "Rufluent",
-          "blocker": "unassessed",
-          "implementation": null,
-          "reproduction": null,
-          "evidence": []
+          "blocker": "automatic viewport, lazy mounting, modal semantics, focus restoration and motion",
+          "implementation": {
+            "props": [],
+            "slots": [
+              "default"
+            ]
+          },
+          "reproduction": "examples/drawer/App.ruvue",
+          "evidence": [
+            "catalog/drawer-react.json",
+            "catalog/drawer-quickjs.json"
+          ]
         }
-      }
+      },
+      "rufluentExport": "RDrawerBody"
     },
     "DrawerFooter": {
       "export": "DrawerFooter",
@@ -4952,10 +5129,10 @@
           "children"
         ]
       },
-      "migration": "unverified",
+      "migration": "partial",
       "variants": {
         "default": {
-          "parity": "unassessed",
+          "parity": "open",
           "contract": {
             "candidateProps": [
               "as",
@@ -4969,12 +5146,21 @@
           "states": [],
           "capabilities": [],
           "owner": "Rufluent",
-          "blocker": "unassessed",
-          "implementation": null,
-          "reproduction": null,
-          "evidence": []
+          "blocker": "automatic viewport, lazy mounting, modal semantics, focus restoration and motion",
+          "implementation": {
+            "props": [],
+            "slots": [
+              "default"
+            ]
+          },
+          "reproduction": "examples/drawer/App.ruvue",
+          "evidence": [
+            "catalog/drawer-react.json",
+            "catalog/drawer-quickjs.json"
+          ]
         }
-      }
+      },
+      "rufluentExport": "RDrawerFooter"
     },
     "DrawerHeader": {
       "export": "DrawerHeader",
@@ -4992,10 +5178,10 @@
           "children"
         ]
       },
-      "migration": "unverified",
+      "migration": "partial",
       "variants": {
         "default": {
-          "parity": "unassessed",
+          "parity": "open",
           "contract": {
             "candidateProps": [
               "as",
@@ -5009,12 +5195,21 @@
           "states": [],
           "capabilities": [],
           "owner": "Rufluent",
-          "blocker": "unassessed",
-          "implementation": null,
-          "reproduction": null,
-          "evidence": []
+          "blocker": "automatic viewport, lazy mounting, modal semantics, focus restoration and motion",
+          "implementation": {
+            "props": [],
+            "slots": [
+              "default"
+            ]
+          },
+          "reproduction": "examples/drawer/App.ruvue",
+          "evidence": [
+            "catalog/drawer-react.json",
+            "catalog/drawer-quickjs.json"
+          ]
         }
-      }
+      },
+      "rufluentExport": "RDrawerHeader"
     },
     "DrawerHeaderNavigation": {
       "export": "DrawerHeaderNavigation",
@@ -5074,10 +5269,10 @@
           "heading"
         ]
       },
-      "migration": "unverified",
+      "migration": "partial",
       "variants": {
         "default": {
-          "parity": "unassessed",
+          "parity": "open",
           "contract": {
             "candidateProps": [
               "action",
@@ -5093,12 +5288,22 @@
           "states": [],
           "capabilities": [],
           "owner": "Rufluent",
-          "blocker": "unassessed",
-          "implementation": null,
-          "reproduction": null,
-          "evidence": []
+          "blocker": "automatic viewport, lazy mounting, modal semantics, focus restoration and motion",
+          "implementation": {
+            "props": [],
+            "slots": [
+              "default",
+              "action"
+            ]
+          },
+          "reproduction": "examples/drawer/App.ruvue",
+          "evidence": [
+            "catalog/drawer-react.json",
+            "catalog/drawer-quickjs.json"
+          ]
         }
-      }
+      },
+      "rufluentExport": "RDrawerHeaderTitle"
     },
     "DrawerProvider": {
       "export": "DrawerProvider",
@@ -5378,7 +5583,8 @@
             "catalog/field-links-v8.json"
           ]
         }
-      }
+      },
+      "rufluentExport": "RField"
     },
     "FieldContextProvider": {
       "export": "FieldContextProvider",
@@ -5989,10 +6195,10 @@
           "children"
         ]
       },
-      "migration": "unverified",
+      "migration": "partial",
       "variants": {
         "default": {
-          "parity": "unassessed",
+          "parity": "open",
           "contract": {
             "candidateProps": [
               "as",
@@ -6012,12 +6218,25 @@
           "states": [],
           "capabilities": [],
           "owner": "Rufluent",
-          "blocker": "unassessed",
-          "implementation": null,
-          "reproduction": null,
-          "evidence": []
+          "blocker": "automatic viewport, lazy mounting, modal semantics, focus restoration and motion",
+          "implementation": {
+            "props": [
+              "position",
+              "size",
+              "separator"
+            ],
+            "slots": [
+              "default"
+            ]
+          },
+          "reproduction": "examples/drawer/App.ruvue",
+          "evidence": [
+            "catalog/drawer-react.json",
+            "catalog/drawer-quickjs.json"
+          ]
         }
-      }
+      },
+      "rufluentExport": "RInlineDrawer"
     },
     "Input": {
       "export": "Input",
@@ -6189,7 +6408,8 @@
           "reproduction": "examples/sizes/Fields.ruvue",
           "evidence": "catalog/field-sizes.json"
         }
-      }
+      },
+      "rufluentExport": "RInput"
     },
     "InteractionTag": {
       "export": "InteractionTag",
@@ -6408,7 +6628,8 @@
             "catalog/labels-v8.json"
           ]
         }
-      }
+      },
+      "rufluentExport": "RLabel"
     },
     "LargeTitle": {
       "export": "LargeTitle",
@@ -6509,7 +6730,8 @@
             "catalog/typography-v8.json"
           ]
         }
-      }
+      },
+      "rufluentExport": "RLargeTitle"
     },
     "Link": {
       "export": "Link",
@@ -6865,7 +7087,8 @@
             "catalog/menu-nested-v8.json"
           ]
         }
-      }
+      },
+      "rufluentExport": "RMenu"
     },
     "MenuButton": {
       "export": "MenuButton",
@@ -6981,7 +7204,8 @@
             "catalog/groups-v8.json"
           ]
         }
-      }
+      },
+      "rufluentExport": "RMenuDivider"
     },
     "MenuGroup": {
       "export": "MenuGroup",
@@ -7029,7 +7253,8 @@
             "catalog/groups-v8.json"
           ]
         }
-      }
+      },
+      "rufluentExport": "RMenuGroup"
     },
     "MenuGroupContextProvider": {
       "export": "MenuGroupContextProvider",
@@ -7107,7 +7332,8 @@
             "catalog/groups-v8.json"
           ]
         }
-      }
+      },
+      "rufluentExport": "RMenuGroupHeader"
     },
     "MenuItem": {
       "export": "MenuItem",
@@ -7202,7 +7428,8 @@
             "catalog/menu-nested-v8.json"
           ]
         }
-      }
+      },
+      "rufluentExport": "RMenuItem"
     },
     "MenuItemCheckbox": {
       "export": "MenuItemCheckbox",
@@ -7295,7 +7522,8 @@
             "catalog/menu-choices-v8.json"
           ]
         }
-      }
+      },
+      "rufluentExport": "RMenuItemCheckbox"
     },
     "MenuItemLink": {
       "export": "MenuItemLink",
@@ -7444,7 +7672,8 @@
             "catalog/menu-choices-v8.json"
           ]
         }
-      }
+      },
+      "rufluentExport": "RMenuItemRadio"
     },
     "MenuItemSwitch": {
       "export": "MenuItemSwitch",
@@ -7525,7 +7754,8 @@
             "catalog/menu-choices-v8.json"
           ]
         }
-      }
+      },
+      "rufluentExport": "RMenuItemSwitch"
     },
     "MenuList": {
       "export": "MenuList",
@@ -7604,7 +7834,8 @@
             "catalog/menu-nested-v8.json"
           ]
         }
-      }
+      },
+      "rufluentExport": "RMenuList"
     },
     "MenuListProvider": {
       "export": "MenuListProvider",
@@ -7690,7 +7921,8 @@
             "catalog/menu-nested-v8.json"
           ]
         }
-      }
+      },
+      "rufluentExport": "RMenuPopover"
     },
     "MenuProvider": {
       "export": "MenuProvider",
@@ -7820,7 +8052,8 @@
             "catalog/menu-nested-v8.json"
           ]
         }
-      }
+      },
+      "rufluentExport": "RMenuTrigger"
     },
     "MenuTriggerContextProvider": {
       "export": "MenuTriggerContextProvider",
@@ -9100,10 +9333,10 @@
           "children"
         ]
       },
-      "migration": "unverified",
+      "migration": "partial",
       "variants": {
         "default": {
-          "parity": "unassessed",
+          "parity": "open",
           "contract": {
             "candidateProps": [
               "as",
@@ -9129,12 +9362,27 @@
           "states": [],
           "capabilities": [],
           "owner": "Rufluent",
-          "blocker": "unassessed",
-          "implementation": null,
-          "reproduction": null,
-          "evidence": []
+          "blocker": "automatic viewport, lazy mounting, modal semantics, focus restoration and motion",
+          "implementation": {
+            "props": [
+              "position",
+              "size"
+            ],
+            "slots": [
+              "default"
+            ],
+            "events": [
+              "openChange"
+            ]
+          },
+          "reproduction": "examples/drawer/App.ruvue",
+          "evidence": [
+            "catalog/drawer-react.json",
+            "catalog/drawer-quickjs.json"
+          ]
         }
-      }
+      },
+      "rufluentExport": "ROverlayDrawer"
     },
     "Persona": {
       "export": "Persona",
@@ -9283,10 +9531,10 @@
           "children"
         ]
       },
-      "migration": "unverified",
+      "migration": "partial",
       "variants": {
         "default": {
-          "parity": "unassessed",
+          "parity": "open",
           "contract": {
             "candidateProps": [
               "appearance",
@@ -9317,12 +9565,28 @@
           "states": [],
           "capabilities": [],
           "owner": "Rufluent",
-          "blocker": "unassessed",
-          "implementation": null,
-          "reproduction": null,
-          "evidence": []
+          "blocker": "initial focus, above-center placement, arrows, focus trap and automatic sizing",
+          "implementation": {
+            "props": [
+              "size",
+              "appearance"
+            ],
+            "slots": [
+              "default"
+            ],
+            "model": "boolean",
+            "events": [
+              "openChange"
+            ]
+          },
+          "reproduction": "examples/popover/App.ruvue",
+          "evidence": [
+            "catalog/popover-react.json",
+            "catalog/popover-quickjs.json"
+          ]
         }
-      }
+      },
+      "rufluentExport": "RPopover"
     },
     "PopoverProvider": {
       "export": "PopoverProvider",
@@ -9370,10 +9634,10 @@
           "children"
         ]
       },
-      "migration": "unverified",
+      "migration": "partial",
       "variants": {
         "default": {
-          "parity": "unassessed",
+          "parity": "open",
           "contract": {
             "candidateProps": [
               "as",
@@ -9387,12 +9651,21 @@
           "states": [],
           "capabilities": [],
           "owner": "Rufluent",
-          "blocker": "unassessed",
-          "implementation": null,
-          "reproduction": null,
-          "evidence": []
+          "blocker": "initial focus, above-center placement, arrows, focus trap and automatic sizing",
+          "implementation": {
+            "props": [],
+            "slots": [
+              "default"
+            ]
+          },
+          "reproduction": "examples/popover/App.ruvue",
+          "evidence": [
+            "catalog/popover-react.json",
+            "catalog/popover-quickjs.json"
+          ]
         }
-      }
+      },
+      "rufluentExport": "RPopoverSurface"
     },
     "PopoverTrigger": {
       "export": "PopoverTrigger",
@@ -9411,10 +9684,10 @@
           "children"
         ]
       },
-      "migration": "unverified",
+      "migration": "partial",
       "variants": {
         "default": {
-          "parity": "unassessed",
+          "parity": "open",
           "contract": {
             "candidateProps": [
               "children",
@@ -9427,12 +9700,22 @@
           "states": [],
           "capabilities": [],
           "owner": "Rufluent",
-          "blocker": "unassessed",
-          "implementation": null,
-          "reproduction": null,
-          "evidence": []
+          "blocker": "initial focus, above-center placement, arrows, focus trap and automatic sizing",
+          "implementation": {
+            "props": [
+              "label",
+              "disabled"
+            ],
+            "slots": []
+          },
+          "reproduction": "examples/popover/App.ruvue",
+          "evidence": [
+            "catalog/popover-react.json",
+            "catalog/popover-quickjs.json"
+          ]
         }
-      }
+      },
+      "rufluentExport": "RPopoverTrigger"
     },
     "Portal": {
       "export": "Portal",
@@ -9558,10 +9841,10 @@
           "icon"
         ]
       },
-      "migration": "unverified",
+      "migration": "partial",
       "variants": {
         "default": {
-          "parity": "unassessed",
+          "parity": "open",
           "contract": {
             "candidateProps": [
               "as",
@@ -9579,12 +9862,31 @@
           "states": [],
           "capabilities": [],
           "owner": "Rufluent",
-          "blocker": "unassessed",
-          "implementation": null,
-          "reproduction": null,
-          "evidence": []
+          "blocker": "image role, accessible name, forced colors and subpixel-only colors",
+          "implementation": {
+            "props": [
+              "status",
+              "size",
+              "outOfOffice"
+            ],
+            "slots": [
+              "icon"
+            ]
+          },
+          "reproduction": "examples/presence-badge/App.ruvue",
+          "evidence": [
+            "catalog/presence-badge-react.json",
+            "catalog/presence-badge-quickjs.json",
+            "catalog/presence-badge-v8.json",
+            "catalog/presence-slot-react.json",
+            "catalog/presence-slot-quickjs.json",
+            "catalog/presence-slot-v8.json",
+            "catalog/presence-updates-quickjs.json",
+            "catalog/presence-updates-v8.json"
+          ]
         }
-      }
+      },
+      "rufluentExport": "RPresenceBadge"
     },
     "PresenceGroup": {
       "export": "PresenceGroup",
@@ -9694,7 +9996,8 @@
             "catalog/progress-v8.json"
           ]
         }
-      }
+      },
+      "rufluentExport": "RProgressBar"
     },
     "Radio": {
       "export": "Radio",
@@ -9768,7 +10071,8 @@
             "catalog/choices-v8.json"
           ]
         }
-      }
+      },
+      "rufluentExport": "RRadio"
     },
     "RadioGroup": {
       "export": "RadioGroup",
@@ -9846,7 +10150,8 @@
             "catalog/inline-widths.json"
           ]
         }
-      }
+      },
+      "rufluentExport": "RRadioGroup"
     },
     "RadioGroupProvider": {
       "export": "RadioGroupProvider",
@@ -10395,7 +10700,8 @@
           "reproduction": "examples/sizes/Fields.ruvue",
           "evidence": "catalog/field-sizes.json"
         }
-      }
+      },
+      "rufluentExport": "RSelect"
     },
     "Skeleton": {
       "export": "Skeleton",
@@ -10989,7 +11295,8 @@
             "catalog/typography-v8.json"
           ]
         }
-      }
+      },
+      "rufluentExport": "RSubtitle1"
     },
     "Subtitle2": {
       "export": "Subtitle2",
@@ -11090,7 +11397,8 @@
             "catalog/typography-v8.json"
           ]
         }
-      }
+      },
+      "rufluentExport": "RSubtitle2"
     },
     "Subtitle2Stronger": {
       "export": "Subtitle2Stronger",
@@ -11191,7 +11499,8 @@
             "catalog/typography-v8.json"
           ]
         }
-      }
+      },
+      "rufluentExport": "RSubtitle2Stronger"
     },
     "SwatchPicker": {
       "export": "SwatchPicker",
@@ -11417,7 +11726,8 @@
             "catalog/switch-v8.json"
           ]
         }
-      }
+      },
+      "rufluentExport": "RSwitch"
     },
     "Tab": {
       "export": "Tab",
@@ -11483,7 +11793,8 @@
             "catalog/tabs-v8.json"
           ]
         }
-      }
+      },
+      "rufluentExport": "RTab"
     },
     "TabList": {
       "export": "TabList",
@@ -11575,7 +11886,8 @@
             "catalog/tabs-v8.json"
           ]
         }
-      }
+      },
+      "rufluentExport": "RTabList"
     },
     "TabListProvider": {
       "export": "TabListProvider",
@@ -13494,7 +13806,8 @@
             "catalog/foundations-v8.json"
           ]
         }
-      }
+      },
+      "rufluentExport": "RText"
     },
     "Textarea": {
       "export": "Textarea",
@@ -13665,7 +13978,8 @@
             "catalog/typography-v8.json"
           ]
         }
-      }
+      },
+      "rufluentExport": "RTitle1"
     },
     "Title2": {
       "export": "Title2",
@@ -13766,7 +14080,8 @@
             "catalog/typography-v8.json"
           ]
         }
-      }
+      },
+      "rufluentExport": "RTitle2"
     },
     "Title3": {
       "export": "Title3",
@@ -13867,7 +14182,8 @@
             "catalog/typography-v8.json"
           ]
         }
-      }
+      },
+      "rufluentExport": "RTitle3"
     },
     "Toast": {
       "export": "Toast",
@@ -15137,10 +15453,88 @@
     "LICENSE",
     "crates/rufluent/icons/LICENSE.txt",
     "licenses/microsoft-fluentui.txt",
+    "licenses/react-avatar.txt",
+    "licenses/react-badge.txt",
     "licenses/react-components.txt",
     "licenses/react-theme.txt",
     "licenses/rufluent-0.1.0-alpha.1.txt",
     "licenses/rufluent-mit.txt",
     "licenses/tokens.txt"
-  ]
+  ],
+  "rufluentExports": {
+    "Accordion": "RAccordion",
+    "AccordionHeader": "RAccordionHeader",
+    "AccordionItem": "RAccordionItem",
+    "AccordionPanel": "RAccordionPanel",
+    "Avatar": "RAvatar",
+    "Badge": "RBadge",
+    "Body1": "RBody1",
+    "Body1Strong": "RBody1Strong",
+    "Body1Stronger": "RBody1Stronger",
+    "Body2": "RBody2",
+    "Breadcrumb": "RBreadcrumb",
+    "BreadcrumbButton": "RBreadcrumbButton",
+    "BreadcrumbDivider": "RBreadcrumbDivider",
+    "BreadcrumbItem": "RBreadcrumbItem",
+    "Button": "RButton",
+    "Caption1": "RCaption1",
+    "Caption1Strong": "RCaption1Strong",
+    "Caption1Stronger": "RCaption1Stronger",
+    "Caption2": "RCaption2",
+    "Caption2Strong": "RCaption2Strong",
+    "Checkbox": "RCheckbox",
+    "CounterBadge": "RCounterBadge",
+    "Dialog": "RDialog",
+    "DialogActions": "RDialogActions",
+    "DialogBody": "RDialogBody",
+    "DialogContent": "RDialogContent",
+    "DialogSurface": "RDialogSurface",
+    "DialogTitle": "RDialogTitle",
+    "DialogTrigger": "RDialogTrigger",
+    "Display": "RDisplay",
+    "Divider": "RDivider",
+    "Drawer": "RDrawer",
+    "DrawerBody": "RDrawerBody",
+    "DrawerFooter": "RDrawerFooter",
+    "DrawerHeader": "RDrawerHeader",
+    "DrawerHeaderTitle": "RDrawerHeaderTitle",
+    "Field": "RField",
+    "Icon": "RIcon",
+    "InlineDrawer": "RInlineDrawer",
+    "Input": "RInput",
+    "Label": "RLabel",
+    "LargeTitle": "RLargeTitle",
+    "Menu": "RMenu",
+    "MenuDivider": "RMenuDivider",
+    "MenuGroup": "RMenuGroup",
+    "MenuGroupHeader": "RMenuGroupHeader",
+    "MenuItem": "RMenuItem",
+    "MenuItemCheckbox": "RMenuItemCheckbox",
+    "MenuItemRadio": "RMenuItemRadio",
+    "MenuItemSwitch": "RMenuItemSwitch",
+    "MenuList": "RMenuList",
+    "MenuPopover": "RMenuPopover",
+    "MenuSubTrigger": "RMenuSubTrigger",
+    "MenuTrigger": "RMenuTrigger",
+    "OverlayDrawer": "ROverlayDrawer",
+    "Popover": "RPopover",
+    "PopoverSurface": "RPopoverSurface",
+    "PopoverTrigger": "RPopoverTrigger",
+    "PresenceBadge": "RPresenceBadge",
+    "ProgressBar": "RProgressBar",
+    "Radio": "RRadio",
+    "RadioGroup": "RRadioGroup",
+    "Select": "RSelect",
+    "Subtitle1": "RSubtitle1",
+    "Subtitle2": "RSubtitle2",
+    "Subtitle2Stronger": "RSubtitle2Stronger",
+    "Switch": "RSwitch",
+    "Tab": "RTab",
+    "TabList": "RTabList",
+    "Text": "RText",
+    "Theme": "RTheme",
+    "Title1": "RTitle1",
+    "Title2": "RTitle2",
+    "Title3": "RTitle3"
+  }
 }

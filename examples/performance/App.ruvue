@@ -1,7 +1,7 @@
 <script setup lang="ts">
-import Theme from '../../crates/rufluent/components/Theme.ruvue'
-import Input from '../../crates/rufluent/components/Input.ruvue'
-import Button from '../../crates/rufluent/components/Button.ruvue'
+import RTheme from '../../crates/rufluent/components/RTheme.ruvue'
+import RInput from '../../crates/rufluent/components/RInput.ruvue'
+import RButton from '../../crates/rufluent/components/RButton.ruvue'
 const query = ref('')
 const rows = ref([
   { id: "1", title: "Row 001" },
@@ -116,16 +116,16 @@ function update(label: string) {
 }
 </script>
 <template>
-  <Window width="800px" height="600px" title="Performance">
-    <Theme>
+  <window width="800px" height="600px" title="Performance">
+    <RTheme>
       <div class="viewport">
-        <div class="editor"><Input ariaLabel="Search" v-model="query"/></div>
+        <div class="editor"><RInput ariaLabel="Search" v-model="query"/></div>
         <div class="list">
-          <div class="row" v-for="row in rows" :key="row.id"><Button :label="row.title" @pressed="update"/></div>
+          <div class="row" v-for="row in rows" :key="row.id"><RButton :label="row.title" @pressed="update"/></div>
         </div>
       </div>
-    </Theme>
-  </Window>
+    </RTheme>
+  </window>
 </template>
 <style scoped>
 .viewport { height: 600px; flex: none; flex-direction: column; }

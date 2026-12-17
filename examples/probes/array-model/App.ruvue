@@ -3,7 +3,7 @@ import Group from './Group.ruvue'
 const selected = ref(["one"])
 </script>
 <template>
-  <Window width="200px" height="120px">
+  <window width="200px" height="120px">
     <Group v-model="selected"/>
-  </Window>
+  </window>
 </template>

@@ -3,9 +3,9 @@ const picked = ref(false)
 function select() { picked.value = true }
 </script>
 <template>
-  <Window width="240px" height="120px">
+  <window width="240px" height="120px">
     <div role="radiogroup" aria-label="Delivery">
-      <div role="radio" aria-label="Daily" :aria-checked="picked" @click="select"><Text>Daily</Text></div>
+      <div role="radio" aria-label="Daily" :aria-checked="picked" @click="select"><text>Daily</text></div>
     </div>
-  </Window>
+  </window>
 </template>

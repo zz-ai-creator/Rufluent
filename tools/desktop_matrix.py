@@ -14,18 +14,30 @@ def verify(directory, library, engine, renderer, revision=None):
     suffix = f"fluent-{engine}-{renderer}.json"
     build = json.loads((directory / ("build-"+suffix)).read_bytes())
     audit = json.loads((directory / ("audit-"+suffix)).read_bytes())
-    if (not build["ok"] or build["engine"] != engine or build["requestedRenderer"] != renderer
-            or audit["engine"] != engine or audit["renderer"] != renderer):
+    if audit["engine"] != engine or audit["renderer"] != renderer or build["engine"] != engine:
         raise ValueError("Unexpected engine or renderer: "+suffix)
-    if not Path(build["entry"]).as_posix().endswith("examples/performance/App.ruvue"):
-        raise ValueError("Unexpected desktop entry")
+    if "binary" in build and "executable" not in build:
+        if (build["workload"]!="fluent" or build["renderer"]!=renderer
+                or build["entry"]!=digest(library/"examples/performance/App.ruvue")
+                or build["binary"]!=audit["files"]["App.exe"]["sha256"]
+                or build["files"]!={k:v["sha256"] for k,v in audit["files"].items() if k!="App.exe"}):
+            raise ValueError("Inconsistent build hashes: "+suffix)
+        matches = [p.resolve() for p in (directory/"hosts").glob("*/App.exe") if digest(p)==build["binary"]]
+        if len(matches)!=1:
+            raise ValueError("Expected one matching application: "+suffix)
+        app = matches[0]
+    else:
+        if not build["ok"] or build["requestedRenderer"]!=renderer:
+            raise ValueError("Unsuccessful build: "+suffix)
+        if not Path(build["entry"]).as_posix().endswith("examples/performance/App.ruvue"):
+            raise ValueError("Unexpected desktop entry")
+        app = Path(build["executable"]).resolve(strict=True)
     for relative, expected in workload_sources().items():
         if revision:
             blob = subprocess.check_output(["git","show",revision+":"+relative])
             expected = hashlib.sha256(blob).hexdigest()
         if digest(library / relative) != expected:
             raise ValueError("Different workload source: "+relative)
-    app = Path(build["executable"]).resolve(strict=True)
     if app.name!="App.exe" or not app.is_relative_to(directory.resolve()):
         raise ValueError("Unexpected desktop binary location")
     for name, file in audit["files"].items():

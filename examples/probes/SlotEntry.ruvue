@@ -1,7 +1,7 @@
 <template>
   <div class="row" :class="{ leading: !!$slots.before }">
     <slot name="before"/>
-    <Text>42</Text>
+    <text>42</text>
   </div>
 </template>
 <style scoped>

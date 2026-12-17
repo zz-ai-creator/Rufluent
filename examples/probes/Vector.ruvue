@@ -1,11 +1,11 @@
 <script setup>
-import Theme from '../../crates/rufluent/components/Theme.ruvue'
-import ChevronDown from '../../crates/rufluent/icons/ChevronDown.ruvue'
+import RTheme from '../../crates/rufluent/components/RTheme.ruvue'
+import RChevronDown from '../../crates/rufluent/icons/RChevronDown.ruvue'
 </script>
 <template>
-  <Window width="80px" height="80px">
-    <Theme>
-      <ChevronDown :small="false" :large="false" :disabled="false"/>
-    </Theme>
-  </Window>
+  <window width="80px" height="80px">
+    <RTheme>
+      <RChevronDown :small="false" :large="false" :disabled="false"/>
+    </RTheme>
+  </window>
 </template>

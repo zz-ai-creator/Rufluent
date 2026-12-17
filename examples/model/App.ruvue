@@ -10,11 +10,11 @@ function record(next: string) {
 const status = computed<string>(() => "Mode " + mode.value)
 </script>
 <template>
-  <Window width="320px" height="160px" class="page">
+  <window width="320px" height="160px" class="page">
     <Choice v-model="mode" @update:modelValue="record"/>
-    <Text :text="status"/>
-    <Text :text="log"/>
-  </Window>
+    <text :text="status"/>
+    <text :text="log"/>
+  </window>
 </template>
 <style scoped>
 .page { flex-direction: column; gap: 16px; }

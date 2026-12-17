@@ -1,0 +1,3418 @@
+{
+  "version": "9.75.0",
+  "browser": "159.0.8154.59",
+  "cases": {
+    "light-1": [
+      {
+        "action": "Tab",
+        "boxes": {},
+        "focus": "Start",
+        "changes": []
+      },
+      {
+        "action": "Enter",
+        "boxes": {
+          "panel": {
+            "x": 0,
+            "y": 0,
+            "width": 320,
+            "height": 720
+          },
+          "fui-DrawerHeader": {
+            "x": 0,
+            "y": 0,
+            "width": 319,
+            "height": 64
+          },
+          "heading": {
+            "x": 24,
+            "y": 26,
+            "width": 73.546875,
+            "height": 28
+          },
+          "Close": {
+            "x": 207,
+            "y": 24,
+            "width": 96,
+            "height": 32
+          },
+          "fui-DrawerBody": {
+            "x": 0,
+            "y": 64,
+            "width": 319,
+            "height": 584
+          },
+          "fui-DrawerFooter": {
+            "x": 0,
+            "y": 648,
+            "width": 319,
+            "height": 72
+          },
+          "Apply": {
+            "x": 24,
+            "y": 664,
+            "width": 96,
+            "height": 32
+          },
+          "Cancel": {
+            "x": 128,
+            "y": 664,
+            "width": 96,
+            "height": 32
+          }
+        },
+        "focus": "Close",
+        "changes": [
+          true
+        ],
+        "role": "dialog",
+        "modal": "true",
+        "frames": [
+          "e696695306d07a749a567210b8f76f854b537d11fcb1301900309f35f61568b5",
+          "e696695306d07a749a567210b8f76f854b537d11fcb1301900309f35f61568b5",
+          "e696695306d07a749a567210b8f76f854b537d11fcb1301900309f35f61568b5",
+          "e696695306d07a749a567210b8f76f854b537d11fcb1301900309f35f61568b5",
+          "e696695306d07a749a567210b8f76f854b537d11fcb1301900309f35f61568b5"
+        ]
+      },
+      {
+        "action": "Tab",
+        "boxes": {
+          "panel": {
+            "x": 0,
+            "y": 0,
+            "width": 320,
+            "height": 720
+          },
+          "fui-DrawerHeader": {
+            "x": 0,
+            "y": 0,
+            "width": 319,
+            "height": 64
+          },
+          "heading": {
+            "x": 24,
+            "y": 26,
+            "width": 73.546875,
+            "height": 28
+          },
+          "Close": {
+            "x": 207,
+            "y": 24,
+            "width": 96,
+            "height": 32
+          },
+          "fui-DrawerBody": {
+            "x": 0,
+            "y": 64,
+            "width": 319,
+            "height": 584
+          },
+          "fui-DrawerFooter": {
+            "x": 0,
+            "y": 648,
+            "width": 319,
+            "height": 72
+          },
+          "Apply": {
+            "x": 24,
+            "y": 664,
+            "width": 96,
+            "height": 32
+          },
+          "Cancel": {
+            "x": 128,
+            "y": 664,
+            "width": 96,
+            "height": 32
+          }
+        },
+        "focus": "Apply",
+        "changes": [
+          true
+        ],
+        "role": "dialog",
+        "modal": "true"
+      },
+      {
+        "action": "Tab",
+        "boxes": {
+          "panel": {
+            "x": 0,
+            "y": 0,
+            "width": 320,
+            "height": 720
+          },
+          "fui-DrawerHeader": {
+            "x": 0,
+            "y": 0,
+            "width": 319,
+            "height": 64
+          },
+          "heading": {
+            "x": 24,
+            "y": 26,
+            "width": 73.546875,
+            "height": 28
+          },
+          "Close": {
+            "x": 207,
+            "y": 24,
+            "width": 96,
+            "height": 32
+          },
+          "fui-DrawerBody": {
+            "x": 0,
+            "y": 64,
+            "width": 319,
+            "height": 584
+          },
+          "fui-DrawerFooter": {
+            "x": 0,
+            "y": 648,
+            "width": 319,
+            "height": 72
+          },
+          "Apply": {
+            "x": 24,
+            "y": 664,
+            "width": 96,
+            "height": 32
+          },
+          "Cancel": {
+            "x": 128,
+            "y": 664,
+            "width": 96,
+            "height": 32
+          }
+        },
+        "focus": "Cancel",
+        "changes": [
+          true
+        ],
+        "role": "dialog",
+        "modal": "true"
+      },
+      {
+        "action": "Tab",
+        "boxes": {
+          "panel": {
+            "x": 0,
+            "y": 0,
+            "width": 320,
+            "height": 720
+          },
+          "fui-DrawerHeader": {
+            "x": 0,
+            "y": 0,
+            "width": 319,
+            "height": 64
+          },
+          "heading": {
+            "x": 24,
+            "y": 26,
+            "width": 73.546875,
+            "height": 28
+          },
+          "Close": {
+            "x": 207,
+            "y": 24,
+            "width": 96,
+            "height": 32
+          },
+          "fui-DrawerBody": {
+            "x": 0,
+            "y": 64,
+            "width": 319,
+            "height": 584
+          },
+          "fui-DrawerFooter": {
+            "x": 0,
+            "y": 648,
+            "width": 319,
+            "height": 72
+          },
+          "Apply": {
+            "x": 24,
+            "y": 664,
+            "width": 96,
+            "height": 32
+          },
+          "Cancel": {
+            "x": 128,
+            "y": 664,
+            "width": 96,
+            "height": 32
+          }
+        },
+        "focus": "Close",
+        "changes": [
+          true
+        ],
+        "role": "dialog",
+        "modal": "true"
+      },
+      {
+        "action": "Shift+Tab",
+        "boxes": {
+          "panel": {
+            "x": 0,
+            "y": 0,
+            "width": 320,
+            "height": 720
+          },
+          "fui-DrawerHeader": {
+            "x": 0,
+            "y": 0,
+            "width": 319,
+            "height": 64
+          },
+          "heading": {
+            "x": 24,
+            "y": 26,
+            "width": 73.546875,
+            "height": 28
+          },
+          "Close": {
+            "x": 207,
+            "y": 24,
+            "width": 96,
+            "height": 32
+          },
+          "fui-DrawerBody": {
+            "x": 0,
+            "y": 64,
+            "width": 319,
+            "height": 584
+          },
+          "fui-DrawerFooter": {
+            "x": 0,
+            "y": 648,
+            "width": 319,
+            "height": 72
+          },
+          "Apply": {
+            "x": 24,
+            "y": 664,
+            "width": 96,
+            "height": 32
+          },
+          "Cancel": {
+            "x": 128,
+            "y": 664,
+            "width": 96,
+            "height": 32
+          }
+        },
+        "focus": "Cancel",
+        "changes": [
+          true
+        ],
+        "role": "dialog",
+        "modal": "true"
+      },
+      {
+        "action": "Escape",
+        "boxes": {},
+        "focus": null,
+        "changes": [
+          true,
+          false
+        ]
+      },
+      {
+        "action": "End",
+        "boxes": {
+          "panel": {
+            "x": 704,
+            "y": 0,
+            "width": 320,
+            "height": 720
+          },
+          "fui-DrawerHeader": {
+            "x": 705,
+            "y": 0,
+            "width": 319,
+            "height": 64
+          },
+          "heading": {
+            "x": 729,
+            "y": 26,
+            "width": 73.546875,
+            "height": 28
+          },
+          "Close": {
+            "x": 912,
+            "y": 24,
+            "width": 96,
+            "height": 32
+          },
+          "fui-DrawerBody": {
+            "x": 705,
+            "y": 64,
+            "width": 319,
+            "height": 584
+          },
+          "fui-DrawerFooter": {
+            "x": 705,
+            "y": 648,
+            "width": 319,
+            "height": 72
+          },
+          "Apply": {
+            "x": 729,
+            "y": 664,
+            "width": 96,
+            "height": 32
+          },
+          "Cancel": {
+            "x": 833,
+            "y": 664,
+            "width": 96,
+            "height": 32
+          }
+        },
+        "focus": "Close",
+        "changes": [
+          true,
+          false,
+          true
+        ],
+        "role": "dialog",
+        "modal": "true",
+        "frames": [
+          "caa2802230715a866ad00b8a60027ef52930998f72bd647835aaae4ca077fc5d",
+          "caa2802230715a866ad00b8a60027ef52930998f72bd647835aaae4ca077fc5d",
+          "caa2802230715a866ad00b8a60027ef52930998f72bd647835aaae4ca077fc5d",
+          "caa2802230715a866ad00b8a60027ef52930998f72bd647835aaae4ca077fc5d",
+          "caa2802230715a866ad00b8a60027ef52930998f72bd647835aaae4ca077fc5d"
+        ]
+      },
+      {
+        "action": "Cancel",
+        "boxes": {},
+        "focus": null,
+        "changes": [
+          true,
+          false,
+          true,
+          false
+        ]
+      },
+      {
+        "action": "Bottom",
+        "boxes": {
+          "panel": {
+            "x": 0,
+            "y": 400,
+            "width": 1024,
+            "height": 320
+          },
+          "fui-DrawerHeader": {
+            "x": 0,
+            "y": 400,
+            "width": 1024,
+            "height": 64
+          },
+          "heading": {
+            "x": 24,
+            "y": 426,
+            "width": 73.546875,
+            "height": 28
+          },
+          "Close": {
+            "x": 912,
+            "y": 424,
+            "width": 96,
+            "height": 32
+          },
+          "fui-DrawerBody": {
+            "x": 0,
+            "y": 464,
+            "width": 1024,
+            "height": 184
+          },
+          "fui-DrawerFooter": {
+            "x": 0,
+            "y": 648,
+            "width": 1024,
+            "height": 72
+          },
+          "Apply": {
+            "x": 24,
+            "y": 664,
+            "width": 96,
+            "height": 32
+          },
+          "Cancel": {
+            "x": 128,
+            "y": 664,
+            "width": 96,
+            "height": 32
+          }
+        },
+        "focus": "Close",
+        "changes": [
+          true,
+          false,
+          true,
+          false,
+          true
+        ],
+        "role": "dialog",
+        "modal": "true",
+        "frames": [
+          "83424ceca4410b088f8307b4b3c2935514e7df32829f5a7b3bdf220c649f18c4",
+          "83424ceca4410b088f8307b4b3c2935514e7df32829f5a7b3bdf220c649f18c4",
+          "83424ceca4410b088f8307b4b3c2935514e7df32829f5a7b3bdf220c649f18c4",
+          "83424ceca4410b088f8307b4b3c2935514e7df32829f5a7b3bdf220c649f18c4",
+          "83424ceca4410b088f8307b4b3c2935514e7df32829f5a7b3bdf220c649f18c4"
+        ]
+      },
+      {
+        "action": "Apply",
+        "boxes": {},
+        "focus": null,
+        "changes": [
+          true,
+          false,
+          true,
+          false,
+          true,
+          false
+        ]
+      },
+      {
+        "action": "Medium",
+        "boxes": {
+          "panel": {
+            "x": 0,
+            "y": 0,
+            "width": 592,
+            "height": 720
+          },
+          "fui-DrawerHeader": {
+            "x": 0,
+            "y": 0,
+            "width": 591,
+            "height": 64
+          },
+          "heading": {
+            "x": 24,
+            "y": 26,
+            "width": 73.546875,
+            "height": 28
+          },
+          "Close": {
+            "x": 479,
+            "y": 24,
+            "width": 96,
+            "height": 32
+          },
+          "fui-DrawerBody": {
+            "x": 0,
+            "y": 64,
+            "width": 591,
+            "height": 584
+          },
+          "fui-DrawerFooter": {
+            "x": 0,
+            "y": 648,
+            "width": 591,
+            "height": 72
+          },
+          "Apply": {
+            "x": 24,
+            "y": 664,
+            "width": 96,
+            "height": 32
+          },
+          "Cancel": {
+            "x": 128,
+            "y": 664,
+            "width": 96,
+            "height": 32
+          }
+        },
+        "focus": "Close",
+        "changes": [
+          true,
+          false,
+          true,
+          false,
+          true,
+          false,
+          true
+        ],
+        "role": "dialog",
+        "modal": "true",
+        "frames": [
+          "cce7e4be5d76894bef066c846d5b6d267e2970c163f906f812c6d5274977327e",
+          "cce7e4be5d76894bef066c846d5b6d267e2970c163f906f812c6d5274977327e",
+          "cce7e4be5d76894bef066c846d5b6d267e2970c163f906f812c6d5274977327e",
+          "cce7e4be5d76894bef066c846d5b6d267e2970c163f906f812c6d5274977327e",
+          "cce7e4be5d76894bef066c846d5b6d267e2970c163f906f812c6d5274977327e"
+        ]
+      },
+      {
+        "action": "Close",
+        "boxes": {},
+        "focus": null,
+        "changes": [
+          true,
+          false,
+          true,
+          false,
+          true,
+          false,
+          true,
+          false
+        ]
+      },
+      {
+        "action": "Large",
+        "boxes": {
+          "panel": {
+            "x": 0,
+            "y": 0,
+            "width": 940,
+            "height": 720
+          },
+          "fui-DrawerHeader": {
+            "x": 0,
+            "y": 0,
+            "width": 939,
+            "height": 64
+          },
+          "heading": {
+            "x": 24,
+            "y": 26,
+            "width": 73.546875,
+            "height": 28
+          },
+          "Close": {
+            "x": 827,
+            "y": 24,
+            "width": 96,
+            "height": 32
+          },
+          "fui-DrawerBody": {
+            "x": 0,
+            "y": 64,
+            "width": 939,
+            "height": 584
+          },
+          "fui-DrawerFooter": {
+            "x": 0,
+            "y": 648,
+            "width": 939,
+            "height": 72
+          },
+          "Apply": {
+            "x": 24,
+            "y": 664,
+            "width": 96,
+            "height": 32
+          },
+          "Cancel": {
+            "x": 128,
+            "y": 664,
+            "width": 96,
+            "height": 32
+          }
+        },
+        "focus": "Close",
+        "changes": [
+          true,
+          false,
+          true,
+          false,
+          true,
+          false,
+          true,
+          false,
+          true
+        ],
+        "role": "dialog",
+        "modal": "true",
+        "frames": [
+          "c4edab1261f8a1915d8ac4f34a09f8e696c0d7dec2365a7f0c49cb4d65e9b5a3",
+          "c4edab1261f8a1915d8ac4f34a09f8e696c0d7dec2365a7f0c49cb4d65e9b5a3",
+          "c4edab1261f8a1915d8ac4f34a09f8e696c0d7dec2365a7f0c49cb4d65e9b5a3",
+          "c4edab1261f8a1915d8ac4f34a09f8e696c0d7dec2365a7f0c49cb4d65e9b5a3",
+          "c4edab1261f8a1915d8ac4f34a09f8e696c0d7dec2365a7f0c49cb4d65e9b5a3"
+        ]
+      },
+      {
+        "action": "Close",
+        "boxes": {},
+        "focus": null,
+        "changes": [
+          true,
+          false,
+          true,
+          false,
+          true,
+          false,
+          true,
+          false,
+          true,
+          false
+        ]
+      },
+      {
+        "action": "Full",
+        "boxes": {
+          "panel": {
+            "x": 0,
+            "y": 0,
+            "width": 1024,
+            "height": 720
+          },
+          "fui-DrawerHeader": {
+            "x": 0,
+            "y": 0,
+            "width": 1023,
+            "height": 64
+          },
+          "heading": {
+            "x": 24,
+            "y": 26,
+            "width": 73.546875,
+            "height": 28
+          },
+          "Close": {
+            "x": 911,
+            "y": 24,
+            "width": 96,
+            "height": 32
+          },
+          "fui-DrawerBody": {
+            "x": 0,
+            "y": 64,
+            "width": 1023,
+            "height": 584
+          },
+          "fui-DrawerFooter": {
+            "x": 0,
+            "y": 648,
+            "width": 1023,
+            "height": 72
+          },
+          "Apply": {
+            "x": 24,
+            "y": 664,
+            "width": 96,
+            "height": 32
+          },
+          "Cancel": {
+            "x": 128,
+            "y": 664,
+            "width": 96,
+            "height": 32
+          }
+        },
+        "focus": "Close",
+        "changes": [
+          true,
+          false,
+          true,
+          false,
+          true,
+          false,
+          true,
+          false,
+          true,
+          false,
+          true
+        ],
+        "role": "dialog",
+        "modal": "true",
+        "frames": [
+          "e49c3978bfd3a80b8d6391a11ac65dc4362af0fa59aedbee5bea9827b2372ad3",
+          "e49c3978bfd3a80b8d6391a11ac65dc4362af0fa59aedbee5bea9827b2372ad3",
+          "e49c3978bfd3a80b8d6391a11ac65dc4362af0fa59aedbee5bea9827b2372ad3",
+          "e49c3978bfd3a80b8d6391a11ac65dc4362af0fa59aedbee5bea9827b2372ad3",
+          "e49c3978bfd3a80b8d6391a11ac65dc4362af0fa59aedbee5bea9827b2372ad3"
+        ]
+      },
+      {
+        "action": "Close",
+        "boxes": {},
+        "focus": null,
+        "changes": [
+          true,
+          false,
+          true,
+          false,
+          true,
+          false,
+          true,
+          false,
+          true,
+          false,
+          true,
+          false
+        ]
+      },
+      {
+        "action": "Inline",
+        "boxes": {
+          "panel": {
+            "x": 704,
+            "y": 0,
+            "width": 320,
+            "height": 720
+          },
+          "fui-DrawerHeader": {
+            "x": 705,
+            "y": 0,
+            "width": 319,
+            "height": 64
+          },
+          "heading": {
+            "x": 729,
+            "y": 26,
+            "width": 73.546875,
+            "height": 28
+          },
+          "Close": {
+            "x": 912,
+            "y": 24,
+            "width": 96,
+            "height": 32
+          },
+          "fui-DrawerBody": {
+            "x": 705,
+            "y": 64,
+            "width": 319,
+            "height": 584
+          },
+          "fui-DrawerFooter": {
+            "x": 705,
+            "y": 648,
+            "width": 319,
+            "height": 72
+          },
+          "Apply": {
+            "x": 729,
+            "y": 664,
+            "width": 96,
+            "height": 32
+          },
+          "Cancel": {
+            "x": 833,
+            "y": 664,
+            "width": 96,
+            "height": 32
+          }
+        },
+        "focus": "Inline",
+        "changes": [
+          true,
+          false,
+          true,
+          false,
+          true,
+          false,
+          true,
+          false,
+          true,
+          false,
+          true,
+          false,
+          true
+        ],
+        "role": null,
+        "modal": null,
+        "frames": [
+          "f265cb61024ab0457ef5b23d9d7c45ef9ef2ef73ef2f1b18e61c18809e721f18",
+          "f265cb61024ab0457ef5b23d9d7c45ef9ef2ef73ef2f1b18e61c18809e721f18",
+          "f265cb61024ab0457ef5b23d9d7c45ef9ef2ef73ef2f1b18e61c18809e721f18",
+          "f265cb61024ab0457ef5b23d9d7c45ef9ef2ef73ef2f1b18e61c18809e721f18",
+          "f265cb61024ab0457ef5b23d9d7c45ef9ef2ef73ef2f1b18e61c18809e721f18"
+        ]
+      },
+      {
+        "action": "Close",
+        "boxes": {},
+        "focus": null,
+        "changes": [
+          true,
+          false,
+          true,
+          false,
+          true,
+          false,
+          true,
+          false,
+          true,
+          false,
+          true,
+          false,
+          true,
+          false
+        ]
+      }
+    ],
+    "light-2": [
+      {
+        "action": "Tab",
+        "boxes": {},
+        "focus": "Start",
+        "changes": []
+      },
+      {
+        "action": "Enter",
+        "boxes": {
+          "panel": {
+            "x": 0,
+            "y": 0,
+            "width": 320,
+            "height": 720
+          },
+          "fui-DrawerHeader": {
+            "x": 0,
+            "y": 0,
+            "width": 319,
+            "height": 64
+          },
+          "heading": {
+            "x": 24,
+            "y": 26,
+            "width": 73.546875,
+            "height": 28
+          },
+          "Close": {
+            "x": 207,
+            "y": 24,
+            "width": 96,
+            "height": 32
+          },
+          "fui-DrawerBody": {
+            "x": 0,
+            "y": 64,
+            "width": 319,
+            "height": 584
+          },
+          "fui-DrawerFooter": {
+            "x": 0,
+            "y": 648,
+            "width": 319,
+            "height": 72
+          },
+          "Apply": {
+            "x": 24,
+            "y": 664,
+            "width": 96,
+            "height": 32
+          },
+          "Cancel": {
+            "x": 128,
+            "y": 664,
+            "width": 96,
+            "height": 32
+          }
+        },
+        "focus": "Close",
+        "changes": [
+          true
+        ],
+        "role": "dialog",
+        "modal": "true",
+        "frames": [
+          "a31f6193ef0e2903174b47d470f404f8805b84116cf5384f6308704325b75cc5",
+          "a31f6193ef0e2903174b47d470f404f8805b84116cf5384f6308704325b75cc5",
+          "a31f6193ef0e2903174b47d470f404f8805b84116cf5384f6308704325b75cc5",
+          "a31f6193ef0e2903174b47d470f404f8805b84116cf5384f6308704325b75cc5",
+          "a31f6193ef0e2903174b47d470f404f8805b84116cf5384f6308704325b75cc5"
+        ]
+      },
+      {
+        "action": "Tab",
+        "boxes": {
+          "panel": {
+            "x": 0,
+            "y": 0,
+            "width": 320,
+            "height": 720
+          },
+          "fui-DrawerHeader": {
+            "x": 0,
+            "y": 0,
+            "width": 319,
+            "height": 64
+          },
+          "heading": {
+            "x": 24,
+            "y": 26,
+            "width": 73.546875,
+            "height": 28
+          },
+          "Close": {
+            "x": 207,
+            "y": 24,
+            "width": 96,
+            "height": 32
+          },
+          "fui-DrawerBody": {
+            "x": 0,
+            "y": 64,
+            "width": 319,
+            "height": 584
+          },
+          "fui-DrawerFooter": {
+            "x": 0,
+            "y": 648,
+            "width": 319,
+            "height": 72
+          },
+          "Apply": {
+            "x": 24,
+            "y": 664,
+            "width": 96,
+            "height": 32
+          },
+          "Cancel": {
+            "x": 128,
+            "y": 664,
+            "width": 96,
+            "height": 32
+          }
+        },
+        "focus": "Apply",
+        "changes": [
+          true
+        ],
+        "role": "dialog",
+        "modal": "true"
+      },
+      {
+        "action": "Tab",
+        "boxes": {
+          "panel": {
+            "x": 0,
+            "y": 0,
+            "width": 320,
+            "height": 720
+          },
+          "fui-DrawerHeader": {
+            "x": 0,
+            "y": 0,
+            "width": 319,
+            "height": 64
+          },
+          "heading": {
+            "x": 24,
+            "y": 26,
+            "width": 73.546875,
+            "height": 28
+          },
+          "Close": {
+            "x": 207,
+            "y": 24,
+            "width": 96,
+            "height": 32
+          },
+          "fui-DrawerBody": {
+            "x": 0,
+            "y": 64,
+            "width": 319,
+            "height": 584
+          },
+          "fui-DrawerFooter": {
+            "x": 0,
+            "y": 648,
+            "width": 319,
+            "height": 72
+          },
+          "Apply": {
+            "x": 24,
+            "y": 664,
+            "width": 96,
+            "height": 32
+          },
+          "Cancel": {
+            "x": 128,
+            "y": 664,
+            "width": 96,
+            "height": 32
+          }
+        },
+        "focus": "Cancel",
+        "changes": [
+          true
+        ],
+        "role": "dialog",
+        "modal": "true"
+      },
+      {
+        "action": "Tab",
+        "boxes": {
+          "panel": {
+            "x": 0,
+            "y": 0,
+            "width": 320,
+            "height": 720
+          },
+          "fui-DrawerHeader": {
+            "x": 0,
+            "y": 0,
+            "width": 319,
+            "height": 64
+          },
+          "heading": {
+            "x": 24,
+            "y": 26,
+            "width": 73.546875,
+            "height": 28
+          },
+          "Close": {
+            "x": 207,
+            "y": 24,
+            "width": 96,
+            "height": 32
+          },
+          "fui-DrawerBody": {
+            "x": 0,
+            "y": 64,
+            "width": 319,
+            "height": 584
+          },
+          "fui-DrawerFooter": {
+            "x": 0,
+            "y": 648,
+            "width": 319,
+            "height": 72
+          },
+          "Apply": {
+            "x": 24,
+            "y": 664,
+            "width": 96,
+            "height": 32
+          },
+          "Cancel": {
+            "x": 128,
+            "y": 664,
+            "width": 96,
+            "height": 32
+          }
+        },
+        "focus": "Close",
+        "changes": [
+          true
+        ],
+        "role": "dialog",
+        "modal": "true"
+      },
+      {
+        "action": "Shift+Tab",
+        "boxes": {
+          "panel": {
+            "x": 0,
+            "y": 0,
+            "width": 320,
+            "height": 720
+          },
+          "fui-DrawerHeader": {
+            "x": 0,
+            "y": 0,
+            "width": 319,
+            "height": 64
+          },
+          "heading": {
+            "x": 24,
+            "y": 26,
+            "width": 73.546875,
+            "height": 28
+          },
+          "Close": {
+            "x": 207,
+            "y": 24,
+            "width": 96,
+            "height": 32
+          },
+          "fui-DrawerBody": {
+            "x": 0,
+            "y": 64,
+            "width": 319,
+            "height": 584
+          },
+          "fui-DrawerFooter": {
+            "x": 0,
+            "y": 648,
+            "width": 319,
+            "height": 72
+          },
+          "Apply": {
+            "x": 24,
+            "y": 664,
+            "width": 96,
+            "height": 32
+          },
+          "Cancel": {
+            "x": 128,
+            "y": 664,
+            "width": 96,
+            "height": 32
+          }
+        },
+        "focus": "Cancel",
+        "changes": [
+          true
+        ],
+        "role": "dialog",
+        "modal": "true"
+      },
+      {
+        "action": "Escape",
+        "boxes": {},
+        "focus": null,
+        "changes": [
+          true,
+          false
+        ]
+      },
+      {
+        "action": "End",
+        "boxes": {
+          "panel": {
+            "x": 704,
+            "y": 0,
+            "width": 320,
+            "height": 720
+          },
+          "fui-DrawerHeader": {
+            "x": 705,
+            "y": 0,
+            "width": 319,
+            "height": 64
+          },
+          "heading": {
+            "x": 729,
+            "y": 26,
+            "width": 73.546875,
+            "height": 28
+          },
+          "Close": {
+            "x": 912,
+            "y": 24,
+            "width": 96,
+            "height": 32
+          },
+          "fui-DrawerBody": {
+            "x": 705,
+            "y": 64,
+            "width": 319,
+            "height": 584
+          },
+          "fui-DrawerFooter": {
+            "x": 705,
+            "y": 648,
+            "width": 319,
+            "height": 72
+          },
+          "Apply": {
+            "x": 729,
+            "y": 664,
+            "width": 96,
+            "height": 32
+          },
+          "Cancel": {
+            "x": 833,
+            "y": 664,
+            "width": 96,
+            "height": 32
+          }
+        },
+        "focus": "Close",
+        "changes": [
+          true,
+          false,
+          true
+        ],
+        "role": "dialog",
+        "modal": "true",
+        "frames": [
+          "98e0684b3764fd768b18fdeb66f7a2944a26f579179aad7904105047862f6e01",
+          "98e0684b3764fd768b18fdeb66f7a2944a26f579179aad7904105047862f6e01",
+          "98e0684b3764fd768b18fdeb66f7a2944a26f579179aad7904105047862f6e01",
+          "98e0684b3764fd768b18fdeb66f7a2944a26f579179aad7904105047862f6e01",
+          "98e0684b3764fd768b18fdeb66f7a2944a26f579179aad7904105047862f6e01"
+        ]
+      },
+      {
+        "action": "Cancel",
+        "boxes": {},
+        "focus": null,
+        "changes": [
+          true,
+          false,
+          true,
+          false
+        ]
+      },
+      {
+        "action": "Bottom",
+        "boxes": {
+          "panel": {
+            "x": 0,
+            "y": 400,
+            "width": 1024,
+            "height": 320
+          },
+          "fui-DrawerHeader": {
+            "x": 0,
+            "y": 400,
+            "width": 1024,
+            "height": 64
+          },
+          "heading": {
+            "x": 24,
+            "y": 426,
+            "width": 73.546875,
+            "height": 28
+          },
+          "Close": {
+            "x": 912,
+            "y": 424,
+            "width": 96,
+            "height": 32
+          },
+          "fui-DrawerBody": {
+            "x": 0,
+            "y": 464,
+            "width": 1024,
+            "height": 184
+          },
+          "fui-DrawerFooter": {
+            "x": 0,
+            "y": 648,
+            "width": 1024,
+            "height": 72
+          },
+          "Apply": {
+            "x": 24,
+            "y": 664,
+            "width": 96,
+            "height": 32
+          },
+          "Cancel": {
+            "x": 128,
+            "y": 664,
+            "width": 96,
+            "height": 32
+          }
+        },
+        "focus": "Close",
+        "changes": [
+          true,
+          false,
+          true,
+          false,
+          true
+        ],
+        "role": "dialog",
+        "modal": "true",
+        "frames": [
+          "56b6b9dc05585da29085c88ddc61c785a4a600cea9c38d075321e0e4f9d82908",
+          "56b6b9dc05585da29085c88ddc61c785a4a600cea9c38d075321e0e4f9d82908",
+          "56b6b9dc05585da29085c88ddc61c785a4a600cea9c38d075321e0e4f9d82908",
+          "56b6b9dc05585da29085c88ddc61c785a4a600cea9c38d075321e0e4f9d82908",
+          "56b6b9dc05585da29085c88ddc61c785a4a600cea9c38d075321e0e4f9d82908"
+        ]
+      },
+      {
+        "action": "Apply",
+        "boxes": {},
+        "focus": null,
+        "changes": [
+          true,
+          false,
+          true,
+          false,
+          true,
+          false
+        ]
+      },
+      {
+        "action": "Medium",
+        "boxes": {
+          "panel": {
+            "x": 0,
+            "y": 0,
+            "width": 592,
+            "height": 720
+          },
+          "fui-DrawerHeader": {
+            "x": 0,
+            "y": 0,
+            "width": 591,
+            "height": 64
+          },
+          "heading": {
+            "x": 24,
+            "y": 26,
+            "width": 73.546875,
+            "height": 28
+          },
+          "Close": {
+            "x": 479,
+            "y": 24,
+            "width": 96,
+            "height": 32
+          },
+          "fui-DrawerBody": {
+            "x": 0,
+            "y": 64,
+            "width": 591,
+            "height": 584
+          },
+          "fui-DrawerFooter": {
+            "x": 0,
+            "y": 648,
+            "width": 591,
+            "height": 72
+          },
+          "Apply": {
+            "x": 24,
+            "y": 664,
+            "width": 96,
+            "height": 32
+          },
+          "Cancel": {
+            "x": 128,
+            "y": 664,
+            "width": 96,
+            "height": 32
+          }
+        },
+        "focus": "Close",
+        "changes": [
+          true,
+          false,
+          true,
+          false,
+          true,
+          false,
+          true
+        ],
+        "role": "dialog",
+        "modal": "true",
+        "frames": [
+          "2ad6528eecb786303aa750c0409f9ac1e084f5d3bb6b10e78a82b708db762efb",
+          "2ad6528eecb786303aa750c0409f9ac1e084f5d3bb6b10e78a82b708db762efb",
+          "2ad6528eecb786303aa750c0409f9ac1e084f5d3bb6b10e78a82b708db762efb",
+          "2ad6528eecb786303aa750c0409f9ac1e084f5d3bb6b10e78a82b708db762efb",
+          "2ad6528eecb786303aa750c0409f9ac1e084f5d3bb6b10e78a82b708db762efb"
+        ]
+      },
+      {
+        "action": "Close",
+        "boxes": {},
+        "focus": null,
+        "changes": [
+          true,
+          false,
+          true,
+          false,
+          true,
+          false,
+          true,
+          false
+        ]
+      },
+      {
+        "action": "Large",
+        "boxes": {
+          "panel": {
+            "x": 0,
+            "y": 0,
+            "width": 940,
+            "height": 720
+          },
+          "fui-DrawerHeader": {
+            "x": 0,
+            "y": 0,
+            "width": 939,
+            "height": 64
+          },
+          "heading": {
+            "x": 24,
+            "y": 26,
+            "width": 73.546875,
+            "height": 28
+          },
+          "Close": {
+            "x": 827,
+            "y": 24,
+            "width": 96,
+            "height": 32
+          },
+          "fui-DrawerBody": {
+            "x": 0,
+            "y": 64,
+            "width": 939,
+            "height": 584
+          },
+          "fui-DrawerFooter": {
+            "x": 0,
+            "y": 648,
+            "width": 939,
+            "height": 72
+          },
+          "Apply": {
+            "x": 24,
+            "y": 664,
+            "width": 96,
+            "height": 32
+          },
+          "Cancel": {
+            "x": 128,
+            "y": 664,
+            "width": 96,
+            "height": 32
+          }
+        },
+        "focus": "Close",
+        "changes": [
+          true,
+          false,
+          true,
+          false,
+          true,
+          false,
+          true,
+          false,
+          true
+        ],
+        "role": "dialog",
+        "modal": "true",
+        "frames": [
+          "157d42d7356b80531498e272631ddca6c2c0c17f30fac9ade40d2bc6ad85d410",
+          "157d42d7356b80531498e272631ddca6c2c0c17f30fac9ade40d2bc6ad85d410",
+          "157d42d7356b80531498e272631ddca6c2c0c17f30fac9ade40d2bc6ad85d410",
+          "157d42d7356b80531498e272631ddca6c2c0c17f30fac9ade40d2bc6ad85d410",
+          "157d42d7356b80531498e272631ddca6c2c0c17f30fac9ade40d2bc6ad85d410"
+        ]
+      },
+      {
+        "action": "Close",
+        "boxes": {},
+        "focus": null,
+        "changes": [
+          true,
+          false,
+          true,
+          false,
+          true,
+          false,
+          true,
+          false,
+          true,
+          false
+        ]
+      },
+      {
+        "action": "Full",
+        "boxes": {
+          "panel": {
+            "x": 0,
+            "y": 0,
+            "width": 1024,
+            "height": 720
+          },
+          "fui-DrawerHeader": {
+            "x": 0,
+            "y": 0,
+            "width": 1023,
+            "height": 64
+          },
+          "heading": {
+            "x": 24,
+            "y": 26,
+            "width": 73.546875,
+            "height": 28
+          },
+          "Close": {
+            "x": 911,
+            "y": 24,
+            "width": 96,
+            "height": 32
+          },
+          "fui-DrawerBody": {
+            "x": 0,
+            "y": 64,
+            "width": 1023,
+            "height": 584
+          },
+          "fui-DrawerFooter": {
+            "x": 0,
+            "y": 648,
+            "width": 1023,
+            "height": 72
+          },
+          "Apply": {
+            "x": 24,
+            "y": 664,
+            "width": 96,
+            "height": 32
+          },
+          "Cancel": {
+            "x": 128,
+            "y": 664,
+            "width": 96,
+            "height": 32
+          }
+        },
+        "focus": "Close",
+        "changes": [
+          true,
+          false,
+          true,
+          false,
+          true,
+          false,
+          true,
+          false,
+          true,
+          false,
+          true
+        ],
+        "role": "dialog",
+        "modal": "true",
+        "frames": [
+          "74f70741fa9ef83003db59ae64006d692511818373a6ad835c8ad5823ba45f1c",
+          "74f70741fa9ef83003db59ae64006d692511818373a6ad835c8ad5823ba45f1c",
+          "74f70741fa9ef83003db59ae64006d692511818373a6ad835c8ad5823ba45f1c",
+          "74f70741fa9ef83003db59ae64006d692511818373a6ad835c8ad5823ba45f1c",
+          "74f70741fa9ef83003db59ae64006d692511818373a6ad835c8ad5823ba45f1c"
+        ]
+      },
+      {
+        "action": "Close",
+        "boxes": {},
+        "focus": null,
+        "changes": [
+          true,
+          false,
+          true,
+          false,
+          true,
+          false,
+          true,
+          false,
+          true,
+          false,
+          true,
+          false
+        ]
+      },
+      {
+        "action": "Inline",
+        "boxes": {
+          "panel": {
+            "x": 704,
+            "y": 0,
+            "width": 320,
+            "height": 720
+          },
+          "fui-DrawerHeader": {
+            "x": 705,
+            "y": 0,
+            "width": 319,
+            "height": 64
+          },
+          "heading": {
+            "x": 729,
+            "y": 26,
+            "width": 73.546875,
+            "height": 28
+          },
+          "Close": {
+            "x": 912,
+            "y": 24,
+            "width": 96,
+            "height": 32
+          },
+          "fui-DrawerBody": {
+            "x": 705,
+            "y": 64,
+            "width": 319,
+            "height": 584
+          },
+          "fui-DrawerFooter": {
+            "x": 705,
+            "y": 648,
+            "width": 319,
+            "height": 72
+          },
+          "Apply": {
+            "x": 729,
+            "y": 664,
+            "width": 96,
+            "height": 32
+          },
+          "Cancel": {
+            "x": 833,
+            "y": 664,
+            "width": 96,
+            "height": 32
+          }
+        },
+        "focus": "Inline",
+        "changes": [
+          true,
+          false,
+          true,
+          false,
+          true,
+          false,
+          true,
+          false,
+          true,
+          false,
+          true,
+          false,
+          true
+        ],
+        "role": null,
+        "modal": null,
+        "frames": [
+          "f4aa7995396795c45d4c41c7be7c1df11d5a65725a7670d6f5495f23b1937918",
+          "f4aa7995396795c45d4c41c7be7c1df11d5a65725a7670d6f5495f23b1937918",
+          "f4aa7995396795c45d4c41c7be7c1df11d5a65725a7670d6f5495f23b1937918",
+          "f4aa7995396795c45d4c41c7be7c1df11d5a65725a7670d6f5495f23b1937918",
+          "f4aa7995396795c45d4c41c7be7c1df11d5a65725a7670d6f5495f23b1937918"
+        ]
+      },
+      {
+        "action": "Close",
+        "boxes": {},
+        "focus": null,
+        "changes": [
+          true,
+          false,
+          true,
+          false,
+          true,
+          false,
+          true,
+          false,
+          true,
+          false,
+          true,
+          false,
+          true,
+          false
+        ]
+      }
+    ],
+    "dark-1": [
+      {
+        "action": "Tab",
+        "boxes": {},
+        "focus": "Start",
+        "changes": []
+      },
+      {
+        "action": "Enter",
+        "boxes": {
+          "panel": {
+            "x": 0,
+            "y": 0,
+            "width": 320,
+            "height": 720
+          },
+          "fui-DrawerHeader": {
+            "x": 0,
+            "y": 0,
+            "width": 319,
+            "height": 64
+          },
+          "heading": {
+            "x": 24,
+            "y": 26,
+            "width": 73.546875,
+            "height": 28
+          },
+          "Close": {
+            "x": 207,
+            "y": 24,
+            "width": 96,
+            "height": 32
+          },
+          "fui-DrawerBody": {
+            "x": 0,
+            "y": 64,
+            "width": 319,
+            "height": 584
+          },
+          "fui-DrawerFooter": {
+            "x": 0,
+            "y": 648,
+            "width": 319,
+            "height": 72
+          },
+          "Apply": {
+            "x": 24,
+            "y": 664,
+            "width": 96,
+            "height": 32
+          },
+          "Cancel": {
+            "x": 128,
+            "y": 664,
+            "width": 96,
+            "height": 32
+          }
+        },
+        "focus": "Close",
+        "changes": [
+          true
+        ],
+        "role": "dialog",
+        "modal": "true",
+        "frames": [
+          "220faecc52e457dba66c2b8757be4f1d4c99f5a77fad93344319df6476f8227d",
+          "220faecc52e457dba66c2b8757be4f1d4c99f5a77fad93344319df6476f8227d",
+          "220faecc52e457dba66c2b8757be4f1d4c99f5a77fad93344319df6476f8227d",
+          "220faecc52e457dba66c2b8757be4f1d4c99f5a77fad93344319df6476f8227d",
+          "220faecc52e457dba66c2b8757be4f1d4c99f5a77fad93344319df6476f8227d"
+        ]
+      },
+      {
+        "action": "Tab",
+        "boxes": {
+          "panel": {
+            "x": 0,
+            "y": 0,
+            "width": 320,
+            "height": 720
+          },
+          "fui-DrawerHeader": {
+            "x": 0,
+            "y": 0,
+            "width": 319,
+            "height": 64
+          },
+          "heading": {
+            "x": 24,
+            "y": 26,
+            "width": 73.546875,
+            "height": 28
+          },
+          "Close": {
+            "x": 207,
+            "y": 24,
+            "width": 96,
+            "height": 32
+          },
+          "fui-DrawerBody": {
+            "x": 0,
+            "y": 64,
+            "width": 319,
+            "height": 584
+          },
+          "fui-DrawerFooter": {
+            "x": 0,
+            "y": 648,
+            "width": 319,
+            "height": 72
+          },
+          "Apply": {
+            "x": 24,
+            "y": 664,
+            "width": 96,
+            "height": 32
+          },
+          "Cancel": {
+            "x": 128,
+            "y": 664,
+            "width": 96,
+            "height": 32
+          }
+        },
+        "focus": "Apply",
+        "changes": [
+          true
+        ],
+        "role": "dialog",
+        "modal": "true"
+      },
+      {
+        "action": "Tab",
+        "boxes": {
+          "panel": {
+            "x": 0,
+            "y": 0,
+            "width": 320,
+            "height": 720
+          },
+          "fui-DrawerHeader": {
+            "x": 0,
+            "y": 0,
+            "width": 319,
+            "height": 64
+          },
+          "heading": {
+            "x": 24,
+            "y": 26,
+            "width": 73.546875,
+            "height": 28
+          },
+          "Close": {
+            "x": 207,
+            "y": 24,
+            "width": 96,
+            "height": 32
+          },
+          "fui-DrawerBody": {
+            "x": 0,
+            "y": 64,
+            "width": 319,
+            "height": 584
+          },
+          "fui-DrawerFooter": {
+            "x": 0,
+            "y": 648,
+            "width": 319,
+            "height": 72
+          },
+          "Apply": {
+            "x": 24,
+            "y": 664,
+            "width": 96,
+            "height": 32
+          },
+          "Cancel": {
+            "x": 128,
+            "y": 664,
+            "width": 96,
+            "height": 32
+          }
+        },
+        "focus": "Cancel",
+        "changes": [
+          true
+        ],
+        "role": "dialog",
+        "modal": "true"
+      },
+      {
+        "action": "Tab",
+        "boxes": {
+          "panel": {
+            "x": 0,
+            "y": 0,
+            "width": 320,
+            "height": 720
+          },
+          "fui-DrawerHeader": {
+            "x": 0,
+            "y": 0,
+            "width": 319,
+            "height": 64
+          },
+          "heading": {
+            "x": 24,
+            "y": 26,
+            "width": 73.546875,
+            "height": 28
+          },
+          "Close": {
+            "x": 207,
+            "y": 24,
+            "width": 96,
+            "height": 32
+          },
+          "fui-DrawerBody": {
+            "x": 0,
+            "y": 64,
+            "width": 319,
+            "height": 584
+          },
+          "fui-DrawerFooter": {
+            "x": 0,
+            "y": 648,
+            "width": 319,
+            "height": 72
+          },
+          "Apply": {
+            "x": 24,
+            "y": 664,
+            "width": 96,
+            "height": 32
+          },
+          "Cancel": {
+            "x": 128,
+            "y": 664,
+            "width": 96,
+            "height": 32
+          }
+        },
+        "focus": "Close",
+        "changes": [
+          true
+        ],
+        "role": "dialog",
+        "modal": "true"
+      },
+      {
+        "action": "Shift+Tab",
+        "boxes": {
+          "panel": {
+            "x": 0,
+            "y": 0,
+            "width": 320,
+            "height": 720
+          },
+          "fui-DrawerHeader": {
+            "x": 0,
+            "y": 0,
+            "width": 319,
+            "height": 64
+          },
+          "heading": {
+            "x": 24,
+            "y": 26,
+            "width": 73.546875,
+            "height": 28
+          },
+          "Close": {
+            "x": 207,
+            "y": 24,
+            "width": 96,
+            "height": 32
+          },
+          "fui-DrawerBody": {
+            "x": 0,
+            "y": 64,
+            "width": 319,
+            "height": 584
+          },
+          "fui-DrawerFooter": {
+            "x": 0,
+            "y": 648,
+            "width": 319,
+            "height": 72
+          },
+          "Apply": {
+            "x": 24,
+            "y": 664,
+            "width": 96,
+            "height": 32
+          },
+          "Cancel": {
+            "x": 128,
+            "y": 664,
+            "width": 96,
+            "height": 32
+          }
+        },
+        "focus": "Cancel",
+        "changes": [
+          true
+        ],
+        "role": "dialog",
+        "modal": "true"
+      },
+      {
+        "action": "Escape",
+        "boxes": {},
+        "focus": null,
+        "changes": [
+          true,
+          false
+        ]
+      },
+      {
+        "action": "End",
+        "boxes": {
+          "panel": {
+            "x": 704,
+            "y": 0,
+            "width": 320,
+            "height": 720
+          },
+          "fui-DrawerHeader": {
+            "x": 705,
+            "y": 0,
+            "width": 319,
+            "height": 64
+          },
+          "heading": {
+            "x": 729,
+            "y": 26,
+            "width": 73.546875,
+            "height": 28
+          },
+          "Close": {
+            "x": 912,
+            "y": 24,
+            "width": 96,
+            "height": 32
+          },
+          "fui-DrawerBody": {
+            "x": 705,
+            "y": 64,
+            "width": 319,
+            "height": 584
+          },
+          "fui-DrawerFooter": {
+            "x": 705,
+            "y": 648,
+            "width": 319,
+            "height": 72
+          },
+          "Apply": {
+            "x": 729,
+            "y": 664,
+            "width": 96,
+            "height": 32
+          },
+          "Cancel": {
+            "x": 833,
+            "y": 664,
+            "width": 96,
+            "height": 32
+          }
+        },
+        "focus": "Close",
+        "changes": [
+          true,
+          false,
+          true
+        ],
+        "role": "dialog",
+        "modal": "true",
+        "frames": [
+          "f954e216916e5d17dedd60e446d50f6d6a819f58e08ed67b131560581376f13c",
+          "f954e216916e5d17dedd60e446d50f6d6a819f58e08ed67b131560581376f13c",
+          "f954e216916e5d17dedd60e446d50f6d6a819f58e08ed67b131560581376f13c",
+          "f954e216916e5d17dedd60e446d50f6d6a819f58e08ed67b131560581376f13c",
+          "f954e216916e5d17dedd60e446d50f6d6a819f58e08ed67b131560581376f13c"
+        ]
+      },
+      {
+        "action": "Cancel",
+        "boxes": {},
+        "focus": null,
+        "changes": [
+          true,
+          false,
+          true,
+          false
+        ]
+      },
+      {
+        "action": "Bottom",
+        "boxes": {
+          "panel": {
+            "x": 0,
+            "y": 400,
+            "width": 1024,
+            "height": 320
+          },
+          "fui-DrawerHeader": {
+            "x": 0,
+            "y": 400,
+            "width": 1024,
+            "height": 64
+          },
+          "heading": {
+            "x": 24,
+            "y": 426,
+            "width": 73.546875,
+            "height": 28
+          },
+          "Close": {
+            "x": 912,
+            "y": 424,
+            "width": 96,
+            "height": 32
+          },
+          "fui-DrawerBody": {
+            "x": 0,
+            "y": 464,
+            "width": 1024,
+            "height": 184
+          },
+          "fui-DrawerFooter": {
+            "x": 0,
+            "y": 648,
+            "width": 1024,
+            "height": 72
+          },
+          "Apply": {
+            "x": 24,
+            "y": 664,
+            "width": 96,
+            "height": 32
+          },
+          "Cancel": {
+            "x": 128,
+            "y": 664,
+            "width": 96,
+            "height": 32
+          }
+        },
+        "focus": "Close",
+        "changes": [
+          true,
+          false,
+          true,
+          false,
+          true
+        ],
+        "role": "dialog",
+        "modal": "true",
+        "frames": [
+          "dfbd4636a73e090dfe52feeca3fe51f981312f73ba67d1a7d2cf84859ba67fc8",
+          "dfbd4636a73e090dfe52feeca3fe51f981312f73ba67d1a7d2cf84859ba67fc8",
+          "dfbd4636a73e090dfe52feeca3fe51f981312f73ba67d1a7d2cf84859ba67fc8",
+          "dfbd4636a73e090dfe52feeca3fe51f981312f73ba67d1a7d2cf84859ba67fc8",
+          "dfbd4636a73e090dfe52feeca3fe51f981312f73ba67d1a7d2cf84859ba67fc8"
+        ]
+      },
+      {
+        "action": "Apply",
+        "boxes": {},
+        "focus": null,
+        "changes": [
+          true,
+          false,
+          true,
+          false,
+          true,
+          false
+        ]
+      },
+      {
+        "action": "Medium",
+        "boxes": {
+          "panel": {
+            "x": 0,
+            "y": 0,
+            "width": 592,
+            "height": 720
+          },
+          "fui-DrawerHeader": {
+            "x": 0,
+            "y": 0,
+            "width": 591,
+            "height": 64
+          },
+          "heading": {
+            "x": 24,
+            "y": 26,
+            "width": 73.546875,
+            "height": 28
+          },
+          "Close": {
+            "x": 479,
+            "y": 24,
+            "width": 96,
+            "height": 32
+          },
+          "fui-DrawerBody": {
+            "x": 0,
+            "y": 64,
+            "width": 591,
+            "height": 584
+          },
+          "fui-DrawerFooter": {
+            "x": 0,
+            "y": 648,
+            "width": 591,
+            "height": 72
+          },
+          "Apply": {
+            "x": 24,
+            "y": 664,
+            "width": 96,
+            "height": 32
+          },
+          "Cancel": {
+            "x": 128,
+            "y": 664,
+            "width": 96,
+            "height": 32
+          }
+        },
+        "focus": "Close",
+        "changes": [
+          true,
+          false,
+          true,
+          false,
+          true,
+          false,
+          true
+        ],
+        "role": "dialog",
+        "modal": "true",
+        "frames": [
+          "3a52a6426393d3a0e0b7294aae996aed9f3b0e48e9210f4a57c45f573007e19b",
+          "3a52a6426393d3a0e0b7294aae996aed9f3b0e48e9210f4a57c45f573007e19b",
+          "3a52a6426393d3a0e0b7294aae996aed9f3b0e48e9210f4a57c45f573007e19b",
+          "3a52a6426393d3a0e0b7294aae996aed9f3b0e48e9210f4a57c45f573007e19b",
+          "3a52a6426393d3a0e0b7294aae996aed9f3b0e48e9210f4a57c45f573007e19b"
+        ]
+      },
+      {
+        "action": "Close",
+        "boxes": {},
+        "focus": null,
+        "changes": [
+          true,
+          false,
+          true,
+          false,
+          true,
+          false,
+          true,
+          false
+        ]
+      },
+      {
+        "action": "Large",
+        "boxes": {
+          "panel": {
+            "x": 0,
+            "y": 0,
+            "width": 940,
+            "height": 720
+          },
+          "fui-DrawerHeader": {
+            "x": 0,
+            "y": 0,
+            "width": 939,
+            "height": 64
+          },
+          "heading": {
+            "x": 24,
+            "y": 26,
+            "width": 73.546875,
+            "height": 28
+          },
+          "Close": {
+            "x": 827,
+            "y": 24,
+            "width": 96,
+            "height": 32
+          },
+          "fui-DrawerBody": {
+            "x": 0,
+            "y": 64,
+            "width": 939,
+            "height": 584
+          },
+          "fui-DrawerFooter": {
+            "x": 0,
+            "y": 648,
+            "width": 939,
+            "height": 72
+          },
+          "Apply": {
+            "x": 24,
+            "y": 664,
+            "width": 96,
+            "height": 32
+          },
+          "Cancel": {
+            "x": 128,
+            "y": 664,
+            "width": 96,
+            "height": 32
+          }
+        },
+        "focus": "Close",
+        "changes": [
+          true,
+          false,
+          true,
+          false,
+          true,
+          false,
+          true,
+          false,
+          true
+        ],
+        "role": "dialog",
+        "modal": "true",
+        "frames": [
+          "0f1635ccab293c8c29e6fbf5d51da624e136181bedda960f780592ce775ab0d2",
+          "0f1635ccab293c8c29e6fbf5d51da624e136181bedda960f780592ce775ab0d2",
+          "0f1635ccab293c8c29e6fbf5d51da624e136181bedda960f780592ce775ab0d2",
+          "0f1635ccab293c8c29e6fbf5d51da624e136181bedda960f780592ce775ab0d2",
+          "0f1635ccab293c8c29e6fbf5d51da624e136181bedda960f780592ce775ab0d2"
+        ]
+      },
+      {
+        "action": "Close",
+        "boxes": {},
+        "focus": null,
+        "changes": [
+          true,
+          false,
+          true,
+          false,
+          true,
+          false,
+          true,
+          false,
+          true,
+          false
+        ]
+      },
+      {
+        "action": "Full",
+        "boxes": {
+          "panel": {
+            "x": 0,
+            "y": 0,
+            "width": 1024,
+            "height": 720
+          },
+          "fui-DrawerHeader": {
+            "x": 0,
+            "y": 0,
+            "width": 1023,
+            "height": 64
+          },
+          "heading": {
+            "x": 24,
+            "y": 26,
+            "width": 73.546875,
+            "height": 28
+          },
+          "Close": {
+            "x": 911,
+            "y": 24,
+            "width": 96,
+            "height": 32
+          },
+          "fui-DrawerBody": {
+            "x": 0,
+            "y": 64,
+            "width": 1023,
+            "height": 584
+          },
+          "fui-DrawerFooter": {
+            "x": 0,
+            "y": 648,
+            "width": 1023,
+            "height": 72
+          },
+          "Apply": {
+            "x": 24,
+            "y": 664,
+            "width": 96,
+            "height": 32
+          },
+          "Cancel": {
+            "x": 128,
+            "y": 664,
+            "width": 96,
+            "height": 32
+          }
+        },
+        "focus": "Close",
+        "changes": [
+          true,
+          false,
+          true,
+          false,
+          true,
+          false,
+          true,
+          false,
+          true,
+          false,
+          true
+        ],
+        "role": "dialog",
+        "modal": "true",
+        "frames": [
+          "e750e309a5079271bf42f07fab1ae9438b8b326afbd7f7829f2532fe0273bedf",
+          "e750e309a5079271bf42f07fab1ae9438b8b326afbd7f7829f2532fe0273bedf",
+          "e750e309a5079271bf42f07fab1ae9438b8b326afbd7f7829f2532fe0273bedf",
+          "e750e309a5079271bf42f07fab1ae9438b8b326afbd7f7829f2532fe0273bedf",
+          "e750e309a5079271bf42f07fab1ae9438b8b326afbd7f7829f2532fe0273bedf"
+        ]
+      },
+      {
+        "action": "Close",
+        "boxes": {},
+        "focus": null,
+        "changes": [
+          true,
+          false,
+          true,
+          false,
+          true,
+          false,
+          true,
+          false,
+          true,
+          false,
+          true,
+          false
+        ]
+      },
+      {
+        "action": "Inline",
+        "boxes": {
+          "panel": {
+            "x": 704,
+            "y": 0,
+            "width": 320,
+            "height": 720
+          },
+          "fui-DrawerHeader": {
+            "x": 705,
+            "y": 0,
+            "width": 319,
+            "height": 64
+          },
+          "heading": {
+            "x": 729,
+            "y": 26,
+            "width": 73.546875,
+            "height": 28
+          },
+          "Close": {
+            "x": 912,
+            "y": 24,
+            "width": 96,
+            "height": 32
+          },
+          "fui-DrawerBody": {
+            "x": 705,
+            "y": 64,
+            "width": 319,
+            "height": 584
+          },
+          "fui-DrawerFooter": {
+            "x": 705,
+            "y": 648,
+            "width": 319,
+            "height": 72
+          },
+          "Apply": {
+            "x": 729,
+            "y": 664,
+            "width": 96,
+            "height": 32
+          },
+          "Cancel": {
+            "x": 833,
+            "y": 664,
+            "width": 96,
+            "height": 32
+          }
+        },
+        "focus": "Inline",
+        "changes": [
+          true,
+          false,
+          true,
+          false,
+          true,
+          false,
+          true,
+          false,
+          true,
+          false,
+          true,
+          false,
+          true
+        ],
+        "role": null,
+        "modal": null,
+        "frames": [
+          "077dd33a4295db25021a5856d50f7b41ba78c2913cb0f9f4c2a5064b6d4196f5",
+          "077dd33a4295db25021a5856d50f7b41ba78c2913cb0f9f4c2a5064b6d4196f5",
+          "077dd33a4295db25021a5856d50f7b41ba78c2913cb0f9f4c2a5064b6d4196f5",
+          "077dd33a4295db25021a5856d50f7b41ba78c2913cb0f9f4c2a5064b6d4196f5",
+          "077dd33a4295db25021a5856d50f7b41ba78c2913cb0f9f4c2a5064b6d4196f5"
+        ]
+      },
+      {
+        "action": "Close",
+        "boxes": {},
+        "focus": null,
+        "changes": [
+          true,
+          false,
+          true,
+          false,
+          true,
+          false,
+          true,
+          false,
+          true,
+          false,
+          true,
+          false,
+          true,
+          false
+        ]
+      }
+    ],
+    "dark-2": [
+      {
+        "action": "Tab",
+        "boxes": {},
+        "focus": "Start",
+        "changes": []
+      },
+      {
+        "action": "Enter",
+        "boxes": {
+          "panel": {
+            "x": 0,
+            "y": 0,
+            "width": 320,
+            "height": 720
+          },
+          "fui-DrawerHeader": {
+            "x": 0,
+            "y": 0,
+            "width": 319,
+            "height": 64
+          },
+          "heading": {
+            "x": 24,
+            "y": 26,
+            "width": 73.546875,
+            "height": 28
+          },
+          "Close": {
+            "x": 207,
+            "y": 24,
+            "width": 96,
+            "height": 32
+          },
+          "fui-DrawerBody": {
+            "x": 0,
+            "y": 64,
+            "width": 319,
+            "height": 584
+          },
+          "fui-DrawerFooter": {
+            "x": 0,
+            "y": 648,
+            "width": 319,
+            "height": 72
+          },
+          "Apply": {
+            "x": 24,
+            "y": 664,
+            "width": 96,
+            "height": 32
+          },
+          "Cancel": {
+            "x": 128,
+            "y": 664,
+            "width": 96,
+            "height": 32
+          }
+        },
+        "focus": "Close",
+        "changes": [
+          true
+        ],
+        "role": "dialog",
+        "modal": "true",
+        "frames": [
+          "355af5cc01a05f76330c0597f7178432d968e4a65585ae10a5bd55f4de53ed43",
+          "355af5cc01a05f76330c0597f7178432d968e4a65585ae10a5bd55f4de53ed43",
+          "355af5cc01a05f76330c0597f7178432d968e4a65585ae10a5bd55f4de53ed43",
+          "355af5cc01a05f76330c0597f7178432d968e4a65585ae10a5bd55f4de53ed43",
+          "355af5cc01a05f76330c0597f7178432d968e4a65585ae10a5bd55f4de53ed43"
+        ]
+      },
+      {
+        "action": "Tab",
+        "boxes": {
+          "panel": {
+            "x": 0,
+            "y": 0,
+            "width": 320,
+            "height": 720
+          },
+          "fui-DrawerHeader": {
+            "x": 0,
+            "y": 0,
+            "width": 319,
+            "height": 64
+          },
+          "heading": {
+            "x": 24,
+            "y": 26,
+            "width": 73.546875,
+            "height": 28
+          },
+          "Close": {
+            "x": 207,
+            "y": 24,
+            "width": 96,
+            "height": 32
+          },
+          "fui-DrawerBody": {
+            "x": 0,
+            "y": 64,
+            "width": 319,
+            "height": 584
+          },
+          "fui-DrawerFooter": {
+            "x": 0,
+            "y": 648,
+            "width": 319,
+            "height": 72
+          },
+          "Apply": {
+            "x": 24,
+            "y": 664,
+            "width": 96,
+            "height": 32
+          },
+          "Cancel": {
+            "x": 128,
+            "y": 664,
+            "width": 96,
+            "height": 32
+          }
+        },
+        "focus": "Apply",
+        "changes": [
+          true
+        ],
+        "role": "dialog",
+        "modal": "true"
+      },
+      {
+        "action": "Tab",
+        "boxes": {
+          "panel": {
+            "x": 0,
+            "y": 0,
+            "width": 320,
+            "height": 720
+          },
+          "fui-DrawerHeader": {
+            "x": 0,
+            "y": 0,
+            "width": 319,
+            "height": 64
+          },
+          "heading": {
+            "x": 24,
+            "y": 26,
+            "width": 73.546875,
+            "height": 28
+          },
+          "Close": {
+            "x": 207,
+            "y": 24,
+            "width": 96,
+            "height": 32
+          },
+          "fui-DrawerBody": {
+            "x": 0,
+            "y": 64,
+            "width": 319,
+            "height": 584
+          },
+          "fui-DrawerFooter": {
+            "x": 0,
+            "y": 648,
+            "width": 319,
+            "height": 72
+          },
+          "Apply": {
+            "x": 24,
+            "y": 664,
+            "width": 96,
+            "height": 32
+          },
+          "Cancel": {
+            "x": 128,
+            "y": 664,
+            "width": 96,
+            "height": 32
+          }
+        },
+        "focus": "Cancel",
+        "changes": [
+          true
+        ],
+        "role": "dialog",
+        "modal": "true"
+      },
+      {
+        "action": "Tab",
+        "boxes": {
+          "panel": {
+            "x": 0,
+            "y": 0,
+            "width": 320,
+            "height": 720
+          },
+          "fui-DrawerHeader": {
+            "x": 0,
+            "y": 0,
+            "width": 319,
+            "height": 64
+          },
+          "heading": {
+            "x": 24,
+            "y": 26,
+            "width": 73.546875,
+            "height": 28
+          },
+          "Close": {
+            "x": 207,
+            "y": 24,
+            "width": 96,
+            "height": 32
+          },
+          "fui-DrawerBody": {
+            "x": 0,
+            "y": 64,
+            "width": 319,
+            "height": 584
+          },
+          "fui-DrawerFooter": {
+            "x": 0,
+            "y": 648,
+            "width": 319,
+            "height": 72
+          },
+          "Apply": {
+            "x": 24,
+            "y": 664,
+            "width": 96,
+            "height": 32
+          },
+          "Cancel": {
+            "x": 128,
+            "y": 664,
+            "width": 96,
+            "height": 32
+          }
+        },
+        "focus": "Close",
+        "changes": [
+          true
+        ],
+        "role": "dialog",
+        "modal": "true"
+      },
+      {
+        "action": "Shift+Tab",
+        "boxes": {
+          "panel": {
+            "x": 0,
+            "y": 0,
+            "width": 320,
+            "height": 720
+          },
+          "fui-DrawerHeader": {
+            "x": 0,
+            "y": 0,
+            "width": 319,
+            "height": 64
+          },
+          "heading": {
+            "x": 24,
+            "y": 26,
+            "width": 73.546875,
+            "height": 28
+          },
+          "Close": {
+            "x": 207,
+            "y": 24,
+            "width": 96,
+            "height": 32
+          },
+          "fui-DrawerBody": {
+            "x": 0,
+            "y": 64,
+            "width": 319,
+            "height": 584
+          },
+          "fui-DrawerFooter": {
+            "x": 0,
+            "y": 648,
+            "width": 319,
+            "height": 72
+          },
+          "Apply": {
+            "x": 24,
+            "y": 664,
+            "width": 96,
+            "height": 32
+          },
+          "Cancel": {
+            "x": 128,
+            "y": 664,
+            "width": 96,
+            "height": 32
+          }
+        },
+        "focus": "Cancel",
+        "changes": [
+          true
+        ],
+        "role": "dialog",
+        "modal": "true"
+      },
+      {
+        "action": "Escape",
+        "boxes": {},
+        "focus": null,
+        "changes": [
+          true,
+          false
+        ]
+      },
+      {
+        "action": "End",
+        "boxes": {
+          "panel": {
+            "x": 704,
+            "y": 0,
+            "width": 320,
+            "height": 720
+          },
+          "fui-DrawerHeader": {
+            "x": 705,
+            "y": 0,
+            "width": 319,
+            "height": 64
+          },
+          "heading": {
+            "x": 729,
+            "y": 26,
+            "width": 73.546875,
+            "height": 28
+          },
+          "Close": {
+            "x": 912,
+            "y": 24,
+            "width": 96,
+            "height": 32
+          },
+          "fui-DrawerBody": {
+            "x": 705,
+            "y": 64,
+            "width": 319,
+            "height": 584
+          },
+          "fui-DrawerFooter": {
+            "x": 705,
+            "y": 648,
+            "width": 319,
+            "height": 72
+          },
+          "Apply": {
+            "x": 729,
+            "y": 664,
+            "width": 96,
+            "height": 32
+          },
+          "Cancel": {
+            "x": 833,
+            "y": 664,
+            "width": 96,
+            "height": 32
+          }
+        },
+        "focus": "Close",
+        "changes": [
+          true,
+          false,
+          true
+        ],
+        "role": "dialog",
+        "modal": "true",
+        "frames": [
+          "16c730e5bf1d5b6237cc41d2ae4bb860b49154250f989036b5f273d1c7424c50",
+          "16c730e5bf1d5b6237cc41d2ae4bb860b49154250f989036b5f273d1c7424c50",
+          "16c730e5bf1d5b6237cc41d2ae4bb860b49154250f989036b5f273d1c7424c50",
+          "16c730e5bf1d5b6237cc41d2ae4bb860b49154250f989036b5f273d1c7424c50",
+          "16c730e5bf1d5b6237cc41d2ae4bb860b49154250f989036b5f273d1c7424c50"
+        ]
+      },
+      {
+        "action": "Cancel",
+        "boxes": {},
+        "focus": null,
+        "changes": [
+          true,
+          false,
+          true,
+          false
+        ]
+      },
+      {
+        "action": "Bottom",
+        "boxes": {
+          "panel": {
+            "x": 0,
+            "y": 400,
+            "width": 1024,
+            "height": 320
+          },
+          "fui-DrawerHeader": {
+            "x": 0,
+            "y": 400,
+            "width": 1024,
+            "height": 64
+          },
+          "heading": {
+            "x": 24,
+            "y": 426,
+            "width": 73.546875,
+            "height": 28
+          },
+          "Close": {
+            "x": 912,
+            "y": 424,
+            "width": 96,
+            "height": 32
+          },
+          "fui-DrawerBody": {
+            "x": 0,
+            "y": 464,
+            "width": 1024,
+            "height": 184
+          },
+          "fui-DrawerFooter": {
+            "x": 0,
+            "y": 648,
+            "width": 1024,
+            "height": 72
+          },
+          "Apply": {
+            "x": 24,
+            "y": 664,
+            "width": 96,
+            "height": 32
+          },
+          "Cancel": {
+            "x": 128,
+            "y": 664,
+            "width": 96,
+            "height": 32
+          }
+        },
+        "focus": "Close",
+        "changes": [
+          true,
+          false,
+          true,
+          false,
+          true
+        ],
+        "role": "dialog",
+        "modal": "true",
+        "frames": [
+          "412df405d0248d8b83f34ccb153be6c5229c86358f9d25efc5ae2d36b985220f",
+          "412df405d0248d8b83f34ccb153be6c5229c86358f9d25efc5ae2d36b985220f",
+          "412df405d0248d8b83f34ccb153be6c5229c86358f9d25efc5ae2d36b985220f",
+          "412df405d0248d8b83f34ccb153be6c5229c86358f9d25efc5ae2d36b985220f",
+          "412df405d0248d8b83f34ccb153be6c5229c86358f9d25efc5ae2d36b985220f"
+        ]
+      },
+      {
+        "action": "Apply",
+        "boxes": {},
+        "focus": null,
+        "changes": [
+          true,
+          false,
+          true,
+          false,
+          true,
+          false
+        ]
+      },
+      {
+        "action": "Medium",
+        "boxes": {
+          "panel": {
+            "x": 0,
+            "y": 0,
+            "width": 592,
+            "height": 720
+          },
+          "fui-DrawerHeader": {
+            "x": 0,
+            "y": 0,
+            "width": 591,
+            "height": 64
+          },
+          "heading": {
+            "x": 24,
+            "y": 26,
+            "width": 73.546875,
+            "height": 28
+          },
+          "Close": {
+            "x": 479,
+            "y": 24,
+            "width": 96,
+            "height": 32
+          },
+          "fui-DrawerBody": {
+            "x": 0,
+            "y": 64,
+            "width": 591,
+            "height": 584
+          },
+          "fui-DrawerFooter": {
+            "x": 0,
+            "y": 648,
+            "width": 591,
+            "height": 72
+          },
+          "Apply": {
+            "x": 24,
+            "y": 664,
+            "width": 96,
+            "height": 32
+          },
+          "Cancel": {
+            "x": 128,
+            "y": 664,
+            "width": 96,
+            "height": 32
+          }
+        },
+        "focus": "Close",
+        "changes": [
+          true,
+          false,
+          true,
+          false,
+          true,
+          false,
+          true
+        ],
+        "role": "dialog",
+        "modal": "true",
+        "frames": [
+          "bf92afc1fdf8077d4e36ab8703e781c0ace1229e99473114480c05b84b2e63b2",
+          "bf92afc1fdf8077d4e36ab8703e781c0ace1229e99473114480c05b84b2e63b2",
+          "bf92afc1fdf8077d4e36ab8703e781c0ace1229e99473114480c05b84b2e63b2",
+          "bf92afc1fdf8077d4e36ab8703e781c0ace1229e99473114480c05b84b2e63b2",
+          "bf92afc1fdf8077d4e36ab8703e781c0ace1229e99473114480c05b84b2e63b2"
+        ]
+      },
+      {
+        "action": "Close",
+        "boxes": {},
+        "focus": null,
+        "changes": [
+          true,
+          false,
+          true,
+          false,
+          true,
+          false,
+          true,
+          false
+        ]
+      },
+      {
+        "action": "Large",
+        "boxes": {
+          "panel": {
+            "x": 0,
+            "y": 0,
+            "width": 940,
+            "height": 720
+          },
+          "fui-DrawerHeader": {
+            "x": 0,
+            "y": 0,
+            "width": 939,
+            "height": 64
+          },
+          "heading": {
+            "x": 24,
+            "y": 26,
+            "width": 73.546875,
+            "height": 28
+          },
+          "Close": {
+            "x": 827,
+            "y": 24,
+            "width": 96,
+            "height": 32
+          },
+          "fui-DrawerBody": {
+            "x": 0,
+            "y": 64,
+            "width": 939,
+            "height": 584
+          },
+          "fui-DrawerFooter": {
+            "x": 0,
+            "y": 648,
+            "width": 939,
+            "height": 72
+          },
+          "Apply": {
+            "x": 24,
+            "y": 664,
+            "width": 96,
+            "height": 32
+          },
+          "Cancel": {
+            "x": 128,
+            "y": 664,
+            "width": 96,
+            "height": 32
+          }
+        },
+        "focus": "Close",
+        "changes": [
+          true,
+          false,
+          true,
+          false,
+          true,
+          false,
+          true,
+          false,
+          true
+        ],
+        "role": "dialog",
+        "modal": "true",
+        "frames": [
+          "a4e909fdd2a7353bbe9772e8274a22472e5d69bbf8bc0582ec81defd752054b1",
+          "a4e909fdd2a7353bbe9772e8274a22472e5d69bbf8bc0582ec81defd752054b1",
+          "a4e909fdd2a7353bbe9772e8274a22472e5d69bbf8bc0582ec81defd752054b1",
+          "a4e909fdd2a7353bbe9772e8274a22472e5d69bbf8bc0582ec81defd752054b1",
+          "a4e909fdd2a7353bbe9772e8274a22472e5d69bbf8bc0582ec81defd752054b1"
+        ]
+      },
+      {
+        "action": "Close",
+        "boxes": {},
+        "focus": null,
+        "changes": [
+          true,
+          false,
+          true,
+          false,
+          true,
+          false,
+          true,
+          false,
+          true,
+          false
+        ]
+      },
+      {
+        "action": "Full",
+        "boxes": {
+          "panel": {
+            "x": 0,
+            "y": 0,
+            "width": 1024,
+            "height": 720
+          },
+          "fui-DrawerHeader": {
+            "x": 0,
+            "y": 0,
+            "width": 1023,
+            "height": 64
+          },
+          "heading": {
+            "x": 24,
+            "y": 26,
+            "width": 73.546875,
+            "height": 28
+          },
+          "Close": {
+            "x": 911,
+            "y": 24,
+            "width": 96,
+            "height": 32
+          },
+          "fui-DrawerBody": {
+            "x": 0,
+            "y": 64,
+            "width": 1023,
+            "height": 584
+          },
+          "fui-DrawerFooter": {
+            "x": 0,
+            "y": 648,
+            "width": 1023,
+            "height": 72
+          },
+          "Apply": {
+            "x": 24,
+            "y": 664,
+            "width": 96,
+            "height": 32
+          },
+          "Cancel": {
+            "x": 128,
+            "y": 664,
+            "width": 96,
+            "height": 32
+          }
+        },
+        "focus": "Close",
+        "changes": [
+          true,
+          false,
+          true,
+          false,
+          true,
+          false,
+          true,
+          false,
+          true,
+          false,
+          true
+        ],
+        "role": "dialog",
+        "modal": "true",
+        "frames": [
+          "079881fd2e1c68aaecf042b6e67368caf5f2cb042d6f59f831d44573f62efcc0",
+          "079881fd2e1c68aaecf042b6e67368caf5f2cb042d6f59f831d44573f62efcc0",
+          "079881fd2e1c68aaecf042b6e67368caf5f2cb042d6f59f831d44573f62efcc0",
+          "079881fd2e1c68aaecf042b6e67368caf5f2cb042d6f59f831d44573f62efcc0",
+          "079881fd2e1c68aaecf042b6e67368caf5f2cb042d6f59f831d44573f62efcc0"
+        ]
+      },
+      {
+        "action": "Close",
+        "boxes": {},
+        "focus": null,
+        "changes": [
+          true,
+          false,
+          true,
+          false,
+          true,
+          false,
+          true,
+          false,
+          true,
+          false,
+          true,
+          false
+        ]
+      },
+      {
+        "action": "Inline",
+        "boxes": {
+          "panel": {
+            "x": 704,
+            "y": 0,
+            "width": 320,
+            "height": 720
+          },
+          "fui-DrawerHeader": {
+            "x": 705,
+            "y": 0,
+            "width": 319,
+            "height": 64
+          },
+          "heading": {
+            "x": 729,
+            "y": 26,
+            "width": 73.546875,
+            "height": 28
+          },
+          "Close": {
+            "x": 912,
+            "y": 24,
+            "width": 96,
+            "height": 32
+          },
+          "fui-DrawerBody": {
+            "x": 705,
+            "y": 64,
+            "width": 319,
+            "height": 584
+          },
+          "fui-DrawerFooter": {
+            "x": 705,
+            "y": 648,
+            "width": 319,
+            "height": 72
+          },
+          "Apply": {
+            "x": 729,
+            "y": 664,
+            "width": 96,
+            "height": 32
+          },
+          "Cancel": {
+            "x": 833,
+            "y": 664,
+            "width": 96,
+            "height": 32
+          }
+        },
+        "focus": "Inline",
+        "changes": [
+          true,
+          false,
+          true,
+          false,
+          true,
+          false,
+          true,
+          false,
+          true,
+          false,
+          true,
+          false,
+          true
+        ],
+        "role": null,
+        "modal": null,
+        "frames": [
+          "2828d27111625c1a8cd32359b6ab897310e028ae14a7b0232727b46595452d5b",
+          "2828d27111625c1a8cd32359b6ab897310e028ae14a7b0232727b46595452d5b",
+          "2828d27111625c1a8cd32359b6ab897310e028ae14a7b0232727b46595452d5b",
+          "2828d27111625c1a8cd32359b6ab897310e028ae14a7b0232727b46595452d5b",
+          "2828d27111625c1a8cd32359b6ab897310e028ae14a7b0232727b46595452d5b"
+        ]
+      },
+      {
+        "action": "Close",
+        "boxes": {},
+        "focus": null,
+        "changes": [
+          true,
+          false,
+          true,
+          false,
+          true,
+          false,
+          true,
+          false,
+          true,
+          false,
+          true,
+          false,
+          true,
+          false
+        ]
+      }
+    ]
+  }
+}

@@ -1,7 +1,7 @@
 {
   "engine": "quickjs",
   "version": "9.75.0",
-  "cliSha256": "9f7f5a485942ef689b47e1fdfd689ebe0849c3c9fe83076fcc0445c78167ffbd",
+  "cliSha256": "ba98e8103e82dc3a21fa690d8c32864983ec43d58707ba4f07ecbc3ee5e91365",
   "cases": {
     "light-1": [
       {
@@ -196,20 +196,131 @@
       }
     ]
   },
-  "issues": [],
+  "issues": [
+    [
+      "light-1",
+      "named click",
+      [
+        {
+          "action": "click",
+          "code": "RV9401",
+          "message": "Step 5 {\"click\":\"Permissions\"}: Element is outside the active scope",
+          "severity": "error",
+          "step": 5
+        }
+      ]
+    ],
+    [
+      "light-2",
+      "named click",
+      [
+        {
+          "action": "click",
+          "code": "RV9401",
+          "message": "Step 5 {\"click\":\"Permissions\"}: Element is outside the active scope",
+          "severity": "error",
+          "step": 5
+        }
+      ]
+    ],
+    [
+      "dark-1",
+      "named click",
+      [
+        {
+          "action": "click",
+          "code": "RV9401",
+          "message": "Step 5 {\"click\":\"Permissions\"}: Element is outside the active scope",
+          "severity": "error",
+          "step": 5
+        }
+      ]
+    ],
+    [
+      "dark-2",
+      "named click",
+      [
+        {
+          "action": "click",
+          "code": "RV9401",
+          "message": "Step 5 {\"click\":\"Permissions\"}: Element is outside the active scope",
+          "severity": "error",
+          "step": 5
+        }
+      ]
+    ]
+  ],
   "sources": {
     "catalog/field-links-react.json": "287495c676d205045f9bcaf0ef73e379f8b90ae392da010053e612d59cbb8bf3",
-    "examples/field-links/App.ruvue": "9eb433f968fe15aa54568b6da5df3aa6def2e2db047fb63a79b3467e6a2edbec",
+    "examples/field-links/App.ruvue": "c72b5cab68ead341765373566e04a84bea93597b799f334d2764f045c9fac094",
     "examples/field-links/test.json": "020e3972098d48626a0ca64eb736c96106e907cc7b67da324dcc3003b7d6343b",
-    "tools/field_links.py": "99df42ee75b26ab291a4c26a2a220b3bf3ae9ba3afbfc498633ab301cd468c9c",
+    "tools/field_links.py": "9ac78e92f305fbec4d89e635d47d0fc20426e52365071237447b79c7da19ef6f",
     "tools/preview.py": "77d19d5823b1c66f26911b0f5eb45f061332560c4773998e5d6f829a4b676243",
-    "crates/rufluent/components/Theme.ruvue": "9722f7d9752969c9ee2a418fa242b703df13e8fd1b1ecc86a7dc30f2956e384b",
-    "crates/rufluent/components/forms/Checkbox.ruvue": "fc20b74776805b72a5798cb29e640c811929376adaa28861ef63de003b3088c6",
-    "crates/rufluent/components/forms/Field.ruvue": "b71b0bb2f45326fd47795369d96d034560952ec4e6eb99ae67c6803ccd42b96d",
-    "crates/rufluent/components/forms/Label.ruvue": "7ee0985d1bd238bf8b1d2bfb79b5109c1d85e46c63ab49d3527b5ffa8434e848",
+    "crates/rufluent/components/RTheme.ruvue": "9722f7d9752969c9ee2a418fa242b703df13e8fd1b1ecc86a7dc30f2956e384b",
+    "crates/rufluent/components/forms/RCheckbox.ruvue": "76671a83ef8d7134c2e3771d00102c6f61161c359ecd259c09af15a154b63cdb",
+    "crates/rufluent/components/forms/RField.ruvue": "6290cf5bc2569cc53d9819c88be16cba0bfa550a9b1deef2ab90154775d922b5",
+    "crates/rufluent/components/forms/RLabel.ruvue": "b8a9962cc355ddfc69f69b263c7f411a2482db5c99590be93fd39c501fc4e7f9",
     "tools/reference/field-links.jsx": "1ba98ea09c9675d79d63dfaf3c95ff11e9e637f8336d92555420ab8ade0c7962",
     "tools/reference/field-links.cjs": "f6900474848f2e1a20340348559e71b37a7d9f0c9dbca7369966fd06f2e2dafd",
     "tools/reference/stable.cjs": "c8ad7ca241ac44693449bdefa43a9a9eed466e94f1b415799598702ef31a607c",
     "tools/reference/package-lock.json": "a3e002df9d629a3cf0c1761b0410df6fec4904d21507d502060c96c027c85a1c"
+  },
+  "activation": {
+    "light-1": {
+      "points": {
+        "Permissions": [
+          41,
+          12
+        ],
+        "Options": [
+          24,
+          106
+        ]
+      },
+      "pointer": true,
+      "named": false
+    },
+    "light-2": {
+      "points": {
+        "Permissions": [
+          41,
+          12
+        ],
+        "Options": [
+          24,
+          106
+        ]
+      },
+      "pointer": true,
+      "named": false
+    },
+    "dark-1": {
+      "points": {
+        "Permissions": [
+          41,
+          12
+        ],
+        "Options": [
+          24,
+          106
+        ]
+      },
+      "pointer": true,
+      "named": false
+    },
+    "dark-2": {
+      "points": {
+        "Permissions": [
+          41,
+          12
+        ],
+        "Options": [
+          24,
+          106
+        ]
+      },
+      "pointer": true,
+      "named": false
+    }
   }
 }

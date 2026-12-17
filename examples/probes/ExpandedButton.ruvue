@@ -3,7 +3,7 @@ const opened = ref(false)
 function toggle() { opened.value = !opened.value }
 </script>
 <template>
-  <Window width="240px" height="120px">
-    <div role="button" aria-label="Details" :aria-expanded="opened" @click="toggle"><Text>Details</Text></div>
-  </Window>
+  <window width="240px" height="120px">
+    <div role="button" aria-label="Details" :aria-expanded="opened" @click="toggle"><text>Details</text></div>
+  </window>
 </template>

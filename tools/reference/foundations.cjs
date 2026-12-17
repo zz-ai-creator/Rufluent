@@ -23,7 +23,9 @@ async function run(){
         const {x,y,width,height}=el.getBoundingClientRect()
         const {color,backgroundColor,fontSize,lineHeight,fontWeight,borderRadius,padding,border}=getComputedStyle(el)
         const line=getComputedStyle(el,'::before').borderTop
-        return {x,y,width,height,color,backgroundColor,fontSize,lineHeight,fontWeight,borderRadius,padding,border,line,text:el.textContent}
+        const initials=el.querySelector('.fui-Avatar__initials')
+        const initialsColor=initials?getComputedStyle(initials).color:undefined
+        return {x,y,width,height,initialsColor,color,backgroundColor,fontSize,lineHeight,fontWeight,borderRadius,padding,border,line,text:el.textContent}
       }))
       assert.equal(rows.length,7)
       report.cases[key]={hashes,rows}

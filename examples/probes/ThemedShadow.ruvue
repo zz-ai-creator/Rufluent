@@ -1,5 +1,5 @@
 <template>
-  <Window width="200px" height="140px"><div class="surface"/></Window>
+  <window width="200px" height="140px"><div class="surface"/></window>
 </template>
 <style scoped>
 .surface { color-scheme: light dark; width: 140px; height: 100px; box-shadow: 0 0 2px light-dark(#0000001f,#0000003d), 0 8px 16px light-dark(#00000024,#00000047); }

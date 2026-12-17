@@ -1,36 +1,36 @@
 <script setup lang="ts">
-import Menu from '../../crates/rufluent/components/overlay/Menu.ruvue'
-import MenuTrigger from '../../crates/rufluent/components/overlay/MenuTrigger.ruvue'
-import MenuPopover from '../../crates/rufluent/components/overlay/MenuPopover.ruvue'
-import MenuList from '../../crates/rufluent/components/overlay/MenuList.ruvue'
-import MenuItem from '../../crates/rufluent/components/overlay/MenuItem.ruvue'
-import MenuSubTrigger from '../../crates/rufluent/components/overlay/MenuSubTrigger.ruvue'
-import Arrow from '../../crates/rufluent/icons/Arrow.ruvue'
+import RMenu from '../../crates/rufluent/components/overlay/RMenu.ruvue'
+import RMenuTrigger from '../../crates/rufluent/components/overlay/RMenuTrigger.ruvue'
+import RMenuPopover from '../../crates/rufluent/components/overlay/RMenuPopover.ruvue'
+import RMenuList from '../../crates/rufluent/components/overlay/RMenuList.ruvue'
+import RMenuItem from '../../crates/rufluent/components/overlay/RMenuItem.ruvue'
+import RMenuSubTrigger from '../../crates/rufluent/components/overlay/RMenuSubTrigger.ruvue'
+import RArrow from '../../crates/rufluent/icons/RArrow.ruvue'
 const opened = ref(false)
 const sub = ref(false)
 function reset() { sub.value = false }
 </script>
 <template>
   <div class="row">
-    <Menu v-model="opened" @openChange="reset">
-      <MenuTrigger label="Actions"/>
+    <RMenu v-model="opened" @openChange="reset">
+      <RMenuTrigger label="Actions"/>
       <dialog class="host" popover="auto" v-model="opened" width="138px" height="76px" gap="0px" @close="reset">
-        <MenuPopover>
-          <MenuList>
-            <MenuItem label="Copy"><template #icon><Arrow/></template></MenuItem>
-            <MenuSubTrigger label="More" v-model="sub"/>
+        <RMenuPopover>
+          <RMenuList>
+            <RMenuItem label="Copy"><template #icon><RArrow/></template></RMenuItem>
+            <RMenuSubTrigger label="More" v-model="sub"/>
             <dialog class="host" popover="auto" v-model="sub" width="138px" height="76px" gap="0px">
-              <MenuPopover>
-                <MenuList>
-                  <MenuItem label="Save"/>
-                  <MenuItem label="Print"/>
-                </MenuList>
-              </MenuPopover>
+              <RMenuPopover>
+                <RMenuList>
+                  <RMenuItem label="Save"/>
+                  <RMenuItem label="Print"/>
+                </RMenuList>
+              </RMenuPopover>
             </dialog>
-          </MenuList>
-        </MenuPopover>
+          </RMenuList>
+        </RMenuPopover>
       </dialog>
-    </Menu>
+    </RMenu>
   </div>
 </template>
 <style scoped>

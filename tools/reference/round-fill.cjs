@@ -6,7 +6,7 @@ async function run(){
   fs.mkdirSync(root,{recursive:true})
   const source=fs.readFileSync('../../examples/probes/RoundFill.ruvue','utf8')
   const style=source.split('<style scoped>')[1].split('</style>')[0]
-  const body=source.split('<Window width="128px" height="128px">')[1].split('</Window>')[0].replaceAll('/>','></div>').replaceAll('Text','span')
+  const body=source.split('<window width="128px" height="128px">')[1].split('</window>')[0].replaceAll('/>','></div>').replace(/<(\/?)text\b/g,'<$1span')
   const browser=await chromium.launch({channel:'chrome',headless:true})
   try{
     const report={browser:browser.version(),frames:{},bounds:{}}

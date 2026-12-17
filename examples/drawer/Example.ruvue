@@ -1,0 +1,44 @@
+<script setup lang="ts">
+import RButton from '../../crates/rufluent/components/RButton.ruvue'
+import RInlineDrawer from '../../crates/rufluent/components/overlay/RInlineDrawer.ruvue'
+import ROverlayDrawer from '../../crates/rufluent/components/overlay/ROverlayDrawer.ruvue'
+import Panel from './Panel.ruvue'
+const position = ref('start')
+const size = ref('small')
+const opened = ref(false)
+const inlineOpen = ref(false)
+const emit = defineEmits<{ changed: [open: boolean] }>()
+function open(label: string) {
+  position.value = label === "End" ? "end" : label === "Bottom" ? "bottom" : "start"
+  size.value = ["Medium", "Large", "Full"].includes(label) ? label.toLowerCase() : "small"
+  inlineOpen.value = label === "Inline"
+  opened.value = !inlineOpen.value
+  emit("changed", true)
+}
+function close() {
+  opened.value = false
+  inlineOpen.value = false
+  emit("changed", false)
+}
+</script>
+<template>
+  <div class="layout">
+    <div class="commands">
+      <RButton label="Start" @pressed="open"/>
+      <RButton label="End" @pressed="open"/>
+      <RButton label="Bottom" @pressed="open"/>
+      <RButton label="Medium" @pressed="open"/>
+      <RButton label="Large" @pressed="open"/>
+      <RButton label="Full" @pressed="open"/>
+      <RButton label="Inline" @pressed="open"/>
+    </div>
+    <RInlineDrawer v-show="inlineOpen" position="end"><Panel @close="close"/></RInlineDrawer>
+    <dialog v-model="opened" width="1024px" height="720px" @close="close">
+      <ROverlayDrawer :size="size" :position="position" @openChange="close"><Panel @close="close"/></ROverlayDrawer>
+    </dialog>
+  </div>
+</template>
+<style scoped>
+.layout { width: 100%; height: 100%; flex-direction: row; }
+.commands { flex: 1 1 auto; min-width: 0px; flex-direction: row; flex-wrap: wrap; align-items: flex-start; align-content: flex-start; gap: 8px; padding: 16px; }
+</style>

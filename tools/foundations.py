@@ -12,8 +12,8 @@ cli, renderer = sys.argv[1:3]
 engine = sys.argv[3] if len(sys.argv)>3 else "quickjs"
 root = Path(".local/m10/foundations")
 entry = Path("examples/foundations/App.ruvue")
-files = [entry,entry.with_name("Content.ruvue"),*sorted(Path("crates/rufluent/components/foundations").glob("*.ruvue")),Path("crates/rufluent/icons/Arrow.ruvue"),
-         Path("crates/rufluent/components/Theme.ruvue"), Path("tools/foundations.py"),Path("tools/preview.py"),
+files = [Path("crates/rufluent/icons/RPerson.ruvue"),entry,entry.with_name("Content.ruvue"),*sorted(Path("crates/rufluent/components/foundations").glob("*.ruvue")),Path("crates/rufluent/icons/RArrow.ruvue"),
+         Path("crates/rufluent/components/RTheme.ruvue"), Path("tools/foundations.py"),Path("tools/preview.py"),
          *[Path("tools/reference")/name for name in ("foundations.cjs","foundations.jsx","stable.cjs","package-lock.json")]]
 ref = json.loads((root/"reference.json").read_text())
 if ref["version"]!="9.75.0" or set(ref["cases"])!={"light-1","light-2","dark-1","dark-2"}:
@@ -55,7 +55,8 @@ for key,case in ref["cases"].items():
     rows = []
     steps = []
     if "structure" in tree:
-        children = [node["id"] for node in tree["structure"] if node["parent"]==2]
+        mounted = {node["template"]:i for i,node in enumerate(nodes)}
+        children = [mounted[node["id"]] for node in tree["structure"] if node["parent"]==2]
         layout = [n["type"] for n in nodes]
     elif layout != [n["type"] for n in nodes]:
         raise ValueError("Different node structure during replay")
@@ -65,7 +66,7 @@ for key,case in ref["cases"].items():
             end = next((i for i in children if i > index),len(nodes))
             if [node["text"] for node in nodes[index:end] if node["text"]]!=[row["text"]]:
                 raise ValueError("Incorrect text")
-            color = bytes(map(int,re.findall(r"\d+",row["color"]))).hex()
+            color = bytes(map(int,re.findall(r"\d+",row.get("initialsColor",row["color"])))).hex()
             steps.append({"assertStyle":dict(label=row["text"],color="#"+color,
                 fontSize=int(row["fontSize"][:-2]),fontWeight=int(row["fontWeight"]))})
         def edges(box):

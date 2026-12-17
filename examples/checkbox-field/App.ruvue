@@ -1,9 +1,9 @@
 <script setup lang="ts">
-import Theme from '../../crates/rufluent/components/Theme.ruvue'
+import RTheme from '../../crates/rufluent/components/RTheme.ruvue'
 import Permissions from './Permissions.ruvue'
 </script>
 <template>
-  <Window width="360px" height="360px">
-    <Theme><Permissions/></Theme>
-  </Window>
+  <window width="360px" height="360px">
+    <RTheme><Permissions/></RTheme>
+  </window>
 </template>

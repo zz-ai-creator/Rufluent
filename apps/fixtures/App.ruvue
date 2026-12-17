@@ -1,0 +1,10 @@
+<script setup>
+import Pilot from './Pilot.ruvue'
+const mode = ref("Auto")
+const locked = ref(false)
+</script>
+<template>
+  <window title="Rufluent" width="360px" height="200px">
+    <Pilot v-model="mode" :disabled="locked"/>
+  </window>
+</template>

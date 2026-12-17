@@ -16,8 +16,8 @@ root = Path(".local/m10")/suite
 ref = json.loads((root/"reference.json").read_text())
 entry = Path("examples")/suite/"App.ruvue"
 files = [entry,entry.with_name("Samples.ruvue" if samples else "Presets.ruvue"),Path("tools/typography.py"),Path("tools/preview.py"),
-         Path("catalog/themes.json"),Path("tools/presets.py"),Path("crates/rufluent/components/Theme.ruvue"),
-         *([Path("crates/rufluent/components/foundations/Text.ruvue")] if samples else sorted(Path("crates/rufluent/components/typography").glob("*.ruvue"))),
+         Path("catalog/themes.json"),Path("tools/presets.py"),Path("crates/rufluent/components/RTheme.ruvue"),
+         *([Path("crates/rufluent/components/foundations/RText.ruvue")] if samples else sorted(Path("crates/rufluent/components/typography").glob("*.ruvue"))),
          *[Path("tools/reference")/n for n in ("typography.cjs","typography.jsx","stable.cjs","package-lock.json")]]
 report = dict(engine=engine,cliSha256=digest(Path(cli)),browser=ref["browser"],version=ref["version"],
               sources={p.as_posix():digest(p) for p in files},cases={},issues=[])

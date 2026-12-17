@@ -22,7 +22,7 @@ const props = defineProps<{{ small: boolean; large: boolean; disabled: boolean }
 .muted {{ color: var(--disabledInk); }}
 </style>
 """
-target = icons/"ChevronDown.ruvue"
+target = icons/"RChevronDown.ruvue"
 if "--check" in sys.argv:
     if target.read_bytes() != source.encode("utf8"):
         raise SystemExit("Stale ChevronDown projection")

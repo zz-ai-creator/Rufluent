@@ -1,22 +1,22 @@
 <script setup>
-import Theme from '../../crates/rufluent/components/Theme.ruvue'
-import Button from '../../crates/rufluent/components/Button.ruvue'
+import RTheme from '../../crates/rufluent/components/RTheme.ruvue'
+import RButton from '../../crates/rufluent/components/RButton.ruvue'
 </script>
 <template>
-  <Window width="180px" height="400px">
-    <Theme>
+  <window width="180px" height="400px">
+    <RTheme>
       <div class="stack">
-        <Button appearance="primary" label="Save" ariaLabel="Primary"/>
-        <Button appearance="secondary" label="Save" ariaLabel="Secondary"/>
-        <Button appearance="outline" label="Save" ariaLabel="Outline"/>
-        <Button appearance="subtle" label="Save" ariaLabel="Subtle"/>
-        <Button appearance="transparent" label="Save" ariaLabel="Transparent"/>
-        <Button shape="square" label="Save" ariaLabel="Square"/>
-        <Button shape="circular" label="Save" ariaLabel="Circular"/>
-        <Button appearance="primary" disabled label="Save" ariaLabel="Disabled"/>
+        <RButton appearance="primary" label="Save" ariaLabel="Primary"/>
+        <RButton appearance="secondary" label="Save" ariaLabel="Secondary"/>
+        <RButton appearance="outline" label="Save" ariaLabel="Outline"/>
+        <RButton appearance="subtle" label="Save" ariaLabel="Subtle"/>
+        <RButton appearance="transparent" label="Save" ariaLabel="Transparent"/>
+        <RButton shape="square" label="Save" ariaLabel="Square"/>
+        <RButton shape="circular" label="Save" ariaLabel="Circular"/>
+        <RButton appearance="primary" disabled label="Save" ariaLabel="Disabled"/>
       </div>
-    </Theme>
-  </Window>
+    </RTheme>
+  </window>
 </template>
 <style scoped>
 .stack { padding: 16px; gap: 16px; flex-direction: column; align-items: flex-start; }

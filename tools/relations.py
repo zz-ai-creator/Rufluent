@@ -13,8 +13,8 @@ ref=Path("catalog/relations-react.json")
 web=json.loads(ref.read_text())
 assert web["version"]=="9.75.0"
 files=[ref,Path("tools/lifetime.py"),Path("tools/relations.py"),Path("tools/preview.py"),Path("examples/field-links/Dynamic.ruvue"),
-       *Path("examples/relations").glob("*.ruvue"),*Path("crates/rufluent/components/overlay").glob("Menu*.ruvue"),
-       *[Path("crates/rufluent/components")/name for name in ("Theme.ruvue","Button.ruvue","forms/Checkbox.ruvue","forms/Field.ruvue","forms/Label.ruvue")],
+       *Path("examples/relations").glob("*.ruvue"),*Path("crates/rufluent/components/overlay").glob("RMenu*.ruvue"),
+       *[Path("crates/rufluent/components")/name for name in ("RTheme.ruvue","RButton.ruvue","forms/RCheckbox.ruvue","forms/RField.ruvue","forms/RLabel.ruvue")],
        *[Path("tools/reference")/name for name in ("relations.jsx","relations.cjs","stable.cjs","package-lock.json")]]
 report=dict(cliSha256=digest(Path(cli)),engine=engine,version=web["version"],cases={},issues=[],
             sources={p.as_posix():digest(p) for p in sorted(files)})

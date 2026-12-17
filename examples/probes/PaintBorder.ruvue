@@ -4,10 +4,10 @@ const count = ref(0)
 function press() { count.value++ }
 </script>
 <template>
-  <Window width="240px" height="112px" class="page">
-    <div class="box" accessible-label="Action" @click="press"><Text>Action</Text></div>
+  <window width="240px" height="112px" class="page">
+    <div class="box" accessible-label="Action" @click="press"><text>Action</text></div>
     <input class="editor" accessible-label="Name" v-model="value"/>
-  </Window>
+  </window>
 </template>
 <style scoped>
 .page { display: flex; flex-direction: column; gap: 16px; padding: 16px; background: #292929; }

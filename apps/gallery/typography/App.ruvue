@@ -1,7 +1,0 @@
-<script setup>
-import Theme from '../../../crates/rufluent/components/Theme.ruvue'
-import Presets from '../../../examples/typography/Presets.ruvue'
-</script>
-<template>
-  <Window title="Typography" width="480px" height="640px"><Theme><Presets/></Theme></Window>
-</template>

@@ -1,11 +1,11 @@
 {
   "sources": {
     "examples/probes/Names.ruvue": "02a5f6977510a53448e20971c2fc9d355cdf097e8beb629391deacefe3f0c8f6",
-    "crates/rufluent/components/Button.ruvue": "ff75ab57140535c14de947781f0b04c62da8b95303c06ca4a6ce94cb8ce08527",
+    "crates/rufluent/components/Button.ruvue": "78218c51ab9b5ed54524073bbe3bc66dd2c8cfdb61424deac27437ad8f47ba23",
     "crates/rufluent/components/Theme.ruvue": "9722f7d9752969c9ee2a418fa242b703df13e8fd1b1ecc86a7dc30f2956e384b",
     "tools/names.py": "2f79f47f9fa2a42357cfd64ea13d6ab2b7f42e891f282830e661caa8c35a351d"
   },
-  "cliSha256": "f1e1996d044588788e898aa14dff469880e8a3f1778a98f07c6a7fa53f04e3cb",
+  "cliSha256": "8345c717103b99cbd0374da6978593389cddc3a0fde76a8627a578abf84dfd69",
   "labels": [
     "Save",
     "Send"

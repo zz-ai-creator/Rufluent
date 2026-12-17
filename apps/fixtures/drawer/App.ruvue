@@ -1,0 +1,7 @@
+<script setup>
+import RTheme from '../../../crates/rufluent/components/RTheme.ruvue'
+import Example from '../../../examples/drawer/Example.ruvue'
+</script>
+<template>
+  <window width="1024px" height="720px"><RTheme><Example/></RTheme></window>
+</template>

@@ -1,39 +1,39 @@
 <script setup>
-import Breadcrumb from '../../crates/rufluent/components/navigation/Breadcrumb.ruvue'
-import BreadcrumbItem from '../../crates/rufluent/components/navigation/BreadcrumbItem.ruvue'
-import BreadcrumbButton from '../../crates/rufluent/components/navigation/BreadcrumbButton.ruvue'
-import BreadcrumbDivider from '../../crates/rufluent/components/navigation/BreadcrumbDivider.ruvue'
+import RBreadcrumb from '../../crates/rufluent/components/navigation/RBreadcrumb.ruvue'
+import RBreadcrumbItem from '../../crates/rufluent/components/navigation/RBreadcrumbItem.ruvue'
+import RBreadcrumbButton from '../../crates/rufluent/components/navigation/RBreadcrumbButton.ruvue'
+import RBreadcrumbDivider from '../../crates/rufluent/components/navigation/RBreadcrumbDivider.ruvue'
 </script>
 <template>
   <div class="stack">
-    <Breadcrumb>
-      <BreadcrumbItem><BreadcrumbButton label="Home" ariaLabel="Home 0"/></BreadcrumbItem>
-      <BreadcrumbDivider/>
-      <BreadcrumbItem><BreadcrumbButton label="Files" ariaLabel="Files 0"/></BreadcrumbItem>
-      <BreadcrumbDivider/>
-      <BreadcrumbItem><BreadcrumbButton label="Draft" ariaLabel="Draft 0" current/></BreadcrumbItem>
-    </Breadcrumb>
-    <Breadcrumb>
-      <BreadcrumbItem><BreadcrumbButton label="Home" ariaLabel="Home 1" size="small"/></BreadcrumbItem>
-      <BreadcrumbDivider size="small"/>
-      <BreadcrumbItem><BreadcrumbButton label="Files" ariaLabel="Files 1" size="small"/></BreadcrumbItem>
-      <BreadcrumbDivider size="small"/>
-      <BreadcrumbItem><BreadcrumbButton label="Draft" ariaLabel="Draft 1" size="small" current/></BreadcrumbItem>
-    </Breadcrumb>
-    <Breadcrumb>
-      <BreadcrumbItem><BreadcrumbButton label="Home" ariaLabel="Home 2" size="large"/></BreadcrumbItem>
-      <BreadcrumbDivider size="large"/>
-      <BreadcrumbItem><BreadcrumbButton label="Files" ariaLabel="Files 2" size="large"/></BreadcrumbItem>
-      <BreadcrumbDivider size="large"/>
-      <BreadcrumbItem><BreadcrumbButton label="Draft" ariaLabel="Draft 2" size="large" current/></BreadcrumbItem>
-    </Breadcrumb>
-    <Breadcrumb rtl>
-      <BreadcrumbItem><BreadcrumbButton label="Home" ariaLabel="Home 3"/></BreadcrumbItem>
-      <BreadcrumbDivider rtl/>
-      <BreadcrumbItem><BreadcrumbButton label="Files" ariaLabel="Files 3"/></BreadcrumbItem>
-      <BreadcrumbDivider rtl/>
-      <BreadcrumbItem><BreadcrumbButton label="Draft" ariaLabel="Draft 3" current/></BreadcrumbItem>
-    </Breadcrumb>
+    <RBreadcrumb>
+      <RBreadcrumbItem><RBreadcrumbButton label="Home" ariaLabel="Home 0"/></RBreadcrumbItem>
+      <RBreadcrumbDivider/>
+      <RBreadcrumbItem><RBreadcrumbButton label="Files" ariaLabel="Files 0"/></RBreadcrumbItem>
+      <RBreadcrumbDivider/>
+      <RBreadcrumbItem><RBreadcrumbButton label="Draft" ariaLabel="Draft 0" current/></RBreadcrumbItem>
+    </RBreadcrumb>
+    <RBreadcrumb>
+      <RBreadcrumbItem><RBreadcrumbButton label="Home" ariaLabel="Home 1" size="small"/></RBreadcrumbItem>
+      <RBreadcrumbDivider size="small"/>
+      <RBreadcrumbItem><RBreadcrumbButton label="Files" ariaLabel="Files 1" size="small"/></RBreadcrumbItem>
+      <RBreadcrumbDivider size="small"/>
+      <RBreadcrumbItem><RBreadcrumbButton label="Draft" ariaLabel="Draft 1" size="small" current/></RBreadcrumbItem>
+    </RBreadcrumb>
+    <RBreadcrumb>
+      <RBreadcrumbItem><RBreadcrumbButton label="Home" ariaLabel="Home 2" size="large"/></RBreadcrumbItem>
+      <RBreadcrumbDivider size="large"/>
+      <RBreadcrumbItem><RBreadcrumbButton label="Files" ariaLabel="Files 2" size="large"/></RBreadcrumbItem>
+      <RBreadcrumbDivider size="large"/>
+      <RBreadcrumbItem><RBreadcrumbButton label="Draft" ariaLabel="Draft 2" size="large" current/></RBreadcrumbItem>
+    </RBreadcrumb>
+    <RBreadcrumb rtl>
+      <RBreadcrumbItem><RBreadcrumbButton label="Home" ariaLabel="Home 3"/></RBreadcrumbItem>
+      <RBreadcrumbDivider rtl/>
+      <RBreadcrumbItem><RBreadcrumbButton label="Files" ariaLabel="Files 3"/></RBreadcrumbItem>
+      <RBreadcrumbDivider rtl/>
+      <RBreadcrumbItem><RBreadcrumbButton label="Draft" ariaLabel="Draft 3" current/></RBreadcrumbItem>
+    </RBreadcrumb>
   </div>
 </template>
 <style scoped>

@@ -1,6 +1,6 @@
 <script setup lang="ts">
-import Checkbox from '../../crates/rufluent/components/forms/Checkbox.ruvue'
-import Field from '../../crates/rufluent/components/forms/Field.ruvue'
+import RCheckbox from '../../crates/rufluent/components/forms/RCheckbox.ruvue'
+import RField from '../../crates/rufluent/components/forms/RField.ruvue'
 const props = withDefaults(defineProps<{ initialMixed?: boolean }>(), { initialMixed: false })
 const partial = ref<boolean>(props.initialMixed)
 const access = ref(false)
@@ -13,12 +13,12 @@ const roundPartial = ref<boolean>(props.initialMixed)
 </script>
 <template>
   <div class="stack">
-    <Field label="Permissions" controlId="permission" hint="Select all" required validationMessage="Check permissions">
-      <Checkbox label="Access" v-model:mixed="partial" v-model="access"/>
-    </Field>
-    <Checkbox label="Locked" v-model:mixed="lockedPartial" disabled v-model="locked"/>
-    <Checkbox label="Large" v-model:mixed="largePartial" size="large" v-model="large"/>
-    <Checkbox label="Round" v-model:mixed="roundPartial" shape="circular" labelPosition="before" v-model="round"/>
+    <RField label="Permissions" controlId="permission" hint="Select all" required validationMessage="Check permissions">
+      <RCheckbox label="Access" v-model:mixed="partial" v-model="access"/>
+    </RField>
+    <RCheckbox label="Locked" v-model:mixed="lockedPartial" disabled v-model="locked"/>
+    <RCheckbox label="Large" v-model:mixed="largePartial" size="large" v-model="large"/>
+    <RCheckbox label="Round" v-model:mixed="roundPartial" shape="circular" labelPosition="before" v-model="round"/>
   </div>
 </template>
 <style scoped>

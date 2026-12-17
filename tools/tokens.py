@@ -76,10 +76,10 @@ source = """<template>
   font-family: "Segoe UI", sans-serif;
 """
 providers = {
-    "components/Theme.ruvue": order[0:2],
-    "themes/Teams.ruvue": order[2:4],
-    "themes/TeamsV21.ruvue": order[4:6],
-    "themes/HighContrast.ruvue": (order[6],order[6]),
+    "components/RTheme.ruvue": order[0:2],
+    "themes/RTeams.ruvue": order[2:4],
+    "themes/RTeamsV21.ruvue": order[4:6],
+    "themes/RHighContrast.ruvue": (order[6],order[6]),
 }
 for filename, (light, dark) in providers.items():
     rules = []

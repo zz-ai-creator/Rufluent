@@ -1,7 +1,7 @@
 <script setup lang="ts">
-import Theme from '../../crates/rufluent/components/Theme.ruvue'
-import Input from '../../crates/rufluent/components/Input.ruvue'
-import Select from '../../crates/rufluent/components/Select.ruvue'
+import RTheme from '../../crates/rufluent/components/RTheme.ruvue'
+import RInput from '../../crates/rufluent/components/RInput.ruvue'
+import RSelect from '../../crates/rufluent/components/RSelect.ruvue'
 const name = ref("Alex")
 const mode = ref("Auto")
 const edits = ref(0)
@@ -24,18 +24,18 @@ function reset() {
 }
 </script>
 <template>
-  <Window width="320px" height="320px">
-    <Theme>
+  <window width="320px" height="320px">
+    <RTheme>
       <div class="form">
-        <Input ariaLabel="Name" v-model="name" @update:modelValue="edited"/>
-        <Select ariaLabel="Mode" v-model="mode" @change="record"/>
-        <Text :text="summary"/>
-        <Text :text="log"/>
-        <Text :text="editLog"/>
-        <div @click="reset" accessible-label="Reset"><Text>Reset</Text></div>
+        <RInput ariaLabel="Name" v-model="name" @update:modelValue="edited"/>
+        <RSelect ariaLabel="Mode" v-model="mode" @change="record"/>
+        <text :text="summary"/>
+        <text :text="log"/>
+        <text :text="editLog"/>
+        <div @click="reset" accessible-label="Reset"><text>Reset</text></div>
       </div>
-    </Theme>
-  </Window>
+    </RTheme>
+  </window>
 </template>
 <style scoped>
 .form { flex-direction: column; gap: 12px; padding: 16px; }

@@ -47,7 +47,7 @@
         32.0
       ],
       "maxError": 0.0,
-      "changedPixels": 344
+      "changedPixels": 336
     },
     "light-1-smallPlain-select": {
       "expected": [
@@ -59,7 +59,7 @@
         24.0
       ],
       "maxError": 0.0,
-      "changedPixels": 177
+      "changedPixels": 53
     },
     "light-1-mediumPlain-select": {
       "expected": [
@@ -71,7 +71,7 @@
         32.0
       ],
       "maxError": 0.0,
-      "changedPixels": 228
+      "changedPixels": 70
     },
     "light-1-largePlain-select": {
       "expected": [
@@ -83,7 +83,7 @@
         40.0
       ],
       "maxError": 0.0,
-      "changedPixels": 259
+      "changedPixels": 72
     },
     "light-1-invalid-select": {
       "expected": [
@@ -95,7 +95,7 @@
         32.0
       ],
       "maxError": 0.0,
-      "changedPixels": 218
+      "changedPixels": 60
     },
     "light-2-smallPlain-input": {
       "expected": [
@@ -143,7 +143,7 @@
         32.0
       ],
       "maxError": 0.0,
-      "changedPixels": 1083
+      "changedPixels": 1081
     },
     "light-2-smallPlain-select": {
       "expected": [
@@ -155,7 +155,7 @@
         24.0
       ],
       "maxError": 0.0,
-      "changedPixels": 459
+      "changedPixels": 109
     },
     "light-2-mediumPlain-select": {
       "expected": [
@@ -167,7 +167,7 @@
         32.0
       ],
       "maxError": 0.0,
-      "changedPixels": 522
+      "changedPixels": 142
     },
     "light-2-largePlain-select": {
       "expected": [
@@ -179,7 +179,7 @@
         40.0
       ],
       "maxError": 0.0,
-      "changedPixels": 586
+      "changedPixels": 139
     },
     "light-2-invalid-select": {
       "expected": [
@@ -191,7 +191,7 @@
         32.0
       ],
       "maxError": 0.0,
-      "changedPixels": 492
+      "changedPixels": 112
     },
     "dark-1-smallPlain-input": {
       "expected": [
@@ -239,7 +239,7 @@
         32.0
       ],
       "maxError": 0.0,
-      "changedPixels": 348
+      "changedPixels": 340
     },
     "dark-1-smallPlain-select": {
       "expected": [
@@ -251,7 +251,7 @@
         24.0
       ],
       "maxError": 0.0,
-      "changedPixels": 177
+      "changedPixels": 53
     },
     "dark-1-mediumPlain-select": {
       "expected": [
@@ -263,7 +263,7 @@
         32.0
       ],
       "maxError": 0.0,
-      "changedPixels": 225
+      "changedPixels": 69
     },
     "dark-1-largePlain-select": {
       "expected": [
@@ -275,7 +275,7 @@
         40.0
       ],
       "maxError": 0.0,
-      "changedPixels": 258
+      "changedPixels": 71
     },
     "dark-1-invalid-select": {
       "expected": [
@@ -287,7 +287,7 @@
         32.0
       ],
       "maxError": 0.0,
-      "changedPixels": 219
+      "changedPixels": 63
     },
     "dark-2-smallPlain-input": {
       "expected": [
@@ -335,7 +335,7 @@
         32.0
       ],
       "maxError": 0.0,
-      "changedPixels": 1115
+      "changedPixels": 1119
     },
     "dark-2-smallPlain-select": {
       "expected": [
@@ -347,7 +347,7 @@
         24.0
       ],
       "maxError": 0.0,
-      "changedPixels": 464
+      "changedPixels": 109
     },
     "dark-2-mediumPlain-select": {
       "expected": [
@@ -359,7 +359,7 @@
         32.0
       ],
       "maxError": 0.0,
-      "changedPixels": 521
+      "changedPixels": 143
     },
     "dark-2-largePlain-select": {
       "expected": [
@@ -371,7 +371,7 @@
         40.0
       ],
       "maxError": 0.0,
-      "changedPixels": 592
+      "changedPixels": 133
     },
     "dark-2-invalid-select": {
       "expected": [
@@ -383,14 +383,14 @@
         32.0
       ],
       "maxError": 0.0,
-      "changedPixels": 511
+      "changedPixels": 133
     }
   },
   "sources": {
     "examples/sizes/Fields.ruvue": "53351e57b0bcf24cc254c603f394c6f90f023692b02a8c895f84a7f9374bb036",
     "tools/preview.py": "77d19d5823b1c66f26911b0f5eb45f061332560c4773998e5d6f829a4b676243",
     "crates/rufluent/icons/ChevronDown.ruvue": "e489a87e57521a5b1bee71c52071b368b27afd571e09f110974f9a7cf72d9202",
-    "crates/rufluent/components/Button.ruvue": "ff75ab57140535c14de947781f0b04c62da8b95303c06ca4a6ce94cb8ce08527",
+    "crates/rufluent/components/Button.ruvue": "78218c51ab9b5ed54524073bbe3bc66dd2c8cfdb61424deac27437ad8f47ba23",
     "crates/rufluent/components/FieldSurface.ruvue": "777a67d627dfb0fa4e96da77c597162730f625aba445b43e0be06e73212b8b07",
     "crates/rufluent/components/Input.ruvue": "2ec8b5b975c9e64ac11b4ee2ec4fc6b6619f1fc8af6fd02378cafac5891161a9",
     "crates/rufluent/components/Select.ruvue": "95fd51b2f019ee69f78e3cda8381c98cc858e514c052038302fac8b892e779a6",

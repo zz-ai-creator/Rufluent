@@ -1,6 +1,6 @@
 <script setup>
-import Theme from '../../crates/rufluent/components/Theme.ruvue'
-import Button from '../../crates/rufluent/components/Button.ruvue'
+import RTheme from '../../crates/rufluent/components/RTheme.ruvue'
+import RButton from '../../crates/rufluent/components/RButton.ruvue'
 const locked = ref(false)
 const label = ref("Save")
 const count = ref(0)
@@ -8,19 +8,19 @@ const status = computed<string>(() => "Saved " + count.value)
 function save(label: string) { count.value++ }
 </script>
 <template>
-  <Window title="Button" width="320px" height="240px">
-    <Theme>
+  <window title="Button" width="320px" height="240px">
+    <RTheme>
       <div class="app">
-        <Button :disabled="locked" :label="label" @pressed="save"/>
-        <Button label="Add" @pressed="save">
-          <template #icon><Text>+</Text></template>
-          <Text>Create</Text>
-        </Button>
-        <Button label="Locked" disabled @pressed="save"/>
-        <Text :text="status"/>
+        <RButton :disabled="locked" :label="label" @pressed="save"/>
+        <RButton label="Add" @pressed="save">
+          <template #icon><text>+</text></template>
+          <text>Create</text>
+        </RButton>
+        <RButton label="Locked" disabled @pressed="save"/>
+        <text :text="status"/>
       </div>
-    </Theme>
-  </Window>
+    </RTheme>
+  </window>
 </template>
 <style scoped>
 .app { flex-direction: column; align-items: flex-start; gap: 16px; padding: 16px; }

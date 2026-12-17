@@ -1,0 +1,57 @@
+<script setup>
+import RTheme from '../../crates/rufluent/components/RTheme.ruvue'
+import RCounterBadge from '../../crates/rufluent/components/feedback/RCounterBadge.ruvue'
+</script>
+<template>
+  <RTheme>
+      <div class="row"><RCounterBadge/></div>
+      <div class="row"><RCounterBadge :showZero="true"/></div>
+      <div class="row"><RCounterBadge :count="7"/></div>
+      <div class="row"><RCounterBadge :count="99"/></div>
+      <div class="row"><RCounterBadge :count="100"/></div>
+      <div class="row"><RCounterBadge :count="10" :overflowCount="9" color="danger"/></div>
+      <div class="row"><RCounterBadge :count="8" color="important" shape="rounded"/></div>
+      <div class="row"><RCounterBadge :count="5" color="informative"/></div>
+      <div class="row"><RCounterBadge :dot="true"/></div>
+      <div class="row"><RCounterBadge :count="6" :dot="true" color="danger"/></div>
+      <div class="row"><RCounterBadge :count="4" size="tiny"/></div>
+      <div class="row"><RCounterBadge :count="3" size="extra-small"/></div>
+      <div class="row"><RCounterBadge :count="6" size="small" shape="rounded"/></div>
+      <div class="row"><RCounterBadge :count="42" size="large"/></div>
+      <div class="row"><RCounterBadge :count="54" size="extra-large"/></div>
+      <div class="row"><RCounterBadge :count="8" appearance="ghost"/></div>
+      <div class="row"><RCounterBadge :count="9" appearance="ghost" color="danger"/></div>
+      <div class="row"><RCounterBadge :count="101"><text>New</text></RCounterBadge></div>
+      <div class="row"><RCounterBadge><text>Zero</text></RCounterBadge></div>
+      <div class="row"><RCounterBadge :count="-1"/></div>
+      <div class="row"><RCounterBadge>
+        <template #icon><div class="mark"/></template>
+      </RCounterBadge></div>
+      <div class="row"><RCounterBadge :count="12">
+        <template #icon><div class="mark"/></template>
+      </RCounterBadge></div>
+      <div class="row"><RCounterBadge :count="13" iconPosition="after">
+        <template #icon><div class="mark"/></template>
+      </RCounterBadge></div>
+      <div class="row"><RCounterBadge :count="14" size="extra-large">
+        <template #icon><div class="mark"/></template>
+      </RCounterBadge></div>
+      <div class="row"><RCounterBadge :count="15" size="extra-large" iconPosition="after">
+        <template #icon><div class="mark"/></template>
+      </RCounterBadge></div>
+      <div class="row"><RCounterBadge :dot="true">
+        <template #icon><div class="mark"/></template>
+      </RCounterBadge></div>
+      <div class="row"><RCounterBadge color="danger">
+        <template #icon><div class="mark"/></template>
+        <text>Mail</text>
+      </RCounterBadge></div>
+      <div class="row"><RCounterBadge :count="0" :showZero="true" size="small" iconPosition="after">
+        <template #icon><div class="mark"/></template>
+      </RCounterBadge></div>
+  </RTheme>
+</template>
+<style scoped>
+.row { height: 40px; align-items: center; padding-left: 16px; }
+.mark { width: 8px; height: 8px; background: #a855f7; }
+</style>

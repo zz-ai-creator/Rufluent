@@ -11,8 +11,8 @@ engine = sys.argv[3] if len(sys.argv)>3 else "quickjs"
 entry = Path("examples/switch/App.ruvue")
 root = Path(".local/m10/switch")
 ref = json.loads((root/"reference.json").read_text())
-files = [entry,Path("tools/switch.py"),Path("tools/preview.py"),Path("crates/rufluent/components/Theme.ruvue"),
-         *[Path("crates/rufluent/components/forms")/n for n in ("Label.ruvue","Switch.ruvue")],
+files = [entry,Path("tools/switch.py"),Path("tools/preview.py"),Path("crates/rufluent/components/RTheme.ruvue"),
+         *[Path("crates/rufluent/components/forms")/n for n in ("RLabel.ruvue","RSwitch.ruvue")],
          *[Path("tools/reference")/n for n in ("switch.jsx","switch.cjs","stable.cjs","package-lock.json")]]
 report = dict(engine=engine,cliSha256=digest(Path(cli)),sources={p.as_posix():digest(p) for p in files},
               version=ref["version"],browser=ref["browser"],cases={},issues=[])

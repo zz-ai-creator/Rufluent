@@ -1,0 +1,6 @@
+<template>
+  <div class="root"><slot/></div>
+</template>
+<style scoped>
+.root { flex: 1 1 auto; min-height: 0px; flex-direction: column; padding: 0px 24px; overflow-y: auto; }
+</style>

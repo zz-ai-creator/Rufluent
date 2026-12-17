@@ -33,9 +33,17 @@ async function run(){
             const style=getComputedStyle(el)
             return [el.tagName==='BUTTON'?el.innerText:el.classList[0],{x,y,width,height,fontSize:style.fontSize,fontWeight:style.fontWeight}]
           }))
-          return {open:!!surface,focus:document.activeElement.innerText,changes:window.changes,boxes,
+          return {open:!!surface,focus:document.activeElement===document.body?null:document.activeElement.innerText,changes:window.changes,boxes,
             modal:surface?.getAttribute('aria-modal'),title:document.getElementById(surface?.getAttribute('aria-labelledby'))?.innerText}
         })
+        if(action==='outside'){
+          state.focusHistory=[state.focus]
+          for(const delay of [100,400]){
+            await page.waitForTimeout(delay)
+            state.focusHistory.push(await page.evaluate(()=>document.activeElement===document.body?null:document.activeElement.innerText))
+          }
+          state.focus=state.focusHistory.at(-1)
+        }
         if(trace.length===1)state.frames=await capture(page,root+'/'+key+'.png')
         trace.push({action,...state})
       }
