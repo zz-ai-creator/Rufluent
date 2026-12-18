@@ -1,5 +1,23 @@
 <script setup lang="ts">
-const props = withDefaults(defineProps<{ size?: string; appearance?: string; orientation?: string }>(), { size: "medium", appearance: "filled", orientation: "vertical" })
+const props = withDefaults(defineProps<{ size?: string; appearance?: string; orientation?: string; defaultSelected?: boolean; disabled?: boolean; checkboxLabel?: string }>(), { size: "medium", appearance: "filled", orientation: "vertical", defaultSelected: undefined, disabled: false, checkboxLabel: "" })
+const model = defineModel<boolean>('selected')
+const emit = defineEmits<{ selectionChange: [selected: boolean] }>()
+const initial = ref(false)
+initial.value = props.defaultSelected ?? false
+const changed = ref(false)
+const selectable = computed<boolean>(() => model.isBound || props.defaultSelected !== undefined)
+const checked = computed<boolean>(() => model.isBound || changed.value ? model.value : initial.value)
+function requestSelection(fromCheckbox: boolean) {
+  if (!selectable.value || props.disabled) return
+  const next = !checked.value
+  model.value = next
+  changed.value = true
+  emit('selectionChange', next)
+  // The native checkbox click and change callbacks share the same proposed value.
+  if (fromCheckbox) emit('selectionChange', next)
+}
+function activate() { requestSelection(false) }
+function check() { requestSelection(true) }
 const small = computed<boolean>(() => props.size === "small")
 const large = computed<boolean>(() => props.size === "large")
 const horizontal = computed<boolean>(() => props.orientation === "horizontal")
@@ -8,7 +26,10 @@ const outline = computed<boolean>(() => props.appearance === "outline")
 const subtle = computed<boolean>(() => props.appearance === "subtle")
 </script>
 <template>
-  <div class="card" :class="{ small, large, horizontal, alternative, outline, subtle, hasFloating: !!$slots.floatingAction }">
+  <div class="card" role="group" :disabled="disabled" @click="activate" :class="{ selectable, checked, small, large, horizontal, alternative, outline, subtle, hasFloating: !!$slots.floatingAction }">
+    <div v-if="selectable && !$slots.floatingAction" role="checkbox" class="selection"
+      :aria-checked="checked" :aria-label="checkboxLabel" :disabled="disabled"
+      @click="check" @keydown.enter.prevent="activate"/>
     <div v-if="!!$slots.floatingAction" class="floating"><slot name="floatingAction"/></div>
     <slot/>
   </div>
@@ -27,6 +48,7 @@ const subtle = computed<boolean>(() => props.appearance === "subtle")
   background: var(--surface, light-dark(#ffffff, #292929));
   box-shadow: 0 0 2px light-dark(#0000001f,#0000003d), 0 2px 4px light-dark(#00000024,#00000047);
 }
+.selectable { --cardAfterAction: var(--cardBleed); }
 .hasFloating { --cardAfterAction: var(--cardBleed); }
 .horizontal {
   --cardBleedX: 0px;
@@ -53,5 +75,27 @@ const subtle = computed<boolean>(() => props.appearance === "subtle")
 .card > :deep(.cardPreview:last-of-type) {
   margin-right: var(--cardBleed, 0px);
   margin-bottom: var(--cardBleed, 0px);
+}
+.selection { position: absolute; width: 1px; height: 1px; overflow: hidden; opacity: 0; }
+.selectable:hover {
+  background: var(--hover, light-dark(#f5f5f5,#3d3d3d));
+  box-shadow: 0 0 2px light-dark(#0000001f,#0000003d), 0 4px 8px light-dark(#00000024,#00000047);
+}
+.checked {
+  background: light-dark(#ebebeb,#383838);
+  outline: 1px solid light-dark(#bdbdbd,#707070);
+  outline-offset: -1px;
+}
+.checked:hover { background: light-dark(#ebebeb,#383838); }
+.card:disabled {
+  background: var(--disabledSurface, light-dark(#f0f0f0,#141414));
+  color: var(--disabledInk, light-dark(#bdbdbd,#5c5c5c));
+  outline: 1px solid var(--disabledStroke, light-dark(#e0e0e0,#424242));
+  outline-offset: -1px;
+  box-shadow: var(--shadow2);
+}
+.selectable:focus-within:input-modality(keyboard) {
+  outline: 2px solid var(--focusStroke, light-dark(#000000,#ffffff));
+  outline-offset: -2px;
 }
 </style>

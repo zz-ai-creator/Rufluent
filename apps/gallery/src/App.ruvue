@@ -8,6 +8,7 @@ const aliasMessage = computed<string>(() => alias.value === "" ? "Enter an alias
 const aliasState = computed<string>(() => alias.value === "" ? "error" : "success")
 const notes = ref("")
 const query = ref("")
+const saved = ref(false)
 const page = ref("Buttons")
 const theme = ref("System")
 const imageSource = ref("@assets/bands.png")
@@ -102,7 +103,7 @@ const modeOptions = ref([
             <RSwitch label="Disable examples" v-model="disabled"/>
           </div>
           <RTitle2><text>{{ selected }}</text></RTitle2>
-          <div class="card">
+          <div class="examplePanel">
             <div v-show="selected === 'Buttons'" class="column">
               <RBody1Strong><text>Button appearances</text></RBody1Strong>
               <div class="row">
@@ -290,6 +291,12 @@ const modeOptions = ref([
                   <template #action><RButton label="Share report" :disabled="disabled" @pressed="activate"/></template>
                 </RCardFooter>
               </RCard>
+              <RCard v-model:selected="saved" checkboxLabel="Keep offline" :disabled="disabled">
+                <RCardHeader>
+                  <template #header><text>Keep a local copy</text></template>
+                  <template #action><RButton label="View details" :disabled="disabled" @pressed="activate"/></template>
+                </RCardHeader>
+              </RCard>
               <text>{{ message }}</text>
             </div>
             <text v-show="selected === 'No results'">Try another component name.</text>
@@ -308,7 +315,7 @@ const modeOptions = ref([
 .nav { display: flex; flex-direction: column; gap: 6px; flex: 1 1 auto; align-items: flex-start; }
 .main { display: flex; flex: 1 1 auto; flex-direction: column; padding: 24px 32px; gap: 24px; }
 .toolbar { display: flex; width: 100%; align-items: center; justify-content: space-between; }
-.card { border: 1px solid #d1d1d1; border-color: var(--stroke); border-radius: 8px; padding: 28px; min-height: 288px; }
+.examplePanel { border: 1px solid #d1d1d1; border-color: var(--stroke); border-radius: 8px; padding: 28px; min-height: 288px; }
 .column { display: flex; width: 100%; flex-direction: column; gap: 20px; align-items: flex-start; }
 .row { display: flex; align-items: center; gap: 12px; }
 .field { display: flex; width: 288px; flex-direction: column; }

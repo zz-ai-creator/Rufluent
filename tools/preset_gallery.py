@@ -176,7 +176,14 @@ for theme, scale in cases:
                  {"assertVisible":"Actions invoked: 2"}, {"key":"Tab"}, {"assertFocused":"Share report"},
                  {"key":"Enter"}, {"assertVisible":"Actions invoked: 3"},
                  {"key":"Shift+Tab"}, {"assertFocused":"Save report"}, {"screenshot":png.as_posix()},
-                 {"click":"Buttons"}, {"click":"Cards"}, {"assertVisible":"Actions invoked: 3"}]
+                 {"click":"Buttons"}, {"click":"Cards"}, {"assertVisible":"Actions invoked: 3"},
+                 {"click":"Share report"}, {"key":"Tab"}, {"assertFocused":"Keep offline"},
+                 {"assertSemantics":{"label":"Keep offline","role":"Checkbox","checked":False}},
+                 {"key":"Space"}, {"assertSemantics":{"label":"Keep offline","checked":True}},
+                 {"key":"Tab"}, {"assertFocused":"View details"}, {"key":"Enter"},
+                 {"assertVisible":"Actions invoked: 5"}, {"assertSemantics":{"label":"Keep offline","checked":True}},
+                 {"key":"Shift+Tab"}, {"assertFocused":"Keep offline"}, {"key":"Enter"},
+                 {"assertSemantics":{"label":"Keep offline","checked":False}}]
     if args.breadcrumb:
         steps = [{"click":"Breadcrumb"}, {"assertVisible":"No navigation"},
                  {"assertSemantics":{"label":"Location","role":"Navigation"}},
