@@ -25,39 +25,5 @@ function activate() {
   </button>
 </template>
 <style scoped>
-.action { display: flex; max-width: 100%; color: var(--ink, #242424); background: var(--surface, light-dark(#ffffff, #292929)); border: 1px solid #d1d1d1; border-color: var(--stroke, light-dark(#d1d1d1, #666666)); border-radius: 4px; align-items: center; justify-content: center; }
-.content { display: flex; overflow: visible; align-items: center; max-width: 100%; flex-direction: row; gap: 6px; font-size: 14px; line-height: 20px; min-height: 30px; min-width: 94px; justify-content: center; padding: 5px 12px; font-weight: 600; }
-.after { display: flex; flex-direction: row-reverse; }
-.label { min-width: 0px; max-width: 100%; flex-shrink: 1; white-space: normal; text-align: center; }
-.small { min-width: 62px; min-height: 22px; padding: 3px 8px; gap: 4px; font-size: 12px; line-height: 16px; font-weight: 400; }
-.large { min-height: 38px; padding: 8px 16px; font-size: 16px; line-height: 22px; }
-.small.withIcon { padding: 1px 8px; }
-.large.withIcon { padding: 7px 16px; }
-.icon { width: 20px; height: 20px; flex-shrink: 0; display: flex; align-items: center; justify-content: center; }
-.largeIcon { width: 24px; height: 24px; }
-.withIcon.noLabel.noContent { min-width: 30px; max-width: 30px; padding: 5px; }
-.small.withIcon.noLabel.noContent { min-width: 22px; max-width: 22px; padding: 1px; }
-.large.withIcon.noLabel.noContent { min-width: 38px; max-width: 38px; padding: 7px; }
-.action:hover { background: var(--hover, light-dark(#f5f5f5, #3d3d3d)); border-color: var(--hoverStroke, #c7c7c7); }
-.action:active { background: var(--pressed, light-dark(#e0e0e0, #1f1f1f)); border-color: var(--pressedStroke, #b3b3b3); }
-.square { border-radius: 0px; }
-.circular { border-radius: 10000px; }
-.primary { background: var(--brand, #0f6cbd); border-color: var(--brand, #0f6cbd); color: var(--onBrand, #ffffff); }
-.primary:hover { background: var(--brandHover, #115ea3); border-color: var(--brandHover, #115ea3); }
-.primary:active { background: var(--brandPressed, #0c3b5e); border-color: var(--brandPressed, #0c3b5e); }
-.outline { background: #00000000; }
-.outline:hover { background: #00000000; }
-.outline:active { background: #00000000; }
-.subtle { background: #00000000; border-color: #00000000; color: var(--mutedInk, #424242); }
-.subtle:hover { background: var(--subtleHover, #f5f5f5); border-color: #00000000; color: var(--mutedHover, #242424); }
-.subtle:active { background: var(--subtlePressed, #e0e0e0); border-color: #00000000; color: var(--mutedPressed, #242424); }
-.transparent { background: #00000000; border-color: #00000000; color: var(--mutedInk, #424242); }
-.transparent:hover { background: #00000000; border-color: #00000000; color: var(--linkHover, #0f6cbd); }
-.transparent:active { background: #00000000; border-color: #00000000; color: var(--linkPressed, #115ea3); }
-.action:focus-visible { outline: 2px solid var(--focusStroke, light-dark(#000000, #ffffff)); outline-offset: -2px; }
-.action:disabled { background: var(--disabledSurface, #f0f0f0); border-color: var(--disabledStroke, #e0e0e0); color: var(--disabledInk, #bdbdbd); }
-.primary:disabled { border-color: var(--disabledSurface, #f0f0f0); }
-.outline:disabled { background: #00000000; }
-.subtle:disabled { background: #00000000; border-color: #00000000; }
-.transparent:disabled { background: #00000000; border-color: #00000000; }
+@import "./button.css";
 </style>

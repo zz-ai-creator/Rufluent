@@ -6,7 +6,7 @@
 
 ## R1 · 工程与主题
 
-锁定 Ruvue 远程依赖 630b6a1eb0e0cd2ecd7090dedbde92c91f7eb96c，包含 e39c543 的样式复用、38f6329 的不可达祖先选择器过滤、逻辑文本对齐和字形溢出显示。验证工作区、独立包导入和资源归属。对照 459 个主题令牌和 17 个排版预设，提取公共 CSS，复测行为、视觉和性能。
+锁定 Ruvue 远程依赖 80f5dc921ca7c733f5b10aefef3647ad0dad947c，包含 e39c543 的样式复用、38f6329 的不可达祖先选择器过滤、逻辑文本对齐和字形溢出显示。验证工作区、独立包导入和资源归属。对照 459 个主题令牌和 17 个排版预设，提取公共 CSS，复测行为、视觉和性能。
 
 `RTheme`
 
@@ -129,11 +129,24 @@ python tools/preset_gallery.py <cli> --ruvis-path <renderer> --engine <engine> -
 
 两个引擎都完成后，运行 `python tools/progress_report.py` 核对 92 对截图。与浏览器的差异和不稳定的参考帧仍会使验收失败。
 
+## 切换按钮
+
+`RToggleButton` 和 `RButton` 共享 `components/button.css`，选中状态由 `RToggleButton` 单独处理。使用 `defaultChecked` 初始化本地状态，使用 `v-model:checked` 双向绑定。父组件可以通过 `:checked` 和 `@update:checked` 决定是否接受更新。激活时先触发 `pressed`，随后请求切换。`ariaPressed` 表示持久选中状态，`pressed` 观察字段仅表示按键或指针正在按下。`disabledFocusable` 允许聚焦但阻止激活。
+
+示例见 `examples/button/Toggle.ruvue`。在 tools/reference 下运行 `node toggle.cjs`，然后从仓库根目录为每个引擎执行以下命令。
+
+```sh
+python tools/toggle.py <cli> <renderer> <engine>
+python tools/preset_gallery.py <cli> --ruvis-path <renderer> --engine <engine> --toggles
+```
+
 ## 性能复现
 
 基准生成工具需要可读取提交 `6a2fd2c` 中的原始按钮 Git 对象。请使用包含该历史的仓库。
 
 先运行 `python tools/performance_fixtures.py`，再按顺序运行以下脚本，将 quickjs 替换为 v8 重复一次。图像与测量结果位于 target/performance。首轮和重复轮次均记录宿主缓存实际命中情况。计时包含命令启动、编译、脚本执行、离屏渲染和截图写入。显示器呈现延迟与空闲资源仍需单独测量。
+
+视觉报告会记录每个未通过的画面，并以非零状态退出。计时重放独立运行，计时成功不会抵消视觉失败。
 
 ```sh
 python tools/performance_visual.py <cli> <renderer> quickjs

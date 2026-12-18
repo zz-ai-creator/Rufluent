@@ -117,6 +117,7 @@ if __name__ == "__main__":
         raise RuntimeError("Assertions must be enabled")
     manifest = generate(check=True)
     out = ROOT / ("visual-" + engine)
+    failures = []
     for variant in ["app", *(variants or VARIANTS)]:
         assert variant in ("app", *VARIANTS)
         record = capture(cli, ruvis, engine, variant, out)
@@ -125,4 +126,6 @@ if __name__ == "__main__":
         changed = sum(f["changed"] for f in record["frames"].values())
         print(variant, record["boxes"], changed, flush=True)
         if variant in ("baseline","control") and changed:
-            raise ValueError("Non-identical control pixels")
+            failures.append((variant,changed))
+    if failures:
+        raise ValueError(f"Non-identical control pixels: {failures}")

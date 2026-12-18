@@ -9,7 +9,7 @@ import subprocess
 ROOT = Path("target/performance")
 APP = Path("examples/performance/App.ruvue")
 COMPONENTS = Path("crates/rufluent/components")
-FILES = [APP, *(COMPONENTS / ("R"+name+".ruvue") for name in ("Theme", "Input", "FieldSurface", "Button"))]
+FILES = [APP, COMPONENTS / "button.css", *(COMPONENTS / ("R"+name+".ruvue") for name in ("Theme", "Input", "FieldSurface", "Button"))]
 VARIANTS = ("baseline", "control", "no-fill", "no-border", "square", "clip", "no-ink", "no-text")
 
 
@@ -75,7 +75,10 @@ def generate(check=False):
         directory = ROOT / variant
         files = dict(sources)
         files["App.ruvue"] = app.encode()
-        files["RButton.ruvue"] = button(sources["RButton.ruvue"].decode(), variant).encode()
+        if variant in ("baseline", "no-text"):
+            files["RButton.ruvue"] = button(sources["RButton.ruvue"].decode(), variant).encode()
+        else:
+            files["button.css"] = button(sources["button.css"].decode(), variant).encode()
         if variant == "control":
             assert files["RButton.ruvue"] == sources["RButton.ruvue"]
         if not check:

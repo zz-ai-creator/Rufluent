@@ -1,17 +1,19 @@
 {
   "engine": "v8",
-  "cli": "867fd12e381eed4de27cfa4524524c4216da90522233a4814a8833726528bbcf",
+  "cli": "f0b663f45646155e7eae076dbf6478428f09eeff15306c5d1c3e9a633b471e91",
   "inputs": {
     "sources": {
       "examples/performance/App.ruvue": "6f2ba0982ec861dfb0817f5ad51d924bbb0bae824ef415d5dc3dd0b66a7dc9bb",
+      "crates/rufluent/components/button.css": "b2d81605c78420ede2b4bc0cbf3502294a74037cadd58a79f364048d8da00935",
       "crates/rufluent/components/RTheme.ruvue": "df51247e959caa66a563f454583bdbbe1d90443c4d4fa57d470daa3dc647f18e",
       "crates/rufluent/components/RInput.ruvue": "160b457228274de3d65f862dba63227c58d41fb508e99257fe2223ad9de5cc5c",
       "crates/rufluent/components/RFieldSurface.ruvue": "dfff3767ced3c7982a2a6a4fd29c1faf197c61ad1617672f1ca988e1b2268191",
-      "crates/rufluent/components/RButton.ruvue": "0011258a7b442945ef8636374db168258bd2ebe1d508533580e96bd9fc691f44"
+      "crates/rufluent/components/RButton.ruvue": "ee1201057a88c2eee49f525683c38299f4e5f6ca4d2f428e39b6e538bb2ca265"
     },
     "variants": {
       "baseline": {
         "App.ruvue": "14dfb8f5953b7975b540c0a525943ff81251f2c8ad6c3a77e25d7b358ff82dac",
+        "button.css": "b2d81605c78420ede2b4bc0cbf3502294a74037cadd58a79f364048d8da00935",
         "RTheme.ruvue": "df51247e959caa66a563f454583bdbbe1d90443c4d4fa57d470daa3dc647f18e",
         "RInput.ruvue": "160b457228274de3d65f862dba63227c58d41fb508e99257fe2223ad9de5cc5c",
         "RFieldSurface.ruvue": "dfff3767ced3c7982a2a6a4fd29c1faf197c61ad1617672f1ca988e1b2268191",
@@ -19,52 +21,59 @@
       },
       "control": {
         "App.ruvue": "14dfb8f5953b7975b540c0a525943ff81251f2c8ad6c3a77e25d7b358ff82dac",
+        "button.css": "b2d81605c78420ede2b4bc0cbf3502294a74037cadd58a79f364048d8da00935",
         "RTheme.ruvue": "df51247e959caa66a563f454583bdbbe1d90443c4d4fa57d470daa3dc647f18e",
         "RInput.ruvue": "160b457228274de3d65f862dba63227c58d41fb508e99257fe2223ad9de5cc5c",
         "RFieldSurface.ruvue": "dfff3767ced3c7982a2a6a4fd29c1faf197c61ad1617672f1ca988e1b2268191",
-        "RButton.ruvue": "0011258a7b442945ef8636374db168258bd2ebe1d508533580e96bd9fc691f44"
+        "RButton.ruvue": "ee1201057a88c2eee49f525683c38299f4e5f6ca4d2f428e39b6e538bb2ca265"
       },
       "no-fill": {
         "App.ruvue": "14dfb8f5953b7975b540c0a525943ff81251f2c8ad6c3a77e25d7b358ff82dac",
+        "button.css": "78c833fd4de16e0a8b20753fc22e322a9d44f93f41437f7a4c3f1d3302abeba8",
         "RTheme.ruvue": "df51247e959caa66a563f454583bdbbe1d90443c4d4fa57d470daa3dc647f18e",
         "RInput.ruvue": "160b457228274de3d65f862dba63227c58d41fb508e99257fe2223ad9de5cc5c",
         "RFieldSurface.ruvue": "dfff3767ced3c7982a2a6a4fd29c1faf197c61ad1617672f1ca988e1b2268191",
-        "RButton.ruvue": "9d8702b1dcd091e137ef59a2043e2b42f80430235eb16692596b13bf36f7dd3a"
+        "RButton.ruvue": "ee1201057a88c2eee49f525683c38299f4e5f6ca4d2f428e39b6e538bb2ca265"
       },
       "no-border": {
         "App.ruvue": "14dfb8f5953b7975b540c0a525943ff81251f2c8ad6c3a77e25d7b358ff82dac",
+        "button.css": "245b7e708460548c919c46582df8cfe16b9c1136d8df0986fd1fca20aed48aef",
         "RTheme.ruvue": "df51247e959caa66a563f454583bdbbe1d90443c4d4fa57d470daa3dc647f18e",
         "RInput.ruvue": "160b457228274de3d65f862dba63227c58d41fb508e99257fe2223ad9de5cc5c",
         "RFieldSurface.ruvue": "dfff3767ced3c7982a2a6a4fd29c1faf197c61ad1617672f1ca988e1b2268191",
-        "RButton.ruvue": "2eaa2cc5b270a488ed02126d6a96f278f1535dd0292fbdcb636f90013f0d634f"
+        "RButton.ruvue": "ee1201057a88c2eee49f525683c38299f4e5f6ca4d2f428e39b6e538bb2ca265"
       },
       "square": {
         "App.ruvue": "14dfb8f5953b7975b540c0a525943ff81251f2c8ad6c3a77e25d7b358ff82dac",
+        "button.css": "e54238e369acc17427fa32ef629442e87cb4fa26c265a04d23d893c01079e0c1",
         "RTheme.ruvue": "df51247e959caa66a563f454583bdbbe1d90443c4d4fa57d470daa3dc647f18e",
         "RInput.ruvue": "160b457228274de3d65f862dba63227c58d41fb508e99257fe2223ad9de5cc5c",
         "RFieldSurface.ruvue": "dfff3767ced3c7982a2a6a4fd29c1faf197c61ad1617672f1ca988e1b2268191",
-        "RButton.ruvue": "0220c107759a5cc20c724022a7730cb13b51652550283d6fa58f64d5abd9f78a"
+        "RButton.ruvue": "ee1201057a88c2eee49f525683c38299f4e5f6ca4d2f428e39b6e538bb2ca265"
       },
       "clip": {
         "App.ruvue": "14dfb8f5953b7975b540c0a525943ff81251f2c8ad6c3a77e25d7b358ff82dac",
+        "button.css": "827edb871619218858c1710904726a631ca4f3048800a7d207f3a91f0a99100d",
         "RTheme.ruvue": "df51247e959caa66a563f454583bdbbe1d90443c4d4fa57d470daa3dc647f18e",
         "RInput.ruvue": "160b457228274de3d65f862dba63227c58d41fb508e99257fe2223ad9de5cc5c",
         "RFieldSurface.ruvue": "dfff3767ced3c7982a2a6a4fd29c1faf197c61ad1617672f1ca988e1b2268191",
-        "RButton.ruvue": "37b3a6317ece9eafe544a56cf2d80bb1aa52eb84bcba2169e0f6d9c745908f81"
+        "RButton.ruvue": "ee1201057a88c2eee49f525683c38299f4e5f6ca4d2f428e39b6e538bb2ca265"
       },
       "no-ink": {
         "App.ruvue": "14dfb8f5953b7975b540c0a525943ff81251f2c8ad6c3a77e25d7b358ff82dac",
+        "button.css": "026f113cdd3b5abbac8f72d24676859d2aad578cded2d00e1d6958e2c5e1a785",
         "RTheme.ruvue": "df51247e959caa66a563f454583bdbbe1d90443c4d4fa57d470daa3dc647f18e",
         "RInput.ruvue": "160b457228274de3d65f862dba63227c58d41fb508e99257fe2223ad9de5cc5c",
         "RFieldSurface.ruvue": "dfff3767ced3c7982a2a6a4fd29c1faf197c61ad1617672f1ca988e1b2268191",
-        "RButton.ruvue": "38b0dc9338924df6d9f45780410c3dbe3a5b2e91137b6c775db968c9f5c31080"
+        "RButton.ruvue": "ee1201057a88c2eee49f525683c38299f4e5f6ca4d2f428e39b6e538bb2ca265"
       },
       "no-text": {
         "App.ruvue": "14dfb8f5953b7975b540c0a525943ff81251f2c8ad6c3a77e25d7b358ff82dac",
+        "button.css": "b2d81605c78420ede2b4bc0cbf3502294a74037cadd58a79f364048d8da00935",
         "RTheme.ruvue": "df51247e959caa66a563f454583bdbbe1d90443c4d4fa57d470daa3dc647f18e",
         "RInput.ruvue": "160b457228274de3d65f862dba63227c58d41fb508e99257fe2223ad9de5cc5c",
         "RFieldSurface.ruvue": "dfff3767ced3c7982a2a6a4fd29c1faf197c61ad1617672f1ca988e1b2268191",
-        "RButton.ruvue": "4c3118c88c7143826ccef945ab7c68b09bbda11c47e135d028790f4905df9b7f"
+        "RButton.ruvue": "a363cfa07c88d41f124292ce4f76c4b5d8dcc2848304e9d908e6690a568debb6"
       }
     }
   },
@@ -79,7 +88,7 @@
       "changed": 0
     },
     "batch": {
-      "rgb": "ece66ae9695d7783ddc4c61a4e3d0c528f18ea06205d786cc27cbdb12c5da93e",
+      "rgb": "b2804ef59a9d8b41448b4b2d5148ac52246b5065319e3785708d9c0a574493f0",
       "changed": 0
     },
     "scroll-544": {
@@ -103,7 +112,7 @@
       "changed": 0
     },
     "recovery": {
-      "rgb": "29fc9b26d77ec2184be34c1e3f519193ee1cb7416bfb997b17712c64c2f63c2d",
+      "rgb": "e73b9bdf87128fba60037fee2da029a8978ac213a76b4e9c67e13636150bd7fd",
       "changed": 0
     },
     "return": {
@@ -127,13 +136,13 @@
     "baseline": [
       0,
       0,
+      44,
       0,
       0,
       0,
       0,
       0,
-      0,
-      0,
+      44,
       0
     ],
     "control": [
@@ -163,25 +172,25 @@
     "no-border": [
       29346,
       29346,
-      27698,
+      27670,
       29346,
       29346,
       29346,
       29346,
       29346,
-      27698,
+      27670,
       29346
     ],
     "square": [
       840,
       840,
-      836,
+      852,
       840,
       840,
       840,
       840,
       840,
-      836,
+      852,
       840
     ],
     "clip": [
@@ -220,5 +229,18 @@
       6488,
       6274
     ]
-  }
+  },
+  "ok": false,
+  "failures": [
+    {
+      "variant": "baseline",
+      "frame": "batch",
+      "changed": 44
+    },
+    {
+      "variant": "baseline",
+      "frame": "recovery",
+      "changed": 44
+    }
+  ]
 }

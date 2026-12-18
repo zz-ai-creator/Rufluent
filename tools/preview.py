@@ -10,7 +10,7 @@ _builds = {}
 
 
 def fingerprint(entry):
-    files = [*Path(entry).parent.glob("*.ruvue"), *Path("crates/rufluent").rglob("*.ruvue")]
+    files = [*Path(entry).parent.glob("*.ruvue"), *Path("crates/rufluent").rglob("*.ruvue"), *Path("crates/rufluent/components").rglob("*.css")]
     return {str(p):digest(p) for p in files}
 
 

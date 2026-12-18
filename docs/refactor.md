@@ -6,7 +6,7 @@ Use [Fluent UI React 9.75.0](../catalog/react-v9.json) for behavior and appearan
 
 ## R1 · Workspace and theme
 
-Use Ruvue 630b6a1eb0e0cd2ecd7090dedbde92c91f7eb96c. This includes stylesheet reuse from e39c543, ancestor selector pruning from 38f6329 and support for logical text alignment and visible glyph overflow. Check the workspace, isolated package imports and asset ownership. Validate 459 tokens per theme and 17 typography presets. Extract shared CSS and rerun behavior, visual and performance baselines.
+Use Ruvue 80f5dc921ca7c733f5b10aefef3647ad0dad947c. This includes stylesheet reuse from e39c543, ancestor selector pruning from 38f6329 and support for logical text alignment and visible glyph overflow. Check the workspace, isolated package imports and asset ownership. Validate 459 tokens per theme and 17 typography presets. Extract shared CSS and rerun behavior, visual and performance baselines.
 
 `RTheme`
 
@@ -129,11 +129,24 @@ python tools/preset_gallery.py <cli> --ruvis-path <renderer> --engine <engine> -
 
 After both engines finish, run `python tools/progress_report.py` to verify all 92 screenshot pairs. Differences from the browser and unstable references still fail the check.
 
+## Toggle button
+
+`RToggleButton` shares `components/button.css` with `RButton` and owns its checked styles. Set `defaultChecked` for local state or use `v-model:checked` for two-way binding. A parent can accept or decline updates using `:checked` with `@update:checked`. Activation emits `pressed` before requesting a change. The inspection field `ariaPressed` tracks the persistent selection. The `pressed` field tracks a held key or pointer. A button with `disabledFocusable` accepts focus and ignores activation.
+
+See `examples/button/Toggle.ruvue`. Run `node toggle.cjs` in tools/reference, then run these commands from the repository root for each engine.
+
+```sh
+python tools/toggle.py <cli> <renderer> <engine>
+python tools/preset_gallery.py <cli> --ruvis-path <renderer> --engine <engine> --toggles
+```
+
 ## Performance replay
 
 The fixture generator reads the original button Git object from commit `6a2fd2c`. Use a checkout that includes that history.
 
 Run `python tools/performance_fixtures.py` first. Run these scripts in order and repeat with v8. Images and measurement data stay in target/performance. Both first and repeat transactions record actual host cache hits. Elapsed time includes CLI startup, compilation, script execution, offscreen rendering and screenshot writes. Display latency and idle resources require separate measurements.
+
+The visual report records every failing frame and returns a nonzero status. The timing replay runs independently and cannot override a visual failure.
 
 ```sh
 python tools/performance_visual.py <cli> <renderer> quickjs

@@ -21,8 +21,9 @@ mode.add_argument("--buttons", action="store_true")
 mode.add_argument("--badges", action="store_true")
 mode.add_argument("--dividers", action="store_true")
 mode.add_argument("--progress", action="store_true")
+mode.add_argument("--toggles", action="store_true")
 args = parser.parse_args()
-out = Path("target/progress-gallery" if args.progress else "target/divider-gallery" if args.dividers else "target/badge-gallery" if args.badges else "target/button-gallery" if args.buttons else "target/icon-gallery" if args.icons else "target/label-gallery" if args.labels else "target/preset-gallery").resolve()
+out = Path("target/toggle-gallery" if args.toggles else "target/progress-gallery" if args.progress else "target/divider-gallery" if args.dividers else "target/badge-gallery" if args.badges else "target/button-gallery" if args.buttons else "target/icon-gallery" if args.icons else "target/label-gallery" if args.labels else "target/preset-gallery").resolve()
 out.mkdir(parents=True, exist_ok=True)
 if bool(args.theme) != bool(args.scale):
     parser.error("Specify both theme and scale or omit both to run the full matrix")
@@ -105,6 +106,15 @@ for theme, scale in cases:
                 steps.append({"screenshot":png.as_posix()})
         steps.extend([{"key":"Shift+Tab"}, {"assertFocused":"Change image"}])
         steps.extend([{"click":"Buttons"}, {"click":"Status"}, {"inspect":"In progress"}])
+    if args.toggles:
+        def pinned(value, **state):
+            return {"assertSemantics":dict(label="Pinned",role="Button",ariaPressed=value,**state)}
+        steps = [{"click":"Options"}, pinned(True), {"click":"Pinned"}, pinned(False),
+                 {"assertSemantics":{"label":"Checked","checked":False}},
+                 {"keyDown":"Space"}, pinned(False,pressed=True), {"keyUp":"Space"}, pinned(True,pressed=False),
+                 {"screenshot":png.as_posix()}, {"key":"Enter"}, pinned(False),
+                 {"click":"Checked"}, pinned(True), {"click":"Disable examples"}, pinned(True,disabled=True),
+                 {"click":"Disable examples"}, {"click":"Buttons"}, {"click":"Options"}, pinned(True,disabled=False)]
     scenario.write_bytes(json.dumps(steps).encode())
     if binary is None:
         result = subprocess.run([args.cli, "test", "-p", "rufluent-gallery", "--engine", args.engine,

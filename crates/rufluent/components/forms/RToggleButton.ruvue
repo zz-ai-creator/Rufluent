@@ -1,13 +1,16 @@
 <script setup lang="ts">
 // Based on Fluent UI React ToggleButton. See licenses/react-button.txt.
 const checked = defineModel<boolean>('checked')
-const props = withDefaults(defineProps<{ label: string; defaultChecked?: boolean; isAccessible?: boolean; ariaLabel?: string; disabled?: boolean; size?: string; appearance?: string; shape?: string; iconPosition?: string }>(), { defaultChecked: false, isAccessible: false, ariaLabel: "", disabled: false, size: "medium", appearance: "secondary", shape: "rounded", iconPosition: "before" })
+const props = withDefaults(defineProps<{ label?: string; defaultChecked?: boolean; isAccessible?: boolean; disabledFocusable?: boolean; ariaLabel?: string; disabled?: boolean; size?: string; appearance?: string; shape?: string; iconPosition?: string }>(), { label: "", defaultChecked: false, isAccessible: false, disabledFocusable: false, ariaLabel: "", disabled: false, size: "medium", appearance: "secondary", shape: "rounded", iconPosition: "before" })
 const name = computed<string>(() => props.ariaLabel || props.label)
+const locked = computed<boolean>(() => props.disabled && !props.disabledFocusable)
 const small = computed<boolean>(() => props.size === "small")
 const large = computed<boolean>(() => props.size === "large")
 const initial = props.defaultChecked
 const selected = computed<boolean>(() => checked.value ?? initial)
-const contrast = computed<boolean>(() => selected.value && props.isAccessible && !props.disabled)
+const active = computed<boolean>(() => selected.value && !props.disabled && !props.disabledFocusable)
+const contrast = computed<boolean>(() => active.value && props.isAccessible)
+const innerStroke = computed<boolean>(() => contrast.value && props.appearance === "primary")
 const primary = computed<boolean>(() => contrast.value || props.appearance === "primary")
 const outline = computed<boolean>(() => !contrast.value && props.appearance === "outline")
 const subtle = computed<boolean>(() => !contrast.value && props.appearance === "subtle")
@@ -15,73 +18,47 @@ const transparent = computed<boolean>(() => !contrast.value && props.appearance 
 const square = computed<boolean>(() => props.shape === "square")
 const circular = computed<boolean>(() => props.shape === "circular")
 const after = computed<boolean>(() => props.iconPosition === "after")
-const innerStroke = computed<boolean>(() => contrast.value && props.appearance === "primary" && !props.disabled)
-const minimum = computed<string>(() => small.value ? "64px" : "96px")
 const emit = defineEmits<{ pressed: [label: string] }>()
 function activate() {
-  if (props.disabled) return
-  emit('pressed', props.label)
-  checked.value = !selected.value
+  if (props.disabled || props.disabledFocusable) return
+  const next = !selected.value
+  emit('pressed', props.label || name.value)
+  checked.value = next
 }
 </script>
 <template>
-  <div class="host" :class="{ checked: selected && !contrast }">
-    <div class="action" role="button" :aria-label="name" :disabled="disabled" @click="activate"
-         :class="{ primary, outline, subtle, transparent, square, circular }" :style="{ minWidth: minimum }">
-      <div class="content" :class="{ small, large, after }">
-        <slot name="icon"/>
-        <slot><text class="label">{{ label }}</text></slot>
+  <div class="host" :class="{ checked: active && !contrast }">
+    <button :aria-pressed="selected" class="action" :class="{ primary: primary, outline: outline, subtle: subtle, transparent: transparent, square: square, circular: circular }" :aria-label="name" :disabled="locked" :aria-disabled="disabledFocusable" @click="activate">
+      <div class="content" :class="{ small, large, after, withIcon: !!$slots.icon, noLabel: !label, noContent: !$slots.default }">
+        <div v-if="!!$slots.icon" class="icon" :class="{ largeIcon: large }" aria-hidden="true"><slot name="icon"/></div>
+        <slot><text v-if="!!label" class="label">{{ label }}</text></slot>
       </div>
-    </div>
-    <div v-if="innerStroke" class="inner" :class="{ square, circular }"/>
+    </button>
+    <div v-if="innerStroke" class="inner" :class="{ square, circular }" aria-hidden="true"/>
   </div>
 </template>
 <style scoped>
-.host { position: relative; align-self: flex-start; }
-/* The 1px inner stroke ends at Fluent strokeWidthThicker, inside the border box. */
-.inner { position: absolute; inset: 2px; border: 1px solid #ffffff; border-radius: 2px; }
+@import "../button.css";
+.host { position: relative; display: flex; align-self: flex-start; }
+.inner { position: absolute; inset: 2px; border: 1px solid #ffffff; border-color: var(--onBrand, #ffffff); border-radius: 2px; }
 .host:focus-within .inner { inset: 3px; }
-.action { display: flex; max-width: 100%; color: var(--ink, #242424); background: var(--surface, light-dark(#ffffff, #292929)); border: 1px solid #d1d1d1; border-color: var(--stroke, light-dark(#d1d1d1, #666666)); border-radius: 4px; align-items: center; justify-content: center; }
-.content { display: flex; align-items: center; max-width: 100%; flex-direction: row; gap: 6px; font-size: 14px; line-height: 20px; min-height: 30px; justify-content: center; padding: 5px 12px; font-weight: 600; }
-.after { display: flex; flex-direction: row-reverse; }
-.label { min-width: 0px; max-width: 100%; flex-shrink: 1; white-space: normal; text-align: center; }
-.small { min-height: 22px; padding: 1px 8px; gap: 4px; font-size: 12px; line-height: 16px; font-weight: 400; }
-.large { min-height: 38px; padding: 7px 16px; font-size: 16px; line-height: 22px; }
-.action:hover { background: var(--hover, light-dark(#f5f5f5, #3d3d3d)); border-color: var(--hoverStroke, #c7c7c7); }
-.action:active { background: var(--pressed, light-dark(#e0e0e0, #1f1f1f)); border-color: var(--pressedStroke, #b3b3b3); }
-.square { border-radius: 0px; }
-.circular { border-radius: 10000px; }
-.primary { background: var(--brand, #0f6cbd); border-color: var(--brand, #0f6cbd); color: var(--onBrand, #ffffff); }
-.primary:hover { background: var(--brandHover, #115ea3); border-color: var(--brandHover, #115ea3); }
-.primary:active { background: var(--brandPressed, #0c3b5e); border-color: var(--brandPressed, #0c3b5e); }
-.outline { background: #00000000; }
-.outline:hover { background: #00000000; }
-.outline:active { background: #00000000; }
-.subtle { background: #00000000; border-color: #00000000; color: var(--mutedInk, #424242); }
-.subtle:hover { background: var(--subtleHover, #f5f5f5); border-color: #00000000; color: var(--mutedHover, #242424); }
-.subtle:active { background: var(--subtlePressed, #e0e0e0); border-color: #00000000; color: var(--mutedPressed, #242424); }
-.transparent { background: #00000000; border-color: #00000000; color: var(--mutedInk, #424242); }
-.transparent:hover { background: #00000000; border-color: #00000000; color: var(--linkHover, #0f6cbd); }
-.transparent:active { background: #00000000; border-color: #00000000; color: var(--linkPressed, #115ea3); }
-.checked .action { background: light-dark(#ebebeb,#383838); }
+.inner.square { border-radius: 0px; }
+.inner.circular { border-radius: 10000px; }
+.checked .outline .content { min-width: calc(96px - 2 * 3px); }
+.checked .outline .small { min-width: calc(64px - 2 * 3px); }
+.checked .action { background: var(--colorNeutralBackground1Selected, light-dark(#ebebeb,#383838)); }
 .checked .action:hover { background: var(--hover, #f5f5f5); }
 .checked .action:active { background: var(--pressed, #e0e0e0); }
-.checked .primary { background: #0f548c; border-color: transparent; }
+.checked .primary { background: var(--colorBrandBackgroundSelected, #0f548c); border-color: transparent; }
 .checked .primary:hover { background: var(--brandHover, #115ea3); border-color: transparent; }
 .checked .primary:active { background: var(--brandPressed, #0c3b5e); border-color: transparent; }
 .checked .outline { background: transparent; border: 3px solid #d1d1d1; border-color: var(--stroke, #d1d1d1); }
-.checked .outline:hover { background: transparent; }
-.checked .outline:active { background: transparent; }
-.checked .subtle { background: light-dark(#ebebeb,#333333); color: var(--ink, #242424); }
+.checked .outline:hover { background: transparent; border-color: var(--hoverStroke, #c7c7c7); }
+.checked .outline:active { background: transparent; border-color: var(--pressedStroke, #b3b3b3); }
+.checked .subtle { background: var(--colorSubtleBackgroundSelected, light-dark(#ebebeb,#333333)); border-color: transparent; color: var(--ink, #242424); }
 .checked .subtle:hover { background: var(--subtleHover, #f5f5f5); }
 .checked .subtle:active { background: var(--subtlePressed, #e0e0e0); }
 .checked .transparent { background: transparent; color: var(--linkHover, #0f6cbd); }
 .checked .transparent:hover { background: transparent; }
 .checked .transparent:active { background: transparent; color: var(--linkPressed, #115ea3); }
-.action:focus-visible { outline: 2px solid var(--focusStroke, light-dark(#000000, #ffffff)); outline-offset: -2px; }
-.action:disabled { background: var(--disabledSurface, #f0f0f0); border-color: var(--disabledStroke, #e0e0e0); color: var(--disabledInk, #bdbdbd); }
-.primary:disabled { border-color: var(--disabledSurface, #f0f0f0); }
-.outline:disabled { background: #00000000; }
-.subtle:disabled { background: #00000000; border-color: #00000000; }
-.transparent:disabled { background: #00000000; border-color: #00000000; }
 </style>

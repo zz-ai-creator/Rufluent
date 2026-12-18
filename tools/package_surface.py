@@ -39,6 +39,7 @@ def main():
     assert "components/typography/RPresetLine.ruvue" in files
     assert "components/foundations/RAvatarContent.ruvue" in files
     assert "RAvatarContent" not in exports
+    assert "components/button.css" in files
     assert "components/foundations/RBadgeSurface.ruvue" in files
     assert "RBadgeSurface" not in exports
     assert "RPresetLine" not in exports

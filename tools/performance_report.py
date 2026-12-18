@@ -10,6 +10,7 @@ manifest = generate(check=True)
 engine = sys.argv[1]
 out = ROOT / ("visual-" + engine)
 summary = {}
+failures = []
 for variant in ("app", *VARIANTS):
     record = json.loads((out / variant / "result.json").read_bytes())
     expected = manifest["sources"] if variant == "app" else manifest["variants"][variant]
@@ -23,11 +24,15 @@ for variant in ("app", *VARIANTS):
         raise ValueError("Different capture configuration")
     for key, frame in frames.items():
         equal = frame["rgb"] == reference[key]["rgb"]
-        if equal != (frame["changed"] == 0) or (variant in ("baseline", "control") and not equal):
+        if equal != (frame["changed"] == 0):
             raise ValueError((variant, key))
+        if variant in ("baseline", "control") and not equal:
+            failures.append(dict(variant=variant,frame=key,changed=frame["changed"]))
     summary[variant] = [f["changed"] for f in frames.values()]
     print(variant, sum(summary[variant]))
 report = dict(engine=engine, cli=cli, inputs=manifest, boxesPerRun=103, reference=reference,
-              changedPixelsByFrame=summary)
+              changedPixelsByFrame=summary,ok=not failures,failures=failures)
 target = ROOT / f"performance-geometry-{engine}.json"
 target.write_bytes((json.dumps(report, indent=2) + "\n").encode())
+if failures:
+    raise ValueError(f"Non-identical control frames: {failures}")
