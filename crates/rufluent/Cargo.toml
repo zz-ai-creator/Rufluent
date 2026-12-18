@@ -13,3 +13,13 @@ workspace = true
 
 [package.metadata.ruvue]
 exports = "src/index.ts"
+
+[package.metadata.ruvue.styles]
+"webLightTheme.css" = "themes/webLightTheme.css"
+"webDarkTheme.css" = "themes/webDarkTheme.css"
+"teamsLightTheme.css" = "themes/teamsLightTheme.css"
+"teamsDarkTheme.css" = "themes/teamsDarkTheme.css"
+"teamsLightV21Theme.css" = "themes/teamsLightV21Theme.css"
+"teamsDarkV21Theme.css" = "themes/teamsDarkV21Theme.css"
+"teamsHighContrastTheme.css" = "themes/teamsHighContrastTheme.css"
+"typography.css" = "themes/typography.css"
