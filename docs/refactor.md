@@ -219,3 +219,9 @@ A message without an explicit `validationState` implies an error. Error and warn
 Run `node field.cjs` in `tools/reference` before `python tools/field.py <cli> <renderer> <engine>`. This compares the public components to five stable browser frames per layout and exercises each label, editor and clipboard. The Gallery `--field` scenario changes a required field from error to success and back. Role and description assertions do not verify speech output.
 
 The independent `examples/field/Validation.ruvue` example starts hidden. Its test compares focus, value, validity and description with React after opening, typing and clearing, then hides and reopens the field to verify the alert and tab order.
+
+## Checkbox
+
+[Binary](../examples/checkbox-field/App.ruvue) and [mixed](../examples/checkbox-field/Mixed.ruvue) examples use the public `RCheckbox` export. Bind `v-model` to a boolean and `v-model:mixed` to a separate indeterminate flag. Activating a mixed checkbox clears the flag and requests a checked value. Disabled checkboxes skip keyboard navigation. An enclosing `RField` supplies required, invalid and description state.
+
+Run `node mixed.cjs binary` and `node mixed.cjs mixed` in `tools/reference`. From the workspace root run `python tools/checkbox_field.py <cli> <renderer> <engine> <mode>` for both modes and both engines. The tests compare the indicator and caption separately from the full frame. Tab navigation starts on a fresh page so pointer focus cannot affect the keyboard reference. The Gallery scenario uses `--checkbox` to check label activation, Space release, shared state and navigation.

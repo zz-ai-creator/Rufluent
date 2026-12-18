@@ -1,6 +1,5 @@
 <script setup lang="ts">
-import RCheckbox from '../../crates/rufluent/components/forms/RCheckbox.ruvue'
-import RField from '../../crates/rufluent/components/forms/RField.ruvue'
+import { RCheckbox, RField } from "rufluent"
 const props = withDefaults(defineProps<{ initialMixed?: boolean }>(), { initialMixed: false })
 const partial = ref<boolean>(props.initialMixed)
 const access = ref(false)
@@ -22,5 +21,5 @@ const roundPartial = ref<boolean>(props.initialMixed)
   </div>
 </template>
 <style scoped>
-.stack { flex-direction: column; gap: 12px; padding: 16px; align-items: flex-start; }
+.stack { display: flex; flex-direction: column; gap: 12px; padding: 16px; align-items: flex-start; }
 </style>

@@ -44,11 +44,11 @@ provide('rufluent.Field', { props, error, target, labelId, description })
   </div>
 </template>
 <style scoped>
-.field { display: flex; flex-direction: column; }
+.field { overflow: visible; display: flex; flex-direction: column; }
 .horizontal { flex-direction: row; align-items: flex-start; }
 .labelColumn { display: flex; flex-direction: column; align-items: flex-start; }
 .side { width: 33%; padding-right: 12px; }
-.body { display: flex; flex-direction: column; }
+.body { overflow: visible; display: flex; flex-direction: column; }
 .horizontal .body { flex: 1 1 auto; min-width: 0px; }
 
 .caption { align-self: flex-start; padding: 2px 0px; margin-bottom: 2px; }

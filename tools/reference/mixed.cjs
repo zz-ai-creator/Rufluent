@@ -7,7 +7,7 @@ assert.equal(version,'9.75.0')
 const code=require('esbuild').buildSync({entryPoints:['mixed.jsx'],bundle:true,write:false,minify:true}).outputFiles[0].text
 async function run(mode){
   assert.ok(['mixed','binary'].includes(mode))
-  const root='../../.local/m10/'+mode
+  const root='../../target/checkbox/'+mode
   fs.mkdirSync(root,{recursive:true})
   const browser=await chromium.launch({channel:'chrome',headless:true})
   const report={version,browser:browser.version(),cases:{}}
@@ -31,8 +31,13 @@ async function run(mode){
         const rows=await page.locator('input').evaluateAll(inputs=>inputs.map(el=>{
           const indicator=el.closest('.fui-Checkbox').querySelector('.fui-Checkbox__indicator')
           const {x,y,width,height}=indicator.getBoundingClientRect()
+          const caption=el.closest('.fui-Checkbox').querySelector('.fui-Checkbox__label')
+          const range=document.createRange()
+          range.selectNodeContents(caption)
+          const rect=range.getBoundingClientRect()
+          const textBox={x:rect.x,y:rect.y,width:rect.width,height:rect.height}
           const css=getComputedStyle(indicator)
-          return {x,y,width,height,checked:el.indeterminate?'mixed':el.checked,disabled:el.disabled,
+          return {x,y,width,height,textBox,checked:el.indeterminate?'mixed':el.checked,disabled:el.disabled,
             focused:el===document.activeElement,required:el.required,ariaRequired:el.ariaRequired,
             invalid:el.ariaInvalid,labels:Array.from(el.labels,l=>l.textContent),
             descriptions:(el.getAttribute('aria-describedby')||'').split(' ').filter(Boolean).map(id=>document.getElementById(id).textContent),
@@ -41,6 +46,24 @@ async function run(mode){
         assert.equal(rows.length,4)
         states[name]={rows,hashes,changes:await page.evaluate(()=>window.changes)}
       }
+      await page.reload()
+      await page.setContent('<body style="margin:0"><main></main></body>')
+      await page.evaluate(([v,m])=>{window.scheme=v;window.mixed=m},[scheme,mode==="mixed"])
+      await page.addScriptTag({content:code})
+      await page.waitForSelector('.fui-Checkbox')
+      await page.mouse.move(1,1)
+      await page.keyboard.press('Tab')
+      await require('./stable.cjs').settle(page)
+      const tab=await page.locator('.fui-Checkbox').first().evaluate(el=>{
+        const style=getComputedStyle(el,'::after')
+        const {x,y,width,height}=el.getBoundingClientRect()
+        return {focused:el.contains(document.activeElement),border:style.border,radius:style.borderRadius,
+          top:style.top,box:{x,y,width,height}}
+      })
+      assert.ok(tab.focused)
+      tab.hashes=await capture(page,root+'/'+scheme+'-'+scale+'-tab.png')
+      report.keyboard??={}
+      report.keyboard[scheme+'-'+scale]=tab
       report.cases[scheme+'-'+scale]=states
       await page.close()
     }

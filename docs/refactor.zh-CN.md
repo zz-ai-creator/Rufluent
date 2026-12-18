@@ -219,3 +219,9 @@ python tools/preset_gallery.py <cli> --ruvis-path <renderer> --engine <engine> -
 先在 `tools/reference` 下运行 `node field.cjs`，再运行 `python tools/field.py <cli> <renderer> <engine>`。每种布局以浏览器连续五帧稳定图为参考，逐项验证标签、编辑器与剪贴板。Gallery 的 `--field` 场景验证必填字段从错误切换至成功再恢复错误。角色和描述断言不代表读屏语音已验证。
 
 独立示例 `examples/field/Validation.ruvue` 初始隐藏字段。测试对照 React，逐步检查显示、输入与清空后的焦点、值、有效性和描述，再隐藏并重新显示字段，检查警报和 Tab 顺序。
+
+## 复选框
+
+[二态示例](../examples/checkbox-field/App.ruvue)和[混合态示例](../examples/checkbox-field/Mixed.ruvue)均使用公开导出的 `RCheckbox`。通过 `v-model` 绑定布尔值，通过 `v-model:mixed` 单独绑定混合态标记。激活混合态复选框会清除标记并请求选中。键盘导航跳过禁用项。外层 `RField` 提供必填、无效状态和描述。
+
+在 `tools/reference` 下运行 `node mixed.cjs binary` 和 `node mixed.cjs mixed`。回到工作区根目录，分别使用两种模式和两个引擎执行 `python tools/checkbox_field.py <cli> <renderer> <engine> <mode>`。指示器、标签文字和整图分别对比。Tab 导航从新页面开始，以隔离鼠标焦点的影响。Gallery 的 `--checkbox` 场景验证标签激活、空格键释放、共享状态和导航。
