@@ -20,10 +20,13 @@ def options(command):
     for arg in args:
         if arg == "--json":
             continue
-        if arg not in ("--backend","--ruvis-path","--engine","--scenario","--output","--theme","--scale"):
+        if arg not in ("--backend","--ruvis-path","--engine","--scenario","--output","--theme","--scale","--motion","--advance-ms"):
             raise ValueError("Unsupported replay flag: "+arg)
         value = next(args)
-        result[arg[2:]] = float(value) if arg=="--scale" else value
+        if arg=="--advance-ms":
+            result["advanceMs"] = int(value)
+        else:
+            result[arg[2:]] = float(value) if arg=="--scale" else value
     return result
 
 

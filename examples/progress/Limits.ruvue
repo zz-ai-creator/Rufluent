@@ -1,0 +1,15 @@
+<script setup>
+import { RProgressBar, RTheme } from "rufluent"
+</script>
+<template>
+  <window title="Progress ranges" width="240px" height="200px">
+    <RTheme>
+      <RProgressBar ariaLabel="Pending" color="error"/>
+      <RProgressBar ariaLabel="Zero" :value="0"/>
+      <RProgressBar ariaLabel="Below" :value="-4" :max="10"/>
+      <RProgressBar ariaLabel="Above" :value="42" :max="10"/>
+      <RProgressBar ariaLabel="Zero max" :value="0.25" :max="0"/>
+      <RProgressBar ariaLabel="Negative max" :value="0.75" :max="-10"/>
+    </RTheme>
+  </window>
+</template>

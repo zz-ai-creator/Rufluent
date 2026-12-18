@@ -6,7 +6,7 @@ Use [Fluent UI React 9.75.0](../catalog/react-v9.json) for behavior and appearan
 
 ## R1 · Workspace and theme
 
-Use Ruvue 9ae490b962c76bc5142691e27b6c3310af25d65e. This includes stylesheet reuse from e39c543, ancestor selector pruning from 38f6329 and support for logical text alignment and visible glyph overflow. Check the workspace, isolated package imports and asset ownership. Validate 459 tokens per theme and 17 typography presets. Extract shared CSS and rerun behavior, visual and performance baselines.
+Use Ruvue 630b6a1eb0e0cd2ecd7090dedbde92c91f7eb96c. This includes stylesheet reuse from e39c543, ancestor selector pruning from 38f6329 and support for logical text alignment and visible glyph overflow. Check the workspace, isolated package imports and asset ownership. Validate 459 tokens per theme and 17 typography presets. Extract shared CSS and rerun behavior, visual and performance baselines.
 
 `RTheme`
 
@@ -114,6 +114,20 @@ Run `node divider.cjs` in tools/reference. For each engine, run the following co
 python tools/divider.py <cli> <renderer> <engine>
 python tools/preset_gallery.py <cli> --ruvis-path <renderer> --engine <engine> --dividers
 ```
+
+## Progress bar
+
+`RProgressBar` takes an `ariaLabel` and optional `value`, `max`, `color`, `shape` and `thickness`. The maximum defaults to 1 and falls back to 1 for nonpositive inputs. Values are clamped between zero and the maximum. Values above 0.01 use a 300 ms ease transition for width. Omitting the value leaves the current value unset. The indeterminate bar moves across the rail every three seconds. With reduced motion enabled, the bar spans the rail and pulses instead. Inside an `RField`, the label names the bar and validation messages precede hints and explicit descriptions. Pass `color` to override the validation color. Use `ariaLabel` when there is no field label.
+
+Run `node progress.cjs` and `node progress-fields.cjs` in tools/reference. Then run the following commands from the repository root for each engine. Frames and numerical results are in `target/progress`. Unstable reference frames block the affected comparison and fail the overall check.
+
+```sh
+python tools/progress.py <cli> <renderer> <engine>
+python tools/progress_fields.py <cli> <renderer> <engine>
+python tools/preset_gallery.py <cli> --ruvis-path <renderer> --engine <engine> --progress
+```
+
+After both engines finish, run `python tools/progress_report.py` to verify all 92 screenshot pairs. Differences from the browser and unstable references still fail the check.
 
 ## Performance replay
 

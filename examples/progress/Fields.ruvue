@@ -1,0 +1,25 @@
+<script setup>
+import { RTheme, RField, RProgressBar } from "rufluent"
+</script>
+<template>
+  <window title="Progress fields" width="320px" height="400px">
+    <RTheme>
+      <RField label="Upload" validationMessage="Interrupted" hint="Retry">
+        <RProgressBar :value="0.5" ariaDescribedBy="detail"/>
+      </RField>
+      <RField label="Storage" validationState="warning" validationMessage="Almost full">
+        <RProgressBar :value="0.75"/>
+      </RField>
+      <RField label="Download" validationState="success" validationMessage="Done">
+        <RProgressBar :value="1"/>
+      </RField>
+      <RField label="Override" validationState="warning">
+        <RProgressBar :value="0.25" color="brand"/>
+      </RField>
+      <RField label="Connecting" hint="Waiting">
+        <RProgressBar/>
+      </RField>
+      <text id="detail">Network</text>
+    </RTheme>
+  </window>
+</template>

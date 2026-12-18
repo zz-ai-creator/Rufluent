@@ -1,6 +1,16 @@
 import React from 'react'
 import {createRoot} from 'react-dom/client'
 import {ProgressBar,Button,FluentProvider,webLightTheme,webDarkTheme} from '@fluentui/react-components'
+function Limits(){
+  return <FluentProvider theme={window.scheme==='dark'?webDarkTheme:webLightTheme}>
+    <ProgressBar aria-label="Pending" color="error"/>
+    <ProgressBar aria-label="Zero" value={0}/>
+    <ProgressBar aria-label="Below" value={-4} max={10}/>
+    <ProgressBar aria-label="Above" value={42} max={10}/>
+    <ProgressBar aria-label="Zero max" value={0.25} max={0}/>
+    <ProgressBar aria-label="Negative max" value={0.75} max={-10}/>
+  </FluentProvider>
+}
 function App(){
   const [value,setValue]=React.useState(25)
   return <FluentProvider theme={window.scheme==='dark'?webDarkTheme:webLightTheme}
@@ -14,4 +24,4 @@ function App(){
     <Button onClick={()=>setValue(value+25)}>Advance</Button>
   </FluentProvider>
 }
-createRoot(document.querySelector('main')).render(<App/>)
+createRoot(document.querySelector('main')).render(window.limits?<Limits/>:<App/>)

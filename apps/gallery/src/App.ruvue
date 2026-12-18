@@ -163,7 +163,10 @@ function clear(label: string) { query.value = "" }
               </div>
               <div class="row"><RDivider inset><text>Presence</text></RDivider></div>
               <div class="row"><RPresenceBadge status="available"/><text>Available</text><RPresenceBadge status="away"/><text>Away</text><RPresenceBadge status="busy"/><text>Busy</text></div>
-              <div class="field"><RProgressBar ariaLabel="Completion" :value="progress" :max="10"/></div>
+              <div class="row">
+                <div class="field"><RProgressBar ariaLabel="Completion" :value="progress" :max="10"/></div>
+                <div v-if="selected === 'Status'" class="field"><RProgressBar ariaLabel="In progress" thickness="large"/></div>
+              </div>
               <div class="row">
                 <RButton label="Advance" :disabled="disabled" @pressed="activate"/>
                 <text>Actions</text>

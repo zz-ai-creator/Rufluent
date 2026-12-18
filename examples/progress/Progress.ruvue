@@ -1,6 +1,5 @@
 <script setup>
-import RButton from '../../crates/rufluent/components/RButton.ruvue'
-import RProgressBar from '../../crates/rufluent/components/feedback/RProgressBar.ruvue'
+import { RButton, RProgressBar } from "rufluent"
 const current = ref(25)
 function advance() { current.value = current.value + 25 }
 </script>
@@ -16,5 +15,5 @@ function advance() { current.value = current.value + 25 }
   </div>
 </template>
 <style scoped>
-.stack { padding: 16px; flex-direction: column; gap: 16px; }
+.stack { display: flex; padding: 16px; flex-direction: column; gap: 16px; }
 </style>

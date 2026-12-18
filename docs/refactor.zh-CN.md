@@ -6,7 +6,7 @@
 
 ## R1 · 工程与主题
 
-锁定 Ruvue 远程依赖 9ae490b962c76bc5142691e27b6c3310af25d65e，包含 e39c543 的样式复用、38f6329 的不可达祖先选择器过滤、逻辑文本对齐和字形溢出显示。验证工作区、独立包导入和资源归属。对照 459 个主题令牌和 17 个排版预设，提取公共 CSS，复测行为、视觉和性能。
+锁定 Ruvue 远程依赖 630b6a1eb0e0cd2ecd7090dedbde92c91f7eb96c，包含 e39c543 的样式复用、38f6329 的不可达祖先选择器过滤、逻辑文本对齐和字形溢出显示。验证工作区、独立包导入和资源归属。对照 459 个主题令牌和 17 个排版预设，提取公共 CSS，复测行为、视觉和性能。
 
 `RTheme`
 
@@ -114,6 +114,20 @@ RAvatar 的可访问名称优先取 `ariaLabel`，其次取 `name` 和首字母�
 python tools/divider.py <cli> <renderer> <engine>
 python tools/preset_gallery.py <cli> --ruvis-path <renderer> --engine <engine> --dividers
 ```
+
+## 进度条
+
+`RProgressBar` 接受 `ariaLabel` 和可选的 `value`、`max`、`color`、`shape`、`thickness`。上限默认为 1，非正上限也按 1 处理。进度值限制在 0 到上限之间，超过 0.01 时宽度采用 300 毫秒的 ease 过渡。省略值时不暴露当前值，色块每三秒滑过轨道一次。减少动态效果模式下，色块铺满轨道并循环改变透明度。放入 `RField` 时，字段标签提供名称，验证消息、提示和显式描述依次排列。`color` 可覆盖验证状态颜色。没有字段标签时请提供 `ariaLabel`。
+
+在 tools/reference 运行 `node progress.cjs` 和 `node progress-fields.cjs`，再从仓库根目录分别使用两个引擎运行以下命令。`target/progress` 保留每帧图像和数值。参考帧不稳定时，对应场景停止像素对比，整体验收失败。
+
+```sh
+python tools/progress.py <cli> <renderer> <engine>
+python tools/progress_fields.py <cli> <renderer> <engine>
+python tools/preset_gallery.py <cli> --ruvis-path <renderer> --engine <engine> --progress
+```
+
+两个引擎都完成后，运行 `python tools/progress_report.py` 核对 92 对截图。与浏览器的差异和不稳定的参考帧仍会使验收失败。
 
 ## 性能复现
 

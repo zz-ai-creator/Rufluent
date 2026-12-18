@@ -20,8 +20,9 @@ mode.add_argument("--icons", action="store_true")
 mode.add_argument("--buttons", action="store_true")
 mode.add_argument("--badges", action="store_true")
 mode.add_argument("--dividers", action="store_true")
+mode.add_argument("--progress", action="store_true")
 args = parser.parse_args()
-out = Path("target/divider-gallery" if args.dividers else "target/badge-gallery" if args.badges else "target/button-gallery" if args.buttons else "target/icon-gallery" if args.icons else "target/label-gallery" if args.labels else "target/preset-gallery").resolve()
+out = Path("target/progress-gallery" if args.progress else "target/divider-gallery" if args.dividers else "target/badge-gallery" if args.badges else "target/button-gallery" if args.buttons else "target/icon-gallery" if args.icons else "target/label-gallery" if args.labels else "target/preset-gallery").resolve()
 out.mkdir(parents=True, exist_ok=True)
 if bool(args.theme) != bool(args.scale):
     parser.error("Specify both theme and scale or omit both to run the full matrix")
@@ -91,6 +92,19 @@ for theme, scale in cases:
                  {"screenshot":png.as_posix()}, {"click":"Change image"}, {"key":"Tab"},
                  {"assertFocused":"Advance"}, {"key":"Shift+Tab"}, {"assertFocused":"Change image"},
                  {"click":"Buttons"}, {"click":"Status"}, {"assertVisible":"Presence"}]
+    if args.progress:
+        steps = [{"click":"Status"}, {"click":"Change image"}, {"key":"Tab"}, {"assertFocused":"Advance"}]
+        steps.extend([{"inspect":"In progress"}, {"advanceMs":750},
+                      {"screenshot":(out/f"{key}-pending.png").as_posix()}])
+        for count in range(12):
+            if count:
+                steps.extend([{"key":"Space"}, {"advanceMs":300}])
+            steps.append({"assertSemantics":{"label":"Completion","role":"ProgressBar",
+                                            "valueMin":0,"valueMax":10,"valueNow":count % 11}})
+            if count == 5:
+                steps.append({"screenshot":png.as_posix()})
+        steps.extend([{"key":"Shift+Tab"}, {"assertFocused":"Change image"}])
+        steps.extend([{"click":"Buttons"}, {"click":"Status"}, {"inspect":"In progress"}])
     scenario.write_bytes(json.dumps(steps).encode())
     if binary is None:
         result = subprocess.run([args.cli, "test", "-p", "rufluent-gallery", "--engine", args.engine,
@@ -159,6 +173,12 @@ for theme, scale in cases:
                     or item["role"] is not None or item["name"] is not None
                     or item["accessibilityHidden"] or item["focused"]):
                 raise ValueError(item)
+    if args.progress:
+        for index in (4,-1):
+            state = data["steps"][index]["semantics"]
+            if (state["role"]!="ProgressBar" or state.get("valueNow") is not None
+                    or state["accessibilityHidden"] or state["focused"]):
+                raise ValueError(state)
     if args.buttons:
         item = data["steps"][11]
         if item["semantics"]["role"] != "Button" or any(item["bounds"][k]!=32 for k in ("width","height")):
