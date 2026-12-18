@@ -2,11 +2,11 @@
 
 [English](refactor.md)
 
-以 [Fluent UI React 9.75.0](../catalog/react-v9.json) 为行为和视觉依据。现有组件是回归样本，需逐项验证。[清单](../catalog/refactor.json)按唯一主阶段列出 83 个公开导出、五个内部实现及新增项。分阶段验收，不以旧版测试通过代替当前验证。
+以 [Fluent UI React 9.75.0](../catalog/react-v9.json) 为行为和视觉依据。现有组件是回归样本，需逐项验证。[清单](../catalog/refactor.json)按唯一主阶段列出 83 个公开导出、六个内部实现及新增项。分阶段验收，不以旧版测试通过代替当前验证。
 
 ## R1 · 工程与主题
 
-锁定 Ruvue 远程依赖 85177ed749fc3abfd7a004c396569088d825f7e1，包含 e39c543 的样式复用、38f6329 的不可达祖先选择器过滤、逻辑文本对齐和字形溢出显示。验证工作区、独立包导入和资源归属。对照 459 个主题令牌和 17 个排版预设，提取公共 CSS，复测行为、视觉和性能。
+锁定 Ruvue 远程依赖 9ae490b962c76bc5142691e27b6c3310af25d65e，包含 e39c543 的样式复用、38f6329 的不可达祖先选择器过滤、逻辑文本对齐和字形溢出显示。验证工作区、独立包导入和资源归属。对照 459 个主题令牌和 17 个排版预设，提取公共 CSS，复测行为、视觉和性能。
 
 `RTheme`
 
@@ -95,6 +95,25 @@ RAvatar 的可访问名称优先取 `ariaLabel`，其次取 `name` 和首字母�
 `RButton` 默认使用中号、圆角和次要外观。`disabled` 跳过键盘遍历。`disabledFocusable` 保留键盘焦点并阻止激活，同时设置两者时也保留焦点。使用 `icon` 插槽放置图标。纯图标按钮需要 `ariaLabel`，小、中、大号的边长分别为 24、32、40 像素。激活时 `pressed` 携带标签，纯图标按钮使用可访问名称。
 
 在 tools/reference 运行 `node button-contract.cjs`，然后在仓库根目录运行 `python tools/button_contract.py <cli> <renderer> <engine> <case>` 和 `python tools/preset_gallery.py <cli> --ruvis-path <renderer> --engine <engine> --buttons`。每个引擎都要覆盖上述四个场景。圆角、图标、正文和控件外部的像素差异分别记录，所有区域均参与严格比较。
+
+## 徽章
+
+`RBadge` 默认使用品牌色、中号、圆形和实心外观。内容放在默认插槽，图标放在 `icon` 插槽。使用 `iconPosition="after"` 将图标置于文字后。徽章不加入键盘焦点顺序。
+
+`RCounterBadge` 默认隐藏零值。使用 `showZero` 显示零，`overflowCount` 设置上限，默认超过 99 显示 99+。自定义内容优先于自动生成的数字。`dot` 显示直径 6 像素的圆点。两者共享私有 `RBadgeSurface`，徽章尺寸与图标外溢独立。
+
+在 tools/reference 依次运行 `node badge.cjs` 和 `node counter-badge.cjs`。回到根目录对两个引擎分别执行 `python tools/badge.py <cli> <renderer> <engine>`、`python tools/counter_badge.py <cli> <renderer> <engine>` 和 `python tools/preset_gallery.py <cli> --ruvis-path <renderer> --engine <engine> --badges`。最后运行 `python tools/badge_edges.py`。报告保存在 target/badge 和 target/counter-badge。扫描线检查与精确像素比较分别判定。
+
+## 分隔线
+
+`RDivider` 默认水平显示。`vertical` 同时改变布局和无障碍方向。默认插槽内容作为分隔线名称。用 `alignContent`（start、center、end）和 `inset` 控制位置。
+
+在 tools/reference 中运行 `node divider.cjs`，再从仓库根目录为每个引擎执行以下命令。
+
+```sh
+python tools/divider.py <cli> <renderer> <engine>
+python tools/preset_gallery.py <cli> --ruvis-path <renderer> --engine <engine> --dividers
+```
 
 ## 性能复现
 

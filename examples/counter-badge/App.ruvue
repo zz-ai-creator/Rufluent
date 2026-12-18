@@ -1,6 +1,5 @@
 <script setup lang="ts">
-import RTheme from '../../crates/rufluent/components/RTheme.ruvue'
-import RCounterBadge from '../../crates/rufluent/components/feedback/RCounterBadge.ruvue'
+import { RTheme, RCounterBadge } from "rufluent"
 const rows0 = ref([
   { id: "0", showZero: false, count: 0, overflowCount: 99, color: "brand", shape: "circular", dot: false, size: "medium", appearance: "filled" },
   { id: "1", showZero: true, count: 0, overflowCount: 99, color: "brand", shape: "circular", dot: false, size: "medium", appearance: "filled" },
@@ -34,7 +33,7 @@ const rows20 = ref([
 ])
 </script>
 <template>
-  <window title="CounterBadge" width="200px" height="1120px"><RTheme>
+  <window title="CounterBadge" width="200px" height="1120px"><RTheme><div class="column">
     <div class="row" v-for="row in rows0" :key="row.id">
       <RCounterBadge :showZero="row.showZero" :count="row.count" :overflowCount="row.overflowCount" :color="row.color" :shape="row.shape" :dot="row.dot" :size="row.size" :appearance="row.appearance">
       </RCounterBadge>
@@ -64,9 +63,10 @@ const rows20 = ref([
         <template #icon><div class="mark"/></template>
       </RCounterBadge>
     </div>
-  </RTheme></window>
+  </div></RTheme></window>
 </template>
 <style scoped>
-.row { height: 40px; align-items: center; padding-left: 16px; }
+.column { display: flex; flex-direction: column; }
+.row { display: flex; height: 40px; align-items: center; padding-left: 16px; }
 .mark { width: 8px; height: 8px; background: #a855f7; }
 </style>

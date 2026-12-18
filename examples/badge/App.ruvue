@@ -1,6 +1,5 @@
 <script setup lang="ts">
-import RTheme from '../../crates/rufluent/components/RTheme.ruvue'
-import RBadge from '../../crates/rufluent/components/foundations/RBadge.ruvue'
+import { RTheme, RBadge } from "rufluent"
 const badges = ref([
   { id: "0", appearance: "filled", color: "brand", size: "medium", shape: "circular", label: "filled brand" },
   { id: "1", appearance: "filled", color: "danger", size: "medium", shape: "rounded", label: "filled danger" },
@@ -45,16 +44,19 @@ const badges = ref([
 <template>
   <window title="Badge" width="240px" height="1640px">
     <RTheme>
+      <div class="column">
       <div class="row" v-for="badge in badges" :key="badge.id">
         <RBadge :appearance="badge.appearance" :color="badge.color" :size="badge.size" :shape="badge.shape"><text>{{ badge.label }}</text></RBadge>
       </div>
       <div class="row"><RBadge><template #icon><div class="mark"/></template><text>Before</text></RBadge></div>
       <div class="row"><RBadge size="extra-large" iconPosition="after"><template #icon><div class="mark"/></template><text>After</text></RBadge></div>
       <div class="row"><RBadge><template #icon><div class="mark"/></template></RBadge></div>
+      </div>
     </RTheme>
   </window>
 </template>
 <style scoped>
-.row { height: 40px; align-items: center; padding-left: 16px; }
+.column { display: flex; flex-direction: column; }
+.row { display: flex; height: 40px; align-items: center; padding-left: 16px; }
 .mark { width: 8px; height: 8px; background: #a855f7; }
 </style>

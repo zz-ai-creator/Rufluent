@@ -2,11 +2,11 @@
 
 [简体中文](refactor.zh-CN.md)
 
-Use [Fluent UI React 9.75.0](../catalog/react-v9.json) for behavior and appearance. Existing components supply regression cases. Assess each export independently. The [manifest](../catalog/refactor.json) assigns each of 83 exports, five internal implementations and two additions to one primary stage. Previous results do not establish current conformance.
+Use [Fluent UI React 9.75.0](../catalog/react-v9.json) for behavior and appearance. Existing components supply regression cases. Assess each export independently. The [manifest](../catalog/refactor.json) assigns each of 83 exports, six internal implementations and two additions to one primary stage. Previous results do not establish current conformance.
 
 ## R1 · Workspace and theme
 
-Use Ruvue 85177ed749fc3abfd7a004c396569088d825f7e1. This includes stylesheet reuse from e39c543, ancestor selector pruning from 38f6329 and support for logical text alignment and visible glyph overflow. Check the workspace, isolated package imports and asset ownership. Validate 459 tokens per theme and 17 typography presets. Extract shared CSS and rerun behavior, visual and performance baselines.
+Use Ruvue 9ae490b962c76bc5142691e27b6c3310af25d65e. This includes stylesheet reuse from e39c543, ancestor selector pruning from 38f6329 and support for logical text alignment and visible glyph overflow. Check the workspace, isolated package imports and asset ownership. Validate 459 tokens per theme and 17 typography presets. Extract shared CSS and rerun behavior, visual and performance baselines.
 
 `RTheme`
 
@@ -95,6 +95,25 @@ After both engines finish all cases, run `python tools/avatar_badge_report.py` t
 `RButton` defaults to medium size, rounded corners and secondary appearance. A disabled button leaves the tab order. Set `disabledFocusable` to retain keyboard focus while preventing activation, even when `disabled` is also set. Put icons in the `icon` slot. Give an icon-only button an `ariaLabel`. Small, medium and large icon-only buttons measure 24, 32 and 40 px respectively. The `pressed` event carries the label or the accessible name for an icon-only button.
 
 Run `node button-contract.cjs` in tools/reference. From the repository root, run `python tools/button_contract.py <cli> <renderer> <engine> <case>` for all four cases above and `python tools/preset_gallery.py <cli> --ruvis-path <renderer> --engine <engine> --buttons` for both engines. The report counts differences in corners, icons, button bodies and surrounding pixels separately. All regions contribute to the exact comparison.
+
+## Badges
+
+`RBadge` defaults to a filled, circular, medium brand badge. Supply content in the default slot and an icon in the `icon` slot. Set `iconPosition="after"` to place the icon after the text. Badges stay outside the tab order.
+
+`RCounterBadge` hides zero by default. Set `showZero` to display it. Counts above `overflowCount` display the limit followed by a plus sign, with 99 as the default limit. Custom content takes precedence over generated counts. The `dot` option displays a 6 px dot. Both components share a private `RBadgeSurface` and allow larger icons to extend beyond the dot.
+
+In tools/reference run `node badge.cjs` and `node counter-badge.cjs`. From the repository root run `python tools/badge.py <cli> <renderer> <engine>`, `python tools/counter_badge.py <cli> <renderer> <engine>` and `python tools/preset_gallery.py <cli> --ruvis-path <renderer> --engine <engine> --badges` for both engines. Then run `python tools/badge_edges.py`. Reports in target/badge and target/counter-badge distinguish scanline geometry from exact pixel comparisons.
+
+## Divider
+
+`RDivider` renders a horizontal separator by default. Use `vertical` to change both layout and semantic orientation. Default slot content labels the separator. Use `alignContent` (start, center or end) and `inset` for placement.
+
+Run `node divider.cjs` in tools/reference. For each engine, run the following commands from the repository root.
+
+```sh
+python tools/divider.py <cli> <renderer> <engine>
+python tools/preset_gallery.py <cli> --ruvis-path <renderer> --engine <engine> --dividers
+```
 
 ## Performance replay
 

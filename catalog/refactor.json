@@ -97,6 +97,9 @@
     ]
   },
   "internal": {
+    "R3": [
+      "RBadgeSurface"
+    ],
     "R4": [
       "RFieldSurface",
       "RSpinButton"

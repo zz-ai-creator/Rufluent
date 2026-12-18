@@ -39,6 +39,8 @@ def main():
     assert "components/typography/RPresetLine.ruvue" in files
     assert "components/foundations/RAvatarContent.ruvue" in files
     assert "RAvatarContent" not in exports
+    assert "components/foundations/RBadgeSurface.ruvue" in files
+    assert "RBadgeSurface" not in exports
     assert "RPresetLine" not in exports
     notices = ["LICENSE", *(f"licenses/{name}.txt" for name in
                   ("microsoft-fluentui","react-components","react-badge","react-avatar","react-theme","react-card","react-image","react-button","tokens"))]
@@ -66,7 +68,7 @@ kit = {{ package = "rufluent", path = "{package.as_posix()}" }}
 entry = "src/App.ruvue"
 """,encoding="utf8")
         view=app/"src/App.ruvue"
-        for name in ("RButton","RSplitButton","RBody1","RFieldSurface","RPresetLine","RAvatarContent","Button"):
+        for name in ("RButton","RSplitButton","RBody1","RFieldSurface","RPresetLine","RAvatarContent","RBadgeSurface","Button"):
             action = "<Action>Example</Action>" if name=="RBody1" else '<Action label="Test"/>'
             view.write_text(f"""<script setup lang="ts">
 import {{ RText, {name} as Action }} from "kit"

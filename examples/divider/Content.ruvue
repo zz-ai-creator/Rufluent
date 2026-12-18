@@ -1,6 +1,5 @@
 <script setup>
-import RTheme from '../../crates/rufluent/components/RTheme.ruvue'
-import RDivider from '../../crates/rufluent/components/foundations/RDivider.ruvue'
+import { RTheme, RDivider } from "rufluent"
 </script>
 <template>
   <RTheme>
@@ -39,6 +38,6 @@ import RDivider from '../../crates/rufluent/components/foundations/RDivider.ruvu
   </RTheme>
 </template>
 <style scoped>
-.pair { height: 128px; flex: none; }
-.cell { width: 240px; }
+.pair { display: flex; height: 128px; flex: none; }
+.cell { display: flex; width: 240px; }
 </style>

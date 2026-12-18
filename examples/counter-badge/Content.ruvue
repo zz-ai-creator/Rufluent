@@ -1,9 +1,8 @@
 <script setup>
-import RTheme from '../../crates/rufluent/components/RTheme.ruvue'
-import RCounterBadge from '../../crates/rufluent/components/feedback/RCounterBadge.ruvue'
+import { RTheme, RCounterBadge } from "rufluent"
 </script>
 <template>
-  <RTheme>
+  <RTheme><div class="column">
       <div class="row"><RCounterBadge/></div>
       <div class="row"><RCounterBadge :showZero="true"/></div>
       <div class="row"><RCounterBadge :count="7"/></div>
@@ -49,9 +48,10 @@ import RCounterBadge from '../../crates/rufluent/components/feedback/RCounterBad
       <div class="row"><RCounterBadge :count="0" :showZero="true" size="small" iconPosition="after">
         <template #icon><div class="mark"/></template>
       </RCounterBadge></div>
-  </RTheme>
+  </div></RTheme>
 </template>
 <style scoped>
-.row { height: 40px; align-items: center; padding-left: 16px; }
+.column { display: flex; flex-direction: column; }
+.row { display: flex; height: 40px; align-items: center; padding-left: 16px; }
 .mark { width: 8px; height: 8px; background: #a855f7; }
 </style>

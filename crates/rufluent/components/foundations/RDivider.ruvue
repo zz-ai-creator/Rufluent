@@ -1,6 +1,7 @@
 <script setup lang="ts">
 const props = withDefaults(defineProps<{ alignContent?: string; appearance?: string; vertical?: boolean; inset?: boolean }>(), { alignContent: "center", appearance: "default", vertical: false, inset: false })
 const captionId = useId()
+const orientation = computed<string>(() => props.vertical ? "vertical" : "horizontal")
 const brand = computed<boolean>(() => props.appearance === "brand")
 const subtle = computed<boolean>(() => props.appearance === "subtle")
 const strong = computed<boolean>(() => props.appearance === "strong")
@@ -11,10 +12,10 @@ const end = computed<boolean>(() => props.alignContent === "end")
 </script>
 <template>
   <div class="layout" :class="{ brand: brand, subtle: subtle, strong: strong, insetY: insetY }">
-    <div v-if="!$slots.default" role="separator" class="divider" :class="{ vertical: vertical, insetX: insetX }">
+    <div v-if="!$slots.default" role="separator" :aria-orientation="orientation" class="divider" :class="{ vertical: vertical, insetX: insetX }">
       <div class="line" :class="{ upright: vertical }"/>
     </div>
-    <div v-if="!!$slots.default" role="separator" :aria-labelledby="captionId" class="divider labelled" :class="{ vertical: vertical, insetX: insetX }">
+    <div v-if="!!$slots.default" role="separator" :aria-orientation="orientation" :aria-labelledby="captionId" class="divider labelled" :class="{ vertical: vertical, insetX: insetX }">
       <div class="line" :class="{ upright: vertical, short: start }"/>
       <div :id="captionId" class="caption" :class="{ stacked: vertical }"><slot/></div>
       <div class="line" :class="{ upright: vertical, short: end }"/>
@@ -22,18 +23,18 @@ const end = computed<boolean>(() => props.alignContent === "end")
   </div>
 </template>
 <style scoped>
-.layout { flex: 1 1 auto; align-self: stretch; width: 100%; font-size: 12px; font-weight: 400; line-height: 16px; text-align: center; color: var(--mutedInk, light-dark(#424242, #d6d6d6)); --dividerStroke: light-dark(#e0e0e0,#525252); }
-.brand { color: light-dark(#0f6cbd,#479ef5); --dividerStroke: light-dark(#0f6cbd,#479ef5); }
-.subtle { color: light-dark(#616161,#adadad); --dividerStroke: light-dark(#f0f0f0,#3d3d3d); }
-.strong { color: var(--ink, light-dark(#242424, #ffffff)); --dividerStroke: light-dark(#d1d1d1,#666666); }
-.divider { flex: 1 1 auto; align-items: center; align-self: stretch; min-height: 1px; }
+.layout { display: flex; flex: 1 1 auto; align-self: stretch; width: 100%; font-size: var(--fontSizeBase200, 12px); font-weight: var(--fontWeightRegular, 400); line-height: var(--lineHeightBase200, 16px); text-align: center; color: var(--colorNeutralForeground2, light-dark(#424242, #d6d6d6)); --dividerStroke: var(--colorNeutralStroke2, light-dark(#e0e0e0,#525252)); }
+.brand { color: var(--colorBrandForeground1, light-dark(#0f6cbd,#479ef5)); --dividerStroke: var(--colorBrandStroke1, light-dark(#0f6cbd,#479ef5)); }
+.subtle { color: var(--colorNeutralForeground3, light-dark(#616161,#adadad)); --dividerStroke: var(--colorNeutralStroke3, light-dark(#f0f0f0,#3d3d3d)); }
+.strong { color: var(--colorNeutralForeground1, light-dark(#242424, #ffffff)); --dividerStroke: var(--colorNeutralStroke1, light-dark(#d1d1d1,#666666)); }
+.divider { display: flex; flex: 1 1 auto; align-items: center; align-self: stretch; min-height: var(--strokeWidthThin, 1px); }
 .labelled { --verticalMin: 84px; }
 .vertical { flex-direction: column; min-height: var(--verticalMin, 20px); }
 .insetX { padding: 0px 12px; }
 .insetY { margin: 12px 0px; }
-.line { flex: 1 1 auto; min-width: 8px; height: 1px; background: var(--dividerStroke); }
-.upright { min-width: 0px; min-height: 8px; width: 1px; }
+.line { flex: 1 1 auto; min-width: 8px; height: var(--strokeWidthThin, 1px); background: var(--dividerStroke); }
+.upright { min-width: 0px; min-height: 8px; width: var(--strokeWidthThin, 1px); }
 .short { max-width: 8px; max-height: 8px; }
-.caption { margin: 0px 12px; }
+.caption { overflow: visible; margin: 0px 12px; }
 .stacked { margin: 12px 0px; }
 </style>

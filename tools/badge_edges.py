@@ -5,7 +5,7 @@ from pathlib import Path
 from PIL import Image, ImageChops
 from evidence import digest
 
-root = Path(".local/m10/badge")
+root = Path("target/badge")
 
 
 def silhouette(image, index, scale):
@@ -20,12 +20,12 @@ def silhouette(image, index, scale):
 
 
 def main():
-    reference = Path("catalog/badge-react.json")
+    reference = Path("target/badge/badge-react.json")
     web = json.loads(reference.read_bytes())
     paths = [reference,Path("tools/badge_edges.py")]
     report = {"cases":{},"issues":[]}
     for engine in ("quickjs","v8"):
-        path = Path("catalog/badge-"+engine+".json")
+        path = Path("target/badge/badge-"+engine+".json")
         paths.append(path)
         native = json.loads(path.read_bytes())
         for key,case in web["cases"].items():
@@ -53,7 +53,7 @@ def main():
                     report["issues"].append([engine,key,i,maximum/scale])
             report["cases"][engine+"-"+key] = rows
     report["sources"] = {p.as_posix():digest(p) for p in paths}
-    Path("catalog/badge-edges.json").write_bytes((json.dumps(report,indent=2)+"\n").encode())
+    Path("target/badge/badge-edges.json").write_bytes((json.dumps(report,indent=2)+"\n").encode())
     print(len(report["issues"]),report["issues"][:10])
     return int(bool(report["issues"]))
 

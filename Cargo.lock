@@ -2602,7 +2602,7 @@ checksum = "cf54715a573b99ac80df0bc206da022bcd442c974952c7b9720069370852e21f"
 [[package]]
 name = "ruvis"
 version = "0.1.0-alpha.1"
-source = "git+https://github.com/zz-ai-creator/Ruvis.git?rev=df7377ca065be66331236e6f57d5810ca6d91f25#df7377ca065be66331236e6f57d5810ca6d91f25"
+source = "git+https://github.com/zz-ai-creator/Ruvis.git?rev=6404c2564392e7e9c0aba5a890582ea3a65ce7dc#6404c2564392e7e9c0aba5a890582ea3a65ce7dc"
 dependencies = [
  "accesskit",
  "accesskit_winit",
@@ -2624,7 +2624,7 @@ dependencies = [
 [[package]]
 name = "ruvis-accesskit-windows"
 version = "0.35.3"
-source = "git+https://github.com/zz-ai-creator/Ruvis.git?rev=df7377ca065be66331236e6f57d5810ca6d91f25#df7377ca065be66331236e6f57d5810ca6d91f25"
+source = "git+https://github.com/zz-ai-creator/Ruvis.git?rev=6404c2564392e7e9c0aba5a890582ea3a65ce7dc#6404c2564392e7e9c0aba5a890582ea3a65ce7dc"
 dependencies = [
  "accesskit",
  "accesskit_consumer",
@@ -2637,7 +2637,7 @@ dependencies = [
 [[package]]
 name = "ruvis-dwrite"
 version = "0.1.0-alpha.1"
-source = "git+https://github.com/zz-ai-creator/Ruvis.git?rev=df7377ca065be66331236e6f57d5810ca6d91f25#df7377ca065be66331236e6f57d5810ca6d91f25"
+source = "git+https://github.com/zz-ai-creator/Ruvis.git?rev=6404c2564392e7e9c0aba5a890582ea3a65ce7dc#6404c2564392e7e9c0aba5a890582ea3a65ce7dc"
 dependencies = [
  "windows",
 ]
@@ -2645,7 +2645,7 @@ dependencies = [
 [[package]]
 name = "ruvis-surface-win"
 version = "0.1.0-alpha.1"
-source = "git+https://github.com/zz-ai-creator/Ruvis.git?rev=df7377ca065be66331236e6f57d5810ca6d91f25#df7377ca065be66331236e6f57d5810ca6d91f25"
+source = "git+https://github.com/zz-ai-creator/Ruvis.git?rev=6404c2564392e7e9c0aba5a890582ea3a65ce7dc#6404c2564392e7e9c0aba5a890582ea3a65ce7dc"
 dependencies = [
  "raw-window-handle",
  "windows-sys 0.61.2",
@@ -2654,7 +2654,7 @@ dependencies = [
 [[package]]
 name = "ruvue"
 version = "0.1.0-alpha.2"
-source = "git+https://github.com/zz-ai-creator/Ruvue.git?rev=85177ed749fc3abfd7a004c396569088d825f7e1#85177ed749fc3abfd7a004c396569088d825f7e1"
+source = "git+https://github.com/zz-ai-creator/Ruvue.git?rev=9ae490b962c76bc5142691e27b6c3310af25d65e#9ae490b962c76bc5142691e27b6c3310af25d65e"
 dependencies = [
  "ruvis",
  "ruvue-quickjs",
@@ -2665,7 +2665,7 @@ dependencies = [
 [[package]]
 name = "ruvue-backend-ruvis"
 version = "0.1.0-alpha.2"
-source = "git+https://github.com/zz-ai-creator/Ruvue.git?rev=85177ed749fc3abfd7a004c396569088d825f7e1#85177ed749fc3abfd7a004c396569088d825f7e1"
+source = "git+https://github.com/zz-ai-creator/Ruvue.git?rev=9ae490b962c76bc5142691e27b6c3310af25d65e#9ae490b962c76bc5142691e27b6c3310af25d65e"
 dependencies = [
  "cssparser",
  "cssparser-color",
@@ -2678,7 +2678,7 @@ dependencies = [
 [[package]]
 name = "ruvue-build"
 version = "0.1.0-alpha.2"
-source = "git+https://github.com/zz-ai-creator/Ruvue.git?rev=85177ed749fc3abfd7a004c396569088d825f7e1#85177ed749fc3abfd7a004c396569088d825f7e1"
+source = "git+https://github.com/zz-ai-creator/Ruvue.git?rev=9ae490b962c76bc5142691e27b6c3310af25d65e#9ae490b962c76bc5142691e27b6c3310af25d65e"
 dependencies = [
  "ruvue-backend-ruvis",
  "ruvue-compiler",
@@ -2691,7 +2691,7 @@ dependencies = [
 [[package]]
 name = "ruvue-compiler"
 version = "0.1.0-alpha.2"
-source = "git+https://github.com/zz-ai-creator/Ruvue.git?rev=85177ed749fc3abfd7a004c396569088d825f7e1#85177ed749fc3abfd7a004c396569088d825f7e1"
+source = "git+https://github.com/zz-ai-creator/Ruvue.git?rev=9ae490b962c76bc5142691e27b6c3310af25d65e#9ae490b962c76bc5142691e27b6c3310af25d65e"
 dependencies = [
  "cssparser",
  "oxc_allocator",
@@ -2711,12 +2711,12 @@ dependencies = [
 [[package]]
 name = "ruvue-parser"
 version = "0.1.0-alpha.2"
-source = "git+https://github.com/zz-ai-creator/Ruvue.git?rev=85177ed749fc3abfd7a004c396569088d825f7e1#85177ed749fc3abfd7a004c396569088d825f7e1"
+source = "git+https://github.com/zz-ai-creator/Ruvue.git?rev=9ae490b962c76bc5142691e27b6c3310af25d65e#9ae490b962c76bc5142691e27b6c3310af25d65e"
 
 [[package]]
 name = "ruvue-quickjs"
 version = "0.1.1-dev.1"
-source = "git+https://github.com/zz-ai-creator/Ruvue.git?rev=85177ed749fc3abfd7a004c396569088d825f7e1#85177ed749fc3abfd7a004c396569088d825f7e1"
+source = "git+https://github.com/zz-ai-creator/Ruvue.git?rev=9ae490b962c76bc5142691e27b6c3310af25d65e#9ae490b962c76bc5142691e27b6c3310af25d65e"
 dependencies = [
  "rquickjs",
  "ruvue-runtime",
@@ -2725,7 +2725,7 @@ dependencies = [
 [[package]]
 name = "ruvue-runtime"
 version = "0.1.1-dev.1"
-source = "git+https://github.com/zz-ai-creator/Ruvue.git?rev=85177ed749fc3abfd7a004c396569088d825f7e1#85177ed749fc3abfd7a004c396569088d825f7e1"
+source = "git+https://github.com/zz-ai-creator/Ruvue.git?rev=9ae490b962c76bc5142691e27b6c3310af25d65e#9ae490b962c76bc5142691e27b6c3310af25d65e"
 dependencies = [
  "serde",
  "serde_json",

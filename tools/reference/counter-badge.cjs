@@ -6,7 +6,7 @@ const version=require('./node_modules/@fluentui/react-components/package.json').
 assert.equal(version,'9.75.0')
 const code=require('esbuild').buildSync({entryPoints:['counter-badge.jsx'],bundle:true,write:false,minify:true}).outputFiles[0].text
 async function run(){
-  const root='../../.local/m10/counter-badge'
+  const root='../../target/counter-badge'
   fs.mkdirSync(root,{recursive:true})
   const browser=await chromium.launch({channel:'chrome',headless:true})
   const report={version,browser:browser.version(),cases:{}}
@@ -32,7 +32,7 @@ async function run(){
       report.cases[key]={hashes,rows}
       await page.close()
     }
-    fs.writeFileSync('../../catalog/counter-badge-react.json',JSON.stringify(report,null,2)+'\n')
+    fs.writeFileSync('../../target/counter-badge/counter-badge-react.json',JSON.stringify(report,null,2)+'\n')
   }finally{await browser.close()}
 }
 run().catch(error=>{console.error(error);process.exitCode=1})

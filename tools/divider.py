@@ -9,9 +9,9 @@ from evidence import digest
 import preview
 
 cli, renderer, engine = sys.argv[1:]
-root = Path(".local/m10/divider")
+root = Path("target/divider")
 entry = Path("examples/divider/App.ruvue")
-reference = Path("catalog/divider-react.json")
+reference = Path("target/divider/divider-react.json")
 ref = json.loads(reference.read_bytes())
 assert ref["version"] == "9.75.0" and set(ref["cases"]) == {"light-1","light-2","dark-1","dark-2"}
 files = [reference, entry, entry.with_name("Content.ruvue"),Path("examples/probes/SeparatorOrientation.ruvue"), Path("apps/fixtures/divider/App.ruvue"), Path("tools/divider.py"),
@@ -26,6 +26,14 @@ def edges(box):
     return box["x"], box["y"], box["x"]+box["width"], box["y"]+box["height"]
 
 
+consumer = root / engine
+consumer.mkdir(parents=True, exist_ok=True)
+for file in ("App.ruvue", "Content.ruvue", "lib.rs", "Cargo.toml"):
+    source = entry.with_name(file)
+    report["sources"][source.as_posix()] = digest(source)
+    (consumer/file).write_bytes(source.read_bytes().replace(b"../../crates/", b"../../../crates/"))
+entry = consumer / "App.ruvue"
+
 for key,case in ref["cases"].items():
     theme,ratio = key.split("-")
     scale = int(ratio)
@@ -38,8 +46,6 @@ for key,case in ref["cases"].items():
         result = preview.run(cmd,capture_output=True,encoding="utf8",timeout=200)
         data = json.loads(result.stdout)
         if result.returncode or not data["ok"] or data["engine"]!=engine:
-            if action=="test" and len(data["diagnostics"])==1 and "Unavailable style field color" in data["diagnostics"][0]["message"]:
-                return data
             raise RuntimeError(data["diagnostics"])
         return data
 
@@ -108,16 +114,18 @@ for key,case in ref["cases"].items():
                 report["issues"].append([key,i,"caption"])
         diff = ImageChops.difference(*(im.crop(cell) for im in images))
         changed = sum(n for n,c in diff.getcolors(diff.width*diff.height) if c!=(0,0,0))
-        rows.append(dict(box=box,caption=caption,wrapper=wrapper,labelledBy=label,text=node["label"],role=node["role"],
+        if changed:
+            report["issues"].append([key,i,"pixels",changed])
+        rows.append(dict(peak=max(v for _,v in diff.getextrema()),box=box,caption=caption,wrapper=wrapper,labelledBy=label,text=node["label"],role=node["role"],
                          orientation=node.get("orientation"),edgeError=max(errors),segments=segments,changedPixels=changed))
-    scenario=root/(key+".json")
+    scenario=consumer/(key+".json")
     scenario.write_text(json.dumps(steps))
     checks=run("test","--scenario",str(scenario))
     if checks["ok"]:
         assert len(checks["steps"])==len(steps) and all(step["ok"] for step in checks["steps"])
-    report["cases"][key]=dict(rows=rows,styles=steps,styleErrors=checks["diagnostics"],image=digest(path))
+    report["cases"][key]=dict(rows=rows,styles=steps,styleErrors=checks.get("diagnostics",[]),image=digest(path))
 report["orientationMissing"]=sum(n["orientation"]!=w["orientation"] for k,c in report["cases"].items()
                                  for n,w in zip(c["rows"],ref["cases"][k]["rows"],strict=True))
-Path(f"catalog/divider-{engine}.json").write_bytes((json.dumps(report,indent=2)+"\n").encode())
+Path(f"target/divider/divider-{engine}.json").write_bytes((json.dumps(report,indent=2)+"\n").encode())
 print(engine,len(report["issues"]),report["issues"][:4],report["orientationMissing"])
 sys.exit(int(bool(report["issues"] or report["orientationMissing"] or any(c["styleErrors"] for c in report["cases"].values()))))

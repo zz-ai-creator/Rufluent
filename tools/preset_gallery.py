@@ -18,8 +18,10 @@ mode = parser.add_mutually_exclusive_group()
 mode.add_argument("--labels", action="store_true")
 mode.add_argument("--icons", action="store_true")
 mode.add_argument("--buttons", action="store_true")
+mode.add_argument("--badges", action="store_true")
+mode.add_argument("--dividers", action="store_true")
 args = parser.parse_args()
-out = Path("target/button-gallery" if args.buttons else "target/icon-gallery" if args.icons else "target/label-gallery" if args.labels else "target/preset-gallery").resolve()
+out = Path("target/divider-gallery" if args.dividers else "target/badge-gallery" if args.badges else "target/button-gallery" if args.buttons else "target/icon-gallery" if args.icons else "target/label-gallery" if args.labels else "target/preset-gallery").resolve()
 out.mkdir(parents=True, exist_ok=True)
 if bool(args.theme) != bool(args.scale):
     parser.error("Specify both theme and scale or omit both to run the full matrix")
@@ -74,6 +76,21 @@ for theme, scale in cases:
                  {"screenshot":png.as_posix()}, {"key":"Space"}, {"assertVisible":"Actions invoked: 2"},
                  {"click":"Disable examples"}, {"assertDisabled":"Expand options"},
                  {"click":"Disable examples"}, {"click":"Expand options"}, {"assertVisible":"Actions invoked: 3"}]
+    if args.badges:
+        steps = [{"click":"Status"}, *({"inspect":s} for s in ("New","Ready","Failed","Attention")),
+                 {"screenshot":png.as_posix()}, {"click":"Change image"}, {"key":"Tab"},
+                 {"assertFocused":"Advance"}, {"key":"Shift+Tab"}, {"assertFocused":"Change image"},
+                 {"click":"Buttons"}, {"click":"Status"}, {"assertVisible":"Ready"},
+                 {"assertVisible":"0"}, {"click":"Advance"}, {"assertVisible":"1"},
+                 *[{"click":"Advance"} for _ in range(8)], {"assertVisible":"9"},
+                 {"click":"Advance"}, {"assertVisible":"9+"}, {"inspect":"9+"},
+                 {"screenshot":(out/f"{key}-overflow.png").as_posix()}]
+    if args.dividers:
+        steps = [{"click":"Status"}, {"assertVisible":"Presence"},
+                 {"assertSemantics":{"label":"Presence","role":"Separator","orientation":"horizontal"}},
+                 {"screenshot":png.as_posix()}, {"click":"Change image"}, {"key":"Tab"},
+                 {"assertFocused":"Advance"}, {"key":"Shift+Tab"}, {"assertFocused":"Change image"},
+                 {"click":"Buttons"}, {"click":"Status"}, {"assertVisible":"Presence"}]
     scenario.write_bytes(json.dumps(steps).encode())
     if binary is None:
         result = subprocess.run([args.cli, "test", "-p", "rufluent-gallery", "--engine", args.engine,
@@ -130,6 +147,17 @@ for theme, scale in cases:
             item = data["steps"][index]
             if (item["semantics"]["role"] != "Image" or item["semantics"]["accessibilityHidden"]
                     or item["bounds"]["width"] != 20 or item["bounds"]["height"] != 20):
+                raise ValueError(item)
+    if args.badges:
+        overflow = data["steps"][-2]
+        if overflow["text"] != "9+" or overflow["semantics"]["focused"] or overflow["semantics"]["accessibilityHidden"]:
+            raise ValueError(overflow)
+        for index, label in enumerate(("New","Ready","Failed","Attention"), 1):
+            item = data["steps"][index]["semantics"]
+            # Badge renders plain text. The CLI reports its value on the leaf, with no widget role.
+            if (data["steps"][index]["text"] != label or data["steps"][index]["label"] != label
+                    or item["role"] is not None or item["name"] is not None
+                    or item["accessibilityHidden"] or item["focused"]):
                 raise ValueError(item)
     if args.buttons:
         item = data["steps"][11]
