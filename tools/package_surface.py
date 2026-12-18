@@ -31,7 +31,7 @@ def main():
         if name in exports or source not in files:
             raise ValueError(line)
         exports[name]=source
-    for name in ("RSplitButton","RToggleButton","RCompoundButton","RMenuButton","RImage","RAvatar","RTheme","RButton","RText","RCheckbox","RRadio","RRadioGroup","RSwitch","RSelect","RField","RInput","RTextarea","RTabList","RPresenceBadge","RCard","RCardHeader","RCardPreview","RCardFooter"):
+    for name in ("RSplitButton","RToggleButton","RCompoundButton","RMenuButton","RImage","RAvatar","RTheme","RButton","RText","RCheckbox","RRadio","RRadioGroup","RSwitch","RSpinButton","RSelect","RField","RInput","RTextarea","RTabList","RPresenceBadge","RCard","RCardHeader","RCardPreview","RCardFooter"):
         assert name in exports
     assert {"src/index.ts","icons/LICENSE.txt","components/RFieldSurface.ruvue"}<=files
     styles = tomllib.loads((package/"Cargo.toml").read_text())["package"]["metadata"]["ruvue"]["styles"]
@@ -44,7 +44,7 @@ def main():
     assert "RBadgeSurface" not in exports
     assert "RPresetLine" not in exports
     notices = ["LICENSE", *(f"licenses/{name}.txt" for name in
-                  ("microsoft-fluentui","react-components","react-badge","react-avatar","react-theme","react-card","react-image","react-button","react-textarea","react-input","react-field","react-radio","react-switch","react-select","react-checkbox","tokens"))]
+                  ("microsoft-fluentui","react-components","react-badge","react-avatar","react-theme","react-card","react-image","react-button","react-textarea","react-input","react-field","react-radio","react-switch","react-spinbutton","react-select","react-checkbox","tokens"))]
     for notice in notices:
         assert notice in files and (package/notice).read_bytes()==Path(notice).read_bytes(), notice
     for path in Path("apps/gallery").rglob("*.ruvue"):

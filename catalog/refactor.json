@@ -47,6 +47,7 @@
       "RRadio",
       "RRadioGroup",
       "RSelect",
+      "RSpinButton",
       "RSwitch",
       "RTextarea"
     ],
@@ -107,8 +108,7 @@
       "RBadgeSurface"
     ],
     "R4": [
-      "RFieldSurface",
-      "RSpinButton"
+      "RFieldSurface"
     ],
     "R6": [
       "RMenuItemSurface"

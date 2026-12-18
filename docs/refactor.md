@@ -6,7 +6,7 @@ Use [Fluent UI React 9.75.0](../catalog/react-v9.json) for behavior and appearan
 
 ## R1 · Workspace and theme
 
-Use Ruvue a120413b6a671334d4a0c1b4a7a00d2b2eb46177. This includes stylesheet reuse from e39c543, ancestor selector pruning from 38f6329 and support for logical text alignment and visible glyph overflow. Check the workspace, isolated package imports and asset ownership. Validate 459 tokens per theme and 17 typography presets. Extract shared CSS and rerun behavior, visual and performance baselines.
+Use Ruvue 417d0e49abcaab4a0f2bfc085f38d08346580193. This includes stylesheet reuse from e39c543, ancestor selector pruning from 38f6329 and support for logical text alignment and visible glyph overflow. Check the workspace, isolated package imports and asset ownership. Validate 459 tokens per theme and 17 typography presets. Extract shared CSS and rerun behavior, visual and performance baselines.
 
 `RHighContrast`, `RTheme`
 
@@ -24,9 +24,9 @@ Check sizes, appearances, content slots, split actions, disabled behavior, keybo
 
 ## R4 · Forms
 
-Review internal RFieldSurface and RSpinButton. Exercise IME, selection, undo, validation, descriptions, required fields, rejected controlled updates and group navigation.
+Review the internal RFieldSurface. Exercise IME, selection, undo, validation, descriptions, required fields, rejected controlled updates and group navigation.
 
-`RCheckbox`, `RField`, `RInput`, `RTextarea`, `RRadio`, `RRadioGroup`, `RSelect`, `RSwitch`
+`RCheckbox`, `RField`, `RInput`, `RTextarea`, `RRadio`, `RRadioGroup`, `RSelect`, `RSpinButton`, `RSwitch`
 
 ## R5 · Composition
 
@@ -247,3 +247,11 @@ Both directions use the Fluent UI React v9 Switch curve over 200 ms, shortened t
 Arrow keys skip disabled entries. Home and End move to the first and last enabled entries. While open, navigation previews a pending choice. Escape and Tab commit it in the tested Chromium sequence. A rejected update still emits the attempted value. The field supplies the accessible name, description, required and invalid states.
 
 Run `node select-options.cjs` in `tools/reference`. Pass the printed directory's **name** to `python tools/select_options.py <cli> <renderer> <engine> <capture-name>` from the repository root. Run both engines. Each capture has its own five-frame stability check. For behavior alone, use `--behavior` in both commands in place of a capture name. The Gallery scenario uses `--select`. The image comparison covers the four closed controls. Pixel differences remain in rounded edges, icons and disabled text. Browser popup rendering and screen reader output are outside this comparison.
+
+## Spin button
+
+[RSpinButton](../examples/spin-button/App.ruvue) supports decimal steps, page steps, optional bounds, keyboard editing and read-only values. Use `defaultValue` for local state. For a [controlled value](../examples/spin-button/Controlled.ruvue), bind a numeric model such as `ref<number>(2)`. Stepping requests a numeric update and emits `change`. Direct edits emit the original text through `displayChange` on Enter or blur. A controlled parent parses and accepts or rejects that text. Escape discards the draft.
+
+Run `node spin-button.cjs` and `node spin-states.cjs` in `tools/reference`. From the root run `python tools/spin_checks.py <cli> <renderer>`, then `python tools/spin_visual.py` and `python tools/spin_states.py`. Run `python tools/spin_controlled.py <cli> <renderer> <engine>` for each engine. The Gallery test uses `--spin`.
+
+A rejected edit restores the displayed number and its accessible value together. In Chromium, Fluent UI React can retain the rejected number in `aria-valuenow`. The comparison records this difference. Corners and arrow rasterization still differ. Held pointer repeat and screen reader announcements remain unverified.

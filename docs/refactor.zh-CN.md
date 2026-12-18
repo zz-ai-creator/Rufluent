@@ -6,7 +6,7 @@
 
 ## R1 · 工程与主题
 
-锁定 Ruvue 远程依赖 a120413b6a671334d4a0c1b4a7a00d2b2eb46177，包含 e39c543 的样式复用、38f6329 的不可达祖先选择器过滤、逻辑文本对齐和字形溢出显示。验证工作区、独立包导入和资源归属。对照 459 个主题令牌和 17 个排版预设，提取公共 CSS，复测行为、视觉和性能。
+锁定 Ruvue 远程依赖 417d0e49abcaab4a0f2bfc085f38d08346580193，包含 e39c543 的样式复用、38f6329 的不可达祖先选择器过滤、逻辑文本对齐和字形溢出显示。验证工作区、独立包导入和资源归属。对照 459 个主题令牌和 17 个排版预设，提取公共 CSS，复测行为、视觉和性能。
 
 `RHighContrast`, `RTheme`
 
@@ -24,9 +24,9 @@
 
 ## R4 · 表单
 
-复核内部 RFieldSurface 和 RSpinButton。验证输入法、选区、撤销、校验、描述与必填关联、受控拒绝及组导航。
+复核内部 RFieldSurface。验证输入法、选区、撤销、校验、描述与必填关联、受控拒绝及组导航。
 
-`RCheckbox`, `RField`, `RInput`, `RTextarea`, `RRadio`, `RRadioGroup`, `RSelect`, `RSwitch`
+`RCheckbox`, `RField`, `RInput`, `RTextarea`, `RRadio`, `RRadioGroup`, `RSelect`, `RSpinButton`, `RSwitch`
 
 ## R5 · 组合组件
 
@@ -247,3 +247,11 @@ python tools/preset_gallery.py <cli> --ruvis-path <renderer> --engine <engine> -
 方向键跳过禁用项。Home 和 End 分别移到首尾可用项。展开后先预览选择，实测 Chromium 序列中 Escape 和 Tab 都提交待选值。父组件拒绝更新时仍会收到尝试值。表单字段提供无障碍名称、描述、必填和无效状态。
 
 在 `tools/reference` 运行 `node select-options.cjs`。将输出目录的**名称**传给仓库根目录下的 `python tools/select_options.py <cli> <renderer> <engine> <capture-name>`，分别验证两个引擎。每轮截图独立检查五帧稳定性。仅检查行为时，第一条命令追加 `--behavior`，第二条用该选项替代目录名。Gallery 场景使用 `--select`。图像对照覆盖四个闭合控件，圆角、图标和禁用文字仍有像素差异。此对照未验证浏览器弹层绘制和读屏播报。
+
+## 数字步进框
+
+[RSpinButton](../examples/spin-button/App.ruvue) 支持小数步长、翻页步长、可选上下限、键盘编辑和只读值。用 `defaultValue` 设置本地初值。[受控模式](../examples/spin-button/Controlled.ruvue) 绑定数值模型，例如 `ref<number>(2)`。步进操作请求更新数值并发出 `change`。直接编辑后按 Enter 或移开焦点，通过 `displayChange` 发出原始文本。受控父组件负责解析、接受或拒绝。Escape 放弃草稿。
+
+在 `tools/reference` 运行 `node spin-button.cjs` 和 `node spin-states.cjs`。在根目录依次运行 `python tools/spin_checks.py <cli> <renderer>`、`python tools/spin_visual.py` 和 `python tools/spin_states.py`。每个引擎分别运行 `python tools/spin_controlled.py <cli> <renderer> <engine>`。Gallery 测试使用 `--spin`。
+
+拒绝编辑时，显示值与无障碍数值同步恢复。Chromium 中的 Fluent UI React 有时在 `aria-valuenow` 中保留已拒绝的数字。对照测试单独记录此差异。圆角和箭头仍有光栅化差异。尚未验证指针长按连发和读屏播报。

@@ -42,9 +42,9 @@ def compare(web, native, rows, scale):
 
 
 def main():
-    root = Path(".local/spin-checks")
-    reference = Path("catalog/spin-button-react.json")
-    native = Path("catalog/spin-button-native.json")
+    root = Path("target/spin-checks")
+    reference = Path("target/spin-button-react.json")
+    native = Path("target/spin-button-native.json")
     measured = json.loads(native.read_bytes())
     for path, expected in measured["sources"].items():
         if digest(Path(path)) != expected:
@@ -53,7 +53,7 @@ def main():
                           (reference, native, Path("tools/spin_visual.py"))}, cases={})
     for key, case in json.loads(reference.read_bytes())["cases"].items():
         theme, scale = key.split("-")
-        web = Path(".local/m10/spin-button") / (key + ".png")
+        web = Path("target/spin-button") / (key + ".png")
         if case["hashes"] != [digest(web)] * 5:
             raise ValueError("Unstable browser reference " + key)
         for engine in ("quickjs", "v8"):
@@ -72,7 +72,7 @@ def main():
             report["cases"][name] = dict(rgbDifferences=counts, samples=samples,
                                           native=digest(out), web=digest(web))
             print(name, counts)
-    Path("catalog/spin-button-pixels.json").write_bytes((json.dumps(report, indent=2)+"\n").encode())
+    Path("target/spin-button-pixels.json").write_bytes((json.dumps(report, indent=2)+"\n").encode())
     return int(any(sum(r["rgbDifferences"].values()) for r in report["cases"].values()))
 
 

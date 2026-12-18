@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { RTheme, RDivider, RBadge, RCounterBadge, RAvatar, RImage, RIcon, RText, RLabel, RMenu, RMenuButton, RSplitButton, RMenuPopover, RMenuList, RMenuItem, RCard, RCardHeader, RCardFooter, RCardPreview, RButton, RCompoundButton, RToggleButton, RField, RInput, RTextarea, RSelect, RSwitch, RCheckbox, RRadioGroup, RRadio, RTabList, RTab, RPresenceBadge, RProgressBar, RTitle2, RSubtitle1, RCaption1, RBody1, RBody1Strong, RBody1Stronger, RBody2, RCaption1Strong, RCaption1Stronger, RCaption2, RCaption2Strong, RDisplay, RLargeTitle, RSubtitle2, RSubtitle2Stronger, RTitle1, RTitle3 } from "rufluent"
+import { RTheme, RDivider, RBadge, RCounterBadge, RAvatar, RImage, RIcon, RText, RLabel, RMenu, RMenuButton, RSplitButton, RMenuPopover, RMenuList, RMenuItem, RCard, RCardHeader, RCardFooter, RCardPreview, RButton, RCompoundButton, RToggleButton, RField, RInput, RTextarea, RSpinButton, RSelect, RSwitch, RCheckbox, RRadioGroup, RRadio, RTabList, RTab, RPresenceBadge, RProgressBar, RTitle2, RSubtitle1, RCaption1, RBody1, RBody1Strong, RBody1Stronger, RBody2, RCaption1Strong, RCaption1Stronger, RCaption2, RCaption2Strong, RDisplay, RLargeTitle, RSubtitle2, RSubtitle2Stronger, RTitle1, RTitle3 } from "rufluent"
 
 const splitOpen = ref(false)
 const actionsOpen = ref(false)
@@ -18,13 +18,18 @@ const disabled = ref(false)
 const checked = ref(true)
 const density = ref("compact")
 const name = ref("Alex")
+const amount = ref<number>(2)
+function acceptAmount(text: string) {
+  const next = Number(text)
+  if (text.trim() && Number.isFinite(next) && next >= 0 && next <= 5) amount.value = next
+}
 const mode = ref("Auto")
 const count = ref(0)
 const language = ref("English")
 const rtl = computed<boolean>(() => language.value === "Arabic")
 const search = computed<string>(() => query.value.trim().toLowerCase())
 const showButtons = computed<boolean>(() => "buttons actions primary outline menu menubutton compound compoundbutton".includes(search.value))
-const showFields = computed<boolean>(() => "fields input select form textarea notes validation alias".includes(search.value))
+const showFields = computed<boolean>(() => "fields input select spinbutton amount form textarea notes validation alias".includes(search.value))
 const showOptions = computed<boolean>(() => "options label switch checkbox toggle togglebutton radio radiogroup density".includes(search.value))
 const showStatus = computed<boolean>(() => "status avatar icon image progressbar badge divider feedback".includes(search.value))
 const showCards = computed<boolean>(() => "cards cardheader cardfooter cardpreview".includes(search.value))
@@ -144,6 +149,9 @@ const modeOptions = ref([
                 <RField label="Alias" required hint="Short name" :validationState="aliasState" :validationMessage="aliasMessage">
                   <RInput v-model="alias" :disabled="disabled"/>
                 </RField>
+              </div>
+              <div class="field">
+                <RSpinButton ariaLabel="Amount" v-model="amount" @displayChange="acceptAmount" :min="0" :max="5" :step="0.25" :disabled="disabled"/>
               </div>
               <text>{{ name }}</text>
               <text>{{ mode }}</text>

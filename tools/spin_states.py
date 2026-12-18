@@ -23,10 +23,10 @@ def samples(image, scale):
 
 
 def main():
-    root = Path(".local/m10/spin-states")
-    builds = Path(".local/spin-checks")
-    reference = Path("catalog/spin-states-react.json")
-    index = Path("catalog/spin-button-native.json")
+    root = Path("target/spin-states")
+    builds = Path("target/spin-checks")
+    reference = Path("target/spin-states-react.json")
+    index = Path("target/spin-button-native.json")
     inputs = [reference, index, Path("tools/spin_states.py"),
               *[Path("tools/reference") / n for n in ("spin-states.cjs", "spin-button.jsx", "stable.cjs")]]
     native = json.loads(index.read_bytes())
@@ -64,6 +64,9 @@ def main():
             assert actual.size == original.size
             diff = ImageChops.difference(actual, original)
             diff.save(root / (name + "-diff.png"))
+            pixels = sum(count for count, rgb in diff.getcolors(diff.width*diff.height) if rgb!=(0,0,0))
+            if pixels:
+                report["issues"].append([name,"pixels",pixels])
             observed = samples(actual, scale)
             for field in ("focused","value"):
                 expected[field] = ref["styles"][field]
@@ -73,7 +76,7 @@ def main():
                     report["issues"].append([name,field,value,observed[field]])
             report["cases"][name] = dict(web=expected, native=observed, diffBounds=diff.getbbox(),
                                          image=digest(output))
-    Path("catalog/spin-states-native.json").write_bytes((json.dumps(report, indent=2)+"\n").encode())
+    Path("target/spin-states-native.json").write_bytes((json.dumps(report, indent=2)+"\n").encode())
     print(len(report["issues"]), report["issues"][:6])
     return int(bool(report["issues"]))
 

@@ -1,0 +1,21 @@
+<script setup lang="ts">
+import { RTheme, RSpinButton } from "rufluent"
+const amount = ref<number>(2)
+const fixed = ref<number>(2)
+function reject(value: number) {}
+function restore() { amount.value = 3 }
+</script>
+<template>
+  <window width="288px" height="192px">
+    <RTheme>
+      <div class="form">
+        <RSpinButton ariaLabel="Accepted" v-model="amount" :step="0.25"/>
+        <RSpinButton ariaLabel="Rejected" :modelValue="fixed" @update:modelValue="reject" :step="0.25"/>
+        <button aria-label="Restore" @click="restore"><text>Restore</text></button>
+      </div>
+    </RTheme>
+  </window>
+</template>
+<style scoped>
+.form { display: flex; flex-direction: column; padding: 16px; gap: 12px; }
+</style>

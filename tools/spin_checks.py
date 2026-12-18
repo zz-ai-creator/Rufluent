@@ -28,6 +28,9 @@ def compare(data, case):
     for row, step in zip(case["rows"], steps):
         sem = step["semantics"]
         for key, actual, expected in [
+            ("valueMin", sem["valueMin"], row.get("min")),
+            ("valueMax", sem["valueMax"], row.get("max")),
+            ("valueNow", sem["valueNow"], float(row["value"])),
             ("role", sem["role"].lower(), row["role"]),
             ("editor", step["bounds"], row["editor"]),
             ("value", sem["value"], row["value"]),
@@ -50,15 +53,16 @@ def compare(data, case):
 
 
 def main(cli, renderer):
-    reference = Path("catalog/spin-button-react.json")
+    reference = Path("target/spin-button-react.json")
     entry = Path("examples/spin-button/App.ruvue")
     web = json.loads(reference.read_bytes())
     assert web["version"] == "9.75.0" and set(web["cases"]) == {"light-1","light-2","dark-1","dark-2"}
     inputs = [reference, entry, Path(__file__).relative_to(Path.cwd()),
               Path("crates/rufluent/components/forms/RSpinButton.ruvue"),
-              Path("crates/rufluent/components/RTheme.ruvue")]
+              Path("crates/rufluent/components/RTheme.ruvue"),
+              Path("tools/reference/spin-button.cjs"), Path("tools/reference/spin-button.jsx")]
     report = dict(cliSha256=digest(Path(cli)), sources={p.as_posix(): digest(p) for p in inputs}, cases={})
-    root = Path(".local/spin-checks")
+    root = Path("target/spin-checks")
     root.mkdir(parents=True, exist_ok=True)
     for engine in ("quickjs", "v8"):
         for key, case in web["cases"].items():
@@ -70,8 +74,8 @@ def main(cli, renderer):
             cmd = [cli, "test", str(entry), "--backend", "ruvis", "--ruvis-path", renderer,
                    "--engine", engine, "--theme", theme, "--scale", scale,
                    "--scenario", str(path.resolve()), "--json"]
-            result = subprocess.run(cmd, capture_output=True, timeout=180, env={**os.environ, "CARGO_NET_OFFLINE":"true"})
-            (root / (name + "-result.json")).write_bytes(result.stdout)
+            result = subprocess.run(cmd, capture_output=True, encoding="utf8", timeout=180, env={**os.environ, "CARGO_NET_OFFLINE":"true"})
+            (root / (name + "-result.json")).write_bytes(result.stdout.encode())
             data = json.loads(result.stdout)
             if result.returncode or data["engine"] != engine:
                 raise RuntimeError(data["diagnostics"])
@@ -79,7 +83,7 @@ def main(cli, renderer):
             record["binary"] = digest(Path(data["executable"]))
             report["cases"][name] = record
             print(name, len(record["issues"]), "differences", flush=True)
-    Path("catalog/spin-button-native.json").write_bytes((json.dumps(report, indent=2)+"\n").encode())
+    Path("target/spin-button-native.json").write_bytes((json.dumps(report, indent=2)+"\n").encode())
     return int(any(case["issues"] for case in report["cases"].values()))
 
 

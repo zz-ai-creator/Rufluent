@@ -11,6 +11,7 @@ class SpinChecks(unittest.TestCase):
         steps = [{"action": next(iter(s)), "ok": True} for s in scenario(self.case)]
         for step, row in zip(steps, self.case["rows"]):
             step.update(bounds=row["editor"], semantics=dict(
+                valueMin=row.get("min"), valueMax=row.get("max"), valueNow=float(row["value"]),
                 role="SpinButton", value=row["value"], readOnly=row.get("readOnly", False),
                 disabled=row.get("disabled", False)))
         trace = iter(self.case["trace"] + self.case["edits"])
@@ -32,6 +33,10 @@ class SpinChecks(unittest.TestCase):
         self.data["events"].pop()
         self.assertEqual([i[1] for i in compare(self.data, self.case)["issues"]],
                          ["role", "editor", "trace", "events"])
+
+    def test_missing_limit_is_not_zero(self):
+        self.data["steps"][1]["semantics"]["valueMax"] = 0
+        self.assertEqual(compare(self.data, self.case)["issues"], [["Small", "valueMax", 0, None]])
 
     def test_truncation(self):
         self.data["steps"].pop()

@@ -1,8 +1,20 @@
 <script setup lang="ts">
 const props = withDefaults(defineProps<{ ariaLabel: string; size?: string; appearance?: string; disabled?: boolean; readOnly?: boolean; defaultValue?: number; min?: number; max?: number; step?: number; stepPage?: number; precision?: number }>(), { size: "medium", appearance: "outline", disabled: false, readOnly: false, defaultValue: 0, step: 1, stepPage: 1 })
 const emit = defineEmits<{ change: [value: number]; displayChange: [text: string] }>()
-const current = ref<number>(0)
+const model = defineModel<number>()
+const local = ref<number>(0)
+const current = computed<number>(() => model.isBound ? roundValue(model.value) : local.value)
 const draft = ref("")
+const editing = ref(false)
+const display = computed<string>(() => editing.value ? draft.value : String(current.value))
+const numeric = computed<number>(() => {
+  const parsed = parseFloat(display.value)
+  return Number.isFinite(parsed) ? parsed : current.value
+})
+function edit(text: string) {
+  editing.value = true
+  draft.value = text
+}
 const small = computed<boolean>(() => props.size === "small")
 const blockedUp = computed<boolean>(() => props.disabled || props.readOnly || (props.max !== undefined && current.value >= props.max))
 const blockedDown = computed<boolean>(() => props.disabled || props.readOnly || (props.min !== undefined && current.value <= props.min))
@@ -11,14 +23,18 @@ function roundValue(value: number) {
   const factor = 10 ** digits
   return Math.round(value * factor) / factor
 }
-function reset() { draft.value = String(current.value) }
-current.value = roundValue(props.defaultValue)
+function reset() { editing.value = false }
+local.value = roundValue(props.defaultValue)
 reset()
 function commit() {
-  if (props.disabled || props.readOnly || draft.value === String(current.value)) return
+  if (!editing.value) return
+  if (props.disabled || props.readOnly || draft.value === String(current.value)) {
+    reset()
+    return
+  }
   const text = draft.value
   const next = parseFloat(text)
-  if (Number.isFinite(next)) current.value = roundValue(next)
+  if (!model.isBound && Number.isFinite(next)) local.value = roundValue(next)
   emit("displayChange", text)
   reset()
 }
@@ -26,14 +42,15 @@ function move(next: number) {
   if (props.disabled || props.readOnly || !Number.isFinite(next)) return
   const bounded = Math.max(props.min ?? -Infinity, Math.min(props.max ?? Infinity, next))
   if (current.value !== bounded) {
-    current.value = roundValue(bounded)
-    emit("change", current.value)
+    const attempted = roundValue(bounded)
+    if (model.isBound) model.value = attempted
+    else local.value = attempted
+    emit("change", attempted)
   }
   reset()
 }
 function stepBy(delta: number) {
-  const parsed = parseFloat(draft.value)
-  move((Number.isFinite(parsed) ? parsed : current.value) + delta)
+  move(numeric.value + delta)
 }
 function increment() { stepBy(props.step) }
 function decrement() { stepBy(-props.step) }
@@ -45,10 +62,12 @@ function end() { if (props.max !== undefined) move(props.max) }
 <template>
   <div class="spin" :class="{ small, plain: appearance === 'underline', dark: appearance === 'filled-darker', light: appearance === 'filled-lighter' }" :disabled="disabled">
     <div class="line"/>
-    <input class="editor" :accessible-label="ariaLabel" v-model="draft" :readonly="readOnly" :disabled="disabled"
+    <input class="editor" role="spinbutton" :aria-label="ariaLabel"
+      :aria-valuemin="min" :aria-valuemax="max" :aria-valuenow="numeric"
+      :value="display" @input="edit" :readonly="readOnly" :disabled="disabled"
       @keydown.arrow-up="increment" @keydown.arrow-down="decrement" @keydown.home="home" @keydown.end="end"
       @keydown.page-up.prevent="pageUp" @keydown.page-down.prevent="pageDown" @keydown.enter="commit"
-      @keydown.escape="reset" @keydown.tab="commit"/>
+      @keydown.escape="reset" @blur="commit"/>
     <div class="buttons">
       <div role="button" class="action up" tabindex="-1" aria-label="Increment value" :disabled="blockedUp" @click="increment">
         <div class="wash"/>
@@ -63,12 +82,12 @@ function end() { if (props.max !== undefined) move(props.max) }
   </div>
 </template>
 <style scoped>
-.spin { --sideWidth: 1px; --bottomWidth: 1px; position: relative; width: 100%; height: 32px; padding-left: 10px; gap: 4px; background: var(--surface, light-dark(#ffffff, #292929)); border-radius: 4px; font-size: 14px; line-height: 20px; }
+.spin { display: flex; --sideWidth: 1px; --bottomWidth: 1px; position: relative; width: 100%; height: 32px; padding-left: 10px; gap: 4px; background: var(--surface, light-dark(#ffffff, #292929)); border-radius: 4px; font-size: 14px; line-height: 20px; }
 .small { height: 24px; padding-left: 8px; font-size: 12px; line-height: 16px; }
-.editor { flex: 1 1 auto; height: 100%; color: var(--ink, light-dark(#242424, #ffffff)); background: transparent; }
+.editor { flex: 1 1 auto; height: auto; align-self: stretch; color: var(--ink, light-dark(#242424, #ffffff)); background: transparent; }
 .editor:disabled { color: var(--disabledInk, light-dark(#bdbdbd, #5c5c5c)); }
-.buttons { width: 24px; flex-direction: column; }
-.action { position: relative; height: 16px; width: 24px; padding: 0 5px; align-items: center; justify-content: center; background: transparent; color: light-dark(#616161,#adadad); }
+.buttons { display: flex; width: 24px; flex-direction: column; }
+.action { display: flex; position: relative; height: 16px; width: 24px; padding: 0 5px; align-items: center; justify-content: center; background: transparent; color: light-dark(#616161,#adadad); }
 .up { padding-top: 4px; padding-bottom: 1px; }
 .down { padding-top: 1px; padding-bottom: 4px; }
 .small .up { height: 12px; padding: 3px 6px 0 4px; }

@@ -1,6 +1,5 @@
 <script setup lang="ts">
-import RTheme from '../../../crates/rufluent/components/RTheme.ruvue'
-import RSpinButton from '../../../crates/rufluent/components/forms/RSpinButton.ruvue'
+import { RTheme, RSpinButton } from "rufluent"
 const lastNumber = ref<number>(0)
 const lastEdit = ref("")
 function changed(value: number) { lastNumber.value = value }
@@ -22,5 +21,5 @@ function edited(text: string) { lastEdit.value = text }
   </window>
 </template>
 <style scoped>
-.row { width: 288px; height: 48px; align-items: center; padding: 0 24px; }
+.row { display: flex; width: 288px; height: 48px; align-items: center; padding: 0 24px; }
 </style>

@@ -15574,6 +15574,7 @@
     "TabList": "RTabList",
     "Text": "RText",
     "HighContrast": "RHighContrast",
+    "SpinButton": "RSpinButton",
     "Theme": "RTheme",
     "Title1": "RTitle1",
     "Title2": "RTitle2",

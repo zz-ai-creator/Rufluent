@@ -9,7 +9,7 @@ const code = require('esbuild').buildSync({
 }).outputFiles[0].text
 
 async function run() {
-  const root = '../../.local/m10/spin-states'
+  const root = '../../target/spin-states'
   fs.mkdirSync(root, {recursive:true})
   const browser = await chromium.launch({channel:'chrome', headless:true})
   const report = {version, browser:browser.version(), cases:{}}
@@ -23,7 +23,7 @@ async function run() {
       await first.waitFor()
       async function sample(state) {
         const key = [scheme,scale,state].join('-')
-        const hashes = await capture(page, root+'/'+key+'.png')
+        const hashes = await capture(page, root+'/'+key+'.png',{store:root+'/frames'})
         const styles = await first.evaluate(el => {
           const border = getComputedStyle(el,'::before')
           const focus = getComputedStyle(el,'::after')
@@ -51,7 +51,7 @@ async function run() {
       await page.mouse.up()
       await page.close()
     }
-    fs.writeFileSync('../../catalog/spin-states-react.json', JSON.stringify(report,null,2)+'\n')
+    fs.writeFileSync('../../target/spin-states-react.json', JSON.stringify(report,null,2)+'\n')
   } finally { await browser.close() }
 }
 run().catch(error => {console.error(error); process.exitCode=1})

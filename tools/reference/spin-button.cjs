@@ -6,7 +6,7 @@ const version=require('./node_modules/@fluentui/react-components/package.json').
 assert.equal(version,'9.75.0')
 const code=require('esbuild').buildSync({entryPoints:['spin-button.jsx'],bundle:true,write:false,minify:true}).outputFiles[0].text
 async function run(){
-  const root='../../.local/m10/spin-button'
+  const root='../../target/spin-button'
   fs.mkdirSync(root,{recursive:true})
   const browser=await chromium.launch({channel:'chrome',headless:true})
   const report={version,browser:browser.version(),cases:{}}
@@ -18,7 +18,7 @@ async function run(){
       await page.evaluate(v=>window.scheme=v,scheme)
       await page.addScriptTag({content:code})
       await page.waitForSelector('.fui-SpinButton')
-      const hashes=await capture(page,root+'/'+key+'.png')
+      const hashes=await capture(page,root+'/'+key+'.png',{store:root+'/frames'})
       const rows=await page.locator('.fui-SpinButton').evaluateAll(nodes=>nodes.map((el,index)=>{
         const rect=node=>{
           const {x,y,width,height}=node.getBoundingClientRect()
@@ -46,10 +46,27 @@ async function run(){
         await editor.press(finish)
         edits.push({text,finish,value:await editor.inputValue(),events:await page.evaluate(()=>window.events.slice())})
       }
-      report.cases[key]={hashes,rows,trace,edits}
+      await page.goto("about:blank")
+      await page.setContent('<body><main></main></body>')
+      await page.evaluate(theme=>{window.scheme=theme;window.controlled=true},scheme)
+      await page.addScriptTag({content:code})
+      await page.waitForSelector('input')
+      const controlled=[]
+      for(const action of ['Tab','ArrowUp','Tab','ArrowUp','ArrowUp','Restore','Accepted','5.25','Enter','6.25','Restore']){
+        if(action==='Restore') await page.getByText('Restore',{exact:true}).click()
+        else if(action==='Accepted') await page.getByRole('spinbutton',{name:action}).click()
+        else if(action.includes('.')) await page.locator('input').first().fill(action)
+        else await page.keyboard.press(action)
+        controlled.push(await page.evaluate(action=>({
+          action,events:window.events,inputs:[...document.querySelectorAll('input')].map(el=>({
+            name:el.ariaLabel,value:el.value,now:Number(el.getAttribute('aria-valuenow')),focused:el===document.activeElement
+          }))
+        }),action))
+      }
+      report.cases[key]={hashes,rows,trace,edits,controlled}
       await page.close()
     }
-    fs.writeFileSync('../../catalog/spin-button-react.json',JSON.stringify(report,null,2)+'\n')
+    fs.writeFileSync('../../target/spin-button-react.json',JSON.stringify(report,null,2)+'\n')
   }finally{await browser.close()}
 }
 run().catch(error=>{console.error(error);process.exitCode=1})
