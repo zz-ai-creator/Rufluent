@@ -1,6 +1,15 @@
+<script setup lang="ts">
+const props = withDefaults(defineProps<{ title?: string; ariaLabel?: string; primaryFill?: string; fontSize?: number }>(), {
+  title: "", ariaLabel: "", primaryFill: "", fontSize: 0
+})
+const name = computed<string>(() => props.title || props.ariaLabel)
+const decorative = computed<boolean>(() => !name.value)
+const side = computed<string>(() => props.fontSize > 0 ? props.fontSize + "px" : "")
+</script>
 <template>
-  <div class="icon"><slot/></div>
+  <div role="img" :aria-label="name" :aria-hidden="decorative" class="icon"
+       :style="{ width: side, height: side, color: primaryFill }"><slot/></div>
 </template>
 <style scoped>
-.icon { flex: none; align-items: center; justify-content: center; }
+.icon { display: flex; flex: none; align-items: center; justify-content: center; }
 </style>

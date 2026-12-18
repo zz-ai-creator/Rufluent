@@ -2,11 +2,11 @@
 
 [简体中文](refactor.zh-CN.md)
 
-Use [Fluent UI React 9.75.0](../catalog/react-v9.json) for behavior and appearance. Existing components supply regression cases. Assess each export independently. The [manifest](../catalog/refactor.json) assigns each of 83 exports, four internal implementations and two additions to one primary stage. Previous results do not establish current conformance.
+Use [Fluent UI React 9.75.0](../catalog/react-v9.json) for behavior and appearance. Existing components supply regression cases. Assess each export independently. The [manifest](../catalog/refactor.json) assigns each of 83 exports, five internal implementations and two additions to one primary stage. Previous results do not establish current conformance.
 
 ## R1 · Workspace and theme
 
-Use Ruvue c30f2b1c25a626c615cfaadd4a096deaa964fe5b. This includes stylesheet reuse from e39c543, ancestor selector pruning from 38f6329 and support for logical text alignment and visible glyph overflow. Check the workspace, isolated package imports and asset ownership. Validate 459 tokens per theme and 17 typography presets. Extract shared CSS and rerun behavior, visual and performance baselines.
+Use Ruvue 85177ed749fc3abfd7a004c396569088d825f7e1. This includes stylesheet reuse from e39c543, ancestor selector pruning from 38f6329 and support for logical text alignment and visible glyph overflow. Check the workspace, isolated package imports and asset ownership. Validate 459 tokens per theme and 17 typography presets. Extract shared CSS and rerun behavior, visual and performance baselines.
 
 `RTheme`
 
@@ -70,7 +70,35 @@ Use `python tools/preset_raster.py` to check all row crops against the original 
 
 For `RText`, capture `node typography.cjs text` and `node preset-alignment.cjs RText` in tools/reference. Run `python tools/typography.py <cli> <renderer> <engine> text` for both engines. Each engine builds one isolated consumer and replays all four configurations against the same binary. Run the consumer, alignment and Gallery checks above, then `python tools/preset_results.py RText`. The 14 rows cover ten sizes and four weights. These checks do not establish inline flow, ellipsis, strikethrough, justified text, screen reader output or fallback across font families.
 
+For `RLabel`, capture `node labels.cjs` and `node label-association.cjs` in tools/reference. Run the commands below from the repository root for QuickJS and V8. The checks cover the seven label variants, decorative marker exclusion, focus transfer, dynamic association, checkbox events and remounting in the Gallery. A pointer click on a disabled target leaves the checkbox unchanged. Named activation must return RV9401 for that target. Accessibility tree checks do not establish screen reader output.
+
+~~~sh
+python tools/labels.py <cli> <renderer> <engine>
+python tools/label_association.py <cli> <renderer> <engine>
+python tools/preset_gallery.py <cli> --engine <engine> --ruvis-path <renderer> --labels
+~~~
+
+For `RIcon`, run `node icon-component.cjs` in tools/reference. Then run `python tools/icon_component.py <cli> <renderer> <engine>` and `python tools/preset_gallery.py <cli> --engine <engine> --ruvis-path <renderer> --icons` from the repository root. The fixture uses the same ChevronDownRegular path as React Icons 2.0.344 at 16, 20, 24 and 32 pixels. It checks decorative icons, accessible names, title changes, tab order, geometry and exact RGB output. Inspect the per-engine reports in target/icon-quickjs and target/icon-v8.
+
+For `RImage`, capture `node images.cjs` in tools/reference. Run `python tools/images.py <cli> <renderer> <engine>` from the repository root. The example loads images from two packages, switches sources, exercises failure and recovery and checks intrinsic size, block width, fit and one-axis sizing in both flex and block containers. The Gallery Status scenario above also verifies image replacement and restoration.
+
+For `RAvatar`, pass `ariaLabel` for a custom accessible name. Otherwise the root uses `name`, then initials. An unnamed placeholder with no initials is decorative and hidden from assistive technology. React keeps an unnamed image role for that case. The root retains its identity while the photo loads or falls back. Run `tools/avatar.py`, `tools/avatar_icon.py` and `tools/avatar_identity.py` with the same arguments as `tools/images.py`. Use `python tools/avatar_edges.py` after both engines to distinguish the fixed layout samples from the original ink-relative samples. Keep the exact pixel results separately.
+
+Use `badge="busy"` to add a presence badge. Supply a localized `badgeLabel` for the status or use `ariaLabel` for the complete accessible name. The `badge` slot accepts custom content. Choose a matching diameter of 6, 10, 12, 16, 20 or 28 px for avatar widths below 28, from 28, 40, 56, 64 or 96 px respectively. Set `rtl` to place the badge on the left. The cutout exposes the background beneath the image and the activity ring.
+
+Run `node avatar-badge.cjs` and `node avatar-status.cjs` in tools/reference. From the repository root, run `python tools/avatar_badge.py <cli> <renderer> <engine> <case>` and `python tools/avatar_status.py <cli> <renderer> <engine> <case>` for each engine and each of `light-1`, `light-2`, `dark-1` and `dark-2`. The interaction fixture checks focus traversal, accessible names, removal and restoration of the photo badge, and the custom RTL slot.
+
+After both engines finish all cases, run `python tools/avatar_badge_report.py` to verify browser frames and compare engine output.
+
+## Buttons
+
+`RButton` defaults to medium size, rounded corners and secondary appearance. A disabled button leaves the tab order. Set `disabledFocusable` to retain keyboard focus while preventing activation, even when `disabled` is also set. Put icons in the `icon` slot. Give an icon-only button an `ariaLabel`. Small, medium and large icon-only buttons measure 24, 32 and 40 px respectively. The `pressed` event carries the label or the accessible name for an icon-only button.
+
+Run `node button-contract.cjs` in tools/reference. From the repository root, run `python tools/button_contract.py <cli> <renderer> <engine> <case>` for all four cases above and `python tools/preset_gallery.py <cli> --ruvis-path <renderer> --engine <engine> --buttons` for both engines. The report counts differences in corners, icons, button bodies and surrounding pixels separately. All regions contribute to the exact comparison.
+
 ## Performance replay
+
+The fixture generator reads the original button Git object from commit `6a2fd2c`. Use a checkout that includes that history.
 
 Run `python tools/performance_fixtures.py` first. Run these scripts in order and repeat with v8. Images and measurement data stay in target/performance. Both first and repeat transactions record actual host cache hits. Elapsed time includes CLI startup, compilation, script execution, offscreen rendering and screenshot writes. Display latency and idle resources require separate measurements.
 

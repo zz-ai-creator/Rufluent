@@ -4,6 +4,7 @@ import hashlib
 import json
 import re
 import sys
+import subprocess
 
 ROOT = Path("target/performance")
 APP = Path("examples/performance/App.ruvue")
@@ -19,18 +20,15 @@ def sha(data):
 def button(source, variant):
     # The workload uses secondary enabled buttons. Keep all geometry and event handlers.
     if variant == "baseline":
-        flex = re.findall(r"^(\.[\w-]+) \{ display: flex;", source, re.M)
-        source = source.replace("{ display: flex;", "{")
-        # Remove only the optional theme defaults introduced after the frozen workload.
-        source = re.sub(r"var\((--[\w-]+), light-dark\(#[\da-f]+, #[\da-f]+\)\)", r"var(\1)", source)
-        data = source.replace(".action { max-width: 100%; color: var(--ink, #242424);", ".action { max-width: 100%;").encode()
-        # Authenticate the original Git blob before emitting its lowercase markup.
-        original = data.replace(b"<text ", b"<Text ").replace(b"</text>", b"</Text>")
+        # Keep the authenticated control independent of the current button implementation.
+        original = subprocess.check_output(
+            ["git", "cat-file", "blob", "da27c918f50ce3b044f9ebbc8c72009c3a52b506"]
+        )
         blob = b"blob %d" % len(original) + bytes([0]) + original
         if hashlib.sha1(blob).hexdigest() != "da27c918f50ce3b044f9ebbc8c72009c3a52b506":
             raise ValueError("Different Button from 6a2fd2c")
-        migrated = data.decode()
-        for selector in flex:
+        migrated = original.decode().replace("<Text ", "<text ").replace("</Text>", "</text>")
+        for selector in (".action", ".content", ".after"):
             migrated = migrated.replace(selector + " {", selector + " { display: flex;")
         return migrated
     lines = []
@@ -48,7 +46,7 @@ def button(source, variant):
         if variant == "no-ink" and line.startswith(".label {"):
             line = line.replace(".label {", ".label { color: transparent;")
         if variant == "no-text":
-            line = line.replace('<text class="label">{{ label }}</text>', '<text class="label">{{ "" }}</text>')
+            line = line.replace('class="label">{{ label }}</text>', 'class="label">{{ "" }}</text>')
         lines.append(line)
     result = "".join(lines)
     if variant != "control" and result == source:

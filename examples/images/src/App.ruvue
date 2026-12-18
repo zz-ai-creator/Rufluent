@@ -31,6 +31,6 @@ function reset() { source.value = "@assets/bands.png" }
   </window>
 </template>
 <style scoped>
-.page { flex-direction: column; padding: 16px; gap: 16px; background: light-dark(#ffffff,#292929); color: light-dark(#242424,#ffffff); color-scheme: light dark; }
-.row { flex-direction: row; align-items: center; gap: 12px; }
+.page { display: flex; flex-direction: column; padding: 16px; gap: 16px; background: light-dark(#ffffff,#292929); color: light-dark(#242424,#ffffff); color-scheme: light dark; }
+.row { display: flex; flex-direction: row; align-items: center; gap: 12px; }
 </style>

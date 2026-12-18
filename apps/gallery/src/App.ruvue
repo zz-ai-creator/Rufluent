@@ -1,11 +1,15 @@
 <script setup lang="ts">
-import { RTheme, RText, RLabel, RMenu, RMenuButton, RSplitButton, RMenuPopover, RMenuList, RMenuItem, RCard, RCardHeader, RCardFooter, RCardPreview, RButton, RCompoundButton, RToggleButton, RInput, RSelect, RSwitch, RCheckbox, RTabList, RTab, RPresenceBadge, RProgressBar, RTitle2, RSubtitle1, RCaption1, RBody1, RBody1Strong, RBody1Stronger, RBody2, RCaption1Strong, RCaption1Stronger, RCaption2, RCaption2Strong, RDisplay, RLargeTitle, RSubtitle2, RSubtitle2Stronger, RTitle1, RTitle3 } from "rufluent"
+import { RTheme, RAvatar, RImage, RIcon, RText, RLabel, RMenu, RMenuButton, RSplitButton, RMenuPopover, RMenuList, RMenuItem, RCard, RCardHeader, RCardFooter, RCardPreview, RButton, RCompoundButton, RToggleButton, RInput, RSelect, RSwitch, RCheckbox, RTabList, RTab, RPresenceBadge, RProgressBar, RTitle2, RSubtitle1, RCaption1, RBody1, RBody1Strong, RBody1Stronger, RBody2, RCaption1Strong, RCaption1Stronger, RCaption2, RCaption2Strong, RDisplay, RLargeTitle, RSubtitle2, RSubtitle2Stronger, RTitle1, RTitle3 } from "rufluent"
 
 const splitOpen = ref(false)
 const actionsOpen = ref(false)
 const query = ref("")
 const page = ref("Buttons")
 const theme = ref("System")
+const imageSource = ref("@assets/bands.png")
+function changeImage() {
+  imageSource.value = imageSource.value === "@assets/bands.png" ? "@assets/other.png" : "@assets/bands.png"
+}
 const disabled = ref(false)
 const checked = ref(true)
 const name = ref("Alex")
@@ -16,8 +20,8 @@ const rtl = computed<boolean>(() => language.value === "Arabic")
 const search = computed<string>(() => query.value.trim().toLowerCase())
 const showButtons = computed<boolean>(() => "buttons actions primary outline menu menubutton compound compoundbutton".includes(search.value))
 const showFields = computed<boolean>(() => "fields input select form".includes(search.value))
-const showOptions = computed<boolean>(() => "options switch checkbox toggle togglebutton".includes(search.value))
-const showStatus = computed<boolean>(() => "status progressbar badge feedback".includes(search.value))
+const showOptions = computed<boolean>(() => "options label switch checkbox toggle togglebutton".includes(search.value))
+const showStatus = computed<boolean>(() => "status avatar icon image progressbar badge feedback".includes(search.value))
 const showCards = computed<boolean>(() => "cards cardheader cardfooter cardpreview".includes(search.value))
 const showText = computed<boolean>(() => "typography text language rtl".includes(search.value))
 const selected = computed<string>(() => {
@@ -113,6 +117,13 @@ function clear(label: string) { query.value = "" }
                   </RSplitButton>
                 </RMenu>
               </div>
+              <div class="row">
+                <RButton label="Transparent" appearance="transparent" :disabled="disabled" @pressed="activate"/>
+                <RButton label="Pending" disabledFocusable @pressed="activate"/>
+                <RButton ariaLabel="Expand options" :disabled="disabled" @pressed="activate">
+                  <template #icon><svg class="chevron" viewBox="0 0 20 20"><path fill="currentColor" d="M15.85 7.65c.2.2.2.5 0 .7l-5.46 5.49a.55.55 0 0 1-.78 0L4.15 8.35a.5.5 0 1 1 .7-.7L10 12.8l5.15-5.16c.2-.2.5-.2.7 0"/></svg></template>
+                </RButton>
+              </div>
               <text>{{ message }}</text>
             </div>
             <div v-show="selected === 'Fields'" class="column">
@@ -129,6 +140,21 @@ function clear(label: string) { query.value = "" }
               <RToggleButton label="Pinned" v-model:checked="checked" isAccessible :disabled="disabled"/>
             </div>
             <div v-show="selected === 'Status'" class="column">
+              <!-- Microsoft Fluent System Icons, MIT. See crates/rufluent/icons/LICENSE.txt. -->
+              <div class="row">
+                <RIcon title="Expand" :fontSize="20"><svg class="chevron" viewBox="0 0 20 20"><path fill="currentColor" d="M15.85 7.65c.2.2.2.5 0 .7l-5.46 5.49a.55.55 0 0 1-.78 0L4.15 8.35a.5.5 0 1 1 .7-.7L10 12.8l5.15-5.16c.2-.2.5-.2.7 0"/></svg></RIcon>
+                <text>Chevron down</text>
+              </div>
+              <div class="row">
+                <RImage :src="imageSource" alt="Cover sample" :width="48" :height="48" fit="cover" shape="rounded"/>
+                <RImage :src="imageSource" alt="Contain sample" :width="48" :height="48" fit="contain" bordered/>
+                <RButton label="Change image" @pressed="changeImage" :disabled="disabled"/>
+              </div>
+              <div class="row">
+                <RAvatar name="Ada Lovelace" :size="40" :image="imageSource"/>
+                <RAvatar name="Alex Morgan" badge="available" active="active" color="colorful" shape="square" :size="40"/>
+                <RAvatar ariaLabel="Guest" :size="40"/>
+              </div>
               <div class="row"><RPresenceBadge status="available"/><text>Available</text><RPresenceBadge status="away"/><text>Away</text><RPresenceBadge status="busy"/><text>Busy</text></div>
               <div class="field"><RProgressBar ariaLabel="Completion" :value="progress" :max="10"/></div>
               <RButton label="Advance" :disabled="disabled" @pressed="activate"/>
@@ -204,6 +230,7 @@ function clear(label: string) { query.value = "" }
 .column { display: flex; width: 100%; flex-direction: column; gap: 20px; align-items: flex-start; }
 .row { display: flex; align-items: center; gap: 12px; }
 .field { display: flex; width: 288px; flex-direction: column; }
+.chevron { width: 100%; height: 100%; }
 .scaleGrid { display: flex; width: 100%; gap: 24px; align-items: flex-start; }
 .scaleColumn { display: flex; flex-direction: column; flex: 1 1 0px; gap: 4px; align-items: flex-start; }
 .sample { width: 100%; }

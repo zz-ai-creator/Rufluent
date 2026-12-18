@@ -1,113 +1,113 @@
 {
   "engine": "quickjs",
-  "cli": "4fcbf84644cec7b0edb046aa80f4ec49d685d8b43a5b561e991479cf8555b06b",
+  "cli": "867fd12e381eed4de27cfa4524524c4216da90522233a4814a8833726528bbcf",
   "inputs": {
     "sources": {
-      "examples/performance/App.ruvue": "3b13bdd35e9271d2478b78b3a37b6c508217cf9204b85187cd6b676b62d02485",
-      "crates/rufluent/components/RTheme.ruvue": "9722f7d9752969c9ee2a418fa242b703df13e8fd1b1ecc86a7dc30f2956e384b",
-      "crates/rufluent/components/RInput.ruvue": "6d2ecd3b28a088b55270b7ad60caa7c0161485f64b1c1a5da26a8475e485ff14",
-      "crates/rufluent/components/RFieldSurface.ruvue": "cd9f701ac408f80be2aecec363e754ba4f03a151031bf34b63e9a36f353af11e",
-      "crates/rufluent/components/RButton.ruvue": "39d0018155fec45f32d802f14a26796700c6258dae5856066c083a9c1cd319c4"
+      "examples/performance/App.ruvue": "6f2ba0982ec861dfb0817f5ad51d924bbb0bae824ef415d5dc3dd0b66a7dc9bb",
+      "crates/rufluent/components/RTheme.ruvue": "df51247e959caa66a563f454583bdbbe1d90443c4d4fa57d470daa3dc647f18e",
+      "crates/rufluent/components/RInput.ruvue": "160b457228274de3d65f862dba63227c58d41fb508e99257fe2223ad9de5cc5c",
+      "crates/rufluent/components/RFieldSurface.ruvue": "dfff3767ced3c7982a2a6a4fd29c1faf197c61ad1617672f1ca988e1b2268191",
+      "crates/rufluent/components/RButton.ruvue": "0011258a7b442945ef8636374db168258bd2ebe1d508533580e96bd9fc691f44"
     },
     "variants": {
       "baseline": {
-        "App.ruvue": "9e3f82a0ff1c59f5345c8378ec6be637dafc19c54e4844977275ac835f4903d2",
-        "RTheme.ruvue": "9722f7d9752969c9ee2a418fa242b703df13e8fd1b1ecc86a7dc30f2956e384b",
-        "RInput.ruvue": "6d2ecd3b28a088b55270b7ad60caa7c0161485f64b1c1a5da26a8475e485ff14",
-        "RFieldSurface.ruvue": "cd9f701ac408f80be2aecec363e754ba4f03a151031bf34b63e9a36f353af11e",
-        "RButton.ruvue": "daf712337b66be9019fbf96cbdf9b0e1d57381364d6bd4d76d988af278555be5"
+        "App.ruvue": "14dfb8f5953b7975b540c0a525943ff81251f2c8ad6c3a77e25d7b358ff82dac",
+        "RTheme.ruvue": "df51247e959caa66a563f454583bdbbe1d90443c4d4fa57d470daa3dc647f18e",
+        "RInput.ruvue": "160b457228274de3d65f862dba63227c58d41fb508e99257fe2223ad9de5cc5c",
+        "RFieldSurface.ruvue": "dfff3767ced3c7982a2a6a4fd29c1faf197c61ad1617672f1ca988e1b2268191",
+        "RButton.ruvue": "ef57d7d07a73719a0389d93402e5935c6ab021f9f4d26ef0c7a341ec5bc1c2f0"
       },
       "control": {
-        "App.ruvue": "9e3f82a0ff1c59f5345c8378ec6be637dafc19c54e4844977275ac835f4903d2",
-        "RTheme.ruvue": "9722f7d9752969c9ee2a418fa242b703df13e8fd1b1ecc86a7dc30f2956e384b",
-        "RInput.ruvue": "6d2ecd3b28a088b55270b7ad60caa7c0161485f64b1c1a5da26a8475e485ff14",
-        "RFieldSurface.ruvue": "cd9f701ac408f80be2aecec363e754ba4f03a151031bf34b63e9a36f353af11e",
-        "RButton.ruvue": "39d0018155fec45f32d802f14a26796700c6258dae5856066c083a9c1cd319c4"
+        "App.ruvue": "14dfb8f5953b7975b540c0a525943ff81251f2c8ad6c3a77e25d7b358ff82dac",
+        "RTheme.ruvue": "df51247e959caa66a563f454583bdbbe1d90443c4d4fa57d470daa3dc647f18e",
+        "RInput.ruvue": "160b457228274de3d65f862dba63227c58d41fb508e99257fe2223ad9de5cc5c",
+        "RFieldSurface.ruvue": "dfff3767ced3c7982a2a6a4fd29c1faf197c61ad1617672f1ca988e1b2268191",
+        "RButton.ruvue": "0011258a7b442945ef8636374db168258bd2ebe1d508533580e96bd9fc691f44"
       },
       "no-fill": {
-        "App.ruvue": "9e3f82a0ff1c59f5345c8378ec6be637dafc19c54e4844977275ac835f4903d2",
-        "RTheme.ruvue": "9722f7d9752969c9ee2a418fa242b703df13e8fd1b1ecc86a7dc30f2956e384b",
-        "RInput.ruvue": "6d2ecd3b28a088b55270b7ad60caa7c0161485f64b1c1a5da26a8475e485ff14",
-        "RFieldSurface.ruvue": "cd9f701ac408f80be2aecec363e754ba4f03a151031bf34b63e9a36f353af11e",
-        "RButton.ruvue": "46f54942745120dcb065be757ab137fa994c7a5f338a2d67fd7566ba9bf1c2f4"
+        "App.ruvue": "14dfb8f5953b7975b540c0a525943ff81251f2c8ad6c3a77e25d7b358ff82dac",
+        "RTheme.ruvue": "df51247e959caa66a563f454583bdbbe1d90443c4d4fa57d470daa3dc647f18e",
+        "RInput.ruvue": "160b457228274de3d65f862dba63227c58d41fb508e99257fe2223ad9de5cc5c",
+        "RFieldSurface.ruvue": "dfff3767ced3c7982a2a6a4fd29c1faf197c61ad1617672f1ca988e1b2268191",
+        "RButton.ruvue": "9d8702b1dcd091e137ef59a2043e2b42f80430235eb16692596b13bf36f7dd3a"
       },
       "no-border": {
-        "App.ruvue": "9e3f82a0ff1c59f5345c8378ec6be637dafc19c54e4844977275ac835f4903d2",
-        "RTheme.ruvue": "9722f7d9752969c9ee2a418fa242b703df13e8fd1b1ecc86a7dc30f2956e384b",
-        "RInput.ruvue": "6d2ecd3b28a088b55270b7ad60caa7c0161485f64b1c1a5da26a8475e485ff14",
-        "RFieldSurface.ruvue": "cd9f701ac408f80be2aecec363e754ba4f03a151031bf34b63e9a36f353af11e",
-        "RButton.ruvue": "2739d3f50524f8d9b492ab941b9740fd8ac4efc2fd0d7d2cfa9b4c45fa698c0f"
+        "App.ruvue": "14dfb8f5953b7975b540c0a525943ff81251f2c8ad6c3a77e25d7b358ff82dac",
+        "RTheme.ruvue": "df51247e959caa66a563f454583bdbbe1d90443c4d4fa57d470daa3dc647f18e",
+        "RInput.ruvue": "160b457228274de3d65f862dba63227c58d41fb508e99257fe2223ad9de5cc5c",
+        "RFieldSurface.ruvue": "dfff3767ced3c7982a2a6a4fd29c1faf197c61ad1617672f1ca988e1b2268191",
+        "RButton.ruvue": "2eaa2cc5b270a488ed02126d6a96f278f1535dd0292fbdcb636f90013f0d634f"
       },
       "square": {
-        "App.ruvue": "9e3f82a0ff1c59f5345c8378ec6be637dafc19c54e4844977275ac835f4903d2",
-        "RTheme.ruvue": "9722f7d9752969c9ee2a418fa242b703df13e8fd1b1ecc86a7dc30f2956e384b",
-        "RInput.ruvue": "6d2ecd3b28a088b55270b7ad60caa7c0161485f64b1c1a5da26a8475e485ff14",
-        "RFieldSurface.ruvue": "cd9f701ac408f80be2aecec363e754ba4f03a151031bf34b63e9a36f353af11e",
-        "RButton.ruvue": "2816073c4f18adea5f73d6048e0be32ef06a22a23de4404aa9a525c7dec9b79c"
+        "App.ruvue": "14dfb8f5953b7975b540c0a525943ff81251f2c8ad6c3a77e25d7b358ff82dac",
+        "RTheme.ruvue": "df51247e959caa66a563f454583bdbbe1d90443c4d4fa57d470daa3dc647f18e",
+        "RInput.ruvue": "160b457228274de3d65f862dba63227c58d41fb508e99257fe2223ad9de5cc5c",
+        "RFieldSurface.ruvue": "dfff3767ced3c7982a2a6a4fd29c1faf197c61ad1617672f1ca988e1b2268191",
+        "RButton.ruvue": "0220c107759a5cc20c724022a7730cb13b51652550283d6fa58f64d5abd9f78a"
       },
       "clip": {
-        "App.ruvue": "9e3f82a0ff1c59f5345c8378ec6be637dafc19c54e4844977275ac835f4903d2",
-        "RTheme.ruvue": "9722f7d9752969c9ee2a418fa242b703df13e8fd1b1ecc86a7dc30f2956e384b",
-        "RInput.ruvue": "6d2ecd3b28a088b55270b7ad60caa7c0161485f64b1c1a5da26a8475e485ff14",
-        "RFieldSurface.ruvue": "cd9f701ac408f80be2aecec363e754ba4f03a151031bf34b63e9a36f353af11e",
-        "RButton.ruvue": "6908fc1c05140af078cb8c634fecee51dd05180d03d78ebaa1edb8605a09cc53"
+        "App.ruvue": "14dfb8f5953b7975b540c0a525943ff81251f2c8ad6c3a77e25d7b358ff82dac",
+        "RTheme.ruvue": "df51247e959caa66a563f454583bdbbe1d90443c4d4fa57d470daa3dc647f18e",
+        "RInput.ruvue": "160b457228274de3d65f862dba63227c58d41fb508e99257fe2223ad9de5cc5c",
+        "RFieldSurface.ruvue": "dfff3767ced3c7982a2a6a4fd29c1faf197c61ad1617672f1ca988e1b2268191",
+        "RButton.ruvue": "37b3a6317ece9eafe544a56cf2d80bb1aa52eb84bcba2169e0f6d9c745908f81"
       },
       "no-ink": {
-        "App.ruvue": "9e3f82a0ff1c59f5345c8378ec6be637dafc19c54e4844977275ac835f4903d2",
-        "RTheme.ruvue": "9722f7d9752969c9ee2a418fa242b703df13e8fd1b1ecc86a7dc30f2956e384b",
-        "RInput.ruvue": "6d2ecd3b28a088b55270b7ad60caa7c0161485f64b1c1a5da26a8475e485ff14",
-        "RFieldSurface.ruvue": "cd9f701ac408f80be2aecec363e754ba4f03a151031bf34b63e9a36f353af11e",
-        "RButton.ruvue": "11024de790d02371ad126240a0a671375c105ed699b04d369624015a170b424a"
+        "App.ruvue": "14dfb8f5953b7975b540c0a525943ff81251f2c8ad6c3a77e25d7b358ff82dac",
+        "RTheme.ruvue": "df51247e959caa66a563f454583bdbbe1d90443c4d4fa57d470daa3dc647f18e",
+        "RInput.ruvue": "160b457228274de3d65f862dba63227c58d41fb508e99257fe2223ad9de5cc5c",
+        "RFieldSurface.ruvue": "dfff3767ced3c7982a2a6a4fd29c1faf197c61ad1617672f1ca988e1b2268191",
+        "RButton.ruvue": "38b0dc9338924df6d9f45780410c3dbe3a5b2e91137b6c775db968c9f5c31080"
       },
       "no-text": {
-        "App.ruvue": "9e3f82a0ff1c59f5345c8378ec6be637dafc19c54e4844977275ac835f4903d2",
-        "RTheme.ruvue": "9722f7d9752969c9ee2a418fa242b703df13e8fd1b1ecc86a7dc30f2956e384b",
-        "RInput.ruvue": "6d2ecd3b28a088b55270b7ad60caa7c0161485f64b1c1a5da26a8475e485ff14",
-        "RFieldSurface.ruvue": "cd9f701ac408f80be2aecec363e754ba4f03a151031bf34b63e9a36f353af11e",
-        "RButton.ruvue": "87158f054999185da8a4bbd4020eeee96e34d91ef321a61cc386ed950affca52"
+        "App.ruvue": "14dfb8f5953b7975b540c0a525943ff81251f2c8ad6c3a77e25d7b358ff82dac",
+        "RTheme.ruvue": "df51247e959caa66a563f454583bdbbe1d90443c4d4fa57d470daa3dc647f18e",
+        "RInput.ruvue": "160b457228274de3d65f862dba63227c58d41fb508e99257fe2223ad9de5cc5c",
+        "RFieldSurface.ruvue": "dfff3767ced3c7982a2a6a4fd29c1faf197c61ad1617672f1ca988e1b2268191",
+        "RButton.ruvue": "4c3118c88c7143826ccef945ab7c68b09bbda11c47e135d028790f4905df9b7f"
       }
     }
   },
   "boxesPerRun": 103,
   "reference": {
     "start": {
-      "rgb": "1d5ab11e2092ce01eefc63ee979f1d883b504a06d6f10ff217151cd7bfc9853a",
+      "rgb": "d180bebc7734808798ff5077496c30b507e3ae3483f8efdcc4d1b3fa9acc5e5a",
       "changed": 0
     },
     "edit": {
-      "rgb": "b5c30f6d456ab786b6ce8cda177113d28af6f771fc944a414db0a47b307e759a",
+      "rgb": "eff1fab818d460bb5108d363b4bcf957de0366e663671591f53e67a39b354ff0",
       "changed": 0
     },
     "batch": {
-      "rgb": "cf8d719c0e41302f9270e7c65042cfee74b125ccd9cf38452e32c3e075b39320",
+      "rgb": "ece66ae9695d7783ddc4c61a4e3d0c528f18ea06205d786cc27cbdb12c5da93e",
       "changed": 0
     },
     "scroll-544": {
-      "rgb": "0d5d16b54df571ecc96d45f82fd708c14c49401e6f5795b752e2fe84f62b944a",
+      "rgb": "23ae650b6d0cfbbdbd9ec8146a3512686cb4c0940973f54b31e252c71372fd09",
       "changed": 0
     },
     "scroll-1088": {
-      "rgb": "5bc67e360120d28a96fa9997bdce672a199ed6a0583b15a310b80e2136c74a1b",
+      "rgb": "bc6aaaf08c95ed5d60851e56b62a522c89b4772cdcb387fb2ced61f55ba8ea62",
       "changed": 0
     },
     "scroll-1632": {
-      "rgb": "259b211f4a148050d80dd56f74c09d70bf92863c4e320581e2fe683f7f0522d9",
+      "rgb": "fbb86f7cd949f8765d50e425f60dfc14244d9cd64a1b1150082ebcab6088d8b9",
       "changed": 0
     },
     "scroll-2176": {
-      "rgb": "502be45259578cb43ed3031b4124cc8dcb28ec64a8fcc7bfc3a75af99a9961a2",
+      "rgb": "c15096863fd1d101d11de52d78e1a74a9cafaf7b4fe86b57674ce4a6bcff7b6c",
       "changed": 0
     },
     "scroll-2632": {
-      "rgb": "0a2274c42f80da554f9d60513e7fbc62fb89834125a223bb57b50d82f34aa17f",
+      "rgb": "6632f11cac024627e33a7d76f1ec00d3b4ac6b953bdc8767ff54e2e07e43baf0",
       "changed": 0
     },
     "recovery": {
-      "rgb": "e41805d187221f8684a4f3e9628f3a090fb2e3bd58c90a2f07ef55b30345ad31",
+      "rgb": "29fc9b26d77ec2184be34c1e3f519193ee1cb7416bfb997b17712c64c2f63c2d",
       "changed": 0
     },
     "return": {
-      "rgb": "6da05fbc3197d018f3373fd5e05acdda0e2389e260c1a85a074b741a86d09b98",
+      "rgb": "05b55dbc6891d16ce2db989e42de369fdd9835c25b9d1ef617d0a303240552cc",
       "changed": 0
     }
   },
@@ -197,28 +197,28 @@
       0
     ],
     "no-ink": [
-      6343,
-      6343,
-      6452,
-      6472,
-      6494,
-      6565,
-      6482,
-      6640,
-      6576,
-      6343
+      6274,
+      6274,
+      6427,
+      6444,
+      6473,
+      6551,
+      6470,
+      6623,
+      6488,
+      6274
     ],
     "no-text": [
-      6343,
-      6343,
-      6452,
-      6472,
-      6494,
-      6565,
-      6482,
-      6640,
-      6576,
-      6343
+      6274,
+      6274,
+      6427,
+      6444,
+      6473,
+      6551,
+      6470,
+      6623,
+      6488,
+      6274
     ]
   }
 }

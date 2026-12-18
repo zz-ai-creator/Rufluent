@@ -2,5 +2,15 @@
   {"clickAt":[15,10]},
   {"assertFocused":"Name"},
   {"key":"a"},
+  {"assertValue":{"label":"Name","value":"a"}},
+  {"click":"Toggle association"},
+  {"inspect":"Full name"},
+  {"pointerDown":[15,10]},
+  {"pointerUp":[15,10]},
+  {"inspect":"Name"},
+  {"click":"Toggle association"},
+  {"inspect":"Full name"},
+  {"click":"Full name"},
+  {"assertFocused":"Name"},
   {"assertValue":{"label":"Name","value":"a"}}
 ]

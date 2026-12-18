@@ -1,0 +1,19 @@
+<script setup>
+import { RTheme, RIcon } from 'rufluent'
+import Chevron from './Chevron.ruvue'
+</script>
+<template>
+  <window width="240px" height="96px">
+    <RTheme>
+      <div class="row">
+        <RIcon :fontSize="16"><Chevron/></RIcon>
+        <RIcon title="More" :fontSize="20"><Chevron/></RIcon>
+        <RIcon ariaLabel="Expand" :fontSize="24" primaryFill="#0f6cbd"><Chevron/></RIcon>
+        <RIcon :fontSize="32"><Chevron/></RIcon>
+      </div>
+    </RTheme>
+  </window>
+</template>
+<style scoped>
+.row { display: flex; align-items: flex-start; gap: 12px; padding: 16px; }
+</style>

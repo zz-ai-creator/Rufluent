@@ -5,8 +5,8 @@ const emit = defineEmits<{ load: []; error: [] }>()
 function loaded() { emit('load') }
 function failed() { emit('error') }
 const fill = computed<boolean>(() => props.fit !== "default" && props.width == null && props.height == null)
-const inlineSize = computed<string>(() => props.width != null ? props.width + "px" : props.block || fill.value ? "100%" : "auto")
-const blockSize = computed<string>(() => props.height != null ? props.height + "px" : fill.value ? "100%" : "auto")
+const inlineSize = computed<string>(() => props.block || fill.value ? "100%" : props.width != null ? props.width + "px" : "")
+const blockSize = computed<string>(() => props.height != null ? props.height + "px" : fill.value ? "100%" : "")
 </script>
 <template>
   <img class="image" :src="src" :alt="alt" @load="loaded" @error="failed"
@@ -14,11 +14,11 @@ const blockSize = computed<string>(() => props.height != null ? props.height + "
     :class="{ bordered, shadow, circular: shape === 'circular', rounded: shape === 'rounded', center: fit === 'center', contain: fit === 'contain', cover: fit === 'cover', none: fit === 'none' }"/>
 </template>
 <style scoped>
-.image { border-radius: 0px; }
-.bordered { border: 1px solid #d1d1d1; border-color: light-dark(#d1d1d1, #666666); }
-.circular { border-radius: 10000px; }
-.rounded { border-radius: 4px; }
-.shadow { box-shadow: 0 0 2px light-dark(#0000001f,#0000003d), 0 2px 4px light-dark(#00000024,#00000047); }
+.image { border-radius: var(--borderRadiusNone, 0px); }
+.bordered { border-width: var(--strokeWidthThin, 1px); border-color: var(--colorNeutralStroke1, light-dark(#d1d1d1, #666666)); }
+.circular { border-radius: var(--borderRadiusCircular, 10000px); }
+.rounded { border-radius: var(--borderRadiusMedium, 4px); }
+.shadow { box-shadow: var(--shadow4, 0 0 2px light-dark(#0000001f,#0000003d), 0 2px 4px light-dark(#00000024,#00000047)); }
 .center { object-fit: none; object-position: center; }
 .contain { object-fit: contain; object-position: center; }
 .cover { object-fit: cover; object-position: center; }

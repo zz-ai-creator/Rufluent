@@ -1,8 +1,10 @@
 <script setup lang="ts">
-import RPerson from '../../icons/RPerson.ruvue'
+import RPresenceBadge from '../feedback/RPresenceBadge.ruvue'
+import RAvatarContent from './RAvatarContent.ruvue'
 // Initials and palette selection adapted from @fluentui/react-avatar (Microsoft, MIT).
 // See licenses/react-components.txt.
-const props = withDefaults(defineProps<{ image?: string; name?: string; initials?: string; shape?: string; size?: number; color?: string; idForColor?: string; rtl?: boolean }>(), { image: "", name: "", initials: "", shape: "circular", size: 32, color: "neutral", rtl: false })
+const props = withDefaults(defineProps<{ badge?: string; badgeLabel?: string; active?: string; activeAppearance?: string; ariaLabel?: string; image?: string; name?: string; initials?: string; shape?: string; size?: number; color?: string; idForColor?: string; rtl?: boolean }>(), { badge: "", badgeLabel: "", active: "unset", activeAppearance: "ring", ariaLabel: "", image: "", name: "", initials: "", shape: "circular", size: 32, color: "neutral", rtl: false })
+const badgeSize = computed<string>(() => props.size >= 96 ? "extra-large" : props.size >= 64 ? "large" : props.size >= 56 ? "medium" : props.size >= 40 ? "small" : props.size >= 28 ? "extra-small" : "tiny")
 const emit = defineEmits<{ load: []; error: [] }>()
 const ready = ref("")
 function loaded() { ready.value = props.image; emit('load') }
@@ -19,6 +21,16 @@ const letters = computed<string>(() => {
   const last = Array.from(parts[parts.length - 1])[0].toUpperCase()
   return props.rtl ? last + first : first + last
 })
+const inactive = computed<boolean>(() => props.active === "inactive")
+const ring = computed<boolean>(() => props.active === "active" && (props.activeAppearance === "ring" || props.activeAppearance === "ring-shadow"))
+const shadow = computed<boolean>(() => props.active === "active" && (props.activeAppearance === "shadow" || props.activeAppearance === "ring-shadow"))
+const accessibleName = computed<string>(() => {
+  const label = props.name || letters.value
+  if (props.ariaLabel) return props.ariaLabel
+  const identity = [label, props.badgeLabel || props.badge].filter(Boolean).join(" ")
+  return identity && (props.active === "active" || props.active === "inactive") ? identity + " " + props.active : identity
+})
+const decorative = computed<boolean>(() => !accessibleName.value)
 const palette = computed<string>(() => {
   if (props.color !== "colorful") return props.color
   const id = props.idForColor ?? props.name
@@ -39,7 +51,7 @@ const small = computed<boolean>(() => props.size === 28)
 const medium = computed<boolean>(() => props.size === 48)
 const large = computed<boolean>(() => props.size === 56)
 const bigger = computed<boolean>(() => props.size === 64 || props.size === 72)
-const huge = computed<boolean>(() => props.size === 96)
+const huge = computed<boolean>(() => props.size === 72 || props.size === 96)
 const largest = computed<boolean>(() => props.size >= 120)
 const group0 = computed<boolean>(() => !["red", "pumpkin", "peach", "marigold", "gold", "brass", "brown", "forest", "seafoam", "dark-green", "light-teal", "teal", "steel", "blue", "royal-blue", "cornflower", "navy", "lavender", "purple", "grape", "lilac", "pink", "magenta", "plum", "beige", "mink", "platinum", "anchor"].includes(palette.value))
 const group1 = computed<boolean>(() => ["red", "pumpkin", "peach", "marigold"].includes(palette.value))
@@ -51,85 +63,94 @@ const group6 = computed<boolean>(() => ["lilac", "pink", "magenta", "plum"].incl
 const group7 = computed<boolean>(() => ["beige", "mink", "platinum", "anchor"].includes(palette.value))
 </script>
 <template>
-  <div class="avatar" :style="{ width: side, height: side }" :class="{ tiny, small, medium, large, bigger, huge, largest }">
-    <div v-if="!showing && group0" class="surface neutral" :class="{ square, brand: palette === 'brand', darkred: palette === 'dark-red', cranberry: palette === 'cranberry' }">
-      <text v-if="!!letters">{{ letters }}</text>
-      <div v-if="!letters" :style="{ width: iconSide, height: iconSide }"><RPerson/></div>
+  <div class="avatar" role="img" :aria-label="accessibleName" :aria-hidden="decorative" :style="{ width: side, height: side }" :class="{ tiny, small, medium, large, bigger, huge, largest, inactive }">
+    <div class="layers" :class="{ masked: !!badge || !!$slots.badge, rtl, forty: size === 40 }">
+      <div v-if="group0" class="surface neutral" :class="{ brand: palette === 'brand', darkred: palette === 'dark-red', cranberry: palette === 'cranberry' }">
+        <RAvatarContent :ring="ring" :shadow="shadow" :square="square" :showing="showing" :letters="letters" :iconSide="iconSide"/>
+      </div>
+      <div v-if="group1" class="surface red" :class="{ pumpkin: palette === 'pumpkin', peach: palette === 'peach', marigold: palette === 'marigold' }">
+        <RAvatarContent :ring="ring" :shadow="shadow" :square="square" :showing="showing" :letters="letters" :iconSide="iconSide"/>
+      </div>
+      <div v-if="group2" class="surface gold" :class="{ brass: palette === 'brass', brown: palette === 'brown', forest: palette === 'forest' }">
+        <RAvatarContent :ring="ring" :shadow="shadow" :square="square" :showing="showing" :letters="letters" :iconSide="iconSide"/>
+      </div>
+      <div v-if="group3" class="surface seafoam" :class="{ darkgreen: palette === 'dark-green', lightteal: palette === 'light-teal', teal: palette === 'teal' }">
+        <RAvatarContent :ring="ring" :shadow="shadow" :square="square" :showing="showing" :letters="letters" :iconSide="iconSide"/>
+      </div>
+      <div v-if="group4" class="surface steel" :class="{ blue: palette === 'blue', royalblue: palette === 'royal-blue', cornflower: palette === 'cornflower' }">
+        <RAvatarContent :ring="ring" :shadow="shadow" :square="square" :showing="showing" :letters="letters" :iconSide="iconSide"/>
+      </div>
+      <div v-if="group5" class="surface navy" :class="{ lavender: palette === 'lavender', purple: palette === 'purple', grape: palette === 'grape' }">
+        <RAvatarContent :ring="ring" :shadow="shadow" :square="square" :showing="showing" :letters="letters" :iconSide="iconSide"/>
+      </div>
+      <div v-if="group6" class="surface lilac" :class="{ pink: palette === 'pink', magenta: palette === 'magenta', plum: palette === 'plum' }">
+        <RAvatarContent :ring="ring" :shadow="shadow" :square="square" :showing="showing" :letters="letters" :iconSide="iconSide"/>
+      </div>
+      <div v-if="group7" class="surface beige" :class="{ mink: palette === 'mink', platinum: palette === 'platinum', anchor: palette === 'anchor' }">
+        <RAvatarContent :ring="ring" :shadow="shadow" :square="square" :showing="showing" :letters="letters" :iconSide="iconSide"/>
+      </div>
+      <img v-if="!!image" class="photo" :class="{ square, hidden: !showing }" :src="image" alt="" aria-hidden="true" @load="loaded" @error="failed"/>
     </div>
-    <div v-if="!showing && group1" class="surface red" :class="{ square, pumpkin: palette === 'pumpkin', peach: palette === 'peach', marigold: palette === 'marigold' }">
-      <text v-if="!!letters">{{ letters }}</text>
-      <div v-if="!letters" :style="{ width: iconSide, height: iconSide }"><RPerson/></div>
+    <div v-if="!!badge || !!$slots.badge" class="presence" :class="{ left: rtl }" aria-hidden="true">
+      <slot name="badge"><RPresenceBadge :size="badgeSize" :status="badge"/></slot>
     </div>
-    <div v-if="!showing && group2" class="surface gold" :class="{ square, brass: palette === 'brass', brown: palette === 'brown', forest: palette === 'forest' }">
-      <text v-if="!!letters">{{ letters }}</text>
-      <div v-if="!letters" :style="{ width: iconSide, height: iconSide }"><RPerson/></div>
-    </div>
-    <div v-if="!showing && group3" class="surface seafoam" :class="{ square, darkgreen: palette === 'dark-green', lightteal: palette === 'light-teal', teal: palette === 'teal' }">
-      <text v-if="!!letters">{{ letters }}</text>
-      <div v-if="!letters" :style="{ width: iconSide, height: iconSide }"><RPerson/></div>
-    </div>
-    <div v-if="!showing && group4" class="surface steel" :class="{ square, blue: palette === 'blue', royalblue: palette === 'royal-blue', cornflower: palette === 'cornflower' }">
-      <text v-if="!!letters">{{ letters }}</text>
-      <div v-if="!letters" :style="{ width: iconSide, height: iconSide }"><RPerson/></div>
-    </div>
-    <div v-if="!showing && group5" class="surface navy" :class="{ square, lavender: palette === 'lavender', purple: palette === 'purple', grape: palette === 'grape' }">
-      <text v-if="!!letters">{{ letters }}</text>
-      <div v-if="!letters" :style="{ width: iconSide, height: iconSide }"><RPerson/></div>
-    </div>
-    <div v-if="!showing && group6" class="surface lilac" :class="{ square, pink: palette === 'pink', magenta: palette === 'magenta', plum: palette === 'plum' }">
-      <text v-if="!!letters">{{ letters }}</text>
-      <div v-if="!letters" :style="{ width: iconSide, height: iconSide }"><RPerson/></div>
-    </div>
-    <div v-if="!showing && group7" class="surface beige" :class="{ square, mink: palette === 'mink', platinum: palette === 'platinum', anchor: palette === 'anchor' }">
-      <text v-if="!!letters">{{ letters }}</text>
-      <div v-if="!letters" :style="{ width: iconSide, height: iconSide }"><RPerson/></div>
-    </div>
-    <img v-if="!!image" class="photo" :class="{ square, hidden: !showing }" :src="image" :alt="name" @load="loaded" @error="failed"/>
   </div>
 </template>
 <style scoped>
-.avatar { position: relative; font-size: 14px; line-height: 20px; font-weight: 600; --squareRadius: 4px; }
-.tiny { font-size: 10px; line-height: 14px; --squareRadius: 2px; }
-.small { font-size: 12px; line-height: 16px; }
-.medium { font-size: 16px; line-height: 22px; }
-.large { font-size: 16px; line-height: 22px; --squareRadius: 6px; }
-.bigger { font-size: 20px; line-height: 28px; --squareRadius: 6px; }
-.huge { font-size: 20px; line-height: 28px; --squareRadius: 8px; }
-.largest { font-size: 24px; line-height: 32px; --squareRadius: 8px; }
-.surface { flex: 1 1 auto; align-self: stretch; align-items: center; justify-content: center; border-radius: 10000px; background: var(--avatarFill); color: var(--avatarInk); }
-.photo { position: absolute; top: 0px; left: 0px; width: 100%; height: 100%; object-fit: cover; border-radius: 10000px; }
+.layers { display: flex; position: relative; width: 100%; height: 100%; overflow: visible; --edge: right; }
+.forty { --radius: 6px; --inner: 6.75px; --outer: 7.25px; --ringCenter: 10px; }
+.rtl { --edge: left; }
+.masked {
+  --faceMask: radial-gradient(circle at bottom var(--radius) var(--edge) var(--radius), transparent var(--inner), white var(--outer));
+  --ringMask: radial-gradient(circle at bottom var(--ringCenter) var(--edge) var(--ringCenter), transparent var(--inner), white var(--outer));
+}
+.presence { position: absolute; right: 0px; bottom: 0px; }
+.left { left: 0px; right: auto; }
+
+.avatar { --radius: 5px; --inner: 5.75px; --outer: 6.25px; --ringCenter: 9px; --activeShadow: var(--shadow8, 0 0 2px light-dark(#0000001f,#0000003d), 0 4px 8px light-dark(#00000024,#00000047)); --ringWidth: var(--strokeWidthThick, 2px); display: flex; position: relative; overflow: visible; font-size: var(--fontSizeBase300, 14px); line-height: var(--lineHeightBase300, 20px); font-weight: var(--fontWeightSemibold, 600); --squareRadius: var(--borderRadiusMedium, 4px); }
+.tiny { --radius: 3px; --inner: 3.75px; --outer: 4.25px; --ringCenter: 7px; --activeShadow: var(--shadow4, 0 0 2px light-dark(#0000001f,#0000003d), 0 2px 4px light-dark(#00000024,#00000047)); font-size: var(--fontSizeBase100, 10px); line-height: var(--lineHeightBase100, 14px); --squareRadius: var(--borderRadiusSmall, 2px); }
+.small { --activeShadow: var(--shadow4, 0 0 2px light-dark(#0000001f,#0000003d), 0 2px 4px light-dark(#00000024,#00000047)); font-size: var(--fontSizeBase200, 12px); line-height: var(--lineHeightBase200, 16px); }
+.medium { --radius: 6px; --inner: 6.75px; --outer: 7.25px; --ringCenter: 10px; font-size: var(--fontSizeBase400, 16px); line-height: var(--lineHeightBase400, 22px); }
+.large { --radius: 8px; --inner: 8.75px; --outer: 9.25px; --ringCenter: 14px; --activeShadow: var(--shadow16, 0 0 2px light-dark(#0000001f,#0000003d), 0 8px 16px light-dark(#00000024,#00000047)); --ringWidth: var(--strokeWidthThicker, 3px); font-size: var(--fontSizeBase400, 16px); line-height: var(--lineHeightBase400, 22px); --squareRadius: var(--borderRadiusLarge, 6px); }
+.bigger { --radius: 10px; --inner: 11.75px; --outer: 12.25px; --ringCenter: 16px; --activeShadow: var(--shadow16, 0 0 2px light-dark(#0000001f,#0000003d), 0 8px 16px light-dark(#00000024,#00000047)); --ringWidth: var(--strokeWidthThicker, 3px); font-size: var(--fontSizeBase500, 20px); line-height: var(--lineHeightBase500, 28px); --squareRadius: var(--borderRadiusLarge, 6px); }
+.huge { --radius: 14px; --inner: 15.75px; --outer: 16.25px; --ringCenter: 22px; --activeShadow: var(--shadow28, 0 0 8px light-dark(#0000001f,#0000003d), 0 14px 28px light-dark(#00000024,#00000047)); --ringWidth: var(--strokeWidthThickest, 4px); font-size: var(--fontSizeBase500, 20px); line-height: var(--lineHeightBase500, 28px); --squareRadius: var(--borderRadiusXLarge, 8px); }
+.bigger.huge { --radius: 10px; --inner: 11.75px; --outer: 12.25px; --ringCenter: 18px; --squareRadius: var(--borderRadiusLarge, 6px); }
+.largest { --radius: 14px; --inner: 15.75px; --outer: 16.25px; --ringCenter: 22px; --activeShadow: var(--shadow28, 0 0 8px light-dark(#0000001f,#0000003d), 0 14px 28px light-dark(#00000024,#00000047)); --ringWidth: var(--strokeWidthThickest, 4px); font-size: var(--fontSizeBase600, 24px); line-height: var(--lineHeightBase600, 32px); --squareRadius: var(--borderRadiusXLarge, 8px); }
+.inactive { opacity: 0.8; transform: scale(0.875); }
+.surface { display: flex; overflow: visible; flex: 1 1 auto; align-self: stretch; align-items: center; justify-content: center; border-radius: var(--borderRadiusCircular, 10000px); color: var(--avatarInk); }
+.photo { mask-image: var(--faceMask, none); position: absolute; top: 0px; left: 0px; width: 100%; height: 100%; object-fit: cover; border-radius: var(--borderRadiusCircular, 10000px); }
 .hidden { opacity: 0; }
 .square { border-radius: var(--squareRadius); }
-.neutral { --avatarInk: light-dark(#616161,#adadad); --avatarFill: light-dark(#e6e6e6,#333333); }
-.brand { --avatarInk: light-dark(#ffffff,#ffffff); --avatarFill: light-dark(#0f6cbd,#0f6cbd); }
-.darkred { --avatarInk: light-dark(#420610,#d69ca5); --avatarFill: light-dark(#d69ca5,#590815); }
-.cranberry { --avatarInk: light-dark(#6e0811,#eeacb2); --avatarFill: light-dark(#eeacb2,#6e0811); }
-.red { --avatarInk: light-dark(#751d1f,#f1bbbc); --avatarFill: light-dark(#f1bbbc,#751d1f); }
-.pumpkin { --avatarInk: light-dark(#712d09,#efc4ad); --avatarFill: light-dark(#efc4ad,#712d09); }
-.peach { --avatarInk: light-dark(#8f4e00,#ffddb3); --avatarFill: light-dark(#ffddb3,#8f4e00); }
-.marigold { --avatarInk: light-dark(#835b00,#f9e2ae); --avatarFill: light-dark(#f9e2ae,#835b00); }
-.gold { --avatarInk: light-dark(#6c5700,#ecdfa5); --avatarFill: light-dark(#ecdfa5,#6c5700); }
-.brass { --avatarInk: light-dark(#553e06,#e0cea2); --avatarFill: light-dark(#e0cea2,#553e06); }
-.brown { --avatarInk: light-dark(#50301a,#ddc3b0); --avatarFill: light-dark(#ddc3b0,#50301a); }
-.forest { --avatarInk: light-dark(#294903,#bdd99b); --avatarFill: light-dark(#bdd99b,#294903); }
-.seafoam { --avatarInk: light-dark(#00723b,#a8f0cd); --avatarFill: light-dark(#a8f0cd,#00723b); }
-.darkgreen { --avatarInk: light-dark(#063b06,#9ad29a); --avatarFill: light-dark(#9ad29a,#063b06); }
-.lightteal { --avatarInk: light-dark(#00666d,#a6e9ed); --avatarFill: light-dark(#a6e9ed,#00666d); }
-.teal { --avatarInk: light-dark(#02494c,#9bd9db); --avatarFill: light-dark(#9bd9db,#02494c); }
-.steel { --avatarInk: light-dark(#00333f,#94c8d4); --avatarFill: light-dark(#94c8d4,#00333f); }
-.blue { --avatarInk: light-dark(#004377,#a9d3f2); --avatarFill: light-dark(#a9d3f2,#004377); }
-.royalblue { --avatarInk: light-dark(#002c4e,#9abfdc); --avatarFill: light-dark(#9abfdc,#002c4e); }
-.cornflower { --avatarInk: light-dark(#2c3c85,#c8d1fa); --avatarFill: light-dark(#c8d1fa,#2c3c85); }
-.navy { --avatarInk: light-dark(#001665,#a3b2e8); --avatarFill: light-dark(#a3b2e8,#001665); }
-.lavender { --avatarInk: light-dark(#3f3682,#d2ccf8); --avatarFill: light-dark(#d2ccf8,#3f3682); }
-.purple { --avatarInk: light-dark(#341a51,#c6b1de); --avatarFill: light-dark(#c6b1de,#341a51); }
-.grape { --avatarInk: light-dark(#4c0d55,#d9a7e0); --avatarFill: light-dark(#d9a7e0,#4c0d55); }
-.lilac { --avatarInk: light-dark(#63276d,#e6bfed); --avatarFill: light-dark(#e6bfed,#63276d); }
-.pink { --avatarInk: light-dark(#80215d,#f7c0e3); --avatarFill: light-dark(#f7c0e3,#80215d); }
-.magenta { --avatarInk: light-dark(#6b0043,#eca5d1); --avatarFill: light-dark(#eca5d1,#6b0043); }
-.plum { --avatarInk: light-dark(#43002b,#d696c0); --avatarFill: light-dark(#d696c0,#5a003b); }
-.beige { --avatarInk: light-dark(#444241,#d7d4d4); --avatarFill: light-dark(#d7d4d4,#444241); }
-.mink { --avatarInk: light-dark(#343231,#cecccb); --avatarFill: light-dark(#cecccb,#343231); }
-.platinum { --avatarInk: light-dark(#3b4447,#cdd6d8); --avatarFill: light-dark(#cdd6d8,#3b4447); }
-.anchor { --avatarInk: light-dark(#202427,#bcc3c7); --avatarFill: light-dark(#bcc3c7,#202427); }
+.neutral { --avatarRing: var(--colorBrandStroke1, light-dark(#0f6cbd,#479ef5)); --avatarInk: light-dark(#616161,#adadad); --avatarFill: light-dark(#e6e6e6,#333333); }
+.brand { --avatarRing: var(--colorBrandStroke1, light-dark(#0f6cbd,#479ef5)); --avatarInk: light-dark(#ffffff,#ffffff); --avatarFill: light-dark(#0f6cbd,#0f6cbd); }
+.darkred { --avatarRing: var(--colorPaletteDarkRedBorderActive, light-dark(#750b1c,#ac4f5e)); --avatarInk: light-dark(#420610,#d69ca5); --avatarFill: light-dark(#d69ca5,#590815); }
+.cranberry { --avatarRing: var(--colorPaletteCranberryBorderActive, light-dark(#c50f1f,#dc626d)); --avatarInk: light-dark(#6e0811,#eeacb2); --avatarFill: light-dark(#eeacb2,#6e0811); }
+.red { --avatarRing: var(--colorPaletteRedBorderActive, light-dark(#d13438,#e37d80)); --avatarInk: light-dark(#751d1f,#f1bbbc); --avatarFill: light-dark(#f1bbbc,#751d1f); }
+.pumpkin { --avatarRing: var(--colorPalettePumpkinBorderActive, light-dark(#ca5010,#df8e64)); --avatarInk: light-dark(#712d09,#efc4ad); --avatarFill: light-dark(#efc4ad,#712d09); }
+.peach { --avatarRing: var(--colorPalettePeachBorderActive, light-dark(#ff8c00,#ffba66)); --avatarInk: light-dark(#8f4e00,#ffddb3); --avatarFill: light-dark(#ffddb3,#8f4e00); }
+.marigold { --avatarRing: var(--colorPaletteMarigoldBorderActive, light-dark(#eaa300,#f2c661)); --avatarInk: light-dark(#835b00,#f9e2ae); --avatarFill: light-dark(#f9e2ae,#835b00); }
+.gold { --avatarRing: var(--colorPaletteGoldBorderActive, light-dark(#c19c00,#dac157)); --avatarInk: light-dark(#6c5700,#ecdfa5); --avatarFill: light-dark(#ecdfa5,#6c5700); }
+.brass { --avatarRing: var(--colorPaletteBrassBorderActive, light-dark(#986f0b,#c1a256)); --avatarInk: light-dark(#553e06,#e0cea2); --avatarFill: light-dark(#e0cea2,#553e06); }
+.brown { --avatarRing: var(--colorPaletteBrownBorderActive, light-dark(#8e562e,#bb8f6f)); --avatarInk: light-dark(#50301a,#ddc3b0); --avatarFill: light-dark(#ddc3b0,#50301a); }
+.forest { --avatarRing: var(--colorPaletteForestBorderActive, light-dark(#498205,#85b44c)); --avatarInk: light-dark(#294903,#bdd99b); --avatarFill: light-dark(#bdd99b,#294903); }
+.seafoam { --avatarRing: var(--colorPaletteSeafoamBorderActive, light-dark(#00cc6a,#5ae0a0)); --avatarInk: light-dark(#00723b,#a8f0cd); --avatarFill: light-dark(#a8f0cd,#00723b); }
+.darkgreen { --avatarRing: var(--colorPaletteDarkGreenBorderActive, light-dark(#0b6a0b,#4da64d)); --avatarInk: light-dark(#063b06,#9ad29a); --avatarFill: light-dark(#9ad29a,#063b06); }
+.lightteal { --avatarRing: var(--colorPaletteLightTealBorderActive, light-dark(#00b7c3,#58d3db)); --avatarInk: light-dark(#00666d,#a6e9ed); --avatarFill: light-dark(#a6e9ed,#00666d); }
+.teal { --avatarRing: var(--colorPaletteTealBorderActive, light-dark(#038387,#4cb4b7)); --avatarInk: light-dark(#02494c,#9bd9db); --avatarFill: light-dark(#9bd9db,#02494c); }
+.steel { --avatarRing: var(--colorPaletteSteelBorderActive, light-dark(#005b70,#4496a9)); --avatarInk: light-dark(#00333f,#94c8d4); --avatarFill: light-dark(#94c8d4,#00333f); }
+.blue { --avatarRing: var(--colorPaletteBlueBorderActive, light-dark(#0078d4,#5caae5)); --avatarInk: light-dark(#004377,#a9d3f2); --avatarFill: light-dark(#a9d3f2,#004377); }
+.royalblue { --avatarRing: var(--colorPaletteRoyalBlueBorderActive, light-dark(#004e8c,#4a89ba)); --avatarInk: light-dark(#002c4e,#9abfdc); --avatarFill: light-dark(#9abfdc,#002c4e); }
+.cornflower { --avatarRing: var(--colorPaletteCornflowerBorderActive, light-dark(#4f6bed,#93a4f4)); --avatarInk: light-dark(#2c3c85,#c8d1fa); --avatarFill: light-dark(#c8d1fa,#2c3c85); }
+.navy { --avatarRing: var(--colorPaletteNavyBorderActive, light-dark(#0027b4,#546fd2)); --avatarInk: light-dark(#001665,#a3b2e8); --avatarFill: light-dark(#a3b2e8,#001665); }
+.lavender { --avatarRing: var(--colorPaletteLavenderBorderActive, light-dark(#7160e8,#a79cf1)); --avatarInk: light-dark(#3f3682,#d2ccf8); --avatarFill: light-dark(#d2ccf8,#3f3682); }
+.purple { --avatarRing: var(--colorPalettePurpleBorderActive, light-dark(#5c2e91,#9470bd)); --avatarInk: light-dark(#341a51,#c6b1de); --avatarFill: light-dark(#c6b1de,#341a51); }
+.grape { --avatarRing: var(--colorPaletteGrapeBorderActive, light-dark(#881798,#b55fc1)); --avatarInk: light-dark(#4c0d55,#d9a7e0); --avatarFill: light-dark(#d9a7e0,#4c0d55); }
+.lilac { --avatarRing: var(--colorPaletteLilacBorderActive, light-dark(#b146c2,#cf87da)); --avatarInk: light-dark(#63276d,#e6bfed); --avatarFill: light-dark(#e6bfed,#63276d); }
+.pink { --avatarRing: var(--colorPalettePinkBorderActive, light-dark(#e43ba6,#ef85c8)); --avatarInk: light-dark(#80215d,#f7c0e3); --avatarFill: light-dark(#f7c0e3,#80215d); }
+.magenta { --avatarRing: var(--colorPaletteMagentaBorderActive, light-dark(#bf0077,#d957a8)); --avatarInk: light-dark(#6b0043,#eca5d1); --avatarFill: light-dark(#eca5d1,#6b0043); }
+.plum { --avatarRing: var(--colorPalettePlumBorderActive, light-dark(#77004d,#ad4589)); --avatarInk: light-dark(#43002b,#d696c0); --avatarFill: light-dark(#d696c0,#5a003b); }
+.beige { --avatarRing: var(--colorPaletteBeigeBorderActive, light-dark(#7a7574,#afabaa)); --avatarInk: light-dark(#444241,#d7d4d4); --avatarFill: light-dark(#d7d4d4,#444241); }
+.mink { --avatarRing: var(--colorPaletteMinkBorderActive, light-dark(#5d5a58,#9e9b99)); --avatarInk: light-dark(#343231,#cecccb); --avatarFill: light-dark(#cecccb,#343231); }
+.platinum { --avatarRing: var(--colorPalettePlatinumBorderActive, light-dark(#69797e,#a0adb2)); --avatarInk: light-dark(#3b4447,#cdd6d8); --avatarFill: light-dark(#cdd6d8,#3b4447); }
+.anchor { --avatarRing: var(--colorPaletteAnchorBorderActive, light-dark(#394146,#808a90)); --avatarInk: light-dark(#202427,#bcc3c7); --avatarFill: light-dark(#bcc3c7,#202427); }
 </style>

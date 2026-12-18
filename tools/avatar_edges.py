@@ -42,13 +42,13 @@ def main():
     files = [reference,Path("tools/avatar_edges.py")]
     report = dict(cases={},issues=[])
     for engine in ("quickjs","v8"):
-        path = Path(f"catalog/avatar-{engine}.json")
+        path = Path(f"target/avatar-{engine}/results.json")
         files.append(path)
         data = json.loads(path.read_bytes())
         for key,case in web["cases"].items():
             name = engine+"-"+key
             current = data["cases"][key]
-            a,b = root/(key+".png"),root/(key+"-"+engine+".png")
+            a,b = root/(key+".png"),path.parent/(key+"-"+engine+".png")
             if case["hashes"]!=[digest(a)]*5 or current["image"]!=digest(b):
                 raise ValueError("Capture changed: "+name)
             images = [Image.open(p).convert("RGB") for p in (a,b)]
@@ -61,7 +61,7 @@ def main():
                     report["issues"].append([name,i])
             report["cases"][name] = rows
     report["sources"] = {p.as_posix():digest(p) for p in files}
-    Path("catalog/avatar-edges.json").write_bytes((json.dumps(report,indent=2)+"\n").encode())
+    Path("target/avatar-edges.json").write_bytes((json.dumps(report,indent=2)+"\n").encode())
     print("Shared-coordinate or geometric failures:",len(report["issues"]))
     raise SystemExit(int(bool(report["issues"])))
 

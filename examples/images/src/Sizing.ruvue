@@ -1,0 +1,27 @@
+<script setup>
+import { RImage } from "rufluent"
+</script>
+<template>
+  <window width="320px" height="160px">
+    <div class="page">
+      <div class="row">
+        <div class="cell"><RImage alt="Intrinsic" src="@assets/bands.png"/></div>
+        <div class="cell"><RImage alt="Block" src="@assets/bands.png" block :width="32" :height="24"/></div>
+        <div class="cell"><RImage alt="Fit" src="@assets/bands.png" fit="contain"/></div>
+        <div class="cell"><RImage alt="Width" src="@assets/bands.png" :width="32" fit="cover"/></div>
+      </div>
+      <div class="row">
+        <div class="plain"><RImage alt="Plain Intrinsic" src="@assets/bands.png"/></div>
+        <div class="plain"><RImage alt="Plain Block" src="@assets/bands.png" block :width="32" :height="24"/></div>
+        <div class="plain"><RImage alt="Plain Fit" src="@assets/bands.png" fit="contain"/></div>
+        <div class="plain"><RImage alt="Plain Width" src="@assets/bands.png" :width="32" fit="cover"/></div>
+      </div>
+    </div>
+  </window>
+</template>
+<style scoped>
+.page { display: flex; flex-direction: column; color-scheme: light dark; background: light-dark(#ffffff,#292929); }
+.row { display: flex; width: 100%; height: 80px; align-items: flex-start; }
+.plain { display: block; width: 80px; height: 64px; }
+.cell { display: flex; align-items: flex-start; width: 80px; height: 64px; }
+</style>

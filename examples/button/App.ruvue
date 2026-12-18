@@ -1,6 +1,5 @@
 <script setup>
-import RTheme from '../../crates/rufluent/components/RTheme.ruvue'
-import RButton from '../../crates/rufluent/components/RButton.ruvue'
+import { RTheme, RButton } from "rufluent"
 const locked = ref(false)
 const label = ref("Save")
 const count = ref(0)
@@ -23,5 +22,5 @@ function save(label: string) { count.value++ }
   </window>
 </template>
 <style scoped>
-.app { flex-direction: column; align-items: flex-start; gap: 16px; padding: 16px; }
+.app { display: flex; flex-direction: column; align-items: flex-start; gap: 16px; padding: 16px; }
 </style>

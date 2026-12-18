@@ -1,13 +1,18 @@
 <script setup>
-import RLabel from '../../crates/rufluent/components/forms/RLabel.ruvue'
-import RTheme from '../../crates/rufluent/components/RTheme.ruvue'
+import { RLabel } from 'rufluent'
+import { RTheme } from 'rufluent'
 const name = ref("")
+const target = ref("entry")
+function toggle() {
+  target.value = target.value === "entry" ? "" : "entry"
+}
 </script>
 <template>
   <window width="240px" height="120px">
     <RTheme>
-      <label for="entry"><RLabel><text>Full name</text></RLabel></label>
+      <RLabel :htmlFor="target" ariaLabel="Full name">Full name</RLabel>
       <input id="entry" class="entry" v-model="name" aria-label="Name"/>
+      <button aria-label="Toggle association" @click="toggle"><text>Toggle association</text></button>
     </RTheme>
   </window>
 </template>

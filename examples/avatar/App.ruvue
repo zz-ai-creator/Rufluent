@@ -61,6 +61,6 @@ const rows = ref([
   </RTheme></window>
 </template>
 <style scoped>
-.grid { width: 864px; flex-wrap: wrap; }
-.cell { width: 144px; height: 144px; align-items: center; justify-content: center; }
+.grid { display: flex; width: 864px; flex-wrap: wrap; }
+.cell { display: flex; width: 144px; height: 144px; align-items: center; justify-content: center; }
 </style>

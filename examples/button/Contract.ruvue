@@ -1,0 +1,26 @@
+<script setup lang="ts">
+import { RButton, RTheme } from "rufluent"
+import Chevron from "./Chevron.ruvue"
+</script>
+<template>
+  <window width="240px" height="480px">
+    <RTheme>
+      <div class="column">
+        <RButton label="Save"/>
+        <RButton label="Locked" disabled/>
+        <RButton label="Pending" disabledFocusable/>
+        <RButton label="Waiting" disabled disabledFocusable/>
+        <RButton size="small" ariaLabel="Small"><template #icon><Chevron/></template></RButton>
+        <RButton ariaLabel="Medium"><template #icon><Chevron/></template></RButton>
+        <RButton size="large" ariaLabel="Large"><template #icon><Chevron/></template></RButton>
+        <RButton size="small" label="Before"><template #icon><Chevron/></template></RButton>
+        <RButton size="large" label="After" iconPosition="after"><template #icon><Chevron/></template></RButton>
+        <RButton size="small" label="Small text"/>
+        <RButton size="large" label="Large text"/>
+      </div>
+    </RTheme>
+  </window>
+</template>
+<style scoped>
+.column { display: flex; flex-direction: column; align-items: flex-start; gap: 8px; padding: 16px; }
+</style>

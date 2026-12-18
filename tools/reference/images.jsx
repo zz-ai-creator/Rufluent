@@ -27,4 +27,16 @@ function Demo(){
     </div>
   </FluentProvider>
 }
-createRoot(document.querySelector('main')).render(<Demo/>)
+function Sizing(){
+  return <FluentProvider theme={window.scheme==='dark'?webDarkTheme:webLightTheme}
+      style={{height:160}}>
+    {['flex','block'].map(display=><div key={display} style={{height:80,display:'flex'}}>
+    {[{alt:'Intrinsic'},{alt:'Block',block:true,width:32,height:24},
+      {alt:'Fit',fit:'contain'},{alt:'Width',width:32,fit:'cover'}].map(props=>
+      <div key={props.alt} style={{width:80,height:64,display,alignItems:'flex-start'}}>
+        <Image src={window.assets.bands} {...props} alt={display==='block'?'Plain '+props.alt:props.alt}/>
+      </div>)}
+    </div>)}
+  </FluentProvider>
+}
+createRoot(document.querySelector('main')).render(window.sizing?<Sizing/>:<Demo/>)

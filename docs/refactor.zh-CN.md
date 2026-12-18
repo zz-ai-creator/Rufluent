@@ -2,11 +2,11 @@
 
 [English](refactor.md)
 
-以 [Fluent UI React 9.75.0](../catalog/react-v9.json) 为行为和视觉依据。现有组件是回归样本，需逐项验证。[清单](../catalog/refactor.json)按唯一主阶段列出 83 个公开导出、四个内部实现及新增项。分阶段验收，不以旧版测试通过代替当前验证。
+以 [Fluent UI React 9.75.0](../catalog/react-v9.json) 为行为和视觉依据。现有组件是回归样本，需逐项验证。[清单](../catalog/refactor.json)按唯一主阶段列出 83 个公开导出、五个内部实现及新增项。分阶段验收，不以旧版测试通过代替当前验证。
 
 ## R1 · 工程与主题
 
-锁定 Ruvue 远程依赖 c30f2b1c25a626c615cfaadd4a096deaa964fe5b，包含 e39c543 的样式复用、38f6329 的不可达祖先选择器过滤、逻辑文本对齐和字形溢出显示。验证工作区、独立包导入和资源归属。对照 459 个主题令牌和 17 个排版预设，提取公共 CSS，复测行为、视觉和性能。
+锁定 Ruvue 远程依赖 85177ed749fc3abfd7a004c396569088d825f7e1，包含 e39c543 的样式复用、38f6329 的不可达祖先选择器过滤、逻辑文本对齐和字形溢出显示。验证工作区、独立包导入和资源归属。对照 459 个主题令牌和 17 个排版预设，提取公共 CSS，复测行为、视觉和性能。
 
 `RTheme`
 
@@ -70,7 +70,35 @@
 
 在 tools/reference 中运行 `node typography.cjs text` 和 `node preset-alignment.cjs RText` 采集参考图。两个引擎分别运行 `python tools/typography.py <cli> <renderer> <engine> text`，每个引擎构建一次独立消费者，并用同一二进制重放四种配置。完成上述独立导入、对齐和 Gallery 检查后运行 `python tools/preset_results.py RText`。14 行样本覆盖十档字号和四档字重。行内流式排版、省略号、删除线、两端对齐、读屏输出及跨字体族回退仍待验证。
 
+在 tools/reference 中运行 `node labels.cjs` 和 `node label-association.cjs` 采集 RLabel 参考图。回到仓库根目录，分别用 QuickJS 和 V8 执行下列命令。检查覆盖七种标签、装饰标记的无障碍隐藏、焦点转移、动态关联、复选框事件和 Gallery 重挂载。指针点击禁用目标时，复选框保持原值。按名称激活该目标应返回 RV9401。无障碍树检查未覆盖实际读屏输出。
+
+~~~sh
+python tools/labels.py <cli> <renderer> <engine>
+python tools/label_association.py <cli> <renderer> <engine>
+python tools/preset_gallery.py <cli> --engine <engine> --ruvis-path <renderer> --labels
+~~~
+
+在 tools/reference 中运行 `node icon-component.cjs`，回到仓库根目录运行 `python tools/icon_component.py <cli> <renderer> <engine>` 和 `python tools/preset_gallery.py <cli> --engine <engine> --ruvis-path <renderer> --icons`。RIcon 与 React Icons 2.0.344 使用相同的 ChevronDownRegular 路径，覆盖 16、20、24、32 像素，验证装饰隐藏、可访问名称、动态标题、焦点顺序、几何与精确 RGB 输出。报告位于 target/icon-quickjs 和 target/icon-v8。
+
+在 tools/reference 执行 `node images.cjs` 后，在仓库根目录执行 `python tools/images.py <cli> <renderer> <engine>`。RImage 示例覆盖两个包的图片来源、动态切换、加载失败与恢复，以及 Flex 和普通块容器中的固有尺寸、占满宽度、适配模式和单轴尺寸。上述 Gallery Status 场景也检查图片替换和恢复。
+
+RAvatar 的可访问名称优先取 `ariaLabel`，其次取 `name` 和首字母。未命名且无首字母的占位头像按装饰图隐藏，React 在此场景保留无名称的图像角色。图片加载或失败回退时，根元素的可访问名称保持不变。使用与 `tools/images.py` 相同的参数运行 `tools/avatar.py`、`tools/avatar_icon.py` 和 `tools/avatar_identity.py`，两个引擎完成后用 `python tools/avatar_edges.py` 对比固定布局取样和原始墨迹相对取样。精确像素结果独立保留。
+
+使用 `badge="busy"` 添加状态徽章。通过 `badgeLabel` 提供本地化状态名称，或用 `ariaLabel` 指定完整可访问名称。可在 `badge` 插槽放入自定义内容。头像宽度小于 28 或分别达到 28、40、56、64、96 像素时，对应徽章直径为 6、10、12、16、20、28 像素。设置 `rtl` 将徽章置于左侧。图片与活动环的缺口会透出底层背景。
+
+在 tools/reference 运行 `node avatar-badge.cjs` 和 `node avatar-status.cjs`。在仓库根目录对每个引擎分别运行 `python tools/avatar_badge.py <cli> <renderer> <engine> <case>` 和 `python tools/avatar_status.py <cli> <renderer> <engine> <case>`，覆盖 `light-1`、`light-2`、`dark-1`、`dark-2`。交互样例检查焦点遍历、可访问名称、照片徽章的移除与恢复及 RTL 自定义插槽。
+
+两个引擎跑完全部场景后，执行 `python tools/avatar_badge_report.py`。脚本逐张核对浏览器参考帧并比较两种引擎的输出。
+
+## 按钮
+
+`RButton` 默认使用中号、圆角和次要外观。`disabled` 跳过键盘遍历。`disabledFocusable` 保留键盘焦点并阻止激活，同时设置两者时也保留焦点。使用 `icon` 插槽放置图标。纯图标按钮需要 `ariaLabel`，小、中、大号的边长分别为 24、32、40 像素。激活时 `pressed` 携带标签，纯图标按钮使用可访问名称。
+
+在 tools/reference 运行 `node button-contract.cjs`，然后在仓库根目录运行 `python tools/button_contract.py <cli> <renderer> <engine> <case>` 和 `python tools/preset_gallery.py <cli> --ruvis-path <renderer> --engine <engine> --buttons`。每个引擎都要覆盖上述四个场景。圆角、图标、正文和控件外部的像素差异分别记录，所有区域均参与严格比较。
+
 ## 性能复现
+
+基准生成工具需要可读取提交 `6a2fd2c` 中的原始按钮 Git 对象。请使用包含该历史的仓库。
 
 先运行 `python tools/performance_fixtures.py`，再按顺序运行以下脚本，将 quickjs 替换为 v8 重复一次。图像与测量结果位于 target/performance。首轮和重复轮次均记录宿主缓存实际命中情况。计时包含命令启动、编译、脚本执行、离屏渲染和截图写入。显示器呈现延迟与空闲资源仍需单独测量。
 

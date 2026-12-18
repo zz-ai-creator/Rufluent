@@ -1,0 +1,20 @@
+<script setup>
+import { RTheme, RAvatar } from "rufluent"
+</script>
+<template>
+  <window width="480px" height="160px">
+    <RTheme>
+      <div class="row">
+        <RAvatar name="Ada" :size="24" badge="available"/>
+        <RAvatar name="Ben" :size="32" badge="busy"/>
+        <RAvatar name="Cora" :size="40" badge="available" active="active" shape="square"/>
+        <RAvatar name="Dana" :size="56" badge="away"/>
+        <RAvatar name="Eli" :size="72" badge="available" active="active"/>
+        <RAvatar name="Fay" :size="96" badge="busy"/>
+      </div>
+    </RTheme>
+  </window>
+</template>
+<style scoped>
+.row { display: flex; align-items: center; gap: 16px; padding: 16px; height: 160px; background: #a8d7ef; }
+</style>

@@ -14,8 +14,12 @@ parser.add_argument("--engine", choices=["quickjs", "v8"], required=True)
 parser.add_argument("--ruvis-path", type=Path, required=True)
 parser.add_argument("--theme", choices=["light","dark"])
 parser.add_argument("--scale", type=int, choices=[1,2])
+mode = parser.add_mutually_exclusive_group()
+mode.add_argument("--labels", action="store_true")
+mode.add_argument("--icons", action="store_true")
+mode.add_argument("--buttons", action="store_true")
 args = parser.parse_args()
-out = Path("target/preset-gallery").resolve()
+out = Path("target/button-gallery" if args.buttons else "target/icon-gallery" if args.icons else "target/label-gallery" if args.labels else "target/preset-gallery").resolve()
 out.mkdir(parents=True, exist_ok=True)
 if bool(args.theme) != bool(args.scale):
     parser.error("Specify both theme and scale or omit both to run the full matrix")
@@ -41,6 +45,35 @@ for theme, scale in cases:
                   {"screenshot":png.as_posix()}, {"click":"Arabic"}, {"assertVisible":"Body1"},
                   {"assertVisible":"مرحبا بالعالم"}, {"click":"English"},
                   {"click":"Buttons"}, {"assertVisible":"Primary"}])
+    if args.labels:
+        steps = [
+            {"click":"Options"}, {"inspect":"Shared selection"},
+            {"assertSemantics":{"label":"Checked","checked":True}},
+            {"click":"Shared selection"},
+            {"assertSemantics":{"label":"Checked","focused":True,"checked":False}},
+            {"assertSemantics":{"label":"Enabled","checked":False}},
+            {"key":"Space"}, {"assertSemantics":{"label":"Checked","checked":True}},
+            {"click":"Disable examples"}, {"assertSemantics":{"label":"Checked","disabled":True}},
+            {"screenshot":png.as_posix()}, {"click":"Disable examples"},
+            {"click":"Buttons"}, {"click":"Options"}, {"click":"Shared selection"},
+            {"assertSemantics":{"label":"Checked","focused":True,"checked":False}},
+        ]
+    if args.icons:
+        steps = [{"click":"Status"}, {"inspect":"Expand"}, {"assertVisible":"Chevron down"},
+                 {"screenshot":png.as_posix()}, {"click":"Advance"}, {"click":"Buttons"},
+                 {"click":"Status"}, {"inspect":"Expand"},
+                 {"inspect":"Cover sample"}, {"inspect":"Contain sample"},
+                 {"click":"Change image"}, {"screenshot":(out/f"{key}-changed.png").as_posix()},
+                 {"click":"Change image"}, {"screenshot":(out/f"{key}-restored.png").as_posix()},
+                 {"inspect":"Ada Lovelace"}, {"inspect":"Alex Morgan available active"}, {"inspect":"Guest"}]
+    if args.buttons:
+        steps = [{"click":"Buttons"}, {"click":"Transparent"}, {"assertVisible":"Actions invoked: 1"},
+                 {"key":"Tab"}, {"assertFocused":"Pending"}, {"assertDisabled":"Pending"},
+                 {"key":"Enter"}, {"key":"Space"}, {"assertVisible":"Actions invoked: 1"},
+                 {"key":"Tab"}, {"assertFocused":"Expand options"}, {"inspect":"Expand options"},
+                 {"screenshot":png.as_posix()}, {"key":"Space"}, {"assertVisible":"Actions invoked: 2"},
+                 {"click":"Disable examples"}, {"assertDisabled":"Expand options"},
+                 {"click":"Disable examples"}, {"click":"Expand options"}, {"assertVisible":"Actions invoked: 3"}]
     scenario.write_bytes(json.dumps(steps).encode())
     if binary is None:
         result = subprocess.run([args.cli, "test", "-p", "rufluent-gallery", "--engine", args.engine,
@@ -72,6 +105,36 @@ for theme, scale in cases:
     if (result.returncode or not data["ok"] or data["diagnostics"] or data["engine"] != args.engine
             or len(data["steps"]) != len(steps) or not all(s["ok"] for s in data["steps"])):
         raise RuntimeError(data["diagnostics"][:3])
+    if args.labels:
+        label = data["steps"][1]["semantics"]
+        if label["role"] != "Label" or label["labelFor"] != "shared-choice":
+            raise ValueError(label)
+    if args.icons:
+        for index in (14,15,16):
+            item = data["steps"][index]
+            if (item["semantics"]["role"]!="Image" or item["semantics"]["accessibilityHidden"] or
+                    item["bounds"]["width"] != 40 or item["bounds"]["height"] != 40):
+                raise ValueError(item)
+        for index in (8,9,14):
+            item = data["steps"][index]
+            box = item["bounds"]
+            size = 40 if index == 14 else 48
+            if item["semantics"]["role"] != "Image" or box["width"] != size or box["height"] != size:
+                raise ValueError(item)
+            rect = tuple(int(v*scale) for v in (box["x"],box["y"],box["x"]+size,box["y"]+size))
+            initial,changed,restored = [Image.open(out/f"{key}{suffix}.png").convert("RGB").crop(rect).tobytes()
+                                         for suffix in ("","-changed","-restored")]
+            if initial == changed or initial != restored:
+                raise ValueError((key,index,"image replacement"))
+        for index in (1,7):
+            item = data["steps"][index]
+            if (item["semantics"]["role"] != "Image" or item["semantics"]["accessibilityHidden"]
+                    or item["bounds"]["width"] != 20 or item["bounds"]["height"] != 20):
+                raise ValueError(item)
+    if args.buttons:
+        item = data["steps"][11]
+        if item["semantics"]["role"] != "Button" or any(item["bounds"][k]!=32 for k in ("width","height")):
+            raise ValueError(item)
     with Image.open(png) as image:
         if image.size != (960 * scale, 640 * scale):
             raise ValueError(image.size)

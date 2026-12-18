@@ -1,0 +1,17 @@
+<script setup lang="ts">
+import { RAvatar } from "rufluent"
+const description = ref("Guest")
+function toggle() {
+  description.value = description.value === "" ? "Guest" : ""
+}
+</script>
+<template>
+  <window width="260px" height="240px">
+    <button aria-label="Toggle identity" @click="toggle"><text>Toggle identity</text></button>
+    <RAvatar :ariaLabel="description"/>
+    <RAvatar name="Ada Lovelace" ariaLabel="Owner"/>
+    <RAvatar name="Alex Morgan"/>
+    <RAvatar initials="JD"/>
+    <button aria-label="After"><text>After</text></button>
+  </window>
+</template>
