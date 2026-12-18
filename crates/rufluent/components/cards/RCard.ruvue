@@ -1,0 +1,32 @@
+<script setup lang="ts">
+const props = withDefaults(defineProps<{ size?: string; appearance?: string; orientation?: string }>(), { size: "medium", appearance: "filled", orientation: "vertical" })
+const small = computed<boolean>(() => props.size === "small")
+const large = computed<boolean>(() => props.size === "large")
+const horizontal = computed<boolean>(() => props.orientation === "horizontal")
+const alternative = computed<boolean>(() => props.appearance === "filled-alternative")
+const outline = computed<boolean>(() => props.appearance === "outline")
+const subtle = computed<boolean>(() => props.appearance === "subtle")
+</script>
+<template>
+  <div class="card" :class="{ small, large, horizontal, alternative, outline, subtle }">
+    <div v-if="!!$slots.floatingAction" class="floating"><slot name="floatingAction"/></div>
+    <slot/>
+  </div>
+</template>
+<style scoped>
+.floating { position: absolute; top: 4px; right: 4px; }
+.card {
+  display: flex;
+  position: relative; flex-direction: column; overflow: hidden;
+  padding: 12px; gap: 12px; border-radius: 4px;
+  color: var(--ink, light-dark(#242424, #ffffff));
+  background: var(--surface, light-dark(#ffffff, #292929));
+  box-shadow: 0 0 2px light-dark(#0000001f,#0000003d), 0 2px 4px light-dark(#00000024,#00000047);
+}
+.horizontal { display: flex; flex-direction: row; align-items: center; }
+.small { padding: 8px; gap: 8px; border-radius: 2px; }
+.large { padding: 16px; gap: 16px; border-radius: 6px; }
+.alternative { background: var(--cardAlternative, light-dark(#fafafa, #1f1f1f)); }
+.outline { background: transparent; box-shadow: none; outline: 1px solid var(--stroke, light-dark(#d1d1d1, #666666)); outline-offset: -1px; }
+.subtle { background: transparent; box-shadow: none; }
+</style>

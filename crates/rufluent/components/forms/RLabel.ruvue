@@ -1,5 +1,5 @@
 <script setup lang="ts">
-const props = withDefaults(defineProps<{ size?: string; weight?: string; required?: boolean; disabled?: boolean }>(), { size: "medium", weight: "regular", required: false, disabled: false })
+const props = withDefaults(defineProps<{ htmlFor?: string; ariaLabel?: string; size?: string; weight?: string; required?: boolean; disabled?: boolean }>(), { htmlFor: "", ariaLabel: "", size: "medium", weight: "regular", required: false, disabled: false })
 const small = computed<boolean>(() => props.size === "small")
 const large = computed<boolean>(() => props.size === "large")
 const bold = computed<boolean>(() => props.weight === "semibold")
@@ -10,10 +10,12 @@ const bold = computed<boolean>(() => props.weight === "semibold")
     <div v-if="required" class="marker" :class="{ muted: disabled }">
       <slot name="required"><text>*</text></slot>
     </div>
+    <label v-if="!!htmlFor" class="activation" :for="htmlFor" :aria-label="ariaLabel"/>
   </div>
 </template>
 <style scoped>
-.label { flex-direction: row; align-items: flex-start; font-size: 14px; line-height: 20px; color: var(--ink, light-dark(#242424, #ffffff)); }
+.activation { position: absolute; inset: 0px; }
+.label { display: flex; position: relative; flex-direction: row; align-items: flex-start; font-size: 14px; line-height: 20px; color: var(--ink, light-dark(#242424, #ffffff)); }
 .small { font-size: 12px; line-height: 16px; }
 .large { font-size: 16px; line-height: 22px; font-weight: 600; }
 .bold { font-weight: 600; }

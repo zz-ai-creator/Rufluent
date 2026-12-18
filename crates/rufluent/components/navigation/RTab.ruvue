@@ -23,7 +23,7 @@ function choose() {
   </div>
 </template>
 <style scoped>
-.tab { position: relative; flex-direction: row; align-items: center; padding: 12px 10px; border-radius: 4px; font-size: 14px; line-height: 20px; color: var(--mutedInk, light-dark(#424242, #d6d6d6)); }
+.tab { display: flex; position: relative; flex-direction: row; align-items: center; padding: 12px 10px; border-radius: 4px; font-size: 14px; line-height: 20px; color: var(--mutedInk, light-dark(#424242, #d6d6d6)); }
 .small { padding: 6px; }
 .large { padding: 16px 10px; font-size: 16px; line-height: 22px; }
 .vertical { padding: 6px 10px; }

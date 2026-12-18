@@ -1,0 +1,119 @@
+{
+  "exports": {
+    "R1": [
+      "RTheme"
+    ],
+    "R2": [
+      "RBody1",
+      "RBody1Strong",
+      "RBody1Stronger",
+      "RBody2",
+      "RCaption1",
+      "RCaption1Strong",
+      "RCaption1Stronger",
+      "RCaption2",
+      "RCaption2Strong",
+      "RDisplay",
+      "RLargeTitle",
+      "RSubtitle1",
+      "RSubtitle2",
+      "RSubtitle2Stronger",
+      "RTitle1",
+      "RTitle2",
+      "RTitle3",
+      "RText",
+      "RLabel",
+      "RIcon",
+      "RImage",
+      "RAvatar"
+    ],
+    "R3": [
+      "RBadge",
+      "RButton",
+      "RCompoundButton",
+      "RCounterBadge",
+      "RDivider",
+      "RSplitButton",
+      "RMenuButton",
+      "RPresenceBadge",
+      "RProgressBar",
+      "RToggleButton"
+    ],
+    "R4": [
+      "RCheckbox",
+      "RField",
+      "RInput",
+      "RRadio",
+      "RRadioGroup",
+      "RSelect",
+      "RSwitch"
+    ],
+    "R5": [
+      "RAccordion",
+      "RAccordionHeader",
+      "RAccordionItem",
+      "RAccordionPanel",
+      "RBreadcrumb",
+      "RBreadcrumbButton",
+      "RBreadcrumbDivider",
+      "RBreadcrumbItem",
+      "RCard",
+      "RCardFooter",
+      "RCardHeader",
+      "RCardPreview",
+      "RTab",
+      "RTabList"
+    ],
+    "R6": [
+      "RDialog",
+      "RDialogActions",
+      "RDialogBody",
+      "RDialogContent",
+      "RDialogSurface",
+      "RDialogTitle",
+      "RDialogTrigger",
+      "RDrawer",
+      "RDrawerBody",
+      "RDrawerFooter",
+      "RDrawerHeader",
+      "RDrawerHeaderTitle",
+      "RInlineDrawer",
+      "RMenu",
+      "RMenuDivider",
+      "RMenuGroup",
+      "RMenuGroupHeader",
+      "RMenuItem",
+      "RMenuItemCheckbox",
+      "RMenuItemRadio",
+      "RMenuItemSwitch",
+      "RMenuList",
+      "RMenuPopover",
+      "RMenuSubTrigger",
+      "RMenuTrigger",
+      "ROverlayDrawer",
+      "RPopover",
+      "RPopoverSurface",
+      "RPopoverTrigger"
+    ]
+  },
+  "internal": {
+    "R4": [
+      "RFieldSurface",
+      "RSpinButton"
+    ],
+    "R6": [
+      "RMenuItemSurface"
+    ],
+    "R2": [
+      "RPresetLine"
+    ]
+  },
+  "additions": {
+    "R4": [
+      "RTextarea"
+    ],
+    "R6": [
+      "RTooltip"
+    ]
+  }
+}

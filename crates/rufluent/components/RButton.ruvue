@@ -22,9 +22,9 @@ function activate() { emit('pressed', props.label) }
   </div>
 </template>
 <style scoped>
-.action { max-width: 100%; color: var(--ink, #242424); background: var(--surface, light-dark(#ffffff, #292929)); border: 1px solid #d1d1d1; border-color: var(--stroke, light-dark(#d1d1d1, #666666)); border-radius: 4px; align-items: center; justify-content: center; }
-.content { align-items: center; max-width: 100%; flex-direction: row; gap: 6px; font-size: 14px; line-height: 20px; min-height: 30px; min-width: 94px; justify-content: center; padding: 5px 12px; font-weight: 600; }
-.after { flex-direction: row-reverse; }
+.action { display: flex; max-width: 100%; color: var(--ink, #242424); background: var(--surface, light-dark(#ffffff, #292929)); border: 1px solid #d1d1d1; border-color: var(--stroke, light-dark(#d1d1d1, #666666)); border-radius: 4px; align-items: center; justify-content: center; }
+.content { display: flex; align-items: center; max-width: 100%; flex-direction: row; gap: 6px; font-size: 14px; line-height: 20px; min-height: 30px; min-width: 94px; justify-content: center; padding: 5px 12px; font-weight: 600; }
+.after { display: flex; flex-direction: row-reverse; }
 .label { min-width: 0px; max-width: 100%; flex-shrink: 1; white-space: normal; text-align: center; }
 .small { min-width: 62px; min-height: 22px; padding: 1px 8px; gap: 4px; font-size: 12px; line-height: 16px; font-weight: 400; }
 .large { min-height: 38px; padding: 7px 16px; font-size: 16px; line-height: 22px; }

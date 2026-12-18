@@ -3,6 +3,7 @@
 </template>
 <style scoped>
 .page {
+  display: flex;
   flex: 1 1 auto;
   flex-direction: column;
   color-scheme: light dark;

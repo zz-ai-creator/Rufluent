@@ -1,6 +1,8 @@
 <script setup lang="ts">
-import { RTheme, RButton, RInput, RSelect, RSwitch, RCheckbox, RTabList, RTab, RPresenceBadge, RProgressBar, RTitle2, RSubtitle1, RCaption1, RBody1Strong } from "rufluent"
+import { RTheme, RLabel, RMenu, RMenuButton, RSplitButton, RMenuPopover, RMenuList, RMenuItem, RCard, RCardHeader, RCardFooter, RCardPreview, RButton, RCompoundButton, RToggleButton, RInput, RSelect, RSwitch, RCheckbox, RTabList, RTab, RPresenceBadge, RProgressBar, RTitle2, RSubtitle1, RCaption1, RBody1, RBody1Strong } from "rufluent"
 
+const splitOpen = ref(false)
+const actionsOpen = ref(false)
 const query = ref("")
 const page = ref("Buttons")
 const theme = ref("System")
@@ -12,10 +14,11 @@ const count = ref(0)
 const language = ref("English")
 const rtl = computed<boolean>(() => language.value === "Arabic")
 const search = computed<string>(() => query.value.trim().toLowerCase())
-const showButtons = computed<boolean>(() => "buttons actions primary outline".includes(search.value))
+const showButtons = computed<boolean>(() => "buttons actions primary outline menu menubutton compound compoundbutton".includes(search.value))
 const showFields = computed<boolean>(() => "fields input select form".includes(search.value))
-const showOptions = computed<boolean>(() => "options switch checkbox".includes(search.value))
+const showOptions = computed<boolean>(() => "options switch checkbox toggle togglebutton".includes(search.value))
 const showStatus = computed<boolean>(() => "status progressbar badge feedback".includes(search.value))
+const showCards = computed<boolean>(() => "cards cardheader cardfooter cardpreview".includes(search.value))
 const showText = computed<boolean>(() => "typography text language rtl".includes(search.value))
 const selected = computed<string>(() => {
   if (!search.value) return page.value
@@ -24,6 +27,7 @@ const selected = computed<string>(() => {
   if (showOptions.value) return "Options"
   if (showStatus.value) return "Status"
   if (showText.value) return "Typography"
+  if (showCards.value) return "Cards"
   return "No results"
 })
 const message = computed<string>(() => "Actions invoked: " + count.value)
@@ -55,6 +59,7 @@ function clear(label: string) { query.value = "" }
             <RButton v-show="showOptions" label="Options" appearance="subtle" @pressed="navigate"/>
             <RButton v-show="showStatus" label="Status" appearance="subtle" @pressed="navigate"/>
             <RButton v-show="showText" label="Typography" appearance="subtle" @pressed="navigate"/>
+            <RButton v-show="showCards" label="Cards" appearance="subtle" @pressed="navigate"/>
           </div>
           <RButton label="Clear search" appearance="outline" @pressed="clear"/>
         </div>
@@ -77,6 +82,37 @@ function clear(label: string) { query.value = "" }
                 <RButton label="Outline" appearance="outline" :disabled="disabled" @pressed="activate"/>
                 <RButton label="Subtle" appearance="subtle" :disabled="disabled" @pressed="activate"/>
               </div>
+              <div class="row">
+                <RCompoundButton label="Create" secondaryContent="Blank document" :disabled="disabled" @pressed="activate"/>
+                <RCompoundButton label="Import" secondaryContent="From disk" appearance="primary" :disabled="disabled" @pressed="activate"/>
+              </div>
+              <div class="row">
+                <RMenu v-model="actionsOpen">
+                  <RMenuButton label="More actions" :disabled="disabled"/>
+                  <dialog class="menuHost" popover="auto" v-model="actionsOpen" width="138px" height="76px" gap="0px">
+                    <RMenuPopover>
+                      <RMenuList>
+                        <RMenuItem label="Copy" @activate="activate"/>
+                        <RMenuItem label="Save" @activate="activate"/>
+                      </RMenuList>
+                    </RMenuPopover>
+                  </dialog>
+                </RMenu>
+                <RMenu v-model="splitOpen">
+                  <RSplitButton label="Run" menuLabel="Run options" :disabled="disabled" @pressed="activate">
+                    <template #menu>
+                      <dialog class="menuHost" popover="auto" v-model="splitOpen" width="138px" height="76px" gap="0px">
+                        <RMenuPopover>
+                          <RMenuList>
+                            <RMenuItem label="Run once" @activate="activate"/>
+                            <RMenuItem label="Repeat" @activate="activate"/>
+                          </RMenuList>
+                        </RMenuPopover>
+                      </dialog>
+                    </template>
+                  </RSplitButton>
+                </RMenu>
+              </div>
               <text>{{ message }}</text>
             </div>
             <div v-show="selected === 'Fields'" class="column">
@@ -86,10 +122,11 @@ function clear(label: string) { query.value = "" }
               <text>{{ name }}</text>
               <text>{{ mode }}</text>
             </div>
-            <div v-show="selected === 'Options'" class="column">
-              <RBody1Strong><text>Shared selection</text></RBody1Strong>
-              <RCheckbox label="Checked" v-model="checked" :disabled="disabled"/>
+            <div v-if="selected === 'Options'" class="column">
+              <RLabel htmlFor="shared-choice" ariaLabel="Shared selection" weight="semibold" :disabled="disabled"><text>Shared selection</text></RLabel>
+              <RCheckbox id="shared-choice" label="Checked" v-model="checked" :disabled="disabled"/>
               <RSwitch label="Enabled" v-model="checked" :disabled="disabled"/>
+              <RToggleButton label="Pinned" v-model:checked="checked" isAccessible :disabled="disabled"/>
             </div>
             <div v-show="selected === 'Status'" class="column">
               <div class="row"><RPresenceBadge status="available"/><text>Available</text><RPresenceBadge status="away"/><text>Away</text><RPresenceBadge status="busy"/><text>Busy</text></div>
@@ -104,8 +141,27 @@ function clear(label: string) { query.value = "" }
                 <RTab label="Arabic" value="Arabic"/>
               </RTabList>
               <div class="sample" :class="{ rtl }"><RTitle2><text>{{ greeting }}</text></RTitle2></div>
+              <RBody1>Body1</RBody1>
               <RBody1Strong><text>{{ greeting }}</text></RBody1Strong>
               <RCaption1><text>{{ greeting }}</text></RCaption1>
+            </div>
+            <div v-show="selected === 'Cards'" class="cards">
+              <RCard>
+                <RCardHeader>
+                  <template #header><RBody1Strong><text>Quarterly report</text></RBody1Strong></template>
+                  <template #description><text>Updated today</text></template>
+                  <template #action><RButton label="Open report" :disabled="disabled" @pressed="activate"/></template>
+                </RCardHeader>
+                <RCardPreview>
+                  <div class="cover"/>
+                  <template #logo><div class="mark"><text>Q4</text></div></template>
+                </RCardPreview>
+                <RCardFooter>
+                  <RButton label="Save report" appearance="primary" :disabled="disabled" @pressed="activate"/>
+                  <template #action><RButton label="Share report" :disabled="disabled" @pressed="activate"/></template>
+                </RCardFooter>
+              </RCard>
+              <text>{{ message }}</text>
             </div>
             <text v-show="selected === 'No results'">Try another component name.</text>
           </div>
@@ -115,17 +171,21 @@ function clear(label: string) { query.value = "" }
   </window>
 </template>
 <style scoped>
-.shell { width: 100%; height: 100%; background: var(--surface); color: var(--ink); }
+.menuHost { overflow: visible; }
+.shell { display: flex; width: 100%; height: 100%; background: var(--surface); color: var(--ink); }
 .light { color-scheme: light; }
 .dark { color-scheme: dark; }
-.rail { width: 240px; height: 100%; flex-direction: column; padding: 28px 20px; gap: 14px; background: var(--fieldDarker); }
-.nav { flex-direction: column; gap: 6px; flex: 1 1 auto; align-items: flex-start; }
-.main { flex: 1 1 auto; flex-direction: column; padding: 24px 32px; gap: 24px; }
-.toolbar { width: 100%; align-items: center; justify-content: space-between; }
+.rail { display: flex; width: 240px; height: 100%; flex-direction: column; padding: 28px 20px; gap: 14px; background: var(--fieldDarker); }
+.nav { display: flex; flex-direction: column; gap: 6px; flex: 1 1 auto; align-items: flex-start; }
+.main { display: flex; flex: 1 1 auto; flex-direction: column; padding: 24px 32px; gap: 24px; }
+.toolbar { display: flex; width: 100%; align-items: center; justify-content: space-between; }
 .card { border: 1px solid #d1d1d1; border-color: var(--stroke); border-radius: 8px; padding: 28px; min-height: 288px; }
-.column { width: 100%; flex-direction: column; gap: 20px; align-items: flex-start; }
-.row { align-items: center; gap: 12px; }
-.field { width: 288px; flex-direction: column; }
+.column { display: flex; width: 100%; flex-direction: column; gap: 20px; align-items: flex-start; }
+.row { display: flex; align-items: center; gap: 12px; }
+.field { display: flex; width: 288px; flex-direction: column; }
 .sample { width: 100%; }
-.rtl { direction: rtl; justify-content: flex-end; }
+.rtl { display: flex; direction: rtl; justify-content: flex-end; }
+.cards { display: flex; width: 400px; flex-direction: column; gap: 16px; }
+.cover { width: 100%; height: 84px; background: var(--brand); }
+.mark { display: flex; width: 32px; height: 32px; align-items: center; justify-content: center; background: var(--surface); color: var(--ink); border-radius: 4px; }
 </style>

@@ -26,5 +26,5 @@ provide('rufluent.MenuList', { contains, select })
   <div role="menu" class="list"><slot/></div>
 </template>
 <style scoped>
-.list { flex-direction: column; gap: 2px; overflow: visible; }
+.list { display: flex; flex-direction: column; gap: 2px; overflow: visible; }
 </style>

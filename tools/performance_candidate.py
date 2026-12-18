@@ -32,7 +32,7 @@ for key, frame in record["frames"].items():
     frame["changed"] = 800 * 600 - ImageChops.lighter(ImageChops.lighter(r,g),b).histogram()[0]
     if frame["changed"]:
         diff.save(path.with_name(key + "-candidate-diff.png"))
-target = Path("catalog") / f"performance-candidate-{engine}.json"
+target = ROOT / f"performance-candidate-{engine}.json"
 target.write_bytes((json.dumps(record, indent=2) + "\n").encode())
 print(engine, record["boxes"], {k:f["changed"] for k,f in record["frames"].items()})
 assert not any(frame["changed"] for frame in record["frames"].values())

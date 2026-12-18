@@ -40,10 +40,10 @@ function activate() {
   </div>
 </template>
 <style scoped>
-.choice { flex-direction: row; align-items: flex-start; }
-.indicator { margin: 8px; width: 16px; height: 16px; border-width: 1px; border-color: var(--bottomStroke, light-dark(#616161, #adadad)); border-radius: 2px; align-items: center; justify-content: center; }
+.choice { display: flex; flex-direction: row; align-items: flex-start; }
+.indicator { display: flex; margin: 8px; width: 16px; height: 16px; border-width: 1px; border-color: var(--bottomStroke, light-dark(#616161, #adadad)); border-radius: 2px; align-items: center; justify-content: center; }
 .caption { padding: 8px 8px 8px 4px; margin: -2px 0px; font-size: 14px; line-height: 20px; color: var(--bottomStroke, light-dark(#616161, #adadad)); }
-.before { flex-direction: row-reverse; }
+.before { display: flex; flex-direction: row-reverse; }
 .leading { padding: 8px 4px 8px 8px; }
 .tall { margin: 0px; }
 .large { width: 20px; height: 20px; }

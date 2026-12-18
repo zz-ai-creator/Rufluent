@@ -1,0 +1,88 @@
+<script setup lang="ts">
+// Fluent UI React SplitButton. See licenses/react-button.txt and icons/LICENSE.txt.
+const menu = inject('rufluent.Menu', null)
+const props = withDefaults(defineProps<{ label: string; menuLabel?: string; expanded?: boolean; ariaLabel?: string; disabled?: boolean; size?: string; appearance?: string; shape?: string; iconPosition?: string }>(), { menuLabel: "", expanded: false, ariaLabel: "", disabled: false, size: "medium", appearance: "secondary", shape: "rounded", iconPosition: "before" })
+const name = computed<string>(() => props.ariaLabel || props.label)
+const menuName = computed<string>(() => props.menuLabel || name.value)
+const small = computed<boolean>(() => props.size === "small")
+const large = computed<boolean>(() => props.size === "large")
+const primary = computed<boolean>(() => props.appearance === "primary")
+const outline = computed<boolean>(() => props.appearance === "outline")
+const subtle = computed<boolean>(() => props.appearance === "subtle")
+const transparent = computed<boolean>(() => props.appearance === "transparent")
+const square = computed<boolean>(() => props.shape === "square")
+const circular = computed<boolean>(() => props.shape === "circular")
+const after = computed<boolean>(() => props.iconPosition === "after")
+const open = computed<boolean>(() => menu ? menu.opened.value : props.expanded)
+const minimum = computed<string>(() => small.value ? "64px" : "96px")
+const menuWidth = computed<string>(() => large.value ? "31px" : "24px")
+const emit = defineEmits<{ pressed: [label: string]; menuPressed: [label: string] }>()
+function activate() {
+  if (!props.disabled) emit('pressed', props.label)
+}
+function showMenu() {
+  if (props.disabled) return
+  if (menu) menu.toggle()
+  emit('menuPressed', menuName.value)
+}
+</script>
+<template>
+  <div class="host" role="group">
+    <div class="action main" :style="{ minWidth: minimum }" role="button"
+         :class="{ mainBrand: primary, outline, subtle, transparent, square, circular }"
+         :aria-label="name" :disabled="disabled" @click="activate">
+      <div class="content" :class="{ small, large, after }">
+        <slot name="icon"/>
+        <slot><text>{{ label }}</text></slot>
+      </div>
+    </div>
+    <div class="action trigger" role="button" aria-haspopup="menu" :aria-expanded="open"
+         :class="{ primary, outline, subtle, transparent, square, circular, expanded: open }" :style="{ minWidth: menuWidth }"
+         :aria-label="menuName" :disabled="disabled" @click="showMenu">
+      <div class="arrow" :class="{ bigger: large }">
+        <slot name="menuIcon"><svg class="glyph" viewBox="0 0 20 20"><path fill="currentColor" d="M15.85 7.65c.2.2.2.5 0 .7l-5.46 5.49a.55.55 0 0 1-.78 0L4.15 8.35a.5.5 0 1 1 .7-.7L10 12.8l5.15-5.16c.2-.2.5-.2.7 0"/></svg></slot>
+      </div>
+    </div>
+    <slot name="menu"/>
+  </div>
+</template>
+<style scoped>
+.host { display: flex; flex-direction: row; align-items: stretch; align-self: flex-start; }
+.action { display: flex; max-width: 100%; color: var(--ink, #242424); background: var(--surface, light-dark(#ffffff, #292929)); border: 1px solid #d1d1d1; border-color: var(--stroke, light-dark(#d1d1d1, #666666)); border-radius: 4px; align-items: center; justify-content: center; }
+.content { display: flex; gap: 6px; align-items: center; max-width: 100%; flex-direction: row; font-size: 14px; line-height: 20px; min-height: 30px; justify-content: center; padding: 5px 12px; font-weight: 600; }
+.arrow { width: 12px; height: 12px; flex: none; }
+.bigger { width: 16px; height: 16px; }
+.glyph { width: 100%; height: 100%; }
+.after { display: flex; flex-direction: row-reverse; }
+.small { min-height: 22px; padding: 1px 8px; font-size: 12px; line-height: 16px; font-weight: 400; }
+.large { min-height: 38px; padding: 7px 16px; font-size: 16px; line-height: 22px; }
+.action:hover { background: var(--hover, light-dark(#f5f5f5, #3d3d3d)); border-color: var(--hoverStroke, #c7c7c7); }
+.action:active { background: var(--pressed, light-dark(#e0e0e0, #1f1f1f)); border-color: var(--pressedStroke, #b3b3b3); }
+.square { border-radius: 0px; }
+.circular { border-radius: 10000px; }
+.primary { background: var(--brand, #0f6cbd); border-color: var(--brand, #0f6cbd); color: var(--onBrand, #ffffff); }
+.primary:hover { background: var(--brandHover, #115ea3); border-color: var(--brandHover, #115ea3); }
+.primary:active { background: var(--brandPressed, #0c3b5e); border-color: var(--brandPressed, #0c3b5e); }
+.outline { background: #00000000; }
+.outline:hover { background: #00000000; }
+.outline:active { background: #00000000; }
+.subtle { background: #00000000; border-color: #00000000; color: var(--mutedInk, #424242); }
+.subtle:hover { background: var(--subtleHover, #f5f5f5); border-color: #00000000; color: var(--mutedHover, #242424); }
+.subtle:active { background: var(--subtlePressed, #e0e0e0); border-color: #00000000; color: var(--mutedPressed, #242424); }
+.transparent { background: #00000000; border-color: #00000000; color: var(--mutedInk, #424242); }
+.transparent:hover { background: #00000000; border-color: #00000000; color: var(--linkHover, #0f6cbd); }
+.transparent:active { background: #00000000; border-color: #00000000; color: var(--linkPressed, #115ea3); }
+
+.main { border-top-right-radius: 0px; border-bottom-right-radius: 0px; }
+.mainBrand { background: var(--brand, #0f6cbd); color: var(--onBrand, #ffffff); border-color: var(--brand, #0f6cbd); border-right-color: var(--strokeOnBrand, light-dark(#ffffff, #292929)); }
+.mainBrand:hover { background: var(--brandHover, #115ea3); border-color: var(--brandHover, #115ea3); border-right-color: var(--strokeOnBrand, light-dark(#ffffff, #292929)); }
+.mainBrand:active { background: var(--brandPressed, #0c3b5e); border-color: var(--brandPressed, #0c3b5e); border-right-color: var(--strokeOnBrand, light-dark(#ffffff, #292929)); }
+.trigger { border-left-width: 0px; border-top-left-radius: 0px; border-bottom-left-radius: 0px; min-width: 24px; }
+.expanded { background: light-dark(#ebebeb,#383838); border-color: light-dark(#bdbdbd,#707070); }
+.action:focus-visible { outline: 2px solid var(--focusStroke, light-dark(#000000, #ffffff)); outline-offset: -2px; }
+.action:disabled { background: var(--disabledSurface, #f0f0f0); border-color: var(--disabledStroke, #e0e0e0); color: var(--disabledInk, #bdbdbd); }
+.primary:disabled { border-color: var(--disabledSurface, #f0f0f0); }
+.outline:disabled { background: #00000000; }
+.subtle:disabled { background: #00000000; border-color: #00000000; }
+.transparent:disabled { background: #00000000; border-color: #00000000; }
+</style>

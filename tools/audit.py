@@ -17,7 +17,12 @@ reports = {}
 
 
 def read(name):
-    return json.loads((catalog / (name + ".json")).read_text(encoding="utf8"))
+    source = catalog / (name + ".json")
+    for suite in ("performance", "typography", "text"):
+        measured = Path("target") / suite / source.name
+        if name.startswith(suite + "-") and measured.is_file():
+            source = measured
+    return json.loads(source.read_text(encoding="utf8"))
 
 
 def verify_files(name, files):

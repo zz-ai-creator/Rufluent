@@ -1,16 +1,8 @@
 <script setup lang="ts">
-const props = withDefaults(defineProps<{ align?: string; wrap?: boolean; block?: boolean }>(), { align: "start", wrap: true, block: false })
-const center = computed<boolean>(() => props.align === "center")
-const end = computed<boolean>(() => props.align === "end")
-const nowrap = computed<boolean>(() => !props.wrap)
+import RPresetLine from './RPresetLine.ruvue'
+const props = withDefaults(defineProps<{ align?: string; wrap?: boolean; block?: boolean; italic?: boolean; underline?: boolean }>(), { align: "start", wrap: true, block: false, italic: false, underline: false })
 </script>
 <template>
-  <div class="preset" :class="{ center: center, end: end, nowrap: nowrap, block: block }"><slot/></div>
+  <RPresetLine class="subtitle2" :align="align" :wrap="wrap" :block="block" :italic="italic" :underline="underline"><slot/></RPresetLine>
 </template>
-<style scoped>
-.preset { font-size: 16px; line-height: 22px; font-weight: 600; white-space: normal; }
-.block { width: 100%; flex-direction: column; }
-.center { text-align: center; }
-.end { text-align: right; }
-.nowrap { white-space: nowrap; }
-</style>
+<style scoped src="../../themes/typography.css"></style>

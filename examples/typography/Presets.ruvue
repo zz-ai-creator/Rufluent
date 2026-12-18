@@ -1,21 +1,5 @@
 <script setup>
-import RBody1 from '../../crates/rufluent/components/typography/RBody1.ruvue'
-import RBody1Strong from '../../crates/rufluent/components/typography/RBody1Strong.ruvue'
-import RBody1Stronger from '../../crates/rufluent/components/typography/RBody1Stronger.ruvue'
-import RBody2 from '../../crates/rufluent/components/typography/RBody2.ruvue'
-import RCaption1 from '../../crates/rufluent/components/typography/RCaption1.ruvue'
-import RCaption1Strong from '../../crates/rufluent/components/typography/RCaption1Strong.ruvue'
-import RCaption1Stronger from '../../crates/rufluent/components/typography/RCaption1Stronger.ruvue'
-import RCaption2 from '../../crates/rufluent/components/typography/RCaption2.ruvue'
-import RCaption2Strong from '../../crates/rufluent/components/typography/RCaption2Strong.ruvue'
-import RSubtitle1 from '../../crates/rufluent/components/typography/RSubtitle1.ruvue'
-import RSubtitle2 from '../../crates/rufluent/components/typography/RSubtitle2.ruvue'
-import RSubtitle2Stronger from '../../crates/rufluent/components/typography/RSubtitle2Stronger.ruvue'
-import RTitle1 from '../../crates/rufluent/components/typography/RTitle1.ruvue'
-import RTitle2 from '../../crates/rufluent/components/typography/RTitle2.ruvue'
-import RTitle3 from '../../crates/rufluent/components/typography/RTitle3.ruvue'
-import RLargeTitle from '../../crates/rufluent/components/typography/RLargeTitle.ruvue'
-import RDisplay from '../../crates/rufluent/components/typography/RDisplay.ruvue'
+import { RBody1, RBody1Strong, RBody1Stronger, RBody2, RCaption1, RCaption1Strong, RCaption1Stronger, RCaption2, RCaption2Strong, RSubtitle1, RSubtitle2, RSubtitle2Stronger, RTitle1, RTitle2, RTitle3, RLargeTitle, RDisplay } from 'rufluent'
 </script>
 <template>
   <div class="stack">
@@ -39,5 +23,5 @@ import RDisplay from '../../crates/rufluent/components/typography/RDisplay.ruvue
   </div>
 </template>
 <style scoped>
-.stack { padding: 16px; gap: 6px; flex-direction: column; align-items: flex-start; }
+.stack { display: flex; padding: 16px; gap: 6px; flex-direction: column; align-items: flex-start; }
 </style>

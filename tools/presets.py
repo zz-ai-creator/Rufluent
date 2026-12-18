@@ -34,23 +34,15 @@ for token,spec in catalog["typography"].items():
         raise ValueError("Unexpected preset family")
     size,weight,height = [resolve(spec[k]) for k in ("fontSize","fontWeight","lineHeight")]
     write(folder/(name+".ruvue"),f"""<script setup lang="ts">
-const props = withDefaults(defineProps<{{ align?: string; wrap?: boolean; block?: boolean }}>(), {{ align: "start", wrap: true, block: false }})
-const center = computed<boolean>(() => props.align === "center")
-const end = computed<boolean>(() => props.align === "end")
-const nowrap = computed<boolean>(() => !props.wrap)
+import RPresetLine from './RPresetLine.ruvue'
+const props = withDefaults(defineProps<{{ align?: string; wrap?: boolean; block?: boolean; italic?: boolean; underline?: boolean }}>(), {{ align: "start", wrap: true, block: false, italic: false, underline: false }})
 </script>
 <template>
-  <div class="preset" :class="{{ center: center, end: end, nowrap: nowrap, block: block }}"><slot/></div>
+  <RPresetLine class="{token}" :align="align" :wrap="wrap" :block="block" :italic="italic" :underline="underline"><slot/></RPresetLine>
 </template>
-<style scoped>
-.preset {{ font-size: {size}; line-height: {height}; font-weight: {weight}; white-space: normal; }}
-.block {{ width: 100%; flex-direction: column; }}
-.center {{ text-align: center; }}
-.end {{ text-align: right; }}
-.nowrap {{ white-space: nowrap; }}
-</style>
+<style scoped src="../../themes/typography.css"></style>
 """)
-    imports.append(f"import {name} from '../../{folder.as_posix()}/{name}.ruvue'")
+    imports.append(name)
     examples.append(f"    <{name}><text>{name[1:]}</text></{name}>")
     constant = re.sub(r"(?<!^)([A-Z])",r"_\1",name[1:]).upper()
     rust.append(f'pub const {constant}: &str = include_str!("../components/typography/{name}.ruvue");')
@@ -58,7 +50,7 @@ formatted = subprocess.run(["rustfmt","--emit","stdout"],input="\n".join(rust)+"
                            text=True,capture_output=True,check=True)
 write(Path("crates/rufluent/src/typography.rs"),formatted.stdout)
 write(Path("examples/typography/Presets.ruvue"),"""<script setup>
-"""+"\n".join(imports)+"""
+"""+"import { "+", ".join(imports)+" } from 'rufluent'"+"""
 </script>
 <template>
   <div class="stack">
@@ -66,6 +58,6 @@ write(Path("examples/typography/Presets.ruvue"),"""<script setup>
   </div>
 </template>
 <style scoped>
-.stack { padding: 16px; gap: 6px; flex-direction: column; align-items: flex-start; }
+.stack { display: flex; padding: 16px; gap: 6px; flex-direction: column; align-items: flex-start; }
 </style>
 """)

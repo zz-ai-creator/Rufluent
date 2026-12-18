@@ -5,7 +5,7 @@ from pathlib import Path
 
 from PIL import Image, ImageChops
 from performance_fixtures import APP, ROOT, VARIANTS, generate, sha
-from preview import run
+from subprocess import run
 
 
 def workload(directory):
@@ -46,7 +46,7 @@ def workload(directory):
 def validate(data, engine, entry, steps, expected):
     if sys.flags.optimize:
         raise RuntimeError("Assertions must be enabled")
-    assert data["backend"] == "ruvis" and Path(data["entry"]) == entry
+    assert data["backend"] == "ruvis" and Path(data["entry"]).samefile(entry)
     assert [step["action"] for step in data["steps"]] == [next(iter(step)) for step in steps]
     assert all(step["ok"] for step in data["steps"])
     assert [(e["sequence"], e["name"], e["key"], e["args"]) for e in data["events"]] == [
@@ -79,7 +79,7 @@ def measure(directory, reference, frames, expected, events, save=False):
 
 
 def capture(cli, ruvis, engine, variant, out):
-    entry = APP if variant == "app" else ROOT / variant / "App.ruvue"
+    entry = ROOT / variant / "App.ruvue"
     directory = out / variant
     directory.mkdir(parents=True, exist_ok=True)
     steps, expected, frames = workload(directory)
@@ -88,7 +88,8 @@ def capture(cli, ruvis, engine, variant, out):
     (directory / "result.json").unlink(missing_ok=True)
     scenario = directory / "steps.json"
     scenario.write_text(json.dumps(steps), encoding="utf8")
-    result = run([cli,"test",str(entry),"--backend","ruvis","--engine",engine,"--ruvis-path",ruvis,
+    source = ["--manifest-path", str(directory.parent.parent/"app/Cargo.toml")] if variant=="app" else [str(entry)]
+    result = run([cli,"test",*source,"--backend","ruvis","--engine",engine,"--ruvis-path",ruvis,
                   "--theme","light","--scale","1","--scenario",str(scenario),"--json"],
                  capture_output=True, encoding="utf8", timeout=160)
     (directory / "raw.json").write_text(result.stdout, encoding="utf8")
@@ -100,7 +101,7 @@ def capture(cli, ruvis, engine, variant, out):
 
 def verify_saved(out, variant, engine, record):
     directory = out / variant
-    entry = APP if variant == "app" else ROOT / variant / "App.ruvue"
+    entry = ROOT / variant / "App.ruvue"
     steps, expected, frames = workload(directory)
     if json.loads((directory / "steps.json").read_bytes()) != steps:
         raise ValueError("Scenario mismatch: " + variant)

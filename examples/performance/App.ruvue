@@ -1,7 +1,5 @@
 <script setup lang="ts">
-import RTheme from '../../crates/rufluent/components/RTheme.ruvue'
-import RInput from '../../crates/rufluent/components/RInput.ruvue'
-import RButton from '../../crates/rufluent/components/RButton.ruvue'
+import { RTheme, RInput, RButton } from 'rufluent'
 const query = ref('')
 const rows = ref([
   { id: "1", title: "Row 001" },
@@ -128,8 +126,8 @@ function update(label: string) {
   </window>
 </template>
 <style scoped>
-.viewport { height: 600px; flex: none; flex-direction: column; }
-.editor { height: 32px; flex: none; flex-direction: column; }
-.list { flex: 1 1 auto; min-height: 0px; overflow-y: auto; flex-direction: column; }
-.row { height: 32px; flex: none; flex-direction: column; }
+.viewport { display: flex; height: 600px; flex: none; flex-direction: column; }
+.editor { display: flex; height: 32px; flex: none; flex-direction: column; }
+.list { display: flex; flex: 1 1 auto; min-height: 0px; overflow-y: auto; flex-direction: column; }
+.row { display: flex; height: 32px; flex: none; flex-direction: column; }
 </style>

@@ -13,6 +13,6 @@ provide('rufluent.TabList', { model, select, props })
   <div role="tablist" :aria-label="ariaLabel" :aria-orientation="orientation" class="list" :class="{ vertical: vertical }"><slot/></div>
 </template>
 <style scoped>
-.list { flex-direction: row; flex-shrink: 0; align-items: stretch; flex-wrap: nowrap; }
-.vertical { flex-direction: column; }
+.list { display: flex; flex-direction: row; flex-shrink: 0; align-items: stretch; flex-wrap: nowrap; }
+.vertical { display: flex; flex-direction: column; }
 </style>

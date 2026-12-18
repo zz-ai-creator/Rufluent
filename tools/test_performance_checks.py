@@ -7,8 +7,11 @@ from performance_checks import issues
 
 class PerformanceEvidence(unittest.TestCase):
     def setUp(self):
-        self.base = json.loads(Path("catalog/performance-geometry-quickjs.json").read_bytes())
-        self.candidate = json.loads(Path("catalog/performance-candidate-quickjs.json").read_bytes())
+        root = Path("target/performance")
+        if not (root / "performance-geometry-quickjs.json").exists():
+            root = Path("catalog")
+        self.base = json.loads((root / "performance-geometry-quickjs.json").read_bytes())
+        self.candidate = json.loads((root / "performance-candidate-quickjs.json").read_bytes())
 
     def check(self):
         return list(issues("quickjs", self.base, self.candidate))

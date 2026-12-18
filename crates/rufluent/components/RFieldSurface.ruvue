@@ -16,13 +16,14 @@ const filled = computed<boolean>(() => props.appearance === "filled-darker" || p
   </div>
 </template>
 <style scoped>
-.size { width: 100%; height: 32px; font-size: 14px; line-height: 20px; flex-direction: column; }
+.size { display: flex; width: 100%; height: 32px; font-size: 14px; line-height: 20px; flex-direction: column; }
 .surface {
+  display: flex;
   width: 100%; height: 100%;
   border: 1px solid #d1d1d1; border-color: var(--stroke, light-dark(#d1d1d1, #666666)); border-radius: 4px;
   background: var(--surface, light-dark(#ffffff, #292929)); flex-direction: column;
 }
-.content { flex-direction: row; align-items: center; flex: 1 1 auto; }
+.content { display: flex; flex-direction: row; align-items: center; flex: 1 1 auto; }
 .small { height: 24px; font-size: 12px; line-height: 16px; }
 .large { height: 40px; font-size: 16px; line-height: 22px; }
 .surface:hover { border-color: var(--hoverStroke, light-dark(#c7c7c7, #757575)); }

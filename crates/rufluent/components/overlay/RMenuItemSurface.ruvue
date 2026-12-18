@@ -11,7 +11,7 @@ const props = defineProps<{ disabled: boolean; expanded?: boolean }>()
   </div>
 </template>
 <style scoped>
-.item { flex: 1 1 auto; min-width: 128px; min-height: 32px; padding: 6px; border-radius: 4px; align-items: center; flex-direction: row; gap: 4px; background: var(--surface, light-dark(#ffffff, #292929)); color: var(--mutedInk, light-dark(#424242, #d6d6d6)); line-height: 20px; }
+.item { display: flex; flex: 1 1 auto; min-width: 128px; min-height: 32px; padding: 6px; border-radius: 4px; align-items: center; flex-direction: row; gap: 4px; background: var(--surface, light-dark(#ffffff, #292929)); color: var(--mutedInk, light-dark(#424242, #d6d6d6)); line-height: 20px; }
 .open { background: var(--hover, light-dark(#f5f5f5, #3d3d3d)); color: var(--mutedHover, light-dark(#242424, #ffffff)); }
 .item:hover { background: var(--hover, light-dark(#f5f5f5, #3d3d3d)); color: var(--mutedHover, light-dark(#242424, #ffffff)); }
 .item:active { background: var(--pressed, light-dark(#e0e0e0, #1f1f1f)); color: var(--mutedPressed, light-dark(#242424, #ffffff)); }

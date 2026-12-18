@@ -1,5 +1,5 @@
 <script setup>
-import RTheme from '../../crates/rufluent/components/RTheme.ruvue'
+import { RTheme } from 'rufluent'
 import Presets from './Presets.ruvue'
 </script>
 <template>

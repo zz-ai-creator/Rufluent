@@ -5,7 +5,7 @@ import json
 import re
 import sys
 
-ROOT = Path(".local/m11/performance")
+ROOT = Path("target/performance")
 APP = Path("examples/performance/App.ruvue")
 COMPONENTS = Path("crates/rufluent/components")
 FILES = [APP, *(COMPONENTS / ("R"+name+".ruvue") for name in ("Theme", "Input", "FieldSurface", "Button"))]
@@ -19,6 +19,8 @@ def sha(data):
 def button(source, variant):
     # The workload uses secondary enabled buttons. Keep all geometry and event handlers.
     if variant == "baseline":
+        flex = re.findall(r"^(\.[\w-]+) \{ display: flex;", source, re.M)
+        source = source.replace("{ display: flex;", "{")
         # Remove only the optional theme defaults introduced after the frozen workload.
         source = re.sub(r"var\((--[\w-]+), light-dark\(#[\da-f]+, #[\da-f]+\)\)", r"var(\1)", source)
         data = source.replace(".action { max-width: 100%; color: var(--ink, #242424);", ".action { max-width: 100%;").encode()
@@ -27,7 +29,10 @@ def button(source, variant):
         blob = b"blob %d" % len(original) + bytes([0]) + original
         if hashlib.sha1(blob).hexdigest() != "da27c918f50ce3b044f9ebbc8c72009c3a52b506":
             raise ValueError("Different Button from 6a2fd2c")
-        return data.decode()
+        migrated = data.decode()
+        for selector in flex:
+            migrated = migrated.replace(selector + " {", selector + " { display: flex;")
+        return migrated
     lines = []
     for line in source.splitlines(keepends=True):
         if line.startswith((".action {", ".action:hover {", ".action:active {")):
@@ -54,7 +59,18 @@ def button(source, variant):
 def generate(check=False):
     sources = {p.name: p.read_bytes() for p in FILES}
     manifest = {"sources": {str(p.as_posix()): sha(sources[p.name]) for p in FILES}, "variants": {}}
-    app = sources["App.ruvue"].decode().replace("../../crates/rufluent/components/", "./")
+    app = sources["App.ruvue"].decode().replace(
+        "import { RTheme, RInput, RButton } from 'rufluent'",
+        "\n".join(f"import {n} from './{n}.ruvue'" for n in ("RTheme","RInput","RButton")))
+    if not check:
+        consumer = ROOT / "app"
+        (consumer / "src").mkdir(parents=True, exist_ok=True)
+        (consumer / "App.ruvue").write_bytes(sources["App.ruvue"])
+        (consumer / "src/lib.rs").write_bytes((APP.parent/"src/lib.rs").read_bytes())
+        (consumer / "Cargo.toml").write_bytes((APP.parent/"Cargo.toml").read_bytes().replace(
+            b"../../crates/", b"../../../crates/"))
+    if (ROOT/"app/App.ruvue").read_bytes() != sources["App.ruvue"]:
+        raise ValueError("Stale performance consumer")
     assert len(re.findall(r'\{ id: "\d+", title: "Row \d+" \}', app)) == 100
     assert "height: 32px" in app and "height: 600px" in app and "overflow-y: auto" in app
     for variant in VARIANTS:

@@ -29,5 +29,5 @@ for variant in ("app", *VARIANTS):
     print(variant, sum(summary[variant]))
 report = dict(engine=engine, cli=cli, inputs=manifest, boxesPerRun=103, reference=reference,
               changedPixelsByFrame=summary)
-target = Path("catalog") / f"performance-geometry-{engine}.json"
+target = ROOT / f"performance-geometry-{engine}.json"
 target.write_bytes((json.dumps(report, indent=2) + "\n").encode())

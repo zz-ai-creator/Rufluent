@@ -2543,7 +2543,8 @@
           "reproduction": null,
           "evidence": []
         }
-      }
+      },
+      "rufluentExport": "RCard"
     },
     "CardFooter": {
       "export": "CardFooter",
@@ -2585,7 +2586,8 @@
           "reproduction": null,
           "evidence": []
         }
-      }
+      },
+      "rufluentExport": "RCardFooter"
     },
     "CardHeader": {
       "export": "CardHeader",
@@ -2633,7 +2635,8 @@
           "reproduction": null,
           "evidence": []
         }
-      }
+      },
+      "rufluentExport": "RCardHeader"
     },
     "CardPreview": {
       "export": "CardPreview",
@@ -2675,7 +2678,8 @@
           "reproduction": null,
           "evidence": []
         }
-      }
+      },
+      "rufluentExport": "RCardPreview"
     },
     "Carousel": {
       "export": "Carousel",
@@ -3848,7 +3852,8 @@
           "reproduction": null,
           "evidence": []
         }
-      }
+      },
+      "rufluentExport": "RCompoundButton"
     },
     "CounterBadge": {
       "export": "CounterBadge",
@@ -7178,7 +7183,8 @@
           "reproduction": null,
           "evidence": []
         }
-      }
+      },
+      "rufluentExport": "RMenuButton"
     },
     "MenuDivider": {
       "export": "MenuDivider",
@@ -11160,7 +11166,8 @@
           "reproduction": null,
           "evidence": []
         }
-      }
+      },
+      "rufluentExport": "RSplitButton"
     },
     "SplitNavItem": {
       "export": "SplitNavItem",
@@ -14563,7 +14570,8 @@
           "reproduction": null,
           "evidence": []
         }
-      }
+      },
+      "rufluentExport": "RToggleButton"
     },
     "Toolbar": {
       "export": "Toolbar",
@@ -15475,6 +15483,8 @@
     "licenses/microsoft-fluentui.txt",
     "licenses/react-avatar.txt",
     "licenses/react-badge.txt",
+    "licenses/react-button.txt",
+    "licenses/react-card.txt",
     "licenses/react-components.txt",
     "licenses/react-image.txt",
     "licenses/react-theme.txt",
@@ -15503,7 +15513,12 @@
     "Caption1Stronger": "RCaption1Stronger",
     "Caption2": "RCaption2",
     "Caption2Strong": "RCaption2Strong",
+    "Card": "RCard",
+    "CardFooter": "RCardFooter",
+    "CardHeader": "RCardHeader",
+    "CardPreview": "RCardPreview",
     "Checkbox": "RCheckbox",
+    "CompoundButton": "RCompoundButton",
     "CounterBadge": "RCounterBadge",
     "Dialog": "RDialog",
     "DialogActions": "RDialogActions",
@@ -15527,6 +15542,8 @@
     "Label": "RLabel",
     "LargeTitle": "RLargeTitle",
     "Menu": "RMenu",
+    "SplitButton": "RSplitButton",
+    "MenuButton": "RMenuButton",
     "MenuDivider": "RMenuDivider",
     "MenuGroup": "RMenuGroup",
     "MenuGroupHeader": "RMenuGroupHeader",
@@ -15557,6 +15574,7 @@
     "Theme": "RTheme",
     "Title1": "RTitle1",
     "Title2": "RTitle2",
-    "Title3": "RTitle3"
+    "Title3": "RTitle3",
+    "ToggleButton": "RToggleButton"
   }
 }

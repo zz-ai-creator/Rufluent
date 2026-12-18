@@ -14,5 +14,5 @@ provide('rufluent.Menu', { opened, toggle, close })
   <div class="menu"><slot/></div>
 </template>
 <style scoped>
-.menu { flex-direction: column; align-items: flex-start; }
+.menu { display: flex; flex-direction: column; align-items: flex-start; }
 </style>
