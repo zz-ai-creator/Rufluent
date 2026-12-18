@@ -17,6 +17,9 @@ reports = {}
 
 
 def read(name):
+    if name.startswith("popover-"):
+        source = Path("target/popover") / (name.removeprefix("popover-") + ".json")
+        return json.loads(source.read_text(encoding="utf8"))
     source = catalog / (name + ".json")
     for suite in ("performance", "typography", "text"):
         measured = Path("target") / suite / source.name
@@ -748,6 +751,8 @@ for key,case in popover["cases"].items():
             if (ref["role"]!="group" or len(ref["frames"])!=5 or len(set(ref["frames"]))!=1
                     or not row.get("native")):
                 failures.append(label+": incomplete capture")
+            if row.get("changedPixels") != 0:
+                open_cases.append(label+": RGB difference")
             a,b=row["labelInk"]
             scale=int(key.split("-")[1])
             if not a or not b or max(abs(x-y) for x,y in zip(a,b,strict=True))>scale:

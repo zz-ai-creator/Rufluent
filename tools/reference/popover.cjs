@@ -6,7 +6,7 @@ const version=require('./node_modules/@fluentui/react-components/package.json').
 assert.equal(version,'9.75.0')
 const code=require('esbuild').buildSync({entryPoints:['popover.jsx'],bundle:true,write:false,minify:true}).outputFiles[0].text
 async function run(){
-  const root='../../.local/m10/popover'
+  const root='../../target/popover'
   fs.mkdirSync(root,{recursive:true})
   const browser=await chromium.launch({channel:'chrome',headless:true})
   const report={version,browser:browser.version(),cases:{}}
@@ -42,7 +42,7 @@ async function run(){
       console.log(key,trace.map(s=>s.focus).join('/'))
       await page.close()
     }
-    fs.writeFileSync('../../catalog/popover-react.json',JSON.stringify(report,null,2)+'\n')
+    fs.writeFileSync(root+'/react.json',JSON.stringify(report,null,2)+'\n')
   }finally{await browser.close()}
 }
 run().catch(error=>{console.error(error);process.exitCode=1})

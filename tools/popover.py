@@ -9,8 +9,8 @@ import preview
 
 cli, renderer, engine = sys.argv[1:]
 entry = Path("examples/popover/App.ruvue")
-root = Path(".local/m10/popover")
-ref = Path("catalog/popover-react.json")
+root = Path("target/popover")
+ref = root/"react.json"
 web = json.loads(ref.read_text())
 assert web["version"]=="9.75.0" and set(web["cases"])=={"light-1","light-2","dark-1","dark-2"}
 files = [ref, *sorted(entry.parent.glob("*.ruvue")), Path("tools/popover.py"), Path("tools/preview.py"),
@@ -88,6 +88,14 @@ for key, trace in web["cases"].items():
             row["native"]=digest(dst)
             diff=ImageChops.difference(*images)
             row["changedPixels"]=sum(n for n,c in diff.getcolors(640*480*scale*scale) if c!=(0,0,0))
+            surface = refrow["boxes"]["surface"]
+            x, y, w, h = (surface[k] for k in ("x","y","width","height"))
+            rect = tuple(round(v * scale) for v in (x,y,x+w,y+h))
+            inside = diff.crop(rect)
+            row["surfacePixels"] = sum(n for n,c in inside.getcolors(inside.width*inside.height) if c!=(0,0,0))
+            row["outsidePixels"] = row["changedPixels"] - row["surfacePixels"]
+            if row["changedPixels"]:
+                report["issues"].append([key,i,"pixels",row["changedPixels"]])
             def ink(image,box):
                 x,y,w,h=[round(box[k]*scale) for k in ("x","y","width","height")]
                 pad=5*scale
@@ -97,12 +105,12 @@ for key, trace in web["cases"].items():
             a=ink(images[0],refrow["boxes"]["Review"])
             b=ink(images[1],row["buttons"]["Review"]["bounds"])
             row["labelInk"]=[a,b]
-            if not a or not b or max(abs(x-y) for x,y in zip(a,b))>scale:
+            if not a or not b or max(abs(x-y) for x,y in zip(a,b,strict=True))>scale:
                 report["issues"].append([key,i,"labelInk",a,b])
             b=refrow["boxes"]["surface"]
             pair=row["fill"]=[im.getpixel((round((b["x"]+6)*scale),round((b["y"]+10)*scale))) for im in images]
             if pair[0]!=pair[1]:
                 report["issues"].append([key,i,"surface",pair])
-Path(f"catalog/popover-{engine}.json").write_text(json.dumps(report,indent=2)+"\n",newline="\n")
+(root/f"{engine}.json").write_text(json.dumps(report,indent=2)+"\n",newline="\n")
 print(len(report["issues"]),report["issues"][:5])
 sys.exit(int(bool(report["issues"])))

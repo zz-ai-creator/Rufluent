@@ -1,5 +1,5 @@
 <script setup lang="ts">
-const props = withDefaults(defineProps<{ size?: string; appearance?: string }>(), { size: "medium", appearance: "neutral" })
+const props = withDefaults(defineProps<{ size?: string; appearance?: string; positioning?: string }>(), { size: "medium", appearance: "neutral", positioning: "above-center" })
 const opened = defineModel<boolean>({ default: false })
 const emit = defineEmits<{ openChange: [open: boolean] }>()
 function toggle() {
@@ -7,11 +7,19 @@ function toggle() {
   opened.value = next
   emit('openChange', next)
 }
+function dismissed() { emit('openChange', false) }
 provide('rufluent.Popover', { props, opened, toggle })
 </script>
 <template>
-  <div class="anchor"><slot/></div>
+  <div class="anchor">
+    <slot name="trigger"/>
+    <dialog class="host" popover="auto" autofocus :placement="positioning" width="auto" height="auto" gap="0px"
+      v-model="opened" @close="dismissed">
+      <slot/>
+    </dialog>
+  </div>
 </template>
 <style scoped>
-.anchor { flex-direction: column; align-items: flex-start; }
+.host { overflow: visible; }
+.anchor { display: flex; flex-direction: column; align-items: flex-start; }
 </style>

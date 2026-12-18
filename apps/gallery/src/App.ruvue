@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { RBreadcrumb, RBreadcrumbItem, RBreadcrumbDivider, RBreadcrumbButton, RAccordion, RAccordionItem, RAccordionHeader, RAccordionPanel, RTheme, RDivider, RBadge, RCounterBadge, RAvatar, RImage, RIcon, RText, RLabel, RMenu, RMenuButton, RSplitButton, RMenuPopover, RMenuList, RMenuItem, RCard, RCardHeader, RCardFooter, RCardPreview, RButton, RCompoundButton, RToggleButton, RField, RInput, RTextarea, RSpinButton, RSelect, RSwitch, RCheckbox, RRadioGroup, RRadio, RTabList, RTab, RPresenceBadge, RProgressBar, RTitle2, RSubtitle1, RCaption1, RBody1, RBody1Strong, RBody1Stronger, RBody2, RCaption1Strong, RCaption1Stronger, RCaption2, RCaption2Strong, RDisplay, RLargeTitle, RSubtitle2, RSubtitle2Stronger, RTitle1, RTitle3 } from "rufluent"
+import { RPopover, RPopoverTrigger, RPopoverSurface, RBreadcrumb, RBreadcrumbItem, RBreadcrumbDivider, RBreadcrumbButton, RAccordion, RAccordionItem, RAccordionHeader, RAccordionPanel, RTheme, RDivider, RBadge, RCounterBadge, RAvatar, RImage, RIcon, RText, RLabel, RMenu, RMenuButton, RSplitButton, RMenuPopover, RMenuList, RMenuItem, RCard, RCardHeader, RCardFooter, RCardPreview, RButton, RCompoundButton, RToggleButton, RField, RInput, RTextarea, RSpinButton, RSelect, RSwitch, RCheckbox, RRadioGroup, RRadio, RTabList, RTab, RPresenceBadge, RProgressBar, RTitle2, RSubtitle1, RCaption1, RBody1, RBody1Strong, RBody1Stronger, RBody2, RCaption1Strong, RCaption1Stronger, RCaption2, RCaption2Strong, RDisplay, RLargeTitle, RSubtitle2, RSubtitle2Stronger, RTitle1, RTitle3 } from "rufluent"
 
 const splitOpen = ref(false)
 const actionsOpen = ref(false)
@@ -40,6 +40,7 @@ const showAccordion = computed<boolean>(() => "accordion disclosure panels".incl
 const defaults = ref<string[]>(["profile", "security"])
 const fixed = ref<string[]>([])
 function rejectPanel(values: string[]) {}
+const showPopover = computed<boolean>(() => "popover overlay".includes(search.value))
 const showCards = computed<boolean>(() => "cards cardheader cardfooter cardpreview".includes(search.value))
 const showText = computed<boolean>(() => "typography text language rtl".includes(search.value))
 const selected = computed<string>(() => {
@@ -52,6 +53,7 @@ const selected = computed<string>(() => {
   if (showCards.value) return "Cards"
   if (showAccordion.value) return "Accordion"
   if (showBreadcrumb.value) return "Breadcrumb"
+  if (showPopover.value) return "Popover"
   return "No results"
 })
 const message = computed<string>(() => "Actions invoked: " + count.value)
@@ -90,6 +92,7 @@ const modeOptions = ref([
             <RButton v-show="showCards" label="Cards" appearance="subtle" @pressed="navigate"/>
             <RButton v-show="showAccordion" label="Accordion" appearance="subtle" @pressed="navigate"/>
             <RButton v-show="showBreadcrumb" label="Breadcrumb" appearance="subtle" @pressed="navigate"/>
+            <RButton v-show="showPopover" label="Popover" appearance="subtle" @pressed="navigate"/>
           </div>
           <RButton label="Clear search" appearance="outline" @pressed="clear"/>
         </div>
@@ -275,6 +278,18 @@ const modeOptions = ref([
               </RBreadcrumb>
               <RBody1>{{ destination }}</RBody1>
             </div>
+            <div v-show="selected === 'Popover'" class="popoverExamples">
+              <RPopover positioning="below-start">
+                <template #trigger><RPopoverTrigger label="Show details" :disabled="disabled"/></template>
+                <RPopoverSurface>
+                  <div class="popoverDetails">
+                    <text>Review the report</text>
+                    <RButton label="Review now" @pressed="activate"/>
+                  </div>
+                </RPopoverSurface>
+              </RPopover>
+              <RButton label="Next report" @pressed="activate" :disabled="disabled"/>
+            </div>
             <div v-show="selected === 'Cards'" class="cards">
               <RCard>
                 <RCardHeader>
@@ -324,6 +339,8 @@ const modeOptions = ref([
 .scaleColumn { display: flex; flex-direction: column; flex: 1 1 0px; gap: 4px; align-items: flex-start; }
 .sample { width: 100%; }
 .rtl { display: flex; direction: rtl; justify-content: flex-end; }
+.popoverExamples { display: flex; gap: 16px; align-items: flex-start; }
+.popoverDetails { display: flex; flex-direction: column; align-items: flex-start; gap: 8px; }
 .cards { display: flex; width: 400px; flex-direction: column; gap: 16px; }
 .cover { width: 100%; height: 84px; background: var(--brand); }
 .mark { display: flex; width: 32px; height: 32px; align-items: center; justify-content: center; background: var(--surface); color: var(--ink); border-radius: 4px; }

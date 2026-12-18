@@ -1,17 +1,19 @@
 # RPopover
 
-[简体中文](popover.zh-CN.md) · [Example](../examples/popover/App.ruvue) · [Gallery](../apps/fixtures/popover/App.ruvue) · [React](../catalog/popover-react.json) · [QuickJS](../catalog/popover-quickjs.json)
+[简体中文](popover.zh-CN.md) · [Example](../examples/popover/App.ruvue) · [Gallery](../apps/gallery/src/App.ruvue)
 
-RPopover owns a boolean model. RPopoverTrigger accepts label and disabled and exposes the expanded state through RButton. RPopoverSurface receives size and appearance from the nearest RPopover. Small, medium and large apply 12, 16 and 20 px of padding. The default surface uses neutral colors. Brand and inverted surfaces use contrasting text. A secondary RButton resolves its own neutral foreground even inside those surfaces.
+Use `#trigger` for an RPopoverTrigger and the default slot for RPopoverSurface. RPopover owns the anchored dialog and measures its contents. Bind `v-model` to track visibility and listen to `openChange` for open and dismissal requests. The trigger accepts `label` and `disabled`. The surface inherits `size` (small, medium or large) and `appearance` (neutral, inverted or brand). Padding is 12, 16 or 20 px respectively by size.
 
-The example supplies an anchored dialog after the trigger and forwards dismissal through changed. The host dimensions are calculated from the action width, two content rows, gap, padding and border. The three explicit below-start examples exercise actions, Escape and pointer dismissal. The fourth leaves React positioning at its default above-center placement. The native host currently uses vertical flipping with start alignment. The default example therefore differs in both axes. All four examples still need automatic focus on the first interactive descendant. Arrow placement, focus trapping, hover activation and intrinsic sizing remain open.
+The default placement is `above-center`. Use `positioning="below-start"` to align with the leading edge below the trigger. Opening focuses the first available action. Escape and a press on blank space restore trigger focus. A click on another button moves focus to that button.
 
-## Comparison
+## Verification
 
-Use the locked dependencies in tools/reference and Chrome. Each theme and scale runs one continuous ten-action sequence. Open and close events, expanded states, focus, button rectangles, surface samples and the Review glyph bounds are checked. The screenshots compare at 1× and 2× in light and dark. A matching color at the expected location cannot prove correct placement when the background has the same color. Keep the separate geometry check.
+The example covers four surfaces and ten actions per theme and scale. The comparison records five consecutive browser frames per capture, focus, expanded state, events, button bounds, text bounds and surface color. Reports in `target/popover` separate RGB differences inside and outside the surface. Both count towards the exact comparison. The current box shadow differs from the sequential drop shadows in React. Arrow placement, hover activation, focus trapping and screen reader output remain unverified.
 
 ```sh
 (cd tools/reference && node popover.cjs)
-python tools/popover.py "$RUVUE" "$RUVIS" quickjs
-python tools/audit.py --require-parity
+for engine in quickjs v8; do
+  python tools/popover.py "$RUVUE" "$RUVIS" "$engine"
+  python tools/preset_gallery.py "$RUVUE" --ruvis-path "$RUVIS" --engine "$engine" --popover
+done
 ```
