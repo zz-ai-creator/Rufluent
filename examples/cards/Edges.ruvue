@@ -1,0 +1,60 @@
+<script setup lang="ts">
+import { RTheme, RCard, RCardHeader, RCardPreview } from "rufluent"
+</script>
+<template>
+  <window width="320px" height="840px">
+    <RTheme>
+      <div class="stack">
+        <RCard id="vertical-small" size="small" orientation="vertical">
+          <RCardPreview id="vertical-small-preview"><div class="stackedMedia"/></RCardPreview>
+          <div class="spacer"/>
+        </RCard>
+        <RCard id="vertical-medium" size="medium" orientation="vertical">
+          <div class="spacer"/>
+          <RCardPreview id="vertical-medium-preview"><div class="stackedMedia"/></RCardPreview>
+          <div class="spacer"/>
+        </RCard>
+        <RCard id="vertical-large" size="large" orientation="vertical">
+          <div class="spacer"/>
+          <RCardPreview id="vertical-large-preview"><div class="stackedMedia"/></RCardPreview>
+        </RCard>
+        <RCard id="horizontal-small" size="small" orientation="horizontal">
+          <RCardPreview id="horizontal-small-preview"><div class="sideMedia"/></RCardPreview>
+          <div class="spacer"/>
+        </RCard>
+        <RCard id="horizontal-medium" size="medium" orientation="horizontal">
+          <div class="spacer"/>
+          <RCardPreview id="horizontal-medium-preview"><div class="sideMedia"/></RCardPreview>
+          <div class="spacer"/>
+        </RCard>
+        <RCard id="horizontal-large" size="large" orientation="horizontal">
+          <div class="spacer"/>
+          <RCardPreview id="horizontal-large-preview"><div class="sideMedia"/></RCardPreview>
+        </RCard>
+        <RCard id="floating">
+          <template #floatingAction><text>Pin</text></template>
+          <RCardPreview id="floating-preview"><div class="banner"/></RCardPreview>
+        </RCard>
+        <RCard id="wrap">
+          <RCardHeader id="wrap-header">
+            <template #header><text>A longer report title that wraps onto more than one line</text></template>
+            <template #description><text>Notes</text></template>
+          </RCardHeader>
+        </RCard>
+        <RCard id="nested-card">
+          <div class="wrapper" id="nested-wrapper">
+            <RCardPreview id="nested-preview"><div class="stackedMedia"/></RCardPreview>
+          </div>
+        </RCard>
+      </div>
+    </RTheme>
+  </window>
+</template>
+<style scoped>
+.stack { display: flex; flex-direction: column; padding: 16px; gap: 12px; }
+.wrapper { display: flex; flex-direction: column; }
+.spacer { height: 20px; width: 32px; }
+.stackedMedia { height: 36px; background: #0f548c; }
+.sideMedia { height: 64px; width: 64px; background: #0f548c; }
+.banner { height: 48px; background: #0f548c; }
+</style>

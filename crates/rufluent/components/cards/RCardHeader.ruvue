@@ -2,8 +2,8 @@
   <div class="header">
     <div v-if="!!$slots.image" class="image"><slot name="image"/></div>
     <div class="body">
-      <div><slot name="header"/></div>
-      <div v-if="!!$slots.description"><slot name="description"/></div>
+      <div class="line"><slot name="header"/></div>
+      <div class="line" v-if="!!$slots.description"><slot name="description"/></div>
     </div>
     <div v-if="!!$slots.action" class="action"><slot name="action"/></div>
   </div>
@@ -11,6 +11,7 @@
 <style scoped>
 .header { display: flex; flex-direction: row; align-items: center; flex-shrink: 0; gap: 12px; }
 .body { display: flex; flex: 1 1 auto; flex-direction: column; min-width: 0px; }
+.line { white-space: normal; display: flex; flex-direction: row; min-width: 0px; }
 .image { flex-shrink: 0; }
 .action { flex-shrink: 0; }
 </style>

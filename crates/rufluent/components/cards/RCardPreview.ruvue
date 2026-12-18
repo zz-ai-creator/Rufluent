@@ -1,10 +1,12 @@
 <template>
-  <div class="preview">
+  <div class="cardPreview">
     <slot/>
     <div v-if="!!$slots.logo" class="logo"><slot name="logo"/></div>
   </div>
 </template>
 <style scoped>
-.preview { display: flex; position: relative; flex-direction: column; }
+.cardPreview {
+  display: flex; position: relative; flex-direction: column; flex-shrink: 0;
+}
 .logo { position: absolute; width: 32px; height: 32px; left: 12px; bottom: 12px; }
 </style>

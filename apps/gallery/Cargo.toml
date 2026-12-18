@@ -11,10 +11,10 @@ publish.workspace = true
 workspace = true
 
 [build-dependencies]
-ruvue-build = { git = "https://github.com/zz-ai-creator/Ruvue.git", rev = "358a64e855ff33013e0b5781fc6fa791b64cb0a3" }
+ruvue-build = { git = "https://github.com/zz-ai-creator/Ruvue.git", rev = "ce612e5b71d100f0bdf1db1a729db48a2da40fab" }
 
 [dependencies]
-ruvue = { git = "https://github.com/zz-ai-creator/Ruvue.git", rev = "358a64e855ff33013e0b5781fc6fa791b64cb0a3" }
+ruvue = { git = "https://github.com/zz-ai-creator/Ruvue.git", rev = "ce612e5b71d100f0bdf1db1a729db48a2da40fab" }
 rufluent = { path = "../../crates/rufluent" }
 
 [package.metadata.ruvue]

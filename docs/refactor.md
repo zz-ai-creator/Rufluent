@@ -6,7 +6,7 @@ Use [Fluent UI React 9.75.0](../catalog/react-v9.json) for behavior and appearan
 
 ## R1 · Workspace and theme
 
-Use Ruvue 358a64e855ff33013e0b5781fc6fa791b64cb0a3. This includes stylesheet reuse from e39c543, ancestor selector pruning from 38f6329 and support for logical text alignment and visible glyph overflow. Check the workspace, isolated package imports and asset ownership. Validate 459 tokens per theme and 17 typography presets. Extract shared CSS and rerun behavior, visual and performance baselines.
+Use Ruvue ce612e5b71d100f0bdf1db1a729db48a2da40fab. This includes stylesheet reuse from e39c543, ancestor selector pruning from 38f6329 and support for logical text alignment and visible glyph overflow. Check the workspace, isolated package imports and asset ownership. Validate 459 tokens per theme and 17 typography presets. Extract shared CSS and rerun behavior, visual and performance baselines.
 
 `RHighContrast`, `RTheme`
 
@@ -277,3 +277,7 @@ In `tools/reference` run `node accordion.cjs`, `node accordion.cjs multiple` and
 Import `RBreadcrumb`, `RBreadcrumbItem`, `RBreadcrumbDivider` and `RBreadcrumbButton` from `rufluent`. Set `size` (small, medium or large), `rtl` and the navigation name `ariaLabel` on the root. Each item contains a button. Insert a divider between items to mark a visual boundary without adding a spoken list entry. A button with `current` identifies the current page. It can receive focus but does not emit `pressed`. Use `disabled` for items that should be skipped during Tab navigation.
 
 Run `node breadcrumb.cjs` in `tools/reference`, then `python tools/breadcrumb.py CLI RUVIS ENGINE` at the repository root. The public consumer in `examples/breadcrumb` covers all three sizes and an RTL trail. The Gallery scenario `--breadcrumb` checks navigation, current-page activation and state retention.
+
+## Cards
+
+[Cards](cards.md)

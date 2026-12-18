@@ -8,7 +8,7 @@ const outline = computed<boolean>(() => props.appearance === "outline")
 const subtle = computed<boolean>(() => props.appearance === "subtle")
 </script>
 <template>
-  <div class="card" :class="{ small, large, horizontal, alternative, outline, subtle }">
+  <div class="card" :class="{ small, large, horizontal, alternative, outline, subtle, hasFloating: !!$slots.floatingAction }">
     <div v-if="!!$slots.floatingAction" class="floating"><slot name="floatingAction"/></div>
     <slot/>
   </div>
@@ -18,15 +18,40 @@ const subtle = computed<boolean>(() => props.appearance === "subtle")
 .card {
   display: flex;
   position: relative; flex-direction: column; overflow: hidden;
+  --cardBleed: -12px;
+  --cardBleedX: var(--cardBleed);
+  --cardBleedY: 0px;
+  --cardAfterAction: 0px;
   padding: 12px; gap: 12px; border-radius: 4px;
   color: var(--ink, light-dark(#242424, #ffffff));
   background: var(--surface, light-dark(#ffffff, #292929));
   box-shadow: 0 0 2px light-dark(#0000001f,#0000003d), 0 2px 4px light-dark(#00000024,#00000047);
 }
-.horizontal { display: flex; flex-direction: row; align-items: center; }
-.small { padding: 8px; gap: 8px; border-radius: 2px; }
-.large { padding: 16px; gap: 16px; border-radius: 6px; }
+.hasFloating { --cardAfterAction: var(--cardBleed); }
+.horizontal {
+  --cardBleedX: 0px;
+  --cardBleedY: var(--cardBleed);
+  --cardAfterAction: var(--cardBleed);
+  display: flex; flex-direction: row; align-items: center;
+}
+.small { --cardBleed: -8px; padding: 8px; gap: 8px; border-radius: 2px; }
+.large { --cardBleed: -16px; padding: 16px; gap: 16px; border-radius: 6px; }
 .alternative { background: var(--cardAlternative, light-dark(#fafafa, #1f1f1f)); }
 .outline { background: transparent; box-shadow: none; outline: 1px solid var(--stroke, light-dark(#d1d1d1, #666666)); outline-offset: -1px; }
 .subtle { background: transparent; box-shadow: none; }
+.card > :deep(.cardPreview) {
+  margin-left: var(--cardBleedX, 0px);
+  margin-right: var(--cardBleedX, 0px);
+  margin-top: var(--cardBleedY, 0px);
+  margin-bottom: var(--cardBleedY, 0px);
+}
+.card > :deep(.cardPreview:first-of-type) {
+  margin-left: var(--cardBleed, 0px);
+  margin-top: var(--cardBleed, 0px);
+}
+.card > :deep(.cardPreview:nth-child(2)) { margin-top: var(--cardAfterAction, 0px); }
+.card > :deep(.cardPreview:last-of-type) {
+  margin-right: var(--cardBleed, 0px);
+  margin-bottom: var(--cardBleed, 0px);
+}
 </style>

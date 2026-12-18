@@ -6,7 +6,7 @@
 
 ## R1 · 工程与主题
 
-锁定 Ruvue 远程依赖 358a64e855ff33013e0b5781fc6fa791b64cb0a3，包含 e39c543 的样式复用、38f6329 的不可达祖先选择器过滤、逻辑文本对齐和字形溢出显示。验证工作区、独立包导入和资源归属。对照 459 个主题令牌和 17 个排版预设，提取公共 CSS，复测行为、视觉和性能。
+锁定 Ruvue 远程依赖 ce612e5b71d100f0bdf1db1a729db48a2da40fab，包含 e39c543 的样式复用、38f6329 的不可达祖先选择器过滤、逻辑文本对齐和字形溢出显示。验证工作区、独立包导入和资源归属。对照 459 个主题令牌和 17 个排版预设，提取公共 CSS，复测行为、视觉和性能。
 
 `RHighContrast`, `RTheme`
 
@@ -277,3 +277,7 @@ python tools/preset_gallery.py <cli> --ruvis-path <renderer> --engine <engine> -
 从 `rufluent` 导入 `RBreadcrumb`、`RBreadcrumbItem`、`RBreadcrumbDivider` 和 `RBreadcrumbButton`。在根组件统一设置 `size`（small、medium 或 large）、`rtl` 和导航名称 `ariaLabel`。每项包含一个按钮，在相邻项之间放置分隔符。分隔符只作视觉提示，不计入无障碍列表项。设置 `current` 的按钮代表当前页，可以获得焦点，但不触发 `pressed`。需要在 Tab 导航时跳过的项使用 `disabled`。
 
 在 `tools/reference` 运行 `node breadcrumb.cjs`，再在仓库根目录运行 `python tools/breadcrumb.py CLI RUVIS ENGINE`。`examples/breadcrumb` 的公开导入示例覆盖三种尺寸和从右向左排列。Gallery 的 `--breadcrumb` 场景检查导航、当前页激活和状态保留。
+
+## 卡片
+
+[卡片](cards.zh-CN.md)
