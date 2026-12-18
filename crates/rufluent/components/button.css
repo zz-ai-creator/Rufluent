@@ -32,12 +32,18 @@
 .outline:disabled { background: #00000000; }
 .subtle:disabled { background: #00000000; border-color: #00000000; }
 .transparent:disabled { background: #00000000; border-color: #00000000; }
-.action:focus-visible {
-  border-color: var(--focusStroke, light-dark(#000000, #ffffff));
+.action:focus-visible { outline: none; }
+.action:focus:input-modality(keyboard) {
+  border-color: var(--keyboardBorder, var(--focusStroke, light-dark(#000000, #ffffff)));
   outline: none;
   box-shadow: 0 0 0 1px var(--focusStroke, light-dark(#000000, #ffffff)) inset;
 }
-.action:active { border-color: var(--pressedStroke, #b3b3b3); }
-.primary:active { border-color: var(--brandPressed, #0c3b5e); }
-.subtle:active { border-color: transparent; }
-.transparent:active { border-color: transparent; }
+.primary {
+  --buttonShadow: var(--shadow2, 0 0 2px light-dark(#0000001f, #0000003d), 0 1px 2px light-dark(#00000024, #00000047));
+  --primaryFocusShadow: var(--buttonShadow), 0 0 0 1px var(--focusStroke, light-dark(#000000, #ffffff)) inset, 0 0 0 2px var(--onBrand, #ffffff) inset; }
+.primary:hover { --primaryFocusShadow: var(--buttonShadow), 0 0 0 1px var(--focusStroke, light-dark(#000000, #ffffff)) inset; }
+.primary:focus:input-modality(keyboard) { box-shadow: var(--primaryFocusShadow); }
+.action:active { --keyboardBorder: var(--pressedStroke, #b3b3b3); border-color: var(--pressedStroke, #b3b3b3); }
+.primary:active { --keyboardBorder: var(--brandPressed, #0c3b5e); border-color: var(--brandPressed, #0c3b5e); }
+.subtle:active { --keyboardBorder: transparent; border-color: transparent; }
+.transparent:active { --keyboardBorder: transparent; border-color: transparent; }

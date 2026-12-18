@@ -1,7 +1,8 @@
 <script setup lang="ts">
 // Fluent UI React MenuButton. See licenses/react-button.txt and icons/LICENSE.txt.
 const menu = inject('rufluent.Menu', null)
-const props = withDefaults(defineProps<{ label: string; expanded?: boolean; ariaLabel?: string; disabled?: boolean; size?: string; appearance?: string; shape?: string; iconPosition?: string }>(), { expanded: false, ariaLabel: "", disabled: false, size: "medium", appearance: "secondary", shape: "rounded", iconPosition: "before" })
+const props = withDefaults(defineProps<{ label?: string; expanded?: boolean; ariaLabel?: string; disabledFocusable?: boolean; disabled?: boolean; size?: string; appearance?: string; shape?: string; iconPosition?: string }>(), { expanded: false, ariaLabel: "", label: "", disabledFocusable: false, disabled: false, size: "medium", appearance: "secondary", shape: "rounded", iconPosition: "before" })
+const locked = computed<boolean>(() => props.disabled && !props.disabledFocusable)
 const name = computed<string>(() => props.ariaLabel || props.label)
 const small = computed<boolean>(() => props.size === "small")
 const large = computed<boolean>(() => props.size === "large")
@@ -13,36 +14,34 @@ const square = computed<boolean>(() => props.shape === "square")
 const circular = computed<boolean>(() => props.shape === "circular")
 const after = computed<boolean>(() => props.iconPosition === "after")
 const open = computed<boolean>(() => menu ? menu.opened.value : props.expanded)
-const iconOnly = computed<boolean>(() => !props.label)
-const minimum = computed<string>(() => iconOnly.value ? (small.value ? "24px" : large.value ? "40px" : "32px") : small.value ? "64px" : "96px")
 const emit = defineEmits<{ pressed: [label: string] }>()
 function activate() {
-  if (props.disabled) return
+  if (props.disabled || props.disabledFocusable) return
   if (menu) menu.toggle()
   emit('pressed', props.label)
 }
 </script>
 <template>
   <div class="host" :class="{ expanded: open }">
-    <div class="action" :style="{ minWidth: minimum }" role="button" aria-haspopup="menu" :aria-expanded="open"
+    <button class="action" aria-haspopup="menu" :aria-expanded="open"
          :class="{ primary, outline, subtle, transparent, square, circular }"
-         :aria-label="name" :disabled="disabled" @click="activate">
-      <div class="content" :class="{ small, large, iconOnly, largeIcon: large && iconOnly, smallIcon: small && iconOnly }">
+         :aria-label="name" :disabled="locked" :aria-disabled="disabledFocusable" @click="activate">
+      <div class="menuContent" :class="{ compactSize: small, bigSize: large, noLabel: !label, noContent: !$slots.default }">
         <div class="body" :class="{ after, compact: small }">
-          <slot name="icon"/>
-          <div v-if="!iconOnly" class="caption"><slot><text class="label">{{ label }}</text></slot></div>
+          <div v-if="!!$slots.icon" aria-hidden="true" class="icon" :class="{ largeIcon: large }"><slot name="icon"/></div>
+          <div v-if="!!label || !!$slots.default" class="caption"><slot><text class="label">{{ label }}</text></slot></div>
         </div>
-        <div v-if="!iconOnly" class="arrow" :class="{ bigger: large, spaced: !iconOnly }">
+        <div v-if="!!label || !!$slots.default || !$slots.icon" aria-hidden="true" class="arrow" :class="{ bigger: large, spaced: !!label || !!$slots.default }">
           <slot name="menuIcon"><svg class="glyph" viewBox="0 0 20 20"><path fill="currentColor" d="M15.85 7.65c.2.2.2.5 0 .7l-5.46 5.49a.55.55 0 0 1-.78 0L4.15 8.35a.5.5 0 1 1 .7-.7L10 12.8l5.15-5.16c.2-.2.5-.2.7 0"/></svg></slot>
         </div>
       </div>
-    </div>
+    </button>
   </div>
 </template>
 <style scoped>
-.host { align-self: flex-start; }
-.action { display: flex; max-width: 100%; color: var(--ink, #242424); background: var(--surface, light-dark(#ffffff, #292929)); border: 1px solid #d1d1d1; border-color: var(--stroke, light-dark(#d1d1d1, #666666)); border-radius: 4px; align-items: center; justify-content: center; }
-.content { display: flex; align-items: center; max-width: 100%; flex-direction: row; font-size: 14px; line-height: 20px; min-height: 30px; justify-content: center; padding: 5px 12px; font-weight: 600; }
+@import "../button.css";
+.host { display: flex; align-self: flex-start; }
+.menuContent { min-width: calc(96px - 2 * 1px); display: flex; align-items: center; max-width: 100%; flex-direction: row; font-size: 14px; line-height: 20px; min-height: 30px; justify-content: center; padding: 5px 12px; font-weight: 600; }
 .caption { min-width: 0px; flex-shrink: 1; }
 .body { display: flex; flex-direction: row; align-items: center; gap: 6px; }
 .compact { gap: 4px; }
@@ -50,38 +49,16 @@ function activate() {
 .spaced { margin-left: 4px; }
 .bigger { width: 16px; height: 16px; }
 .glyph { width: 100%; height: 100%; }
-.after { display: flex; flex-direction: row-reverse; }
-.label { min-width: 0px; max-width: 100%; flex-shrink: 1; white-space: normal; text-align: center; }
-.small { min-height: 22px; padding: 1px 8px; font-size: 12px; line-height: 16px; font-weight: 400; }
-.large { min-height: 38px; padding: 7px 16px; font-size: 16px; line-height: 22px; }
-.action:hover { background: var(--hover, light-dark(#f5f5f5, #3d3d3d)); border-color: var(--hoverStroke, #c7c7c7); }
-.action:active { background: var(--pressed, light-dark(#e0e0e0, #1f1f1f)); border-color: var(--pressedStroke, #b3b3b3); }
-.square { border-radius: 0px; }
-.circular { border-radius: 10000px; }
-.primary { background: var(--brand, #0f6cbd); border-color: var(--brand, #0f6cbd); color: var(--onBrand, #ffffff); }
-.primary:hover { background: var(--brandHover, #115ea3); border-color: var(--brandHover, #115ea3); }
-.primary:active { background: var(--brandPressed, #0c3b5e); border-color: var(--brandPressed, #0c3b5e); }
-.outline { background: #00000000; }
-.outline:hover { background: #00000000; }
-.outline:active { background: #00000000; }
-.subtle { background: #00000000; border-color: #00000000; color: var(--mutedInk, #424242); }
-.subtle:hover { background: var(--subtleHover, #f5f5f5); border-color: #00000000; color: var(--mutedHover, #242424); }
-.subtle:active { background: var(--subtlePressed, #e0e0e0); border-color: #00000000; color: var(--mutedPressed, #242424); }
-.transparent { background: #00000000; border-color: #00000000; color: var(--mutedInk, #424242); }
-.transparent:hover { background: #00000000; border-color: #00000000; color: var(--linkHover, #0f6cbd); }
-.transparent:active { background: #00000000; border-color: #00000000; color: var(--linkPressed, #115ea3); }
-.iconOnly { padding: 5px; }
-.smallIcon { padding: 3px; }
-.largeIcon { padding: 7px; }
+.compactSize { min-width: calc(64px - 2 * 1px); min-height: 22px; padding: 1px 8px; font-size: 12px; line-height: 16px; font-weight: 400; }
+.bigSize { min-height: 38px; padding: 7px 16px; font-size: 16px; line-height: 22px; }
+.menuContent.noLabel.noContent { min-width: 30px; min-height: 22px; padding: 5px; }
+.compactSize.noLabel.noContent { min-width: 22px; padding: 3px; }
+.bigSize.noLabel.noContent { min-width: 38px; padding: 7px; }
 .expanded .action { background: light-dark(#ebebeb,#383838); border-color: light-dark(#bdbdbd,#707070); color: var(--ink, #242424); }
 .expanded .primary { background: #0f548c; border-color: transparent; color: var(--onBrand, #ffffff); }
+.expanded .outline .menuContent { min-width: calc(96px - 2 * 3px); }
+.expanded .outline .compactSize { min-width: calc(64px - 2 * 3px); }
 .expanded .outline { background: transparent; border: 3px solid #bdbdbd; border-color: light-dark(#bdbdbd,#707070); }
 .expanded .subtle { background: light-dark(#ebebeb,#333333); border-color: transparent; }
 .expanded .transparent { background: transparent; border-color: transparent; color: light-dark(#0f6cbd,#479ef5); }
-.action:focus-visible { outline: 2px solid var(--focusStroke, light-dark(#000000, #ffffff)); outline-offset: -2px; }
-.action:disabled { background: var(--disabledSurface, #f0f0f0); border-color: var(--disabledStroke, #e0e0e0); color: var(--disabledInk, #bdbdbd); }
-.primary:disabled { border-color: var(--disabledSurface, #f0f0f0); }
-.outline:disabled { background: #00000000; }
-.subtle:disabled { background: #00000000; border-color: #00000000; }
-.transparent:disabled { background: #00000000; border-color: #00000000; }
 </style>

@@ -1,0 +1,12 @@
+[workspace]
+[package]
+name = "fixture-presence-badge"
+version = "0.1.0"
+edition = "2024"
+publish = false
+[lib]
+path = "lib.rs"
+[dependencies]
+rufluent = { path = "../../../crates/rufluent" }
+[package.metadata.ruvue]
+entry = "App.ruvue"

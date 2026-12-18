@@ -6,7 +6,7 @@
 
 ## R1 · 工程与主题
 
-锁定 Ruvue 远程依赖 80f5dc921ca7c733f5b10aefef3647ad0dad947c，包含 e39c543 的样式复用、38f6329 的不可达祖先选择器过滤、逻辑文本对齐和字形溢出显示。验证工作区、独立包导入和资源归属。对照 459 个主题令牌和 17 个排版预设，提取公共 CSS，复测行为、视觉和性能。
+锁定 Ruvue 远程依赖 08fc0dd6d6d97b2a8443135f338ec14f85cfd9b4，包含 e39c543 的样式复用、38f6329 的不可达祖先选择器过滤、逻辑文本对齐和字形溢出显示。验证工作区、独立包导入和资源归属。对照 459 个主题令牌和 17 个排版预设，提取公共 CSS，复测行为、视觉和性能。
 
 `RTheme`
 
@@ -153,4 +153,41 @@ python tools/performance_visual.py <cli> <renderer> quickjs
 python tools/performance_report.py quickjs
 python tools/performance_candidate.py <cli> <renderer> quickjs
 python tools/performance_replay.py <cli> --ruvis-path <renderer> --engine quickjs
+```
+
+历史工作负载与当前 React 参考分别验收。完成双引擎采集后，在 `tools/reference` 执行 `node performance-focus.cjs`，再回到根目录执行 `python tools/performance_focus.py`。浏览器在每次激活后移开指针。对比范围包含聚焦行的全部像素和圆角。两类检查遇到像素差异均返回非零退出码。
+
+## 复合按钮与拆分按钮
+
+`RCompoundButton` 通过 `secondaryContent` 属性或同名插槽显示可选的副标题。使用自定义内容时，请通过 `ariaLabel` 提供完整的无障碍名称。按钮触发 `pressed` 时传入主标题。`disabledFocusable` 允许键盘聚焦并禁止执行操作。
+
+`RSplitButton` 包含两个独立按钮。主操作触发 `pressed`，菜单触发器触发 `menuPressed`。使用 `menuLabel` 区分两者。省略时，菜单触发器使用主操作的名称。`menu` 插槽容纳与外层 `RMenu` 关联的弹层。选择和关闭示例见 `examples/split-button/Buttons.ruvue`。
+
+在 `tools/reference` 中执行 `node compound.cjs` 与 `node split-button.cjs`，再在仓库根目录用两种引擎分别执行以下命令。
+
+```sh
+python tools/compound.py <cli> <renderer> <engine>
+python tools/split_button.py <cli> <renderer> <engine>
+python tools/preset_gallery.py <cli> --ruvis-path <renderer> --engine <engine> --buttons
+```
+
+复合按钮场景分别记录指针按键状态、CSS 焦点可见性和 Fluent 键盘焦点标记。在每个缩放档位检查顶边三行逻辑像素，并比较整帧。拆分按钮场景检查两个焦点目标、菜单展开状态、命令顺序和分隔线颜色。几何通过后仍保留像素差异。
+
+## 菜单按钮
+
+在 `RMenu` 中使用 `RMenuButton` 切换弹层，也可通过 `expanded` 设置独立触发器的展开状态。标题来自 `label` 或默认插槽。未指定 `ariaLabel` 时，按钮使用可见文字作为无障碍名称。纯图标按钮应显式提供名称。没有标题时，`icon` 插槽替代箭头。`menuIcon` 插槽用于自定义箭头。
+
+示例见 `examples/menu-button/Slots.ruvue`。在 `tools/reference` 中运行 `node menu-button.cjs`，再在根目录执行 `python tools/menu_button.py <cli> <renderer> <engine>`。图库与拆分按钮共用 `--buttons` 场景。
+
+## 在线状态徽标
+
+`RPresenceBadge` 提供带状态名称的图像语义，默认状态为 `available`，尺寸为中等。可通过 `ariaLabel` 指定本地化名称或补充上下文。离开办公室时，默认名称追加“out of office”，已有该名称时不重复。`icon` 插槽中的图形属于装饰。徽标没有键盘动作。
+
+`examples/presence-badge` 通过公开接口覆盖八种状态、六种尺寸和两种 `outOfOffice` 取值。在 `tools/reference` 中运行 `node presence-badge.cjs` 和 `node presence-slot.cjs` 生成参考图。回到根目录，为 QuickJS 和 V8 分别逐条运行以下命令。首项比较即使在像素或纯色检查失败时也会写入报告，动态更新重放需要该报告。
+
+```sh
+python tools/presence_badge.py <cli> <renderer> <engine>
+python tools/presence_slot.py <cli> <renderer> <engine>
+python tools/presence_updates.py <cli> <renderer> <engine>
+python tools/preset_gallery.py <cli> --ruvis-path <renderer> --engine <engine> --presence
 ```

@@ -1,6 +1,5 @@
 <script setup lang="ts">
-import RTheme from '../../crates/rufluent/components/RTheme.ruvue'
-import RPresenceBadge from '../../crates/rufluent/components/feedback/RPresenceBadge.ruvue'
+import { RTheme, RPresenceBadge } from "rufluent"
 const rows = ref([
   { id: "3", status: "available", size: "medium", outOfOffice: false },
   { id: "9", status: "away", size: "medium", outOfOffice: false },
@@ -35,6 +34,6 @@ const rows = ref([
 </template>
 <style scoped>
 .square { width: 16px; height: 16px; }
-.grid { background: light-dark(#e0e0e0,#424242); width: 384px; flex-wrap: wrap; }
-.cell { width: 48px; height: 48px; align-items: center; justify-content: center; }
+.grid { display: flex; flex-direction: row; background: light-dark(#e0e0e0,#424242); width: 384px; flex-wrap: wrap; }
+.cell { display: flex; width: 48px; height: 48px; align-items: center; justify-content: center; }
 </style>

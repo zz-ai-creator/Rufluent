@@ -1,7 +1,8 @@
 <script setup lang="ts">
 // Based on Fluent UI React CompoundButton. See licenses/react-button.txt.
-const props = withDefaults(defineProps<{ label: string; secondaryContent?: string; ariaLabel?: string; disabled?: boolean; size?: string; appearance?: string; shape?: string; iconPosition?: string }>(), { secondaryContent: "", ariaLabel: "", disabled: false, size: "medium", appearance: "secondary", shape: "rounded", iconPosition: "before" })
+const props = withDefaults(defineProps<{ label: string; secondaryContent?: string; ariaLabel?: string; disabledFocusable?: boolean; disabled?: boolean; size?: string; appearance?: string; shape?: string; iconPosition?: string }>(), { secondaryContent: "", ariaLabel: "", disabledFocusable: false, disabled: false, size: "medium", appearance: "secondary", shape: "rounded", iconPosition: "before" })
 const name = computed<string>(() => props.ariaLabel || [props.label, props.secondaryContent].filter(Boolean).join(" "))
+const locked = computed<boolean>(() => props.disabled && !props.disabledFocusable)
 const small = computed<boolean>(() => props.size === "small")
 const large = computed<boolean>(() => props.size === "large")
 const primary = computed<boolean>(() => props.appearance === "primary")
@@ -12,12 +13,12 @@ const square = computed<boolean>(() => props.shape === "square")
 const circular = computed<boolean>(() => props.shape === "circular")
 const after = computed<boolean>(() => props.iconPosition === "after")
 const emit = defineEmits<{ pressed: [label: string] }>()
-function activate() { emit('pressed', props.label) }
+function activate() { if (!props.disabled && !props.disabledFocusable) emit('pressed', props.label) }
 </script>
 <template>
-  <div class="action" :class="{ primary: primary, outline: outline, subtle: subtle, transparent: transparent, square: square, circular: circular }" :accessible-label="name" :disabled="disabled" @click="activate">
+  <button class="action" :class="{ primary: primary, outline: outline, subtle: subtle, transparent: transparent, square: square, circular: circular }" :aria-label="name" :disabled="locked" :aria-disabled="disabledFocusable" @click="activate">
     <div class="content" :class="{ small: small, large: large, after: after }">
-      <div v-if="!!$slots.icon" class="glyph"><slot name="icon"/></div>
+      <div v-if="!!$slots.icon" class="glyph" aria-hidden="true"><slot name="icon"/></div>
       <div class="stack">
         <slot><text class="label">{{ label }}</text></slot>
         <div class="detail" :class="{ big: large }">
@@ -25,17 +26,17 @@ function activate() { emit('pressed', props.label) }
         </div>
       </div>
     </div>
-  </div>
+  </button>
 </template>
 <style scoped>
-.action { display: flex; max-width: 100%; color: var(--ink, #242424); background: var(--surface, light-dark(#ffffff, #292929)); border: 1px solid #d1d1d1; border-color: var(--stroke, light-dark(#d1d1d1, #666666)); border-radius: 4px; align-items: center; justify-content: center; }
+@import "./button.css";
 .content { display: flex; flex-direction: row; align-items: center; justify-content: center; max-width: 100%; min-width: 94px; padding: 14px 12px 16px 12px; gap: 12px; font-size: 14px; line-height: 20px; font-weight: 600; }
-.small { min-width: 62px; padding: 8px 8px 10px 8px; font-weight: 400; }
+.small { font-size: 14px; line-height: 20px; gap: 12px; min-width: 62px; padding: 8px 8px 10px 8px; font-weight: 400; }
 .large { padding: 18px 16px 20px 16px; font-size: 16px; line-height: 22px; }
 .after { display: flex; flex-direction: row-reverse; }
 .glyph { display: flex; width: 40px; height: 40px; flex: none; align-items: center; justify-content: center; }
 .stack { display: flex; flex-direction: column; align-items: stretch; min-width: 0px; flex-shrink: 1; }
-.label { white-space: normal; text-align: left; }
+.label { white-space: normal; text-align: start; }
 .detail { color: var(--mutedInk, #424242); font-size: 12px; line-height: 12px; font-weight: 400; }
 .big { font-size: 14px; line-height: 14px; }
 .action:hover .detail { color: var(--mutedHover, #242424); }
@@ -44,26 +45,4 @@ function activate() { emit('pressed', props.label) }
 .transparent:active .detail { color: var(--linkPressed, #115ea3); }
 .primary .detail { color: var(--onBrand, #ffffff); }
 .action:disabled .detail { color: var(--disabledInk, #bdbdbd); }
-.action:hover { background: var(--hover, light-dark(#f5f5f5, #3d3d3d)); border-color: var(--hoverStroke, #c7c7c7); }
-.action:active { background: var(--pressed, light-dark(#e0e0e0, #1f1f1f)); border-color: var(--pressedStroke, #b3b3b3); }
-.square { border-radius: 0px; }
-.circular { border-radius: 10000px; }
-.primary { background: var(--brand, #0f6cbd); border-color: var(--brand, #0f6cbd); color: var(--onBrand, #ffffff); }
-.primary:hover { background: var(--brandHover, #115ea3); border-color: var(--brandHover, #115ea3); }
-.primary:active { background: var(--brandPressed, #0c3b5e); border-color: var(--brandPressed, #0c3b5e); }
-.outline { background: #00000000; }
-.outline:hover { background: #00000000; }
-.outline:active { background: #00000000; }
-.subtle { background: #00000000; border-color: #00000000; color: var(--mutedInk, #424242); }
-.subtle:hover { background: var(--subtleHover, #f5f5f5); border-color: #00000000; color: var(--mutedHover, #242424); }
-.subtle:active { background: var(--subtlePressed, #e0e0e0); border-color: #00000000; color: var(--mutedPressed, #242424); }
-.transparent { background: #00000000; border-color: #00000000; color: var(--mutedInk, #424242); }
-.transparent:hover { background: #00000000; border-color: #00000000; color: var(--linkHover, #0f6cbd); }
-.transparent:active { background: #00000000; border-color: #00000000; color: var(--linkPressed, #115ea3); }
-.action:focus-visible { outline: 2px solid var(--focusStroke, light-dark(#000000, #ffffff)); outline-offset: -2px; }
-.action:disabled { background: var(--disabledSurface, #f0f0f0); border-color: var(--disabledStroke, #e0e0e0); color: var(--disabledInk, #bdbdbd); }
-.primary:disabled { border-color: var(--disabledSurface, #f0f0f0); }
-.outline:disabled { background: #00000000; }
-.subtle:disabled { background: #00000000; border-color: #00000000; }
-.transparent:disabled { background: #00000000; border-color: #00000000; }
 </style>

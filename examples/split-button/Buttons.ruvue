@@ -1,0 +1,38 @@
+<script setup lang="ts">
+import { RMenu, RSplitButton, RMenuPopover, RMenuList, RMenuItem } from "rufluent"
+const opened = ref(false)
+const emit = defineEmits<{ command: [label: string] }>()
+function execute(label: string) { emit('command', label) }
+</script>
+<template>
+  <div class="stack">
+    <RMenu v-model="opened">
+      <RSplitButton label="Run" menuLabel="More" @pressed="execute">
+      <template #menu>
+      <dialog class="host" popover="auto" v-model="opened" width="138px" height="76px" gap="0px">
+        <RMenuPopover>
+          <RMenuList>
+            <RMenuItem label="Copy" @activate="execute"/>
+            <RMenuItem label="Save" @activate="execute"/>
+          </RMenuList>
+        </RMenuPopover>
+      </dialog>
+      </template>
+      </RSplitButton>
+    </RMenu>
+    <RSplitButton size="small" label="Small" menuLabel="Small options"/>
+    <RSplitButton size="large" label="Large" menuLabel="Large options"/>
+    <RSplitButton label="secondary" menuLabel="secondary options"/>
+    <RSplitButton label="primary" appearance="primary" menuLabel="primary options"/>
+    <RSplitButton label="outline" appearance="outline" menuLabel="outline options"/>
+    <RSplitButton label="subtle" appearance="subtle" menuLabel="subtle options"/>
+    <RSplitButton label="transparent" appearance="transparent" menuLabel="transparent options"/>
+    <RSplitButton label="Disabled" disabled menuLabel="Disabled options"/>
+    <RSplitButton shape="circular" label="Round" menuLabel="Round options"/>
+  </div>
+</template>
+<style scoped>
+.stack { display: flex; flex-direction: column; align-items: flex-start; gap: 8px; padding: 16px; }
+.host { overflow: visible; }
+.mark { width: 12px; height: 12px; background: var(--ink, #242424); }
+</style>

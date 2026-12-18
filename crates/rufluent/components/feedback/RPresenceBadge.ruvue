@@ -1,6 +1,12 @@
 <script setup lang="ts">
 // Size-specific Fluent UI System Icons. See ../../icons/LICENSE.txt.
-const props = withDefaults(defineProps<{ status?: string; size?: string; outOfOffice?: boolean }>(), { status: "available", size: "medium", outOfOffice: false })
+const props = withDefaults(defineProps<{ status?: string; size?: string; outOfOffice?: boolean; ariaLabel?: string }>(), { status: "available", size: "medium", outOfOffice: false, ariaLabel: "" })
+const accessibleName = computed<string>(() => {
+  if (props.ariaLabel) return props.ariaLabel
+  const status = props.status === "do-not-disturb" ? "do not disturb"
+    : props.status === "out-of-office" ? "out of office" : props.status
+  return props.outOfOffice && props.status !== "out-of-office" ? status + " out of office" : status
+})
 const diameter = computed<number>(() => {
   switch (props.size) {
     case "tiny": return 6
@@ -37,10 +43,10 @@ const use20 = computed<boolean>(() => diameter.value >= 20)
 const urgent = computed<boolean>(() => ["busy","blocked","do-not-disturb"].includes(props.status))
 </script>
 <template>
-  <div class="badge" :style="{ width: side, height: side }"
+  <div class="badge" role="img" :aria-label="accessibleName" :style="{ width: side, height: side }"
        :class="{ available, away, absent, urgent }">
     <div class="backing" :style="{ width: backingSide, height: backingSide }" :class="{ full: size === 'tiny' }"/>
-    <div class="icon" :style="{ width: side, height: side }">
+    <div class="icon" aria-hidden="true" :style="{ width: side, height: side }">
       <slot name="icon">
         <div class="mark" v-if="availableFilled">
           <svg v-if="use10" class="mark" viewBox="0 0 10 10"><path fill="currentColor" d="M5 10A5 5 0 1 0 5 0a5 5 0 0 0 0 10m2.1-5.9L4.85 6.35a.5.5 0 0 1-.7 0l-1-1a.5.5 0 0 1 .7-.7l.65.64 1.9-1.9a.5.5 0 0 1 .7.71"/></svg>
@@ -107,10 +113,10 @@ const urgent = computed<boolean>(() => ["busy","blocked","do-not-disturb"].inclu
   </div>
 </template>
 <style scoped>
-.badge { align-items: center; justify-content: center; color: light-dark(#616161,#adadad); }
+.badge { position: relative; display: flex; align-items: center; justify-content: center; color: light-dark(#616161,#adadad); }
 .backing { position: absolute; left: 1px; top: 1px; border-radius: 10000px; background: var(--surface, light-dark(#ffffff, #292929)); }
 .full { left: 0px; top: 0px; }
-.icon { align-items: center; justify-content: center; }
+.icon { display: flex; align-items: center; justify-content: center; }
 .mark { width: 100%; height: 100%; }
 .available { color: light-dark(#13a10e,#3db838); }
 .away { color: #eaa300; }

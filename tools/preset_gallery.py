@@ -18,12 +18,13 @@ mode = parser.add_mutually_exclusive_group()
 mode.add_argument("--labels", action="store_true")
 mode.add_argument("--icons", action="store_true")
 mode.add_argument("--buttons", action="store_true")
+mode.add_argument("--presence", action="store_true")
 mode.add_argument("--badges", action="store_true")
 mode.add_argument("--dividers", action="store_true")
 mode.add_argument("--progress", action="store_true")
 mode.add_argument("--toggles", action="store_true")
 args = parser.parse_args()
-out = Path("target/toggle-gallery" if args.toggles else "target/progress-gallery" if args.progress else "target/divider-gallery" if args.dividers else "target/badge-gallery" if args.badges else "target/button-gallery" if args.buttons else "target/icon-gallery" if args.icons else "target/label-gallery" if args.labels else "target/preset-gallery").resolve()
+out = Path("target/presence-gallery" if args.presence else "target/toggle-gallery" if args.toggles else "target/progress-gallery" if args.progress else "target/divider-gallery" if args.dividers else "target/badge-gallery" if args.badges else "target/button-gallery" if args.buttons else "target/icon-gallery" if args.icons else "target/label-gallery" if args.labels else "target/preset-gallery").resolve()
 out.mkdir(parents=True, exist_ok=True)
 if bool(args.theme) != bool(args.scale):
     parser.error("Specify both theme and scale or omit both to run the full matrix")
@@ -77,7 +78,37 @@ for theme, scale in cases:
                  {"key":"Tab"}, {"assertFocused":"Expand options"}, {"inspect":"Expand options"},
                  {"screenshot":png.as_posix()}, {"key":"Space"}, {"assertVisible":"Actions invoked: 2"},
                  {"click":"Disable examples"}, {"assertDisabled":"Expand options"},
-                 {"click":"Disable examples"}, {"click":"Expand options"}, {"assertVisible":"Actions invoked: 3"}]
+                 {"click":"Disable examples"}, {"click":"Expand options"}, {"assertVisible":"Actions invoked: 3"},
+                 {"click":"Create Blank document"}, {"assertVisible":"Actions invoked: 4"},
+                 {"key":"Tab"}, {"assertFocused":"Import From disk"}, {"key":"Space"},
+                 {"assertVisible":"Actions invoked: 5"}, {"click":"Disable examples"},
+                 {"assertDisabled":"Create Blank document"}, {"assertDisabled":"Import From disk"},
+                 {"assertDisabled":"Run"}, {"assertDisabled":"Run options"}, {"click":"Disable examples"},
+                 {"click":"Run"}, {"assertVisible":"Actions invoked: 6"}, {"key":"Tab"},
+                 {"assertFocused":"Run options"}, {"key":"Enter"}, {"assertFocused":"Run once"},
+                 {"assertSemantics":{"label":"Run options","role":"Button","expanded":True,"hasPopup":True}},
+                 {"key":"ArrowDown"}, {"assertFocused":"Repeat"}, {"key":"Enter"},
+                 {"assertVisible":"Actions invoked: 7"}, {"assertFocused":"Run options"},
+                 {"key":"Space"}, {"assertFocused":"Run once"}, {"key":"Escape"},
+                 {"assertFocused":"Run options"},
+                 {"assertSemantics":{"label":"Run options","role":"Button","expanded":False,"hasPopup":True}},
+                 {"assertVisible":"Actions invoked: 7"},
+                 {"click":"More actions"}, {"assertFocused":"Copy"},
+                 {"assertSemantics":{"label":"More actions","role":"Button","expanded":True,"hasPopup":True}},
+                 {"key":"ArrowDown"}, {"assertFocused":"Save"}, {"key":"Enter"},
+                 {"assertVisible":"Actions invoked: 8"}, {"assertFocused":"More actions"},
+                 {"key":"Space"}, {"assertFocused":"Copy"}, {"key":"Escape"},
+                 {"assertFocused":"More actions"},
+                 {"assertSemantics":{"label":"More actions","role":"Button","expanded":False,"hasPopup":True}},
+                 {"click":"Disable examples"}, {"assertDisabled":"More actions"},
+                 {"assertVisible":"Actions invoked: 8"}]
+    if args.presence:
+        names = ("available","away","busy")
+        steps = [{"click":"Status"}, *({"inspect":name} for name in names),
+                 {"screenshot":png.as_posix()}, {"click":"Change image"}, {"key":"Tab"},
+                 {"assertFocused":"Advance"}, {"key":"Shift+Tab"}, {"assertFocused":"Change image"},
+                 {"click":"Buttons"}, {"click":"Status"},
+                 *({"assertSemantics":{"label":name,"role":"Image"}} for name in names)]
     if args.badges:
         steps = [{"click":"Status"}, *({"inspect":s} for s in ("New","Ready","Failed","Attention")),
                  {"screenshot":png.as_posix()}, {"click":"Change image"}, {"key":"Tab"},
@@ -171,6 +202,13 @@ for theme, scale in cases:
             item = data["steps"][index]
             if (item["semantics"]["role"] != "Image" or item["semantics"]["accessibilityHidden"]
                     or item["bounds"]["width"] != 20 or item["bounds"]["height"] != 20):
+                raise ValueError(item)
+    if args.presence:
+        for index,name in enumerate(names,1):
+            item = data["steps"][index]
+            sem = item["semantics"]
+            if (sem["role"] != "Image" or sem["name"] != name or sem["accessibilityHidden"]
+                    or sem["focused"] or any(item["bounds"][k]!=16 for k in ("width","height"))):
                 raise ValueError(item)
     if args.badges:
         overflow = data["steps"][-2]

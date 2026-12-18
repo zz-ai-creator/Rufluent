@@ -1,7 +1,5 @@
 <script setup lang="ts">
-import RButton from '../../../crates/rufluent/components/RButton.ruvue'
-import RTheme from '../../../crates/rufluent/components/RTheme.ruvue'
-import RPresenceBadge from '../../../crates/rufluent/components/feedback/RPresenceBadge.ruvue'
+import { RButton, RTheme, RPresenceBadge } from "rufluent"
 const rows = ref([
   { id: "0", status: "available", size: "tiny", outOfOffice: false },
   { id: "1", status: "available", size: "extra-small", outOfOffice: false },
@@ -122,6 +120,6 @@ function rotate() {
   </RTheme></window>
 </template>
 <style scoped>
-.grid { height: 768px; background: light-dark(#e0e0e0,#424242); width: 288px; flex-wrap: wrap; }
-.cell { width: 48px; height: 48px; align-items: center; justify-content: center; }
+.grid { display: flex; flex-direction: row; height: 768px; background: light-dark(#e0e0e0,#424242); width: 288px; flex-wrap: wrap; }
+.cell { display: flex; width: 48px; height: 48px; align-items: center; justify-content: center; }
 </style>

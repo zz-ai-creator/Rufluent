@@ -1,0 +1,28 @@
+<script setup lang="ts">
+import { RTheme, RMenuButton } from "rufluent"
+</script>
+<template>
+  <window width="280px" height="280px">
+    <RTheme>
+      <div class="list">
+        <RMenuButton><text>Inferred</text></RMenuButton>
+        <RMenuButton ariaLabel="Actions"><text>SlotCaption</text></RMenuButton>
+        <RMenuButton ariaLabel="With icon">
+          <template #icon><div class="symbol"/></template>
+          <text>With icon</text>
+        </RMenuButton>
+        <RMenuButton ariaLabel="Only icon"><template #icon><div class="symbol"/></template></RMenuButton>
+        <RMenuButton ariaLabel="Custom arrow">
+          <template #menuIcon><div class="mark"/></template>
+          <text>Custom arrow</text>
+        </RMenuButton>
+        <RMenuButton ariaLabel="Only arrow"><template #menuIcon><div class="mark"/></template></RMenuButton>
+      </div>
+    </RTheme>
+  </window>
+</template>
+<style scoped>
+.list { display: flex; flex-direction: column; align-items: flex-start; gap: 8px; padding: 16px; }
+.symbol { width: 20px; height: 20px; background: var(--ink, #242424); }
+.mark { width: 12px; height: 12px; background: var(--ink, #242424); }
+</style>

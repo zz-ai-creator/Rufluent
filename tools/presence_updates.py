@@ -19,9 +19,9 @@ def rotate(original, scale):
 
 
 def main(cli,renderer,engine):
-    root = Path(".local/m10/presence-badge")
+    root = Path("target/presence-badge")
     entry = Path("examples/presence-badge/Updates.ruvue")
-    baseline = Path(f"catalog/presence-badge-{engine}.json")
+    baseline = Path(f"target/presence-badge/presence-badge-{engine}.json")
     reference = json.loads(baseline.read_bytes())
     files = [baseline,entry,Path("apps/fixtures/presence-badge/Updates.ruvue"),
              Path("crates/rufluent/components/RButton.ruvue"),Path("tools/presence_updates.py")]
@@ -62,7 +62,7 @@ def main(cli,renderer,engine):
                 report["issues"].append([key,i,changed])
             captures.append(dict(image=digest(output),changedPixels=changed))
         report["cases"][key]=dict(activations=activations,captures=captures)
-    Path(f"catalog/presence-updates-{engine}.json").write_bytes((json.dumps(report,indent=2)+"\n").encode())
+    Path(f"target/presence-badge/presence-updates-{engine}.json").write_bytes((json.dumps(report,indent=2)+"\n").encode())
     print(engine,report["issues"])
     return int(bool(report["issues"]))
 

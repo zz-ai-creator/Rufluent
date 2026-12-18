@@ -9,9 +9,9 @@ from evidence import digest
 import preview
 
 cli, renderer, engine = sys.argv[1:]
-root = Path(".local/m10/presence-badge")
+root = Path("target/presence-badge")
 entry = Path("examples/presence-badge/App.ruvue")
-reference = Path("catalog/presence-badge-react.json")
+reference = Path("target/presence-badge/presence-badge-react.json")
 ref = json.loads(reference.read_bytes())
 assert ref["version"] == "9.75.0" and set(ref["cases"]) == {"light-1","light-2","dark-1","dark-2"}
 pages=("App","More","OutOfOffice","OutOfOfficeMore")
@@ -70,6 +70,8 @@ for key,case in ref["cases"].items():
             j=part*24+i
             row=case["rows"][j]
             badge,back,icon,group,svg=nodes[start+1:start+6]
+            assert not badge["accessibilityHidden"] and icon["accessibilityHidden"] and svg["accessibilityHidden"]
+            assert not badge["focused"]
             branch,variant=divmod(svg["template"]-icon["template"]-2,5)
             assert variant<4 and group["template"]==icon["template"]+1+5*branch
             index=4*branch+variant
@@ -109,6 +111,9 @@ for key,case in ref["cases"].items():
             cell,badge,back,icon,group,svg=nodes[start:start+6]
             assert badge["layoutBounds"]==row["box"] and svg["layoutBounds"]==row["icon"]
             assert back["layoutBounds"]==row["backing"]
+            assert badge["role"]==row["role"] and badge["label"]==row["label"]
+            assert not badge["accessibilityHidden"] and icon["accessibilityHidden"] and svg["accessibilityHidden"]
+            assert not badge["focused"]
             branch,variant=divmod(svg["template"]-icon["template"]-2,5)
             assert variant<4 and branch*4+variant==row["asset"]
         path=root/f"{key}-{engine}-all-{attempt}.png"
@@ -117,8 +122,9 @@ for key,case in ref["cases"].items():
         assert image.size==combined.size and ImageChops.difference(image,combined).getbbox() is None
         captures.append(digest(path))
     report["cases"][key]=dict(rows=rows,images=hashes,fullCaptures=captures)
+report["differentPixels"]={key:sum(row["changedPixels"] for row in case["rows"]) for key,case in report["cases"].items()}
 report["semanticsMissing"]=sum(n["role"]!="Image" or n["label"]!=w["label"] for k,c in report["cases"].items()
                               for n,w in zip(c["rows"],ref["cases"][k]["rows"],strict=True))
-Path(f"catalog/presence-badge-{engine}.json").write_bytes((json.dumps(report,indent=2)+"\n").encode())
+Path(f"target/presence-badge/presence-badge-{engine}.json").write_bytes((json.dumps(report,indent=2)+"\n").encode())
 print(engine,len(report["issues"]),report["issues"][:4],report["semanticsMissing"])
-sys.exit(int(bool(report["issues"] or report["semanticsMissing"])))
+sys.exit(int(bool(report["issues"] or report["semanticsMissing"] or any(report["differentPixels"].values()))))

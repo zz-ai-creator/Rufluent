@@ -18,7 +18,7 @@
       "changed": 0
     },
     "batch": {
-      "rgb": "b2804ef59a9d8b41448b4b2d5148ac52246b5065319e3785708d9c0a574493f0",
+      "rgb": "3b647a5f81ed00ab1af1bf50ca83cc77d6f6794ef7c0184b7ce8b290bd5406c0",
       "changed": 0
     },
     "scroll-544": {
@@ -42,7 +42,7 @@
       "changed": 0
     },
     "recovery": {
-      "rgb": "e73b9bdf87128fba60037fee2da029a8978ac213a76b4e9c67e13636150bd7fd",
+      "rgb": "ac55a88e00e97daa59d0e9a9f6c53fee89161b9879243d83802528389af414a6",
       "changed": 0
     },
     "return": {
@@ -53,13 +53,13 @@
   "engine": "v8",
   "sources": {
     "examples/performance/App.ruvue": "6f2ba0982ec861dfb0817f5ad51d924bbb0bae824ef415d5dc3dd0b66a7dc9bb",
-    "crates/rufluent/components/button.css": "b2d81605c78420ede2b4bc0cbf3502294a74037cadd58a79f364048d8da00935",
-    "crates/rufluent/components/RTheme.ruvue": "df51247e959caa66a563f454583bdbbe1d90443c4d4fa57d470daa3dc647f18e",
+    "crates/rufluent/components/button.css": "13e15fbcc6163a28e027d9dcdfca40bdd5dd95d451e9766c4b5d5a811051eec0",
+    "crates/rufluent/components/RTheme.ruvue": "1810010631408f1477ff28affa62ef9938e3c420b1049faea977d640775c68bf",
     "crates/rufluent/components/RInput.ruvue": "160b457228274de3d65f862dba63227c58d41fb508e99257fe2223ad9de5cc5c",
     "crates/rufluent/components/RFieldSurface.ruvue": "dfff3767ced3c7982a2a6a4fd29c1faf197c61ad1617672f1ca988e1b2268191",
     "crates/rufluent/components/RButton.ruvue": "ee1201057a88c2eee49f525683c38299f4e5f6ca4d2f428e39b6e538bb2ca265"
   },
-  "cli": "f0b663f45646155e7eae076dbf6478428f09eeff15306c5d1c3e9a633b471e91",
-  "baselineCli": "f0b663f45646155e7eae076dbf6478428f09eeff15306c5d1c3e9a633b471e91",
-  "renderer": "7fab371e569343c3dada0205565153235931cab9a3150927b310e237b6a14e85"
+  "cli": "dcb5ac88c3bc26bcfb367fd2dd5f3bd5a2f355796ffd0f1ee413f1781cad892e",
+  "baselineCli": "dcb5ac88c3bc26bcfb367fd2dd5f3bd5a2f355796ffd0f1ee413f1781cad892e",
+  "renderer": "c2d63db9374149de09204c80e1aa610509e609d111f872441c701fee295b56b5"
 }

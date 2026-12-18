@@ -6,7 +6,7 @@ Use [Fluent UI React 9.75.0](../catalog/react-v9.json) for behavior and appearan
 
 ## R1 · Workspace and theme
 
-Use Ruvue 80f5dc921ca7c733f5b10aefef3647ad0dad947c. This includes stylesheet reuse from e39c543, ancestor selector pruning from 38f6329 and support for logical text alignment and visible glyph overflow. Check the workspace, isolated package imports and asset ownership. Validate 459 tokens per theme and 17 typography presets. Extract shared CSS and rerun behavior, visual and performance baselines.
+Use Ruvue 08fc0dd6d6d97b2a8443135f338ec14f85cfd9b4. This includes stylesheet reuse from e39c543, ancestor selector pruning from 38f6329 and support for logical text alignment and visible glyph overflow. Check the workspace, isolated package imports and asset ownership. Validate 459 tokens per theme and 17 typography presets. Extract shared CSS and rerun behavior, visual and performance baselines.
 
 `RTheme`
 
@@ -153,4 +153,41 @@ python tools/performance_visual.py <cli> <renderer> quickjs
 python tools/performance_report.py quickjs
 python tools/performance_candidate.py <cli> <renderer> quickjs
 python tools/performance_replay.py <cli> --ruvis-path <renderer> --engine quickjs
+```
+
+The historical workload and the current React reference are checked independently. After capturing both engines, run `node performance-focus.cjs` in `tools/reference`, then `python tools/performance_focus.py` from the root. The browser moves the pointer away after each activation. The comparison covers the entire focused row, including its corners. Both comparisons retain nonzero exit codes on pixel differences.
+
+## Compound and split buttons
+
+`RCompoundButton` combines a label with optional `secondaryContent`. Supply the secondary text as a property or a named slot. When using custom content, provide `ariaLabel` for the full accessible name. The button emits `pressed` with the primary label. `disabledFocusable` retains keyboard focus without invoking the action.
+
+`RSplitButton` exposes two independent buttons. The main action emits `pressed`, and the menu trigger emits `menuPressed`. Use `menuLabel` to distinguish the trigger from the main action. Without it, the main action supplies the name. The `menu` slot hosts a popup linked to the surrounding `RMenu`. See `examples/split-button/Buttons.ruvue` for selection and dismissal.
+
+From `tools/reference`, run `node compound.cjs` and `node split-button.cjs`. From the repository root, run these commands for both engines.
+
+```sh
+python tools/compound.py <cli> <renderer> <engine>
+python tools/split_button.py <cli> <renderer> <engine>
+python tools/preset_gallery.py <cli> --ruvis-path <renderer> --engine <engine> --buttons
+```
+
+The compound button trace records pointer button state, CSS focus visibility, and Fluent keyboard focus separately. It checks three rows of the top edge at each scale and compares the entire frame. The split button trace checks the two focus targets, menu expansion, command order, and separator color. A passing geometry check does not clear a pixel mismatch.
+
+## Menu button
+
+Use `RMenuButton` in `RMenu` to toggle a popup, or set `expanded` explicitly for an independent trigger. Supply the caption with `label` or the default slot. A text caption supplies the accessible name unless `ariaLabel` overrides it. Supply an explicit name for icon-only actions. The `icon` slot replaces the arrow when the button has no caption. The `menuIcon` slot customizes the arrow.
+
+See `examples/menu-button/Slots.ruvue`. Run `node menu-button.cjs` from `tools/reference`, then `python tools/menu_button.py <cli> <renderer> <engine>` from the root. The Gallery uses the same `--buttons` scenario as the split button.
+
+## Presence badge
+
+`RPresenceBadge` exposes an image with a status name. The default is `available` at medium size. Set `ariaLabel` for a localized or contextual name. An out-of-office flag appends “out of office” unless the status already carries that name. The graphic in the `icon` slot is decorative. The badge has no keyboard action.
+
+The public consumer in `examples/presence-badge` exercises eight statuses, six sizes and both values of `outOfOffice`. Generate references with `node presence-badge.cjs` and `node presence-slot.cjs` in `tools/reference`. Run each command separately for QuickJS and V8 from the root. The first comparison writes its report even when pixel or solid-color checks fail. The update replay requires that report.
+
+```sh
+python tools/presence_badge.py <cli> <renderer> <engine>
+python tools/presence_slot.py <cli> <renderer> <engine>
+python tools/presence_updates.py <cli> <renderer> <engine>
+python tools/preset_gallery.py <cli> --ruvis-path <renderer> --engine <engine> --presence
 ```

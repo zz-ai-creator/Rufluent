@@ -11,10 +11,11 @@ const selected = computed<boolean>(() => checked.value ?? initial)
 const active = computed<boolean>(() => selected.value && !props.disabled && !props.disabledFocusable)
 const contrast = computed<boolean>(() => active.value && props.isAccessible)
 const innerStroke = computed<boolean>(() => contrast.value && props.appearance === "primary")
-const primary = computed<boolean>(() => contrast.value || props.appearance === "primary")
+const primary = computed<boolean>(() => props.appearance === "primary")
 const outline = computed<boolean>(() => !contrast.value && props.appearance === "outline")
 const subtle = computed<boolean>(() => !contrast.value && props.appearance === "subtle")
 const transparent = computed<boolean>(() => !contrast.value && props.appearance === "transparent")
+const radius = computed<string>(() => props.shape === "square" ? "0px" : props.shape === "circular" ? "10000px" : "")
 const square = computed<boolean>(() => props.shape === "square")
 const circular = computed<boolean>(() => props.shape === "circular")
 const after = computed<boolean>(() => props.iconPosition === "after")
@@ -27,8 +28,8 @@ function activate() {
 }
 </script>
 <template>
-  <div class="host" :class="{ checked: active && !contrast }">
-    <button :aria-pressed="selected" class="action" :class="{ primary: primary, outline: outline, subtle: subtle, transparent: transparent, square: square, circular: circular }" :aria-label="name" :disabled="locked" :aria-disabled="disabledFocusable" @click="activate">
+  <div class="host" :class="{ checked: active && !contrast, contrast }">
+    <button :aria-pressed="selected" class="action" :class="{ primary: primary, outline: outline, subtle: subtle, transparent: transparent }" :style="{ borderRadius: radius }" :aria-label="name" :disabled="locked" :aria-disabled="disabledFocusable" @click="activate">
       <div class="content" :class="{ small, large, after, withIcon: !!$slots.icon, noLabel: !label, noContent: !$slots.default }">
         <div v-if="!!$slots.icon" class="icon" :class="{ largeIcon: large }" aria-hidden="true"><slot name="icon"/></div>
         <slot><text v-if="!!label" class="label">{{ label }}</text></slot>
@@ -49,6 +50,9 @@ function activate() {
 .checked .action { background: var(--colorNeutralBackground1Selected, light-dark(#ebebeb,#383838)); }
 .checked .action:hover { background: var(--hover, #f5f5f5); }
 .checked .action:active { background: var(--pressed, #e0e0e0); }
+.contrast .action { background: var(--brand, #0f6cbd); border-color: transparent; color: var(--onBrand, #ffffff); }
+.contrast .action:hover { background: var(--brandHover, #115ea3); border-color: transparent; }
+.contrast .action:active { background: var(--brandPressed, #0c3b5e); border-color: transparent; }
 .checked .primary { background: var(--colorBrandBackgroundSelected, #0f548c); border-color: transparent; }
 .checked .primary:hover { background: var(--brandHover, #115ea3); border-color: transparent; }
 .checked .primary:active { background: var(--brandPressed, #0c3b5e); border-color: transparent; }
