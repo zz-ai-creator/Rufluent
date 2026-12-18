@@ -6,7 +6,7 @@ Use [Fluent UI React 9.75.0](../catalog/react-v9.json) for behavior and appearan
 
 ## R1 · Workspace and theme
 
-Use Ruvue afbc3ce8d4f5532720217c2f7586f4f02a3922d4. This includes stylesheet reuse from e39c543, ancestor selector pruning from 38f6329 and support for logical text alignment and visible glyph overflow. Check the workspace, isolated package imports and asset ownership. Validate 459 tokens per theme and 17 typography presets. Extract shared CSS and rerun behavior, visual and performance baselines.
+Use Ruvue 0039d6cdbdbd7f010626e3f1c8dad527d6c185d6. This includes stylesheet reuse from e39c543, ancestor selector pruning from 38f6329 and support for logical text alignment and visible glyph overflow. Check the workspace, isolated package imports and asset ownership. Validate 459 tokens per theme and 17 typography presets. Extract shared CSS and rerun behavior, visual and performance baselines.
 
 `RTheme`
 
@@ -201,3 +201,11 @@ Set `ariaLabel` or supply a label through `RField`. The editor inherits field si
 Run `node textarea.cjs` from `tools/reference` and `python tools/textarea.py <cli> <renderer> <engine>` from the repository root. Compare all five states with stable Chrome frames. The Gallery scenario uses `tools/preset_gallery.py --textarea`. Editing and pixel comparisons have separate results. IME composition, screen reader output and resize dragging require separate verification.
 
 Run `node textarea.cjs --layers` to capture browser compositing reasons and delayed samples in a separate directory without replacing the reference.
+
+## Single-line input
+
+The [input example](../examples/input/Fields.ruvue) uses `RInput` with `v-model`, an initial `modelValue` or a parent-controlled `:modelValue` and `@update:modelValue`. Continuous typing forms one undo step. Enter keeps the value on a single line. Use `readOnly` to allow focus and selection without edits or `disabled` to skip the editor in keyboard navigation.
+
+Supply an accessible name with `ariaLabel` or an enclosing [RField](../examples/input/Association.ruvue). The field passes size, validation state, required state and descriptions to the editor. Set `ariaDescribedBy` for additional description IDs. Use the `contentBefore` and `contentAfter` slots for units, currency and other context. The default size is `medium` and the default appearance is `outline`.
+
+From `tools/reference`, run `node input.cjs` and `node fields.cjs`. From the root, run `python tools/input.py <cli> <renderer> <engine>` and `python tools/field_appearances.py <cli> <renderer> <engine>` with each engine. The reports under `target/input` and `target/field-appearances` distinguish layout bounds from rounded paint bounds. Use `tools/preset_gallery.py --input` for search, editing, undo, redo, Tab and disabled state. The matrix covers plain text. Other input types, IME and screen readers need separate validation.

@@ -6,7 +6,7 @@
 
 ## R1 · 工程与主题
 
-锁定 Ruvue 远程依赖 afbc3ce8d4f5532720217c2f7586f4f02a3922d4，包含 e39c543 的样式复用、38f6329 的不可达祖先选择器过滤、逻辑文本对齐和字形溢出显示。验证工作区、独立包导入和资源归属。对照 459 个主题令牌和 17 个排版预设，提取公共 CSS，复测行为、视觉和性能。
+锁定 Ruvue 远程依赖 0039d6cdbdbd7f010626e3f1c8dad527d6c185d6，包含 e39c543 的样式复用、38f6329 的不可达祖先选择器过滤、逻辑文本对齐和字形溢出显示。验证工作区、独立包导入和资源归属。对照 459 个主题令牌和 17 个排版预设，提取公共 CSS，复测行为、视觉和性能。
 
 `RTheme`
 
@@ -201,3 +201,11 @@ python tools/preset_gallery.py <cli> --ruvis-path <renderer> --engine <engine> -
 在 `tools/reference` 下运行 `node textarea.cjs`，再在仓库根目录运行 `python tools/textarea.py <cli> <renderer> <engine>`。五种状态逐一对照稳定的 Chrome 参考图。Gallery 使用 `tools/preset_gallery.py --textarea`。编辑行为与像素结果分开记录。输入法组合、读屏播报及实际拖动调整尺寸仍需单独验证。
 
 如需核查浏览器图层，可运行 `node textarea.cjs --layers`。该模式保留独立的延迟采样和合成原因，不会替换参考图。
+
+## 单行输入
+
+[输入框示例](../examples/input/Fields.ruvue)展示了 `RInput` 的三种用法。用 `v-model` 双向绑定，用 `modelValue` 提供初始值，或用 `:modelValue` 与 `@update:modelValue` 让父组件决定是否接受更新。一次撤销可清除连续键入的内容。按 Enter 保持单行。`readOnly` 允许聚焦和选择文字，`disabled` 会让键盘导航跳过编辑器。
+
+用 `ariaLabel` 或外层 [RField](../examples/input/Association.ruvue) 提供可访问名称。字段向编辑器传入尺寸、校验状态、必填状态和描述。可用 `ariaDescribedBy` 追加描述 ID。用 `contentBefore` 和 `contentAfter` 插槽放置货币、单位等辅助内容。默认尺寸为 `medium`，外观为 `outline`。
+
+在 `tools/reference` 下运行 `node input.cjs` 和 `node fields.cjs`，然后在仓库根目录针对每个引擎执行 `python tools/input.py <cli> <renderer> <engine>` 和 `python tools/field_appearances.py <cli> <renderer> <engine>`。报告位于 `target/input` 和 `target/field-appearances`，区分逻辑布局边界与取整后的绘制边界。`tools/preset_gallery.py --input` 验证搜索、编辑、撤销、重做、Tab 和禁用状态。矩阵覆盖普通文本，其他输入类型、输入法和读屏需单独验证。

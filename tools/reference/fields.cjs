@@ -4,7 +4,8 @@ const {chromium}=require('playwright-core')
 const version=JSON.parse(fs.readFileSync('node_modules/@fluentui/react-components/package.json')).version
 assert.equal(version,'9.75.0')
 const code=require('esbuild').buildSync({entryPoints:['fields.jsx'],bundle:true,write:false,minify:true}).outputFiles[0].text
-const dir='../../.local/m10/field-appearances'
+const {capture}=require('./stable.cjs')
+const dir='../../target/field-appearances'
 fs.mkdirSync(dir,{recursive:true})
 async function run(){
   const browser=await chromium.launch({channel:'chrome',headless:true})
@@ -24,8 +25,8 @@ async function run(){
         return {label:node.getAttribute('aria-label'),x,y,width,height}
       }))
       const path=dir+'/'+theme+scale
-      await page.screenshot({path:path+'-react.png'})
-      fs.writeFileSync(path+'.json',JSON.stringify({version,scale,theme,browser:browser.version(),boxes}))
+      const hashes=await capture(page,path+'-react.png')
+      fs.writeFileSync(path+'.json',JSON.stringify({version,scale,theme,browser:browser.version(),boxes,hashes}))
       await page.close()
     }
   } finally {await browser.close()}

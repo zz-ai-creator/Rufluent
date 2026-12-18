@@ -1,7 +1,5 @@
 <script setup>
-import RInput from '../../crates/rufluent/components/RInput.ruvue'
-import RSelect from '../../crates/rufluent/components/RSelect.ruvue'
-import RTheme from '../../crates/rufluent/components/RTheme.ruvue'
+import { RInput, RSelect, RTheme } from "rufluent"
 const name = ref("Alex")
 const mode = ref("Auto")
 </script>
@@ -22,5 +20,5 @@ const mode = ref("Auto")
   </window>
 </template>
 <style scoped>
-.fields { background: var(--canvas); padding: 16px; gap: 16px; flex-direction: column; }
+.fields { display: flex; height: 100%; width: 100%; background: var(--canvas); padding: 16px; gap: 16px; flex-direction: column; }
 </style>

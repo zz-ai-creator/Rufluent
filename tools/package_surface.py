@@ -44,7 +44,7 @@ def main():
     assert "RBadgeSurface" not in exports
     assert "RPresetLine" not in exports
     notices = ["LICENSE", *(f"licenses/{name}.txt" for name in
-                  ("microsoft-fluentui","react-components","react-badge","react-avatar","react-theme","react-card","react-image","react-button","react-textarea","tokens"))]
+                  ("microsoft-fluentui","react-components","react-badge","react-avatar","react-theme","react-card","react-image","react-button","react-textarea","react-input","tokens"))]
     for notice in notices:
         assert notice in files and (package/notice).read_bytes()==Path(notice).read_bytes(), notice
     for path in Path("apps/gallery").rglob("*.ruvue"):
@@ -69,16 +69,16 @@ kit = {{ package = "rufluent", path = "{package.as_posix()}" }}
 entry = "src/App.ruvue"
 """,encoding="utf8")
         view=app/"src/App.ruvue"
-        for name in ("RButton","RSplitButton","RTextarea","RBody1","RFieldSurface","RPresetLine","RAvatarContent","RBadgeSurface","Button"):
+        for name in ("RButton","RSplitButton","RInput","RTextarea","RBody1","RFieldSurface","RPresetLine","RAvatarContent","RBadgeSurface","Button"):
             action = "<Action>Example</Action>" if name=="RBody1" else '<Action label="Test"/>'
-            if name == "RTextarea":
+            if name in ("RInput", "RTextarea"):
                 action = '<Action ariaLabel="Notes"/>'
             view.write_text(f"""<script setup lang="ts">
 import {{ RText, {name} as Action }} from "kit"
 </script>
 <template><window width="240px" height="80px"><RText>Example</RText>{action}</window></template>
 """)
-            public=name in ("RButton","RSplitButton","RTextarea","RBody1")
+            public=name in ("RButton","RSplitButton","RInput","RTextarea","RBody1")
             data=json.loads(run(str(args.cli),"check","--manifest-path",str(manifest),"--json",success=public))
             assert data["ok"]==public
             if not public:

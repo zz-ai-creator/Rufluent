@@ -8,12 +8,16 @@ from PIL import Image, ImageChops
 from evidence import digest
 from field_geometry import field_box
 
-cli, ruvis = sys.argv[1:]
+cli, ruvis = sys.argv[1:3]
+engine = sys.argv[3] if len(sys.argv) == 4 else "quickjs"
+assert engine in ("quickjs", "v8")
 entry = Path("examples/appearances/Fields.ruvue")
-root = Path(".local/m10/field-appearances")
+root = Path("target/field-appearances")
+out = root / engine
+out.mkdir(parents=True, exist_ok=True)
 sources = [entry, Path("tools/reference/fields.jsx"), Path("tools/reference/fields.cjs"),
            Path("tools/reference/package-lock.json"), Path("tools/preview.py"),Path("crates/rufluent/icons/RChevronDown.ruvue"),*Path("crates/rufluent/components").glob("*.ruvue")]
-report = {"sources": {p.as_posix(): digest(p) for p in sorted(sources)}, "cases": {}}
+report = {"engine": engine, "cli": digest(Path(cli)), "sources": {p.as_posix(): digest(p) for p in sorted(sources)}, "cases": {}}
 failures = []
 def measure_text(image,x,y,w,h,scale):
     # The first quarter contains only Alex or Auto. Exclude the field stroke and chevron.
@@ -31,22 +35,24 @@ for theme in ("light", "dark"):
         ref = json.loads((root / f"{key}.json").read_text())
         if (ref["version"],ref["theme"],ref["scale"]) != ("9.75.0", theme, scale):
             raise ValueError("Mismatched reference")
+        if len(ref["hashes"]) != 5 or set(ref["hashes"]) != {digest(root / f"{key}-react.png")}:
+            raise ValueError("Unstable or stale field reference")
         def run(action, *args):
             cmd = [cli, action, str(entry), "--backend", "ruvis", "--ruvis-path", ruvis,
-                   "--theme", theme, "--scale", str(scale), "--json", *args]
+                   "--engine", engine, "--theme", theme, "--scale", str(scale), "--json", *args]
             proc = preview.run(cmd, capture_output=True, encoding="utf8", timeout=160)
             result = json.loads(proc.stdout)
-            if proc.returncode or not result["ok"]:
+            if proc.returncode or not result["ok"] or result["engine"] != engine:
                 raise RuntimeError(result["diagnostics"])
             return result
         nodes = run("tree")["elements"]
-        native = root / f"{key}-native.png"
+        native = out / f"{key}-native.png"
         run("render", "--output", str(native))
         images = [Image.open(file).convert("RGB") for file in (root / f"{key}-react.png",native)]
         if any(im.size != (360*scale,400*scale) for im in images):
             raise ValueError("Unexpected viewport")
         diff = ImageChops.difference(*images)
-        diff.save(root / f"{key}-diff.png")
+        diff.save(out / f"{key}-diff.png")
         cases = report["cases"][key] = {}
         for box in ref["boxes"]:
             label = box["label"]
@@ -65,7 +71,7 @@ for theme in ("light", "dark"):
                 failures.append((key,label))
         if len(cases) != 8:
             raise ValueError("Missing field appearances")
-Path("catalog/field-appearances.json").write_text(json.dumps(report, indent=2)+"\n", newline="\n")
+(out / "report.json").write_text(json.dumps(report, indent=2)+"\n", newline="\n")
 print("32 surface comparisons. Outside tolerance:", failures)
 print("Text samples with opposite luminance direction:", sum(
     a["lumaDelta"]*b["lumaDelta"] <= 0 for group in report["cases"].values()

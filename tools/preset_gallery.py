@@ -18,6 +18,7 @@ mode = parser.add_mutually_exclusive_group()
 mode.add_argument("--labels", action="store_true")
 mode.add_argument("--icons", action="store_true")
 mode.add_argument("--buttons", action="store_true")
+mode.add_argument("--input", action="store_true")
 mode.add_argument("--textarea", action="store_true")
 mode.add_argument("--presence", action="store_true")
 mode.add_argument("--badges", action="store_true")
@@ -25,7 +26,7 @@ mode.add_argument("--dividers", action="store_true")
 mode.add_argument("--progress", action="store_true")
 mode.add_argument("--toggles", action="store_true")
 args = parser.parse_args()
-out = Path("target/textarea-gallery" if args.textarea else "target/presence-gallery" if args.presence else "target/toggle-gallery" if args.toggles else "target/progress-gallery" if args.progress else "target/divider-gallery" if args.dividers else "target/badge-gallery" if args.badges else "target/button-gallery" if args.buttons else "target/icon-gallery" if args.icons else "target/label-gallery" if args.labels else "target/preset-gallery").resolve()
+out = Path("target/input-gallery" if args.input else "target/textarea-gallery" if args.textarea else "target/presence-gallery" if args.presence else "target/toggle-gallery" if args.toggles else "target/progress-gallery" if args.progress else "target/divider-gallery" if args.dividers else "target/badge-gallery" if args.badges else "target/button-gallery" if args.buttons else "target/icon-gallery" if args.icons else "target/label-gallery" if args.labels else "target/preset-gallery").resolve()
 out.mkdir(parents=True, exist_ok=True)
 if bool(args.theme) != bool(args.scale):
     parser.error("Specify both theme and scale or omit both to run the full matrix")
@@ -103,6 +104,13 @@ for theme, scale in cases:
                  {"assertSemantics":{"label":"More actions","role":"Button","expanded":False,"hasPopup":True}},
                  {"click":"Disable examples"}, {"assertDisabled":"More actions"},
                  {"assertVisible":"Actions invoked: 8"}]
+    if args.input:
+        steps = [{"click":"Search components"}, {"type":"input"}, {"click":"Fields"},
+                 {"click":"Name"}, {"assertFocused":"Name"}, {"key":"Control+a"},
+                 {"type":"A"}, {"type":"B"}, {"key":"Enter"}, {"inspect":"Name"},
+                 {"screenshot":png.as_posix()}, {"key":"Control+z"}, {"inspect":"Name"},
+                 {"key":"Control+y"}, {"inspect":"Name"}, {"key":"Tab"}, {"assertFocused":"Mode"},
+                 {"click":"Disable examples"}, {"inspect":"Name"}]
     if args.textarea:
         steps = [{"click":"Fields"}, {"click":"Notes"}, {"assertFocused":"Notes"},
                  {"type":"A"}, {"key":"Enter"}, {"type":"B"}, {"inspect":"Notes"},
@@ -184,6 +192,12 @@ for theme, scale in cases:
     if (result.returncode or not data["ok"] or data["diagnostics"] or data["engine"] != args.engine
             or len(data["steps"]) != len(steps) or not all(s["ok"] for s in data["steps"])):
         raise RuntimeError(data["diagnostics"][:3])
+    if args.input:
+        for index, expected in ((9, "AB"), (12, "Alex"), (14, "AB"), (18, "AB")):
+            item = data["steps"][index]["semantics"]
+            if (item["role"] != "TextInput" or item["multiline"] or item["value"] != expected
+                    or item["disabled"] != (index == 18) or item["accessibilityHidden"]):
+                raise ValueError(item)
     if args.textarea:
         for index in (6, 10, 13):
             item = data["steps"][index]["semantics"]

@@ -1,0 +1,21 @@
+<script setup lang="ts">
+import { RTheme, RField, RInput } from "rufluent"
+</script>
+<template>
+  <window width="360px" height="360px">
+    <RTheme>
+      <div class="fields">
+        <RField label="Summary" size="small" required hint="Use plain text" validationMessage="Enter a summary">
+          <RInput ariaDescribedBy="extra"/>
+        </RField>
+        <RField label="Comments" hint="Optional">
+          <RInput size="large"/>
+        </RField>
+        <text id="extra">No links</text>
+      </div>
+    </RTheme>
+  </window>
+</template>
+<style scoped>
+.fields { display: flex; flex-direction: column; width: 100%; gap: 12px; }
+</style>

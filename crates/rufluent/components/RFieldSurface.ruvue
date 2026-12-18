@@ -28,13 +28,13 @@ const filled = computed<boolean>(() => props.appearance === "filled-darker" || p
 .large { height: 40px; font-size: 16px; line-height: 22px; }
 .surface:hover { border-color: var(--hoverStroke, light-dark(#c7c7c7, #757575)); }
 .surface:active { border-color: var(--pressedStroke, light-dark(#b3b3b3, #6b6b6b)); }
-.plain { background: #00000000; border-color: #00000000; border-radius: 0px; }
+.plain { border-width: 0px; border-bottom-width: 1px; background: #00000000; border-color: #00000000; border-radius: 0px; }
 .darkFill { background: var(--fieldDarker, light-dark(#f5f5f5, #141414)); border-color: #00000000; }
 .lightFill { background: var(--surface, light-dark(#ffffff, #292929)); border-color: #00000000; }
 .error { border-color: var(--dangerStroke, light-dark(#d13438, #e37d80)); }
 .surface:disabled { color: var(--disabledInk, light-dark(#bdbdbd, #5c5c5c)); border-color: var(--disabledStroke, light-dark(#e0e0e0, #424242)); }
 .underline { flex: none; margin: 0 3px -1px 3px; height: 1px; background: var(--bottomStroke, light-dark(#616161, #adadad)); }
-.full { margin: 0 -1px -1px -1px; }
+.full { margin: 0 0 -1px 0; }
 .noLine { background: #00000000; }
 .errorLine { background: var(--dangerStroke, light-dark(#d13438, #e37d80)); }
 .muted { background: var(--disabledStroke, light-dark(#e0e0e0, #424242)); }
