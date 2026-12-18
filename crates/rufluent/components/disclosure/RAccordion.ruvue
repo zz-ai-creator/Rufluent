@@ -1,20 +1,25 @@
 <script setup lang="ts">
-const props = withDefaults(defineProps<{ collapsible?: boolean; multiple?: boolean }>(), { collapsible: false, multiple: false })
+const props = withDefaults(defineProps<{ collapsible?: boolean; multiple?: boolean; defaultOpenItems?: string[] }>(), { collapsible: false, multiple: false, defaultOpenItems: [] })
 const model = defineModel<string[]>({ default: [] })
+const initial = ref<string[]>([])
+initial.value = props.multiple ? [...props.defaultOpenItems] : props.defaultOpenItems.slice(0, 1)
+const changed = ref(false)
+const openItems = computed<string[]>(() => model.isBound || changed.value ? model.value : initial.value)
 const emit = defineEmits<{ toggle: [value: string, openItems: string[]] }>()
 function toggle(value: string) {
-  const current = model.value
+  const current = openItems.value
   const open = current.includes(value)
   if (open && !props.collapsible && (!props.multiple || current.length === 1)) return
   const next = open ? current.filter(item => item !== value) : props.multiple ? [...current, value].sort() : [value]
   model.value = [...next]
+  changed.value = true
   emit('toggle', value, [...next])
 }
-provide('rufluent.Accordion', { props, model, toggle })
+provide('rufluent.Accordion', { props, openItems, toggle })
 </script>
 <template>
   <div class="accordion"><slot/></div>
 </template>
 <style scoped>
-.accordion { flex-direction: column; }
+.accordion { display: flex; flex-direction: column; }
 </style>

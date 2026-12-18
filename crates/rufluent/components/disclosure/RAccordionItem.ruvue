@@ -1,8 +1,8 @@
 <script setup lang="ts">
 const props = withDefaults(defineProps<{ value: string; panelId?: string; disabled?: boolean }>(), { disabled: false, panelId: "" })
 const group = inject('rufluent.Accordion')
-const open = computed<boolean>(() => group.model.value.includes(props.value))
-const locked = computed<boolean>(() => open.value && !group.props.collapsible && group.model.value.length === 1)
+const open = computed<boolean>(() => group.openItems.value.includes(props.value))
+const locked = computed<boolean>(() => open.value && !group.props.collapsible && group.openItems.value.length === 1)
 function toggle() { if (!props.disabled) group.toggle(props.value) }
 provide('rufluent.AccordionItem', { props, open, locked, toggle })
 </script>
@@ -10,5 +10,5 @@ provide('rufluent.AccordionItem', { props, open, locked, toggle })
   <div class="item"><slot/></div>
 </template>
 <style scoped>
-.item { flex-direction: column; }
+.item { display: flex; flex-direction: column; }
 </style>

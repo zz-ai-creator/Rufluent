@@ -12,7 +12,7 @@ if sys.argv[4:] not in ([],["multiple"]):
 multiple = bool(sys.argv[4:])
 suffix = "-multiple" if multiple else ""
 entry = Path("examples/accordion")/("Multiple.ruvue" if multiple else "App.ruvue")
-root = Path(".local/m10/accordion"+suffix)
+root = Path("target/accordion"+suffix)
 web = json.loads((root/"reference.json").read_text())
 files = [entry,entry.with_name("Sections.ruvue"),Path("tools/accordion.py"),Path("tools/preview.py"),
          Path("crates/rufluent/components/RTheme.ruvue"),
@@ -109,8 +109,10 @@ for key,states in web["cases"].items():
             if max(abs(x-y) for x,y in zip(a["bounds"],b["bounds"]))>scale:
                 report["issues"].append([key,"chevron",name,row["name"],a,b])
         diff = ImageChops.difference(*images)
+        if diff.getbbox():
+            report["issues"].append([key,"pixels",name,diff.getbbox()])
         output["states"][name] = dict(reference=state,icons=icons,
             changedPixels=sum(n for n,c in diff.getcolors(diff.width*diff.height) if c!=(0,0,0)))
-Path(f"catalog/accordion{suffix}-{engine}.json").write_text(json.dumps(report,indent=2)+"\n",newline="\n")
+Path(f"target/accordion{suffix}-{engine}.json").write_text(json.dumps(report,indent=2)+"\n",newline="\n")
 print(engine,len(report["issues"]),report["issues"][:6])
 sys.exit(int(bool(report["issues"])))

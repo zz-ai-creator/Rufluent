@@ -263,3 +263,11 @@ python tools/preset_gallery.py <cli> --ruvis-path <renderer> --engine <engine> -
 方向键移动焦点，Enter 或空格选择当前项。开启 `selectTabOnFocus` 后，获得焦点即请求选择。列表统一设置 `vertical`、`size`、`disabled` 和默认开启的 `reserveSelectedTabSpace`。禁用项省略选中语义，预留宽度的文字不进入无障碍树。
 
 在 `tools/reference` 运行 `node tabs.cjs` 和 `node tab-focus.cjs`。在仓库根目录对两个引擎分别运行 `python tools/tabs.py CLI RUVIS ENGINE` 和 `python tools/tab_focus.py CLI RUVIS ENGINE`。`examples/tabs` 的公开导入示例覆盖手动与自动选择。Gallery 的 `--tabs` 场景分别检查主题与语言。像素差异与焦点、事件顺序、选中状态独立记录。
+
+## 折叠面板
+
+从 `rufluent` 导入 `RAccordion`、`RAccordionItem`、`RAccordionHeader` 和 `RAccordionPanel`。各项使用唯一的字符串值，并在各项上用 `panelId` 指定唯一的面板 ID。标题按钮通过 `aria-controls` 关联面板。收起时保留子节点。
+
+用 `defaultOpenItems` 初始化本地数组，单选模式只取首项。通过 `v-model` 双向更新，或用 `:modelValue` 和 `@update:modelValue` 接受或拒绝数组更新。`toggle` 事件提供激活项的值和请求展开的数组。`multiple` 允许同时展开多项，`collapsible` 允许收起最后一项。锁定展开的标题仍能获得焦点，禁用项跳过键盘导航。
+
+在 `tools/reference` 运行 `node accordion.cjs`、`node accordion.cjs multiple` 和 `node accordion-motion.cjs`。在仓库根目录运行 `python tools/accordion.py CLI RUVIS ENGINE`，再追加 `multiple` 运行一次。用 `python tools/accordion_motion.py CLI RUVIS ENGINE` 核对普通及减弱动态两种偏好下展开与收起时相邻标题的位移。Gallery 的 `--accordion` 场景检查本地选择、拒绝更新和切页。

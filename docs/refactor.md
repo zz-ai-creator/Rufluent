@@ -263,3 +263,11 @@ Import `RTabList` and `RTab` from `rufluent`. Supply an accessible list name wit
 Arrow keys move focus. Enter or Space selects the focused tab. Enable `selectTabOnFocus` to request selection on focus. The list owns `vertical`, `size`, `disabled` and `reserveSelectedTabSpace` (on by default). Disabled tabs omit the selected state. Reserved captions stay out of the accessibility tree.
 
 Run `node tabs.cjs` and `node tab-focus.cjs` in `tools/reference`. From the repository root run `python tools/tabs.py CLI RUVIS ENGINE` and `python tools/tab_focus.py CLI RUVIS ENGINE` for both engines. The public examples in `examples/tabs` cover manual and automatic selection. The Gallery scenario `--tabs` checks theme and language independently. Pixel comparisons remain separate from focus, event order and selection checks.
+
+## Accordion
+
+Import `RAccordion`, `RAccordionItem`, `RAccordionHeader` and `RAccordionPanel` from `rufluent`. Use unique string item values and assign each panel a unique `panelId` on its item. The header button references this ID through `aria-controls`. Panels keep their children mounted when collapsed.
+
+Initialize a local list with `defaultOpenItems`. Single mode uses only the first entry. Use `v-model` for two-way updates or `:modelValue` and `@update:modelValue` to accept or reject an array. The `toggle` event carries the activated value and proposed open items. Enable `multiple` to open several panels and `collapsible` to close the last one. A locked open header remains focusable. A disabled item skips keyboard navigation.
+
+In `tools/reference` run `node accordion.cjs`, `node accordion.cjs multiple` and `node accordion-motion.cjs`. From the root run `python tools/accordion.py CLI RUVIS ENGINE` with and without a final `multiple`, then `python tools/accordion_motion.py CLI RUVIS ENGINE`. The motion check measures sibling displacement during opening and closing, with both motion preferences. The Gallery scenario `--accordion` checks local selection, rejected updates and navigation.

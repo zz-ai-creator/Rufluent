@@ -42,10 +42,11 @@ async function run(){
         trace.push({label,effects,expanded})
       }
       report.cases[reducedMotion]=trace
-      if(reducedMotion==='no-preference'){
-        report.samples=[]
+      {
+        const group=reducedMotion==='reduce'?'reducedSamples':'samples'
+        report[group]=[]
         for(const label of ['Display','Display']){
-          const samples=await page.evaluate(async label=>{
+          const samples=await page.evaluate(async ({label,times})=>{
             const buttons=[...document.querySelectorAll('button')]
             const trigger=buttons.find(el=>el.innerText===label)
             const next=buttons.find(el=>el.innerText==='Offline')
@@ -61,7 +62,7 @@ async function run(){
             }
             if(!effects.size) throw Error('No panel animations')
             const rows=[]
-            for(const time of [0,50,100,150,200]){
+            for(const time of times){
               for(const effect of effects) effect.currentTime=time
               await new Promise(requestAnimationFrame)
               const button=trigger.getBoundingClientRect()
@@ -72,14 +73,14 @@ async function run(){
             }
             for(const effect of effects) effect.finish()
             return rows
-          },label)
-          report.samples.push(samples)
+          },{label,times:reducedMotion==='reduce'?[0,1,50,100,200]:[0,50,100,150,200]})
+          report[group].push(samples)
           await require('./stable.cjs').settle(page)
         }
       }
       await page.close()
     }
-    fs.writeFileSync('../../catalog/accordion-motion.json',JSON.stringify(report,null,2)+'\n')
+    fs.writeFileSync('../../target/accordion-motion.json',JSON.stringify(report,null,2)+'\n')
   }finally{await browser.close()}
 }
 run().catch(e=>{console.error(e);process.exitCode=1})

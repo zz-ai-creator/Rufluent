@@ -6,7 +6,7 @@ const version=JSON.parse(fs.readFileSync('node_modules/@fluentui/react-component
 assert.equal(version,'9.75.0')
 const code=require('esbuild').buildSync({entryPoints:['accordion.jsx'],bundle:true,write:false,minify:true}).outputFiles[0].text
 async function run(multiple){
-  const root='../../.local/m10/accordion'+(multiple?'-multiple':'')
+  const root='../../target/accordion'+(multiple?'-multiple':'')
   fs.mkdirSync(root,{recursive:true})
   const browser=await chromium.launch({channel:'chrome',headless:true})
   const report={version,browser:browser.version(),cases:{}}

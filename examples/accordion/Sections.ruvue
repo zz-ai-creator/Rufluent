@@ -1,8 +1,5 @@
 <script setup lang="ts">
-import RAccordion from '../../crates/rufluent/components/disclosure/RAccordion.ruvue'
-import RAccordionItem from '../../crates/rufluent/components/disclosure/RAccordionItem.ruvue'
-import RAccordionHeader from '../../crates/rufluent/components/disclosure/RAccordionHeader.ruvue'
-import RAccordionPanel from '../../crates/rufluent/components/disclosure/RAccordionPanel.ruvue'
+import { RAccordion, RAccordionItem, RAccordionHeader, RAccordionPanel } from "rufluent"
 const props = withDefaults(defineProps<{ multiple?: boolean }>(), { multiple: false })
 const primary = defineModel<string[]>('primary')
 const optional = defineModel<string[]>('optional')
@@ -40,5 +37,5 @@ const optional = defineModel<string[]>('optional')
   </div>
 </template>
 <style scoped>
-.stack { flex-direction: column; gap: 16px; padding: 16px; }
+.stack { display: flex; flex-direction: column; gap: 16px; padding: 16px; }
 </style>

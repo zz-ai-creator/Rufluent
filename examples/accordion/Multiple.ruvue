@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import RTheme from '../../crates/rufluent/components/RTheme.ruvue'
+import { RTheme } from "rufluent"
 import Sections from './Sections.ruvue'
 const primary = ref<string[]>([])
 const optional = ref<string[]>([])

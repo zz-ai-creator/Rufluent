@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { RTheme, RDivider, RBadge, RCounterBadge, RAvatar, RImage, RIcon, RText, RLabel, RMenu, RMenuButton, RSplitButton, RMenuPopover, RMenuList, RMenuItem, RCard, RCardHeader, RCardFooter, RCardPreview, RButton, RCompoundButton, RToggleButton, RField, RInput, RTextarea, RSpinButton, RSelect, RSwitch, RCheckbox, RRadioGroup, RRadio, RTabList, RTab, RPresenceBadge, RProgressBar, RTitle2, RSubtitle1, RCaption1, RBody1, RBody1Strong, RBody1Stronger, RBody2, RCaption1Strong, RCaption1Stronger, RCaption2, RCaption2Strong, RDisplay, RLargeTitle, RSubtitle2, RSubtitle2Stronger, RTitle1, RTitle3 } from "rufluent"
+import { RAccordion, RAccordionItem, RAccordionHeader, RAccordionPanel, RTheme, RDivider, RBadge, RCounterBadge, RAvatar, RImage, RIcon, RText, RLabel, RMenu, RMenuButton, RSplitButton, RMenuPopover, RMenuList, RMenuItem, RCard, RCardHeader, RCardFooter, RCardPreview, RButton, RCompoundButton, RToggleButton, RField, RInput, RTextarea, RSpinButton, RSelect, RSwitch, RCheckbox, RRadioGroup, RRadio, RTabList, RTab, RPresenceBadge, RProgressBar, RTitle2, RSubtitle1, RCaption1, RBody1, RBody1Strong, RBody1Stronger, RBody2, RCaption1Strong, RCaption1Stronger, RCaption2, RCaption2Strong, RDisplay, RLargeTitle, RSubtitle2, RSubtitle2Stronger, RTitle1, RTitle3 } from "rufluent"
 
 const splitOpen = ref(false)
 const actionsOpen = ref(false)
@@ -32,6 +32,10 @@ const showButtons = computed<boolean>(() => "buttons actions primary outline men
 const showFields = computed<boolean>(() => "fields input select spinbutton amount form textarea notes validation alias".includes(search.value))
 const showOptions = computed<boolean>(() => "options label switch checkbox toggle togglebutton radio radiogroup density".includes(search.value))
 const showStatus = computed<boolean>(() => "status avatar icon image progressbar badge divider feedback".includes(search.value))
+const showAccordion = computed<boolean>(() => "accordion disclosure panels".includes(search.value))
+const defaults = ref<string[]>(["profile", "security"])
+const fixed = ref<string[]>([])
+function rejectPanel(values: string[]) {}
 const showCards = computed<boolean>(() => "cards cardheader cardfooter cardpreview".includes(search.value))
 const showText = computed<boolean>(() => "typography text language rtl".includes(search.value))
 const selected = computed<string>(() => {
@@ -42,6 +46,7 @@ const selected = computed<string>(() => {
   if (showStatus.value) return "Status"
   if (showText.value) return "Typography"
   if (showCards.value) return "Cards"
+  if (showAccordion.value) return "Accordion"
   return "No results"
 })
 const message = computed<string>(() => "Actions invoked: " + count.value)
@@ -78,6 +83,7 @@ const modeOptions = ref([
             <RButton v-show="showStatus" label="Status" appearance="subtle" @pressed="navigate"/>
             <RButton v-show="showText" label="Typography" appearance="subtle" @pressed="navigate"/>
             <RButton v-show="showCards" label="Cards" appearance="subtle" @pressed="navigate"/>
+            <RButton v-show="showAccordion" label="Accordion" appearance="subtle" @pressed="navigate"/>
           </div>
           <RButton label="Clear search" appearance="outline" @pressed="clear"/>
         </div>
@@ -233,6 +239,25 @@ const modeOptions = ref([
                   <RDisplay>Display</RDisplay>
                 </div>
               </div>
+            </div>
+            <div v-show="selected === 'Accordion'" class="column">
+              <RAccordion :defaultOpenItems="defaults" collapsible>
+                <RAccordionItem value="profile" panelId="profile-panel">
+                  <RAccordionHeader label="Profile"/>
+                  <RAccordionPanel><text>Profile details</text></RAccordionPanel>
+                </RAccordionItem>
+                <RAccordionItem value="security" panelId="security-panel">
+                  <RAccordionHeader label="Security"/>
+                  <RAccordionPanel><text>Security details</text></RAccordionPanel>
+                </RAccordionItem>
+              </RAccordion>
+              <RBody1>Controlled example with a fixed selection</RBody1>
+              <RAccordion :modelValue="fixed" @update:modelValue="rejectPanel">
+                <RAccordionItem value="fixed" panelId="fixed-panel">
+                  <RAccordionHeader label="Restricted"/>
+                  <RAccordionPanel><text>Restricted details</text></RAccordionPanel>
+                </RAccordionItem>
+              </RAccordion>
             </div>
             <div v-show="selected === 'Cards'" class="cards">
               <RCard>
