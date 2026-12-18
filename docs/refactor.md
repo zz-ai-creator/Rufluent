@@ -6,7 +6,7 @@ Use [Fluent UI React 9.75.0](../catalog/react-v9.json) for behavior and appearan
 
 ## R1 · Workspace and theme
 
-Use Ruvue 99efa70d08689b3d1447092f261265d80d3955d6. This includes stylesheet reuse from e39c543, ancestor selector pruning from 38f6329 and support for logical text alignment and visible glyph overflow. Check the workspace, isolated package imports and asset ownership. Validate 459 tokens per theme and 17 typography presets. Extract shared CSS and rerun behavior, visual and performance baselines.
+Use Ruvue 358a64e855ff33013e0b5781fc6fa791b64cb0a3. This includes stylesheet reuse from e39c543, ancestor selector pruning from 38f6329 and support for logical text alignment and visible glyph overflow. Check the workspace, isolated package imports and asset ownership. Validate 459 tokens per theme and 17 typography presets. Extract shared CSS and rerun behavior, visual and performance baselines.
 
 `RHighContrast`, `RTheme`
 
@@ -271,3 +271,9 @@ Import `RAccordion`, `RAccordionItem`, `RAccordionHeader` and `RAccordionPanel` 
 Initialize a local list with `defaultOpenItems`. Single mode uses only the first entry. Use `v-model` for two-way updates or `:modelValue` and `@update:modelValue` to accept or reject an array. The `toggle` event carries the activated value and proposed open items. Enable `multiple` to open several panels and `collapsible` to close the last one. A locked open header remains focusable. A disabled item skips keyboard navigation.
 
 In `tools/reference` run `node accordion.cjs`, `node accordion.cjs multiple` and `node accordion-motion.cjs`. From the root run `python tools/accordion.py CLI RUVIS ENGINE` with and without a final `multiple`, then `python tools/accordion_motion.py CLI RUVIS ENGINE`. The motion check measures sibling displacement during opening and closing, with both motion preferences. The Gallery scenario `--accordion` checks local selection, rejected updates and navigation.
+
+## Breadcrumbs
+
+Import `RBreadcrumb`, `RBreadcrumbItem`, `RBreadcrumbDivider` and `RBreadcrumbButton` from `rufluent`. Set `size` (small, medium or large), `rtl` and the navigation name `ariaLabel` on the root. Each item contains a button. Insert a divider between items to mark a visual boundary without adding a spoken list entry. A button with `current` identifies the current page. It can receive focus but does not emit `pressed`. Use `disabled` for items that should be skipped during Tab navigation.
+
+Run `node breadcrumb.cjs` in `tools/reference`, then `python tools/breadcrumb.py CLI RUVIS ENGINE` at the repository root. The public consumer in `examples/breadcrumb` covers all three sizes and an RTL trail. The Gallery scenario `--breadcrumb` checks navigation, current-page activation and state retention.

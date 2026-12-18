@@ -8,7 +8,7 @@ import preview
 
 cli,renderer,engine = sys.argv[1:]
 entry = Path("examples/breadcrumb/App.ruvue")
-root = Path(".local/m10/breadcrumb")
+root = Path("target/breadcrumb")
 web = json.loads((root/"reference.json").read_text())
 files = [entry,entry.with_name("Trails.ruvue"),Path("tools/breadcrumb.py"),Path("tools/preview.py"),
          Path("crates/rufluent/components/RTheme.ruvue"),
@@ -68,6 +68,11 @@ for key,states in web["cases"].items():
         steps.append({"screenshot":(root/f"{key}-{name}-{engine}.png").as_posix()})
     data = run("test",steps)
     nodes = run("tree")["elements"]
+    lists = states["rest"]["lists"]
+    for role,count in (("Navigation",len(lists)),("List",len(lists)),("ListItem",sum(x["items"] for x in lists))):
+        visible = [node for node in nodes if node["role"]==role and not node["accessibilityHidden"]]
+        if len(visible)!=count or (role=="Navigation" and [node["label"] for node in visible]!=[x["name"] for x in lists]):
+            report["issues"].append([key,"structure",role,count,len(visible)])
     indices = [i for i,n in enumerate(nodes) if n["role"]=="Button"]
     if len(indices)!=12:
         raise ValueError("Missing buttons")
@@ -88,10 +93,14 @@ for key,states in web["cases"].items():
                 continue
             idx = indices[(i//5)*3+(i%5)//2]
             if row["label"]:
+                if nodes[idx]["current"]!=row["current"] or nodes[idx]["disabled"]!=(row["disabled"]=="true"):
+                    report["issues"].append([key,"current",i,nodes[idx]["current"],nodes[idx]["disabled"]])
                 if nodes[idx]["label"]!=row["label"]:
                     raise ValueError("Button name or order mismatch")
             else:
                 idx+=2
+                if nodes[idx]["accessibilityHidden"]!=(row["hidden"]=="true"):
+                    report["issues"].append([key,"divider",i])
                 directions = [arrow(images[0],row,scale),arrow(images[1],nodes[idx]["bounds"],scale)]
                 output["arrows"].append(directions)
                 if directions[0]!=directions[1]:
@@ -102,8 +111,10 @@ for key,states in web["cases"].items():
             if delta>1:
                 report["issues"].append([key,"geometry",i,delta])
         diff = ImageChops.difference(*images)
+        if diff.getbbox():
+            report["issues"].append([key,"pixels",name,diff.getbbox()])
         output["states"][name] = dict(reference=state,samples=samples,
             changedPixels=sum(n for n,c in diff.getcolors(diff.width*diff.height) if c!=(0,0,0)))
-Path(f"catalog/breadcrumb-{engine}.json").write_text(json.dumps(report,indent=2)+"\n",newline="\n")
+Path(f"target/breadcrumb-{engine}.json").write_text(json.dumps(report,indent=2)+"\n",newline="\n")
 print(engine,len(report["issues"]),report["issues"][:6])
 sys.exit(int(bool(report["issues"])))

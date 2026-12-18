@@ -1,10 +1,13 @@
 <script setup lang="ts">
-const props = withDefaults(defineProps<{ rtl?: boolean }>(), { rtl: false })
+const props = withDefaults(defineProps<{ rtl?: boolean; ariaLabel?: string; size?: string }>(), { rtl: false, ariaLabel: "breadcrumb", size: "medium" })
+provide('rufluent.Breadcrumb', { props })
 </script>
 <template>
-  <div class="list" :class="{ reverse: rtl }"><slot/></div>
+  <div role="navigation" :aria-label="ariaLabel">
+    <div role="list" class="list" :class="{ reverse: rtl }"><slot/></div>
+  </div>
 </template>
 <style scoped>
-.list { flex-direction: row; align-items: center; }
+.list { display: flex; flex-direction: row; align-items: center; }
 .reverse { flex-direction: row-reverse; }
 </style>

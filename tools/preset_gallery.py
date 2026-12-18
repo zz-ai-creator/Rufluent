@@ -18,6 +18,7 @@ mode = parser.add_mutually_exclusive_group()
 mode.add_argument("--labels", action="store_true")
 mode.add_argument("--icons", action="store_true")
 mode.add_argument("--buttons", action="store_true")
+mode.add_argument("--breadcrumb", action="store_true")
 mode.add_argument("--accordion", action="store_true")
 mode.add_argument("--tabs", action="store_true")
 mode.add_argument("--spin", action="store_true")
@@ -34,7 +35,7 @@ mode.add_argument("--dividers", action="store_true")
 mode.add_argument("--progress", action="store_true")
 mode.add_argument("--toggles", action="store_true")
 args = parser.parse_args()
-out = Path("target/accordion-gallery" if args.accordion else "target/tab-gallery" if args.tabs else "target/spin-gallery" if args.spin else "target/select-gallery" if args.select else "target/switch-gallery" if args.switch else "target/radio-gallery" if args.radio else "target/checkbox-gallery" if args.checkbox else "target/field-gallery" if args.field else "target/input-gallery" if args.input else "target/textarea-gallery" if args.textarea else "target/presence-gallery" if args.presence else "target/toggle-gallery" if args.toggles else "target/progress-gallery" if args.progress else "target/divider-gallery" if args.dividers else "target/badge-gallery" if args.badges else "target/button-gallery" if args.buttons else "target/icon-gallery" if args.icons else "target/label-gallery" if args.labels else "target/preset-gallery").resolve()
+out = Path("target/breadcrumb-gallery" if args.breadcrumb else "target/accordion-gallery" if args.accordion else "target/tab-gallery" if args.tabs else "target/spin-gallery" if args.spin else "target/select-gallery" if args.select else "target/switch-gallery" if args.switch else "target/radio-gallery" if args.radio else "target/checkbox-gallery" if args.checkbox else "target/field-gallery" if args.field else "target/input-gallery" if args.input else "target/textarea-gallery" if args.textarea else "target/presence-gallery" if args.presence else "target/toggle-gallery" if args.toggles else "target/progress-gallery" if args.progress else "target/divider-gallery" if args.dividers else "target/badge-gallery" if args.badges else "target/button-gallery" if args.buttons else "target/icon-gallery" if args.icons else "target/label-gallery" if args.labels else "target/preset-gallery").resolve()
 out.mkdir(parents=True, exist_ok=True)
 if bool(args.theme) != bool(args.scale):
     parser.error("Specify both theme and scale or omit both to run the full matrix")
@@ -167,6 +168,16 @@ for theme, scale in cases:
                 steps.append({"screenshot":png.as_posix()})
         steps.extend([{"key":"Shift+Tab"}, {"assertFocused":"Change image"}])
         steps.extend([{"click":"Buttons"}, {"click":"Status"}, {"inspect":"In progress"}])
+    if args.breadcrumb:
+        steps = [{"click":"Breadcrumb"}, {"assertVisible":"No navigation"},
+                 {"assertSemantics":{"label":"Location","role":"Navigation"}},
+                 {"click":"Library"}, {"assertVisible":"Visited Library"},
+                 {"key":"Tab"}, {"assertFocused":"Folder"}, {"key":"Enter"},
+                 {"assertVisible":"Visited Folder"}, {"key":"Tab"},
+                 {"assertSemantics":{"label":"Article","role":"Button","current":"page","disabled":True,"focused":True}},
+                 {"key":"Space"}, {"assertVisible":"Visited Folder"},
+                 {"key":"Shift+Tab"}, {"assertFocused":"Folder"}, {"screenshot":png.as_posix()},
+                 {"click":"Buttons"}, {"click":"Breadcrumb"}, {"assertVisible":"Visited Folder"}]
     if args.accordion:
         def header(label, expanded, panel):
             return {"assertSemantics":dict(label=label,role="Button",expanded=expanded,controls=panel+"-panel")}

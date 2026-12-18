@@ -1,41 +1,38 @@
 <script setup>
-import RBreadcrumb from '../../crates/rufluent/components/navigation/RBreadcrumb.ruvue'
-import RBreadcrumbItem from '../../crates/rufluent/components/navigation/RBreadcrumbItem.ruvue'
-import RBreadcrumbButton from '../../crates/rufluent/components/navigation/RBreadcrumbButton.ruvue'
-import RBreadcrumbDivider from '../../crates/rufluent/components/navigation/RBreadcrumbDivider.ruvue'
+import { RBreadcrumb, RBreadcrumbItem, RBreadcrumbButton, RBreadcrumbDivider } from "rufluent"
 </script>
 <template>
   <div class="stack">
-    <RBreadcrumb>
+    <RBreadcrumb ariaLabel="medium" size="medium">
       <RBreadcrumbItem><RBreadcrumbButton label="Home" ariaLabel="Home 0"/></RBreadcrumbItem>
       <RBreadcrumbDivider/>
       <RBreadcrumbItem><RBreadcrumbButton label="Files" ariaLabel="Files 0"/></RBreadcrumbItem>
       <RBreadcrumbDivider/>
       <RBreadcrumbItem><RBreadcrumbButton label="Draft" ariaLabel="Draft 0" current/></RBreadcrumbItem>
     </RBreadcrumb>
-    <RBreadcrumb>
-      <RBreadcrumbItem><RBreadcrumbButton label="Home" ariaLabel="Home 1" size="small"/></RBreadcrumbItem>
-      <RBreadcrumbDivider size="small"/>
-      <RBreadcrumbItem><RBreadcrumbButton label="Files" ariaLabel="Files 1" size="small"/></RBreadcrumbItem>
-      <RBreadcrumbDivider size="small"/>
-      <RBreadcrumbItem><RBreadcrumbButton label="Draft" ariaLabel="Draft 1" size="small" current/></RBreadcrumbItem>
+    <RBreadcrumb ariaLabel="small" size="small">
+      <RBreadcrumbItem><RBreadcrumbButton label="Home" ariaLabel="Home 1"/></RBreadcrumbItem>
+      <RBreadcrumbDivider/>
+      <RBreadcrumbItem><RBreadcrumbButton label="Files" ariaLabel="Files 1"/></RBreadcrumbItem>
+      <RBreadcrumbDivider/>
+      <RBreadcrumbItem><RBreadcrumbButton label="Draft" ariaLabel="Draft 1" current/></RBreadcrumbItem>
     </RBreadcrumb>
-    <RBreadcrumb>
-      <RBreadcrumbItem><RBreadcrumbButton label="Home" ariaLabel="Home 2" size="large"/></RBreadcrumbItem>
-      <RBreadcrumbDivider size="large"/>
-      <RBreadcrumbItem><RBreadcrumbButton label="Files" ariaLabel="Files 2" size="large"/></RBreadcrumbItem>
-      <RBreadcrumbDivider size="large"/>
-      <RBreadcrumbItem><RBreadcrumbButton label="Draft" ariaLabel="Draft 2" size="large" current/></RBreadcrumbItem>
+    <RBreadcrumb ariaLabel="large" size="large">
+      <RBreadcrumbItem><RBreadcrumbButton label="Home" ariaLabel="Home 2"/></RBreadcrumbItem>
+      <RBreadcrumbDivider/>
+      <RBreadcrumbItem><RBreadcrumbButton label="Files" ariaLabel="Files 2"/></RBreadcrumbItem>
+      <RBreadcrumbDivider/>
+      <RBreadcrumbItem><RBreadcrumbButton label="Draft" ariaLabel="Draft 2" current/></RBreadcrumbItem>
     </RBreadcrumb>
-    <RBreadcrumb rtl>
+    <RBreadcrumb ariaLabel="rtl" rtl>
       <RBreadcrumbItem><RBreadcrumbButton label="Home" ariaLabel="Home 3"/></RBreadcrumbItem>
-      <RBreadcrumbDivider rtl/>
+      <RBreadcrumbDivider/>
       <RBreadcrumbItem><RBreadcrumbButton label="Files" ariaLabel="Files 3"/></RBreadcrumbItem>
-      <RBreadcrumbDivider rtl/>
+      <RBreadcrumbDivider/>
       <RBreadcrumbItem><RBreadcrumbButton label="Draft" ariaLabel="Draft 3" current/></RBreadcrumbItem>
     </RBreadcrumb>
   </div>
 </template>
 <style scoped>
-.stack { flex-direction: column; align-items: flex-start; gap: 16px; padding: 16px; }
+.stack { display: flex; flex-direction: column; align-items: flex-start; gap: 16px; padding: 16px; }
 </style>

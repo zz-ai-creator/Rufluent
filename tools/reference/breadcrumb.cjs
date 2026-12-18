@@ -6,7 +6,7 @@ const version=JSON.parse(fs.readFileSync('node_modules/@fluentui/react-component
 assert.equal(version,'9.75.0')
 const code=require('esbuild').buildSync({entryPoints:['breadcrumb.jsx'],bundle:true,write:false,minify:true}).outputFiles[0].text
 async function run(){
-  const root='../../.local/m10/breadcrumb'
+  const root='../../target/breadcrumb'
   fs.mkdirSync(root,{recursive:true})
   const browser=await chromium.launch({channel:'chrome',headless:true})
   const report={version,browser:browser.version(),cases:{}}
@@ -35,14 +35,19 @@ async function run(){
         const rows=await page.locator('.fui-Breadcrumb__list > li').evaluateAll(items=>items.map(el=>{
           const node=el.querySelector('button,svg')
           const {x,y,width,height}=node.getBoundingClientRect()
-          const {color,backgroundColor,fontSize,fontWeight,borderTopWidth,padding}=getComputedStyle(node)
-          return {x,y,width,height,color,backgroundColor,fontSize,fontWeight,borderTopWidth,padding,
-            label:node.getAttribute('aria-label'),current:node.getAttribute('aria-current'),
+          const {color,backgroundColor,fontSize,fontWeight,borderTopWidth,padding,borderRadius,borderColor,boxShadow}=getComputedStyle(node)
+          return {x,y,width,height,color,backgroundColor,fontSize,fontWeight,borderTopWidth,padding,borderRadius,borderColor,boxShadow,
+            hidden:el.getAttribute('aria-hidden'),label:node.getAttribute('aria-label'),current:node.getAttribute('aria-current'),
             disabled:node.getAttribute('aria-disabled'),glyph:node.querySelector('path')?.getAttribute('d')}
         }))
         assert.equal(rows.length,20)
         const interaction=await page.evaluate(()=>({focus:document.activeElement.getAttribute('aria-label'),events:window.activations}))
-        states[action]={hashes,rows,...interaction}
+        const lists=await page.locator('nav').evaluateAll(nodes=>nodes.map(nav=>({
+          name:nav.getAttribute('aria-label'),role:nav.querySelector('ol').getAttribute('role'),
+          items:nav.querySelectorAll('li:not([aria-hidden="true"])').length
+        })))
+        assert.equal(lists.length,4)
+        states[action]={hashes,rows,lists,...interaction}
       }
       report.cases[key]=states
       await page.close()
