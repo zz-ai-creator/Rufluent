@@ -2,11 +2,11 @@
 
 [简体中文](refactor.zh-CN.md)
 
-Use [Fluent UI React 9.75.0](../catalog/react-v9.json) for behavior and appearance. Existing components supply regression cases. Assess each export independently. The [manifest](../catalog/refactor.json) assigns each of 83 exports, six internal implementations and two additions to one primary stage. Previous results do not establish current conformance.
+Use [Fluent UI React 9.75.0](../catalog/react-v9.json) for behavior and appearance. Existing components supply regression cases. Assess each export independently. The [manifest](../catalog/refactor.json) assigns each of 84 exports, six internal implementations and one planned addition to one primary stage. Previous results do not establish current conformance.
 
 ## R1 · Workspace and theme
 
-Use Ruvue 08fc0dd6d6d97b2a8443135f338ec14f85cfd9b4. This includes stylesheet reuse from e39c543, ancestor selector pruning from 38f6329 and support for logical text alignment and visible glyph overflow. Check the workspace, isolated package imports and asset ownership. Validate 459 tokens per theme and 17 typography presets. Extract shared CSS and rerun behavior, visual and performance baselines.
+Use Ruvue afbc3ce8d4f5532720217c2f7586f4f02a3922d4. This includes stylesheet reuse from e39c543, ancestor selector pruning from 38f6329 and support for logical text alignment and visible glyph overflow. Check the workspace, isolated package imports and asset ownership. Validate 459 tokens per theme and 17 typography presets. Extract shared CSS and rerun behavior, visual and performance baselines.
 
 `RTheme`
 
@@ -24,9 +24,9 @@ Check sizes, appearances, content slots, split actions, disabled behavior, keybo
 
 ## R4 · Forms
 
-Add RTextarea and review internal RFieldSurface and RSpinButton. Exercise IME, selection, undo, validation, descriptions, required fields, rejected controlled updates and group navigation.
+Review internal RFieldSurface and RSpinButton. Exercise IME, selection, undo, validation, descriptions, required fields, rejected controlled updates and group navigation.
 
-`RCheckbox`, `RField`, `RInput`, `RRadio`, `RRadioGroup`, `RSelect`, `RSwitch`
+`RCheckbox`, `RField`, `RInput`, `RTextarea`, `RRadio`, `RRadioGroup`, `RSelect`, `RSwitch`
 
 ## R5 · Composition
 
@@ -191,3 +191,13 @@ python tools/presence_slot.py <cli> <renderer> <engine>
 python tools/presence_updates.py <cli> <renderer> <engine>
 python tools/preset_gallery.py <cli> --ruvis-path <renderer> --engine <engine> --presence
 ```
+
+## Multiline input
+
+Import `RTextarea` from `rufluent`. The [standalone example](../examples/textarea/Fields.ruvue) shows a local model, initial values, and a controlled value. Use `v-model` for two-way editing. For validation before accepting edits, bind `:modelValue` and handle `@update:modelValue`. The handler receives the proposed string including newlines. Leaving the supplied value unchanged rejects the edit.
+
+Set `ariaLabel` or supply a label through `RField`. The editor inherits field size, description, required and validation state. The default appearance is `outline`, the size is `medium` and resizing is off. The `resize` options are `none`, `vertical`, `horizontal` and `both`. Read-only editors remain in the tab order. Disabled editors are skipped.
+
+Run `node textarea.cjs` from `tools/reference` and `python tools/textarea.py <cli> <renderer> <engine>` from the repository root. Compare all five states with stable Chrome frames. The Gallery scenario uses `tools/preset_gallery.py --textarea`. Editing and pixel comparisons have separate results. IME composition, screen reader output and resize dragging require separate verification.
+
+Run `node textarea.cjs --layers` to capture browser compositing reasons and delayed samples in a separate directory without replacing the reference.

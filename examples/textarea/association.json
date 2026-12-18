@@ -1,0 +1,32 @@
+[
+  {
+    "key": "Tab"
+  },
+  {
+    "assertFocused": {
+      "label": "Summary",
+      "role": "TextInput"
+    }
+  },
+  {
+    "inspect": {
+      "label": "Summary",
+      "role": "TextInput"
+    }
+  },
+  {
+    "key": "Tab"
+  },
+  {
+    "assertFocused": {
+      "label": "Comments",
+      "role": "TextInput"
+    }
+  },
+  {
+    "inspect": {
+      "label": "Comments",
+      "role": "TextInput"
+    }
+  }
+]

@@ -13904,7 +13904,8 @@
           "reproduction": null,
           "evidence": []
         }
-      }
+      },
+      "rufluentExport": "RTextarea"
     },
     "Title1": {
       "export": "Title1",
@@ -15539,6 +15540,7 @@
     "Image": "RImage",
     "InlineDrawer": "RInlineDrawer",
     "Input": "RInput",
+    "Textarea": "RTextarea",
     "Label": "RLabel",
     "LargeTitle": "RLargeTitle",
     "Menu": "RMenu",

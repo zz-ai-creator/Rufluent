@@ -1,0 +1,25 @@
+<script setup lang="ts">
+import { RTextarea } from "rufluent"
+const notes = ref("")
+const large = ref("First line\nSecond line")
+const locked = ref("Locked")
+const emit = defineEmits<{ rejected: [request: string] }>()
+function reject(request: string) { emit("rejected", request) }
+</script>
+<template>
+  <div class="page">
+    <RTextarea ariaLabel="Notes" placeholder="Enter notes" v-model="notes"/>
+    <RTextarea ariaLabel="Small" size="small" modelValue="Small"/>
+    <RTextarea ariaLabel="Large" size="large" v-model="large"/>
+    <RTextarea ariaLabel="Read only" readOnly modelValue="Fixed"/>
+    <RTextarea ariaLabel="Disabled" disabled placeholder="Disabled"/>
+    <RTextarea ariaLabel="Invalid" invalid required modelValue="Review"/>
+    <RTextarea ariaLabel="Dark fill" appearance="filled-darker" resize="vertical" modelValue="Vertical"/>
+    <RTextarea ariaLabel="Light fill" appearance="filled-lighter" resize="horizontal" modelValue="Horizontal"/>
+    <RTextarea ariaLabel="Underline" appearance="underline" resize="both" modelValue="Both"/>
+    <RTextarea ariaLabel="Rejected" :modelValue="locked" @update:modelValue="reject"/>
+  </div>
+</template>
+<style scoped>
+.page { display: flex; flex-direction: column; width: 100%; gap: 8px; padding: 16px; }
+</style>

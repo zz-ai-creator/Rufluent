@@ -2,11 +2,11 @@
 
 [English](refactor.md)
 
-以 [Fluent UI React 9.75.0](../catalog/react-v9.json) 为行为和视觉依据。现有组件是回归样本，需逐项验证。[清单](../catalog/refactor.json)按唯一主阶段列出 83 个公开导出、六个内部实现及新增项。分阶段验收，不以旧版测试通过代替当前验证。
+以 [Fluent UI React 9.75.0](../catalog/react-v9.json) 为行为和视觉依据。现有组件是回归样本，需逐项验证。[清单](../catalog/refactor.json)按唯一主阶段列出 84 个公开导出、六个内部实现及新增项。分阶段验收，不以旧版测试通过代替当前验证。
 
 ## R1 · 工程与主题
 
-锁定 Ruvue 远程依赖 08fc0dd6d6d97b2a8443135f338ec14f85cfd9b4，包含 e39c543 的样式复用、38f6329 的不可达祖先选择器过滤、逻辑文本对齐和字形溢出显示。验证工作区、独立包导入和资源归属。对照 459 个主题令牌和 17 个排版预设，提取公共 CSS，复测行为、视觉和性能。
+锁定 Ruvue 远程依赖 afbc3ce8d4f5532720217c2f7586f4f02a3922d4，包含 e39c543 的样式复用、38f6329 的不可达祖先选择器过滤、逻辑文本对齐和字形溢出显示。验证工作区、独立包导入和资源归属。对照 459 个主题令牌和 17 个排版预设，提取公共 CSS，复测行为、视觉和性能。
 
 `RTheme`
 
@@ -24,9 +24,9 @@
 
 ## R4 · 表单
 
-增加 RTextarea，复核内部 RFieldSurface 和 RSpinButton。验证输入法、选区、撤销、校验、描述与必填关联、受控拒绝及组导航。
+复核内部 RFieldSurface 和 RSpinButton。验证输入法、选区、撤销、校验、描述与必填关联、受控拒绝及组导航。
 
-`RCheckbox`, `RField`, `RInput`, `RRadio`, `RRadioGroup`, `RSelect`, `RSwitch`
+`RCheckbox`, `RField`, `RInput`, `RTextarea`, `RRadio`, `RRadioGroup`, `RSelect`, `RSwitch`
 
 ## R5 · 组合组件
 
@@ -191,3 +191,13 @@ python tools/presence_slot.py <cli> <renderer> <engine>
 python tools/presence_updates.py <cli> <renderer> <engine>
 python tools/preset_gallery.py <cli> --ruvis-path <renderer> --engine <engine> --presence
 ```
+
+## 多行输入
+
+从 `rufluent` 导入 `RTextarea`。[独立示例](../examples/textarea/Fields.ruvue)展示了本地模型、初始值和受控写入。双向编辑使用 `v-model`。需要在接受编辑前验证内容时，绑定 `:modelValue` 并处理 `@update:modelValue`。处理函数收到包含换行符的候选字符串，保持传入值不变即可拒绝编辑。
+
+使用 `ariaLabel` 或通过 `RField` 提供标签。编辑器继承字段尺寸、描述、必填和校验状态。默认外观为 `outline`，尺寸为 `medium`，默认关闭拖动调整大小。`resize` 支持 `none`、`vertical`、`horizontal` 和 `both`。Tab 可以聚焦只读编辑器，会跳过禁用编辑器。
+
+在 `tools/reference` 下运行 `node textarea.cjs`，再在仓库根目录运行 `python tools/textarea.py <cli> <renderer> <engine>`。五种状态逐一对照稳定的 Chrome 参考图。Gallery 使用 `tools/preset_gallery.py --textarea`。编辑行为与像素结果分开记录。输入法组合、读屏播报及实际拖动调整尺寸仍需单独验证。
+
+如需核查浏览器图层，可运行 `node textarea.cjs --layers`。该模式保留独立的延迟采样和合成原因，不会替换参考图。

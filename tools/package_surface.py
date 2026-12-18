@@ -31,7 +31,7 @@ def main():
         if name in exports or source not in files:
             raise ValueError(line)
         exports[name]=source
-    for name in ("RSplitButton","RToggleButton","RCompoundButton","RMenuButton","RImage","RAvatar","RTheme","RButton","RText","RInput","RTabList","RPresenceBadge","RCard","RCardHeader","RCardPreview","RCardFooter"):
+    for name in ("RSplitButton","RToggleButton","RCompoundButton","RMenuButton","RImage","RAvatar","RTheme","RButton","RText","RInput","RTextarea","RTabList","RPresenceBadge","RCard","RCardHeader","RCardPreview","RCardFooter"):
         assert name in exports
     assert {"src/index.ts","icons/LICENSE.txt","components/RFieldSurface.ruvue"}<=files
     styles = tomllib.loads((package/"Cargo.toml").read_text())["package"]["metadata"]["ruvue"]["styles"]
@@ -44,7 +44,7 @@ def main():
     assert "RBadgeSurface" not in exports
     assert "RPresetLine" not in exports
     notices = ["LICENSE", *(f"licenses/{name}.txt" for name in
-                  ("microsoft-fluentui","react-components","react-badge","react-avatar","react-theme","react-card","react-image","react-button","tokens"))]
+                  ("microsoft-fluentui","react-components","react-badge","react-avatar","react-theme","react-card","react-image","react-button","react-textarea","tokens"))]
     for notice in notices:
         assert notice in files and (package/notice).read_bytes()==Path(notice).read_bytes(), notice
     for path in Path("apps/gallery").rglob("*.ruvue"):
@@ -69,14 +69,16 @@ kit = {{ package = "rufluent", path = "{package.as_posix()}" }}
 entry = "src/App.ruvue"
 """,encoding="utf8")
         view=app/"src/App.ruvue"
-        for name in ("RButton","RSplitButton","RBody1","RFieldSurface","RPresetLine","RAvatarContent","RBadgeSurface","Button"):
+        for name in ("RButton","RSplitButton","RTextarea","RBody1","RFieldSurface","RPresetLine","RAvatarContent","RBadgeSurface","Button"):
             action = "<Action>Example</Action>" if name=="RBody1" else '<Action label="Test"/>'
+            if name == "RTextarea":
+                action = '<Action ariaLabel="Notes"/>'
             view.write_text(f"""<script setup lang="ts">
 import {{ RText, {name} as Action }} from "kit"
 </script>
 <template><window width="240px" height="80px"><RText>Example</RText>{action}</window></template>
 """)
-            public=name in ("RButton","RSplitButton","RBody1")
+            public=name in ("RButton","RSplitButton","RTextarea","RBody1")
             data=json.loads(run(str(args.cli),"check","--manifest-path",str(manifest),"--json",success=public))
             assert data["ok"]==public
             if not public:

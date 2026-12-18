@@ -1,0 +1,74 @@
+<script setup lang="ts">
+const props = withDefaults(defineProps<{
+  ariaLabel?: string; id?: string; ariaDescribedBy?: string; placeholder?: string
+  readOnly?: boolean; disabled?: boolean; required?: boolean; invalid?: boolean
+  size?: string; appearance?: string; resize?: string
+}>(), {
+  ariaLabel: "", id: "", ariaDescribedBy: "", placeholder: "", readOnly: false,
+  disabled: false, required: false, invalid: false, size: "", appearance: "outline", resize: "none"
+})
+const value = defineModel<string>({ default: "" })
+const field = inject('rufluent.Field', {
+  props: { required: false, size: "medium", label: "" }, error: { value: false },
+  target: { value: "" }, description: { value: "" }
+})
+const controlId = computed<string>(() => props.id || field.target.value)
+const name = computed<string>(() => props.ariaLabel || field.props.label)
+const description = computed<string>(() => [field.description.value, props.ariaDescribedBy].filter(Boolean).join(" "))
+const mandatory = computed<boolean>(() => props.required || field.props.required)
+const error = computed<boolean>(() => props.invalid || field.error.value)
+const small = computed<boolean>(() => (props.size || field.props.size) === "small")
+const large = computed<boolean>(() => (props.size || field.props.size) === "large")
+const underline = computed<boolean>(() => props.appearance === "underline")
+const darkFill = computed<boolean>(() => props.appearance === "filled-darker" || props.appearance === "filled-darker-shadow")
+const lightFill = computed<boolean>(() => props.appearance === "filled-lighter" || props.appearance === "filled-lighter-shadow")
+const shadow = computed<boolean>(() => !props.disabled && (props.appearance === "filled-lighter-shadow" || props.appearance === "filled-darker-shadow"))
+const vertical = computed<boolean>(() => props.resize === "vertical")
+const horizontal = computed<boolean>(() => props.resize === "horizontal")
+const both = computed<boolean>(() => props.resize === "both")
+</script>
+<template>
+  <div class="frame" :class="{ underline: underline, darkFill: darkFill, lightFill: lightFill, error: error, shadow: shadow }" :disabled="disabled">
+    <div class="content" :class="{ small: small, large: large }">
+      <textarea class="editor" :class="{ vertical: vertical, horizontal: horizontal, both: both }"
+                v-model="value" :id="controlId" :aria-label="name" :aria-describedby="description"
+                :required="mandatory" :aria-invalid="error" :disabled="disabled"
+                :readonly="readOnly" :placeholder="placeholder"/>
+    </div>
+    <div class="indicator"/>
+  </div>
+</template>
+<style scoped>
+.frame {
+  display: flex; flex-direction: column; width: 100%; flex: none;
+  border: 1px solid #d1d1d1; border-color: var(--stroke, light-dark(#d1d1d1, #666666)); border-radius: 4px;
+  border-bottom-color: var(--bottomStroke, light-dark(#616161, #adadad));
+  background: var(--surface, light-dark(#ffffff, #292929));
+}
+.frame:hover { border-color: var(--hoverStroke, light-dark(#c7c7c7, #757575)); border-bottom-color: var(--bottomHover, light-dark(#575757, #bdbdbd)); }
+.frame:focus-within { border-color: var(--pressedStroke, light-dark(#b3b3b3, #6b6b6b)); }
+.shadow { box-shadow: var(--shadow2, 0 0 2px light-dark(#0000001f, #0000003d), 0 1px 2px light-dark(#00000024, #00000047)); }
+.underline { border-width: 0px; background: #00000000; }
+.darkFill { background: var(--fieldDarker, light-dark(#f5f5f5, #141414)); border-color: #00000000; }
+.lightFill { border-color: #00000000; }
+.error { border-color: var(--dangerStroke, light-dark(#d13438, #e37d80)); }
+.frame:disabled { background: #00000000; --placeholderInk: var(--disabledInk, light-dark(#bdbdbd, #5c5c5c)); border-color: var(--disabledStroke, light-dark(#e0e0e0, #424242)); }
+.content { display: flex; flex-direction: column; width: 100%; }
+.editor {
+  width: 100%; min-height: 52px; max-height: 260px; padding: 6px 12px; resize: none;
+  font-size: 14px; line-height: 20px; font-weight: 400;
+  color: var(--ink, light-dark(#242424, #ffffff)); background: #00000000;
+}
+.small .editor { min-height: 40px; max-height: 200px; padding: 4px 8px; font-size: 12px; line-height: 16px; }
+.large .editor { min-height: 64px; max-height: 320px; padding: 8px 14px; font-size: 16px; line-height: 22px; }
+.vertical { resize: vertical; }
+.horizontal { resize: horizontal; }
+.both { resize: both; }
+.editor::placeholder { color: var(--placeholderInk, light-dark(#707070, #999999)); }
+.editor:disabled { color: var(--disabledInk, light-dark(#bdbdbd, #5c5c5c)); }
+.editor:focus-visible { outline: none; }
+.indicator { position: absolute; bottom: -1px; left: -1px; right: -1px; height: 2px; }
+.frame { position: relative; padding-bottom: 2px; }
+.frame:focus-within .indicator { background: var(--accent, light-dark(#0f6cbd, #479ef5)); }
+.frame:active .indicator { background: var(--accentPressed, light-dark(#0f548c, #2886de)); }
+</style>

@@ -46,7 +46,8 @@
       "RRadio",
       "RRadioGroup",
       "RSelect",
-      "RSwitch"
+      "RSwitch",
+      "RTextarea"
     ],
     "R5": [
       "RAccordion",
@@ -113,9 +114,6 @@
     ]
   },
   "additions": {
-    "R4": [
-      "RTextarea"
-    ],
     "R6": [
       "RTooltip"
     ]
