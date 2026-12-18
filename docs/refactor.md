@@ -6,7 +6,7 @@ Use [Fluent UI React 9.75.0](../catalog/react-v9.json) for behavior and appearan
 
 ## R1 · Workspace and theme
 
-Use Ruvue d8ba31a71daf40d51b001945ba3e8b483d00263e. This includes stylesheet reuse from e39c543, ancestor selector pruning from 38f6329 and logical text alignment. Check the workspace, isolated package imports and asset ownership. Validate 459 tokens per theme and 17 typography presets. Extract shared CSS and rerun behavior, visual and performance baselines.
+Use Ruvue 68f1fd674c8a1f500eb434218483e458bfe04d9c. This includes stylesheet reuse from e39c543, ancestor selector pruning from 38f6329 and support for logical text alignment and visible glyph overflow. Check the workspace, isolated package imports and asset ownership. Validate 459 tokens per theme and 17 typography presets. Extract shared CSS and rerun behavior, visual and performance baselines.
 
 `RTheme`
 
@@ -64,7 +64,9 @@ Import a named component with `import { RBody1 } from "rufluent"` and supply tex
 
 Check sources with `python tools/presets.py --check`. Capture a stable reference with `node typography.cjs` in tools/reference. From the repository root run `python tools/typography.py <cli> <renderer> quickjs` for the preset set and `python tools/preset_consumer.py <cli> RBody1 --ruvis-path <renderer> --engine quickjs` for isolated imports, text updates, focus order and style isolation. Repeat both with v8. Exercise the Gallery with `python tools/preset_gallery.py <cli> --ruvis-path <renderer> --engine quickjs --theme light --scale 1` for each engine, theme and scale. Run `python tools/preset_results.py RBody1` after all eight combinations. Retain pixel differences.
 
-After the isolated consumer, run `tools/preset_alignment.py` with the same arguments except the component name to check both writing directions, centered ancestor isolation and wrapping. The RBody1 basic contract is covered. Screen reader behavior and fallback fonts remain unverified.
+Run `node preset-alignment.cjs` in tools/reference to capture stable React alignment and wrapping samples for each preset. After the isolated consumer, run `tools/preset_alignment.py` with the same arguments including the component name to check both writing directions, centered ancestor isolation and wrapping. The RBody1 basic contract is covered. Screen reader behavior and fallback fonts remain unverified.
+
+Use `python tools/preset_raster.py` to check all row crops against the original images. The default text and alignment fixtures have independent pixel counts. The alignment fixture compares the full ink and its middle band to account for descenders crossing into adjacent rows. Keep raw differences even when geometry passes.
 
 ## Performance replay
 

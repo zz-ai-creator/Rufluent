@@ -6,7 +6,7 @@
 
 ## R1 · 工程与主题
 
-锁定 Ruvue 远程依赖 d8ba31a71daf40d51b001945ba3e8b483d00263e，包含 e39c543 的样式复用、38f6329 的不可达祖先选择器过滤和逻辑文本对齐。验证工作区、独立包导入和资源归属。对照 459 个主题令牌和 17 个排版预设，提取公共 CSS，复测行为、视觉和性能。
+锁定 Ruvue 远程依赖 68f1fd674c8a1f500eb434218483e458bfe04d9c，包含 e39c543 的样式复用、38f6329 的不可达祖先选择器过滤、逻辑文本对齐和字形溢出显示。验证工作区、独立包导入和资源归属。对照 459 个主题令牌和 17 个排版预设，提取公共 CSS，复测行为、视觉和性能。
 
 `RTheme`
 
@@ -64,7 +64,9 @@
 
 运行 `python tools/presets.py --check` 检查源码。在 tools/reference 下执行 `node typography.cjs` 采集稳定参考。在仓库根目录执行 `python tools/typography.py <cli> <renderer> quickjs` 检查预设集，执行 `python tools/preset_consumer.py <cli> RBody1 --ruvis-path <renderer> --engine quickjs` 单独验证导入、文本更新、焦点顺序及相邻实例的样式隔离。两项都需以 v8 重跑。图库通过 `python tools/preset_gallery.py <cli> --ruvis-path <renderer> --engine quickjs --theme light --scale 1` 验证，组合两种引擎、明暗主题、1× 和 2× 后执行 `python tools/preset_results.py RBody1`。保留像素差异。
 
-在独立消费者之后，用相同的参数运行 `tools/preset_alignment.py`（省略组件名）验证左右书写方向、父级居中隔离和换行。RBody1 的基础契约已覆盖，读屏与字体回退仍待验证。
+在 tools/reference 下执行 `node preset-alignment.cjs`，为每个预设生成稳定的 React 换行和对齐参考。在独立消费者之后，用相同的参数运行 `tools/preset_alignment.py`（传入对应的具名预设）验证左右书写方向、父级居中隔离和换行。RBody1 的基础契约已覆盖，读屏与字体回退仍待验证。
+
+使用 `python tools/preset_raster.py` 将所有行的差异与原图交叉核对。默认文字与对齐场景分别统计像素。对齐场景同时比较完整行与行中部墨迹，以识别降部跨行。几何通过时仍保留原始像素差异。
 
 ## 性能复现
 

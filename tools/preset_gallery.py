@@ -19,17 +19,25 @@ out = Path("target/preset-gallery").resolve()
 out.mkdir(parents=True, exist_ok=True)
 if bool(args.theme) != bool(args.scale):
     parser.error("Specify both theme and scale or omit both to run the full matrix")
+catalog = json.loads(Path("catalog/themes.json").read_bytes())
 binary = None
 cases = [(args.theme,args.scale)] if args.theme else [(t,s) for t in ("light","dark") for s in (1,2)]
 for theme, scale in cases:
     key = f"{args.engine}-{theme}-{scale}"
     png = out / f"{key}.png"
     scenario = out / f"{key}-steps.json"
-    steps = [{"click":"Typography"}, {"assertVisible":"Body1"},
-             {"assertStyle":{"label":"Body1","fontSize":14,"fontWeight":400,
-                             "color":"#242424" if theme=="light" else "#ffffff"}},
-             {"screenshot":png.as_posix()}, {"click":"Arabic"}, {"assertVisible":"Body1"},
-             {"click":"English"}, {"click":"Buttons"}, {"assertVisible":"Primary"}]
+    steps = [{"click":"Typography"}]
+    tokens = catalog["themes"]["web"+theme.title()+"Theme"]
+    for token, spec in catalog["typography"].items():
+        label = token[0].upper()+token[1:]
+        size = int(tokens[spec["fontSize"][6:-1]].removesuffix("px"))
+        weight = int(tokens[spec["fontWeight"][6:-1]])
+        steps.extend([{"assertVisible":label},
+                      {"assertStyle":{"label":label,"fontSize":size,"fontWeight":weight,
+                                      "color":tokens["colorNeutralForeground1"]}}])
+    steps.extend([{"screenshot":png.as_posix()}, {"click":"Arabic"}, {"assertVisible":"Body1"},
+                  {"assertVisible":"مرحبا بالعالم"}, {"click":"English"},
+                  {"click":"Buttons"}, {"assertVisible":"Primary"}])
     scenario.write_bytes(json.dumps(steps).encode())
     if binary is None:
         result = subprocess.run([args.cli, "test", "-p", "rufluent-gallery", "--engine", args.engine,

@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { RTheme, RLabel, RMenu, RMenuButton, RSplitButton, RMenuPopover, RMenuList, RMenuItem, RCard, RCardHeader, RCardFooter, RCardPreview, RButton, RCompoundButton, RToggleButton, RInput, RSelect, RSwitch, RCheckbox, RTabList, RTab, RPresenceBadge, RProgressBar, RTitle2, RSubtitle1, RCaption1, RBody1, RBody1Strong } from "rufluent"
+import { RTheme, RLabel, RMenu, RMenuButton, RSplitButton, RMenuPopover, RMenuList, RMenuItem, RCard, RCardHeader, RCardFooter, RCardPreview, RButton, RCompoundButton, RToggleButton, RInput, RSelect, RSwitch, RCheckbox, RTabList, RTab, RPresenceBadge, RProgressBar, RTitle2, RSubtitle1, RCaption1, RBody1, RBody1Strong, RBody1Stronger, RBody2, RCaption1Strong, RCaption1Stronger, RCaption2, RCaption2Strong, RDisplay, RLargeTitle, RSubtitle2, RSubtitle2Stronger, RTitle1, RTitle3 } from "rufluent"
 
 const splitOpen = ref(false)
 const actionsOpen = ref(false)
@@ -141,9 +141,29 @@ function clear(label: string) { query.value = "" }
                 <RTab label="Arabic" value="Arabic"/>
               </RTabList>
               <div class="sample" :class="{ rtl }"><RTitle2><text>{{ greeting }}</text></RTitle2></div>
-              <RBody1>Body1</RBody1>
-              <RBody1Strong><text>{{ greeting }}</text></RBody1Strong>
-              <RCaption1><text>{{ greeting }}</text></RCaption1>
+              <div class="scaleGrid">
+                <div class="scaleColumn">
+                  <RBody1>Body1</RBody1>
+                  <RBody1Strong>Body1Strong</RBody1Strong>
+                  <RBody1Stronger>Body1Stronger</RBody1Stronger>
+                  <RBody2>Body2</RBody2>
+                  <RCaption1>Caption1</RCaption1>
+                  <RCaption1Strong>Caption1Strong</RCaption1Strong>
+                  <RCaption1Stronger>Caption1Stronger</RCaption1Stronger>
+                  <RCaption2>Caption2</RCaption2>
+                  <RCaption2Strong>Caption2Strong</RCaption2Strong>
+                  <RSubtitle2>Subtitle2</RSubtitle2>
+                  <RSubtitle2Stronger>Subtitle2Stronger</RSubtitle2Stronger>
+                  <RSubtitle1>Subtitle1</RSubtitle1>
+                </div>
+                <div class="scaleColumn">
+                  <RTitle1>Title1</RTitle1>
+                  <RTitle2>Title2</RTitle2>
+                  <RTitle3>Title3</RTitle3>
+                  <RLargeTitle>LargeTitle</RLargeTitle>
+                  <RDisplay>Display</RDisplay>
+                </div>
+              </div>
             </div>
             <div v-show="selected === 'Cards'" class="cards">
               <RCard>
@@ -183,6 +203,8 @@ function clear(label: string) { query.value = "" }
 .column { display: flex; width: 100%; flex-direction: column; gap: 20px; align-items: flex-start; }
 .row { display: flex; align-items: center; gap: 12px; }
 .field { display: flex; width: 288px; flex-direction: column; }
+.scaleGrid { display: flex; width: 100%; gap: 24px; align-items: flex-start; }
+.scaleColumn { display: flex; flex-direction: column; flex: 1 1 0px; gap: 4px; align-items: flex-start; }
 .sample { width: 100%; }
 .rtl { display: flex; direction: rtl; justify-content: flex-end; }
 .cards { display: flex; width: 400px; flex-direction: column; gap: 16px; }

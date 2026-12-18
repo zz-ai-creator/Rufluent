@@ -8,7 +8,7 @@ const nowrap = computed<boolean>(() => !props.wrap)
   <div class="line" :class="{ center, end, nowrap, block, italic, underline }"><slot/></div>
 </template>
 <style scoped>
-.line { display: block; text-align: start; white-space: normal; }
+.line { display: block; overflow: visible; text-align: start; white-space: normal; }
 .block { width: 100%; }
 .center { text-align: center; }
 .end { text-align: end; }

@@ -55,7 +55,7 @@ for key,case in ref["cases"].items():
         color = bytes(map(int,re.findall(r"\d+",row["color"]))).hex()
         steps.append({"assertStyle":dict(label=row["text"],color="#"+color,
             fontSize=int(row["fontSize"][:-2]),fontWeight=int(row["fontWeight"]))})
-    scenario = out/(key+".json")
+    scenario = out/(engine+"-"+key+".json")
     scenario.write_text(json.dumps(steps))
     trace = run("test","--scenario",str(scenario))
     if len(trace["steps"])!=len(steps) or not all(s["ok"] for s in trace["steps"]):
