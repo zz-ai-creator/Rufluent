@@ -9,14 +9,14 @@ const code=require('esbuild').buildSync({entryPoints:['preset-alignment.jsx'],bu
 async function main(){
   const browser=await chromium.launch({channel:'chrome',headless:true,args:['--disable-crash-reporter','--disable-breakpad']})
   try {
-    for(const [token,style] of Object.entries(catalog.typography)){
+    for(const [token,style] of Object.entries({...catalog.typography,text:catalog.typography.body1})){
       const name=token[0].toUpperCase()+token.slice(1)
       if(process.argv.length>2 && !process.argv.slice(2).includes('R'+name))continue
       const dir='../../target/presets/R'+name+'/web'
       fs.mkdirSync(dir,{recursive:true})
       const metric=prop=>parseInt(catalog.themes.webLightTheme[style[prop].slice(6,-1)],10)
       const font=metric('fontSize'),line=metric('lineHeight')
-      const width=Math.max(240,10*font),narrow=name==='Body1'?62:4*font
+      const width=Math.max(240,10*font),narrow=['Body1','Text'].includes(name)?62:4*font
       const report={version,browser:browser.version(),cases:{}}
       for(const scheme of ['light','dark'])for(const scale of [1,2]){
         const page=await browser.newPage({viewport:{width,height:9*line},deviceScaleFactor:scale})

@@ -7,10 +7,12 @@ import sys
 from PIL import Image
 
 name = sys.argv[1]
+suite = "text" if name == "RText" else "typography"
+label = "Medium text" if name == "RText" else name[1:]
 report = {}
 engines = ("quickjs", "v8")
 root = Path("target")
-web = json.loads(Path(".local/m10/typography/reference.json").read_bytes())
+web = json.loads((Path(".local/m10")/suite/"reference.json").read_bytes())
 if web["version"] != "9.75.0":
     raise ValueError(web["version"])
 for theme in ("light", "dark"):
@@ -18,7 +20,7 @@ for theme in ("light", "dark"):
         key = f"{theme}-{scale}"
         results = {}
         for engine in engines:
-            matrix = json.loads((root / "typography" / f"typography-{engine}.json").read_bytes())
+            matrix = json.loads((root / suite / f"{suite}-{engine}.json").read_bytes())
             if matrix["issues"] or matrix["engine"] != engine:
                 raise ValueError(matrix["issues"])
             for path, expected in matrix["sources"].items():
@@ -27,11 +29,17 @@ for theme in ("light", "dark"):
             case = matrix["cases"][key]
             if case["frames"] != web["cases"][key]["hashes"] or len(set(case["frames"])) != 1:
                 raise ValueError("Reference drift")
-            row, = [r for r in case["rows"] if r["reference"]["text"] == name[1:]]
+            if name == "RText":
+                if len(case["rows"]) != 14 or case["differentPixels"]:
+                    raise ValueError(key)
+                row = {metric:max(item[metric] for item in case["rows"])
+                       for metric in ("edgeError","inkError","differentPixels")}
+            else:
+                row, = [r for r in case["rows"] if r["reference"]["text"] == name[1:]]
             if row["edgeError"] > 1 or row["inkError"] > 1:
                 raise ValueError(row)
             frames = {}
-            for folder, count in [(root/"preset-gallery",42),(root/"presets"/name,10)]:
+            for folder, count in [(root/"preset-gallery",44),(root/"presets"/name,10)]:
                 source = folder/f"{engine}-{key}.json"
                 data = json.loads(source.read_bytes())
                 if (not data["ok"] or data["diagnostics"] or data["engine"] != engine
@@ -39,8 +47,8 @@ for theme in ("light", "dark"):
                     raise ValueError(source)
                 if folder.name == "preset-gallery":
                     steps = json.loads((folder/f"{engine}-{key}-steps.json").read_bytes())
-                    if ({"assertVisible":name[1:]} not in steps or
-                            not any(s.get("assertStyle",{}).get("label")==name[1:] for s in steps)):
+                    if ({"assertVisible":label} not in steps or
+                            not any(s.get("assertStyle",{}).get("label")==label for s in steps)):
                         raise ValueError("Missing Gallery checks for "+name)
                 with Image.open(source.with_suffix(".png")) as image:
                     frames[folder.name] = sha256(image.convert("RGB").tobytes()).hexdigest()

@@ -35,7 +35,10 @@ for theme, scale in cases:
         steps.extend([{"assertVisible":label},
                       {"assertStyle":{"label":label,"fontSize":size,"fontWeight":weight,
                                       "color":tokens["colorNeutralForeground1"]}}])
-    steps.extend([{"screenshot":png.as_posix()}, {"click":"Arabic"}, {"assertVisible":"Body1"},
+    steps.extend([{"assertVisible":"Medium text"},
+                  {"assertStyle":{"label":"Medium text","fontSize":14,"fontWeight":500,
+                                  "color":tokens["colorNeutralForeground1"]}},
+                  {"screenshot":png.as_posix()}, {"click":"Arabic"}, {"assertVisible":"Body1"},
                   {"assertVisible":"مرحبا بالعالم"}, {"click":"English"},
                   {"click":"Buttons"}, {"assertVisible":"Primary"}])
     scenario.write_bytes(json.dumps(steps).encode())

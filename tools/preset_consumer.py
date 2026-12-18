@@ -13,6 +13,7 @@ parser.add_argument("--engine", choices=["quickjs","v8"], required=True)
 args = parser.parse_args()
 data = json.loads(Path("catalog/themes.json").read_bytes())
 names = {"R"+key[0].upper()+key[1:]:key for key in data["typography"]}
+names["RText"] = "body1"
 token = names[args.name]
 out = Path("target/presets").resolve() / args.name
 out.mkdir(parents=True,exist_ok=True)

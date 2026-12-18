@@ -6,7 +6,7 @@
 
 ## R1 · 工程与主题
 
-锁定 Ruvue 远程依赖 68f1fd674c8a1f500eb434218483e458bfe04d9c，包含 e39c543 的样式复用、38f6329 的不可达祖先选择器过滤、逻辑文本对齐和字形溢出显示。验证工作区、独立包导入和资源归属。对照 459 个主题令牌和 17 个排版预设，提取公共 CSS，复测行为、视觉和性能。
+锁定 Ruvue 远程依赖 c30f2b1c25a626c615cfaadd4a096deaa964fe5b，包含 e39c543 的样式复用、38f6329 的不可达祖先选择器过滤、逻辑文本对齐和字形溢出显示。验证工作区、独立包导入和资源归属。对照 459 个主题令牌和 17 个排版预设，提取公共 CSS，复测行为、视觉和性能。
 
 `RTheme`
 
@@ -67,6 +67,8 @@
 在 tools/reference 下执行 `node preset-alignment.cjs`，为每个预设生成稳定的 React 换行和对齐参考。在独立消费者之后，用相同的参数运行 `tools/preset_alignment.py`（传入对应的具名预设）验证左右书写方向、父级居中隔离和换行。RBody1 的基础契约已覆盖，读屏与字体回退仍待验证。
 
 使用 `python tools/preset_raster.py` 将所有行的差异与原图交叉核对。默认文字与对齐场景分别统计像素。对齐场景同时比较完整行与行中部墨迹，以识别降部跨行。几何通过时仍保留原始像素差异。
+
+在 tools/reference 中运行 `node typography.cjs text` 和 `node preset-alignment.cjs RText` 采集参考图。两个引擎分别运行 `python tools/typography.py <cli> <renderer> <engine> text`，每个引擎构建一次独立消费者，并用同一二进制重放四种配置。完成上述独立导入、对齐和 Gallery 检查后运行 `python tools/preset_results.py RText`。14 行样本覆盖十档字号和四档字重。行内流式排版、省略号、删除线、两端对齐、读屏输出及跨字体族回退仍待验证。
 
 ## 性能复现
 

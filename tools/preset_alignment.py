@@ -10,6 +10,7 @@ parser = argparse.ArgumentParser(description=__doc__)
 parser.add_argument("cli", type=Path)
 catalog = json.loads(Path("catalog/themes.json").read_bytes())
 names = {"R"+k[0].upper()+k[1:]:k for k in catalog["typography"]}
+names["RText"] = "body1"
 parser.add_argument("name", nargs="?", default="RBody1", choices=names)
 parser.add_argument("--engine", required=True, choices=["quickjs", "v8"])
 parser.add_argument("--ruvis-path", type=Path, required=True)
@@ -19,7 +20,7 @@ tokens = catalog["themes"]["webLightTheme"]
 font = int(tokens[spec["fontSize"][6:-1]].removesuffix("px"))
 line = int(tokens[spec["lineHeight"][6:-1]].removesuffix("px"))
 width = max(240, 10*font)
-narrow = 62 if args.name=="RBody1" else 4*font
+narrow = 62 if args.name in ("RBody1","RText") else 4*font
 root = Path("target/presets").resolve() / args.name
 manifest = root / "Cargo.toml"
 if not manifest.exists():

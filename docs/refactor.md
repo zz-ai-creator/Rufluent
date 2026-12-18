@@ -6,7 +6,7 @@ Use [Fluent UI React 9.75.0](../catalog/react-v9.json) for behavior and appearan
 
 ## R1 · Workspace and theme
 
-Use Ruvue 68f1fd674c8a1f500eb434218483e458bfe04d9c. This includes stylesheet reuse from e39c543, ancestor selector pruning from 38f6329 and support for logical text alignment and visible glyph overflow. Check the workspace, isolated package imports and asset ownership. Validate 459 tokens per theme and 17 typography presets. Extract shared CSS and rerun behavior, visual and performance baselines.
+Use Ruvue c30f2b1c25a626c615cfaadd4a096deaa964fe5b. This includes stylesheet reuse from e39c543, ancestor selector pruning from 38f6329 and support for logical text alignment and visible glyph overflow. Check the workspace, isolated package imports and asset ownership. Validate 459 tokens per theme and 17 typography presets. Extract shared CSS and rerun behavior, visual and performance baselines.
 
 `RTheme`
 
@@ -67,6 +67,8 @@ Check sources with `python tools/presets.py --check`. Capture a stable reference
 Run `node preset-alignment.cjs` in tools/reference to capture stable React alignment and wrapping samples for each preset. After the isolated consumer, run `tools/preset_alignment.py` with the same arguments including the component name to check both writing directions, centered ancestor isolation and wrapping. The RBody1 basic contract is covered. Screen reader behavior and fallback fonts remain unverified.
 
 Use `python tools/preset_raster.py` to check all row crops against the original images. The default text and alignment fixtures have independent pixel counts. The alignment fixture compares the full ink and its middle band to account for descenders crossing into adjacent rows. Keep raw differences even when geometry passes.
+
+For `RText`, capture `node typography.cjs text` and `node preset-alignment.cjs RText` in tools/reference. Run `python tools/typography.py <cli> <renderer> <engine> text` for both engines. Each engine builds one isolated consumer and replays all four configurations against the same binary. Run the consumer, alignment and Gallery checks above, then `python tools/preset_results.py RText`. The 14 rows cover ten sizes and four weights. These checks do not establish inline flow, ellipsis, strikethrough, justified text, screen reader output or fallback across font families.
 
 ## Performance replay
 

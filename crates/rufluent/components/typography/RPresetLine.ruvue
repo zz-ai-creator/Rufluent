@@ -5,7 +5,9 @@ const end = computed<boolean>(() => props.align === "end")
 const nowrap = computed<boolean>(() => !props.wrap)
 </script>
 <template>
-  <div class="line" :class="{ center, end, nowrap, block, italic, underline }"><slot/></div>
+  <div class="line" :class="{ center, end, nowrap, block }">
+    <div class="decoration" :class="{ italic, underline }"><slot/></div>
+  </div>
 </template>
 <style scoped>
 .line { display: block; overflow: visible; text-align: start; white-space: normal; }
@@ -13,6 +15,7 @@ const nowrap = computed<boolean>(() => !props.wrap)
 .center { text-align: center; }
 .end { text-align: end; }
 .nowrap { white-space: nowrap; overflow: hidden; }
+.decoration { overflow: visible; }
 .italic { font-style: italic; }
 .underline { text-decoration: underline; }
 </style>

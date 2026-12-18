@@ -1,5 +1,6 @@
 """Verify every preset's resolved style, bounds and rendered ink against React."""
 import json
+import os
 from pathlib import Path
 import re
 import sys
@@ -8,7 +9,6 @@ import subprocess
 
 from PIL import Image, ImageChops
 from evidence import digest
-import preview
 
 cli,renderer,engine = sys.argv[1:4]
 suite = sys.argv[4] if len(sys.argv)>4 else "typography"
@@ -23,16 +23,18 @@ files = [entry,entry.with_name("Samples.ruvue" if samples else "Presets.ruvue"),
          *[Path("tools/reference")/n for n in ("typography.cjs","typography.jsx","stable.cjs","package-lock.json")]]
 out = Path("target") / suite
 out.mkdir(parents=True, exist_ok=True)
-if not samples:
-    files.extend([entry.with_name("Cargo.toml"), Path("crates/rufluent/themes/typography.css"),
-                  Path("crates/rufluent/src/index.ts"), Path("crates/rufluent/Cargo.toml")])
-    for name in ["App.ruvue","Presets.ruvue","Cargo.toml","src/lib.rs"]:
-        (out/name).parent.mkdir(parents=True,exist_ok=True)
-        shutil.copyfile(entry.parent/name,out/name)
+if samples:
+    files.append(Path("crates/rufluent/components/typography/RPresetLine.ruvue"))
+files.extend([entry.with_name("Cargo.toml"), Path("crates/rufluent/themes/typography.css"),
+              Path("crates/rufluent/src/index.ts"), Path("crates/rufluent/Cargo.toml")])
+for name in ["App.ruvue","Samples.ruvue" if samples else "Presets.ruvue","Cargo.toml","src/lib.rs"]:
+    (out/name).parent.mkdir(parents=True,exist_ok=True)
+    shutil.copyfile(entry.parent/name,out/name)
 report = dict(engine=engine,cliSha256=digest(Path(cli)),browser=ref["browser"],version=ref["version"],
               sources={p.as_posix():digest(p) for p in files},cases={},issues=[])
 if ref["version"]!="9.75.0" or set(ref["cases"])!={"light-1","light-2","dark-1","dark-2"}:
     raise ValueError("Unexpected typography reference")
+binary = None
 for key,case in ref["cases"].items():
     theme,ratio = key.split("-")
     scale = int(ratio)
@@ -40,14 +42,31 @@ for key,case in ref["cases"].items():
     if case["hashes"]!=[digest(web)]*5 or len(case["rows"])!=(14 if samples else 17):
         raise ValueError("Unstable or incomplete Web capture")
     def run(action,*args):
-        cmd = [cli,action,str(entry),"--backend","ruvis","--ruvis-path",renderer,
-               "--theme",theme,"--scale",ratio,"--engine",engine,"--json",*args]
-        if not samples:
-            cmd[2:3] = ["--manifest-path", str(out/"Cargo.toml")]
-        result = (preview.run if samples else subprocess.run)(cmd,capture_output=True,encoding="utf8",timeout=150)
-        data = json.loads(result.stdout)
-        if result.returncode or not data["ok"] or data["engine"]!=engine:
-            raise RuntimeError(data["diagnostics"])
+        global binary
+        if binary is None:
+            cmd = [cli, action, "--manifest-path", str(out/"Cargo.toml"), "--backend", "ruvis",
+                   "--ruvis-path", renderer, "--theme", theme, "--scale", ratio,
+                   "--engine", engine, "--json", *args]
+            env = dict(os.environ, RUVUE_DEV_HOST="off", RUVUE_OUTPUT_DIR=str((out/"compiled").resolve())) if samples else None
+            result = subprocess.run(cmd, capture_output=True, env=env, timeout=240)
+            data = json.loads(result.stdout)
+            if result.returncode or not data["ok"] or data["engine"] != engine or data["diagnostics"]:
+                raise RuntimeError(data["diagnostics"])
+            if samples:
+                binary = Path(data["executable"]).resolve(strict=True)
+                if not binary.is_relative_to(Path("target").resolve()):
+                    raise ValueError(binary)
+                report["binarySha256"] = digest(binary)
+        else:
+            if digest(binary) != report["binarySha256"]:
+                raise RuntimeError("Consumer changed during replay")
+            opts = dict(command=action, theme=theme, scale=scale)
+            if action == "test":
+                opts["scenario"] = str(Path(args[1]).resolve())
+            result = subprocess.run([binary,json.dumps(opts)], capture_output=True, timeout=30, check=True)
+            data = json.loads(result.stdout)
+            if data.get("diagnostics") or not data.get("ok",True):
+                raise RuntimeError(data.get("diagnostics"))
         return data
     native = out/(key+"-"+engine+".png")
     steps = [{"screenshot":native.as_posix()}]
@@ -68,7 +87,7 @@ for key,case in ref["cases"].items():
     for row in case["rows"]:
         node, = [n for n in nodes if n["text"]==row["text"]]
         box = node["bounds"]
-        if not samples and (node["label"] != row["text"] or node["focused"] or node["disabled"]):
+        if (node["label"] != row["text"] or node["focused"] or node["disabled"]):
             report["issues"].append([key,row["text"],"text semantics"])
         def edges(b):
             return b["x"],b["y"],b["x"]+b["width"],b["y"]+b["height"]
@@ -83,7 +102,7 @@ for key,case in ref["cases"].items():
         r, g, b_channel = ImageChops.difference(*[im.crop(region) for im in images]).split()
         changed = r.width*r.height - ImageChops.lighter(ImageChops.lighter(r,g),b_channel).histogram()[0]
         rows.append(dict(differentPixels=changed,reference=row,native=box,ink=[a,b],edgeError=delta,inkError=error))
-        if delta>1 or error>1:
+        if delta>1 or error>1 or (samples and changed):
             report["issues"].append([key,row["text"],delta,error])
     delta_image = ImageChops.difference(*images)
     red, green, blue = delta_image.split()
