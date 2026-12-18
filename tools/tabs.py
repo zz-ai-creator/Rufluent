@@ -7,7 +7,7 @@ from evidence import digest
 import preview
 
 cli,renderer,engine = sys.argv[1:]
-root = Path(".local/m10/tabs")
+root = Path("target/tabs")
 ref = json.loads((root/"reference.json").read_text())
 entry = Path("examples/tabs/App.ruvue")
 files = [entry,entry.with_name("Tabs.ruvue"),Path("tools/tabs.py"),Path("tools/preview.py"),
@@ -80,10 +80,14 @@ for key,case in ref["cases"].items():
     output["lists"] = [n["label"] for n in nodes if n["role"]=="TabList"]
     if output["lists"]!=["medium","small","large","vertical"]:
         report["issues"].append([key,"lists"])
+    orientations = [n["orientation"] for n in nodes if n["role"]=="TabList"]
+    if orientations!=["horizontal"]*3+["vertical"]:
+        report["issues"].append([key,"orientation",orientations])
     indices = [i for i,n in enumerate(nodes) if n["role"]=="Tab"]
     for i,row in zip(indices,states["rest"]["rows"],strict=True):
         node = nodes[i]
-        if node["role"]!="Tab" or node["selected"]!=(node["label"].startswith("Home ")):
+        selected = None if row["disabled"] else node["label"].startswith("Home ")
+        if node["role"]!="Tab" or node["selected"]!=selected or node["disabled"]!=row["disabled"]:
             report["issues"].append([key,"role",node["label"],node["role"]])
         for tag,offset in (("root",0),("text",2)):
             box = nodes[i+offset]["layoutBounds"]
@@ -92,6 +96,8 @@ for key,case in ref["cases"].items():
             if delta>1:
                 report["issues"].append([key,"geometry",node["label"],tag,delta])
     for name,state in states.items():
+        if state["hashes"]!=[digest(root/f"{key}-{name}.png")]*5:
+            raise ValueError("Unstable tab reference")
         images = [Image.open(root/f"{key}-{name}{suffix}.png").convert("RGB") for suffix in ("","-"+engine)]
         if any(im.size!=(360*scale,360*scale) for im in images):
             raise ValueError("Incorrect tab viewport")
@@ -124,6 +130,8 @@ for key,case in ref["cases"].items():
         diff = ImageChops.difference(*images)
         output["states"][name] = dict(reference=state,samples=samples,thickness=thickness,
             changedPixels=sum(n for n,c in diff.getcolors(diff.width*diff.height) if c!=(0,0,0)))
+        if diff.getbbox():
+            report["issues"].append([key,"pixels",name,diff.getbbox()])
     steps = []
     for step in case["trace"]:
         steps.extend([{"key":step["action"]},{"assertFocused":nodes[indices[step["focused"]]]["label"]}])
@@ -131,6 +139,6 @@ for key,case in ref["cases"].items():
     output["keyboard"] = dict(reference=case["trace"],failure=keyboard.get("failure"),events=keyboard.get("events",[]))
     if keyboard.get("failure") or [[e["name"],e["args"]] for e in keyboard["events"]]!=expected_events(case["trace"][-1]["changes"]):
         report["issues"].append([key,"keyboard",keyboard.get("failure")])
-Path(f"catalog/tabs-{engine}.json").write_text(json.dumps(report,indent=2)+"\n",newline="\n")
+Path(f"target/tabs/{engine}.json").write_text(json.dumps(report,indent=2)+"\n",newline="\n")
 print(engine,len(report["issues"]),[i for i in report["issues"] if i[1] not in ("role","geometry")][:6])
 sys.exit(int(bool(report["issues"])))

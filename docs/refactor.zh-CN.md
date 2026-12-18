@@ -6,7 +6,7 @@
 
 ## R1 · 工程与主题
 
-锁定 Ruvue 远程依赖 417d0e49abcaab4a0f2bfc085f38d08346580193，包含 e39c543 的样式复用、38f6329 的不可达祖先选择器过滤、逻辑文本对齐和字形溢出显示。验证工作区、独立包导入和资源归属。对照 459 个主题令牌和 17 个排版预设，提取公共 CSS，复测行为、视觉和性能。
+锁定 Ruvue 远程依赖 99efa70d08689b3d1447092f261265d80d3955d6，包含 e39c543 的样式复用、38f6329 的不可达祖先选择器过滤、逻辑文本对齐和字形溢出显示。验证工作区、独立包导入和资源归属。对照 459 个主题令牌和 17 个排版预设，提取公共 CSS，复测行为、视觉和性能。
 
 `RHighContrast`, `RTheme`
 
@@ -255,3 +255,11 @@ python tools/preset_gallery.py <cli> --ruvis-path <renderer> --engine <engine> -
 在 `tools/reference` 运行 `node spin-button.cjs` 和 `node spin-states.cjs`。在根目录依次运行 `python tools/spin_checks.py <cli> <renderer>`、`python tools/spin_visual.py` 和 `python tools/spin_states.py`。每个引擎分别运行 `python tools/spin_controlled.py <cli> <renderer> <engine>`。Gallery 测试使用 `--spin`。
 
 拒绝编辑时，显示值与无障碍数值同步恢复。Chromium 中的 Fluent UI React 有时在 `aria-valuenow` 中保留已拒绝的数字。对照测试单独记录此差异。圆角和箭头仍有光栅化差异。尚未验证指针长按连发和读屏播报。
+
+## 标签页
+
+从 `rufluent` 导入 `RTabList` 和 `RTab`。用 `ariaLabel` 命名列表，每个标签提供唯一的字符串 `value` 和可见的 `label`。本地选择使用 `defaultSelectedValue`，双向绑定使用 `v-model`。父组件可保持绑定值不变来拒绝请求。重复激活也会通过 `tabSelect` 报告请求值。
+
+方向键移动焦点，Enter 或空格选择当前项。开启 `selectTabOnFocus` 后，获得焦点即请求选择。列表统一设置 `vertical`、`size`、`disabled` 和默认开启的 `reserveSelectedTabSpace`。禁用项省略选中语义，预留宽度的文字不进入无障碍树。
+
+在 `tools/reference` 运行 `node tabs.cjs` 和 `node tab-focus.cjs`。在仓库根目录对两个引擎分别运行 `python tools/tabs.py CLI RUVIS ENGINE` 和 `python tools/tab_focus.py CLI RUVIS ENGINE`。`examples/tabs` 的公开导入示例覆盖手动与自动选择。Gallery 的 `--tabs` 场景分别检查主题与语言。像素差异与焦点、事件顺序、选中状态独立记录。

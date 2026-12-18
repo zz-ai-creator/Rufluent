@@ -6,7 +6,7 @@ Use [Fluent UI React 9.75.0](../catalog/react-v9.json) for behavior and appearan
 
 ## R1 · Workspace and theme
 
-Use Ruvue 417d0e49abcaab4a0f2bfc085f38d08346580193. This includes stylesheet reuse from e39c543, ancestor selector pruning from 38f6329 and support for logical text alignment and visible glyph overflow. Check the workspace, isolated package imports and asset ownership. Validate 459 tokens per theme and 17 typography presets. Extract shared CSS and rerun behavior, visual and performance baselines.
+Use Ruvue 99efa70d08689b3d1447092f261265d80d3955d6. This includes stylesheet reuse from e39c543, ancestor selector pruning from 38f6329 and support for logical text alignment and visible glyph overflow. Check the workspace, isolated package imports and asset ownership. Validate 459 tokens per theme and 17 typography presets. Extract shared CSS and rerun behavior, visual and performance baselines.
 
 `RHighContrast`, `RTheme`
 
@@ -255,3 +255,11 @@ Run `node select-options.cjs` in `tools/reference`. Pass the printed directory's
 Run `node spin-button.cjs` and `node spin-states.cjs` in `tools/reference`. From the root run `python tools/spin_checks.py <cli> <renderer>`, then `python tools/spin_visual.py` and `python tools/spin_states.py`. Run `python tools/spin_controlled.py <cli> <renderer> <engine>` for each engine. The Gallery test uses `--spin`.
 
 A rejected edit restores the displayed number and its accessible value together. In Chromium, Fluent UI React can retain the rejected number in `aria-valuenow`. The comparison records this difference. Corners and arrow rasterization still differ. Held pointer repeat and screen reader announcements remain unverified.
+
+## Tabs
+
+Import `RTabList` and `RTab` from `rufluent`. Supply an accessible list name with `ariaLabel` and a unique string `value` and visible `label` per tab. Set `defaultSelectedValue` for local selection or bind `v-model`. A parent can reject a request by leaving its bound value unchanged. `tabSelect` reports the requested value even for repeated activation.
+
+Arrow keys move focus. Enter or Space selects the focused tab. Enable `selectTabOnFocus` to request selection on focus. The list owns `vertical`, `size`, `disabled` and `reserveSelectedTabSpace` (on by default). Disabled tabs omit the selected state. Reserved captions stay out of the accessibility tree.
+
+Run `node tabs.cjs` and `node tab-focus.cjs` in `tools/reference`. From the repository root run `python tools/tabs.py CLI RUVIS ENGINE` and `python tools/tab_focus.py CLI RUVIS ENGINE` for both engines. The public examples in `examples/tabs` cover manual and automatic selection. The Gallery scenario `--tabs` checks theme and language independently. Pixel comparisons remain separate from focus, event order and selection checks.

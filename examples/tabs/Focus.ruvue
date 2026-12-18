@@ -1,0 +1,24 @@
+<script setup lang="ts">
+import { RTheme, RTabList, RTab } from "rufluent"
+const fixed = ref("one")
+function reject(value: string) {}
+</script>
+<template>
+  <window width="360px" height="360px">
+    <RTheme>
+      <RTabList ariaLabel="Group 0" defaultSelectedValue="one" selectTabOnFocus>
+        <RTab value="one" label="One 0"/>
+        <RTab value="two" label="Two 0"/>
+      </RTabList>
+      <RTabList ariaLabel="Group 1" :modelValue="fixed" @update:modelValue="reject">
+        <RTab value="one" label="One 1"/>
+        <RTab value="two" label="Two 1"/>
+      </RTabList>
+      <RTabList ariaLabel="Group 2" defaultSelectedValue="two" disabled>
+        <RTab value="one" label="One 2"/>
+        <RTab value="two" label="Two 2"/>
+      </RTabList>
+      <button aria-label="After"><text>After</text></button>
+    </RTheme>
+  </window>
+</template>

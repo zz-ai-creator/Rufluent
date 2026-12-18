@@ -1,6 +1,5 @@
 <script setup>
-import RTab from '../../crates/rufluent/components/navigation/RTab.ruvue'
-import RTabList from '../../crates/rufluent/components/navigation/RTabList.ruvue'
+import { RTab, RTabList } from "rufluent"
 const medium = ref("home")
 const small = ref("home")
 const large = ref("home")
@@ -35,5 +34,5 @@ const column = ref("home")
   </div>
 </template>
 <style scoped>
-.stack { padding: 16px; gap: 16px; flex-direction: column; align-items: flex-start; }
+.stack { display: flex; padding: 16px; gap: 16px; flex-direction: column; align-items: flex-start; }
 </style>

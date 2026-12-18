@@ -6,7 +6,7 @@ const version=JSON.parse(fs.readFileSync('node_modules/@fluentui/react-component
 assert.equal(version,'9.75.0')
 const code=require('esbuild').buildSync({entryPoints:['tabs.jsx'],bundle:true,write:false,minify:true}).outputFiles[0].text
 async function run(){
-  const root='../../.local/m10/tabs'
+  const root='../../target/tabs'
   fs.mkdirSync(root,{recursive:true})
   const browser=await chromium.launch({channel:'chrome',headless:true})
   const report={version,browser:browser.version(),cases:{}}
@@ -45,16 +45,17 @@ async function run(){
         // TabList schedules indicator translation after measuring the previous tab.
         await page.evaluate(()=>new Promise(done=>requestAnimationFrame(()=>requestAnimationFrame(()=>done()))))
         await require('./stable.cjs').settle(page)
-        const hashes=await capture(page,root+'/'+key+'-'+action+'.png')
+        const hashes=await capture(page,root+'/'+key+'-'+action+'.png',{store:root+'/frames'})
         const rows=await tabs.evaluateAll(items=>items.map(el=>{
           function box(n){
             const {x,y,width,height}=n.getBoundingClientRect()
-            const {color,fontSize,fontWeight,lineHeight,backgroundColor,padding}=getComputedStyle(n)
-            return {x,y,width,height,color,fontSize,fontWeight,lineHeight,backgroundColor,padding}
+            const {color,fontSize,fontWeight,lineHeight,backgroundColor,padding,textAlign}=getComputedStyle(n)
+            return {x,y,width,height,color,fontSize,fontWeight,lineHeight,backgroundColor,padding,textAlign}
           }
           return {root:box(el),text:box(el.querySelector('.fui-Tab__content')),disabled:el.disabled}
         }))
         assert.equal(rows.length,16)
+          assert.ok(rows.every(row=>row.text.textAlign==='center'))
         states[action]={hashes,rows,...await read(action)}
       }
       report.cases[key]={states,trace}
