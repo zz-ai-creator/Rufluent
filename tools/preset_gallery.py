@@ -18,6 +18,7 @@ mode = parser.add_mutually_exclusive_group()
 mode.add_argument("--labels", action="store_true")
 mode.add_argument("--icons", action="store_true")
 mode.add_argument("--buttons", action="store_true")
+mode.add_argument("--tooltip", action="store_true")
 mode.add_argument("--popover", action="store_true")
 mode.add_argument("--cards", action="store_true")
 mode.add_argument("--breadcrumb", action="store_true")
@@ -37,7 +38,7 @@ mode.add_argument("--dividers", action="store_true")
 mode.add_argument("--progress", action="store_true")
 mode.add_argument("--toggles", action="store_true")
 args = parser.parse_args()
-out = Path("target/popover-gallery" if args.popover else "target/card-gallery" if args.cards else "target/breadcrumb-gallery" if args.breadcrumb else "target/accordion-gallery" if args.accordion else "target/tab-gallery" if args.tabs else "target/spin-gallery" if args.spin else "target/select-gallery" if args.select else "target/switch-gallery" if args.switch else "target/radio-gallery" if args.radio else "target/checkbox-gallery" if args.checkbox else "target/field-gallery" if args.field else "target/input-gallery" if args.input else "target/textarea-gallery" if args.textarea else "target/presence-gallery" if args.presence else "target/toggle-gallery" if args.toggles else "target/progress-gallery" if args.progress else "target/divider-gallery" if args.dividers else "target/badge-gallery" if args.badges else "target/button-gallery" if args.buttons else "target/icon-gallery" if args.icons else "target/label-gallery" if args.labels else "target/preset-gallery").resolve()
+out = Path("target/tooltip-gallery" if args.tooltip else "target/popover-gallery" if args.popover else "target/card-gallery" if args.cards else "target/breadcrumb-gallery" if args.breadcrumb else "target/accordion-gallery" if args.accordion else "target/tab-gallery" if args.tabs else "target/spin-gallery" if args.spin else "target/select-gallery" if args.select else "target/switch-gallery" if args.switch else "target/radio-gallery" if args.radio else "target/checkbox-gallery" if args.checkbox else "target/field-gallery" if args.field else "target/input-gallery" if args.input else "target/textarea-gallery" if args.textarea else "target/presence-gallery" if args.presence else "target/toggle-gallery" if args.toggles else "target/progress-gallery" if args.progress else "target/divider-gallery" if args.dividers else "target/badge-gallery" if args.badges else "target/button-gallery" if args.buttons else "target/icon-gallery" if args.icons else "target/label-gallery" if args.labels else "target/preset-gallery").resolve()
 out.mkdir(parents=True, exist_ok=True)
 if bool(args.theme) != bool(args.scale):
     parser.error("Specify both theme and scale or omit both to run the full matrix")
@@ -170,6 +171,21 @@ for theme, scale in cases:
                 steps.append({"screenshot":png.as_posix()})
         steps.extend([{"key":"Shift+Tab"}, {"assertFocused":"Change image"}])
         steps.extend([{"click":"Buttons"}, {"click":"Status"}, {"inspect":"In progress"}])
+    if args.tooltip:
+        save = {"label":"Save file","role":"Button"}
+        copy = {"label":"Copy link","role":"Button"}
+        steps = [{"click":"Tooltip"}, {"click":"Before hints"},
+                 {"assertSemantics":{**save,"description":"Save changes"}},
+                 {"assertHidden":"Save changes"}, {"key":"Tab"}, {"assertFocused":save},
+                 {"advanceMs":249}, {"assertHidden":"Save changes"}, {"advanceMs":1},
+                 {"inspect":{"label":"Save changes","role":"Tooltip"}}, {"assertFocused":save},
+                 {"screenshot":png.as_posix()}, {"key":"Tab"}, {"advanceMs":32},
+                 {"assertFocused":copy}, {"assertHidden":"Save changes"},
+                 {"inspect":{"label":"Copy link","role":"Tooltip"}}, {"key":"Escape"},
+                 {"advanceMs":300}, {"assertHidden":{"label":"Copy link","role":"Tooltip"}},
+                 {"assertVisible":copy}, {"assertFocused":copy}, {"key":"Tab"},
+                 {"assertFocused":"After hints"}, {"click":"Buttons"}, {"click":"Tooltip"},
+                 {"assertSemantics":{**save,"description":"Save changes"}}]
     if args.popover:
         def expanded(value):
             return {"assertSemantics":{"label":"Show details","role":"Button","expanded":value}}

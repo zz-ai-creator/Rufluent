@@ -1,0 +1,28 @@
+<script setup lang="ts">
+import { RTheme, RButton, RTooltip } from "rufluent"
+const emit = defineEmits<{ changed: [label: string, visible: boolean] }>()
+function save(visible: boolean) { emit("changed", "Save", visible) }
+function copy(visible: boolean) { emit("changed", "Copy", visible) }
+function info(visible: boolean) { emit("changed", "Info", visible) }
+</script>
+<template>
+  <window width="512px" height="240px">
+    <RTheme>
+      <div class="examples">
+        <RTooltip content="Save changes" relationship="description" @visibleChange="save">
+          <RButton label="Save"/>
+        </RTooltip>
+        <RTooltip content="Copy link" relationship="label" appearance="inverted" positioning="below-start" @visibleChange="copy">
+          <RButton label="Copy"/>
+        </RTooltip>
+        <RTooltip content="More information" relationship="inaccessible" :showDelay="100" :hideDelay="150" @visibleChange="info">
+          <RButton label="Info"/>
+        </RTooltip>
+        <RButton label="After"/>
+      </div>
+    </RTheme>
+  </window>
+</template>
+<style scoped>
+.examples { display: flex; flex: 1 1 auto; align-items: center; justify-content: center; gap: 16px; }
+</style>

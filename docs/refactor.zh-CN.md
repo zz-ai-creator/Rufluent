@@ -6,7 +6,7 @@
 
 ## R1 · 工程与主题
 
-锁定 Ruvue 远程依赖 437ad1342f1a77ee5ac4c9147831ec2429158f16，包含 e39c543 的样式复用、38f6329 的不可达祖先选择器过滤、逻辑文本对齐和字形溢出显示。验证工作区、独立包导入和资源归属。对照 459 个主题令牌和 17 个排版预设，提取公共 CSS，复测行为、视觉和性能。
+锁定 Ruvue 远程依赖 701d27ac6d798ab3f97ddb660310962e7843ea54，包含 e39c543 的样式复用、38f6329 的不可达祖先选择器过滤、逻辑文本对齐和字形溢出显示。验证工作区、独立包导入和资源归属。对照 459 个主题令牌和 17 个排版预设，提取公共 CSS，复测行为、视觉和性能。
 
 `RHighContrast`, `RTheme`
 
@@ -36,9 +36,9 @@
 
 ## R6 · 浮层
 
-增加 RTooltip，复核内部 RMenuItemSurface。验证锚点、层叠、外部点击、嵌套关闭顺序、Escape、Tab 和焦点恢复。
+复核 RTooltip 和内部 RMenuItemSurface。验证锚点、层叠、外部点击、嵌套关闭顺序、Escape、Tab 和焦点恢复。
 
-`RDialog`, `RDialogActions`, `RDialogBody`, `RDialogContent`, `RDialogSurface`, `RDialogTitle`, `RDialogTrigger`, `RDrawer`, `RDrawerBody`, `RDrawerFooter`, `RDrawerHeader`, `RDrawerHeaderTitle`, `RInlineDrawer`, `RMenu`, `RMenuDivider`, `RMenuGroup`, `RMenuGroupHeader`, `RMenuItem`, `RMenuItemCheckbox`, `RMenuItemRadio`, `RMenuItemSwitch`, `RMenuList`, `RMenuPopover`, `RMenuSubTrigger`, `RMenuTrigger`, `ROverlayDrawer`, `RPopover`, `RPopoverSurface`, `RPopoverTrigger`
+`RDialog`, `RDialogActions`, `RDialogBody`, `RDialogContent`, `RDialogSurface`, `RDialogTitle`, `RDialogTrigger`, `RDrawer`, `RDrawerBody`, `RDrawerFooter`, `RDrawerHeader`, `RDrawerHeaderTitle`, `RInlineDrawer`, `RMenu`, `RMenuDivider`, `RMenuGroup`, `RMenuGroupHeader`, `RMenuItem`, `RMenuItemCheckbox`, `RMenuItemRadio`, `RMenuItemSwitch`, `RMenuList`, `RMenuPopover`, `RMenuSubTrigger`, `RMenuTrigger`, `ROverlayDrawer`, `RPopover`, `RPopoverSurface`, `RPopoverTrigger`, [`RTooltip`](tooltip.zh-CN.md)
 
 ## R7 · 联合验收
 
