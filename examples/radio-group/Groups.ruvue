@@ -1,6 +1,5 @@
 <script setup>
-import RRadioGroup from '../../crates/rufluent/components/forms/RRadioGroup.ruvue'
-import RRadio from '../../crates/rufluent/components/forms/RRadio.ruvue'
+import { RRadioGroup, RRadio } from "rufluent"
 const first = ref("b")
 const second = ref("b")
 const third = ref("b")
@@ -28,5 +27,5 @@ const third = ref("b")
   </div>
 </template>
 <style scoped>
-.stack { flex-direction: column; padding: 16px; gap: 16px; }
+.stack { display: flex; overflow: visible; flex-direction: column; padding: 16px; gap: 16px; }
 </style>

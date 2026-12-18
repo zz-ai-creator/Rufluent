@@ -1,37 +1,46 @@
 <script setup lang="ts">
-const props = withDefaults(defineProps<{ label: string; value: string; labelPosition?: string; disabled?: boolean }>(), { labelPosition: "after", disabled: false })
+const props = withDefaults(defineProps<{ label: string; value: string; labelPosition?: string; disabled?: boolean; required?: boolean; ariaDescribedBy?: string }>(), { labelPosition: "", ariaDescribedBy: "", disabled: undefined, required: undefined })
 const model = defineModel<string>()
 const emit = defineEmits<{ change: [value: string] }>()
 function select(value: string) {
   model.value = value
-  emit('change', value)
 }
-const group = inject('rufluent.RadioGroup', { model, select, props: { layout: "vertical" } })
-const below = computed<boolean>(() => props.labelPosition === "below" || group.props.layout === "horizontal-stacked")
+const group = inject('rufluent.RadioGroup', { model, select, props: { layout: "vertical", disabled: false, required: false }, description: { value: "" } })
+const locked = computed<boolean>(() => props.disabled ?? group.props.disabled)
+const mandatory = computed<boolean>(() => props.required ?? group.props.required)
+const description = computed<string>(() => props.ariaDescribedBy || group.description.value)
+const below = computed<boolean>(() => props.labelPosition === "below" || (!props.labelPosition && group.props.layout === "horizontal-stacked"))
 const checked = computed<boolean>(() => group.model.value === props.value)
 function activate() {
-  if (props.disabled || checked.value) return
+  if (locked.value || checked.value) return
+  emit('change', props.value)
   group.select(props.value)
 }
 </script>
 <template>
-  <div class="choice" :class="{ below: below }" role="radio" :aria-label="label" :aria-checked="checked" :disabled="disabled" @click="activate">
-    <div class="indicator" :class="{ selected: checked, locked: disabled }">
-      <div v-if="checked" class="dot" :class="{ dotMuted: disabled }"/>
+  <div class="choice" :class="{ below: below }" role="radio" :aria-label="label" :aria-checked="checked" :disabled="locked" :aria-required="mandatory" :aria-describedby="description" @click="activate">
+    <div class="indicator" aria-hidden="true" :class="{ selected: checked, locked: locked }">
+      <div v-if="checked" class="dot" :class="{ dotMuted: locked }"/>
     </div>
-    <div class="caption" :class="{ checked: checked, muted: disabled }"><text>{{ label }}</text></div>
+    <div class="caption" :class="{ checked: checked, muted: locked }"><text>{{ label }}</text></div>
   </div>
 </template>
 <style scoped>
-.choice { flex-direction: row; align-items: flex-start; }
-.indicator { margin: 8px; width: 16px; height: 16px; border-width: 1px; border-color: var(--bottomStroke, light-dark(#616161, #adadad)); border-radius: 10000px; align-items: center; justify-content: center; }
-.caption { padding: 8px 8px 8px 4px; margin: -2px 0px; font-size: 14px; line-height: 20px; color: var(--bottomStroke, light-dark(#616161, #adadad)); }
+.choice { display: flex; border-radius: 2px; flex-direction: row; align-items: flex-start; }
+.choice:focus-visible { outline: none; }
+.choice:focus:input-modality(keyboard) {
+  outline: 2px solid var(--focusStroke, light-dark(#000000, #ffffff));
+  outline-offset: 0px;
+}
+.indicator { display: flex; margin: 8px; width: 16px; height: 16px; border-width: 1px; border-color: var(--bottomStroke, light-dark(#616161, #adadad)); border-radius: 10000px; align-items: center; justify-content: center; }
+.caption { padding: 8px 8px 8px 4px; margin: -2px 0px; font-size: var(--fontSizeBase300, 14px); line-height: var(--lineHeightBase300, 20px); color: var(--bottomStroke, light-dark(#616161, #adadad)); }
 .below { flex-direction: column; align-items: center; }
 .below .caption { padding: 4px 8px 8px 8px; margin: 0px; text-align: center; }
 .choice:hover .indicator { border-color: var(--bottomHover, light-dark(#575757, #bdbdbd)); }
 .choice:active .indicator { border-color: light-dark(#4d4d4d,#b3b3b3); }
 .choice:hover .caption { color: var(--mutedInk, light-dark(#424242, #d6d6d6)); }
 .choice:active .caption { color: var(--ink, light-dark(#242424, #ffffff)); }
+.choice:hover .checked { color: var(--ink, light-dark(#242424, #ffffff)); }
 .checked { color: var(--ink, light-dark(#242424, #ffffff)); }
 .selected { border-color: var(--accent, light-dark(#0f6cbd, #479ef5));  }
 .choice:hover .selected { border-color: light-dark(#115ea3,#62abf5);  }

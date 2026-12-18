@@ -18,6 +18,7 @@ mode = parser.add_mutually_exclusive_group()
 mode.add_argument("--labels", action="store_true")
 mode.add_argument("--icons", action="store_true")
 mode.add_argument("--buttons", action="store_true")
+mode.add_argument("--radio", action="store_true")
 mode.add_argument("--checkbox", action="store_true")
 mode.add_argument("--field", action="store_true")
 mode.add_argument("--input", action="store_true")
@@ -28,7 +29,7 @@ mode.add_argument("--dividers", action="store_true")
 mode.add_argument("--progress", action="store_true")
 mode.add_argument("--toggles", action="store_true")
 args = parser.parse_args()
-out = Path("target/checkbox-gallery" if args.checkbox else "target/field-gallery" if args.field else "target/input-gallery" if args.input else "target/textarea-gallery" if args.textarea else "target/presence-gallery" if args.presence else "target/toggle-gallery" if args.toggles else "target/progress-gallery" if args.progress else "target/divider-gallery" if args.dividers else "target/badge-gallery" if args.badges else "target/button-gallery" if args.buttons else "target/icon-gallery" if args.icons else "target/label-gallery" if args.labels else "target/preset-gallery").resolve()
+out = Path("target/radio-gallery" if args.radio else "target/checkbox-gallery" if args.checkbox else "target/field-gallery" if args.field else "target/input-gallery" if args.input else "target/textarea-gallery" if args.textarea else "target/presence-gallery" if args.presence else "target/toggle-gallery" if args.toggles else "target/progress-gallery" if args.progress else "target/divider-gallery" if args.dividers else "target/badge-gallery" if args.badges else "target/button-gallery" if args.buttons else "target/icon-gallery" if args.icons else "target/label-gallery" if args.labels else "target/preset-gallery").resolve()
 out.mkdir(parents=True, exist_ok=True)
 if bool(args.theme) != bool(args.scale):
     parser.error("Specify both theme and scale or omit both to run the full matrix")
@@ -161,6 +162,19 @@ for theme, scale in cases:
                 steps.append({"screenshot":png.as_posix()})
         steps.extend([{"key":"Shift+Tab"}, {"assertFocused":"Change image"}])
         steps.extend([{"click":"Buttons"}, {"click":"Status"}, {"inspect":"In progress"}])
+    if args.radio:
+        def radio(label, checked, **state):
+            return {"assertSemantics":dict(label=label, role="Radio", checked=checked, **state)}
+        steps = [{"click":"Options"},
+                 {"assertSemantics":{"label":"Density","role":"RadioGroup","orientation":"horizontal"}},
+                 radio("Compact",True),radio("Standard",False,disabled=True),radio("Spacious",False),
+                 {"click":"Pinned"},{"key":"Tab"},{"assertFocused":"Compact"},
+                 {"key":"ArrowRight"},radio("Spacious",True,focused=True),radio("Compact",False),
+                 {"screenshot":png.as_posix()},{"key":"ArrowRight"},radio("Compact",True,focused=True),
+                 {"key":"ArrowLeft"},radio("Spacious",True,focused=True),
+                 {"click":"Disable examples"},radio("Spacious",True,disabled=True),radio("Compact",False,disabled=True),
+                 {"click":"Disable examples"},{"click":"Buttons"},{"click":"Options"},
+                 radio("Spacious",True,disabled=False),{"click":"Compact"},radio("Compact",True)]
     if args.checkbox:
         def choice(checked, **state):
             return {"assertSemantics":dict(label="Checked", role="Checkbox", checked=checked, **state)}

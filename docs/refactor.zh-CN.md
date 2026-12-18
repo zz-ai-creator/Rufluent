@@ -225,3 +225,9 @@ python tools/preset_gallery.py <cli> --ruvis-path <renderer> --engine <engine> -
 [二态示例](../examples/checkbox-field/App.ruvue)和[混合态示例](../examples/checkbox-field/Mixed.ruvue)均使用公开导出的 `RCheckbox`。通过 `v-model` 绑定布尔值，通过 `v-model:mixed` 单独绑定混合态标记。激活混合态复选框会清除标记并请求选中。键盘导航跳过禁用项。外层 `RField` 提供必填、无效状态和描述。
 
 在 `tools/reference` 下运行 `node mixed.cjs binary` 和 `node mixed.cjs mixed`。回到工作区根目录，分别使用两种模式和两个引擎执行 `python tools/checkbox_field.py <cli> <renderer> <engine> <mode>`。指示器、标签文字和整图分别对比。Tab 导航从新页面开始，以隔离鼠标焦点的影响。Gallery 的 `--checkbox` 场景验证标签激活、空格键释放、共享状态和导航。
+
+## 单选组
+
+[三种布局](../examples/radio-group/Groups.ruvue)通过 `RRadioGroup` 的 `v-model` 绑定选中值。组内 `RRadio` 使用不同的 `value`。激活新选项时，选项先触发 `change`，组随后发出 `update:modelValue` 和 `change`。显式设置 `:disabled="false"` 或 `:required="false"` 可覆盖组默认值。
+
+[字段示例](../examples/radio-group/Fields.ruvue)演示字段描述、禁用继承和拒绝更新的受控组。单击字段标题不会替用户选择选项。在 `tools/reference` 运行 `node radio-group.cjs`，随后在仓库根目录运行 `python tools/radio_group.py <cli> <renderer> <engine>`。Gallery 的 `--radio` 场景检查方向键跳过禁用项、循环选择和页面切换后的状态。

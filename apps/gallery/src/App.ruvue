@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { RTheme, RDivider, RBadge, RCounterBadge, RAvatar, RImage, RIcon, RText, RLabel, RMenu, RMenuButton, RSplitButton, RMenuPopover, RMenuList, RMenuItem, RCard, RCardHeader, RCardFooter, RCardPreview, RButton, RCompoundButton, RToggleButton, RField, RInput, RTextarea, RSelect, RSwitch, RCheckbox, RTabList, RTab, RPresenceBadge, RProgressBar, RTitle2, RSubtitle1, RCaption1, RBody1, RBody1Strong, RBody1Stronger, RBody2, RCaption1Strong, RCaption1Stronger, RCaption2, RCaption2Strong, RDisplay, RLargeTitle, RSubtitle2, RSubtitle2Stronger, RTitle1, RTitle3 } from "rufluent"
+import { RTheme, RDivider, RBadge, RCounterBadge, RAvatar, RImage, RIcon, RText, RLabel, RMenu, RMenuButton, RSplitButton, RMenuPopover, RMenuList, RMenuItem, RCard, RCardHeader, RCardFooter, RCardPreview, RButton, RCompoundButton, RToggleButton, RField, RInput, RTextarea, RSelect, RSwitch, RCheckbox, RRadioGroup, RRadio, RTabList, RTab, RPresenceBadge, RProgressBar, RTitle2, RSubtitle1, RCaption1, RBody1, RBody1Strong, RBody1Stronger, RBody2, RCaption1Strong, RCaption1Stronger, RCaption2, RCaption2Strong, RDisplay, RLargeTitle, RSubtitle2, RSubtitle2Stronger, RTitle1, RTitle3 } from "rufluent"
 
 const splitOpen = ref(false)
 const actionsOpen = ref(false)
@@ -16,6 +16,7 @@ function changeImage() {
 }
 const disabled = ref(false)
 const checked = ref(true)
+const density = ref("compact")
 const name = ref("Alex")
 const mode = ref("Auto")
 const count = ref(0)
@@ -24,7 +25,7 @@ const rtl = computed<boolean>(() => language.value === "Arabic")
 const search = computed<string>(() => query.value.trim().toLowerCase())
 const showButtons = computed<boolean>(() => "buttons actions primary outline menu menubutton compound compoundbutton".includes(search.value))
 const showFields = computed<boolean>(() => "fields input select form textarea notes validation alias".includes(search.value))
-const showOptions = computed<boolean>(() => "options label switch checkbox toggle togglebutton".includes(search.value))
+const showOptions = computed<boolean>(() => "options label switch checkbox toggle togglebutton radio radiogroup density".includes(search.value))
 const showStatus = computed<boolean>(() => "status avatar icon image progressbar badge divider feedback".includes(search.value))
 const showCards = computed<boolean>(() => "cards cardheader cardfooter cardpreview".includes(search.value))
 const showText = computed<boolean>(() => "typography text language rtl".includes(search.value))
@@ -148,6 +149,11 @@ function clear(label: string) { query.value = "" }
               <RCheckbox id="shared-choice" label="Checked" v-model="checked" :disabled="disabled"/>
               <RSwitch label="Enabled" v-model="checked" :disabled="disabled"/>
               <RToggleButton label="Pinned" v-model:checked="checked" isAccessible :disabled="disabled"/>
+              <RRadioGroup ariaLabel="Density" v-model="density" layout="horizontal" :disabled="disabled">
+                <RRadio label="Compact" value="compact"/>
+                <RRadio label="Standard" value="standard" disabled/>
+                <RRadio label="Spacious" value="spacious"/>
+              </RRadioGroup>
             </div>
             <div v-show="selected === 'Status'" class="column">
               <!-- Microsoft Fluent System Icons, MIT. See crates/rufluent/icons/LICENSE.txt. -->

@@ -31,7 +31,7 @@ def options(command):
 
 
 def run(command, **kwargs):
-    """The first call uses the CLI. Later calls launch the same binary with new preview options."""
+    """Reuse an immutable host only for commands it was built to handle."""
     if os.environ.get("RUFLUENT_REUSE_PREVIEW")!="1":
         return subprocess.run(command,**kwargs)
     opts = options(command)
@@ -39,6 +39,8 @@ def run(command, **kwargs):
         raise ValueError("Only offline Ruvis previews can be replayed")
     entry = command[2]
     key = (command[0],entry,opts.pop("ruvis-path"),opts.pop("engine","quickjs"))
+    # Tree/render hosts can lack the event recorder required by test scenarios.
+    key = (*key, command[1] == "test")
     files = fingerprint(entry)
     if key not in _builds:
         result = subprocess.run(command,**kwargs)

@@ -6,7 +6,7 @@ const version=JSON.parse(fs.readFileSync('node_modules/@fluentui/react-component
 assert.equal(version,'9.75.0')
 const code=require('esbuild').buildSync({entryPoints:['radio-group.jsx'],bundle:true,write:false,minify:true}).outputFiles[0].text
 async function run(){
-  const root='../../.local/m10/radio-group'
+  const root='../../target/radio-group'
   fs.mkdirSync(root,{recursive:true})
   const browser=await chromium.launch({channel:'chrome',headless:true})
   const report={version,browser:browser.version(),cases:{}}
@@ -28,8 +28,13 @@ async function run(){
       }))
       assert.equal(rows.length,12)
       const trace=[]
+      const focusedFrames={}
       for(const action of ['Tab','ArrowDown','ArrowRight','ArrowLeft','ArrowUp','Tab','Shift+Tab','Home','End','Space']){
         await page.keyboard.press(action)
+        if(trace.length<2){
+          await require('./stable.cjs').settle(page)
+          focusedFrames[action]=await capture(page,root+'/'+key+'-'+action+'.png')
+        }
         trace.push(await page.evaluate(key=>({
           key,focused:document.activeElement.labels?.[0]?.textContent??null,
           selected:Array.from(document.querySelectorAll('input:checked'),el=>el.labels[0].textContent),
@@ -46,7 +51,34 @@ async function run(){
           changes:window.changes
         }),index))
       }
-      report.cases[key]={hashes,rows,trace,pointer}
+      await page.evaluate(()=>{window.changes=[];window.showFields()})
+      await page.waitForSelector('.fui-Field')
+      const fieldLabel=page.locator('.fui-Field__label')
+      const group=page.locator('[role=radiogroup]').first()
+      assert.equal(await fieldLabel.getAttribute('for'),await group.getAttribute('id'))
+      assert.equal(await fieldLabel.getAttribute('id'),await group.getAttribute('aria-labelledby'))
+      await fieldLabel.click()
+      assert.equal(await page.evaluate(()=>document.activeElement===document.body),true)
+      assert.deepEqual(await page.evaluate(()=>window.changes),[])
+      const fields=await page.evaluate(()=>{
+        function visibleLabel(id) {
+          const label=document.getElementById(id).cloneNode(true)
+          for(const node of label.querySelectorAll('[aria-hidden="true"]')) node.remove()
+          return label.textContent
+        }
+        const description=n=>(n.getAttribute('aria-describedby')||'').split(/\s+/).filter(Boolean)
+          .map(id=>document.getElementById(id).textContent).join(' ')
+        return Array.from(document.querySelectorAll('[role=radiogroup]'),g=>({
+          name:g.getAttribute('aria-label')||visibleLabel(g.getAttribute('aria-labelledby')),
+          description:description(g),invalid:g.ariaInvalid,required:g.ariaRequired,
+          items:Array.from(g.querySelectorAll('input'),n=>({label:n.labels[0].textContent,disabled:n.disabled,
+            checked:n.checked,required:n.required,description:description(n)}))
+        }))
+      })
+      assert.equal(fields[0].name,'Format*')
+      for(const label of ['Rich','Rich','Rejected','Rejected']) await page.getByText(label,{exact:true}).click()
+      const result=await page.evaluate(()=>({changes:window.changes,values:Array.from(document.querySelectorAll('input:checked'),n=>n.value)}))
+      report.cases[key]={hashes,rows,trace,pointer,focusedFrames,fields,result}
       await page.close()
     }
     fs.writeFileSync(root+'/reference.json',JSON.stringify(report))

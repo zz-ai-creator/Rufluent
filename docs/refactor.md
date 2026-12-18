@@ -225,3 +225,9 @@ The independent `examples/field/Validation.ruvue` example starts hidden. Its tes
 [Binary](../examples/checkbox-field/App.ruvue) and [mixed](../examples/checkbox-field/Mixed.ruvue) examples use the public `RCheckbox` export. Bind `v-model` to a boolean and `v-model:mixed` to a separate indeterminate flag. Activating a mixed checkbox clears the flag and requests a checked value. Disabled checkboxes skip keyboard navigation. An enclosing `RField` supplies required, invalid and description state.
 
 Run `node mixed.cjs binary` and `node mixed.cjs mixed` in `tools/reference`. From the workspace root run `python tools/checkbox_field.py <cli> <renderer> <engine> <mode>` for both modes and both engines. The tests compare the indicator and caption separately from the full frame. Tab navigation starts on a fresh page so pointer focus cannot affect the keyboard reference. The Gallery scenario uses `--checkbox` to check label activation, Space release, shared state and navigation.
+
+## Radio groups
+
+The [layout examples](../examples/radio-group/Groups.ruvue) bind the selected value through `v-model` on `RRadioGroup`. Give each `RRadio` a distinct `value`. A new selection emits `change` on the radio, followed by `update:modelValue` and `change` on the group. Explicit `:disabled="false"` and `:required="false"` override group defaults.
+
+The [field example](../examples/radio-group/Fields.ruvue) demonstrates descriptions, inherited disabled state and a controlled group that rejects updates. Clicking the field label leaves the selection unchanged. Run `node radio-group.cjs` in `tools/reference`, then `python tools/radio_group.py <cli> <renderer> <engine>` at the workspace root. The Gallery scenario `--radio` checks arrow navigation past disabled options, wrapping and selection after leaving and reopening the page.
