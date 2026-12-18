@@ -18,6 +18,7 @@ mode = parser.add_mutually_exclusive_group()
 mode.add_argument("--labels", action="store_true")
 mode.add_argument("--icons", action="store_true")
 mode.add_argument("--buttons", action="store_true")
+mode.add_argument("--select", action="store_true")
 mode.add_argument("--switch", action="store_true")
 mode.add_argument("--radio", action="store_true")
 mode.add_argument("--checkbox", action="store_true")
@@ -30,7 +31,7 @@ mode.add_argument("--dividers", action="store_true")
 mode.add_argument("--progress", action="store_true")
 mode.add_argument("--toggles", action="store_true")
 args = parser.parse_args()
-out = Path("target/switch-gallery" if args.switch else "target/radio-gallery" if args.radio else "target/checkbox-gallery" if args.checkbox else "target/field-gallery" if args.field else "target/input-gallery" if args.input else "target/textarea-gallery" if args.textarea else "target/presence-gallery" if args.presence else "target/toggle-gallery" if args.toggles else "target/progress-gallery" if args.progress else "target/divider-gallery" if args.dividers else "target/badge-gallery" if args.badges else "target/button-gallery" if args.buttons else "target/icon-gallery" if args.icons else "target/label-gallery" if args.labels else "target/preset-gallery").resolve()
+out = Path("target/select-gallery" if args.select else "target/switch-gallery" if args.switch else "target/radio-gallery" if args.radio else "target/checkbox-gallery" if args.checkbox else "target/field-gallery" if args.field else "target/input-gallery" if args.input else "target/textarea-gallery" if args.textarea else "target/presence-gallery" if args.presence else "target/toggle-gallery" if args.toggles else "target/progress-gallery" if args.progress else "target/divider-gallery" if args.dividers else "target/badge-gallery" if args.badges else "target/button-gallery" if args.buttons else "target/icon-gallery" if args.icons else "target/label-gallery" if args.labels else "target/preset-gallery").resolve()
 out.mkdir(parents=True, exist_ok=True)
 if bool(args.theme) != bool(args.scale):
     parser.error("Specify both theme and scale or omit both to run the full matrix")
@@ -163,6 +164,18 @@ for theme, scale in cases:
                 steps.append({"screenshot":png.as_posix()})
         steps.extend([{"key":"Shift+Tab"}, {"assertFocused":"Change image"}])
         steps.extend([{"click":"Buttons"}, {"click":"Status"}, {"inspect":"In progress"}])
+    if args.select:
+        def selected(value, expanded=False, **state):
+            return {"assertSemantics":dict(label="Mode",role="Select",value=value,expanded=expanded,**state)}
+        steps = [{"click":"Fields"}, selected("Auto"), {"click":"Name"}, {"key":"Tab"},
+                 selected("Auto",focused=True), {"key":"Space"}, selected("Auto",True),
+                 {"assertVisible":"Automatic"}, {"assertVisible":"Manual"},
+                 {"screenshot":png.as_posix()}, {"key":"ArrowDown"}, {"key":"Escape"},
+                 selected("Manual",focused=True), {"key":"Home"}, selected("Auto"),
+                 {"click":"Mode"}, {"click":"Manual"}, selected("Manual"),
+                 {"click":"Disable examples"}, selected("Manual",disabled=True),
+                 {"click":"Disable examples"}, {"click":"Buttons"}, {"click":"Fields"},
+                 selected("Manual",disabled=False)]
     if args.switch:
         def enabled(checked, **state):
             return {"assertSemantics":dict(label="Enabled",role="Switch",checked=checked,**state)}

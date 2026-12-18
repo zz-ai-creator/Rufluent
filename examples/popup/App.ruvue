@@ -1,17 +1,19 @@
 <script setup lang="ts">
-import RTheme from '../../crates/rufluent/components/RTheme.ruvue'
-import RSelect from '../../crates/rufluent/components/RSelect.ruvue'
-import RButton from '../../crates/rufluent/components/RButton.ruvue'
+import { RTheme, RSelect, RButton } from "rufluent"
 const mode = ref("Auto")
 const count = ref(0)
 const status = computed<string>(() => "Clicks " + count.value)
 function press(label: string) { count.value++ }
+const modeOptions = ref([
+  { value: "Auto", label: "Auto", ariaLabel: "Automatic", disabled: false },
+  { value: "Manual", label: "Manual", ariaLabel: "Manual", disabled: false }
+])
 </script>
 <template>
   <window width="360px" height="280px">
     <RTheme>
       <div class="stack">
-        <RSelect ariaLabel="Mode" v-model="mode"/>
+        <RSelect :options="modeOptions" ariaLabel="Mode" v-model="mode"/>
         <RButton label="After" @pressed="press"/>
         <text :text="status"/>
       </div>
@@ -19,5 +21,5 @@ function press(label: string) { count.value++ }
   </window>
 </template>
 <style scoped>
-.stack { flex-direction: column; padding: 16px; gap: 88px; }
+.stack { display: flex; flex-direction: column; padding: 16px; gap: 88px; }
 </style>

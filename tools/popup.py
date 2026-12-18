@@ -5,7 +5,12 @@ import preview
 import sys
 from evidence import digest
 
-cli,ruvis = sys.argv[1:]
+cli,ruvis = sys.argv[1:3]
+engine = sys.argv[3] if len(sys.argv)>3 else "quickjs"
+if engine not in ("quickjs", "v8"):
+    raise ValueError("Unsupported engine")
+root = Path("target/popup") / engine
+root.mkdir(parents=True, exist_ok=True)
 entry = Path("examples/popup/App.ruvue")
 ref = Path("catalog/popup-react.json")
 web = json.loads(ref.read_text())
@@ -35,10 +40,10 @@ bounds = {"assertBounds":{"label":"After","y":136}}
 cases["layout"] = [bounds,{"click":"Mode"},{"assertVisible":"Automatic"},bounds]
 failed = []
 for name,steps in cases.items():
-    path = Path(f".local/m10/popup-{name}.json")
+    path = root / f"{name}.json"
     path.write_text(json.dumps(steps))
     proc = preview.run([cli,"test",str(entry),"--backend","ruvis","--ruvis-path",ruvis,
-                           "--scenario",str(path),"--json"],capture_output=True,encoding="utf8",timeout=150)
+                           "--engine",engine,"--scenario",str(path),"--json"],capture_output=True,encoding="utf8",timeout=150)
     data = json.loads(proc.stdout)
     failure = None
     if proc.returncode or not data["ok"]:
@@ -50,5 +55,5 @@ for name,steps in cases.items():
         raise RuntimeError("Incomplete trace")
     report["cases"][name] = dict(emissions=data["events"],firstFailure=failure)
     print(name,failure or "matched",flush=True)
-Path("catalog/popup.json").write_text(json.dumps(report,indent=2)+"\n",newline="\n")
+(root / "report.json").write_text(json.dumps(report,indent=2)+"\n",newline="\n")
 sys.exit(int(bool(failed)))

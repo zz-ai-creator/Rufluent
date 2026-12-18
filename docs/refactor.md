@@ -6,9 +6,9 @@ Use [Fluent UI React 9.75.0](../catalog/react-v9.json) for behavior and appearan
 
 ## R1 · Workspace and theme
 
-Use Ruvue 1d984a8dc7911d99b222970197b71f15ecb7356a. This includes stylesheet reuse from e39c543, ancestor selector pruning from 38f6329 and support for logical text alignment and visible glyph overflow. Check the workspace, isolated package imports and asset ownership. Validate 459 tokens per theme and 17 typography presets. Extract shared CSS and rerun behavior, visual and performance baselines.
+Use Ruvue a120413b6a671334d4a0c1b4a7a00d2b2eb46177. This includes stylesheet reuse from e39c543, ancestor selector pruning from 38f6329 and support for logical text alignment and visible glyph overflow. Check the workspace, isolated package imports and asset ownership. Validate 459 tokens per theme and 17 typography presets. Extract shared CSS and rerun behavior, visual and performance baselines.
 
-`RTheme`
+`RHighContrast`, `RTheme`
 
 ## R2 · Typography and media
 
@@ -239,3 +239,11 @@ The [field example](../examples/radio-group/Fields.ruvue) demonstrates descripti
 Run `node switch.cjs`, `node switch.cjs positions` and `node switch-motion.cjs` in `tools/reference`. From the workspace root run `python tools/switch.py <cli> <renderer> <engine> <mode>` for `default` and `positions`, then `python tools/switch_motion.py <cli> <renderer> <engine>` with both `quickjs` and `v8`. Pass the new frozen reference directory to `python tools/switch_motion_pixels.py <directory>`. Use `--switch` in the Gallery tests for keyboard navigation and state retention.
 
 Both directions use the Fluent UI React v9 Switch curve over 200 ms, shortened to 0.01 ms for reduced motion. The comparison samples five times from 0 to 200 ms. Position matches within the geometry tolerance. Color interpolation can differ by one channel level and full frames still differ. Screen reader output and RTL motion remain unverified.
+
+## Select
+
+[The Select example](../examples/select/App.ruvue) imports `RSelect` from `rufluent`. Pass `options` as records with a unique string `value`, a visible `label`, a boolean `disabled` and an optional `ariaLabel`. Set `v-model` to the value key. Without a binding, the selection follows the selected key across reordering. A bound select resolves its supplied value against each new list. Replacing options alone emits no change.
+
+Arrow keys skip disabled entries. Home and End move to the first and last enabled entries. While open, navigation previews a pending choice. Escape and Tab commit it in the tested Chromium sequence. A rejected update still emits the attempted value. The field supplies the accessible name, description, required and invalid states.
+
+Run `node select-options.cjs` in `tools/reference`. Pass the printed directory's **name** to `python tools/select_options.py <cli> <renderer> <engine> <capture-name>` from the repository root. Run both engines. Each capture has its own five-frame stability check. For behavior alone, use `--behavior` in both commands in place of a capture name. The Gallery scenario uses `--select`. The image comparison covers the four closed controls. Pixel differences remain in rounded edges, icons and disabled text. Browser popup rendering and screen reader output are outside this comparison.

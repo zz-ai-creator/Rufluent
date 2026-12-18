@@ -20,6 +20,7 @@ class ComponentPlan(unittest.TestCase):
         self.assertEqual(len(assigned), len(set(assigned)))
         internal = sum(plan["internal"].values(), [])
         sources = [p.stem for p in (self.package / "components").rglob("*.ruvue")]
+        sources.extend(p.stem for p in (self.package / "themes").rglob("*.ruvue"))
         self.assertCountEqual(sources, assigned + internal)
         self.assertTrue(set(sum(plan["additions"].values(), [])).isdisjoint(sources))
 

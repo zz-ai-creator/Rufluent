@@ -1,10 +1,11 @@
 <script setup lang="ts">
-import RTheme from '../../crates/rufluent/components/RTheme.ruvue'
-import RButton from '../../crates/rufluent/components/RButton.ruvue'
-import RInput from '../../crates/rufluent/components/RInput.ruvue'
-import RSelect from '../../crates/rufluent/components/RSelect.ruvue'
+import { RTheme, RButton, RInput, RSelect } from "rufluent"
 const name = ref("保存 文書 저장")
 const mode = ref("自动")
+const modeOptions = ref([
+  { value: "Auto", label: "Auto", ariaLabel: "Automatic", disabled: false },
+  { value: "Manual", label: "Manual", ariaLabel: "Manual", disabled: false }
+])
 </script>
 <template>
   <window width="360px" height="240px" lang="zh-CN" dir="ltr">
@@ -12,12 +13,12 @@ const mode = ref("自动")
       <div class="stack">
         <RButton label="保存 文書 저장"/>
         <div class="field"><RInput ariaLabel="Name" v-model="name"/></div>
-        <div class="field"><RSelect ariaLabel="Mode" v-model="mode"/></div>
+        <div class="field"><RSelect :options="modeOptions" ariaLabel="Mode" v-model="mode"/></div>
       </div>
     </RTheme>
   </window>
 </template>
 <style scoped>
-.stack { flex-direction: column; align-items: flex-start; padding: 16px; gap: 16px; }
-.field { width: 100%; flex-direction: column; }
+.stack { display: flex; flex-direction: column; align-items: flex-start; padding: 16px; gap: 16px; }
+.field { display: flex; width: 100%; flex-direction: column; }
 </style>

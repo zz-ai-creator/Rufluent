@@ -1,7 +1,5 @@
 <script setup lang="ts">
-import RTheme from '../../crates/rufluent/components/RTheme.ruvue'
-import RInput from '../../crates/rufluent/components/RInput.ruvue'
-import RSelect from '../../crates/rufluent/components/RSelect.ruvue'
+import { RTheme, RInput, RSelect } from "rufluent"
 const first = ref("Save")
 const second = ref("Save")
 const third = ref("Save")
@@ -10,26 +8,30 @@ const smallMode = ref("Auto")
 const mediumMode = ref("Auto")
 const largeMode = ref("Auto")
 const invalidMode = ref("Auto")
+const modeOptions = ref([
+  { value: "Auto", label: "Auto", ariaLabel: "Automatic", disabled: false },
+  { value: "Manual", label: "Manual", ariaLabel: "Manual", disabled: false }
+])
 </script>
 <template>
   <window width="360px" height="440px">
     <RTheme>
       <div class="fields">
         <RInput ariaLabel="Small Name" size="small" v-model="first"/>
-        <RSelect ariaLabel="Small Mode" size="small" v-model="smallMode"/>
+        <RSelect :options="modeOptions" ariaLabel="Small Mode" size="small" v-model="smallMode"/>
         <RInput ariaLabel="Medium Name" v-model="second"/>
-        <RSelect ariaLabel="Medium Mode" v-model="mediumMode"/>
+        <RSelect :options="modeOptions" ariaLabel="Medium Mode" v-model="mediumMode"/>
         <RInput ariaLabel="Large Name" size="large" v-model="third"/>
-        <RSelect ariaLabel="Large Mode" size="large" v-model="largeMode"/>
+        <RSelect :options="modeOptions" ariaLabel="Large Mode" size="large" v-model="largeMode"/>
         <RInput ariaLabel="Invalid Name" invalid v-model="amount">
           <template #contentBefore><text>$</text></template>
           <template #contentAfter><text>USD</text></template>
         </RInput>
-        <RSelect ariaLabel="Invalid Mode" invalid v-model="invalidMode"/>
+        <RSelect :options="modeOptions" ariaLabel="Invalid Mode" invalid v-model="invalidMode"/>
       </div>
     </RTheme>
   </window>
 </template>
 <style scoped>
-.fields { padding: 16px; gap: 16px; flex-direction: column; }
+.fields { display: flex; padding: 16px; gap: 16px; flex-direction: column; }
 </style>

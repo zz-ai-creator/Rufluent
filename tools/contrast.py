@@ -7,8 +7,10 @@ from PIL import Image, ImageChops
 from evidence import digest
 from field_geometry import field_box
 
-cli, ruvis = sys.argv[1:]
-root = Path(".local/m10/contrast")
+cli, ruvis, engine, theme = sys.argv[1:]
+if engine not in ("quickjs","v8") or theme not in ("light","dark"):
+    raise ValueError("Expected <cli> <renderer> quickjs|v8 light|dark")
+root = Path("target/contrast")
 entry = Path("examples/contrast/App.ruvue")
 sources = [entry,Path("tools/contrast.py"),Path("crates/rufluent/themes/RHighContrast.ruvue"),
            *[Path("tools/reference")/f for f in ("contrast.jsx","contrast.cjs","stable.cjs","package-lock.json")],
@@ -21,7 +23,7 @@ for scale in (1,2):
     report["browser"] = ref["browser"]
     def run(action,*args):
         proc = preview.run([cli,action,str(entry),"--backend","ruvis","--ruvis-path",ruvis,
-                               "--scale",str(scale),"--json",*args],capture_output=True,encoding="utf8",timeout=150)
+                               "--engine",engine,"--theme",theme,"--scale",str(scale),"--json",*args],capture_output=True,encoding="utf8",timeout=150)
         data = json.loads(proc.stdout)
         if proc.returncode or not data["ok"]:
             raise RuntimeError(data["diagnostics"])
@@ -38,7 +40,7 @@ for scale in (1,2):
     x,y,w,h = [round(box[k]*scale) for k in ("x","y","width","height")]
     frames = report["frames"][scale] = []
     for i in range(1,6):
-        file = root.parent/"frames"/(ref["frames"]["rest"][i-1]+".png")
+        file = root/"frames"/(ref["frames"]["rest"][i-1]+".png")
         image = Image.open(file).convert("RGB")
         def stroke(row):
             return [list(image.getpixel((col,row))) for col in range(x+5*scale,x+w-5*scale)]
@@ -53,7 +55,7 @@ for scale in (1,2):
 
     states = {"rest":labels}
     def shot(key):
-        return {"screenshot":(root/f"{scale}-{key}-native.png").as_posix()}
+        return {"screenshot":(root/f"{engine}-{theme}-{scale}-{key}-native.png").as_posix()}
     def test(steps):
         scenario = root/f"{scale}-test.json"
         scenario.write_text(json.dumps(steps))
@@ -70,11 +72,11 @@ for scale in (1,2):
         states[label+"-hover"] = states[label+"-press"] = [label]
     for state,targets in states.items():
         prefix = f"{scale}-{state}"
-        images = [Image.open(root/f"{prefix}-{side}.png").convert("RGB") for side in ("web","native")]
+        images = [Image.open(root/((f"{engine}-{theme}-" if side=="native" else "")+f"{prefix}-{side}.png")).convert("RGB") for side in ("web","native")]
         if any(im.size!=(360*scale,328*scale) for im in images):
             raise ValueError("Unexpected viewport")
         diff = ImageChops.difference(*images)
-        diff.save(root/f"{prefix}-diff.png")
+        diff.save(root/f"{engine}-{theme}-{prefix}-diff.png")
         for label in targets:
             box = ref["boxes"][labels.index(label)]
             i, = [index for index,node in enumerate(nodes) if node["label"]==label and node["role"]]
@@ -88,7 +90,7 @@ for scale in (1,2):
             report["cases"][case] = dict(maxError=delta,samples=samples,differences=mismatches)
             if mismatches or delta>1:
                 print(case,delta,mismatches)
-Path("catalog/contrast.json").write_text(json.dumps(report,indent=2)+"\n",newline="\n")
+(root/f"{engine}-{theme}.json").write_text(json.dumps(report,indent=2)+"\n",newline="\n")
 if len(report["cases"])!=30:
     raise ValueError("Incomplete contrast matrix")
 unstable = any(len({f["sha256"] for f in frames}) != 1 for frames in report["frames"].values())

@@ -6,9 +6,9 @@
 
 ## R1 · 工程与主题
 
-锁定 Ruvue 远程依赖 1d984a8dc7911d99b222970197b71f15ecb7356a，包含 e39c543 的样式复用、38f6329 的不可达祖先选择器过滤、逻辑文本对齐和字形溢出显示。验证工作区、独立包导入和资源归属。对照 459 个主题令牌和 17 个排版预设，提取公共 CSS，复测行为、视觉和性能。
+锁定 Ruvue 远程依赖 a120413b6a671334d4a0c1b4a7a00d2b2eb46177，包含 e39c543 的样式复用、38f6329 的不可达祖先选择器过滤、逻辑文本对齐和字形溢出显示。验证工作区、独立包导入和资源归属。对照 459 个主题令牌和 17 个排版预设，提取公共 CSS，复测行为、视觉和性能。
 
-`RTheme`
+`RHighContrast`, `RTheme`
 
 ## R2 · 文字与媒体
 
@@ -239,3 +239,11 @@ python tools/preset_gallery.py <cli> --ruvis-path <renderer> --engine <engine> -
 在 `tools/reference` 运行 `node switch.cjs`、`node switch.cjs positions` 和 `node switch-motion.cjs`。在工作区根目录用 `quickjs` 和 `v8` 分别运行 `python tools/switch.py <cli> <renderer> <engine> <mode>`（模式为 `default` 和 `positions`）及 `python tools/switch_motion.py <cli> <renderer> <engine>`。将新生成的冻结参考目录传给 `python tools/switch_motion_pixels.py <directory>`。Gallery 测试用 `--switch` 检查键盘导航与状态保留。
 
 双向动效采用 Fluent UI React v9 Switch 的 200 ms 曲线，减少动效时缩短至 0.01 ms。从 0 到 200 ms 采样五次，位移在几何容差内。颜色插值仍有单通道 1 级偏差，整图像素仍有差异。尚未验证读屏播报及从右向左的动效。
+
+## 下拉框
+
+[下拉框示例](../examples/select/App.ruvue) 从 `rufluent` 导入 `RSelect`。传入的 `options` 数组每项包含唯一字符串 `value`、可见标签 `label`、布尔值 `disabled` 和可选的 `ariaLabel`。`v-model` 绑定选项值。未绑定时，重排保留选中项。绑定后，每次替换列表都重新查找传入的值。仅替换选项不会触发变更事件。
+
+方向键跳过禁用项。Home 和 End 分别移到首尾可用项。展开后先预览选择，实测 Chromium 序列中 Escape 和 Tab 都提交待选值。父组件拒绝更新时仍会收到尝试值。表单字段提供无障碍名称、描述、必填和无效状态。
+
+在 `tools/reference` 运行 `node select-options.cjs`。将输出目录的**名称**传给仓库根目录下的 `python tools/select_options.py <cli> <renderer> <engine> <capture-name>`，分别验证两个引擎。每轮截图独立检查五帧稳定性。仅检查行为时，第一条命令追加 `--behavior`，第二条用该选项替代目录名。Gallery 场景使用 `--select`。图像对照覆盖四个闭合控件，圆角、图标和禁用文字仍有像素差异。此对照未验证浏览器弹层绘制和读屏播报。

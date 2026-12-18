@@ -4,7 +4,7 @@ const {chromium}=require('playwright-core')
 const version=JSON.parse(fs.readFileSync('node_modules/@fluentui/react-components/package.json')).version
 assert.equal(version,'9.75.0')
 const code=require('esbuild').buildSync({entryPoints:['contrast.jsx'],bundle:true,write:false,minify:true}).outputFiles[0].text
-const root='../../.local/m10/contrast'
+const root='../../target/contrast'
 fs.mkdirSync(root,{recursive:true})
 async function run(){
   const browser=await chromium.launch({channel:'chrome',headless:true})
@@ -23,7 +23,7 @@ async function run(){
       const frames={}
       async function shot(key){
         await page.waitForTimeout(300)
-        frames[key]=await require('./stable.cjs').capture(page,root+'/'+scale+'-'+key+'-web.png')
+        frames[key]=await require('./stable.cjs').capture(page,root+'/'+scale+'-'+key+'-web.png',{store:root+'/frames'})
       }
       await shot('rest')
       for(const name of ['Save','Name','Mode']){

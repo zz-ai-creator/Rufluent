@@ -1,6 +1,7 @@
 {
   "exports": {
     "R1": [
+      "RHighContrast",
       "RTheme"
     ],
     "R2": [
@@ -98,6 +99,10 @@
     ]
   },
   "internal": {
+    "R1": [
+      "RTeams",
+      "RTeamsV21"
+    ],
     "R3": [
       "RBadgeSurface"
     ],

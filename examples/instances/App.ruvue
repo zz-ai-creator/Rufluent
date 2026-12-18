@@ -1,7 +1,5 @@
 <script setup lang="ts">
-import RTheme from '../../crates/rufluent/components/RTheme.ruvue'
-import RInput from '../../crates/rufluent/components/RInput.ruvue'
-import RSelect from '../../crates/rufluent/components/RSelect.ruvue'
+import { RTheme, RInput, RSelect } from "rufluent"
 const first = ref("A")
 const second = ref("B")
 const left = ref("Auto")
@@ -13,6 +11,10 @@ const trace = computed<string>(() => "Events" + changes.value)
 function recordLeft(next: string) { changes.value += " L:" + next }
 function recordRight(next: string) { changes.value += " R:" + next }
 function toggle() { locked.value = !locked.value }
+const modeOptions = ref([
+  { value: "Auto", label: "Auto", ariaLabel: "Automatic", disabled: false },
+  { value: "Manual", label: "Manual", ariaLabel: "Manual", disabled: false }
+])
 </script>
 <template>
   <window width="380px" height="460px">
@@ -20,8 +22,8 @@ function toggle() { locked.value = !locked.value }
       <div class="stack">
         <RInput ariaLabel="First name" v-model="first"/>
         <RInput ariaLabel="Second name" v-model="second" :disabled="locked"/>
-        <RSelect ariaLabel="First mode" v-model="left" @change="recordLeft"/>
-        <RSelect ariaLabel="Second mode" v-model="right" :disabled="locked" @change="recordRight">
+        <RSelect :options="modeOptions" ariaLabel="First mode" v-model="left" @change="recordLeft"/>
+        <RSelect :options="modeOptions" ariaLabel="Second mode" v-model="right" :disabled="locked" @change="recordRight">
           <template #icon><text>More</text></template>
         </RSelect>
         <text :text="summary"/>
@@ -32,5 +34,5 @@ function toggle() { locked.value = !locked.value }
   </window>
 </template>
 <style scoped>
-.stack { padding: 16px; gap: 12px; flex-direction: column; }
+.stack { display: flex; padding: 16px; gap: 12px; flex-direction: column; }
 </style>

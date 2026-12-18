@@ -1,55 +1,107 @@
 <script setup lang="ts">
 import RChevronDown from '../icons/RChevronDown.ruvue'
 import RFieldSurface from './RFieldSurface.ruvue'
-const props = withDefaults(defineProps<{ ariaLabel: string; disabled?: boolean; size?: string; invalid?: boolean; appearance?: string }>(), { disabled: false, size: "medium", invalid: false, appearance: "outline" })
-const small = computed<boolean>(() => props.size === "small")
-const large = computed<boolean>(() => props.size === "large")
+const props = withDefaults(defineProps<{
+  options: { value: string; label: string; disabled: boolean; ariaLabel?: string }[]
+  id?: string; ariaLabel?: string; ariaDescribedBy?: string
+  disabled?: boolean; required?: boolean; invalid?: boolean; size?: string; appearance?: string
+}>(), {
+  id: "", ariaLabel: "", ariaDescribedBy: "", disabled: false, required: false,
+  invalid: false, size: "", appearance: "outline"
+})
 const value = defineModel<string>()
-const selected = computed<string>(() => value.value)
+const field = inject('rufluent.Field', {
+  props: { required: false, size: "medium", label: "" }, error: { value: false },
+  target: { value: "" }, description: { value: "" }
+})
+const controlId = computed<string>(() => props.id || field.target.value)
+const name = computed<string>(() => props.ariaLabel || field.props.label)
+const description = computed<string>(() => [field.description.value, props.ariaDescribedBy].filter(Boolean).join(" "))
+const mandatory = computed<boolean>(() => props.required || field.props.required)
+const error = computed<boolean>(() => props.invalid || field.error.value)
+const fieldSize = computed<string>(() => props.size || field.props.size)
+const small = computed<boolean>(() => fieldSize.value === "small")
+const large = computed<boolean>(() => fieldSize.value === "large")
 const emit = defineEmits<{ change: [value: string] }>()
 const opened = ref(false)
 const pending = ref("")
-const autoActive = computed<boolean>(() => pending.value === "Auto")
-const manualActive = computed<boolean>(() => pending.value === "Manual")
+const expanded = computed<boolean>(() => !props.disabled && opened.value)
+const height = computed<number>(() => Math.max(1, props.options.length) * 32)
+// A bound value is reapplied on every render. An unbound select keeps the
+// selected key, even when a removed option later returns under its old key.
+const activation = ref(0)
+const selection = computed<string[]>((previous = []) => {
+  const [lastActivation, previousKey, ...previousOrder] = previous
+  const revision = String(activation.value)
+  const local = !value.isBound && lastActivation === revision
+  const requested = local ? previousKey : value.value
+  const enabled = props.options.filter(item => !item.disabled).map(item => item.value)
+  // React removes keyed children before moving the survivors.
+  const survivor = local ? previousOrder.find(key => enabled.includes(key)) : undefined
+  const key = props.options.find(item => item.value === requested)?.value ?? survivor ?? enabled[0]
+  return key === undefined ? [] : [revision, key, ...enabled]
+})
+const current = computed<number>(() => props.options.findIndex(item => item.value === selection.value[1]))
+const outline = computed<boolean>(() => props.appearance === "outline")
+const selected = computed<string>(() => props.options[current.value]?.label || "")
+const rows = computed(() => props.options.map(item => ({
+  ...item, name: item.ariaLabel || item.label, selected: item.value === pending.value
+})))
 function open() {
-    if (props.disabled || opened.value) return
-    pending.value = value.value
-    opened.value = true
+  if (props.disabled || opened.value || !props.options.length) return
+  pending.value = props.options[current.value]?.value ?? ""
+  opened.value = true
+}
+function commit(next: string) {
+  const item = props.options.find(row => row.value === next)
+  if (!item || item.disabled || props.disabled) return
+  opened.value = false
+  if (next === props.options[current.value]?.value) return
+  value.value = next
+  activation.value += 1
+  emit("change", next)
+}
+function commitPending() {
+  if (!props.options.some(item => item.value === pending.value && !item.disabled)) {
+    opened.value = false
+    return
+  }
+  commit(pending.value)
 }
 function close() {
-    if (opened.value) commit(pending.value)
+  if (opened.value) commitPending()
 }
 function toggle() {
-    if (!opened.value) open()
-    else close()
+  if (opened.value) close()
+  else open()
 }
-function navigate(option: string) {
-    if (props.disabled) return
-    if (!opened.value) commit(option)
-    else pending.value = option
+function move(step: number, edge: boolean) {
+  if (props.disabled) return
+  const items = props.options
+  const active = opened.value ? pending.value : props.options[current.value]?.value
+  let index = edge ? -1 : items.findIndex(item => item.value === active)
+  if (index < 0 && step < 0) index = items.length
+  for (index += step; index >= 0 && index < items.length; index += step) {
+    if (items[index].disabled) continue
+    if (opened.value) pending.value = items[index].value
+    else commit(items[index].value)
+    return
+  }
 }
-function next() { navigate("Manual") }
-function previous() { navigate("Auto") }
-const expanded = computed<boolean>(() => !props.disabled && opened.value)
-function commitPending() { commit(pending.value) }
-function commit(next: string) {
-    opened.value = false
-    if (props.disabled || next === value.value) return
-    value.value = next
-    emit('change', next)
-}
-function choose() { commit("Manual") }
-function reset() { commit("Auto") }
+function next() { move(1, false) }
+function previous() { move(-1, false) }
+function first() { move(1, true) }
+function last() { move(-1, true) }
 </script>
 <template>
-  <div class="picker">
-    <div class="control" role="combobox" :aria-label="ariaLabel" :aria-expanded="expanded" :aria-valuetext="selected" :aria-invalid="invalid" :disabled="disabled" @click="toggle"
+  <div class="picker" :class="{ outline }">
+    <div class="control" role="combobox" :id="controlId" :aria-label="name" :aria-describedby="description" :aria-required="mandatory" :aria-expanded="expanded" :aria-valuetext="selected" :aria-invalid="error" :disabled="disabled" @click="toggle"
          @keydown.arrow-down.prevent="next" @keydown.arrow-right.prevent="next"
          @keydown.arrow-up.prevent="previous" @keydown.arrow-left.prevent="previous"
-         @keydown.home.prevent="previous" @keydown.end.prevent="next"
+         @keydown.home.prevent="first" @keydown.end.prevent="last"
          @keydown.escape.prevent="close" @keydown.enter.prevent="toggle"
          @keydown.space.prevent="open" @keydown.tab="close">
-      <RFieldSurface :appearance="appearance" :size="size" :invalid="invalid" :disabled="disabled">
+      <RFieldSurface :appearance="appearance" :size="fieldSize" :invalid="error" :disabled="disabled">
         <div class="trigger" :class="{ small: small, large: large }">
           <text :text="selected"/>
           <slot name="icon"><RChevronDown :small="small" :large="large" :disabled="disabled"/></slot>
@@ -57,14 +109,19 @@ function reset() { commit("Auto") }
       </RFieldSurface>
       <div class="indicator"/>
     </div>
-    <dialog popover="auto" v-model="opened" width="100%" height="64px" class="choices" @close="commitPending">
-      <div class="option" :class="{ active: autoActive }" role="option" :aria-selected="autoActive" aria-label="Automatic" @click="reset"><text>Auto</text></div>
-      <div class="option" :class="{ active: manualActive }" role="option" :aria-selected="manualActive" aria-label="Manual" @click="choose"><text>Manual</text></div>
+    <dialog popover="auto" v-model="opened" width="100%" :height="height" class="choices" @close="commitPending">
+      <div v-for="item in rows" :key="item.value" class="option" :class="{ active: item.selected }"
+           role="option" :aria-selected="item.selected" :aria-label="item.name"
+           :disabled="item.disabled" @click="commit(item.value)">
+        <text>{{ item.label }}</text>
+      </div>
     </dialog>
   </div>
 </template>
 <style scoped>
 .control { display: flex; flex-direction: column; }
+.outline { --restingBorder: var(--stroke, light-dark(#d1d1d1, #666666)); }
+.control:focus { --dangerStroke: var(--restingBorder, #00000000); }
 .control:focus-visible { outline: none; }
 .control:disabled { opacity: 0.7; }
 .indicator { flex: none; height: 2px; margin: -2px 3px 0 3px; background: #00000000; }

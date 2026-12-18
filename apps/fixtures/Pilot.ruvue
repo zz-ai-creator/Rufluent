@@ -1,24 +1,25 @@
 <script setup lang="ts">
-import RTheme from '../../crates/rufluent/components/RTheme.ruvue'
-import RButton from '../../crates/rufluent/components/RButton.ruvue'
-import RInput from '../../crates/rufluent/components/RInput.ruvue'
-import RSelect from '../../crates/rufluent/components/RSelect.ruvue'
+import { RTheme, RButton, RInput, RSelect } from "rufluent"
 const props = withDefaults(defineProps<{ disabled?: boolean }>(), { disabled: false })
 const name = ref("Alex")
 const mode = defineModel<string>()
 const saves = ref(0)
 function save(label: string) { saves.value++ }
+const modeOptions = ref([
+  { value: "Auto", label: "Auto", ariaLabel: "Automatic", disabled: false },
+  { value: "Manual", label: "Manual", ariaLabel: "Manual", disabled: false }
+])
 </script>
 <template>
   <RTheme>
     <div class="stack">
       <RButton label="Save" @pressed="save" :disabled="disabled"/>
       <div class="field"><RInput ariaLabel="Name" v-model="name" :disabled="disabled"/></div>
-      <div class="field"><RSelect ariaLabel="Mode" v-model="mode" :disabled="disabled"/></div>
+      <div class="field"><RSelect :options="modeOptions" ariaLabel="Mode" v-model="mode" :disabled="disabled"/></div>
     </div>
   </RTheme>
 </template>
 <style scoped>
-.stack { flex-direction: column; align-items: flex-start; padding: 16px; gap: 16px; }
-.field { width: 200px; flex-direction: column; }
+.stack { display: flex; flex-direction: column; align-items: flex-start; padding: 16px; gap: 16px; }
+.field { display: flex; width: 200px; flex-direction: column; }
 </style>

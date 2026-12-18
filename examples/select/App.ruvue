@@ -1,0 +1,38 @@
+<script setup lang="ts">
+import { RTheme, RField, RSelect } from "rufluent"
+const items = ref([
+  { value: "a", label: "Blue", disabled: false },
+  { value: "b", label: "Green", disabled: true },
+  { value: "c", label: "Red", disabled: false },
+  { value: "d", label: "Gold", disabled: false }
+])
+const color = ref("a")
+const rejected = ref("a")
+const locked = ref("c")
+function reject(value: string) {}
+const round = ref(0)
+function replace() {
+  const names = { a: "Blue", b: "Green", c: "Crimson", d: "Gold", e: "Amber" }
+  const values = ["cba", "cab", "cb", "bdc", "bd", "db", "dc", "ce"][round.value]
+  round.value = (round.value + 1) % 8
+  items.value = [...values].map(value => ({ value, label: names[value], disabled: false }))
+}
+</script>
+<template>
+  <window width="320px" height="360px">
+    <RTheme>
+      <div class="fields">
+        <RField label="Color" hint="Choose one" validationMessage="Missing color" required>
+          <RSelect :options="items" v-model="color"/>
+        </RField>
+        <RSelect :options="items" ariaLabel="Locked" disabled v-model="locked"/>
+        <RSelect :options="items" ariaLabel="Rejected" :modelValue="rejected" @update:modelValue="reject"/>
+        <RSelect :options="items" ariaLabel="Local"/>
+        <button aria-label="Replace" @click="replace"><text>Replace</text></button>
+      </div>
+    </RTheme>
+  </window>
+</template>
+<style scoped>
+.fields { display: flex; flex-direction: column; gap: 12px; padding: 16px; }
+</style>

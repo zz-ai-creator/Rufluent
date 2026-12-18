@@ -53,6 +53,10 @@ function navigate(label: string) {
 }
 function activate(label: string) { count.value++ }
 function clear(label: string) { query.value = "" }
+const modeOptions = ref([
+  { value: "Auto", label: "Auto", ariaLabel: "Automatic", disabled: false },
+  { value: "Manual", label: "Manual", ariaLabel: "Manual", disabled: false }
+])
 </script>
 <template>
   <window width="960px" height="640px" title="Rufluent Gallery">
@@ -134,7 +138,7 @@ function clear(label: string) { query.value = "" }
             <div v-show="selected === 'Fields'" class="column">
               <RBody1Strong><text>Input and Select</text></RBody1Strong>
               <div class="field"><RInput ariaLabel="Name" v-model="name" :disabled="disabled"/></div>
-              <div class="field"><RSelect ariaLabel="Mode" v-model="mode" :disabled="disabled"/></div>
+              <div class="field"><RSelect :options="modeOptions" ariaLabel="Mode" v-model="mode" :disabled="disabled"/></div>
               <div class="field"><RTextarea ariaLabel="Notes" placeholder="Enter notes" v-model="notes" :disabled="disabled"/></div>
               <div class="field">
                 <RField label="Alias" required hint="Short name" :validationState="aliasState" :validationMessage="aliasMessage">
