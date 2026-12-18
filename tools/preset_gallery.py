@@ -18,6 +18,7 @@ mode = parser.add_mutually_exclusive_group()
 mode.add_argument("--labels", action="store_true")
 mode.add_argument("--icons", action="store_true")
 mode.add_argument("--buttons", action="store_true")
+mode.add_argument("--field", action="store_true")
 mode.add_argument("--input", action="store_true")
 mode.add_argument("--textarea", action="store_true")
 mode.add_argument("--presence", action="store_true")
@@ -26,7 +27,7 @@ mode.add_argument("--dividers", action="store_true")
 mode.add_argument("--progress", action="store_true")
 mode.add_argument("--toggles", action="store_true")
 args = parser.parse_args()
-out = Path("target/input-gallery" if args.input else "target/textarea-gallery" if args.textarea else "target/presence-gallery" if args.presence else "target/toggle-gallery" if args.toggles else "target/progress-gallery" if args.progress else "target/divider-gallery" if args.dividers else "target/badge-gallery" if args.badges else "target/button-gallery" if args.buttons else "target/icon-gallery" if args.icons else "target/label-gallery" if args.labels else "target/preset-gallery").resolve()
+out = Path("target/field-gallery" if args.field else "target/input-gallery" if args.input else "target/textarea-gallery" if args.textarea else "target/presence-gallery" if args.presence else "target/toggle-gallery" if args.toggles else "target/progress-gallery" if args.progress else "target/divider-gallery" if args.dividers else "target/badge-gallery" if args.badges else "target/button-gallery" if args.buttons else "target/icon-gallery" if args.icons else "target/label-gallery" if args.labels else "target/preset-gallery").resolve()
 out.mkdir(parents=True, exist_ok=True)
 if bool(args.theme) != bool(args.scale):
     parser.error("Specify both theme and scale or omit both to run the full matrix")
@@ -104,6 +105,13 @@ for theme, scale in cases:
                  {"assertSemantics":{"label":"More actions","role":"Button","expanded":False,"hasPopup":True}},
                  {"click":"Disable examples"}, {"assertDisabled":"More actions"},
                  {"assertVisible":"Actions invoked: 8"}]
+    if args.field:
+        target = {"label":"Alias", "role":"TextInput"}
+        steps = [{"click":"Fields"}, {"inspect":target}, {"inspect":{"label":"Enter an alias","role":"Alert"}},
+                 {"click":"Notes"}, {"key":"Tab"}, {"assertFocused":target}, {"type":"A"},
+                 {"inspect":target}, {"assertVisible":"Alias accepted"}, {"screenshot":png.as_posix()},
+                 {"key":"Backspace"}, {"inspect":target}, {"assertVisible":"Enter an alias"},
+                 {"key":"Shift+Tab"}, {"assertFocused":"Notes"}]
     if args.input:
         steps = [{"click":"Search components"}, {"type":"input"}, {"click":"Fields"},
                  {"click":"Name"}, {"assertFocused":"Name"}, {"key":"Control+a"},
@@ -169,6 +177,8 @@ for theme, scale in cases:
                                 capture_output=True, timeout=270,
                                 env=dict(os.environ, RUVUE_DEV_HOST="off",
                                          RUVUE_OUTPUT_DIR=str(out / "compiled")))
+        if not result.stdout.strip():
+            raise RuntimeError((key, result.returncode, result.stderr.decode("utf8", "replace")[-2000:]))
         data = json.loads(result.stdout)
         if not data["ok"] or data["execution"] != "compiled" or data["engine"] != args.engine:
             raise ValueError(data["diagnostics"][:3])
@@ -181,6 +191,8 @@ for theme, scale in cases:
             raise ValueError("Gallery binary changed")
         opts = dict(command="test", theme=theme, scale=scale, scenario=scenario.as_posix())
         result = subprocess.run([binary, json.dumps(opts)], capture_output=True, timeout=60)
+        if not result.stdout.strip():
+            raise RuntimeError((key, result.returncode, result.stderr.decode("utf8", "replace")[-2000:]))
         data = json.loads(result.stdout)
         data.setdefault("engine",args.engine)
         data.setdefault("diagnostics",[])
@@ -192,6 +204,18 @@ for theme, scale in cases:
     if (result.returncode or not data["ok"] or data["diagnostics"] or data["engine"] != args.engine
             or len(data["steps"]) != len(steps) or not all(s["ok"] for s in data["steps"])):
         raise RuntimeError(data["diagnostics"][:3])
+    if args.field:
+        live = json.loads(Path("target/field-web/reference.json").read_bytes())["live"]
+        for index, expected in zip((1, 7, 11), live, strict=True):
+            state = data["steps"][index]["semantics"]
+            for prop in ("focused", "invalid", "required", "value", "description"):
+                if state[prop] != expected[prop]:
+                    raise ValueError((key, index, prop, expected[prop], state[prop]))
+            error = index != 7
+            description = ("Enter an alias" if error else "Alias accepted") + " Short name"
+            if (not state["required"] or state["invalid"] != error or state["description"] != description
+                    or state["value"] != ("" if error else "A") or state["accessibilityHidden"]):
+                raise ValueError(state)
     if args.input:
         for index, expected in ((9, "AB"), (12, "Alex"), (14, "AB"), (18, "AB")):
             item = data["steps"][index]["semantics"]

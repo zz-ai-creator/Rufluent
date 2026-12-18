@@ -1,8 +1,11 @@
 <script setup lang="ts">
-import { RTheme, RDivider, RBadge, RCounterBadge, RAvatar, RImage, RIcon, RText, RLabel, RMenu, RMenuButton, RSplitButton, RMenuPopover, RMenuList, RMenuItem, RCard, RCardHeader, RCardFooter, RCardPreview, RButton, RCompoundButton, RToggleButton, RInput, RTextarea, RSelect, RSwitch, RCheckbox, RTabList, RTab, RPresenceBadge, RProgressBar, RTitle2, RSubtitle1, RCaption1, RBody1, RBody1Strong, RBody1Stronger, RBody2, RCaption1Strong, RCaption1Stronger, RCaption2, RCaption2Strong, RDisplay, RLargeTitle, RSubtitle2, RSubtitle2Stronger, RTitle1, RTitle3 } from "rufluent"
+import { RTheme, RDivider, RBadge, RCounterBadge, RAvatar, RImage, RIcon, RText, RLabel, RMenu, RMenuButton, RSplitButton, RMenuPopover, RMenuList, RMenuItem, RCard, RCardHeader, RCardFooter, RCardPreview, RButton, RCompoundButton, RToggleButton, RField, RInput, RTextarea, RSelect, RSwitch, RCheckbox, RTabList, RTab, RPresenceBadge, RProgressBar, RTitle2, RSubtitle1, RCaption1, RBody1, RBody1Strong, RBody1Stronger, RBody2, RCaption1Strong, RCaption1Stronger, RCaption2, RCaption2Strong, RDisplay, RLargeTitle, RSubtitle2, RSubtitle2Stronger, RTitle1, RTitle3 } from "rufluent"
 
 const splitOpen = ref(false)
 const actionsOpen = ref(false)
+const alias = ref("")
+const aliasMessage = computed<string>(() => alias.value === "" ? "Enter an alias" : "Alias accepted")
+const aliasState = computed<string>(() => alias.value === "" ? "error" : "success")
 const notes = ref("")
 const query = ref("")
 const page = ref("Buttons")
@@ -20,7 +23,7 @@ const language = ref("English")
 const rtl = computed<boolean>(() => language.value === "Arabic")
 const search = computed<string>(() => query.value.trim().toLowerCase())
 const showButtons = computed<boolean>(() => "buttons actions primary outline menu menubutton compound compoundbutton".includes(search.value))
-const showFields = computed<boolean>(() => "fields input select form textarea notes".includes(search.value))
+const showFields = computed<boolean>(() => "fields input select form textarea notes validation alias".includes(search.value))
 const showOptions = computed<boolean>(() => "options label switch checkbox toggle togglebutton".includes(search.value))
 const showStatus = computed<boolean>(() => "status avatar icon image progressbar badge divider feedback".includes(search.value))
 const showCards = computed<boolean>(() => "cards cardheader cardfooter cardpreview".includes(search.value))
@@ -132,6 +135,11 @@ function clear(label: string) { query.value = "" }
               <div class="field"><RInput ariaLabel="Name" v-model="name" :disabled="disabled"/></div>
               <div class="field"><RSelect ariaLabel="Mode" v-model="mode" :disabled="disabled"/></div>
               <div class="field"><RTextarea ariaLabel="Notes" placeholder="Enter notes" v-model="notes" :disabled="disabled"/></div>
+              <div class="field">
+                <RField label="Alias" required hint="Short name" :validationState="aliasState" :validationMessage="aliasMessage">
+                  <RInput v-model="alias" :disabled="disabled"/>
+                </RField>
+              </div>
               <text>{{ name }}</text>
               <text>{{ mode }}</text>
             </div>

@@ -6,7 +6,7 @@ Use [Fluent UI React 9.75.0](../catalog/react-v9.json) for behavior and appearan
 
 ## R1 · Workspace and theme
 
-Use Ruvue 0039d6cdbdbd7f010626e3f1c8dad527d6c185d6. This includes stylesheet reuse from e39c543, ancestor selector pruning from 38f6329 and support for logical text alignment and visible glyph overflow. Check the workspace, isolated package imports and asset ownership. Validate 459 tokens per theme and 17 typography presets. Extract shared CSS and rerun behavior, visual and performance baselines.
+Use Ruvue 1d984a8dc7911d99b222970197b71f15ecb7356a. This includes stylesheet reuse from e39c543, ancestor selector pruning from 38f6329 and support for logical text alignment and visible glyph overflow. Check the workspace, isolated package imports and asset ownership. Validate 459 tokens per theme and 17 typography presets. Extract shared CSS and rerun behavior, visual and performance baselines.
 
 `RTheme`
 
@@ -209,3 +209,13 @@ The [input example](../examples/input/Fields.ruvue) uses `RInput` with `v-model`
 Supply an accessible name with `ariaLabel` or an enclosing [RField](../examples/input/Association.ruvue). The field passes size, validation state, required state and descriptions to the editor. Set `ariaDescribedBy` for additional description IDs. Use the `contentBefore` and `contentAfter` slots for units, currency and other context. The default size is `medium` and the default appearance is `outline`.
 
 From `tools/reference`, run `node input.cjs` and `node fields.cjs`. From the root, run `python tools/input.py <cli> <renderer> <engine>` and `python tools/field_appearances.py <cli> <renderer> <engine>` with each engine. The reports under `target/input` and `target/field-appearances` distinguish layout bounds from rounded paint bounds. Use `tools/preset_gallery.py --input` for search, editing, undo, redo, Tab and disabled state. The matrix covers plain text. Other input types, IME and screen readers need separate validation.
+
+## Field labels and feedback
+
+Place a single `RInput` or `RTextarea` inside `RField`. The [field example](../examples/field/Fields.ruvue) shows the vertical and horizontal arrangements. The label targets the control by ID. Supply `controlId` on the field if a stable ID is needed. The description includes the validation message, then the hint, then any extra description IDs from the control. A required marker is decorative.
+
+A message without an explicit `validationState` implies an error. Error and warning messages use the alert role. Only errors mark the editor invalid. Success and neutral messages remain descriptions. The `validationMessageIcon` slot replaces the default symbol.
+
+Run `node field.cjs` in `tools/reference` before `python tools/field.py <cli> <renderer> <engine>`. This compares the public components to five stable browser frames per layout and exercises each label, editor and clipboard. The Gallery `--field` scenario changes a required field from error to success and back. Role and description assertions do not verify speech output.
+
+The independent `examples/field/Validation.ruvue` example starts hidden. Its test compares focus, value, validity and description with React after opening, typing and clearing, then hides and reopens the field to verify the alert and tab order.

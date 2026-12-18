@@ -1,6 +1,5 @@
 <script setup>
-import RField from '../../crates/rufluent/components/forms/RField.ruvue'
-import Entry from './Entry.ruvue'
+import { RField, RInput } from "rufluent"
 const name = ref("")
 const account = ref("")
 const alias = ref("")
@@ -10,13 +9,13 @@ const props = withDefaults(defineProps<{ orientation?: string }>(), { orientatio
 </script>
 <template>
   <div class="stack">
-    <RField :orientation="orientation" controlId="name" label="Name" hint="Public name" required><Entry v-model="name" controlId="name" name="Name"/></RField>
-    <RField :orientation="orientation" controlId="account" label="Account" validationMessage="Already taken" hint="Use letters"><Entry v-model="account" controlId="account" name="Account" invalid/></RField>
-    <RField :orientation="orientation" controlId="alias" label="Alias" validationState="warning" validationMessage="Check spelling"><Entry v-model="alias" controlId="alias" name="Alias"/></RField>
-    <RField :orientation="orientation" controlId="domain" label="Domain" validationState="success" validationMessage="Available"><Entry v-model="domain" controlId="domain" name="Domain"/></RField>
-    <RField :orientation="orientation" controlId="note" label="Note" validationState="none" validationMessage="Optional"><Entry v-model="note" controlId="note" name="Note"/></RField>
+    <RField :orientation="orientation" controlId="name" label="Name" hint="Public name" required><RInput v-model="name"/></RField>
+    <RField :orientation="orientation" controlId="account" label="Account" validationMessage="Already taken" hint="Use letters"><RInput v-model="account"/></RField>
+    <RField :orientation="orientation" controlId="alias" label="Alias" validationState="warning" validationMessage="Check spelling"><RInput v-model="alias"/></RField>
+    <RField :orientation="orientation" controlId="domain" label="Domain" validationState="success" validationMessage="Available"><RInput v-model="domain"/></RField>
+    <RField :orientation="orientation" controlId="note" label="Note" validationState="none" validationMessage="Optional"><RInput v-model="note"/></RField>
   </div>
 </template>
 <style scoped>
-.stack { flex-direction: column; gap: 12px; padding: 16px; }
+.stack { display: flex; width: 100%; flex-direction: column; gap: 12px; padding: 16px; }
 </style>

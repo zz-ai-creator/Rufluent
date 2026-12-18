@@ -6,7 +6,7 @@
 
 ## R1 · 工程与主题
 
-锁定 Ruvue 远程依赖 0039d6cdbdbd7f010626e3f1c8dad527d6c185d6，包含 e39c543 的样式复用、38f6329 的不可达祖先选择器过滤、逻辑文本对齐和字形溢出显示。验证工作区、独立包导入和资源归属。对照 459 个主题令牌和 17 个排版预设，提取公共 CSS，复测行为、视觉和性能。
+锁定 Ruvue 远程依赖 1d984a8dc7911d99b222970197b71f15ecb7356a，包含 e39c543 的样式复用、38f6329 的不可达祖先选择器过滤、逻辑文本对齐和字形溢出显示。验证工作区、独立包导入和资源归属。对照 459 个主题令牌和 17 个排版预设，提取公共 CSS，复测行为、视觉和性能。
 
 `RTheme`
 
@@ -209,3 +209,13 @@ python tools/preset_gallery.py <cli> --ruvis-path <renderer> --engine <engine> -
 用 `ariaLabel` 或外层 [RField](../examples/input/Association.ruvue) 提供可访问名称。字段向编辑器传入尺寸、校验状态、必填状态和描述。可用 `ariaDescribedBy` 追加描述 ID。用 `contentBefore` 和 `contentAfter` 插槽放置货币、单位等辅助内容。默认尺寸为 `medium`，外观为 `outline`。
 
 在 `tools/reference` 下运行 `node input.cjs` 和 `node fields.cjs`，然后在仓库根目录针对每个引擎执行 `python tools/input.py <cli> <renderer> <engine>` 和 `python tools/field_appearances.py <cli> <renderer> <engine>`。报告位于 `target/input` 和 `target/field-appearances`，区分逻辑布局边界与取整后的绘制边界。`tools/preset_gallery.py --input` 验证搜索、编辑、撤销、重做、Tab 和禁用状态。矩阵覆盖普通文本，其他输入类型、输入法和读屏需单独验证。
+
+## 字段标签与反馈
+
+在 `RField` 中放置一个 `RInput` 或 `RTextarea`。[字段示例](../examples/field/Fields.ruvue)展示了纵向及横向排列。标签通过 ID 关联控件。如需固定 ID，在字段上设置 `controlId`。描述依次包含校验消息、提示和控件追加的描述。必填星号仅用于视觉提示。
+
+未指定 `validationState` 时，校验消息默认为错误。错误和警告使用警报角色，只有错误会把编辑器标为无效。成功和普通消息保留为描述。可通过 `validationMessageIcon` 插槽替换默认图标。
+
+先在 `tools/reference` 下运行 `node field.cjs`，再运行 `python tools/field.py <cli> <renderer> <engine>`。每种布局以浏览器连续五帧稳定图为参考，逐项验证标签、编辑器与剪贴板。Gallery 的 `--field` 场景验证必填字段从错误切换至成功再恢复错误。角色和描述断言不代表读屏语音已验证。
+
+独立示例 `examples/field/Validation.ruvue` 初始隐藏字段。测试对照 React，逐步检查显示、输入与清空后的焦点、值、有效性和描述，再隐藏并重新显示字段，检查警报和 Tab 顺序。
