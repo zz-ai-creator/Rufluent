@@ -231,3 +231,11 @@ python tools/preset_gallery.py <cli> --ruvis-path <renderer> --engine <engine> -
 [三种布局](../examples/radio-group/Groups.ruvue)通过 `RRadioGroup` 的 `v-model` 绑定选中值。组内 `RRadio` 使用不同的 `value`。激活新选项时，选项先触发 `change`，组随后发出 `update:modelValue` 和 `change`。显式设置 `:disabled="false"` 或 `:required="false"` 可覆盖组默认值。
 
 [字段示例](../examples/radio-group/Fields.ruvue)演示字段描述、禁用继承和拒绝更新的受控组。单击字段标题不会替用户选择选项。在 `tools/reference` 运行 `node radio-group.cjs`，随后在仓库根目录运行 `python tools/radio_group.py <cli> <renderer> <engine>`。Gallery 的 `--radio` 场景检查方向键跳过禁用项、循环选择和页面切换后的状态。
+
+## 开关
+
+[RSwitch](../examples/switch/Switches.ruvue) 的布尔型 `v-model` 默认为 false。`labelPosition` 可选 `before`、`after`（默认）或 `above`。默认尺寸为 `medium`，紧凑尺寸为 `small`。松开空格键时切换。[受控示例](../examples/switch/Controlled.ruvue) 拒绝更新，每次激活仍先请求 `update:modelValue`，再通过 `change` 发出尝试设置的布尔值。
+
+在 `tools/reference` 运行 `node switch.cjs`、`node switch.cjs positions` 和 `node switch-motion.cjs`。在工作区根目录用 `quickjs` 和 `v8` 分别运行 `python tools/switch.py <cli> <renderer> <engine> <mode>`（模式为 `default` 和 `positions`）及 `python tools/switch_motion.py <cli> <renderer> <engine>`。将新生成的冻结参考目录传给 `python tools/switch_motion_pixels.py <directory>`。Gallery 测试用 `--switch` 检查键盘导航与状态保留。
+
+双向动效采用 Fluent UI React v9 Switch 的 200 ms 曲线，减少动效时缩短至 0.01 ms。从 0 到 200 ms 采样五次，位移在几何容差内。颜色插值仍有单通道 1 级偏差，整图像素仍有差异。尚未验证读屏播报及从右向左的动效。

@@ -1,28 +1,64 @@
 <script setup lang="ts">
 import RLabel from './RLabel.ruvue'
-const props = withDefaults(defineProps<{ label: string; disabled?: boolean; size?: string }>(), { disabled: false, size: "medium" })
-const checked = defineModel<boolean>()
+const props = withDefaults(defineProps<{ label: string; disabled?: boolean; size?: string; labelPosition?: string }>(), { disabled: false, size: "medium", labelPosition: "after" })
+const checked = defineModel<boolean>({ default: false })
+const emit = defineEmits<{ change: [checked: boolean] }>()
+function changed(value: boolean) {
+  emit("change", value)
+}
+const before = computed<boolean>(() => props.labelPosition === "before")
+const above = computed<boolean>(() => props.labelPosition === "above")
 const inactive = computed<boolean>(() => checked.value && props.disabled)
 const small = computed<boolean>(() => props.size === "small")
 </script>
 <template>
-  <switch class="control" v-model="checked" :aria-label="label" :disabled="disabled">
-    <div class="track" :class="{ small: small, on: checked, locked: disabled, inactive: inactive }">
+  <switch class="control" :class="{ before, above }" v-model="checked" @change="changed" :aria-label="label" :disabled="disabled">
+    <div class="track" aria-hidden="true" :class="{ smallTrack: small, on: checked, locked: disabled, inactive: inactive }">
       <svg class="thumb" :class="{ compact: small }" viewBox="0 0 20 20"><path fill="currentColor" d="M10 2a8 8 0 1 0 0 16 8 8 0 0 0 0-16"/></svg>
     </div>
     <div class="caption"><RLabel :disabled="disabled" :size="size"><text>{{ label }}</text></RLabel></div>
   </switch>
 </template>
 <style scoped>
-.control { flex-direction: row; align-items: flex-start; }
-.track { margin: 8px; width: 40px; height: 20px; border-width: 1px; border-color: var(--bottomStroke, light-dark(#616161, #adadad)); color: var(--bottomStroke, light-dark(#616161, #adadad)); border-radius: 10000px; align-items: center; }
-.small { width: 32px; height: 16px; }
-.thumb { width: 18px; height: 18px; }
+.control { display: flex; border-radius: 2px; flex-direction: row; align-items: flex-start; }
+.before { flex-direction: row-reverse; }
+.above { flex-direction: column-reverse; }
+.control:focus-visible { outline: none; }
+.control:focus:input-modality(keyboard) {
+  outline: 2px solid var(--focusStroke, light-dark(#000000, #ffffff));
+  outline-offset: 0px;
+}
+.track { display: flex; margin: 8px; width: 40px; height: 20px; border-width: 1px; border-color: var(--bottomStroke, light-dark(#616161, #adadad)); color: var(--bottomStroke, light-dark(#616161, #adadad)); border-radius: 10000px; align-items: center; }
+.track {
+  transition: background-color 200ms cubic-bezier(0.33, 0, 0.67, 1),
+    border-color 200ms cubic-bezier(0.33, 0, 0.67, 1),
+    color 200ms cubic-bezier(0.33, 0, 0.67, 1);
+}
+.smallTrack { width: 32px; height: 16px; }
+.thumb {
+  width: 18px;
+  height: 18px;
+  transform: translateX(0px);
+  transition: transform 200ms cubic-bezier(0.33, 0, 0.67, 1);
+}
+.on .thumb { transform: translateX(20px); }
+.on .compact { transform: translateX(16px); }
+@media (prefers-reduced-motion: reduce) {
+  .track {
+    transition: background-color 0.01ms cubic-bezier(0.33, 0, 0.67, 1),
+      border-color 0.01ms cubic-bezier(0.33, 0, 0.67, 1),
+      color 0.01ms cubic-bezier(0.33, 0, 0.67, 1);
+  }
+  .thumb { transition: transform 0.01ms cubic-bezier(0.33, 0, 0.67, 1); }
+}
 .compact { width: 14px; height: 14px; }
 .caption { padding: 8px 8px 8px 4px; }
+.before .caption { padding: 8px 4px 8px 8px; }
+.above .caption { box-sizing: content-box; padding: 4px 8px; width: 100%; }
+.above .track { margin-top: 0px; }
 .control:hover .track { color: var(--bottomHover, light-dark(#575757, #bdbdbd)); border-color: var(--bottomHover, light-dark(#575757, #bdbdbd)); }
 .control:active .track { color: light-dark(#4d4d4d, #b3b3b3); border-color: light-dark(#4d4d4d, #b3b3b3); }
-.on { justify-content: flex-end; background: var(--accent, light-dark(#0f6cbd, #479ef5)); border-color: transparent; color: light-dark(#ffffff,#242424); }
+.on { background: var(--accent, light-dark(#0f6cbd, #479ef5)); border-color: transparent; color: light-dark(#ffffff,#242424); }
 .control:hover .on { background: light-dark(#115ea3,#62abf5); border-color: transparent; color: light-dark(#ffffff,#242424); }
 .control:active .on { background: var(--accentPressed, light-dark(#0f548c, #2886de)); border-color: transparent; color: light-dark(#ffffff,#242424); }
 .locked { color: var(--disabledInk, light-dark(#bdbdbd, #5c5c5c)); border-color: var(--disabledStroke, light-dark(#e0e0e0, #424242)); }

@@ -1,0 +1,23 @@
+<script setup lang="ts">
+import { RSwitch } from "rufluent"
+const props = withDefaults(defineProps<{ positions?: boolean }>(), { positions: false })
+const first = computed<string>(() => props.positions ? "before" : "after")
+const other = computed<string>(() => props.positions ? "above" : "after")
+const read = ref(false)
+const write = ref(true)
+const sync = ref(false)
+const share = ref(true)
+const compact = ref(false)
+</script>
+<template>
+  <div class="stack">
+    <RSwitch v-model="read" label="Read" :labelPosition="first"/>
+    <RSwitch v-model="write" label="Write" :labelPosition="other"/>
+    <RSwitch v-model="sync" label="Sync" disabled/>
+    <RSwitch v-model="share" label="Share" disabled/>
+    <RSwitch v-model="compact" label="Compact" :labelPosition="other" size="small"/>
+  </div>
+</template>
+<style scoped>
+.stack { display: flex; overflow: visible; padding: 16px; flex-direction: column; gap: 8px; align-items: flex-start; }
+</style>

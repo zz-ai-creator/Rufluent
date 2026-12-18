@@ -231,3 +231,11 @@ Run `node mixed.cjs binary` and `node mixed.cjs mixed` in `tools/reference`. Fro
 The [layout examples](../examples/radio-group/Groups.ruvue) bind the selected value through `v-model` on `RRadioGroup`. Give each `RRadio` a distinct `value`. A new selection emits `change` on the radio, followed by `update:modelValue` and `change` on the group. Explicit `:disabled="false"` and `:required="false"` override group defaults.
 
 The [field example](../examples/radio-group/Fields.ruvue) demonstrates descriptions, inherited disabled state and a controlled group that rejects updates. Clicking the field label leaves the selection unchanged. Run `node radio-group.cjs` in `tools/reference`, then `python tools/radio_group.py <cli> <renderer> <engine>` at the workspace root. The Gallery scenario `--radio` checks arrow navigation past disabled options, wrapping and selection after leaving and reopening the page.
+
+## Switch
+
+[RSwitch](../examples/switch/Switches.ruvue) uses a boolean `v-model` that defaults to false. Set `labelPosition` to `before`, `after` (default) or `above`. The default size is `medium`. Use `small` for a compact track. Space toggles on release. The [controlled example](../examples/switch/Controlled.ruvue) rejects updates. Each activation still requests `update:modelValue` and then emits `change` with the attempted boolean.
+
+Run `node switch.cjs`, `node switch.cjs positions` and `node switch-motion.cjs` in `tools/reference`. From the workspace root run `python tools/switch.py <cli> <renderer> <engine> <mode>` for `default` and `positions`, then `python tools/switch_motion.py <cli> <renderer> <engine>` with both `quickjs` and `v8`. Pass the new frozen reference directory to `python tools/switch_motion_pixels.py <directory>`. Use `--switch` in the Gallery tests for keyboard navigation and state retention.
+
+Both directions use the Fluent UI React v9 Switch curve over 200 ms, shortened to 0.01 ms for reduced motion. The comparison samples five times from 0 to 200 ms. Position matches within the geometry tolerance. Color interpolation can differ by one channel level and full frames still differ. Screen reader output and RTL motion remain unverified.

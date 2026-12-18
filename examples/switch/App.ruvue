@@ -1,25 +1,7 @@
 <script setup>
-import RTheme from '../../crates/rufluent/components/RTheme.ruvue'
-import RSwitch from '../../crates/rufluent/components/forms/RSwitch.ruvue'
-const read = ref(false)
-const write = ref(true)
-const sync = ref(false)
-const share = ref(true)
-const compact = ref(false)
+import { RTheme } from "rufluent"
+import Switches from "./Switches.ruvue"
 </script>
 <template>
-  <window width="240px" height="240px">
-    <RTheme>
-      <div class="stack">
-        <RSwitch v-model="read" label="Read"/>
-        <RSwitch v-model="write" label="Write"/>
-        <RSwitch v-model="sync" label="Sync" disabled/>
-        <RSwitch v-model="share" label="Share" disabled/>
-        <RSwitch v-model="compact" label="Compact" size="small"/>
-      </div>
-    </RTheme>
-  </window>
+  <window width="240px" height="240px"><RTheme><Switches/></RTheme></window>
 </template>
-<style scoped>
-.stack { padding: 16px; flex-direction: column; gap: 8px; align-items: flex-start; }
-</style>

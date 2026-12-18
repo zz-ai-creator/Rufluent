@@ -1,0 +1,7 @@
+<script setup>
+import { RTheme } from "rufluent"
+import Switches from "./Switches.ruvue"
+</script>
+<template>
+  <window width="240px" height="320px"><RTheme><Switches positions/></RTheme></window>
+</template>

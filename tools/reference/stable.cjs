@@ -11,9 +11,15 @@ async function settle(page){
     await new Promise(done=>requestAnimationFrame(()=>requestAnimationFrame(()=>done())))
   })
 }
-async function capture(page,path){
-  fs.mkdirSync(root,{recursive:true})
-  await settle(page)
+async function capture(page,path,{frozen=false,store=root}={}){
+  fs.mkdirSync(store,{recursive:true})
+  if(frozen){
+    await page.evaluate(async()=>{
+      await document.fonts.ready
+      if(document.getAnimations().some(a=>!['paused','finished'].includes(a.playState)))
+        throw Error('Unfrozen animation in reference')
+    })
+  }else await settle(page)
   const hashes=[]
   let bytes
   for(let index=1;index<=5;index++){
@@ -21,12 +27,12 @@ async function capture(page,path){
     bytes=await page.screenshot()
     const hash=digest(bytes)
     hashes.push(hash)
-    const frame=root+'/'+hash+'.png'
+    const frame=store+'/'+hash+'.png'
     if(!fs.existsSync(frame)) fs.writeFileSync(frame,bytes)
     if(digest(fs.readFileSync(frame))!==hash) throw Error('Frame store corrupted')
   }
   const record={sample:path.split('/').at(-1),scale:await page.evaluate(()=>devicePixelRatio),hashes}
-  fs.appendFileSync(root+'/attempts.jsonl',JSON.stringify(record)+'\n')
+  fs.appendFileSync(store+'/attempts.jsonl',JSON.stringify(record)+'\n')
   if(new Set(hashes).size!==1) throw Error('Unstable Web capture: '+JSON.stringify(record))
   fs.writeFileSync(path,bytes)
   return hashes
