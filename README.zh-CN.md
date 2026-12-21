@@ -21,6 +21,6 @@ cargo run --locked -p rufluent-gallery
 
 ## 许可
 
-Rufluent 采用 [MIT 许可证](LICENSE)。分发时保留版权和许可声明，无需在应用界面展示品牌标签。请保留适用的[第三方声明](licenses)。分发[微软图标](https://github.com/microsoft/fluentui-system-icons/tree/acc9fdaa5aa29883ff9acf9b5c944c18d2eb7331/assets)时保留[许可](crates/rufluent/icons/LICENSE.txt)。
+Rufluent 采用 [MITNC-1.0 许可证](LICENSE)。分发时保留版权声明、许可声明及第 2 条，无需在应用界面展示品牌标签。请保留适用的[第三方声明](licenses)。分发[微软图标](https://github.com/microsoft/fluentui-system-icons/tree/acc9fdaa5aa29883ff9acf9b5c944c18d2eb7331/assets)时保留[许可](crates/rufluent/icons/LICENSE.txt)。
 
 [组件架构与验收](docs/refactor.zh-CN.md)
