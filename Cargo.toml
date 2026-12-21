@@ -5,7 +5,7 @@ members = ["crates/rufluent", "apps/gallery"]
 [workspace.package]
 version = "0.2.0-dev"
 edition = "2024"
-license = "MIT"
+license-file = "LICENSE"
 repository = "https://github.com/zz-ai-creator/Rufluent"
 publish = false
 
