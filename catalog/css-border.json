@@ -22,9 +22,9 @@
     }
   },
   "browser": "159.0.8154.59",
-  "cliSha256": "f1e1996d044588788e898aa14dff469880e8a3f1778a98f07c6a7fa53f04e3cb",
+  "cliSha256": "4fcbf84644cec7b0edb046aa80f4ec49d685d8b43a5b561e991479cf8555b06b",
   "sources": {
-    "examples/probes/PaintBorder.ruvue": "d75bcebf79748ff355b5ed18bae3e901c7f177f0de6aee2e562fdfc34eb5a649",
+    "examples/probes/PaintBorder.ruvue": "597f15584db8a84432d1c4c351ada00ef069bd6740e30688c7feec9a1965256c",
     "tools/reference/paint.cjs": "39fa468741ebcb7206e07f7cfb117577846f5c5a23eee229e23d22c8e5ea8722",
     "tools/paint.py": "a17cbc02bfc1d2d712c6fd52cc661d68297d41a3e1f88e1249f6a4508651041f"
   },

@@ -59,4 +59,16 @@ The [package check](../tools/package_surface.py) verifies packaged exports and n
 
 [Keyboard](../apps/gallery/smoke.json) and [pointer](../apps/gallery/pointer.json) scenarios exercise the same state changes with different search result activation. The [standalone comparison fixtures](../apps/fixtures) remain outside the Gallery package. They preserve direct source imports for the earlier measurements.
 
-Run `python tools/gallery_checks.py ruvue --ruvis-path ../Ruvis` from the workspace root to regenerate the [Gallery results](../catalog/gallery.json). The check compares both engines across seven captures and verifies the ordered event payloads for both input paths. The language samples cover text and direction only. They do not test application translation, IME composition or font coverage.
+Run `python tools/gallery_checks.py ruvue --ruvis-path ../Ruvis` from the workspace root to regenerate the [Gallery results](../catalog/gallery.json). The check compares both engines across thirteen captures and verifies the ordered event payloads for both input paths. The language samples cover text and direction only. They do not test application translation, IME composition or font coverage.
+
+The [Cards](cards.md) page includes a header, a preview, a footer and three independently actionable buttons.
+
+The Options page associates the Shared selection label with the checkbox. Closing this page unmounts its controls while preserving their shared model. The capture verifies the target ID.
+
+The Buttons page contains a More actions menu. Open it and use ArrowDown and Enter to choose Save. The command increments the counter once and returns focus to the trigger.
+
+The Create and Import compound buttons each increment the command counter.
+
+Pinned shares the same boolean model as Checked and Enabled. Activate it by pointer and then press Space to restore the previous value.
+
+Run invokes the primary command. Run options opens a separate menu. Choose Repeat to increment the counter once and return focus to Run options.

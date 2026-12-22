@@ -81,9 +81,9 @@ for key in ("Input","Select"):
             evidence="catalog/field-sizes.json")
 rows["Label"]["migration"] = "partial"
 rows["Label"]["variants"]["default"].update(
-    parity="open", implementation=dict(props=["size","weight","required","disabled"], slots=["default","required"]),
-    reproduction="examples/label/App.ruvue", blocker="direct htmlFor prop and accessible naming",
-    evidence=["catalog/labels-quickjs.json","catalog/labels-v8.json"])
+    parity="open", implementation=dict(props=["size","weight","required","disabled","htmlFor","ariaLabel"], slots=["default","required"]),
+    reproduction="examples/label/App.ruvue", blocker="Named label activation, automatic slot naming and exact raster comparison",
+    evidence=["catalog/labels-quickjs.json","catalog/labels-v8.json","catalog/label-association-react.json","catalog/label-association-quickjs.json","catalog/label-association-v8.json"])
 foundation_reports = ["catalog/foundations-quickjs.json","catalog/foundations-v8.json"]
 for key,props,gaps in [
     ("Text",["size","weight"],"decoration, fonts, truncation and wrapping"),
@@ -199,6 +199,34 @@ for key,props in (("Accordion",["collapsible","multiple"]),("AccordionItem",["va
         blocker="reduced motion, easing curves and heading levels",
         evidence=[f"catalog/{name}-{engine}.json" for name in ("accordion","accordion-multiple")
                   for engine in ("quickjs","v8")])
+rows["ToggleButton"]["migration"] = "partial"
+rows["ToggleButton"]["variants"]["default"].update(
+    parity="open",reproduction="examples/toggle/App.ruvue",
+    implementation=dict(props=["label","ariaLabel","defaultChecked","isAccessible","disabled","size","appearance","shape","iconPosition"],
+                        model="checked: boolean",slots=["default","icon"],events=["pressed","update:checked"]),
+    blocker="Persistent aria-pressed semantics, disabledFocusable and raster differences",
+    evidence=[f"catalog/toggle-{source}.json" for source in ("react","quickjs","v8")])
+rows["CompoundButton"]["migration"] = "partial"
+rows["CompoundButton"]["variants"]["default"].update(
+    parity="open",reproduction="examples/compound/App.ruvue",
+    implementation=dict(props=["label","secondaryContent","ariaLabel","disabled","size","appearance","shape","iconPosition"],
+                        slots=["default","secondaryContent","icon"],events=["pressed"]),
+    blocker="Pointer focus modality, exact raster, disabledFocusable and icon-only layout",
+    evidence=[f"catalog/compound-{source}.json" for source in ("react","quickjs","v8")])
+rows["SplitButton"]["migration"] = "partial"
+rows["SplitButton"]["variants"]["default"].update(
+    parity="open",reproduction="examples/split-button/App.ruvue",
+    implementation=dict(props=["label","menuLabel","ariaLabel","expanded","disabled","size","appearance","shape","iconPosition"],
+                        slots=["default","icon","menuIcon","menu"],events=["pressed","menuPressed"]),
+    blocker="Exact raster comparison, custom action slots, disabled focus and high contrast",
+    evidence=[f"catalog/split-button-{source}.json" for source in ("react","quickjs","v8")])
+rows["MenuButton"]["migration"] = "partial"
+rows["MenuButton"]["variants"]["default"].update(
+    parity="open",reproduction="examples/menu-button/App.ruvue",
+    implementation=dict(props=["label","ariaLabel","expanded","disabled","size","appearance","shape","iconPosition"],
+                        slots=["default","icon","menuIcon"],events=["pressed"]),
+    blocker="Exact raster comparison, icon-only variants, high contrast and custom trigger composition",
+    evidence=[f"catalog/menu-button-{source}.json" for source in ("react","quickjs","v8")])
 for key in ("Menu","MenuTrigger","MenuList","MenuPopover","MenuItem"):
     rows[key]["migration"] = "partial"
     impl = dict(props=[],slots=["default"])
@@ -255,7 +283,7 @@ for key in ("Drawer","DrawerHeader","DrawerHeaderTitle","DrawerBody","DrawerFoot
     rows[key]["variants"]["default"].update(
         parity="open",implementation=impl,reproduction="examples/drawer/App.ruvue",
         blocker="automatic viewport, lazy mounting, modal semantics, focus restoration and motion",
-        evidence=["catalog/drawer-react.json","catalog/drawer-quickjs.json"])
+        evidence=["catalog/drawer-react.json","catalog/drawer-quickjs.json","catalog/drawer-v8.json"])
 for key in ("Popover","PopoverTrigger","PopoverSurface"):
     impl=dict(props=[],slots=["default"])
     if key=="Popover":
@@ -266,10 +294,23 @@ for key in ("Popover","PopoverTrigger","PopoverSurface"):
     rows[key]["variants"]["default"].update(
         parity="open",implementation=impl,reproduction="examples/popover/App.ruvue",
         blocker="initial focus, above-center placement, arrows, focus trap and automatic sizing",
-        evidence=["catalog/popover-react.json","catalog/popover-quickjs.json"])
+        evidence=["catalog/popover-react.json","catalog/popover-quickjs.json","catalog/popover-v8.json"])
 assert len(rows) == len(react["components"])
 def digest(path):
     return hashlib.sha256(path.read_bytes().replace(b"\r\n", b"\n")).hexdigest()
+for key, props, slots, gap in [
+    ("Card", ["appearance","size","orientation"], ["default","floatingAction"],
+     "selection, focus modes, interactive states and preview bleed"),
+    ("CardHeader", [], ["image","header","description","action"],
+     "header ID propagation, grid sizing for tall images and forced colors"),
+    ("CardFooter", [], ["default","action"], "forced colors and RTL alignment"),
+    ("CardPreview", [], ["default","logo"], "automatic child sizing and card edge placement")]:
+    rows[key]["migration"]="partial"
+    rows[key]["variants"]["default"].update(
+        parity="open", implementation=dict(props=props,slots=slots),
+        reproduction="examples/cards/App.ruvue",blocker=gap,
+        evidence=["catalog/cards-react.json","catalog/cards-quickjs.json","catalog/cards-v8.json"])
+
 requirements = {
     "Button": dict(required=["pointer capture","keyboard activation","visible focus"],
                    observed="Release inside activates once across the movement matrix",

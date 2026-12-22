@@ -1,0 +1,166 @@
+{
+  "version": "9.75.0",
+  "browser": "159.0.8154.59",
+  "cases": {
+    "light-1": {
+      "hashes": [
+        "a546d1c9ebcb98ed99d5b1667575efb3227debacd852a2505795c6e7a06c46ef",
+        "a546d1c9ebcb98ed99d5b1667575efb3227debacd852a2505795c6e7a06c46ef",
+        "a546d1c9ebcb98ed99d5b1667575efb3227debacd852a2505795c6e7a06c46ef",
+        "a546d1c9ebcb98ed99d5b1667575efb3227debacd852a2505795c6e7a06c46ef",
+        "a546d1c9ebcb98ed99d5b1667575efb3227debacd852a2505795c6e7a06c46ef"
+      ],
+      "trace": [
+        {
+          "action": "Permissions",
+          "focus": "access",
+          "access": true,
+          "locked": false,
+          "changes": [
+            true
+          ]
+        },
+        {
+          "action": "Space",
+          "focus": "access",
+          "access": false,
+          "locked": false,
+          "changes": [
+            true,
+            false
+          ]
+        },
+        {
+          "action": "Restricted",
+          "focus": "",
+          "access": false,
+          "locked": false,
+          "changes": [
+            true,
+            false
+          ]
+        }
+      ]
+    },
+    "light-2": {
+      "hashes": [
+        "65c5d06570ce2a06de162ef1f1b408a176d9747df73e57c189d9c2d4295639ec",
+        "65c5d06570ce2a06de162ef1f1b408a176d9747df73e57c189d9c2d4295639ec",
+        "65c5d06570ce2a06de162ef1f1b408a176d9747df73e57c189d9c2d4295639ec",
+        "65c5d06570ce2a06de162ef1f1b408a176d9747df73e57c189d9c2d4295639ec",
+        "65c5d06570ce2a06de162ef1f1b408a176d9747df73e57c189d9c2d4295639ec"
+      ],
+      "trace": [
+        {
+          "action": "Permissions",
+          "focus": "access",
+          "access": true,
+          "locked": false,
+          "changes": [
+            true
+          ]
+        },
+        {
+          "action": "Space",
+          "focus": "access",
+          "access": false,
+          "locked": false,
+          "changes": [
+            true,
+            false
+          ]
+        },
+        {
+          "action": "Restricted",
+          "focus": "",
+          "access": false,
+          "locked": false,
+          "changes": [
+            true,
+            false
+          ]
+        }
+      ]
+    },
+    "dark-1": {
+      "hashes": [
+        "9d8939809ceb09186c9063b570aa5822c11bbf88b27ff162d8aded56fd4446fc",
+        "9d8939809ceb09186c9063b570aa5822c11bbf88b27ff162d8aded56fd4446fc",
+        "9d8939809ceb09186c9063b570aa5822c11bbf88b27ff162d8aded56fd4446fc",
+        "9d8939809ceb09186c9063b570aa5822c11bbf88b27ff162d8aded56fd4446fc",
+        "9d8939809ceb09186c9063b570aa5822c11bbf88b27ff162d8aded56fd4446fc"
+      ],
+      "trace": [
+        {
+          "action": "Permissions",
+          "focus": "access",
+          "access": true,
+          "locked": false,
+          "changes": [
+            true
+          ]
+        },
+        {
+          "action": "Space",
+          "focus": "access",
+          "access": false,
+          "locked": false,
+          "changes": [
+            true,
+            false
+          ]
+        },
+        {
+          "action": "Restricted",
+          "focus": "",
+          "access": false,
+          "locked": false,
+          "changes": [
+            true,
+            false
+          ]
+        }
+      ]
+    },
+    "dark-2": {
+      "hashes": [
+        "467762a21fcd55818bd98bc9c88d0aba2f867a7fde398750395c7dcf6a00fd65",
+        "467762a21fcd55818bd98bc9c88d0aba2f867a7fde398750395c7dcf6a00fd65",
+        "467762a21fcd55818bd98bc9c88d0aba2f867a7fde398750395c7dcf6a00fd65",
+        "467762a21fcd55818bd98bc9c88d0aba2f867a7fde398750395c7dcf6a00fd65",
+        "467762a21fcd55818bd98bc9c88d0aba2f867a7fde398750395c7dcf6a00fd65"
+      ],
+      "trace": [
+        {
+          "action": "Permissions",
+          "focus": "access",
+          "access": true,
+          "locked": false,
+          "changes": [
+            true
+          ]
+        },
+        {
+          "action": "Space",
+          "focus": "access",
+          "access": false,
+          "locked": false,
+          "changes": [
+            true,
+            false
+          ]
+        },
+        {
+          "action": "Restricted",
+          "focus": "",
+          "access": false,
+          "locked": false,
+          "changes": [
+            true,
+            false
+          ]
+        }
+      ]
+    }
+  }
+}

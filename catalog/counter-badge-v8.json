@@ -1,6 +1,6 @@
 {
   "engine": "v8",
-  "cliSha256": "8345c717103b99cbd0374da6978593389cddc3a0fde76a8627a578abf84dfd69",
+  "cliSha256": "4fcbf84644cec7b0edb046aa80f4ec49d685d8b43a5b561e991479cf8555b06b",
   "version": "9.75.0",
   "cases": {
     "light-1": {
@@ -4832,12 +4832,12 @@
   ],
   "sources": {
     "catalog/counter-badge-react.json": "af56e0b821dc96ee0a38a149a27cade2516fc0ae3449a4eeb752413b14a55774",
-    "examples/counter-badge/App.ruvue": "449b8b206047219ff42c03aa7a0c54c4942422878a652d2bad54e9584defe390",
-    "examples/counter-badge/Content.ruvue": "81ef5195f802a036ae0223505445ded9fd36e57354a59818d122a34462337b4a",
-    "tools/counter_badge.py": "d2323b471a029f3a90aae729e2d9e363328981bf54b6530dd3df154a2627d5c5",
+    "examples/counter-badge/App.ruvue": "6ab7f4890adfbcca2d2372752b0c51bb596cad84b0f351467f5f0877ffd57b34",
+    "examples/counter-badge/Content.ruvue": "34934fdd326467bb8abe39ccfef69318bf11ce620e86c76798238ca185c58536",
+    "tools/counter_badge.py": "f83e221a37cfcd220a57ec80fe8fa211ba4687803ec535af9a12ac5080f37983",
     "tools/preview.py": "77d19d5823b1c66f26911b0f5eb45f061332560c4773998e5d6f829a4b676243",
-    "crates/rufluent/components/feedback/CounterBadge.ruvue": "5f5c0287bc2a436447f1250924095512a679b7fce05a5babc540d9d4b4b8339b",
-    "crates/rufluent/components/Theme.ruvue": "9722f7d9752969c9ee2a418fa242b703df13e8fd1b1ecc86a7dc30f2956e384b",
+    "crates/rufluent/components/feedback/RCounterBadge.ruvue": "164fc08377a8c482ef055a30b9007a7b34b298c71eaec9e69a6442466fe986ff",
+    "crates/rufluent/components/RTheme.ruvue": "9722f7d9752969c9ee2a418fa242b703df13e8fd1b1ecc86a7dc30f2956e384b",
     "tools/reference/counter-badge.cjs": "1a3d40eaa6458ed64a2f9e55928b03a54d498063b210b59016d792dee531e24e",
     "tools/reference/counter-badge.jsx": "7293f4b33514c4f1099e595617d86c8d400f36add169005c38ffda3f60847c50",
     "tools/reference/stable.cjs": "c8ad7ca241ac44693449bdefa43a9a9eed466e94f1b415799598702ef31a607c",

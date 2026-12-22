@@ -1,7 +1,7 @@
 {
   "sources": {
     "catalog/spin-states-react.json": "ac1b4cf669b7055c4a944f284fa15690779f5e1678b615666c4692869e5f3a90",
-    "catalog/spin-button-native.json": "ae8635109c37af738447d885d78a9c8eadbf830c6ffb245ba4d805fa059bf72d",
+    "catalog/spin-button-native.json": "2958231e3cabd21434507126bcf774dc0f632bf85f3b2f69f81bceb849fc29a9",
     "tools/spin_states.py": "0098ab68849258d5dd79dbc997fcc0663d5cfe9c9e93c92d81c010b148556b25",
     "tools/reference/spin-states.cjs": "86b6b0d2d5ea65e27b44c98d58bc280591997b987bc16ac3a3bb2bef8a3e0186",
     "tools/reference/spin-button.jsx": "e9d4e191de51027da00f1d5267975c701da6f5b6bca4179f58ae140b49e2f99a",
@@ -279,14 +279,14 @@
           245
         ],
         "buttonTop": [
-          245,
-          245,
-          245
+          199,
+          199,
+          199
         ],
         "right": [
-          245,
-          245,
-          245
+          199,
+          199,
+          199
         ],
         "focused": false,
         "value": "2"
@@ -297,7 +297,7 @@
         264,
         418
       ],
-      "image": "54a502038013ced36579ee97f0e729dde810ae776b9da308669e8537f46434fa"
+      "image": "a387f50ca8151bd009c0a0d99da40337549b8cf72cfcbe0331f1c3ae7dc91823"
     },
     "v8-light-1-arrow": {
       "web": {
@@ -376,14 +376,14 @@
           245
         ],
         "buttonTop": [
-          245,
-          245,
-          245
+          199,
+          199,
+          199
         ],
         "right": [
-          245,
-          245,
-          245
+          199,
+          199,
+          199
         ],
         "focused": false,
         "value": "2"
@@ -394,7 +394,7 @@
         264,
         418
       ],
-      "image": "54a502038013ced36579ee97f0e729dde810ae776b9da308669e8537f46434fa"
+      "image": "a387f50ca8151bd009c0a0d99da40337549b8cf72cfcbe0331f1c3ae7dc91823"
     },
     "quickjs-light-1-hover": {
       "web": {
@@ -1055,14 +1055,14 @@
           245
         ],
         "buttonTop": [
-          245,
-          245,
-          245
+          199,
+          199,
+          199
         ],
         "right": [
-          245,
-          245,
-          245
+          199,
+          199,
+          199
         ],
         "focused": false,
         "value": "2"
@@ -1073,7 +1073,7 @@
         528,
         836
       ],
-      "image": "0ece5ac70a1d8143a2407bdae7c6b68aed39ab34fe486a5878b2b2ef0fa30c24"
+      "image": "5de04c25bb2937410316f20c4cbac4bedef391c1d0e02152829f832cbddcf80a"
     },
     "v8-light-2-arrow": {
       "web": {
@@ -1152,14 +1152,14 @@
           245
         ],
         "buttonTop": [
-          245,
-          245,
-          245
+          199,
+          199,
+          199
         ],
         "right": [
-          245,
-          245,
-          245
+          199,
+          199,
+          199
         ],
         "focused": false,
         "value": "2"
@@ -1170,7 +1170,7 @@
         528,
         836
       ],
-      "image": "0ece5ac70a1d8143a2407bdae7c6b68aed39ab34fe486a5878b2b2ef0fa30c24"
+      "image": "5de04c25bb2937410316f20c4cbac4bedef391c1d0e02152829f832cbddcf80a"
     },
     "quickjs-light-2-hover": {
       "web": {
@@ -1831,14 +1831,14 @@
           56
         ],
         "buttonTop": [
-          56,
-          56,
-          56
+          117,
+          117,
+          117
         ],
         "right": [
-          56,
-          56,
-          56
+          117,
+          117,
+          117
         ],
         "focused": false,
         "value": "2"
@@ -1849,7 +1849,7 @@
         264,
         418
       ],
-      "image": "a3a2b92bd23ee9004d9aab3d347c5dc5864305cca90dba145c2764a6a0228a6a"
+      "image": "a784bb3e501abe25d6ea010bfb3681a5f08a5be9ae3cc08bcca1dec5456e522a"
     },
     "v8-dark-1-arrow": {
       "web": {
@@ -1928,14 +1928,14 @@
           56
         ],
         "buttonTop": [
-          56,
-          56,
-          56
+          117,
+          117,
+          117
         ],
         "right": [
-          56,
-          56,
-          56
+          117,
+          117,
+          117
         ],
         "focused": false,
         "value": "2"
@@ -1946,7 +1946,7 @@
         264,
         418
       ],
-      "image": "a3a2b92bd23ee9004d9aab3d347c5dc5864305cca90dba145c2764a6a0228a6a"
+      "image": "a784bb3e501abe25d6ea010bfb3681a5f08a5be9ae3cc08bcca1dec5456e522a"
     },
     "quickjs-dark-1-hover": {
       "web": {
@@ -2607,14 +2607,14 @@
           56
         ],
         "buttonTop": [
-          56,
-          56,
-          56
+          117,
+          117,
+          117
         ],
         "right": [
-          56,
-          56,
-          56
+          117,
+          117,
+          117
         ],
         "focused": false,
         "value": "2"
@@ -2625,7 +2625,7 @@
         528,
         836
       ],
-      "image": "a618a3beb8cb9124c008d61870d5085d80cb7058c086d28034d13e06f074b24b"
+      "image": "d24f19ec93b5a957bb2e1f5515fee394dc14de09f550993df401d89b7abe4731"
     },
     "v8-dark-2-arrow": {
       "web": {
@@ -2704,14 +2704,14 @@
           56
         ],
         "buttonTop": [
-          56,
-          56,
-          56
+          117,
+          117,
+          117
         ],
         "right": [
-          56,
-          56,
-          56
+          117,
+          117,
+          117
         ],
         "focused": false,
         "value": "2"
@@ -2722,7 +2722,7 @@
         528,
         836
       ],
-      "image": "a618a3beb8cb9124c008d61870d5085d80cb7058c086d28034d13e06f074b24b"
+      "image": "d24f19ec93b5a957bb2e1f5515fee394dc14de09f550993df401d89b7abe4731"
     },
     "quickjs-dark-2-hover": {
       "web": {
@@ -3113,230 +3113,5 @@
       "image": "6e1b1bce47aa42046c01369fd0a51a2698c69f88a2b81430f1b2c4f416d55df7"
     }
   },
-  "issues": [
-    [
-      "quickjs-light-1-arrow",
-      "buttonTop",
-      [
-        199,
-        199,
-        199
-      ],
-      [
-        245,
-        245,
-        245
-      ]
-    ],
-    [
-      "quickjs-light-1-arrow",
-      "right",
-      [
-        199,
-        199,
-        199
-      ],
-      [
-        245,
-        245,
-        245
-      ]
-    ],
-    [
-      "v8-light-1-arrow",
-      "buttonTop",
-      [
-        199,
-        199,
-        199
-      ],
-      [
-        245,
-        245,
-        245
-      ]
-    ],
-    [
-      "v8-light-1-arrow",
-      "right",
-      [
-        199,
-        199,
-        199
-      ],
-      [
-        245,
-        245,
-        245
-      ]
-    ],
-    [
-      "quickjs-light-2-arrow",
-      "buttonTop",
-      [
-        199,
-        199,
-        199
-      ],
-      [
-        245,
-        245,
-        245
-      ]
-    ],
-    [
-      "quickjs-light-2-arrow",
-      "right",
-      [
-        199,
-        199,
-        199
-      ],
-      [
-        245,
-        245,
-        245
-      ]
-    ],
-    [
-      "v8-light-2-arrow",
-      "buttonTop",
-      [
-        199,
-        199,
-        199
-      ],
-      [
-        245,
-        245,
-        245
-      ]
-    ],
-    [
-      "v8-light-2-arrow",
-      "right",
-      [
-        199,
-        199,
-        199
-      ],
-      [
-        245,
-        245,
-        245
-      ]
-    ],
-    [
-      "quickjs-dark-1-arrow",
-      "buttonTop",
-      [
-        117,
-        117,
-        117
-      ],
-      [
-        56,
-        56,
-        56
-      ]
-    ],
-    [
-      "quickjs-dark-1-arrow",
-      "right",
-      [
-        117,
-        117,
-        117
-      ],
-      [
-        56,
-        56,
-        56
-      ]
-    ],
-    [
-      "v8-dark-1-arrow",
-      "buttonTop",
-      [
-        117,
-        117,
-        117
-      ],
-      [
-        56,
-        56,
-        56
-      ]
-    ],
-    [
-      "v8-dark-1-arrow",
-      "right",
-      [
-        117,
-        117,
-        117
-      ],
-      [
-        56,
-        56,
-        56
-      ]
-    ],
-    [
-      "quickjs-dark-2-arrow",
-      "buttonTop",
-      [
-        117,
-        117,
-        117
-      ],
-      [
-        56,
-        56,
-        56
-      ]
-    ],
-    [
-      "quickjs-dark-2-arrow",
-      "right",
-      [
-        117,
-        117,
-        117
-      ],
-      [
-        56,
-        56,
-        56
-      ]
-    ],
-    [
-      "v8-dark-2-arrow",
-      "buttonTop",
-      [
-        117,
-        117,
-        117
-      ],
-      [
-        56,
-        56,
-        56
-      ]
-    ],
-    [
-      "v8-dark-2-arrow",
-      "right",
-      [
-        117,
-        117,
-        117
-      ],
-      [
-        56,
-        56,
-        56
-      ]
-    ]
-  ]
+  "issues": []
 }

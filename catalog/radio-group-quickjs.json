@@ -1,18 +1,18 @@
 {
   "sources": {
-    "examples/radio-group/App.ruvue": "fc06ef354f47dc65325ba0f39da245b88125623b3da529302769913a56482437",
-    "examples/radio-group/Groups.ruvue": "cbb010e119625564e9ebc5e3822035e55d6b4af4fb4dcc44368ecb0d4e395f36",
-    "tools/radio_group.py": "ef6ce1abfc20feb6a236989091ca67eb6c0d54cb9ed1648d8f19b8d7c3b3549d",
+    "examples/radio-group/App.ruvue": "05b06133bc57449c50e4694f448016b8996808f1f2e0c7c251bb02b41eee2aba",
+    "examples/radio-group/Groups.ruvue": "54e7a0c08989e4ffa2917616d3012b76d8a3577c795ab3017c45a29acbd4c742",
+    "tools/radio_group.py": "3bc26b4159c13bf22e4659fe4d1bad55111ed822d5513f0fa3b4f19e8b552bba",
     "tools/preview.py": "77d19d5823b1c66f26911b0f5eb45f061332560c4773998e5d6f829a4b676243",
-    "crates/rufluent/components/Theme.ruvue": "9722f7d9752969c9ee2a418fa242b703df13e8fd1b1ecc86a7dc30f2956e384b",
-    "crates/rufluent/components/forms/Radio.ruvue": "121332b1d4bbdb44abb768ef3def2e087f4078426f2069922700f8c8bf0a3a0a",
-    "crates/rufluent/components/forms/RadioGroup.ruvue": "1f50768aecc5dd329a92266400a5661f6e0bb3100fbe901316079adf53a546b2",
+    "crates/rufluent/components/RTheme.ruvue": "9722f7d9752969c9ee2a418fa242b703df13e8fd1b1ecc86a7dc30f2956e384b",
+    "crates/rufluent/components/forms/RRadio.ruvue": "6bb98b9e363cf13ac87d68331c0e6351ce9ebe30a7e57f4ce97d8246e08a2abb",
+    "crates/rufluent/components/forms/RRadioGroup.ruvue": "1f50768aecc5dd329a92266400a5661f6e0bb3100fbe901316079adf53a546b2",
     "tools/reference/radio-group.cjs": "d7fc42ab26a8393d66083c3ef111bb6b9211726725f59e5b7a121945111f7d1a",
     "tools/reference/radio-group.jsx": "b197411c35167188b66462de83a51a1dc734fcafa68afdeb3fc8ce13e70af7b6",
     "tools/reference/stable.cjs": "c8ad7ca241ac44693449bdefa43a9a9eed466e94f1b415799598702ef31a607c",
     "tools/reference/package-lock.json": "a3e002df9d629a3cf0c1761b0410df6fec4904d21507d502060c96c027c85a1c"
   },
-  "cliSha256": "56a9587153ebe29fa693fa7af051a32db257f9b0222b31b1f25fc492b4ee3262",
+  "cliSha256": "ba98e8103e82dc3a21fa690d8c32864983ec43d58707ba4f07ecbc3ee5e91365",
   "engine": "quickjs",
   "version": "9.75.0",
   "browser": "159.0.8154.59",
@@ -610,7 +610,7 @@
           }
         ]
       },
-      "native": "3dff6e61f0f78a166b4c19a80585c5d23a0b9c20fdf360d59b6b861963d79b12",
+      "native": "dbef9f7312afb3eaab6bc4640a213a7014b620795276d476c4c074b254e7f86c",
       "geometry": [
         {
           "label": "One 0",
@@ -1230,7 +1230,7 @@
         "horizontal",
         "horizontal-stacked"
       ],
-      "changedPixels": 1638,
+      "changedPixels": 1657,
       "pointer": {
         "firstFailure": null,
         "events": [
@@ -2059,7 +2059,7 @@
           }
         ]
       },
-      "native": "a5424eeffc019bccaf621223a0a1dfe5a43a830745a95fa9e38c569be45e874a",
+      "native": "09b361656cdd4667a0e524deec10bf0a91a16f07c932b16cbfb4ce308f29b15a",
       "geometry": [
         {
           "label": "One 0",
@@ -2679,7 +2679,7 @@
         "horizontal",
         "horizontal-stacked"
       ],
-      "changedPixels": 4612,
+      "changedPixels": 4838,
       "pointer": {
         "firstFailure": null,
         "events": [
@@ -3508,7 +3508,7 @@
           }
         ]
       },
-      "native": "9ae62bb0baeac52be6e74d4436471b1cd3c18a305f21022a1750ae70ba12e444",
+      "native": "90c739d62dbb2f9637a017a9821f6f3620922b5c81b20ba25c87ebcfa0a9981c",
       "geometry": [
         {
           "label": "One 0",
@@ -4128,7 +4128,7 @@
         "horizontal",
         "horizontal-stacked"
       ],
-      "changedPixels": 1842,
+      "changedPixels": 1613,
       "pointer": {
         "firstFailure": null,
         "events": [
@@ -4957,7 +4957,7 @@
           }
         ]
       },
-      "native": "563b8eff740bae000cbe2a59013cb6ebb5a99dc94321907a07fbbc2c007ae8de",
+      "native": "3f7a1a8c268a4ceda91b94e67577ec372cf4c18e852b745940b3cd63c36940e1",
       "geometry": [
         {
           "label": "One 0",
@@ -5577,7 +5577,7 @@
         "horizontal",
         "horizontal-stacked"
       ],
-      "changedPixels": 4908,
+      "changedPixels": 4800,
       "pointer": {
         "firstFailure": null,
         "events": [

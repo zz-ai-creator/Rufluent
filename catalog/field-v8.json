@@ -1,6 +1,6 @@
 {
   "engine": "v8",
-  "cliSha256": "ba98e8103e82dc3a21fa690d8c32864983ec43d58707ba4f07ecbc3ee5e91365",
+  "cliSha256": "2bb1491ace26667e8d555f75048a0c7a0dea6838e443937b7f5c30080e2f8f5b",
   "sources": {
     "examples/field/App.ruvue": "4f910721405b5f6548d1d3fb2aa5d786433b035f74b415ca06a949ca2b7668e6",
     "examples/field/Entry.ruvue": "39c754f1b8e4890f255a9e35a8bf3b5b6a9ab2b2b2657edf3670c56619370352",
@@ -9,9 +9,9 @@
     "tools/field.py": "46875a51c65e2c77199bc4e58080300bfb2a9eedc978fe9b904f2b83950f5f9e",
     "tools/preview.py": "77d19d5823b1c66f26911b0f5eb45f061332560c4773998e5d6f829a4b676243",
     "crates/rufluent/components/RTheme.ruvue": "9722f7d9752969c9ee2a418fa242b703df13e8fd1b1ecc86a7dc30f2956e384b",
-    "crates/rufluent/components/RFieldSurface.ruvue": "777a67d627dfb0fa4e96da77c597162730f625aba445b43e0be06e73212b8b07",
-    "crates/rufluent/components/forms/RField.ruvue": "98a291855e03b929f7fc3fbc162e17dd7fce4d7d73ddfb3d5e30732fc1975ed0",
-    "crates/rufluent/components/forms/RLabel.ruvue": "be175a1409acbe6303103b33279b2867caffdf209109d835e8d2fa2701bfdaed",
+    "crates/rufluent/components/RFieldSurface.ruvue": "cd9f701ac408f80be2aecec363e754ba4f03a151031bf34b63e9a36f353af11e",
+    "crates/rufluent/components/forms/RField.ruvue": "6290cf5bc2569cc53d9819c88be16cba0bfa550a9b1deef2ab90154775d922b5",
+    "crates/rufluent/components/forms/RLabel.ruvue": "dbb0f7644b53afddfbf26a4118e660bde6b2460398ed768959065068d307f171",
     "tools/reference/field.jsx": "e0cd89850a481333dafdd6da3d41a742b7ab0aae5bf3c9ed64c15c78ca1cff12",
     "tools/reference/field.cjs": "c79b217dd866d8ce6f8f21c2998592e32a2d95a871f7dc7dbe09b48e12fc7cfd",
     "tools/reference/stable.cjs": "c8ad7ca241ac44693449bdefa43a9a9eed466e94f1b415799598702ef31a607c",

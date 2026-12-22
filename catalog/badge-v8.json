@@ -1,6 +1,6 @@
 {
   "engine": "v8",
-  "cliSha256": "8345c717103b99cbd0374da6978593389cddc3a0fde76a8627a578abf84dfd69",
+  "cliSha256": "4fcbf84644cec7b0edb046aa80f4ec49d685d8b43a5b561e991479cf8555b06b",
   "version": "9.75.0",
   "cases": {
     "light-1": {
@@ -10092,12 +10092,12 @@
   ],
   "sources": {
     "catalog/badge-react.json": "048434939ab1558c4e773bd387646e6f25d11cb2dd6cc15dc91d372b1af5b0e4",
-    "examples/badge/App.ruvue": "514f0c2539fc3673f47e539f2df6553ca2cffbc99d7939b789c4304f389b3658",
-    "apps/fixtures/badge/App.ruvue": "4e0ab3a37adaea77a47bbfdf8d457cc01cc88c1dcbdf654509dc54cdb860930d",
-    "tools/badge.py": "f1c6ef13953fc53a4d30ace40f1eb3dd77b7e1e00dcf6ad1c68e93a1bca930a1",
+    "examples/badge/App.ruvue": "afaffb2932aaf23ca8710f330069d934626a0074e8d5f6aa168020cb6b38a4c4",
+    "apps/fixtures/badge/App.ruvue": "bfb1b7a3bcfd6f53518c42dde7bbb4923127eab52ae8f0688a1561040bf4fba2",
+    "tools/badge.py": "108e9e4259ba756af9bbb3cbd825fe5f782bc626b6614b872e0f203b3a7439f1",
     "tools/preview.py": "77d19d5823b1c66f26911b0f5eb45f061332560c4773998e5d6f829a4b676243",
-    "crates/rufluent/components/foundations/Badge.ruvue": "18e83a31cf006ddf0975f980c6d47d1d9d0b0b25f7feac0401ae85df0f8193c5",
-    "crates/rufluent/components/Theme.ruvue": "9722f7d9752969c9ee2a418fa242b703df13e8fd1b1ecc86a7dc30f2956e384b",
+    "crates/rufluent/components/foundations/RBadge.ruvue": "039ea07de2d6d8216aa3d3902d941ddd714f2cb2f0b28435916581b561fe1054",
+    "crates/rufluent/components/RTheme.ruvue": "9722f7d9752969c9ee2a418fa242b703df13e8fd1b1ecc86a7dc30f2956e384b",
     "tools/reference/badge.cjs": "fccfc894af5529e5c0259d075c2d77e313222d864d152952a0a73ac62b0710e1",
     "tools/reference/badge.jsx": "eb09b34115b48d1f3d4a52aa02d84fab6a56a8da015631e540a54055f4e79bbe",
     "tools/reference/stable.cjs": "c8ad7ca241ac44693449bdefa43a9a9eed466e94f1b415799598702ef31a607c",

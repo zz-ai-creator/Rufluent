@@ -1,0 +1,3665 @@
+{
+  "engine": "v8",
+  "version": "9.75.0",
+  "cliSha256": "2bb1491ace26667e8d555f75048a0c7a0dea6838e443937b7f5c30080e2f8f5b",
+  "sources": {
+    "examples/split-button/App.ruvue": "ddf4dc5918e690ec4d42d98751603a6b3481451b754e7c802937c86cf5c84fb0",
+    "examples/split-button/Buttons.ruvue": "70a482c6f182cf10607b8e2073ac6e82b7c24e67d55b83ab385f5c4c3135ccca",
+    "catalog/split-button-react.json": "796fe4f4576aa7f92d1999f0c773e62a3cdb5b1e69528ce5fdee25f97dc12f7b",
+    "tools/split_button.py": "0a8cc7fd579484363b7dab4ffb1d8a2b21c230ad0e8c995fb259222c2b5d5e30",
+    "tools/preview.py": "77d19d5823b1c66f26911b0f5eb45f061332560c4773998e5d6f829a4b676243",
+    "crates/rufluent/components/RTheme.ruvue": "9722f7d9752969c9ee2a418fa242b703df13e8fd1b1ecc86a7dc30f2956e384b",
+    "crates/rufluent/components/overlay/RSplitButton.ruvue": "a151d0a52f6e01e770d9c913a89adf2679b9abe8978fd218fea024710a573aa6",
+    "crates/rufluent/components/overlay/RMenu.ruvue": "3a592c46f5d5c746e287048e3f4225ed536977c8c87ba4a06e4e15b912af48fa",
+    "crates/rufluent/components/overlay/RMenuButton.ruvue": "87c039f0d3866f622ab774b701bcec394ceb79fca465315001523ec1b1301a91",
+    "crates/rufluent/components/overlay/RMenuDivider.ruvue": "96f4b2afcb4f725cf70d7183c15c6bf4bdb739816dd32871caa1b59e54a2b8d4",
+    "crates/rufluent/components/overlay/RMenuGroup.ruvue": "4763e14b413ef68380f82f727c233f47fa56f6cf31192d732445bb40e22ee733",
+    "crates/rufluent/components/overlay/RMenuGroupHeader.ruvue": "b1814223a3122915f231a96a2d2c57bc5f0daa87696983c30411cedddc0bcaaa",
+    "crates/rufluent/components/overlay/RMenuItem.ruvue": "24bef793c120cd901979313f69935a75135e8c9fbce29380051cca0173e60ed3",
+    "crates/rufluent/components/overlay/RMenuItemCheckbox.ruvue": "0d661bd4e134bca347cf4879e1bdcf2ee5fe74e33fbca6bd4b0820a9aea61fc6",
+    "crates/rufluent/components/overlay/RMenuItemRadio.ruvue": "91c4441ee6576f5773210b16047c9cdaeb8fb8dfbc453169db48eb2765e2087d",
+    "crates/rufluent/components/overlay/RMenuItemSurface.ruvue": "ee4343366a4ded49188826ea19892fb591e35b2d295565c394ad017d9e038d52",
+    "crates/rufluent/components/overlay/RMenuItemSwitch.ruvue": "2dc96d6679da3ee1234b669871df451a5db223503c4d6c7aea760866d57eed5a",
+    "crates/rufluent/components/overlay/RMenuList.ruvue": "a6619445d785deaff39d98f53d8647dc59bc5aeeb06c24fe09b3c2aa70aba1d1",
+    "crates/rufluent/components/overlay/RMenuPopover.ruvue": "bd4342c3ee29c51a791e2a063c6ba6562cdd8c4d8d424231fa0e05f345d53590",
+    "crates/rufluent/components/overlay/RMenuSubTrigger.ruvue": "bdf8f436d7c5485060b6e35226c4c5b19d4282264a4308c64af5c61e42cd7d51",
+    "crates/rufluent/components/overlay/RMenuTrigger.ruvue": "018091d94ce8a696a7e904581fd22eff4355b0b30c6ea9bf844b6cfe1eae888a",
+    "tools/reference/split-button.jsx": "50ad6421c2faed23da6e9e5290278c22366a114f0eee0b4a23a573bbbb0c491e",
+    "tools/reference/split-button.cjs": "8de1f15a389c01c74776c48064381483077c0d965538964bb1aadf687514a5f1",
+    "tools/reference/stable.cjs": "c8ad7ca241ac44693449bdefa43a9a9eed466e94f1b415799598702ef31a607c",
+    "tools/reference/package-lock.json": "a3e002df9d629a3cf0c1761b0410df6fec4904d21507d502060c96c027c85a1c"
+  },
+  "cases": {
+    "light-1": {
+      "rows": [
+        {
+          "label": "Run",
+          "box": {
+            "height": 32.0,
+            "width": 96.0,
+            "x": 16.0,
+            "y": 16.0
+          },
+          "arrow": null,
+          "edgeError": 0.0,
+          "border": [
+            [
+              209,
+              209,
+              209
+            ],
+            [
+              209,
+              209,
+              209
+            ]
+          ],
+          "fill": [
+            [
+              255,
+              255,
+              255
+            ],
+            [
+              255,
+              255,
+              255
+            ]
+          ],
+          "separator": [
+            [
+              209,
+              209,
+              209
+            ],
+            [
+              209,
+              209,
+              209
+            ]
+          ]
+        },
+        {
+          "label": "More",
+          "box": {
+            "height": 32.0,
+            "width": 24.0,
+            "x": 112.0,
+            "y": 16.0
+          },
+          "arrow": {
+            "height": 12.0,
+            "width": 12.0,
+            "x": 117.5,
+            "y": 26.0
+          },
+          "edgeError": 0.0,
+          "border": [
+            [
+              209,
+              209,
+              209
+            ],
+            [
+              209,
+              209,
+              209
+            ]
+          ],
+          "fill": [
+            [
+              255,
+              255,
+              255
+            ],
+            [
+              255,
+              255,
+              255
+            ]
+          ]
+        },
+        {
+          "label": "Small",
+          "box": {
+            "height": 24.0,
+            "width": 64.0,
+            "x": 16.0,
+            "y": 56.0
+          },
+          "arrow": null,
+          "edgeError": 0.0,
+          "border": [
+            [
+              209,
+              209,
+              209
+            ],
+            [
+              209,
+              209,
+              209
+            ]
+          ],
+          "fill": [
+            [
+              255,
+              255,
+              255
+            ],
+            [
+              255,
+              255,
+              255
+            ]
+          ],
+          "separator": [
+            [
+              209,
+              209,
+              209
+            ],
+            [
+              209,
+              209,
+              209
+            ]
+          ]
+        },
+        {
+          "label": "Small options",
+          "box": {
+            "height": 24.0,
+            "width": 24.0,
+            "x": 80.0,
+            "y": 56.0
+          },
+          "arrow": {
+            "height": 12.0,
+            "width": 12.0,
+            "x": 85.5,
+            "y": 62.0
+          },
+          "edgeError": 0.0,
+          "border": [
+            [
+              209,
+              209,
+              209
+            ],
+            [
+              209,
+              209,
+              209
+            ]
+          ],
+          "fill": [
+            [
+              255,
+              255,
+              255
+            ],
+            [
+              255,
+              255,
+              255
+            ]
+          ]
+        },
+        {
+          "label": "Large",
+          "box": {
+            "height": 40.0,
+            "width": 96.0,
+            "x": 16.0,
+            "y": 88.0
+          },
+          "arrow": null,
+          "edgeError": 0.0,
+          "border": [
+            [
+              209,
+              209,
+              209
+            ],
+            [
+              209,
+              209,
+              209
+            ]
+          ],
+          "fill": [
+            [
+              255,
+              255,
+              255
+            ],
+            [
+              255,
+              255,
+              255
+            ]
+          ],
+          "separator": [
+            [
+              209,
+              209,
+              209
+            ],
+            [
+              209,
+              209,
+              209
+            ]
+          ]
+        },
+        {
+          "label": "Large options",
+          "box": {
+            "height": 40.0,
+            "width": 31.0,
+            "x": 112.0,
+            "y": 88.0
+          },
+          "arrow": {
+            "height": 16.0,
+            "width": 16.0,
+            "x": 119.0,
+            "y": 100.0
+          },
+          "edgeError": 0.0,
+          "border": [
+            [
+              209,
+              209,
+              209
+            ],
+            [
+              209,
+              209,
+              209
+            ]
+          ],
+          "fill": [
+            [
+              255,
+              255,
+              255
+            ],
+            [
+              255,
+              255,
+              255
+            ]
+          ]
+        },
+        {
+          "label": "secondary",
+          "box": {
+            "height": 32.0,
+            "width": 96.0,
+            "x": 16.0,
+            "y": 136.0
+          },
+          "arrow": null,
+          "edgeError": 0.0,
+          "border": [
+            [
+              209,
+              209,
+              209
+            ],
+            [
+              209,
+              209,
+              209
+            ]
+          ],
+          "fill": [
+            [
+              255,
+              255,
+              255
+            ],
+            [
+              255,
+              255,
+              255
+            ]
+          ],
+          "separator": [
+            [
+              209,
+              209,
+              209
+            ],
+            [
+              209,
+              209,
+              209
+            ]
+          ]
+        },
+        {
+          "label": "secondary options",
+          "box": {
+            "height": 32.0,
+            "width": 24.0,
+            "x": 112.0,
+            "y": 136.0
+          },
+          "arrow": {
+            "height": 12.0,
+            "width": 12.0,
+            "x": 117.5,
+            "y": 146.0
+          },
+          "edgeError": 0.0,
+          "border": [
+            [
+              209,
+              209,
+              209
+            ],
+            [
+              209,
+              209,
+              209
+            ]
+          ],
+          "fill": [
+            [
+              255,
+              255,
+              255
+            ],
+            [
+              255,
+              255,
+              255
+            ]
+          ]
+        },
+        {
+          "label": "primary",
+          "box": {
+            "height": 32.0,
+            "width": 96.0,
+            "x": 16.0,
+            "y": 176.0
+          },
+          "arrow": null,
+          "edgeError": 0.0,
+          "border": [
+            [
+              15,
+              108,
+              189
+            ],
+            [
+              15,
+              108,
+              189
+            ]
+          ],
+          "fill": [
+            [
+              15,
+              108,
+              189
+            ],
+            [
+              15,
+              108,
+              189
+            ]
+          ],
+          "separator": [
+            [
+              255,
+              255,
+              255
+            ],
+            [
+              255,
+              255,
+              255
+            ]
+          ]
+        },
+        {
+          "label": "primary options",
+          "box": {
+            "height": 32.0,
+            "width": 24.0,
+            "x": 112.0,
+            "y": 176.0
+          },
+          "arrow": {
+            "height": 12.0,
+            "width": 12.0,
+            "x": 117.5,
+            "y": 186.0
+          },
+          "edgeError": 0.0,
+          "border": [
+            [
+              15,
+              108,
+              189
+            ],
+            [
+              15,
+              108,
+              189
+            ]
+          ],
+          "fill": [
+            [
+              15,
+              108,
+              189
+            ],
+            [
+              15,
+              108,
+              189
+            ]
+          ]
+        },
+        {
+          "label": "outline",
+          "box": {
+            "height": 32.0,
+            "width": 96.0,
+            "x": 16.0,
+            "y": 216.0
+          },
+          "arrow": null,
+          "edgeError": 0.0,
+          "border": [
+            [
+              209,
+              209,
+              209
+            ],
+            [
+              209,
+              209,
+              209
+            ]
+          ],
+          "fill": [
+            [
+              255,
+              255,
+              255
+            ],
+            [
+              255,
+              255,
+              255
+            ]
+          ],
+          "separator": [
+            [
+              209,
+              209,
+              209
+            ],
+            [
+              209,
+              209,
+              209
+            ]
+          ]
+        },
+        {
+          "label": "outline options",
+          "box": {
+            "height": 32.0,
+            "width": 24.0,
+            "x": 112.0,
+            "y": 216.0
+          },
+          "arrow": {
+            "height": 12.0,
+            "width": 12.0,
+            "x": 117.5,
+            "y": 226.0
+          },
+          "edgeError": 0.0,
+          "border": [
+            [
+              209,
+              209,
+              209
+            ],
+            [
+              209,
+              209,
+              209
+            ]
+          ],
+          "fill": [
+            [
+              255,
+              255,
+              255
+            ],
+            [
+              255,
+              255,
+              255
+            ]
+          ]
+        },
+        {
+          "label": "subtle",
+          "box": {
+            "height": 32.0,
+            "width": 96.0,
+            "x": 16.0,
+            "y": 256.0
+          },
+          "arrow": null,
+          "edgeError": 0.0,
+          "border": [
+            [
+              255,
+              255,
+              255
+            ],
+            [
+              255,
+              255,
+              255
+            ]
+          ],
+          "fill": [
+            [
+              255,
+              255,
+              255
+            ],
+            [
+              255,
+              255,
+              255
+            ]
+          ],
+          "separator": [
+            [
+              255,
+              255,
+              255
+            ],
+            [
+              255,
+              255,
+              255
+            ]
+          ]
+        },
+        {
+          "label": "subtle options",
+          "box": {
+            "height": 32.0,
+            "width": 24.0,
+            "x": 112.0,
+            "y": 256.0
+          },
+          "arrow": {
+            "height": 12.0,
+            "width": 12.0,
+            "x": 117.5,
+            "y": 266.0
+          },
+          "edgeError": 0.0,
+          "border": [
+            [
+              255,
+              255,
+              255
+            ],
+            [
+              255,
+              255,
+              255
+            ]
+          ],
+          "fill": [
+            [
+              255,
+              255,
+              255
+            ],
+            [
+              255,
+              255,
+              255
+            ]
+          ]
+        },
+        {
+          "label": "transparent",
+          "box": {
+            "height": 32.0,
+            "width": 99.0625,
+            "x": 16.0,
+            "y": 296.0
+          },
+          "arrow": null,
+          "edgeError": 0.0,
+          "border": [
+            [
+              255,
+              255,
+              255
+            ],
+            [
+              255,
+              255,
+              255
+            ]
+          ],
+          "fill": [
+            [
+              255,
+              255,
+              255
+            ],
+            [
+              255,
+              255,
+              255
+            ]
+          ],
+          "separator": [
+            [
+              255,
+              255,
+              255
+            ],
+            [
+              255,
+              255,
+              255
+            ]
+          ]
+        },
+        {
+          "label": "transparent options",
+          "box": {
+            "height": 32.0,
+            "width": 24.0,
+            "x": 115.0625,
+            "y": 296.0
+          },
+          "arrow": {
+            "height": 12.0,
+            "width": 12.0,
+            "x": 120.5625,
+            "y": 306.0
+          },
+          "edgeError": 0.0,
+          "border": [
+            [
+              255,
+              255,
+              255
+            ],
+            [
+              255,
+              255,
+              255
+            ]
+          ],
+          "fill": [
+            [
+              255,
+              255,
+              255
+            ],
+            [
+              255,
+              255,
+              255
+            ]
+          ]
+        },
+        {
+          "label": "Disabled",
+          "box": {
+            "height": 32.0,
+            "width": 96.0,
+            "x": 16.0,
+            "y": 336.0
+          },
+          "arrow": null,
+          "edgeError": 0.0,
+          "border": [
+            [
+              224,
+              224,
+              224
+            ],
+            [
+              224,
+              224,
+              224
+            ]
+          ],
+          "fill": [
+            [
+              240,
+              240,
+              240
+            ],
+            [
+              240,
+              240,
+              240
+            ]
+          ],
+          "separator": [
+            [
+              224,
+              224,
+              224
+            ],
+            [
+              224,
+              224,
+              224
+            ]
+          ]
+        },
+        {
+          "label": "Disabled options",
+          "box": {
+            "height": 32.0,
+            "width": 24.0,
+            "x": 112.0,
+            "y": 336.0
+          },
+          "arrow": {
+            "height": 12.0,
+            "width": 12.0,
+            "x": 117.5,
+            "y": 346.0
+          },
+          "edgeError": 0.0,
+          "border": [
+            [
+              224,
+              224,
+              224
+            ],
+            [
+              224,
+              224,
+              224
+            ]
+          ],
+          "fill": [
+            [
+              240,
+              240,
+              240
+            ],
+            [
+              240,
+              240,
+              240
+            ]
+          ]
+        },
+        {
+          "label": "Round",
+          "box": {
+            "height": 32.0,
+            "width": 96.0,
+            "x": 16.0,
+            "y": 376.0
+          },
+          "arrow": null,
+          "edgeError": 0.0,
+          "border": [
+            [
+              209,
+              209,
+              209
+            ],
+            [
+              209,
+              209,
+              209
+            ]
+          ],
+          "fill": [
+            [
+              255,
+              255,
+              255
+            ],
+            [
+              255,
+              255,
+              255
+            ]
+          ],
+          "separator": [
+            [
+              209,
+              209,
+              209
+            ],
+            [
+              209,
+              209,
+              209
+            ]
+          ]
+        },
+        {
+          "label": "Round options",
+          "box": {
+            "height": 32.0,
+            "width": 24.0,
+            "x": 112.0,
+            "y": 376.0
+          },
+          "arrow": {
+            "height": 12.0,
+            "width": 12.0,
+            "x": 117.5,
+            "y": 386.0
+          },
+          "edgeError": 0.0,
+          "border": [
+            [
+              210,
+              210,
+              210
+            ],
+            [
+              238,
+              238,
+              238
+            ]
+          ],
+          "fill": [
+            [
+              255,
+              255,
+              255
+            ],
+            [
+              255,
+              255,
+              255
+            ]
+          ]
+        }
+      ],
+      "steps": 28,
+      "commands": [
+        "Run",
+        "Save"
+      ],
+      "differentPixels": 2715,
+      "native": "aeca53e65c8b869b4ea180a68b92949aea1c42bed36a04b6e276266b99e38a09"
+    },
+    "light-2": {
+      "rows": [
+        {
+          "label": "Run",
+          "box": {
+            "height": 32.0,
+            "width": 96.0,
+            "x": 16.0,
+            "y": 16.0
+          },
+          "arrow": null,
+          "edgeError": 0.0,
+          "border": [
+            [
+              209,
+              209,
+              209
+            ],
+            [
+              209,
+              209,
+              209
+            ]
+          ],
+          "fill": [
+            [
+              255,
+              255,
+              255
+            ],
+            [
+              255,
+              255,
+              255
+            ]
+          ],
+          "separator": [
+            [
+              209,
+              209,
+              209
+            ],
+            [
+              209,
+              209,
+              209
+            ]
+          ]
+        },
+        {
+          "label": "More",
+          "box": {
+            "height": 32.0,
+            "width": 24.0,
+            "x": 112.0,
+            "y": 16.0
+          },
+          "arrow": {
+            "height": 12.0,
+            "width": 12.0,
+            "x": 117.5,
+            "y": 26.0
+          },
+          "edgeError": 0.0,
+          "border": [
+            [
+              209,
+              209,
+              209
+            ],
+            [
+              209,
+              209,
+              209
+            ]
+          ],
+          "fill": [
+            [
+              255,
+              255,
+              255
+            ],
+            [
+              255,
+              255,
+              255
+            ]
+          ]
+        },
+        {
+          "label": "Small",
+          "box": {
+            "height": 24.0,
+            "width": 64.0,
+            "x": 16.0,
+            "y": 56.0
+          },
+          "arrow": null,
+          "edgeError": 0.0,
+          "border": [
+            [
+              209,
+              209,
+              209
+            ],
+            [
+              209,
+              209,
+              209
+            ]
+          ],
+          "fill": [
+            [
+              255,
+              255,
+              255
+            ],
+            [
+              255,
+              255,
+              255
+            ]
+          ],
+          "separator": [
+            [
+              209,
+              209,
+              209
+            ],
+            [
+              209,
+              209,
+              209
+            ]
+          ]
+        },
+        {
+          "label": "Small options",
+          "box": {
+            "height": 24.0,
+            "width": 24.0,
+            "x": 80.0,
+            "y": 56.0
+          },
+          "arrow": {
+            "height": 12.0,
+            "width": 12.0,
+            "x": 85.5,
+            "y": 62.0
+          },
+          "edgeError": 0.0,
+          "border": [
+            [
+              209,
+              209,
+              209
+            ],
+            [
+              209,
+              209,
+              209
+            ]
+          ],
+          "fill": [
+            [
+              255,
+              255,
+              255
+            ],
+            [
+              255,
+              255,
+              255
+            ]
+          ]
+        },
+        {
+          "label": "Large",
+          "box": {
+            "height": 40.0,
+            "width": 96.0,
+            "x": 16.0,
+            "y": 88.0
+          },
+          "arrow": null,
+          "edgeError": 0.0,
+          "border": [
+            [
+              209,
+              209,
+              209
+            ],
+            [
+              209,
+              209,
+              209
+            ]
+          ],
+          "fill": [
+            [
+              255,
+              255,
+              255
+            ],
+            [
+              255,
+              255,
+              255
+            ]
+          ],
+          "separator": [
+            [
+              209,
+              209,
+              209
+            ],
+            [
+              209,
+              209,
+              209
+            ]
+          ]
+        },
+        {
+          "label": "Large options",
+          "box": {
+            "height": 40.0,
+            "width": 31.0,
+            "x": 112.0,
+            "y": 88.0
+          },
+          "arrow": {
+            "height": 16.0,
+            "width": 16.0,
+            "x": 119.0,
+            "y": 100.0
+          },
+          "edgeError": 0.0,
+          "border": [
+            [
+              209,
+              209,
+              209
+            ],
+            [
+              209,
+              209,
+              209
+            ]
+          ],
+          "fill": [
+            [
+              255,
+              255,
+              255
+            ],
+            [
+              255,
+              255,
+              255
+            ]
+          ]
+        },
+        {
+          "label": "secondary",
+          "box": {
+            "height": 32.0,
+            "width": 96.0,
+            "x": 16.0,
+            "y": 136.0
+          },
+          "arrow": null,
+          "edgeError": 0.0,
+          "border": [
+            [
+              209,
+              209,
+              209
+            ],
+            [
+              209,
+              209,
+              209
+            ]
+          ],
+          "fill": [
+            [
+              255,
+              255,
+              255
+            ],
+            [
+              255,
+              255,
+              255
+            ]
+          ],
+          "separator": [
+            [
+              209,
+              209,
+              209
+            ],
+            [
+              209,
+              209,
+              209
+            ]
+          ]
+        },
+        {
+          "label": "secondary options",
+          "box": {
+            "height": 32.0,
+            "width": 24.0,
+            "x": 112.0,
+            "y": 136.0
+          },
+          "arrow": {
+            "height": 12.0,
+            "width": 12.0,
+            "x": 117.5,
+            "y": 146.0
+          },
+          "edgeError": 0.0,
+          "border": [
+            [
+              209,
+              209,
+              209
+            ],
+            [
+              209,
+              209,
+              209
+            ]
+          ],
+          "fill": [
+            [
+              255,
+              255,
+              255
+            ],
+            [
+              255,
+              255,
+              255
+            ]
+          ]
+        },
+        {
+          "label": "primary",
+          "box": {
+            "height": 32.0,
+            "width": 96.0,
+            "x": 16.0,
+            "y": 176.0
+          },
+          "arrow": null,
+          "edgeError": 0.0,
+          "border": [
+            [
+              15,
+              108,
+              189
+            ],
+            [
+              15,
+              108,
+              189
+            ]
+          ],
+          "fill": [
+            [
+              15,
+              108,
+              189
+            ],
+            [
+              15,
+              108,
+              189
+            ]
+          ],
+          "separator": [
+            [
+              255,
+              255,
+              255
+            ],
+            [
+              255,
+              255,
+              255
+            ]
+          ]
+        },
+        {
+          "label": "primary options",
+          "box": {
+            "height": 32.0,
+            "width": 24.0,
+            "x": 112.0,
+            "y": 176.0
+          },
+          "arrow": {
+            "height": 12.0,
+            "width": 12.0,
+            "x": 117.5,
+            "y": 186.0
+          },
+          "edgeError": 0.0,
+          "border": [
+            [
+              15,
+              108,
+              189
+            ],
+            [
+              15,
+              108,
+              189
+            ]
+          ],
+          "fill": [
+            [
+              15,
+              108,
+              189
+            ],
+            [
+              15,
+              108,
+              189
+            ]
+          ]
+        },
+        {
+          "label": "outline",
+          "box": {
+            "height": 32.0,
+            "width": 96.0,
+            "x": 16.0,
+            "y": 216.0
+          },
+          "arrow": null,
+          "edgeError": 0.0,
+          "border": [
+            [
+              209,
+              209,
+              209
+            ],
+            [
+              209,
+              209,
+              209
+            ]
+          ],
+          "fill": [
+            [
+              255,
+              255,
+              255
+            ],
+            [
+              255,
+              255,
+              255
+            ]
+          ],
+          "separator": [
+            [
+              209,
+              209,
+              209
+            ],
+            [
+              209,
+              209,
+              209
+            ]
+          ]
+        },
+        {
+          "label": "outline options",
+          "box": {
+            "height": 32.0,
+            "width": 24.0,
+            "x": 112.0,
+            "y": 216.0
+          },
+          "arrow": {
+            "height": 12.0,
+            "width": 12.0,
+            "x": 117.5,
+            "y": 226.0
+          },
+          "edgeError": 0.0,
+          "border": [
+            [
+              209,
+              209,
+              209
+            ],
+            [
+              209,
+              209,
+              209
+            ]
+          ],
+          "fill": [
+            [
+              255,
+              255,
+              255
+            ],
+            [
+              255,
+              255,
+              255
+            ]
+          ]
+        },
+        {
+          "label": "subtle",
+          "box": {
+            "height": 32.0,
+            "width": 96.0,
+            "x": 16.0,
+            "y": 256.0
+          },
+          "arrow": null,
+          "edgeError": 0.0,
+          "border": [
+            [
+              255,
+              255,
+              255
+            ],
+            [
+              255,
+              255,
+              255
+            ]
+          ],
+          "fill": [
+            [
+              255,
+              255,
+              255
+            ],
+            [
+              255,
+              255,
+              255
+            ]
+          ],
+          "separator": [
+            [
+              255,
+              255,
+              255
+            ],
+            [
+              255,
+              255,
+              255
+            ]
+          ]
+        },
+        {
+          "label": "subtle options",
+          "box": {
+            "height": 32.0,
+            "width": 24.0,
+            "x": 112.0,
+            "y": 256.0
+          },
+          "arrow": {
+            "height": 12.0,
+            "width": 12.0,
+            "x": 117.5,
+            "y": 266.0
+          },
+          "edgeError": 0.0,
+          "border": [
+            [
+              255,
+              255,
+              255
+            ],
+            [
+              255,
+              255,
+              255
+            ]
+          ],
+          "fill": [
+            [
+              255,
+              255,
+              255
+            ],
+            [
+              255,
+              255,
+              255
+            ]
+          ]
+        },
+        {
+          "label": "transparent",
+          "box": {
+            "height": 32.0,
+            "width": 99.0625,
+            "x": 16.0,
+            "y": 296.0
+          },
+          "arrow": null,
+          "edgeError": 0.0,
+          "border": [
+            [
+              255,
+              255,
+              255
+            ],
+            [
+              255,
+              255,
+              255
+            ]
+          ],
+          "fill": [
+            [
+              255,
+              255,
+              255
+            ],
+            [
+              255,
+              255,
+              255
+            ]
+          ],
+          "separator": [
+            [
+              255,
+              255,
+              255
+            ],
+            [
+              255,
+              255,
+              255
+            ]
+          ]
+        },
+        {
+          "label": "transparent options",
+          "box": {
+            "height": 32.0,
+            "width": 24.0,
+            "x": 115.0625,
+            "y": 296.0
+          },
+          "arrow": {
+            "height": 12.0,
+            "width": 12.0,
+            "x": 120.5625,
+            "y": 306.0
+          },
+          "edgeError": 0.0,
+          "border": [
+            [
+              255,
+              255,
+              255
+            ],
+            [
+              255,
+              255,
+              255
+            ]
+          ],
+          "fill": [
+            [
+              255,
+              255,
+              255
+            ],
+            [
+              255,
+              255,
+              255
+            ]
+          ]
+        },
+        {
+          "label": "Disabled",
+          "box": {
+            "height": 32.0,
+            "width": 96.0,
+            "x": 16.0,
+            "y": 336.0
+          },
+          "arrow": null,
+          "edgeError": 0.0,
+          "border": [
+            [
+              224,
+              224,
+              224
+            ],
+            [
+              224,
+              224,
+              224
+            ]
+          ],
+          "fill": [
+            [
+              240,
+              240,
+              240
+            ],
+            [
+              240,
+              240,
+              240
+            ]
+          ],
+          "separator": [
+            [
+              224,
+              224,
+              224
+            ],
+            [
+              224,
+              224,
+              224
+            ]
+          ]
+        },
+        {
+          "label": "Disabled options",
+          "box": {
+            "height": 32.0,
+            "width": 24.0,
+            "x": 112.0,
+            "y": 336.0
+          },
+          "arrow": {
+            "height": 12.0,
+            "width": 12.0,
+            "x": 117.5,
+            "y": 346.0
+          },
+          "edgeError": 0.0,
+          "border": [
+            [
+              224,
+              224,
+              224
+            ],
+            [
+              224,
+              224,
+              224
+            ]
+          ],
+          "fill": [
+            [
+              240,
+              240,
+              240
+            ],
+            [
+              240,
+              240,
+              240
+            ]
+          ]
+        },
+        {
+          "label": "Round",
+          "box": {
+            "height": 32.0,
+            "width": 96.0,
+            "x": 16.0,
+            "y": 376.0
+          },
+          "arrow": null,
+          "edgeError": 0.0,
+          "border": [
+            [
+              209,
+              209,
+              209
+            ],
+            [
+              210,
+              210,
+              210
+            ]
+          ],
+          "fill": [
+            [
+              255,
+              255,
+              255
+            ],
+            [
+              255,
+              255,
+              255
+            ]
+          ],
+          "separator": [
+            [
+              209,
+              209,
+              209
+            ],
+            [
+              209,
+              209,
+              209
+            ]
+          ]
+        },
+        {
+          "label": "Round options",
+          "box": {
+            "height": 32.0,
+            "width": 24.0,
+            "x": 112.0,
+            "y": 376.0
+          },
+          "arrow": {
+            "height": 12.0,
+            "width": 12.0,
+            "x": 117.5,
+            "y": 386.0
+          },
+          "edgeError": 0.0,
+          "border": [
+            [
+              209,
+              209,
+              209
+            ],
+            [
+              255,
+              255,
+              255
+            ]
+          ],
+          "fill": [
+            [
+              255,
+              255,
+              255
+            ],
+            [
+              255,
+              255,
+              255
+            ]
+          ]
+        }
+      ],
+      "steps": 28,
+      "commands": [
+        "Run",
+        "Save"
+      ],
+      "differentPixels": 7849,
+      "native": "0c2f0a09caa02c52986705cb6a8c55222e572bdf72764f83b88e591be601eb3d"
+    },
+    "dark-1": {
+      "rows": [
+        {
+          "label": "Run",
+          "box": {
+            "height": 32.0,
+            "width": 96.0,
+            "x": 16.0,
+            "y": 16.0
+          },
+          "arrow": null,
+          "edgeError": 0.0,
+          "border": [
+            [
+              102,
+              102,
+              102
+            ],
+            [
+              102,
+              102,
+              102
+            ]
+          ],
+          "fill": [
+            [
+              41,
+              41,
+              41
+            ],
+            [
+              41,
+              41,
+              41
+            ]
+          ],
+          "separator": [
+            [
+              102,
+              102,
+              102
+            ],
+            [
+              102,
+              102,
+              102
+            ]
+          ]
+        },
+        {
+          "label": "More",
+          "box": {
+            "height": 32.0,
+            "width": 24.0,
+            "x": 112.0,
+            "y": 16.0
+          },
+          "arrow": {
+            "height": 12.0,
+            "width": 12.0,
+            "x": 117.5,
+            "y": 26.0
+          },
+          "edgeError": 0.0,
+          "border": [
+            [
+              102,
+              102,
+              102
+            ],
+            [
+              102,
+              102,
+              102
+            ]
+          ],
+          "fill": [
+            [
+              41,
+              41,
+              41
+            ],
+            [
+              41,
+              41,
+              41
+            ]
+          ]
+        },
+        {
+          "label": "Small",
+          "box": {
+            "height": 24.0,
+            "width": 64.0,
+            "x": 16.0,
+            "y": 56.0
+          },
+          "arrow": null,
+          "edgeError": 0.0,
+          "border": [
+            [
+              102,
+              102,
+              102
+            ],
+            [
+              102,
+              102,
+              102
+            ]
+          ],
+          "fill": [
+            [
+              41,
+              41,
+              41
+            ],
+            [
+              41,
+              41,
+              41
+            ]
+          ],
+          "separator": [
+            [
+              102,
+              102,
+              102
+            ],
+            [
+              102,
+              102,
+              102
+            ]
+          ]
+        },
+        {
+          "label": "Small options",
+          "box": {
+            "height": 24.0,
+            "width": 24.0,
+            "x": 80.0,
+            "y": 56.0
+          },
+          "arrow": {
+            "height": 12.0,
+            "width": 12.0,
+            "x": 85.5,
+            "y": 62.0
+          },
+          "edgeError": 0.0,
+          "border": [
+            [
+              102,
+              102,
+              102
+            ],
+            [
+              102,
+              102,
+              102
+            ]
+          ],
+          "fill": [
+            [
+              41,
+              41,
+              41
+            ],
+            [
+              41,
+              41,
+              41
+            ]
+          ]
+        },
+        {
+          "label": "Large",
+          "box": {
+            "height": 40.0,
+            "width": 96.0,
+            "x": 16.0,
+            "y": 88.0
+          },
+          "arrow": null,
+          "edgeError": 0.0,
+          "border": [
+            [
+              102,
+              102,
+              102
+            ],
+            [
+              102,
+              102,
+              102
+            ]
+          ],
+          "fill": [
+            [
+              41,
+              41,
+              41
+            ],
+            [
+              41,
+              41,
+              41
+            ]
+          ],
+          "separator": [
+            [
+              102,
+              102,
+              102
+            ],
+            [
+              102,
+              102,
+              102
+            ]
+          ]
+        },
+        {
+          "label": "Large options",
+          "box": {
+            "height": 40.0,
+            "width": 31.0,
+            "x": 112.0,
+            "y": 88.0
+          },
+          "arrow": {
+            "height": 16.0,
+            "width": 16.0,
+            "x": 119.0,
+            "y": 100.0
+          },
+          "edgeError": 0.0,
+          "border": [
+            [
+              102,
+              102,
+              102
+            ],
+            [
+              102,
+              102,
+              102
+            ]
+          ],
+          "fill": [
+            [
+              41,
+              41,
+              41
+            ],
+            [
+              41,
+              41,
+              41
+            ]
+          ]
+        },
+        {
+          "label": "secondary",
+          "box": {
+            "height": 32.0,
+            "width": 96.0,
+            "x": 16.0,
+            "y": 136.0
+          },
+          "arrow": null,
+          "edgeError": 0.0,
+          "border": [
+            [
+              102,
+              102,
+              102
+            ],
+            [
+              102,
+              102,
+              102
+            ]
+          ],
+          "fill": [
+            [
+              41,
+              41,
+              41
+            ],
+            [
+              41,
+              41,
+              41
+            ]
+          ],
+          "separator": [
+            [
+              102,
+              102,
+              102
+            ],
+            [
+              102,
+              102,
+              102
+            ]
+          ]
+        },
+        {
+          "label": "secondary options",
+          "box": {
+            "height": 32.0,
+            "width": 24.0,
+            "x": 112.0,
+            "y": 136.0
+          },
+          "arrow": {
+            "height": 12.0,
+            "width": 12.0,
+            "x": 117.5,
+            "y": 146.0
+          },
+          "edgeError": 0.0,
+          "border": [
+            [
+              102,
+              102,
+              102
+            ],
+            [
+              102,
+              102,
+              102
+            ]
+          ],
+          "fill": [
+            [
+              41,
+              41,
+              41
+            ],
+            [
+              41,
+              41,
+              41
+            ]
+          ]
+        },
+        {
+          "label": "primary",
+          "box": {
+            "height": 32.0,
+            "width": 96.0,
+            "x": 16.0,
+            "y": 176.0
+          },
+          "arrow": null,
+          "edgeError": 0.0,
+          "border": [
+            [
+              17,
+              94,
+              163
+            ],
+            [
+              17,
+              94,
+              163
+            ]
+          ],
+          "fill": [
+            [
+              17,
+              94,
+              163
+            ],
+            [
+              17,
+              94,
+              163
+            ]
+          ],
+          "separator": [
+            [
+              41,
+              41,
+              41
+            ],
+            [
+              41,
+              41,
+              41
+            ]
+          ]
+        },
+        {
+          "label": "primary options",
+          "box": {
+            "height": 32.0,
+            "width": 24.0,
+            "x": 112.0,
+            "y": 176.0
+          },
+          "arrow": {
+            "height": 12.0,
+            "width": 12.0,
+            "x": 117.5,
+            "y": 186.0
+          },
+          "edgeError": 0.0,
+          "border": [
+            [
+              17,
+              94,
+              163
+            ],
+            [
+              17,
+              94,
+              163
+            ]
+          ],
+          "fill": [
+            [
+              17,
+              94,
+              163
+            ],
+            [
+              17,
+              94,
+              163
+            ]
+          ]
+        },
+        {
+          "label": "outline",
+          "box": {
+            "height": 32.0,
+            "width": 96.0,
+            "x": 16.0,
+            "y": 216.0
+          },
+          "arrow": null,
+          "edgeError": 0.0,
+          "border": [
+            [
+              102,
+              102,
+              102
+            ],
+            [
+              102,
+              102,
+              102
+            ]
+          ],
+          "fill": [
+            [
+              41,
+              41,
+              41
+            ],
+            [
+              41,
+              41,
+              41
+            ]
+          ],
+          "separator": [
+            [
+              102,
+              102,
+              102
+            ],
+            [
+              102,
+              102,
+              102
+            ]
+          ]
+        },
+        {
+          "label": "outline options",
+          "box": {
+            "height": 32.0,
+            "width": 24.0,
+            "x": 112.0,
+            "y": 216.0
+          },
+          "arrow": {
+            "height": 12.0,
+            "width": 12.0,
+            "x": 117.5,
+            "y": 226.0
+          },
+          "edgeError": 0.0,
+          "border": [
+            [
+              102,
+              102,
+              102
+            ],
+            [
+              102,
+              102,
+              102
+            ]
+          ],
+          "fill": [
+            [
+              41,
+              41,
+              41
+            ],
+            [
+              41,
+              41,
+              41
+            ]
+          ]
+        },
+        {
+          "label": "subtle",
+          "box": {
+            "height": 32.0,
+            "width": 96.0,
+            "x": 16.0,
+            "y": 256.0
+          },
+          "arrow": null,
+          "edgeError": 0.0,
+          "border": [
+            [
+              41,
+              41,
+              41
+            ],
+            [
+              41,
+              41,
+              41
+            ]
+          ],
+          "fill": [
+            [
+              41,
+              41,
+              41
+            ],
+            [
+              41,
+              41,
+              41
+            ]
+          ],
+          "separator": [
+            [
+              41,
+              41,
+              41
+            ],
+            [
+              41,
+              41,
+              41
+            ]
+          ]
+        },
+        {
+          "label": "subtle options",
+          "box": {
+            "height": 32.0,
+            "width": 24.0,
+            "x": 112.0,
+            "y": 256.0
+          },
+          "arrow": {
+            "height": 12.0,
+            "width": 12.0,
+            "x": 117.5,
+            "y": 266.0
+          },
+          "edgeError": 0.0,
+          "border": [
+            [
+              41,
+              41,
+              41
+            ],
+            [
+              41,
+              41,
+              41
+            ]
+          ],
+          "fill": [
+            [
+              41,
+              41,
+              41
+            ],
+            [
+              41,
+              41,
+              41
+            ]
+          ]
+        },
+        {
+          "label": "transparent",
+          "box": {
+            "height": 32.0,
+            "width": 99.0625,
+            "x": 16.0,
+            "y": 296.0
+          },
+          "arrow": null,
+          "edgeError": 0.0,
+          "border": [
+            [
+              41,
+              41,
+              41
+            ],
+            [
+              41,
+              41,
+              41
+            ]
+          ],
+          "fill": [
+            [
+              41,
+              41,
+              41
+            ],
+            [
+              41,
+              41,
+              41
+            ]
+          ],
+          "separator": [
+            [
+              41,
+              41,
+              41
+            ],
+            [
+              41,
+              41,
+              41
+            ]
+          ]
+        },
+        {
+          "label": "transparent options",
+          "box": {
+            "height": 32.0,
+            "width": 24.0,
+            "x": 115.0625,
+            "y": 296.0
+          },
+          "arrow": {
+            "height": 12.0,
+            "width": 12.0,
+            "x": 120.5625,
+            "y": 306.0
+          },
+          "edgeError": 0.0,
+          "border": [
+            [
+              41,
+              41,
+              41
+            ],
+            [
+              41,
+              41,
+              41
+            ]
+          ],
+          "fill": [
+            [
+              41,
+              41,
+              41
+            ],
+            [
+              41,
+              41,
+              41
+            ]
+          ]
+        },
+        {
+          "label": "Disabled",
+          "box": {
+            "height": 32.0,
+            "width": 96.0,
+            "x": 16.0,
+            "y": 336.0
+          },
+          "arrow": null,
+          "edgeError": 0.0,
+          "border": [
+            [
+              66,
+              66,
+              66
+            ],
+            [
+              66,
+              66,
+              66
+            ]
+          ],
+          "fill": [
+            [
+              20,
+              20,
+              20
+            ],
+            [
+              20,
+              20,
+              20
+            ]
+          ],
+          "separator": [
+            [
+              66,
+              66,
+              66
+            ],
+            [
+              66,
+              66,
+              66
+            ]
+          ]
+        },
+        {
+          "label": "Disabled options",
+          "box": {
+            "height": 32.0,
+            "width": 24.0,
+            "x": 112.0,
+            "y": 336.0
+          },
+          "arrow": {
+            "height": 12.0,
+            "width": 12.0,
+            "x": 117.5,
+            "y": 346.0
+          },
+          "edgeError": 0.0,
+          "border": [
+            [
+              66,
+              66,
+              66
+            ],
+            [
+              66,
+              66,
+              66
+            ]
+          ],
+          "fill": [
+            [
+              20,
+              20,
+              20
+            ],
+            [
+              20,
+              20,
+              20
+            ]
+          ]
+        },
+        {
+          "label": "Round",
+          "box": {
+            "height": 32.0,
+            "width": 96.0,
+            "x": 16.0,
+            "y": 376.0
+          },
+          "arrow": null,
+          "edgeError": 0.0,
+          "border": [
+            [
+              102,
+              102,
+              102
+            ],
+            [
+              102,
+              102,
+              102
+            ]
+          ],
+          "fill": [
+            [
+              41,
+              41,
+              41
+            ],
+            [
+              41,
+              41,
+              41
+            ]
+          ],
+          "separator": [
+            [
+              102,
+              102,
+              102
+            ],
+            [
+              102,
+              102,
+              102
+            ]
+          ]
+        },
+        {
+          "label": "Round options",
+          "box": {
+            "height": 32.0,
+            "width": 24.0,
+            "x": 112.0,
+            "y": 376.0
+          },
+          "arrow": {
+            "height": 12.0,
+            "width": 12.0,
+            "x": 117.5,
+            "y": 386.0
+          },
+          "edgeError": 0.0,
+          "border": [
+            [
+              101,
+              101,
+              101
+            ],
+            [
+              63,
+              63,
+              63
+            ]
+          ],
+          "fill": [
+            [
+              41,
+              41,
+              41
+            ],
+            [
+              41,
+              41,
+              41
+            ]
+          ]
+        }
+      ],
+      "steps": 28,
+      "commands": [
+        "Run",
+        "Save"
+      ],
+      "differentPixels": 3032,
+      "native": "3374414c8a3196df220b2a725ba0085bcc95ded884677493bf3cf61901156a83"
+    },
+    "dark-2": {
+      "rows": [
+        {
+          "label": "Run",
+          "box": {
+            "height": 32.0,
+            "width": 96.0,
+            "x": 16.0,
+            "y": 16.0
+          },
+          "arrow": null,
+          "edgeError": 0.0,
+          "border": [
+            [
+              102,
+              102,
+              102
+            ],
+            [
+              102,
+              102,
+              102
+            ]
+          ],
+          "fill": [
+            [
+              41,
+              41,
+              41
+            ],
+            [
+              41,
+              41,
+              41
+            ]
+          ],
+          "separator": [
+            [
+              102,
+              102,
+              102
+            ],
+            [
+              102,
+              102,
+              102
+            ]
+          ]
+        },
+        {
+          "label": "More",
+          "box": {
+            "height": 32.0,
+            "width": 24.0,
+            "x": 112.0,
+            "y": 16.0
+          },
+          "arrow": {
+            "height": 12.0,
+            "width": 12.0,
+            "x": 117.5,
+            "y": 26.0
+          },
+          "edgeError": 0.0,
+          "border": [
+            [
+              102,
+              102,
+              102
+            ],
+            [
+              102,
+              102,
+              102
+            ]
+          ],
+          "fill": [
+            [
+              41,
+              41,
+              41
+            ],
+            [
+              41,
+              41,
+              41
+            ]
+          ]
+        },
+        {
+          "label": "Small",
+          "box": {
+            "height": 24.0,
+            "width": 64.0,
+            "x": 16.0,
+            "y": 56.0
+          },
+          "arrow": null,
+          "edgeError": 0.0,
+          "border": [
+            [
+              102,
+              102,
+              102
+            ],
+            [
+              102,
+              102,
+              102
+            ]
+          ],
+          "fill": [
+            [
+              41,
+              41,
+              41
+            ],
+            [
+              41,
+              41,
+              41
+            ]
+          ],
+          "separator": [
+            [
+              102,
+              102,
+              102
+            ],
+            [
+              102,
+              102,
+              102
+            ]
+          ]
+        },
+        {
+          "label": "Small options",
+          "box": {
+            "height": 24.0,
+            "width": 24.0,
+            "x": 80.0,
+            "y": 56.0
+          },
+          "arrow": {
+            "height": 12.0,
+            "width": 12.0,
+            "x": 85.5,
+            "y": 62.0
+          },
+          "edgeError": 0.0,
+          "border": [
+            [
+              102,
+              102,
+              102
+            ],
+            [
+              102,
+              102,
+              102
+            ]
+          ],
+          "fill": [
+            [
+              41,
+              41,
+              41
+            ],
+            [
+              41,
+              41,
+              41
+            ]
+          ]
+        },
+        {
+          "label": "Large",
+          "box": {
+            "height": 40.0,
+            "width": 96.0,
+            "x": 16.0,
+            "y": 88.0
+          },
+          "arrow": null,
+          "edgeError": 0.0,
+          "border": [
+            [
+              102,
+              102,
+              102
+            ],
+            [
+              102,
+              102,
+              102
+            ]
+          ],
+          "fill": [
+            [
+              41,
+              41,
+              41
+            ],
+            [
+              41,
+              41,
+              41
+            ]
+          ],
+          "separator": [
+            [
+              102,
+              102,
+              102
+            ],
+            [
+              102,
+              102,
+              102
+            ]
+          ]
+        },
+        {
+          "label": "Large options",
+          "box": {
+            "height": 40.0,
+            "width": 31.0,
+            "x": 112.0,
+            "y": 88.0
+          },
+          "arrow": {
+            "height": 16.0,
+            "width": 16.0,
+            "x": 119.0,
+            "y": 100.0
+          },
+          "edgeError": 0.0,
+          "border": [
+            [
+              102,
+              102,
+              102
+            ],
+            [
+              102,
+              102,
+              102
+            ]
+          ],
+          "fill": [
+            [
+              41,
+              41,
+              41
+            ],
+            [
+              41,
+              41,
+              41
+            ]
+          ]
+        },
+        {
+          "label": "secondary",
+          "box": {
+            "height": 32.0,
+            "width": 96.0,
+            "x": 16.0,
+            "y": 136.0
+          },
+          "arrow": null,
+          "edgeError": 0.0,
+          "border": [
+            [
+              102,
+              102,
+              102
+            ],
+            [
+              102,
+              102,
+              102
+            ]
+          ],
+          "fill": [
+            [
+              41,
+              41,
+              41
+            ],
+            [
+              41,
+              41,
+              41
+            ]
+          ],
+          "separator": [
+            [
+              102,
+              102,
+              102
+            ],
+            [
+              102,
+              102,
+              102
+            ]
+          ]
+        },
+        {
+          "label": "secondary options",
+          "box": {
+            "height": 32.0,
+            "width": 24.0,
+            "x": 112.0,
+            "y": 136.0
+          },
+          "arrow": {
+            "height": 12.0,
+            "width": 12.0,
+            "x": 117.5,
+            "y": 146.0
+          },
+          "edgeError": 0.0,
+          "border": [
+            [
+              102,
+              102,
+              102
+            ],
+            [
+              102,
+              102,
+              102
+            ]
+          ],
+          "fill": [
+            [
+              41,
+              41,
+              41
+            ],
+            [
+              41,
+              41,
+              41
+            ]
+          ]
+        },
+        {
+          "label": "primary",
+          "box": {
+            "height": 32.0,
+            "width": 96.0,
+            "x": 16.0,
+            "y": 176.0
+          },
+          "arrow": null,
+          "edgeError": 0.0,
+          "border": [
+            [
+              17,
+              94,
+              163
+            ],
+            [
+              17,
+              94,
+              163
+            ]
+          ],
+          "fill": [
+            [
+              17,
+              94,
+              163
+            ],
+            [
+              17,
+              94,
+              163
+            ]
+          ],
+          "separator": [
+            [
+              41,
+              41,
+              41
+            ],
+            [
+              41,
+              41,
+              41
+            ]
+          ]
+        },
+        {
+          "label": "primary options",
+          "box": {
+            "height": 32.0,
+            "width": 24.0,
+            "x": 112.0,
+            "y": 176.0
+          },
+          "arrow": {
+            "height": 12.0,
+            "width": 12.0,
+            "x": 117.5,
+            "y": 186.0
+          },
+          "edgeError": 0.0,
+          "border": [
+            [
+              17,
+              94,
+              163
+            ],
+            [
+              17,
+              94,
+              163
+            ]
+          ],
+          "fill": [
+            [
+              17,
+              94,
+              163
+            ],
+            [
+              17,
+              94,
+              163
+            ]
+          ]
+        },
+        {
+          "label": "outline",
+          "box": {
+            "height": 32.0,
+            "width": 96.0,
+            "x": 16.0,
+            "y": 216.0
+          },
+          "arrow": null,
+          "edgeError": 0.0,
+          "border": [
+            [
+              102,
+              102,
+              102
+            ],
+            [
+              102,
+              102,
+              102
+            ]
+          ],
+          "fill": [
+            [
+              41,
+              41,
+              41
+            ],
+            [
+              41,
+              41,
+              41
+            ]
+          ],
+          "separator": [
+            [
+              102,
+              102,
+              102
+            ],
+            [
+              102,
+              102,
+              102
+            ]
+          ]
+        },
+        {
+          "label": "outline options",
+          "box": {
+            "height": 32.0,
+            "width": 24.0,
+            "x": 112.0,
+            "y": 216.0
+          },
+          "arrow": {
+            "height": 12.0,
+            "width": 12.0,
+            "x": 117.5,
+            "y": 226.0
+          },
+          "edgeError": 0.0,
+          "border": [
+            [
+              102,
+              102,
+              102
+            ],
+            [
+              102,
+              102,
+              102
+            ]
+          ],
+          "fill": [
+            [
+              41,
+              41,
+              41
+            ],
+            [
+              41,
+              41,
+              41
+            ]
+          ]
+        },
+        {
+          "label": "subtle",
+          "box": {
+            "height": 32.0,
+            "width": 96.0,
+            "x": 16.0,
+            "y": 256.0
+          },
+          "arrow": null,
+          "edgeError": 0.0,
+          "border": [
+            [
+              41,
+              41,
+              41
+            ],
+            [
+              41,
+              41,
+              41
+            ]
+          ],
+          "fill": [
+            [
+              41,
+              41,
+              41
+            ],
+            [
+              41,
+              41,
+              41
+            ]
+          ],
+          "separator": [
+            [
+              41,
+              41,
+              41
+            ],
+            [
+              41,
+              41,
+              41
+            ]
+          ]
+        },
+        {
+          "label": "subtle options",
+          "box": {
+            "height": 32.0,
+            "width": 24.0,
+            "x": 112.0,
+            "y": 256.0
+          },
+          "arrow": {
+            "height": 12.0,
+            "width": 12.0,
+            "x": 117.5,
+            "y": 266.0
+          },
+          "edgeError": 0.0,
+          "border": [
+            [
+              41,
+              41,
+              41
+            ],
+            [
+              41,
+              41,
+              41
+            ]
+          ],
+          "fill": [
+            [
+              41,
+              41,
+              41
+            ],
+            [
+              41,
+              41,
+              41
+            ]
+          ]
+        },
+        {
+          "label": "transparent",
+          "box": {
+            "height": 32.0,
+            "width": 99.0625,
+            "x": 16.0,
+            "y": 296.0
+          },
+          "arrow": null,
+          "edgeError": 0.0,
+          "border": [
+            [
+              41,
+              41,
+              41
+            ],
+            [
+              41,
+              41,
+              41
+            ]
+          ],
+          "fill": [
+            [
+              41,
+              41,
+              41
+            ],
+            [
+              41,
+              41,
+              41
+            ]
+          ],
+          "separator": [
+            [
+              41,
+              41,
+              41
+            ],
+            [
+              41,
+              41,
+              41
+            ]
+          ]
+        },
+        {
+          "label": "transparent options",
+          "box": {
+            "height": 32.0,
+            "width": 24.0,
+            "x": 115.0625,
+            "y": 296.0
+          },
+          "arrow": {
+            "height": 12.0,
+            "width": 12.0,
+            "x": 120.5625,
+            "y": 306.0
+          },
+          "edgeError": 0.0,
+          "border": [
+            [
+              41,
+              41,
+              41
+            ],
+            [
+              41,
+              41,
+              41
+            ]
+          ],
+          "fill": [
+            [
+              41,
+              41,
+              41
+            ],
+            [
+              41,
+              41,
+              41
+            ]
+          ]
+        },
+        {
+          "label": "Disabled",
+          "box": {
+            "height": 32.0,
+            "width": 96.0,
+            "x": 16.0,
+            "y": 336.0
+          },
+          "arrow": null,
+          "edgeError": 0.0,
+          "border": [
+            [
+              66,
+              66,
+              66
+            ],
+            [
+              66,
+              66,
+              66
+            ]
+          ],
+          "fill": [
+            [
+              20,
+              20,
+              20
+            ],
+            [
+              20,
+              20,
+              20
+            ]
+          ],
+          "separator": [
+            [
+              66,
+              66,
+              66
+            ],
+            [
+              66,
+              66,
+              66
+            ]
+          ]
+        },
+        {
+          "label": "Disabled options",
+          "box": {
+            "height": 32.0,
+            "width": 24.0,
+            "x": 112.0,
+            "y": 336.0
+          },
+          "arrow": {
+            "height": 12.0,
+            "width": 12.0,
+            "x": 117.5,
+            "y": 346.0
+          },
+          "edgeError": 0.0,
+          "border": [
+            [
+              66,
+              66,
+              66
+            ],
+            [
+              66,
+              66,
+              66
+            ]
+          ],
+          "fill": [
+            [
+              20,
+              20,
+              20
+            ],
+            [
+              20,
+              20,
+              20
+            ]
+          ]
+        },
+        {
+          "label": "Round",
+          "box": {
+            "height": 32.0,
+            "width": 96.0,
+            "x": 16.0,
+            "y": 376.0
+          },
+          "arrow": null,
+          "edgeError": 0.0,
+          "border": [
+            [
+              102,
+              102,
+              102
+            ],
+            [
+              102,
+              102,
+              102
+            ]
+          ],
+          "fill": [
+            [
+              41,
+              41,
+              41
+            ],
+            [
+              41,
+              41,
+              41
+            ]
+          ],
+          "separator": [
+            [
+              102,
+              102,
+              102
+            ],
+            [
+              102,
+              102,
+              102
+            ]
+          ]
+        },
+        {
+          "label": "Round options",
+          "box": {
+            "height": 32.0,
+            "width": 24.0,
+            "x": 112.0,
+            "y": 376.0
+          },
+          "arrow": {
+            "height": 12.0,
+            "width": 12.0,
+            "x": 117.5,
+            "y": 386.0
+          },
+          "edgeError": 0.0,
+          "border": [
+            [
+              102,
+              102,
+              102
+            ],
+            [
+              41,
+              41,
+              41
+            ]
+          ],
+          "fill": [
+            [
+              41,
+              41,
+              41
+            ],
+            [
+              41,
+              41,
+              41
+            ]
+          ]
+        }
+      ],
+      "steps": 28,
+      "commands": [
+        "Run",
+        "Save"
+      ],
+      "differentPixels": 8351,
+      "native": "125db8242326cb7e23a3657ab962d042386976ceaf595da20e09acde8c38171c"
+    }
+  },
+  "issues": [
+    [
+      "light-1",
+      "Round options",
+      "border",
+      [
+        [
+          210,
+          210,
+          210
+        ],
+        [
+          238,
+          238,
+          238
+        ]
+      ]
+    ],
+    [
+      "light-1",
+      "pixels",
+      2715
+    ],
+    [
+      "light-2",
+      "Round",
+      "border",
+      [
+        [
+          209,
+          209,
+          209
+        ],
+        [
+          210,
+          210,
+          210
+        ]
+      ]
+    ],
+    [
+      "light-2",
+      "Round options",
+      "border",
+      [
+        [
+          209,
+          209,
+          209
+        ],
+        [
+          255,
+          255,
+          255
+        ]
+      ]
+    ],
+    [
+      "light-2",
+      "pixels",
+      7849
+    ],
+    [
+      "dark-1",
+      "Round options",
+      "border",
+      [
+        [
+          101,
+          101,
+          101
+        ],
+        [
+          63,
+          63,
+          63
+        ]
+      ]
+    ],
+    [
+      "dark-1",
+      "pixels",
+      3032
+    ],
+    [
+      "dark-2",
+      "Round options",
+      "border",
+      [
+        [
+          102,
+          102,
+          102
+        ],
+        [
+          41,
+          41,
+          41
+        ]
+      ]
+    ],
+    [
+      "dark-2",
+      "pixels",
+      8351
+    ]
+  ]
+}

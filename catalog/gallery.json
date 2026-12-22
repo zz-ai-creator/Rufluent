@@ -1,13 +1,17 @@
 {
-  "cliSha256": "7b3c3cabfb2879c4c91df4ec6711bb58d0d20b7e92eb884ec321b53e59b3f13e",
+  "cliSha256": "2bb1491ace26667e8d555f75048a0c7a0dea6838e443937b7f5c30080e2f8f5b",
   "sources": {
-    "tools/gallery_checks.py": "6303780b6e736b4f106c0e905f3a2d38c072e6387e635e701720fa2bc174c9bf",
-    "apps/gallery/src/App.ruvue": "77dd5086d2496643cf3fdb2febb3ea6c94380cf84029e19c456ec934fedb9508",
+    "tools/gallery_checks.py": "2baf95454ffed9e9fcf13516d39fe526b621bdbf3c8fa921a60cdde2b5337990",
+    "apps/gallery/src/App.ruvue": "e0cea3152cc2e5275f3527ddace2a89e380e97aaf2642ad9e5fd7590c24f55b8",
     "apps/gallery/smoke.json": "c310e4f7b760edfe74cd588475b279810f96111a19b84f04b68a44721d83a4e5",
     "apps/gallery/pointer.json": "80b0f2bd4c43a76c7522e7153d7b1660ab9b6c295a6d2531995eeeee7cd92f99",
-    "apps/gallery/Cargo.toml": "92c56db41d06b6ffc8c487746ee92a31415b5ad6c30a0fb5ca5f9ad85150f390",
+    "apps/gallery/Cargo.toml": "65cf8086ec849e5d6f891a771e2df2a08fed7f98a1c3af20ec322d9eab96fafb",
     "crates/rufluent/Cargo.toml": "8578f3301a3a97702e8246f04b1b0b4a9e6a0b12b0c51c03e37bc886c45c77af",
-    "crates/rufluent/src/index.ts": "2a564a5092c680a57120abd9a50e3f3f9a5c5b73387f5067376ffe32d94607aa",
+    "crates/rufluent/src/index.ts": "58972b8e152ee5ab90bc46158f2b30b02543b9390341c6b7502b4064056b9cf2",
+    "crates/rufluent/components/cards/RCard.ruvue": "f5859afc52e16c05ff82dabca2f534b94d3659e9ada85dea0c809e490e8c591c",
+    "crates/rufluent/components/cards/RCardFooter.ruvue": "489367afcf56289b0d5f7682a8cd93e7fbafe9b306a47eb3554e437d960627f1",
+    "crates/rufluent/components/cards/RCardHeader.ruvue": "72839d4012dd5b5ab4ccfdcce42bf12d4190b1840487bd39acdd663c3e8e566d",
+    "crates/rufluent/components/cards/RCardPreview.ruvue": "45ba4c2f7de0242e6ba6fad87b7e6c4ac38fb8fe0c526765f0c3197cdfed79f4",
     "crates/rufluent/components/disclosure/RAccordion.ruvue": "f4582654c0390ef366bf714fbfbf380717ec281592db0830c4cdc5918a659482",
     "crates/rufluent/components/disclosure/RAccordionHeader.ruvue": "42bb9c9e783cabdf63719cabaf3b5ebc664fdc12a36f71e511b9a7eae61b86f7",
     "crates/rufluent/components/disclosure/RAccordionItem.ruvue": "e5b02fb1dac1ebf641c5188611237f865cef1b43dad64cb278abf778983ce92b",
@@ -17,15 +21,17 @@
     "crates/rufluent/components/feedback/RProgressBar.ruvue": "0d3ee9195f6522631c28e9ff6bec8687e0999b383f3eeeec069ece686c047397",
     "crates/rufluent/components/forms/RCheckbox.ruvue": "76671a83ef8d7134c2e3771d00102c6f61161c359ecd259c09af15a154b63cdb",
     "crates/rufluent/components/forms/RField.ruvue": "6290cf5bc2569cc53d9819c88be16cba0bfa550a9b1deef2ab90154775d922b5",
-    "crates/rufluent/components/forms/RLabel.ruvue": "b8a9962cc355ddfc69f69b263c7f411a2482db5c99590be93fd39c501fc4e7f9",
+    "crates/rufluent/components/forms/RLabel.ruvue": "dbb0f7644b53afddfbf26a4118e660bde6b2460398ed768959065068d307f171",
     "crates/rufluent/components/forms/RRadio.ruvue": "6bb98b9e363cf13ac87d68331c0e6351ce9ebe30a7e57f4ce97d8246e08a2abb",
     "crates/rufluent/components/forms/RRadioGroup.ruvue": "1f50768aecc5dd329a92266400a5661f6e0bb3100fbe901316079adf53a546b2",
     "crates/rufluent/components/forms/RSpinButton.ruvue": "ab233be4e6cf56cb18062a5978fd042188f297bc564e520969e88bb20ce6c898",
     "crates/rufluent/components/forms/RSwitch.ruvue": "74ee6ae23fd7857919231df3b08f8452e6c03bc11e8e0bcb0e1027dc978f1f65",
-    "crates/rufluent/components/foundations/RAvatar.ruvue": "c2053e745b92ae5b0b21bb32ae039d198d139e54febe54adcadcb103b31fe49a",
+    "crates/rufluent/components/forms/RToggleButton.ruvue": "e978c56d346b439db528962be2587d5843ab1b8ddac72a4d38c4fe0955884a55",
+    "crates/rufluent/components/foundations/RAvatar.ruvue": "f7ea46d1a8ea4c05871c0289cbbb21c1dbd15f83446dd69522baebf06b5ab80d",
     "crates/rufluent/components/foundations/RBadge.ruvue": "039ea07de2d6d8216aa3d3902d941ddd714f2cb2f0b28435916581b561fe1054",
     "crates/rufluent/components/foundations/RDivider.ruvue": "5bcd48c2e92ed7bdf96fff13b395e641e4c2b95a712545adafc824cce802fa4d",
     "crates/rufluent/components/foundations/RIcon.ruvue": "bb97659374aef6fdef42ce8cee1444d0c5edb63f0ac742e08c3043310aaf7733",
+    "crates/rufluent/components/foundations/RImage.ruvue": "c1355700a8cedf06e3fa219633428709e44a5cb324181bca163072434659da27",
     "crates/rufluent/components/foundations/RText.ruvue": "f0f0c9c43f261ba0cb9dad851da9aa9cb3156961fc2f5afbb40c5ac1c4367617",
     "crates/rufluent/components/navigation/RBreadcrumb.ruvue": "786d683a12b400b7816d031b9a02e17e8e663244fa60e987266590293cf46d8b",
     "crates/rufluent/components/navigation/RBreadcrumbButton.ruvue": "de334c4c905c8e3dae98b05fcfca6de1337270ae331a86115f0ce7170a891532",
@@ -47,6 +53,7 @@
     "crates/rufluent/components/overlay/RDrawerHeaderTitle.ruvue": "66850dfa17e91793fb13944a4dfc3d52eda62b62c3818ca95eb3236742040ae0",
     "crates/rufluent/components/overlay/RInlineDrawer.ruvue": "53e1ffc25afb69084570ab63765ad13d7d41967c06716f58f61d62b8c7e6b421",
     "crates/rufluent/components/overlay/RMenu.ruvue": "3a592c46f5d5c746e287048e3f4225ed536977c8c87ba4a06e4e15b912af48fa",
+    "crates/rufluent/components/overlay/RMenuButton.ruvue": "87c039f0d3866f622ab774b701bcec394ceb79fca465315001523ec1b1301a91",
     "crates/rufluent/components/overlay/RMenuDivider.ruvue": "96f4b2afcb4f725cf70d7183c15c6bf4bdb739816dd32871caa1b59e54a2b8d4",
     "crates/rufluent/components/overlay/RMenuGroup.ruvue": "4763e14b413ef68380f82f727c233f47fa56f6cf31192d732445bb40e22ee733",
     "crates/rufluent/components/overlay/RMenuGroupHeader.ruvue": "b1814223a3122915f231a96a2d2c57bc5f0daa87696983c30411cedddc0bcaaa",
@@ -63,7 +70,9 @@
     "crates/rufluent/components/overlay/RPopover.ruvue": "76226c2f12a2b74f0b11ad491762e6eaf0d79d125dc50ea2266b689887d657bb",
     "crates/rufluent/components/overlay/RPopoverSurface.ruvue": "b343688250b37066998b03c41e5561f3624ba4fa9135db93612c8576b99d0105",
     "crates/rufluent/components/overlay/RPopoverTrigger.ruvue": "4b15e7db1f8bd2d50d704b7ada1fa6e740e5a586431d6314f6fe2d433e414c4c",
+    "crates/rufluent/components/overlay/RSplitButton.ruvue": "a151d0a52f6e01e770d9c913a89adf2679b9abe8978fd218fea024710a573aa6",
     "crates/rufluent/components/RButton.ruvue": "39d0018155fec45f32d802f14a26796700c6258dae5856066c083a9c1cd319c4",
+    "crates/rufluent/components/RCompoundButton.ruvue": "356103d79ff7f2e873a60164c2fa09bb455d24b7f23db21ed7d3350e6cadb954",
     "crates/rufluent/components/RFieldSurface.ruvue": "cd9f701ac408f80be2aecec363e754ba4f03a151031bf34b63e9a36f353af11e",
     "crates/rufluent/components/RInput.ruvue": "6d2ecd3b28a088b55270b7ad60caa7c0161485f64b1c1a5da26a8475e485ff14",
     "crates/rufluent/components/RSelect.ruvue": "8b695ab47b51bcaea17dad0aba81e185b90ff6a8d9658666dc726c330f0d622a",
@@ -121,7 +130,7 @@
           "key": "",
           "name": "update:modelValue",
           "sequence": 3,
-          "site": 24
+          "site": 43
         },
         {
           "args": [
@@ -139,7 +148,7 @@
           "key": "",
           "name": "update:modelValue",
           "sequence": 5,
-          "site": 30
+          "site": 49
         },
         {
           "args": [
@@ -148,7 +157,7 @@
           "key": "",
           "name": "change",
           "sequence": 6,
-          "site": 30
+          "site": 49
         },
         {
           "args": [
@@ -166,7 +175,7 @@
           "key": "",
           "name": "pressed",
           "sequence": 8,
-          "site": 19
+          "site": 20
         },
         {
           "args": [
@@ -175,7 +184,7 @@
           "key": "",
           "name": "update:modelValue",
           "sequence": 9,
-          "site": 15
+          "site": 16
         },
         {
           "args": [
@@ -184,7 +193,7 @@
           "key": "",
           "name": "update:modelValue",
           "sequence": 10,
-          "site": 15
+          "site": 16
         },
         {
           "args": [
@@ -193,7 +202,7 @@
           "key": "",
           "name": "update:modelValue",
           "sequence": 11,
-          "site": 14
+          "site": 15
         },
         {
           "args": [
@@ -202,7 +211,7 @@
           "key": "",
           "name": "tabSelect",
           "sequence": 12,
-          "site": 14
+          "site": 15
         },
         {
           "args": [
@@ -211,7 +220,7 @@
           "key": "",
           "name": "update:modelValue",
           "sequence": 13,
-          "site": 14
+          "site": 15
         },
         {
           "args": [
@@ -220,7 +229,7 @@
           "key": "",
           "name": "tabSelect",
           "sequence": 14,
-          "site": 14
+          "site": 15
         },
         {
           "args": [
@@ -238,7 +247,7 @@
           "key": "",
           "name": "pressed",
           "sequence": 16,
-          "site": 37
+          "site": 57
         },
         {
           "args": [
@@ -256,7 +265,7 @@
           "key": "",
           "name": "update:modelValue",
           "sequence": 18,
-          "site": 42
+          "site": 62
         },
         {
           "args": [
@@ -265,7 +274,7 @@
           "key": "",
           "name": "tabSelect",
           "sequence": 19,
-          "site": 42
+          "site": 62
         },
         {
           "args": [
@@ -306,7 +315,7 @@
           "key": "",
           "name": "update:modelValue",
           "sequence": 3,
-          "site": 24
+          "site": 43
         },
         {
           "args": [
@@ -324,7 +333,7 @@
           "key": "",
           "name": "update:modelValue",
           "sequence": 5,
-          "site": 30
+          "site": 49
         },
         {
           "args": [
@@ -333,7 +342,7 @@
           "key": "",
           "name": "change",
           "sequence": 6,
-          "site": 30
+          "site": 49
         },
         {
           "args": [
@@ -351,7 +360,7 @@
           "key": "",
           "name": "pressed",
           "sequence": 8,
-          "site": 19
+          "site": 20
         },
         {
           "args": [
@@ -360,7 +369,7 @@
           "key": "",
           "name": "update:modelValue",
           "sequence": 9,
-          "site": 15
+          "site": 16
         },
         {
           "args": [
@@ -369,7 +378,7 @@
           "key": "",
           "name": "update:modelValue",
           "sequence": 10,
-          "site": 15
+          "site": 16
         },
         {
           "args": [
@@ -378,7 +387,7 @@
           "key": "",
           "name": "update:modelValue",
           "sequence": 11,
-          "site": 14
+          "site": 15
         },
         {
           "args": [
@@ -387,7 +396,7 @@
           "key": "",
           "name": "tabSelect",
           "sequence": 12,
-          "site": 14
+          "site": 15
         },
         {
           "args": [
@@ -396,7 +405,7 @@
           "key": "",
           "name": "update:modelValue",
           "sequence": 13,
-          "site": 14
+          "site": 15
         },
         {
           "args": [
@@ -405,7 +414,7 @@
           "key": "",
           "name": "tabSelect",
           "sequence": 14,
-          "site": 14
+          "site": 15
         },
         {
           "args": [
@@ -423,7 +432,7 @@
           "key": "",
           "name": "pressed",
           "sequence": 16,
-          "site": 37
+          "site": 57
         },
         {
           "args": [
@@ -441,7 +450,7 @@
           "key": "",
           "name": "update:modelValue",
           "sequence": 18,
-          "site": 42
+          "site": 62
         },
         {
           "args": [
@@ -450,7 +459,7 @@
           "key": "",
           "name": "tabSelect",
           "sequence": 19,
-          "site": 42
+          "site": 62
         },
         {
           "args": [
@@ -464,13 +473,19 @@
       ]
     },
     "quickjs-visual": {
-      "home": "a9e59e8e3822faa9b6fa0221da8cfd8d7a0b1508a0535082ed939a656330f082",
-      "dark": "945ae2d686de7e7279e85fabc653b12d546ce6ee5e4439846f2fe1271f7603bb",
-      "light": "b97800c0ea757b03874436cdd2b1ce738b7df25a2d566242e717adc37fb2012c",
-      "English": "6569e5ed32cebc86ce91d530dc40155ba6dea0f9002b77bf1484932a5abb1524",
-      "Chinese": "87743de181686d6103de43aae6ab32557efd34ec109ee52947095830ba7a68dd",
-      "Japanese": "91306db004192567629157ca83b52c810b42aa44a11d7533f9263b2a3e77867f",
-      "Arabic": "b7ed55dfb7085fcff85251658191d000ff5dbf68b3bf249284c01372e744a1c0"
+      "home": "cc269b4afb0ca592ee8f7e13e6342a6a5011d40d363abb63ce3c82d37886e22b",
+      "dark": "aa8c04ca2f38b0f60b66754017bae7f75b227b43bfeade632a2ae136d3d5d201",
+      "light": "a420d6227efc0a33939ef05e0bf0705fc8a1250d382117588c49f39afe38a18d",
+      "English": "69a0ee8de7412e628f350dc61c1870e678991d5e5589a0b7caaa808dc59400f5",
+      "Chinese": "a8d977619e45febe8ca90127485bc8ff3361cd941eb670f2ca037fb1b44491e0",
+      "Japanese": "11ce1af42b1e8153ee7412b3bf39f7e40f2890afa437a271aba66140cea9fb8e",
+      "Arabic": "e93af06ff96e96ad89facaabae9371a585b1787a0e9574e131b7adeea21ce2e8",
+      "cards": "1180e2aa57543025abe7811a83b611ff10112e3e8d111b7e4813e71eff798031",
+      "label": "4057ee3c4134a38e347049a49efee52fc67ede046e274626c6b2aafe3597e240",
+      "menu": "1c54956589fbe649072c23af0842e1922e362e598d81f8539627a8fc4ec2856f",
+      "compound": "232fc26c9a9385c0481b29dbe3026c3f9b416fef669d619f761cc1fb2241a136",
+      "split": "7093948d1d5b1bd23a0c581c225a5d4cc3fe36e1e53b0c69004b803b7814f949",
+      "toggle": "a25605270aa6903d84831059fb119236c687f5deb8ac54c268420c6493b37c7a"
     },
     "v8-smoke": {
       "steps": 33,
@@ -500,7 +515,7 @@
           "key": "",
           "name": "update:modelValue",
           "sequence": 3,
-          "site": 24
+          "site": 43
         },
         {
           "args": [
@@ -518,7 +533,7 @@
           "key": "",
           "name": "update:modelValue",
           "sequence": 5,
-          "site": 30
+          "site": 49
         },
         {
           "args": [
@@ -527,7 +542,7 @@
           "key": "",
           "name": "change",
           "sequence": 6,
-          "site": 30
+          "site": 49
         },
         {
           "args": [
@@ -545,7 +560,7 @@
           "key": "",
           "name": "pressed",
           "sequence": 8,
-          "site": 19
+          "site": 20
         },
         {
           "args": [
@@ -554,7 +569,7 @@
           "key": "",
           "name": "update:modelValue",
           "sequence": 9,
-          "site": 15
+          "site": 16
         },
         {
           "args": [
@@ -563,7 +578,7 @@
           "key": "",
           "name": "update:modelValue",
           "sequence": 10,
-          "site": 15
+          "site": 16
         },
         {
           "args": [
@@ -572,7 +587,7 @@
           "key": "",
           "name": "update:modelValue",
           "sequence": 11,
-          "site": 14
+          "site": 15
         },
         {
           "args": [
@@ -581,7 +596,7 @@
           "key": "",
           "name": "tabSelect",
           "sequence": 12,
-          "site": 14
+          "site": 15
         },
         {
           "args": [
@@ -590,7 +605,7 @@
           "key": "",
           "name": "update:modelValue",
           "sequence": 13,
-          "site": 14
+          "site": 15
         },
         {
           "args": [
@@ -599,7 +614,7 @@
           "key": "",
           "name": "tabSelect",
           "sequence": 14,
-          "site": 14
+          "site": 15
         },
         {
           "args": [
@@ -617,7 +632,7 @@
           "key": "",
           "name": "pressed",
           "sequence": 16,
-          "site": 37
+          "site": 57
         },
         {
           "args": [
@@ -635,7 +650,7 @@
           "key": "",
           "name": "update:modelValue",
           "sequence": 18,
-          "site": 42
+          "site": 62
         },
         {
           "args": [
@@ -644,7 +659,7 @@
           "key": "",
           "name": "tabSelect",
           "sequence": 19,
-          "site": 42
+          "site": 62
         },
         {
           "args": [
@@ -685,7 +700,7 @@
           "key": "",
           "name": "update:modelValue",
           "sequence": 3,
-          "site": 24
+          "site": 43
         },
         {
           "args": [
@@ -703,7 +718,7 @@
           "key": "",
           "name": "update:modelValue",
           "sequence": 5,
-          "site": 30
+          "site": 49
         },
         {
           "args": [
@@ -712,7 +727,7 @@
           "key": "",
           "name": "change",
           "sequence": 6,
-          "site": 30
+          "site": 49
         },
         {
           "args": [
@@ -730,7 +745,7 @@
           "key": "",
           "name": "pressed",
           "sequence": 8,
-          "site": 19
+          "site": 20
         },
         {
           "args": [
@@ -739,7 +754,7 @@
           "key": "",
           "name": "update:modelValue",
           "sequence": 9,
-          "site": 15
+          "site": 16
         },
         {
           "args": [
@@ -748,7 +763,7 @@
           "key": "",
           "name": "update:modelValue",
           "sequence": 10,
-          "site": 15
+          "site": 16
         },
         {
           "args": [
@@ -757,7 +772,7 @@
           "key": "",
           "name": "update:modelValue",
           "sequence": 11,
-          "site": 14
+          "site": 15
         },
         {
           "args": [
@@ -766,7 +781,7 @@
           "key": "",
           "name": "tabSelect",
           "sequence": 12,
-          "site": 14
+          "site": 15
         },
         {
           "args": [
@@ -775,7 +790,7 @@
           "key": "",
           "name": "update:modelValue",
           "sequence": 13,
-          "site": 14
+          "site": 15
         },
         {
           "args": [
@@ -784,7 +799,7 @@
           "key": "",
           "name": "tabSelect",
           "sequence": 14,
-          "site": 14
+          "site": 15
         },
         {
           "args": [
@@ -802,7 +817,7 @@
           "key": "",
           "name": "pressed",
           "sequence": 16,
-          "site": 37
+          "site": 57
         },
         {
           "args": [
@@ -820,7 +835,7 @@
           "key": "",
           "name": "update:modelValue",
           "sequence": 18,
-          "site": 42
+          "site": 62
         },
         {
           "args": [
@@ -829,7 +844,7 @@
           "key": "",
           "name": "tabSelect",
           "sequence": 19,
-          "site": 42
+          "site": 62
         },
         {
           "args": [
@@ -843,13 +858,19 @@
       ]
     },
     "v8-visual": {
-      "home": "a9e59e8e3822faa9b6fa0221da8cfd8d7a0b1508a0535082ed939a656330f082",
-      "dark": "945ae2d686de7e7279e85fabc653b12d546ce6ee5e4439846f2fe1271f7603bb",
-      "light": "b97800c0ea757b03874436cdd2b1ce738b7df25a2d566242e717adc37fb2012c",
-      "English": "6569e5ed32cebc86ce91d530dc40155ba6dea0f9002b77bf1484932a5abb1524",
-      "Chinese": "87743de181686d6103de43aae6ab32557efd34ec109ee52947095830ba7a68dd",
-      "Japanese": "91306db004192567629157ca83b52c810b42aa44a11d7533f9263b2a3e77867f",
-      "Arabic": "b7ed55dfb7085fcff85251658191d000ff5dbf68b3bf249284c01372e744a1c0"
+      "home": "cc269b4afb0ca592ee8f7e13e6342a6a5011d40d363abb63ce3c82d37886e22b",
+      "dark": "aa8c04ca2f38b0f60b66754017bae7f75b227b43bfeade632a2ae136d3d5d201",
+      "light": "a420d6227efc0a33939ef05e0bf0705fc8a1250d382117588c49f39afe38a18d",
+      "English": "69a0ee8de7412e628f350dc61c1870e678991d5e5589a0b7caaa808dc59400f5",
+      "Chinese": "a8d977619e45febe8ca90127485bc8ff3361cd941eb670f2ca037fb1b44491e0",
+      "Japanese": "11ce1af42b1e8153ee7412b3bf39f7e40f2890afa437a271aba66140cea9fb8e",
+      "Arabic": "e93af06ff96e96ad89facaabae9371a585b1787a0e9574e131b7adeea21ce2e8",
+      "cards": "1180e2aa57543025abe7811a83b611ff10112e3e8d111b7e4813e71eff798031",
+      "label": "4057ee3c4134a38e347049a49efee52fc67ede046e274626c6b2aafe3597e240",
+      "menu": "1c54956589fbe649072c23af0842e1922e362e598d81f8539627a8fc4ec2856f",
+      "compound": "232fc26c9a9385c0481b29dbe3026c3f9b416fef669d619f761cc1fb2241a136",
+      "split": "7093948d1d5b1bd23a0c581c225a5d4cc3fe36e1e53b0c69004b803b7814f949",
+      "toggle": "a25605270aa6903d84831059fb119236c687f5deb8ac54c268420c6493b37c7a"
     }
   }
 }

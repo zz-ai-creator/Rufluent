@@ -4,7 +4,7 @@
     "catalog/spin-button-react.json": "133db0227aa8c20e9113ec6fe9ebca46c9e2aec53e3cbea9be1ffd221b3218d0",
     "examples/spin-button/App.ruvue": "66112783615dbec215dcf77f54f2a4b9152ee99efebd35e0ecc1592e9e1caee1",
     "tools/spin_checks.py": "2e8247fa16621815cf5b44fec8de1d8c5f992a78edb81b63c7d097157ec537d8",
-    "crates/rufluent/components/forms/RSpinButton.ruvue": "8f62ace04ab866910048d43f6d4d512b24b7b0f77c374c72443f96f0fcc560bf",
+    "crates/rufluent/components/forms/RSpinButton.ruvue": "ab233be4e6cf56cb18062a5978fd042188f297bc564e520969e88bb20ce6c898",
     "crates/rufluent/components/RTheme.ruvue": "9722f7d9752969c9ee2a418fa242b703df13e8fd1b1ecc86a7dc30f2956e384b"
   },
   "cases": {
@@ -147,7 +147,7 @@
           "spinbutton"
         ]
       ],
-      "binary": "8412b8447a2c57d06ceaafae130e8fd018ed2d82da1626ab17160840db46bdbf"
+      "binary": "2cb14950a4ecdeb49327a27f0bef86baa07765c0ae16b0f2725d27112e52fd69"
     },
     "quickjs-light-2": {
       "values": [
@@ -288,7 +288,7 @@
           "spinbutton"
         ]
       ],
-      "binary": "8412b8447a2c57d06ceaafae130e8fd018ed2d82da1626ab17160840db46bdbf"
+      "binary": "2cb14950a4ecdeb49327a27f0bef86baa07765c0ae16b0f2725d27112e52fd69"
     },
     "quickjs-dark-1": {
       "values": [
@@ -429,7 +429,7 @@
           "spinbutton"
         ]
       ],
-      "binary": "8412b8447a2c57d06ceaafae130e8fd018ed2d82da1626ab17160840db46bdbf"
+      "binary": "2cb14950a4ecdeb49327a27f0bef86baa07765c0ae16b0f2725d27112e52fd69"
     },
     "quickjs-dark-2": {
       "values": [
@@ -570,7 +570,7 @@
           "spinbutton"
         ]
       ],
-      "binary": "8412b8447a2c57d06ceaafae130e8fd018ed2d82da1626ab17160840db46bdbf"
+      "binary": "2cb14950a4ecdeb49327a27f0bef86baa07765c0ae16b0f2725d27112e52fd69"
     },
     "v8-light-1": {
       "values": [
@@ -711,7 +711,7 @@
           "spinbutton"
         ]
       ],
-      "binary": "d18d96708c84e6c8226e9946145c6fb24e18af7c740ecb5469c1f02e0c950e0a"
+      "binary": "8a6c3ec77bee33be190f4378b0c9c4dd078f382137e6974414d1b914766ec36a"
     },
     "v8-light-2": {
       "values": [
@@ -852,7 +852,7 @@
           "spinbutton"
         ]
       ],
-      "binary": "d18d96708c84e6c8226e9946145c6fb24e18af7c740ecb5469c1f02e0c950e0a"
+      "binary": "8a6c3ec77bee33be190f4378b0c9c4dd078f382137e6974414d1b914766ec36a"
     },
     "v8-dark-1": {
       "values": [
@@ -993,7 +993,7 @@
           "spinbutton"
         ]
       ],
-      "binary": "d18d96708c84e6c8226e9946145c6fb24e18af7c740ecb5469c1f02e0c950e0a"
+      "binary": "8a6c3ec77bee33be190f4378b0c9c4dd078f382137e6974414d1b914766ec36a"
     },
     "v8-dark-2": {
       "values": [
@@ -1134,7 +1134,7 @@
           "spinbutton"
         ]
       ],
-      "binary": "d18d96708c84e6c8226e9946145c6fb24e18af7c740ecb5469c1f02e0c950e0a"
+      "binary": "8a6c3ec77bee33be190f4378b0c9c4dd078f382137e6974414d1b914766ec36a"
     }
   }
 }

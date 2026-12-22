@@ -1,0 +1,9 @@
+<script setup lang="ts">
+const checked = ref(false)
+function toggle() { checked.value = !checked.value }
+</script>
+<template>
+  <window width="200px" height="80px">
+    <div role="button" aria-label="Bold" :aria-pressed="checked" @click="toggle"><text>Bold</text></div>
+  </window>
+</template>

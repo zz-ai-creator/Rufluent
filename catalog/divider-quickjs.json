@@ -1,6 +1,6 @@
 {
   "engine": "quickjs",
-  "cliSha256": "8345c717103b99cbd0374da6978593389cddc3a0fde76a8627a578abf84dfd69",
+  "cliSha256": "ba98e8103e82dc3a21fa690d8c32864983ec43d58707ba4f07ecbc3ee5e91365",
   "version": "9.75.0",
   "cases": {
     "light-1": {
@@ -6167,14 +6167,14 @@
   "issues": [],
   "sources": {
     "catalog/divider-react.json": "62f3f32f73aeb2a0d980bb78d4b576a3661694492cf5d6e719ebdebe631ff128",
-    "examples/divider/App.ruvue": "604ebd984c2f88cf023939e4d5b62069ac14e2f44c12f84e6c2b0b1cb9f57ce5",
-    "examples/divider/Content.ruvue": "a03af2b7d7bb16b4a76ebc9b4970ad5fb172137b169bfd5cd2a7e364b65cdfda",
-    "examples/probes/SeparatorOrientation.ruvue": "e8b353d58767f63a133b9e76381bd2a20c97a40aab811c80e2f47a5255d05b23",
-    "apps/fixtures/divider/App.ruvue": "77249f24ed1e6d82f661d23062db1a1b0b5057c1cbeb64931d05e4dd440a7b29",
-    "tools/divider.py": "bca3e4cd34fdb713beec1b9c223edae9e4815ec9dfcb31166c3f8502f17d537f",
+    "examples/divider/App.ruvue": "d4376f582c2d6a9cd181c0a561ffd2e6be09710231a21f447e306091986add3a",
+    "examples/divider/Content.ruvue": "24ec7596c61d808c4b41420382a38351df9ff6ccd5697d6e5cfaf1c49b992025",
+    "examples/probes/SeparatorOrientation.ruvue": "ef144c8f633fd23feebf78a4a1c994afb696297dff72a76ba5a36fe2e32824b6",
+    "apps/fixtures/divider/App.ruvue": "c791a6d316da8d1290b1c83b5e74084e9924e010960b12a1b42ddf29d2b6f3bc",
+    "tools/divider.py": "19e36a16e4f51fcf50e126699d40a64a895edd1f5019b5d31c4548c1034bbc6f",
     "tools/preview.py": "77d19d5823b1c66f26911b0f5eb45f061332560c4773998e5d6f829a4b676243",
-    "crates/rufluent/components/foundations/Divider.ruvue": "47aa4306546f5fee1a3c20019664db02590ce81ca66651b280c243cb80767289",
-    "crates/rufluent/components/Theme.ruvue": "9722f7d9752969c9ee2a418fa242b703df13e8fd1b1ecc86a7dc30f2956e384b",
+    "crates/rufluent/components/foundations/RDivider.ruvue": "5bcd48c2e92ed7bdf96fff13b395e641e4c2b95a712545adafc824cce802fa4d",
+    "crates/rufluent/components/RTheme.ruvue": "9722f7d9752969c9ee2a418fa242b703df13e8fd1b1ecc86a7dc30f2956e384b",
     "tools/reference/divider.cjs": "4f66f1fddaa7bb729c41fe91c93af0d610dafebe413b23653263c98fade8842c",
     "tools/reference/divider.jsx": "1bbfdb6717fd737d6ddadcf0b355df835eca920d9dba86849cb0453a81d350e3",
     "tools/reference/stable.cjs": "c8ad7ca241ac44693449bdefa43a9a9eed466e94f1b415799598702ef31a607c",

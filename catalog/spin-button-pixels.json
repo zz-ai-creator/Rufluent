@@ -1,7 +1,7 @@
 {
   "sources": {
     "catalog/spin-button-react.json": "133db0227aa8c20e9113ec6fe9ebca46c9e2aec53e3cbea9be1ffd221b3218d0",
-    "catalog/spin-button-native.json": "ae8635109c37af738447d885d78a9c8eadbf830c6ffb245ba4d805fa059bf72d",
+    "catalog/spin-button-native.json": "2958231e3cabd21434507126bcf774dc0f632bf85f3b2f69f81bceb849fc29a9",
     "tools/spin_visual.py": "a1164abc24908bcc388064708e37636db8763ebaac5bb14065fd0ec2b490ec77"
   },
   "cases": {

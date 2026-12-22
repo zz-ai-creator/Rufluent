@@ -18,6 +18,7 @@ mode = parser.add_mutually_exclusive_group()
 mode.add_argument("--labels", action="store_true")
 mode.add_argument("--icons", action="store_true")
 mode.add_argument("--buttons", action="store_true")
+mode.add_argument("--dialog", action="store_true")
 mode.add_argument("--tooltip", action="store_true")
 mode.add_argument("--popover", action="store_true")
 mode.add_argument("--cards", action="store_true")
@@ -38,7 +39,7 @@ mode.add_argument("--dividers", action="store_true")
 mode.add_argument("--progress", action="store_true")
 mode.add_argument("--toggles", action="store_true")
 args = parser.parse_args()
-out = Path("target/tooltip-gallery" if args.tooltip else "target/popover-gallery" if args.popover else "target/card-gallery" if args.cards else "target/breadcrumb-gallery" if args.breadcrumb else "target/accordion-gallery" if args.accordion else "target/tab-gallery" if args.tabs else "target/spin-gallery" if args.spin else "target/select-gallery" if args.select else "target/switch-gallery" if args.switch else "target/radio-gallery" if args.radio else "target/checkbox-gallery" if args.checkbox else "target/field-gallery" if args.field else "target/input-gallery" if args.input else "target/textarea-gallery" if args.textarea else "target/presence-gallery" if args.presence else "target/toggle-gallery" if args.toggles else "target/progress-gallery" if args.progress else "target/divider-gallery" if args.dividers else "target/badge-gallery" if args.badges else "target/button-gallery" if args.buttons else "target/icon-gallery" if args.icons else "target/label-gallery" if args.labels else "target/preset-gallery").resolve()
+out = Path("target/dialog-gallery" if args.dialog else "target/tooltip-gallery" if args.tooltip else "target/popover-gallery" if args.popover else "target/card-gallery" if args.cards else "target/breadcrumb-gallery" if args.breadcrumb else "target/accordion-gallery" if args.accordion else "target/tab-gallery" if args.tabs else "target/spin-gallery" if args.spin else "target/select-gallery" if args.select else "target/switch-gallery" if args.switch else "target/radio-gallery" if args.radio else "target/checkbox-gallery" if args.checkbox else "target/field-gallery" if args.field else "target/input-gallery" if args.input else "target/textarea-gallery" if args.textarea else "target/presence-gallery" if args.presence else "target/toggle-gallery" if args.toggles else "target/progress-gallery" if args.progress else "target/divider-gallery" if args.dividers else "target/badge-gallery" if args.badges else "target/button-gallery" if args.buttons else "target/icon-gallery" if args.icons else "target/label-gallery" if args.labels else "target/preset-gallery").resolve()
 out.mkdir(parents=True, exist_ok=True)
 if bool(args.theme) != bool(args.scale):
     parser.error("Specify both theme and scale or omit both to run the full matrix")
@@ -171,6 +172,20 @@ for theme, scale in cases:
                 steps.append({"screenshot":png.as_posix()})
         steps.extend([{"key":"Shift+Tab"}, {"assertFocused":"Change image"}])
         steps.extend([{"click":"Buttons"}, {"click":"Status"}, {"inspect":"In progress"}])
+    if args.dialog:
+        surface = {"label":"Save changes?","role":"Dialog"}
+        title = {"label":"Save changes?","role":"Heading"}
+        steps = [{"click":"Dialog"}, {"assertHidden":surface}, {"click":"Open dialog"},
+                 {"inspect":surface}, {"inspect":title}, {"assertFocused":"Cancel"},
+                 {"screenshot":png.as_posix()}, {"key":"Tab"}, {"assertFocused":"Save"},
+                 {"key":"Tab"}, {"assertFocused":"Cancel"}, {"key":"Shift+Tab"},
+                 {"assertFocused":"Save"}, {"key":"Escape"}, {"assertHidden":surface},
+                 {"assertFocused":"Open dialog"}, {"key":"Enter"}, {"assertFocused":"Cancel"},
+                 {"key":"Enter"}, {"assertFocused":"Open dialog"}, {"key":"Tab"},
+                 {"assertFocused":"After dialog"}, {"click":"Open dialog"},
+                 {"pointerDown":[8,8]}, {"pointerUp":[8,8]}, {"assertFocused":None},
+                 {"assertHidden":surface}, {"click":"Buttons"}, {"click":"Dialog"},
+                 {"assertHidden":surface}]
     if args.tooltip:
         save = {"label":"Save file","role":"Button"}
         copy = {"label":"Copy link","role":"Button"}
@@ -367,6 +382,11 @@ for theme, scale in cases:
     if (result.returncode or not data["ok"] or data["diagnostics"] or data["engine"] != args.engine
             or len(data["steps"]) != len(steps) or not all(s["ok"] for s in data["steps"])):
         raise RuntimeError(data["diagnostics"][:3])
+    if args.dialog:
+        modal, heading = [data["steps"][i]["semantics"] for i in (3,4)]
+        if not (modal["ariaModal"] and heading["level"] == 2 and heading["elementId"]
+                and modal["labelledBy"] == heading["elementId"]):
+            raise ValueError((key, modal, heading))
     if args.field:
         live = json.loads(Path("target/field-web/reference.json").read_bytes())["live"]
         for index, expected in zip((1, 7, 11), live, strict=True):

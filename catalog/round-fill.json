@@ -64,16 +64,16 @@
       ]
     }
   },
-  "cliSha256": "56a9587153ebe29fa693fa7af051a32db257f9b0222b31b1f25fc492b4ee3262",
+  "cliSha256": "4fcbf84644cec7b0edb046aa80f4ec49d685d8b43a5b561e991479cf8555b06b",
   "sources": {
-    "examples/probes/RoundFill.ruvue": "7bd513c2de51de04258ca3247673a6d2fa58b58d3eca423f3829594f5661aa3c",
-    "tools/reference/round-fill.cjs": "568ad7e1d67bad3130f09a27b562eb7bfb3108710448aa6ac7f2eec0d242f4ce",
+    "examples/probes/RoundFill.ruvue": "5d552f3db494b2071dfdb8ef674431dd757e653b2de32edff99d9101d6feacfa",
+    "tools/reference/round-fill.cjs": "47c0d64bac6a8c125f40187bc21c3b3d90b623edd9bb9566d5805235dbbab15c",
     "tools/reference/stable.cjs": "c8ad7ca241ac44693449bdefa43a9a9eed466e94f1b415799598702ef31a607c",
     "tools/round_fill.py": "a6f185c7e890c942494f37ed3a29bc537377dd52703bf55e09bba119bdbdb61a"
   },
   "cases": {
     "1": {
-      "native": "a4dcaa22d07b619731e79e3485b7101addfc1241da25d873f1cdcebd42ddda8f",
+      "native": "f9de26b8ae1921656652d5a889e64cc9f21bab17fd873c5b4c0aa55ce91e6631",
       "samples": [
         {
           "outer": [
@@ -135,9 +135,9 @@
               189
             ],
             [
-              15,
-              108,
-              189
+              19,
+              110,
+              190
             ]
           ],
           "core": [
@@ -161,9 +161,9 @@
               189
             ],
             [
-              15,
-              108,
-              189
+              19,
+              110,
+              190
             ]
           ],
           "core": [
@@ -240,8 +240,8 @@
             ],
             [
               71,
-              158,
-              245
+              156,
+              242
             ]
           ],
           "core": [
@@ -266,8 +266,8 @@
             ],
             [
               71,
-              158,
-              245
+              156,
+              242
             ]
           ],
           "core": [
@@ -291,9 +291,9 @@
               189
             ],
             [
-              15,
-              108,
-              189
+              19,
+              110,
+              190
             ]
           ],
           "core": [
@@ -318,8 +318,8 @@
             ],
             [
               71,
-              158,
-              245
+              156,
+              242
             ]
           ],
           "core": [
@@ -336,10 +336,10 @@
           ]
         }
       ],
-      "changedPixels": 792
+      "changedPixels": 676
     },
     "2": {
-      "native": "f2df5ea7bbae42f13524ea07325098c0a5e5982ffdc130c5da2956317e7dc7fb",
+      "native": "828deea2fcae12652f232cf1a6d2784db500df5fd1d61e3904edd3d7f5176637",
       "samples": [
         {
           "outer": [
@@ -351,7 +351,7 @@
             [
               17,
               109,
-              190
+              189
             ]
           ],
           "core": [
@@ -401,8 +401,8 @@
               189
             ],
             [
-              15,
-              108,
+              17,
+              109,
               189
             ]
           ],
@@ -427,8 +427,8 @@
               189
             ],
             [
-              15,
-              108,
+              17,
+              109,
               189
             ]
           ],
@@ -453,7 +453,7 @@
               243
             ],
             [
-              71,
+              70,
               157,
               243
             ]
@@ -505,9 +505,9 @@
               243
             ],
             [
-              71,
-              158,
-              245
+              70,
+              157,
+              243
             ]
           ],
           "core": [
@@ -531,9 +531,9 @@
               243
             ],
             [
-              71,
-              158,
-              245
+              70,
+              157,
+              243
             ]
           ],
           "core": [
@@ -557,9 +557,9 @@
               193
             ],
             [
-              16,
-              109,
-              189
+              32,
+              118,
+              193
             ]
           ],
           "core": [
@@ -583,9 +583,9 @@
               230
             ],
             [
-              71,
-              157,
-              244
+              69,
+              150,
+              230
             ]
           ],
           "core": [
@@ -602,7 +602,7 @@
           ]
         }
       ],
-      "changedPixels": 1612
+      "changedPixels": 1184
     }
   }
 }

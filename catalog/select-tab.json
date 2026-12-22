@@ -1,18 +1,18 @@
 {
-  "cliSha256": "8345c717103b99cbd0374da6978593389cddc3a0fde76a8627a578abf84dfd69",
+  "cliSha256": "4fcbf84644cec7b0edb046aa80f4ec49d685d8b43a5b561e991479cf8555b06b",
   "sources": {
-    "examples/fields/App.ruvue": "8f9d19c12b1322549ce85ce13862c2bfe52e3f711db8d40434da7b73b2ff5d02",
-    "tools/select_tab.py": "f9b56eaf4b05e3ac58c8082ce149a428d65d08dd449b790aba05f9282f924b1c",
+    "examples/fields/App.ruvue": "99ac2f95fe439be3c1b8ee1a0a1228d5b7f6dabea0b4d662aec7f8e80f0675a2",
+    "tools/select_tab.py": "f226305cd1afa7ad4a033387956362485fd912c6269d3e8464184e0dd863feab",
     "tools/reference/select-tab.cjs": "0211a8610678e45ed13d5efed50aafb7e8927b6ec3cce80b7f75975dd72cf809",
     "tools/reference/app.jsx": "a7cfa0381646236748a595631669665d1efde92b1df1e51a7ed6e679b07500a4",
     "tools/reference/package-lock.json": "a3e002df9d629a3cf0c1761b0410df6fec4904d21507d502060c96c027c85a1c",
     "tools/preview.py": "77d19d5823b1c66f26911b0f5eb45f061332560c4773998e5d6f829a4b676243",
-    "crates/rufluent/icons/ChevronDown.ruvue": "e489a87e57521a5b1bee71c52071b368b27afd571e09f110974f9a7cf72d9202",
-    "crates/rufluent/components/Button.ruvue": "78218c51ab9b5ed54524073bbe3bc66dd2c8cfdb61424deac27437ad8f47ba23",
-    "crates/rufluent/components/FieldSurface.ruvue": "777a67d627dfb0fa4e96da77c597162730f625aba445b43e0be06e73212b8b07",
-    "crates/rufluent/components/Input.ruvue": "2ec8b5b975c9e64ac11b4ee2ec4fc6b6619f1fc8af6fd02378cafac5891161a9",
-    "crates/rufluent/components/Select.ruvue": "95fd51b2f019ee69f78e3cda8381c98cc858e514c052038302fac8b892e779a6",
-    "crates/rufluent/components/Theme.ruvue": "9722f7d9752969c9ee2a418fa242b703df13e8fd1b1ecc86a7dc30f2956e384b"
+    "crates/rufluent/icons/RChevronDown.ruvue": "e489a87e57521a5b1bee71c52071b368b27afd571e09f110974f9a7cf72d9202",
+    "crates/rufluent/components/RButton.ruvue": "39d0018155fec45f32d802f14a26796700c6258dae5856066c083a9c1cd319c4",
+    "crates/rufluent/components/RFieldSurface.ruvue": "cd9f701ac408f80be2aecec363e754ba4f03a151031bf34b63e9a36f353af11e",
+    "crates/rufluent/components/RInput.ruvue": "6d2ecd3b28a088b55270b7ad60caa7c0161485f64b1c1a5da26a8475e485ff14",
+    "crates/rufluent/components/RSelect.ruvue": "8b695ab47b51bcaea17dad0aba81e185b90ff6a8d9658666dc726c330f0d622a",
+    "crates/rufluent/components/RTheme.ruvue": "9722f7d9752969c9ee2a418fa242b703df13e8fd1b1ecc86a7dc30f2956e384b"
   },
   "version": "9.75.0",
   "browser": "159.0.8154.59",

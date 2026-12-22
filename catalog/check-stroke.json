@@ -18,13 +18,13 @@
       ]
     }
   },
-  "cliSha256": "9f7f5a485942ef689b47e1fdfd689ebe0849c3c9fe83076fcc0445c78167ffbd",
+  "cliSha256": "4fcbf84644cec7b0edb046aa80f4ec49d685d8b43a5b561e991479cf8555b06b",
   "sources": {
-    "examples/probes/CheckStroke.ruvue": "39fdaefd08aabc08f19cacff393dabfac657362f5b1e5c80bb6511868a3c9402",
-    "crates/rufluent/components/forms/Checkbox.ruvue": "fc20b74776805b72a5798cb29e640c811929376adaa28861ef63de003b3088c6",
-    "tools/reference/check-stroke.cjs": "50c1774c30786ae99aacc3e600aca8efaf6f4f8b9ea5c93d3c2f294c0de835c2",
+    "examples/probes/CheckStroke.ruvue": "d0365bedf6ca72fd5bed083b02b812f7ee78e3fce16eebf9d9bfd60a7d6ca7c6",
+    "crates/rufluent/components/forms/RCheckbox.ruvue": "76671a83ef8d7134c2e3771d00102c6f61161c359ecd259c09af15a154b63cdb",
+    "tools/reference/check-stroke.cjs": "683d048720c4a3287b3bdaca61731875c48609c1d5bc3d6a8623a4627f04d1e3",
     "tools/reference/stable.cjs": "c8ad7ca241ac44693449bdefa43a9a9eed466e94f1b415799598702ef31a607c",
-    "tools/check_stroke.py": "002ec603a0c46b9263cf18f12b55969eb4c554c364382ca8cfe6d808fdb5f84f"
+    "tools/check_stroke.py": "06c3ae830e809c9bc4fce50410b7d1c17cb09cc009dbc0c9f164c664574943eb"
   },
   "cases": {
     "1": {

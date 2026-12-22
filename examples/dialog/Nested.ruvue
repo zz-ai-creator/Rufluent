@@ -1,0 +1,38 @@
+<script setup lang="ts">
+import { RTheme, RDialog, RDialogTrigger, RDialogSurface, RDialogBody, RDialogTitle, RDialogActions, RButton } from "rufluent"
+const emit = defineEmits<{ changed: [title: string, open: boolean] }>()
+function first(open: boolean) { emit("changed", "First", open) }
+function second(open: boolean) { emit("changed", "Second", open) }
+</script>
+<template>
+  <window width="800px" height="600px">
+    <RTheme>
+      <div class="row">
+        <RDialog @openChange="first">
+          <template #trigger><RDialogTrigger label="Open"/></template>
+          <RDialogSurface>
+            <RDialogBody>
+              <RDialogTitle>First</RDialogTitle>
+              <RDialogActions>
+                <RDialog @openChange="second">
+                  <template #trigger><RDialogTrigger label="More"/></template>
+                  <RDialogSurface>
+                    <RDialogBody>
+                      <RDialogTitle>Second</RDialogTitle>
+                      <RDialogActions><RDialogTrigger label="Back"/></RDialogActions>
+                    </RDialogBody>
+                  </RDialogSurface>
+                </RDialog>
+                <RDialogTrigger label="Close"/>
+              </RDialogActions>
+            </RDialogBody>
+          </RDialogSurface>
+        </RDialog>
+        <RButton label="After"/>
+      </div>
+    </RTheme>
+  </window>
+</template>
+<style scoped>
+.row { display: flex; gap: 16px; align-items: flex-start; padding: 16px; }
+</style>

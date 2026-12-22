@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { RTooltip, RPopover, RPopoverTrigger, RPopoverSurface, RBreadcrumb, RBreadcrumbItem, RBreadcrumbDivider, RBreadcrumbButton, RAccordion, RAccordionItem, RAccordionHeader, RAccordionPanel, RTheme, RDivider, RBadge, RCounterBadge, RAvatar, RImage, RIcon, RText, RLabel, RMenu, RMenuButton, RSplitButton, RMenuPopover, RMenuList, RMenuItem, RCard, RCardHeader, RCardFooter, RCardPreview, RButton, RCompoundButton, RToggleButton, RField, RInput, RTextarea, RSpinButton, RSelect, RSwitch, RCheckbox, RRadioGroup, RRadio, RTabList, RTab, RPresenceBadge, RProgressBar, RTitle2, RSubtitle1, RCaption1, RBody1, RBody1Strong, RBody1Stronger, RBody2, RCaption1Strong, RCaption1Stronger, RCaption2, RCaption2Strong, RDisplay, RLargeTitle, RSubtitle2, RSubtitle2Stronger, RTitle1, RTitle3 } from "rufluent"
+import { RDialog, RDialogTrigger, RDialogSurface, RDialogBody, RDialogTitle, RDialogContent, RDialogActions, RTooltip, RPopover, RPopoverTrigger, RPopoverSurface, RBreadcrumb, RBreadcrumbItem, RBreadcrumbDivider, RBreadcrumbButton, RAccordion, RAccordionItem, RAccordionHeader, RAccordionPanel, RTheme, RDivider, RBadge, RCounterBadge, RAvatar, RImage, RIcon, RText, RLabel, RMenu, RMenuButton, RSplitButton, RMenuPopover, RMenuList, RMenuItem, RCard, RCardHeader, RCardFooter, RCardPreview, RButton, RCompoundButton, RToggleButton, RField, RInput, RTextarea, RSpinButton, RSelect, RSwitch, RCheckbox, RRadioGroup, RRadio, RTabList, RTab, RPresenceBadge, RProgressBar, RTitle2, RSubtitle1, RCaption1, RBody1, RBody1Strong, RBody1Stronger, RBody2, RCaption1Strong, RCaption1Stronger, RCaption2, RCaption2Strong, RDisplay, RLargeTitle, RSubtitle2, RSubtitle2Stronger, RTitle1, RTitle3 } from "rufluent"
 
 const splitOpen = ref(false)
 const actionsOpen = ref(false)
@@ -40,6 +40,7 @@ const showAccordion = computed<boolean>(() => "accordion disclosure panels".incl
 const defaults = ref<string[]>(["profile", "security"])
 const fixed = ref<string[]>([])
 function rejectPanel(values: string[]) {}
+const showDialog = computed<boolean>(() => "dialog modal".includes(search.value))
 const showTooltip = computed<boolean>(() => "tooltip hint description".includes(search.value))
 const showPopover = computed<boolean>(() => "popover overlay".includes(search.value))
 const showCards = computed<boolean>(() => "cards cardheader cardfooter cardpreview".includes(search.value))
@@ -56,6 +57,7 @@ const selected = computed<string>(() => {
   if (showBreadcrumb.value) return "Breadcrumb"
   if (showPopover.value) return "Popover"
   if (showTooltip.value) return "Tooltip"
+  if (showDialog.value) return "Dialog"
   return "No results"
 })
 const message = computed<string>(() => "Actions invoked: " + count.value)
@@ -96,6 +98,7 @@ const modeOptions = ref([
             <RButton v-show="showBreadcrumb" label="Breadcrumb" appearance="subtle" @pressed="navigate"/>
             <RButton v-show="showPopover" label="Popover" appearance="subtle" @pressed="navigate"/>
             <RButton v-show="showTooltip" label="Tooltip" appearance="subtle" @pressed="navigate"/>
+            <RButton v-show="showDialog" label="Dialog" appearance="subtle" @pressed="navigate"/>
           </div>
           <RButton label="Clear search" appearance="outline" @pressed="clear"/>
         </div>
@@ -280,6 +283,22 @@ const modeOptions = ref([
                 <RBreadcrumbItem><RBreadcrumbButton label="Article" current @pressed="visit"/></RBreadcrumbItem>
               </RBreadcrumb>
               <RBody1>{{ destination }}</RBody1>
+            </div>
+            <div v-show="selected === 'Dialog'" class="popoverExamples">
+              <RDialog>
+                <template #trigger><RDialogTrigger label="Open dialog" :disabled="disabled"/></template>
+                <RDialogSurface>
+                  <RDialogBody>
+                    <RDialogTitle>Save changes?</RDialogTitle>
+                    <RDialogContent><text>Save your changes before closing.</text></RDialogContent>
+                    <RDialogActions>
+                      <RDialogTrigger label="Cancel"/>
+                      <RDialogTrigger label="Save" appearance="primary"/>
+                    </RDialogActions>
+                  </RDialogBody>
+                </RDialogSurface>
+              </RDialog>
+              <RButton label="After dialog" :disabled="disabled"/>
             </div>
             <div v-show="selected === 'Tooltip'" class="popoverExamples">
               <RButton label="Before hints" appearance="subtle" :disabled="disabled"/>

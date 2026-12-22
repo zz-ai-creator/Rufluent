@@ -2511,10 +2511,10 @@
           "floatingAction"
         ]
       },
-      "migration": "unverified",
+      "migration": "partial",
       "variants": {
         "default": {
-          "parity": "unassessed",
+          "parity": "open",
           "contract": {
             "candidateProps": [
               "appearance",
@@ -2538,10 +2538,24 @@
           "states": [],
           "capabilities": [],
           "owner": "Rufluent",
-          "blocker": "unassessed",
-          "implementation": null,
-          "reproduction": null,
-          "evidence": []
+          "blocker": "selection, focus modes, interactive states and preview bleed",
+          "implementation": {
+            "props": [
+              "appearance",
+              "size",
+              "orientation"
+            ],
+            "slots": [
+              "default",
+              "floatingAction"
+            ]
+          },
+          "reproduction": "examples/cards/App.ruvue",
+          "evidence": [
+            "catalog/cards-react.json",
+            "catalog/cards-quickjs.json",
+            "catalog/cards-v8.json"
+          ]
         }
       },
       "rufluentExport": "RCard"
@@ -2563,10 +2577,10 @@
           "children"
         ]
       },
-      "migration": "unverified",
+      "migration": "partial",
       "variants": {
         "default": {
-          "parity": "unassessed",
+          "parity": "open",
           "contract": {
             "candidateProps": [
               "action",
@@ -2581,10 +2595,20 @@
           "states": [],
           "capabilities": [],
           "owner": "Rufluent",
-          "blocker": "unassessed",
-          "implementation": null,
-          "reproduction": null,
-          "evidence": []
+          "blocker": "forced colors and RTL alignment",
+          "implementation": {
+            "props": [],
+            "slots": [
+              "default",
+              "action"
+            ]
+          },
+          "reproduction": "examples/cards/App.ruvue",
+          "evidence": [
+            "catalog/cards-react.json",
+            "catalog/cards-quickjs.json",
+            "catalog/cards-v8.json"
+          ]
         }
       },
       "rufluentExport": "RCardFooter"
@@ -2609,10 +2633,10 @@
           "image"
         ]
       },
-      "migration": "unverified",
+      "migration": "partial",
       "variants": {
         "default": {
-          "parity": "unassessed",
+          "parity": "open",
           "contract": {
             "candidateProps": [
               "action",
@@ -2630,10 +2654,22 @@
           "states": [],
           "capabilities": [],
           "owner": "Rufluent",
-          "blocker": "unassessed",
-          "implementation": null,
-          "reproduction": null,
-          "evidence": []
+          "blocker": "header ID propagation, grid sizing for tall images and forced colors",
+          "implementation": {
+            "props": [],
+            "slots": [
+              "image",
+              "header",
+              "description",
+              "action"
+            ]
+          },
+          "reproduction": "examples/cards/App.ruvue",
+          "evidence": [
+            "catalog/cards-react.json",
+            "catalog/cards-quickjs.json",
+            "catalog/cards-v8.json"
+          ]
         }
       },
       "rufluentExport": "RCardHeader"
@@ -2655,10 +2691,10 @@
           "logo"
         ]
       },
-      "migration": "unverified",
+      "migration": "partial",
       "variants": {
         "default": {
-          "parity": "unassessed",
+          "parity": "open",
           "contract": {
             "candidateProps": [
               "as",
@@ -2673,10 +2709,20 @@
           "states": [],
           "capabilities": [],
           "owner": "Rufluent",
-          "blocker": "unassessed",
-          "implementation": null,
-          "reproduction": null,
-          "evidence": []
+          "blocker": "automatic child sizing and card edge placement",
+          "implementation": {
+            "props": [],
+            "slots": [
+              "default",
+              "logo"
+            ]
+          },
+          "reproduction": "examples/cards/App.ruvue",
+          "evidence": [
+            "catalog/cards-react.json",
+            "catalog/cards-quickjs.json",
+            "catalog/cards-v8.json"
+          ]
         }
       },
       "rufluentExport": "RCardPreview"
@@ -3822,10 +3868,10 @@
           "secondaryContent"
         ]
       },
-      "migration": "unverified",
+      "migration": "partial",
       "variants": {
         "default": {
-          "parity": "unassessed",
+          "parity": "open",
           "contract": {
             "candidateProps": [
               "appearance",
@@ -3847,10 +3893,33 @@
           "states": [],
           "capabilities": [],
           "owner": "Rufluent",
-          "blocker": "unassessed",
-          "implementation": null,
-          "reproduction": null,
-          "evidence": []
+          "blocker": "Pointer focus modality, exact raster, disabledFocusable and icon-only layout",
+          "implementation": {
+            "props": [
+              "label",
+              "secondaryContent",
+              "ariaLabel",
+              "disabled",
+              "size",
+              "appearance",
+              "shape",
+              "iconPosition"
+            ],
+            "slots": [
+              "default",
+              "secondaryContent",
+              "icon"
+            ],
+            "events": [
+              "pressed"
+            ]
+          },
+          "reproduction": "examples/compound/App.ruvue",
+          "evidence": [
+            "catalog/compound-react.json",
+            "catalog/compound-quickjs.json",
+            "catalog/compound-v8.json"
+          ]
         }
       },
       "rufluentExport": "RCompoundButton"
@@ -5064,7 +5133,8 @@
           "reproduction": "examples/drawer/App.ruvue",
           "evidence": [
             "catalog/drawer-react.json",
-            "catalog/drawer-quickjs.json"
+            "catalog/drawer-quickjs.json",
+            "catalog/drawer-v8.json"
           ]
         }
       },
@@ -5113,7 +5183,8 @@
           "reproduction": "examples/drawer/App.ruvue",
           "evidence": [
             "catalog/drawer-react.json",
-            "catalog/drawer-quickjs.json"
+            "catalog/drawer-quickjs.json",
+            "catalog/drawer-v8.json"
           ]
         }
       },
@@ -5162,7 +5233,8 @@
           "reproduction": "examples/drawer/App.ruvue",
           "evidence": [
             "catalog/drawer-react.json",
-            "catalog/drawer-quickjs.json"
+            "catalog/drawer-quickjs.json",
+            "catalog/drawer-v8.json"
           ]
         }
       },
@@ -5211,7 +5283,8 @@
           "reproduction": "examples/drawer/App.ruvue",
           "evidence": [
             "catalog/drawer-react.json",
-            "catalog/drawer-quickjs.json"
+            "catalog/drawer-quickjs.json",
+            "catalog/drawer-v8.json"
           ]
         }
       },
@@ -5305,7 +5378,8 @@
           "reproduction": "examples/drawer/App.ruvue",
           "evidence": [
             "catalog/drawer-react.json",
-            "catalog/drawer-quickjs.json"
+            "catalog/drawer-quickjs.json",
+            "catalog/drawer-v8.json"
           ]
         }
       },
@@ -6257,7 +6331,8 @@
           "reproduction": "examples/drawer/App.ruvue",
           "evidence": [
             "catalog/drawer-react.json",
-            "catalog/drawer-quickjs.json"
+            "catalog/drawer-quickjs.json",
+            "catalog/drawer-v8.json"
           ]
         }
       },
@@ -6634,13 +6709,15 @@
           "states": [],
           "capabilities": [],
           "owner": "Rufluent",
-          "blocker": "direct htmlFor prop and accessible naming",
+          "blocker": "Named label activation, automatic slot naming and exact raster comparison",
           "implementation": {
             "props": [
               "size",
               "weight",
               "required",
-              "disabled"
+              "disabled",
+              "htmlFor",
+              "ariaLabel"
             ],
             "slots": [
               "default",
@@ -6650,7 +6727,10 @@
           "reproduction": "examples/label/App.ruvue",
           "evidence": [
             "catalog/labels-quickjs.json",
-            "catalog/labels-v8.json"
+            "catalog/labels-v8.json",
+            "catalog/label-association-react.json",
+            "catalog/label-association-quickjs.json",
+            "catalog/label-association-v8.json"
           ]
         }
       },
@@ -7155,10 +7235,10 @@
           "menuIcon"
         ]
       },
-      "migration": "unverified",
+      "migration": "partial",
       "variants": {
         "default": {
-          "parity": "unassessed",
+          "parity": "open",
           "contract": {
             "candidateProps": [
               "appearance",
@@ -7178,10 +7258,33 @@
           "states": [],
           "capabilities": [],
           "owner": "Rufluent",
-          "blocker": "unassessed",
-          "implementation": null,
-          "reproduction": null,
-          "evidence": []
+          "blocker": "Exact raster comparison, icon-only variants, high contrast and custom trigger composition",
+          "implementation": {
+            "props": [
+              "label",
+              "ariaLabel",
+              "expanded",
+              "disabled",
+              "size",
+              "appearance",
+              "shape",
+              "iconPosition"
+            ],
+            "slots": [
+              "default",
+              "icon",
+              "menuIcon"
+            ],
+            "events": [
+              "pressed"
+            ]
+          },
+          "reproduction": "examples/menu-button/App.ruvue",
+          "evidence": [
+            "catalog/menu-button-react.json",
+            "catalog/menu-button-quickjs.json",
+            "catalog/menu-button-v8.json"
+          ]
         }
       },
       "rufluentExport": "RMenuButton"
@@ -9404,7 +9507,8 @@
           "reproduction": "examples/drawer/App.ruvue",
           "evidence": [
             "catalog/drawer-react.json",
-            "catalog/drawer-quickjs.json"
+            "catalog/drawer-quickjs.json",
+            "catalog/drawer-v8.json"
           ]
         }
       },
@@ -9608,7 +9712,8 @@
           "reproduction": "examples/popover/App.ruvue",
           "evidence": [
             "catalog/popover-react.json",
-            "catalog/popover-quickjs.json"
+            "catalog/popover-quickjs.json",
+            "catalog/popover-v8.json"
           ]
         }
       },
@@ -9687,7 +9792,8 @@
           "reproduction": "examples/popover/App.ruvue",
           "evidence": [
             "catalog/popover-react.json",
-            "catalog/popover-quickjs.json"
+            "catalog/popover-quickjs.json",
+            "catalog/popover-v8.json"
           ]
         }
       },
@@ -9737,7 +9843,8 @@
           "reproduction": "examples/popover/App.ruvue",
           "evidence": [
             "catalog/popover-react.json",
-            "catalog/popover-quickjs.json"
+            "catalog/popover-quickjs.json",
+            "catalog/popover-v8.json"
           ]
         }
       },
@@ -11135,10 +11242,10 @@
           "primaryActionButton"
         ]
       },
-      "migration": "unverified",
+      "migration": "partial",
       "variants": {
         "default": {
-          "parity": "unassessed",
+          "parity": "open",
           "contract": {
             "candidateProps": [
               "appearance",
@@ -11161,10 +11268,36 @@
           "states": [],
           "capabilities": [],
           "owner": "Rufluent",
-          "blocker": "unassessed",
-          "implementation": null,
-          "reproduction": null,
-          "evidence": []
+          "blocker": "Exact raster comparison, custom action slots, disabled focus and high contrast",
+          "implementation": {
+            "props": [
+              "label",
+              "menuLabel",
+              "ariaLabel",
+              "expanded",
+              "disabled",
+              "size",
+              "appearance",
+              "shape",
+              "iconPosition"
+            ],
+            "slots": [
+              "default",
+              "icon",
+              "menuIcon",
+              "menu"
+            ],
+            "events": [
+              "pressed",
+              "menuPressed"
+            ]
+          },
+          "reproduction": "examples/split-button/App.ruvue",
+          "evidence": [
+            "catalog/split-button-react.json",
+            "catalog/split-button-quickjs.json",
+            "catalog/split-button-v8.json"
+          ]
         }
       },
       "rufluentExport": "RSplitButton"
@@ -14539,10 +14672,10 @@
           "icon"
         ]
       },
-      "migration": "unverified",
+      "migration": "partial",
       "variants": {
         "default": {
-          "parity": "unassessed",
+          "parity": "open",
           "contract": {
             "candidateProps": [
               "appearance",
@@ -14566,10 +14699,35 @@
           "states": [],
           "capabilities": [],
           "owner": "Rufluent",
-          "blocker": "unassessed",
-          "implementation": null,
-          "reproduction": null,
-          "evidence": []
+          "blocker": "Persistent aria-pressed semantics, disabledFocusable and raster differences",
+          "implementation": {
+            "props": [
+              "label",
+              "ariaLabel",
+              "defaultChecked",
+              "isAccessible",
+              "disabled",
+              "size",
+              "appearance",
+              "shape",
+              "iconPosition"
+            ],
+            "model": "checked: boolean",
+            "slots": [
+              "default",
+              "icon"
+            ],
+            "events": [
+              "pressed",
+              "update:checked"
+            ]
+          },
+          "reproduction": "examples/toggle/App.ruvue",
+          "evidence": [
+            "catalog/toggle-react.json",
+            "catalog/toggle-quickjs.json",
+            "catalog/toggle-v8.json"
+          ]
         }
       },
       "rufluentExport": "RToggleButton"

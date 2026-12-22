@@ -1,7 +1,7 @@
 {
   "engine": "quickjs",
   "version": "9.75.0",
-  "cliSha256": "ba98e8103e82dc3a21fa690d8c32864983ec43d58707ba4f07ecbc3ee5e91365",
+  "cliSha256": "2bb1491ace26667e8d555f75048a0c7a0dea6838e443937b7f5c30080e2f8f5b",
   "cases": {
     "light-1": [
       {
@@ -259,7 +259,7 @@
     "crates/rufluent/components/RTheme.ruvue": "9722f7d9752969c9ee2a418fa242b703df13e8fd1b1ecc86a7dc30f2956e384b",
     "crates/rufluent/components/forms/RCheckbox.ruvue": "76671a83ef8d7134c2e3771d00102c6f61161c359ecd259c09af15a154b63cdb",
     "crates/rufluent/components/forms/RField.ruvue": "6290cf5bc2569cc53d9819c88be16cba0bfa550a9b1deef2ab90154775d922b5",
-    "crates/rufluent/components/forms/RLabel.ruvue": "b8a9962cc355ddfc69f69b263c7f411a2482db5c99590be93fd39c501fc4e7f9",
+    "crates/rufluent/components/forms/RLabel.ruvue": "dbb0f7644b53afddfbf26a4118e660bde6b2460398ed768959065068d307f171",
     "tools/reference/field-links.jsx": "1ba98ea09c9675d79d63dfaf3c95ff11e9e637f8336d92555420ab8ade0c7962",
     "tools/reference/field-links.cjs": "f6900474848f2e1a20340348559e71b37a7d9f0c9dbca7369966fd06f2e2dafd",
     "tools/reference/stable.cjs": "c8ad7ca241ac44693449bdefa43a9a9eed466e94f1b415799598702ef31a607c",

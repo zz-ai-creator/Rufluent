@@ -1,0 +1,258 @@
+{
+  "version": "9.75.0",
+  "engine": "v8",
+  "cliSha256": "2bb1491ace26667e8d555f75048a0c7a0dea6838e443937b7f5c30080e2f8f5b",
+  "sources": {
+    "examples/label/CheckboxLabel.ruvue": "6630593c7c7429ef4b834b10d8a96e29f3f58f3cacb2e6e2b55bc3e385d20ba3",
+    "catalog/label-association-react.json": "b4aa91c649415f39a288a5761d131595ea2c03b7ad67854901ee03b79096d4b1",
+    "tools/label_association.py": "c84bfe077224eb93028f99796eb46f8d8b7806ea0ee6c6058f3fe67abbdb012f",
+    "tools/preview.py": "77d19d5823b1c66f26911b0f5eb45f061332560c4773998e5d6f829a4b676243",
+    "crates/rufluent/components/RTheme.ruvue": "9722f7d9752969c9ee2a418fa242b703df13e8fd1b1ecc86a7dc30f2956e384b",
+    "crates/rufluent/components/forms/RLabel.ruvue": "dbb0f7644b53afddfbf26a4118e660bde6b2460398ed768959065068d307f171",
+    "crates/rufluent/components/forms/RCheckbox.ruvue": "76671a83ef8d7134c2e3771d00102c6f61161c359ecd259c09af15a154b63cdb",
+    "tools/reference/label-association.jsx": "c217d66ca7aecd619b4f10073a6c8afc78a5caf9796e6c65b205c2fa68b01f58",
+    "tools/reference/label-association.cjs": "e7e23abbabed483648301a725945c9d57f50111b9d02f17f44fe88ca8f237a09",
+    "tools/reference/stable.cjs": "c8ad7ca241ac44693449bdefa43a9a9eed466e94f1b415799598702ef31a607c",
+    "tools/reference/package-lock.json": "a3e002df9d629a3cf0c1761b0410df6fec4904d21507d502060c96c027c85a1c"
+  },
+  "cases": {
+    "light-1": {
+      "traces": {
+        "pointer": [
+          {
+            "action": "Permissions",
+            "access": true,
+            "locked": false,
+            "focus": "access",
+            "changes": [
+              true
+            ]
+          },
+          {
+            "action": "Space",
+            "access": false,
+            "locked": false,
+            "focus": "access",
+            "changes": [
+              true,
+              false
+            ]
+          },
+          {
+            "action": "Restricted",
+            "access": false,
+            "locked": false,
+            "focus": "",
+            "changes": [
+              true,
+              false
+            ]
+          }
+        ],
+        "named": []
+      },
+      "points": {
+        "Permissions": [
+          36,
+          10
+        ],
+        "Restricted": [
+          30,
+          62
+        ]
+      },
+      "native": "f0fee0c87bec16bac50d232141f7ed56a0884dc9a311231dddfdee9128a669ba",
+      "differentPixels": 349
+    },
+    "light-2": {
+      "traces": {
+        "pointer": [
+          {
+            "action": "Permissions",
+            "access": true,
+            "locked": false,
+            "focus": "access",
+            "changes": [
+              true
+            ]
+          },
+          {
+            "action": "Space",
+            "access": false,
+            "locked": false,
+            "focus": "access",
+            "changes": [
+              true,
+              false
+            ]
+          },
+          {
+            "action": "Restricted",
+            "access": false,
+            "locked": false,
+            "focus": "",
+            "changes": [
+              true,
+              false
+            ]
+          }
+        ],
+        "named": []
+      },
+      "points": {
+        "Permissions": [
+          36,
+          10
+        ],
+        "Restricted": [
+          30,
+          62
+        ]
+      },
+      "native": "9a55ab2d65bba67ad2c3544f4f80f7dae400ee27b568b41800912c9fa79895cd",
+      "differentPixels": 853
+    },
+    "dark-1": {
+      "traces": {
+        "pointer": [
+          {
+            "action": "Permissions",
+            "access": true,
+            "locked": false,
+            "focus": "access",
+            "changes": [
+              true
+            ]
+          },
+          {
+            "action": "Space",
+            "access": false,
+            "locked": false,
+            "focus": "access",
+            "changes": [
+              true,
+              false
+            ]
+          },
+          {
+            "action": "Restricted",
+            "access": false,
+            "locked": false,
+            "focus": "",
+            "changes": [
+              true,
+              false
+            ]
+          }
+        ],
+        "named": []
+      },
+      "points": {
+        "Permissions": [
+          36,
+          10
+        ],
+        "Restricted": [
+          30,
+          62
+        ]
+      },
+      "native": "bb6fa9bb12efb883784a567a3b696b8327d864dd485b4e895e5e4704cef65899",
+      "differentPixels": 545
+    },
+    "dark-2": {
+      "traces": {
+        "pointer": [
+          {
+            "action": "Permissions",
+            "access": true,
+            "locked": false,
+            "focus": "access",
+            "changes": [
+              true
+            ]
+          },
+          {
+            "action": "Space",
+            "access": false,
+            "locked": false,
+            "focus": "access",
+            "changes": [
+              true,
+              false
+            ]
+          },
+          {
+            "action": "Restricted",
+            "access": false,
+            "locked": false,
+            "focus": "",
+            "changes": [
+              true,
+              false
+            ]
+          }
+        ],
+        "named": []
+      },
+      "points": {
+        "Permissions": [
+          36,
+          10
+        ],
+        "Restricted": [
+          30,
+          62
+        ]
+      },
+      "native": "b64c8d087ea91d6c3415e30369a6b0fed14fab1dbe5968755cb8dd12d16e91d5",
+      "differentPixels": 1307
+    }
+  },
+  "issues": [
+    [
+      "light-1",
+      "named",
+      "Permissions",
+      "Step 1 {\"click\":\"Permissions\"}: Element is outside the active scope"
+    ],
+    [
+      "light-1",
+      "pixels",
+      349
+    ],
+    [
+      "light-2",
+      "named",
+      "Permissions",
+      "Step 1 {\"click\":\"Permissions\"}: Element is outside the active scope"
+    ],
+    [
+      "light-2",
+      "pixels",
+      853
+    ],
+    [
+      "dark-1",
+      "named",
+      "Permissions",
+      "Step 1 {\"click\":\"Permissions\"}: Element is outside the active scope"
+    ],
+    [
+      "dark-1",
+      "pixels",
+      545
+    ],
+    [
+      "dark-2",
+      "named",
+      "Permissions",
+      "Step 1 {\"click\":\"Permissions\"}: Element is outside the active scope"
+    ],
+    [
+      "dark-2",
+      "pixels",
+      1307
+    ]
+  ]
+}

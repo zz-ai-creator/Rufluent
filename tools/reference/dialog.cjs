@@ -6,7 +6,7 @@ const version=require('./node_modules/@fluentui/react-components/package.json').
 assert.equal(version,'9.75.0')
 const code=require('esbuild').buildSync({entryPoints:['dialog.jsx'],bundle:true,write:false,minify:true}).outputFiles[0].text
 async function run(){
-  const root='../../.local/m10/dialog'
+  const root='../../target/dialog'
   fs.mkdirSync(root,{recursive:true})
   const browser=await chromium.launch({channel:'chrome',headless:true})
   const report={browser:browser.version(),version,cases:{}}
@@ -27,13 +27,19 @@ async function run(){
         await settle(page)
         const state=await page.evaluate(()=>{
           const surface=document.querySelector('[role=dialog]')
+          const title=document.querySelector('.fui-DialogTitle')
+          const semantics=surface ? {
+            modal:surface.getAttribute('aria-modal'),
+            title:document.getElementById(surface.getAttribute('aria-labelledby'))?.textContent,
+            heading:title?.tagName, level:title?.getAttribute('aria-level')
+          } : null
           const elements=[...document.querySelectorAll('button,.fui-DialogSurface,.fui-DialogTitle,.fui-DialogContent,.fui-DialogActions')]
           const boxes=Object.fromEntries(elements.map(el=>{
             const {x,y,width,height}=el.getBoundingClientRect()
             const style=getComputedStyle(el)
             return [el.tagName==='BUTTON'?el.innerText:el.classList[0],{x,y,width,height,fontSize:style.fontSize,fontWeight:style.fontWeight}]
           }))
-          return {open:!!surface,focus:document.activeElement===document.body?null:document.activeElement.innerText,changes:window.changes,boxes,
+          return {semantics,open:!!surface,focus:document.activeElement===document.body?null:document.activeElement.innerText,changes:window.changes,boxes,
             modal:surface?.getAttribute('aria-modal'),title:document.getElementById(surface?.getAttribute('aria-labelledby'))?.innerText}
         })
         if(action==='outside'){
@@ -44,13 +50,13 @@ async function run(){
           }
           state.focus=state.focusHistory.at(-1)
         }
-        if(trace.length===1)state.frames=await capture(page,root+'/'+key+'.png')
+        if(trace.length===1)state.frames=await capture(page,root+'/'+key+'.png',{store:root+'/frames'})
         trace.push({action,...state})
       }
       console.log(key,trace.map(r=>r.focus).join('/'),trace.at(-1).changes)
       await page.close()
     }
-    fs.writeFileSync('../../catalog/dialog-react.json',JSON.stringify(report,null,2)+'\n')
+    fs.writeFileSync(root+'/react.json',JSON.stringify(report,null,2)+'\n')
   }finally{await browser.close()}
 }
 run().catch(error=>{console.error(error);process.exitCode=1})

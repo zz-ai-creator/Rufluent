@@ -1,12 +1,12 @@
 {
   "sources": {
-    "examples/icons/App.ruvue": "1ade661fd6537a3296156ba66ad02a973e26250c5cadb680c37f71af45f8ea90",
+    "examples/icons/App.ruvue": "91bf7d580de0930b5b7c5551ed51976be13eb8d3b20005db6b130c3943188276",
     "examples/icons/test.json": "180c25fbc9fe7d680202f3265d3f0d6239f1293e22367b4f163987ee5f37b9d6",
     "tools/reference/icons.jsx": "85b238cfeb319609f685a10aaa90413a620df822328d27d87e58728c140bd8ec",
     "tools/reference/icons.cjs": "a51571ff1ec77e66dd5f75c3022af07c6a8905c3422256f268a0201c2344d5ef",
     "tools/reference/package-lock.json": "a3e002df9d629a3cf0c1761b0410df6fec4904d21507d502060c96c027c85a1c",
-    "crates/rufluent/components/Button.ruvue": "78218c51ab9b5ed54524073bbe3bc66dd2c8cfdb61424deac27437ad8f47ba23",
-    "crates/rufluent/components/Theme.ruvue": "9722f7d9752969c9ee2a418fa242b703df13e8fd1b1ecc86a7dc30f2956e384b"
+    "crates/rufluent/components/RButton.ruvue": "39d0018155fec45f32d802f14a26796700c6258dae5856066c083a9c1cd319c4",
+    "crates/rufluent/components/RTheme.ruvue": "9722f7d9752969c9ee2a418fa242b703df13e8fd1b1ecc86a7dc30f2956e384b"
   },
   "results": {
     "light1": {

@@ -1,6 +1,10 @@
+<script setup lang="ts">
+const dialog = inject('rufluent.Dialog')
+const titleId = computed<string>(() => dialog.titleId)
+</script>
 <template>
-  <div class="title"><slot/></div>
+  <h2 class="title" :id="titleId"><slot/></h2>
 </template>
 <style scoped>
-.title { font-size: 20px; line-height: 28px; font-weight: 600; }
+.title { margin: 0; font-size: 20px; line-height: 28px; font-weight: 600; }
 </style>

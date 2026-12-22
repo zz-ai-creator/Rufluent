@@ -1098,9 +1098,9 @@
     }
   },
   "sources": {
-    "examples/appearances/App.ruvue": "7cd3fb9af8fc8ff0d0a2dd94d6b093d6e3828cd54e8ead027d71429a103ff3f4",
-    "crates/rufluent/components/Button.ruvue": "78218c51ab9b5ed54524073bbe3bc66dd2c8cfdb61424deac27437ad8f47ba23",
-    "crates/rufluent/components/Theme.ruvue": "9722f7d9752969c9ee2a418fa242b703df13e8fd1b1ecc86a7dc30f2956e384b",
+    "examples/appearances/App.ruvue": "25cff164ba6a9bd6bded92c63ebda30f859ab52d1a6869278351e31cea8eefbb",
+    "crates/rufluent/components/RButton.ruvue": "39d0018155fec45f32d802f14a26796700c6258dae5856066c083a9c1cd319c4",
+    "crates/rufluent/components/RTheme.ruvue": "9722f7d9752969c9ee2a418fa242b703df13e8fd1b1ecc86a7dc30f2956e384b",
     "tools/reference/appearances.jsx": "a2d32d8d5b66bfc1eba4ad14f5f8c7b87425541303b04ffb1e431e7c8bf67fc1",
     "tools/reference/appearances.cjs": "1a2fc257c217df9d1c5ff331c7fd1dad809da751389a472986585b3e07f9a221",
     "tools/reference/package-lock.json": "a3e002df9d629a3cf0c1761b0410df6fec4904d21507d502060c96c027c85a1c"

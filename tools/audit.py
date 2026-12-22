@@ -4,6 +4,7 @@ from pathlib import Path
 import sys
 
 from check_pilot import regressions
+import card_contract
 from checkbox_samples import classify as checkbox_samples
 from performance_checks import issues as performance_issues
 from evidence import digest
@@ -83,7 +84,7 @@ for name in ("pilot", "pilot-2x"):
         open_cases.append(name + ": pilot checks open")
 
 for name in ("button-appearances", "button-icons", "button-sizes", "field-sizes",
-             "field-appearances", "field-ink", "theme-pilots", "locales", "contracts-quickjs","contracts-v8", "select-keys", "select-tab", "css-paint", "css-border", "events-quickjs"):
+             "field-appearances", "field-ink", "theme-pilots", "locales", "contracts-quickjs","contracts-v8", "select-keys", "select-tab", "css-paint", "css-border", "events-quickjs", "events-v8"):
     report = read(name)
     reports[name] = report
     verify_files(name, report["sources"])
@@ -420,6 +421,97 @@ for engine in ("quickjs","v8"):
             failures.append(engine+": missing motion differences "+key)
     if motion["issues"]:
         open_cases.append(engine+": accordion motion differences "+str(len(motion["issues"])))
+    toggle = read("toggle-"+engine)
+    toggle_ref = read("toggle-react")
+    verify_files("toggle-"+engine,toggle["sources"])
+    if (toggle["engine"]!=engine or toggle["version"]!="9.75.0" or toggle_ref["version"]!="9.75.0"
+            or set(toggle["cases"])!=expected_keys or set(toggle_ref["cases"])!=expected_keys):
+        failures.append(engine+": incomplete ToggleButton matrix")
+    for key,case in toggle["cases"].items():
+        reference = toggle_ref["cases"][key]
+        modes = {"rest","changed","hover","press","release"}
+        if (set(case["states"])!=modes or set(reference["states"])!=modes or case["steps"]!=70
+                or len(reference["trace"])!=6 or reference["clicks"]!=["Bold","Italic","Fixed","Bold"]):
+            failures.append(engine+": incomplete ToggleButton sequence "+key)
+        expected_events = []
+        for name,value in zip(reference["clicks"],(True,False,True,False),strict=True):
+            expected_events.extend([["pressed",name],["update:checked",value]])
+        if case["events"]!=expected_events:
+            open_cases.append(engine+": toggle activation "+key)
+        for mode,state in case["states"].items():
+            web_state = reference["states"][mode]
+            if (len(web_state["hashes"])!=5 or len(set(web_state["hashes"]))!=1
+                    or len(web_state["rows"])!=10 or len(state["rows"])!=10 or state["differentPixels"]<0):
+                failures.append(engine+": incomplete ToggleButton state "+key+" "+mode)
+                continue
+            if state["differentPixels"]:
+                open_cases.append(engine+": ToggleButton raster "+key+" "+mode)
+            if any(a["checked"]!=b["checked"] for a,b in zip(state["rows"],web_state["rows"],strict=True)):
+                open_cases.append(engine+": ToggleButton accessibility "+key+" "+mode)
+            for row,web_row in zip(state["rows"],web_state["rows"],strict=True):
+                if row["label"]!=web_row["label"] or set(row["samples"])!={"border","inner","fill"}:
+                    failures.append(engine+": incomplete ToggleButton samples "+key+" "+mode)
+                if row["edgeError"]>1 or any(a!=b for a,b in row["samples"].values()):
+                    open_cases.append(engine+": ToggleButton surface "+key+" "+mode+" "+row["label"])
+    compound = read("compound-"+engine)
+    compound_ref = read("compound-react")
+    verify_files("compound-"+engine,compound["sources"])
+    if (compound["engine"]!=engine or compound["version"]!="9.75.0" or compound_ref["version"]!="9.75.0"
+            or set(compound["cases"])!=expected_keys or set(compound_ref["cases"])!=expected_keys):
+        failures.append(engine+": incomplete CompoundButton matrix")
+    for key,case in compound["cases"].items():
+        refcase = compound_ref["cases"][key]
+        modes = {"rest","focus","hover","press"}
+        if (set(case["states"])!=modes or set(refcase["states"])!=modes or len(case["boxes"])!=8
+                or case["steps"]!=85 or len(refcase["trace"])!=5):
+            failures.append(engine+": incomplete CompoundButton actions "+key)
+        if case["events"]!=refcase["actions"] or any(r["edgeError"]>1 for r in case["boxes"]):
+            open_cases.append(engine+": CompoundButton layout or activation "+key)
+        for mode,state in case["states"].items():
+            reference = refcase["states"][mode]
+            if (len(reference["hashes"])!=5 or len(set(reference["hashes"]))!=1
+                    or len(reference["rows"])!=8 or len(state["styles"])!=16
+                    or len(state["samples"])!=16 or state["differentPixels"]<0):
+                failures.append(engine+": incomplete CompoundButton state "+key+" "+mode)
+            if (state["differentPixels"] or any(a!=b for a,b in state["samples"].values())
+                    or any(issue[:2]==[key,mode] for issue in compound["issues"])):
+                open_cases.append(engine+": CompoundButton "+key+" "+mode)
+    button = read("menu-button-"+engine)
+    button_ref = read("menu-button-react")
+    verify_files("menu-button-"+engine,button["sources"])
+    if (button["engine"] != engine or button["version"] != "9.75.0" or button_ref["version"] != "9.75.0"
+            or set(button["cases"]) != expected_keys or set(button_ref["cases"]) != expected_keys):
+        failures.append(engine+": incomplete MenuButton matrix")
+    for key,case in button["cases"].items():
+        expected = button_ref["cases"][key]
+        if (len(expected["hashes"]) != 5 or len(set(expected["hashes"])) != 1
+                or len(expected["rows"]) != 10 or len(expected["trace"]) != 7
+                or case["steps"] != 1 + 3*len(expected["trace"])
+                or [r["label"] for r in case["rows"]] != [r["label"] for r in expected["rows"]]):
+            failures.append(engine+": incomplete MenuButton case "+key)
+        if (case["commands"] != expected["trace"][-1]["commands"] or case["differentPixels"]
+                or any(r["edgeError"]>1 or any(r[k][0]!=r[k][1] for k in ("border","fill")) for r in case["rows"])
+                or any(issue[0]==key for issue in button["issues"])):
+            open_cases.append(engine+": MenuButton "+key)
+    button = read("split-button-"+engine)
+    button_ref = read("split-button-react")
+    verify_files("split-button-"+engine,button["sources"])
+    if (button["engine"] != engine or button["version"] != "9.75.0" or button_ref["version"] != "9.75.0"
+            or set(button["cases"]) != expected_keys or set(button_ref["cases"]) != expected_keys):
+        failures.append(engine+": incomplete SplitButton matrix")
+    for key,case in button["cases"].items():
+        expected = button_ref["cases"][key]
+        if (len(expected["hashes"]) != 5 or len(set(expected["hashes"])) != 1
+                or len(expected["rows"]) != 20 or len(expected["trace"]) != 9
+                or case["steps"] != 1 + 3*len(expected["trace"])
+                or [r["label"] for r in case["rows"]] != [r["label"] for r in expected["rows"]]):
+            failures.append(engine+": incomplete SplitButton case "+key)
+        if any(r["separator"][0]!=r["separator"][1] for r in case["rows"][::2]):
+            open_cases.append(engine+": SplitButton separators "+key)
+        if (case["commands"] != expected["trace"][-1]["commands"] or case["differentPixels"]
+                or any(r["edgeError"]>1 or any(r[k][0]!=r[k][1] for k in ("border","fill")) for r in case["rows"])
+                or any(issue[0]==key for issue in button["issues"])):
+            open_cases.append(engine+": SplitButton "+key)
     keys = read("menu-keys-"+engine)
     verify_files("menu-keys-"+engine,keys["sources"])
     if keys["engine"]!=engine or keys["version"]!="9.75.0" or set(keys["cases"])!=expected_keys:
@@ -575,6 +667,11 @@ for engine in ("quickjs","v8"):
     for mode in ("binary","mixed"):
         sample = "checkbox-"+mode+"-"+engine
         check = read(sample)
+        if set(check.get("activation", {})) != set(check["cases"]):
+            failures.append(sample+": incomplete activation comparison")
+        for key, activation in check.get("activation", {}).items():
+            if not (activation["named"] and activation["pointer"]):
+                open_cases.append(sample+": label activation "+key)
         if checkbox_samples(check) != read("checkbox-samples").get(sample):
             failures.append(sample+": stale sample classification")
         verify_files(sample,check["sources"])
@@ -646,6 +743,25 @@ for engine in ("quickjs","v8"):
                 a,b = row["samples"]
                 if a!=b:
                     open_cases.append(engine+": foundation color "+key+" "+row["name"])
+    association = read("label-association-"+engine)
+    label_web = read("label-association-react")
+    verify_files("label-association-"+engine, association["sources"])
+    keys = {"light-1","light-2","dark-1","dark-2"}
+    if (association["engine"] != engine or association["version"] != "9.75.0"
+            or label_web["version"] != "9.75.0" or set(association["cases"]) != keys
+            or set(label_web["cases"]) != keys):
+        failures.append(engine+": invalid label association matrix")
+    for key, case in association["cases"].items():
+        reference = label_web["cases"][key]
+        if (len(reference["hashes"]) != 5 or len(set(reference["hashes"])) != 1
+                or [t["action"] for t in reference["trace"]] != ["Permissions","Space","Restricted"]
+                or set(case["traces"]) != {"named","pointer"} or case["differentPixels"] < 0):
+            failures.append(engine+": incomplete label association "+key)
+        for mode, trace in case["traces"].items():
+            if trace != reference["trace"]:
+                open_cases.append(engine+": RLabel "+mode+" "+key)
+        if case["differentPixels"]:
+            open_cases.append(engine+": RLabel pixels "+key)
     label = read("labels-"+engine)
     verify_files("labels-"+engine,label["sources"])
     if (label["engine"]!=engine or label["version"]!="9.75.0"
@@ -666,38 +782,40 @@ for name in ("contracts-quickjs","contracts-v8","select-keys","select-tab"):
         if result["firstFailure"]:
             open_cases.append(f"{name}: {case}: {result['firstFailure']}")
 matrix = json.loads(Path("examples/events/keyboard.json").read_text(encoding="utf8"))
-for control, cases in matrix.items():
-    name = f"keyboard-{control}-quickjs"
-    keyboard = read(name)
-    verify_files(name,keyboard["sources"])
-    if (set(keyboard["cases"]) != set(cases) or keyboard["version"] != "9.75.0"
-            or keyboard["engine"] != "quickjs"):
-        failures.append(name+": wrong reference or missing scenarios")
-    for case, keys in cases.items():
-        result = keyboard["cases"][case]
-        trace = result["react"]
-        if ([s["key"] for s in trace] != keys
-                or set(result["checks"]) != set(dict(scenarios(control,trace)))):
-            failures.append(name+": incomplete steps for "+case)
-        for field, check in result["checks"].items():
-            if check["firstFailure"]:
-                open_cases.append(f"{name} {case} {field}: {check['firstFailure']}")
-            elif not matches(control,trace,check["emissions"]):
-                failures.append(f"{name}: inconsistent emissions for {case} {field}")
-events = reports["events-quickjs"]
-actions = json.loads(Path("examples/events/actions.json").read_text(encoding="utf8"))
-if set(events["cases"]) != set(actions) or len(events["movement"]) != 6:
-    failures.append("events-quickjs: incomplete action matrix")
-for item in events["movement"]:
-    native = ["Save"] if item["nativeActivated"] else []
-    if item["browser"]["events"] != native:
-        open_cases.append(f"pointer movement: {item['browser']['dx']}px, return={item['browser']['back']}")
-for case, result in events["cases"].items():
-    if [step["action"] for step in result["react"]] != actions.get(case) or set(result["checks"])!={"value","events"}:
-        failures.append(f"events-quickjs: incomplete {case}")
-    for field, failure in result["checks"].items():
-        if failure:
-            open_cases.append(f"events-quickjs: {case} {field}: {failure}")
+for engine in ("quickjs","v8"):
+    for control, cases in matrix.items():
+        name = f"keyboard-{control}-{engine}"
+        keyboard = read(name)
+        verify_files(name,keyboard["sources"])
+        if (set(keyboard["cases"]) != set(cases) or keyboard["version"] != "9.75.0"
+                or keyboard["engine"] != engine):
+            failures.append(name+": wrong reference or missing scenarios")
+        for case, keys in cases.items():
+            result = keyboard["cases"][case]
+            trace = result["react"]
+            if ([s["key"] for s in trace] != keys
+                    or set(result["checks"]) != set(dict(scenarios(control,trace)))):
+                failures.append(name+": incomplete steps for "+case)
+            for field, check in result["checks"].items():
+                if check["firstFailure"]:
+                    open_cases.append(f"{name} {case} {field}: {check['firstFailure']}")
+                elif not matches(control,trace,check["emissions"]):
+                    failures.append(f"{name}: inconsistent emissions for {case} {field}")
+for engine in ("quickjs","v8"):
+    events = reports["events-"+engine]
+    actions = json.loads(Path("examples/events/actions.json").read_text(encoding="utf8"))
+    if events["engine"]!=engine or set(events["cases"]) != set(actions) or len(events["movement"]) != 6:
+        failures.append(f"events-{engine}: incomplete action matrix")
+    for item in events["movement"]:
+        native = ["Save"] if item["nativeActivated"] else []
+        if item["browser"]["events"] != native:
+            open_cases.append(f"{engine} pointer movement: {item['browser']['dx']}px, return={item['browser']['back']}")
+    for case, result in events["cases"].items():
+        if [step["action"] for step in result["react"]] != actions.get(case) or set(result["checks"])!={"value","events"}:
+            failures.append(f"events-{engine}: incomplete {case}")
+        for field, failure in result["checks"].items():
+            if failure:
+                open_cases.append(f"events-{engine}: {case} {field}: {failure}")
 for key, cases in reports["field-appearances"]["cases"].items():
     for case, result in cases.items():
         a,b = result["textSamples"]
@@ -722,73 +840,74 @@ for ratio,rows in widths["cases"].items():
                 failures.append("Incorrect intrinsic width record")
             if any(delta):
                 open_cases.append(engine+": intrinsic width "+ratio+" "+row["text"])
-popover=read("popover-quickjs")
-popover_web=read("popover-react")
-verify_files("popover-quickjs",popover["sources"])
-if (popover["version"]!="9.75.0" or popover_web["version"]!="9.75.0" or popover["engine"]!="quickjs"
-        or set(popover["cases"])!={"light-1","light-2","dark-1","dark-2"}):
-    failures.append("Invalid popover reference or matrix")
-for key,case in popover["cases"].items():
-    refs=popover_web["cases"][key]
-    rows=case["rows"]
-    if (len(rows)!=10 or len(refs)!=10 or sum("frames" in r for r in refs)!=4
-            or case.get("failure") or case["events"]!=refs[-1]["events"]):
-        failures.append("Incomplete popover replay "+key)
-    for i,(row,ref) in enumerate(zip(rows,refs)):
-        label=f"popover {key} step {i+1}"
-        if row["action"]!=ref["action"] or set(row["buttons"])!=set(ref["boxes"])-{"surface"}:
-            failures.append(label+": missing button inspection")
-        if row["focus"]!=[ref["focus"]]:
-            open_cases.append(label+": focus")
-        for name,button in row["buttons"].items():
-            expected=ref["boxes"][name]
-            if button["role"]!="Button" or (expected["expanded"] is not None and
-                    button["expanded"]!=(expected["expanded"]=="true")):
-                open_cases.append(label+": trigger semantics "+name)
-            if any(abs(button["bounds"][k]-expected[k])>1 for k in ("x","y","width","height")):
-                open_cases.append(label+": geometry "+name)
-        if "frames" in ref:
-            if (ref["role"]!="group" or len(ref["frames"])!=5 or len(set(ref["frames"]))!=1
-                    or not row.get("native")):
-                failures.append(label+": incomplete capture")
-            if row.get("changedPixels") != 0:
-                open_cases.append(label+": RGB difference")
-            a,b=row["labelInk"]
-            scale=int(key.split("-")[1])
-            if not a or not b or max(abs(x-y) for x,y in zip(a,b,strict=True))>scale:
-                open_cases.append(label+": Review ink")
-            if row["fill"][0]!=row["fill"][1]:
-                open_cases.append(label+": surface fill")
-drawer=read("drawer-quickjs")
-drawer_web=read("drawer-react")
-verify_files("drawer-quickjs",drawer["sources"])
-if (drawer["engine"]!="quickjs" or drawer["version"]!="9.75.0" or drawer_web["version"]!="9.75.0"
-        or set(drawer["cases"])!={"light-1","light-2","dark-1","dark-2"}):
-    failures.append("Incomplete drawer matrix")
-for key,rows in drawer["cases"].items():
-    refs=drawer_web["cases"][key]
-    if len(rows)!=19 or len(refs)!=19 or sum("frames" in ref for ref in refs)!=7:
-        failures.append("Incomplete drawer sequence "+key)
-        continue
-    for i,(row,ref) in enumerate(zip(rows,refs)):
-        if row["action"]!=ref["action"]:
-            failures.append("Unexpected drawer action "+key)
-        if not row["ok"] or row["changes"]!=ref["changes"]:
-            open_cases.append(f"drawer {key} step {i+1} {row['action']}")
-        if "panel" in ref["boxes"]:
-            if set(row["buttons"])!={"Close","Apply","Cancel"}:
-                failures.append("Missing drawer action bounds "+key)
-            for label,button in row["buttons"].items():
-                if any(abs(button["bounds"][k]-ref["boxes"][label][k])>1 for k in ("x","y","width","height")):
-                    open_cases.append("drawer geometry "+key+" "+label)
-        if "frames" in ref:
-            if len(ref["frames"])!=5 or len(set(ref["frames"]))!=1 or not row.get("native"):
-                failures.append("Missing drawer capture "+key)
-            expected={"surface","primary"} if ref["action"]=="Full" else {"surface","primary","outside"}
-            if set(row["colors"])!=expected:
-                failures.append("Incomplete drawer colors "+key)
-            if any(a!=b for a,b in row["colors"].values()):
-                open_cases.append("drawer colors "+key+" "+ref["action"])
+for engine in ("quickjs","v8"):
+    popover=read("popover-"+engine)
+    popover_web=read("popover-react")
+    verify_files("popover-"+engine,popover["sources"])
+    if (popover["version"]!="9.75.0" or popover_web["version"]!="9.75.0" or popover["engine"]!=engine
+            or set(popover["cases"])!={"light-1","light-2","dark-1","dark-2"}):
+        failures.append("Invalid popover reference or matrix")
+    for key,case in popover["cases"].items():
+        refs=popover_web["cases"][key]
+        rows=case["rows"]
+        if (len(rows)!=10 or len(refs)!=10 or sum("frames" in r for r in refs)!=4
+                or case.get("failure") or case["events"]!=refs[-1]["events"]):
+            failures.append("Incomplete popover replay "+key)
+        for i,(row,ref) in enumerate(zip(rows,refs)):
+            label=f"{engine} popover {key} step {i+1}"
+            if row["action"]!=ref["action"] or set(row["buttons"])!=set(ref["boxes"])-{"surface"}:
+                failures.append(label+": missing button inspection")
+            if row["focus"]!=[ref["focus"]]:
+                open_cases.append(label+": focus")
+            for name,button in row["buttons"].items():
+                expected=ref["boxes"][name]
+                if button["role"]!="Button" or (expected["expanded"] is not None and
+                        button["expanded"]!=(expected["expanded"]=="true")):
+                    open_cases.append(label+": trigger semantics "+name)
+                if any(abs(button["bounds"][k]-expected[k])>1 for k in ("x","y","width","height")):
+                    open_cases.append(label+": geometry "+name)
+            if "frames" in ref:
+                if (ref["role"]!="group" or len(ref["frames"])!=5 or len(set(ref["frames"]))!=1
+                        or not row.get("native")):
+                    failures.append(label+": incomplete capture")
+                if row.get("changedPixels") != 0:
+                    open_cases.append(label+": RGB difference")
+                a,b=row["labelInk"]
+                scale=int(key.split("-")[1])
+                if not a or not b or max(abs(x-y) for x,y in zip(a,b,strict=True))>scale:
+                    open_cases.append(label+": Review ink")
+                if row["fill"][0]!=row["fill"][1]:
+                    open_cases.append(label+": surface fill")
+    drawer=read("drawer-"+engine)
+    drawer_web=read("drawer-react")
+    verify_files("drawer-"+engine,drawer["sources"])
+    if (drawer["engine"]!=engine or drawer["version"]!="9.75.0" or drawer_web["version"]!="9.75.0"
+            or set(drawer["cases"])!={"light-1","light-2","dark-1","dark-2"}):
+        failures.append("Incomplete drawer matrix")
+    for key,rows in drawer["cases"].items():
+        refs=drawer_web["cases"][key]
+        if len(rows)!=19 or len(refs)!=19 or sum("frames" in ref for ref in refs)!=7:
+            failures.append("Incomplete drawer sequence "+key)
+            continue
+        for i,(row,ref) in enumerate(zip(rows,refs)):
+            if row["action"]!=ref["action"]:
+                failures.append("Unexpected drawer action "+key)
+            if not row["ok"] or row["changes"]!=ref["changes"]:
+                open_cases.append(f"{engine} drawer {key} step {i+1} {row['action']}")
+            if "panel" in ref["boxes"]:
+                if set(row["buttons"])!={"Close","Apply","Cancel"}:
+                    failures.append("Missing drawer action bounds "+key)
+                for label,button in row["buttons"].items():
+                    if any(abs(button["bounds"][k]-ref["boxes"][label][k])>1 for k in ("x","y","width","height")):
+                        open_cases.append("drawer geometry "+key+" "+label)
+            if "frames" in ref:
+                if len(ref["frames"])!=5 or len(set(ref["frames"]))!=1 or not row.get("native"):
+                    failures.append("Missing drawer capture "+key)
+                expected={"surface","primary"} if ref["action"]=="Full" else {"surface","primary","outside"}
+                if set(row["colors"])!=expected:
+                    failures.append("Incomplete drawer colors "+key)
+                if any(a!=b for a,b in row["colors"].values()):
+                    open_cases.append("drawer colors "+key+" "+ref["action"])
 avatar_web = read("avatar-react")
 for engine in ("quickjs","v8"):
     sample = "avatar-" + engine
@@ -1097,6 +1216,115 @@ for engine in ("quickjs","v8"):
             changes = [e["args"] for e in item["events"] if e["name"]=="change"]
             if item["steps"]!=count or changes!=([["a"],["b"]] if name=="context/test" else []):
                 failures.append("Invalid context replay "+name)
+card_web = card_contract.reference()
+card_pixels = read("card-pixels")
+verify_files("card-pixels", card_pixels["sources"])
+if set(card_pixels["cases"])!={e+"-"+k for e in ("quickjs","v8") for k in card_contract.STATES}:
+    failures.append("Incomplete card pixel matrix")
+for engine in ("quickjs","v8"):
+    suite = "cards-"+engine
+    cards = read(suite)
+    verify_files(suite,cards["sources"])
+    if (cards["engine"]!=engine or cards["version"]!=card_web["version"]
+            or set(cards["cases"])!=card_contract.STATES):
+        failures.append(suite+": incomplete Card matrix")
+    differences = []
+    for key, case in cards["cases"].items():
+        ref = card_web["cases"][key]
+        if not case["image"] or case["steps"]!=1+2*len(ref["trace"]):
+            failures.append(suite+": incomplete Card input trace "+key)
+        if case["actions"]!=ref["trace"][-1]["actions"]:
+            differences.append([key,"actions",case["actions"]])
+        for label,error in card_contract.geometry(ref,case["boxes"]).items():
+            differences.append([key,label,error])
+        if len(case["samples"])!=12:
+            failures.append(suite+": missing Card samples "+key)
+        for index,pair in enumerate(case["samples"]):
+            if pair[0]!=pair[1]:
+                box=index//3
+                left,top,right,bottom=card_contract.edges(ref["boxes"]["cards"][box])
+                x,y=[((left+right)/2,top),(left+6,(top+bottom)/2),((left+right)/2,bottom-1)][index%3]
+                differences.append([key,box,x,y,pair])
+        counts = card_pixels["cases"].get(engine+"-"+key, {})
+        if (set(counts)!={"surface","content","preview","logo","outside"}
+                or any(type(v)!=int or v<0 for v in counts.values())
+                or sum(counts.values())!=case["changedPixels"]):
+            failures.append(suite+": invalid pixel accounting "+key)
+        if case["changedPixels"]:
+            open_cases.append(suite+" "+key+" RGB differences "+str(case["changedPixels"]))
+    if cards["issues"]!=differences:
+        failures.append(suite+": Card ledger mismatch")
+    if differences:
+        open_cases.append(suite+": Card comparison failures "+str(len(differences)))
+
+weights = read("font-weight-native")
+weight_reference = read("font-weight-browser")
+verify_files("font-weight",weights["sources"])
+weight_issues=[]
+if set(weights["cases"])!={f"{e}-{s}" for e in ("quickjs","v8") for s in (1,2)}:
+    failures.append("Missing weight matrix")
+for name, records in weights["cases"].items():
+    case=weight_reference["cases"][name.split("-")[-1]]
+    if len(case["hashes"])!=5 or len(set(case["hashes"]))!=1:
+        failures.append("Unstable weight reference "+name)
+    if [r["weight"] for r in records]!=[400,500,600,700]:
+        failures.append("Incomplete font weights "+name)
+    for record,ref in zip(records,case["rows"],strict=True):
+        delta={k:record["layout"][k]-ref[k] for k in ("width","height","y")}
+        if record["web"]!=ref or record["delta"]!=delta:
+            failures.append("Incorrect font advance evidence "+name)
+        if any(delta.values()):
+            weight_issues.append([name,ref["weight"],delta])
+            open_cases.append(f"{name} font weight {ref['weight']} {delta}")
+if weight_issues!=weights["issues"]:
+    failures.append("Inconsistent font weight ledger")
+
+spin = read("spin-button-native")
+spin_web = read("spin-button-react")
+spin_pixels = read("spin-button-pixels")
+spin_states = read("spin-states-native")
+spin_reference = read("spin-states-react")
+for suite, report in (("spin-button-native",spin),("spin-button-pixels",spin_pixels),
+                      ("spin-states-native",spin_states)):
+    verify_files(suite, report["sources"])
+themes = {"light-1","light-2","dark-1","dark-2"}
+variants = {t+"-"+state for t in themes for state in ("focus","hover","arrow","press")}
+for reference, expected in ((spin_web,themes),(spin_reference,variants)):
+    if reference["version"]!="9.75.0" or set(reference["cases"])!=expected:
+        failures.append("Incomplete SpinButton browser matrix")
+    for key, row in reference["cases"].items():
+        if len(row["hashes"])!=5 or len(set(row["hashes"]))!=1:
+            failures.append("Unstable SpinButton browser reference "+key)
+for report, expected in ((spin,themes),(spin_pixels,themes),(spin_states,variants)):
+    if set(report["cases"])!={engine+"-"+key for engine in ("quickjs","v8") for key in expected}:
+        failures.append("Incomplete SpinButton engine matrix")
+for name,case in spin["cases"].items():
+    ref=spin_web["cases"][name.split("-",1)[1]]
+    if case["values"]!=[item["value"] for item in ref["trace"]+ref["edits"]]:
+        open_cases.append(name+" SpinButton value mismatch")
+    if case["issues"]:
+        open_cases.append(name+" SpinButton contract differences "+str(len(case["issues"])))
+    regions=spin_pixels["cases"][name]["rgbDifferences"]
+    if set(regions)!={"outside","border","corners","fill","editor","arrows"} or any(
+            type(n)!=int or n<0 for n in regions.values()):
+        failures.append(name+" invalid SpinButton pixel counts")
+    if sum(regions.values()):
+        open_cases.append(name+" SpinButton RGB differences "+str(sum(regions.values())))
+state_issues=[]
+for name,case in spin_states["cases"].items():
+    fields={"top","left","bottom","inner","editor","button","buttonTop","right","focused","value"}
+    if set(case["native"])!=fields or set(case["web"])!=fields:
+        failures.append(name+" incomplete SpinButton state")
+    for field,value in case["web"].items():
+        if case["native"].get(field)!=value:
+            state_issues.append([name,field,value,case["native"].get(field)])
+    if case["diffBounds"] is not None:
+        open_cases.append(name+" SpinButton nonidentical state image")
+if state_issues!=spin_states["issues"]:
+    failures.append("SpinButton state differences do not match recorded samples")
+if state_issues:
+    open_cases.append("SpinButton state sample mismatches "+str(len(state_issues)))
+
 for probe in ("curved-stroke","check-stroke","round-fill"):
     verify_files(probe,read(probe)["sources"])
 for engine in ("quickjs", "v8"):

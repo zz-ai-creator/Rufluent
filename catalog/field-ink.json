@@ -1,7 +1,7 @@
 {
   "sources": {
     "catalog/react-variants.json": "edf2107ca63d7427c556b5cfafa849238e970e01c5cd2191345290dcada7d142",
-    "catalog/field-sizes.json": "9e4467f2ab352530e5bb779fe613f3ea069a3c560c9c0a281f33c425dbdefc7f",
+    "catalog/field-sizes.json": "bda4e932a65d18c2e906bcb57ddced72def0e160c87b19d1d47e3edf4b3706bf",
     "tools/field_ink.py": "a075d4321c5361b609c08affb5033428b0986f67e00227c26453db5fc3bfee0c",
     "catalog/field-boxes.json": "b570e3770f3c5238db4a48467c072b77901becc479ed28c22e129672377ba689",
     "tools/reference/field-boxes.cjs": "5c5ba674135c4b80ebb08d2a4343784bb84fbb1a88e6bcec9c5f09aac74bd12f"

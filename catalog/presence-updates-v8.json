@@ -1,6 +1,6 @@
 {
   "engine": "v8",
-  "cliSha256": "8345c717103b99cbd0374da6978593389cddc3a0fde76a8627a578abf84dfd69",
+  "cliSha256": "72ed3e60570fcc31a42ee1530ce477695f3cc3979e1df8e7c58ba11e691b1369",
   "cases": {
     "light-1": {
       "activations": [
@@ -157,10 +157,10 @@
   },
   "issues": [],
   "sources": {
-    "catalog/presence-badge-v8.json": "53ab72ba73cff17bb7ee881ce9d0670ab3c7b4c8a951dab69f1a3714b65d26db",
-    "examples/presence-badge/Updates.ruvue": "f1a49c465dc529bbe42521942f25f756ee5a7041f460cd4c739f10d89f81b1b3",
-    "apps/fixtures/presence-badge/Updates.ruvue": "2067209ffa172f3fb217a3b756fd52740a18f23f108d0857bebf29da18490a92",
-    "crates/rufluent/components/Button.ruvue": "78218c51ab9b5ed54524073bbe3bc66dd2c8cfdb61424deac27437ad8f47ba23",
-    "tools/presence_updates.py": "45745b60503b56b29e456234ea3e2aa8a4128709609cb000ef81ff56a7007389"
+    "catalog/presence-badge-v8.json": "17727be94001f5152240c43590614b502ed212ae8495ff80dd151cfca80336bc",
+    "examples/presence-badge/Updates.ruvue": "cd0c3218be58fa20ed157f8d6b623cdec8165db273008edd08165ba749592873",
+    "apps/fixtures/presence-badge/Updates.ruvue": "2d3905189e64950d61e01eded17143fbfbcfe8bc099b25cc92c0b09547cf6e57",
+    "crates/rufluent/components/RButton.ruvue": "39d0018155fec45f32d802f14a26796700c6258dae5856066c083a9c1cd319c4",
+    "tools/presence_updates.py": "c2ac0f2e9e7aad5080e53c3556134f5d3d431e21ee69c0565bf9d7dad75da434"
   }
 }

@@ -41,10 +41,13 @@ def main():
     os.environ["CARGO_NET_OFFLINE"]="true"
     output=Path("target/gallery-checks")
     output.mkdir(parents=True,exist_ok=True)
+    os.environ["RUVUE_DEV_HOST"]="off"
+    os.environ["RUVUE_OUTPUT_DIR"]=str((output/"compiled").resolve())
     base=Path("apps/gallery")
     files=[Path("tools/gallery_checks.py"),base/"src/App.ruvue",base/"smoke.json",base/"pointer.json",
            base/"Cargo.toml",Path("crates/rufluent/Cargo.toml"),Path("crates/rufluent/src/index.ts"),
-           *sorted(Path("crates/rufluent").rglob("*.ruvue"))]
+           *sorted(Path("crates/rufluent").rglob("*.ruvue")),
+           *sorted(Path("crates/rufluent/themes").glob("*.css"))]
     report=dict(cliSha256=digest(args.cli),sources={p.as_posix():digest(p) for p in files},cases={})
     expected=None
     for engine in ("quickjs","v8"):
@@ -53,9 +56,23 @@ def main():
             cmd.extend(["--ruvis-path",str(args.ruvis_path)])
         for name in ("smoke","pointer"):
             scenario=json.loads((base/(name+".json")).read_bytes())
-            command=cmd+([] if name=="smoke" else ["--scenario",str((base/"pointer.json").resolve())])
-            result=subprocess.run(command,capture_output=True,timeout=240)
-            data=json.loads(result.stdout)
+            if name=="smoke":
+                result=subprocess.run(cmd,capture_output=True,timeout=240)
+                data=json.loads(result.stdout)
+                if data.get("execution")!="compiled" or data.get("engine")!=engine:
+                    raise ValueError(data.get("diagnostics"))
+                binary=Path(data["executable"]).resolve(strict=True)
+                if not binary.is_relative_to(output.resolve()):
+                    raise ValueError(binary)
+                binary_hash=digest(binary)
+            else:
+                if digest(binary)!=binary_hash:
+                    raise ValueError("Gallery binary changed between inputs")
+                options=dict(command="test",theme="light",scale=1,scenario=str((base/"pointer.json").resolve()))
+                result=subprocess.run([binary,json.dumps(options)],capture_output=True,timeout=60)
+                data=json.loads(result.stdout)
+                data.setdefault("engine",engine)
+                data.setdefault("ok",result.returncode==0 and not data.get("diagnostics"))
             events=verify_events(data,scenario)
             if result.returncode or data["engine"]!=engine or (expected is not None and events!=expected):
                 raise ValueError("Inconsistent engine or event trace")
@@ -69,15 +86,38 @@ def main():
                 {"click":"Clear search"},{"click":"Typography"}]
         for lang,text in (("English","Hello, world"),("Chinese","你好，世界"),("Japanese","こんにちは世界"),("Arabic","مرحبا بالعالم")):
             states.extend([{"click":lang},{"assertVisible":text},shot(lang)])
+        states.extend([{"click":"Cards"},{"assertVisible":"Quarterly report"},shot("cards"),
+                       {"click":"Open report"},{"assertVisible":"Actions invoked: 1"},
+                       {"click":"Save report"},{"click":"Share report"},{"assertVisible":"Actions invoked: 3"}])
+        states.extend([{"click":"Buttons"},{"click":"More actions"},{"assertFocused":"Copy"},
+                       {"key":"ArrowDown"},{"assertFocused":"Save"},shot("menu"),
+                       {"key":"Enter"},{"assertFocused":"More actions"},{"assertVisible":"Actions invoked: 4"}])
+        states.extend([{"click":"Create Blank document"},{"assertVisible":"Actions invoked: 5"},
+                       {"click":"Import From disk"},{"assertVisible":"Actions invoked: 6"},shot("compound")])
+        states.extend([{"click":"Run"},{"assertVisible":"Actions invoked: 7"},
+                       {"click":"Run options"},{"assertFocused":"Run once"},shot("split"),
+                       {"key":"ArrowDown"},{"assertFocused":"Repeat"},{"key":"Enter"},
+                       {"assertFocused":"Run options"},{"assertVisible":"Actions invoked: 8"}])
+        states.extend([{"click":"Options"},{"click":"Pinned"},
+                       {"assertSemantics":{"label":"Checked","checked":False}},
+                       {"assertSemantics":{"label":"Enabled","checked":False}},shot("toggle"),
+                       {"key":"Space"},{"assertSemantics":{"label":"Checked","checked":True}},
+                       {"assertSemantics":{"label":"Enabled","checked":True}},
+                       {"inspect":"Shared selection"},shot("label")])
         path=output/(engine+".json")
         path.write_text(json.dumps(states),encoding="utf8")
-        result=subprocess.run([data["executable"],json.dumps(dict(command="test",theme="light",scale=1,scenario=str(path)))],
+        if digest(binary)!=binary_hash:
+            raise ValueError("Gallery binary changed before visual checks")
+        result=subprocess.run([binary,json.dumps(dict(command="test",theme="light",scale=1,scenario=str(path)))],
                               capture_output=True,check=True,timeout=45)
         replay=json.loads(result.stdout)
         if len(replay["steps"])!=len(states) or not all(s["ok"] for s in replay["steps"]):
             raise ValueError(replay.get("diagnostics"))
+        label=replay["steps"][-2]["semantics"]
+        if label["role"]!="Label" or label["labelFor"]!="shared-choice":
+            raise ValueError("Missing checkbox association")
         images={}
-        for label in ("home","dark","light","English","Chinese","Japanese","Arabic"):
+        for label in ("home","dark","light","English","Chinese","Japanese","Arabic","cards","label","menu","compound","split","toggle"):
             image=output/f"{engine}-{label}.png"
             with Image.open(image) as im:
                 if im.size!=(960,640) or im.convert("RGB").getpixel((880,555))!=((41,41,41) if label=="dark" else (255,255,255)):
@@ -86,7 +126,7 @@ def main():
         report["cases"][engine+"-visual"]=images
     if report["cases"]["quickjs-visual"]!=report["cases"]["v8-visual"]:
         raise ValueError("Different Gallery captures")
-    Path("catalog/gallery.json").write_bytes((json.dumps(report,indent=2)+"\n").encode())
+    (output/"gallery.json").write_bytes((json.dumps(report,indent=2)+"\n").encode())
 
 
 if __name__=="__main__":

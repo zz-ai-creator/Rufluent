@@ -2,16 +2,16 @@
   "version": "9.75.0",
   "browser": "159.0.8154.59",
   "engine": "quickjs",
-  "cliSha256": "9f7f5a485942ef689b47e1fdfd689ebe0849c3c9fe83076fcc0445c78167ffbd",
+  "cliSha256": "2bb1491ace26667e8d555f75048a0c7a0dea6838e443937b7f5c30080e2f8f5b",
   "sources": {
-    "examples/checkbox-field/App.ruvue": "380f507b407851c40d7db8f2aaabcbc5229bf06d4468226a51cf7d0c8ae65182",
-    "examples/checkbox-field/Permissions.ruvue": "f0e882d486282384bf98a44d3e7edf16a9f7c21c0a26887d86fc17bb90761839",
-    "tools/checkbox_field.py": "0417521417f86ed10ac271822d7ba6f90cd11079cce5ea2f20c01d9994ace8fd",
+    "examples/checkbox-field/App.ruvue": "47ce62e91841e1679d3a2d55ae82a091c5414d2671780815ac4ad7706e264613",
+    "examples/checkbox-field/Permissions.ruvue": "839f0f58a3ae5659aacfa37d75b6ccb27c4a44823309c8b68b8fe395f3155f9d",
+    "tools/checkbox_field.py": "5f6bcd6371a123d868a0082f72ef4a2f5e2aaaf99b36f91af99a570faf352a10",
     "tools/preview.py": "77d19d5823b1c66f26911b0f5eb45f061332560c4773998e5d6f829a4b676243",
-    "crates/rufluent/components/Theme.ruvue": "9722f7d9752969c9ee2a418fa242b703df13e8fd1b1ecc86a7dc30f2956e384b",
-    "crates/rufluent/components/forms/Label.ruvue": "7ee0985d1bd238bf8b1d2bfb79b5109c1d85e46c63ab49d3527b5ffa8434e848",
-    "crates/rufluent/components/forms/Field.ruvue": "b71b0bb2f45326fd47795369d96d034560952ec4e6eb99ae67c6803ccd42b96d",
-    "crates/rufluent/components/forms/Checkbox.ruvue": "fc20b74776805b72a5798cb29e640c811929376adaa28861ef63de003b3088c6",
+    "crates/rufluent/components/RTheme.ruvue": "9722f7d9752969c9ee2a418fa242b703df13e8fd1b1ecc86a7dc30f2956e384b",
+    "crates/rufluent/components/forms/RLabel.ruvue": "dbb0f7644b53afddfbf26a4118e660bde6b2460398ed768959065068d307f171",
+    "crates/rufluent/components/forms/RField.ruvue": "6290cf5bc2569cc53d9819c88be16cba0bfa550a9b1deef2ab90154775d922b5",
+    "crates/rufluent/components/forms/RCheckbox.ruvue": "76671a83ef8d7134c2e3771d00102c6f61161c359ecd259c09af15a154b63cdb",
     "tools/reference/mixed.cjs": "f052d0ab21047614584e97e410f438058f9836381635b81150c82f213b88aa19",
     "tools/reference/mixed.jsx": "618efa9c84ac387561266f608acf1d10d13dc1d982ee450bbf39cb3664bef74a",
     "tools/reference/stable.cjs": "c8ad7ca241ac44693449bdefa43a9a9eed466e94f1b415799598702ef31a607c",
@@ -10336,5 +10336,59 @@
         ]
       ]
     ]
-  ]
+  ],
+  "activation": {
+    "light-1": {
+      "named": false,
+      "pointer": true,
+      "diagnostics": [
+        {
+          "action": "click",
+          "code": "RV9401",
+          "message": "Step 31 {\"click\":\"Permissions\"}: Element is outside the active scope",
+          "severity": "error",
+          "step": 31
+        }
+      ]
+    },
+    "light-2": {
+      "named": false,
+      "pointer": true,
+      "diagnostics": [
+        {
+          "action": "click",
+          "code": "RV9401",
+          "message": "Step 31 {\"click\":\"Permissions\"}: Element is outside the active scope",
+          "severity": "error",
+          "step": 31
+        }
+      ]
+    },
+    "dark-1": {
+      "named": false,
+      "pointer": true,
+      "diagnostics": [
+        {
+          "action": "click",
+          "code": "RV9401",
+          "message": "Step 31 {\"click\":\"Permissions\"}: Element is outside the active scope",
+          "severity": "error",
+          "step": 31
+        }
+      ]
+    },
+    "dark-2": {
+      "named": false,
+      "pointer": true,
+      "diagnostics": [
+        {
+          "action": "click",
+          "code": "RV9401",
+          "message": "Step 31 {\"click\":\"Permissions\"}: Element is outside the active scope",
+          "severity": "error",
+          "step": 31
+        }
+      ]
+    }
+  }
 }

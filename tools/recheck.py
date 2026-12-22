@@ -10,10 +10,14 @@ from evidence import digest
 
 
 DUAL = {
-    "menus": ["menu", "menu_keys", "groups", "menu_choices"],
+    "cards": ["cards"],
+    "split": ["split_button"],
+    "compound": ["compound"],
+    "toggle": ["toggle"],
+    "menus": ["menu", "menu_keys", "menu_button", "groups", "menu_choices"],
     "selection": ["menu_advanced " + mode for mode in ("nested", "controlled", "locked", "local")],
     "fields": ["relations", "field", "field_links", "checkbox_field binary", "checkbox_field mixed"],
-    "forms": ["labels", "choices", "switch", "radio_group", "progress"],
+    "forms": ["labels", "label_association", "choices", "switch", "radio_group", "progress"],
     "type": ["typography", "typography text", "foundations", "divider"],
     "badges": ["badge", "avatar", "avatar_icon", "counter_badge"],
     "presence": ["presence_badge", "presence_slot", "presence_updates"],
@@ -23,6 +27,7 @@ DUAL = {
 }
 SINGLE = {
     "controls": ["sizes", "sizes --fields", "appearances", "field_appearances", "icons", "names"],
+    "metrics": ["font_weight"],
     "painting": ["paint", "paint --border", "check_stroke", "curved_stroke", "round_fill", "inline_widths"],
     "input": ["keys", "select_tab", "popup", "editor", "context"],
     "themes": ["themes", "contrast", "locales"],
@@ -39,6 +44,12 @@ def commands(group, cli, renderer):
         name, *args = item.split()
         for engine in (["quickjs", "v8"] if group in DUAL else [None]):
             yield [name, cli, renderer, *([engine] if engine else []), *args]
+    if group == "controls":
+        yield ["field_ink"]
+    if group == "cards":
+        yield ["card_pixels"]
+    if group == "fields":
+        yield ["checkbox_samples"]
     if group == "badges":
         yield ["badge_edges"]
         yield ["avatar_edges"]
@@ -59,6 +70,9 @@ def main():
     report = {"cli": digest(Path(cli)), "runs": [], "complete": False}
     target = root / "summary.json"
     env = dict(os.environ, CARGO_NET_OFFLINE="true", RUFLUENT_REUSE_PREVIEW="1")
+    # Direct replays require a compiled application. Shared hosts read a fresh IR on stdin.
+    env["RUVUE_DEV_HOST"] = "off"
+    env["RUVUE_CACHE_DIR"] = str(Path("target/ruvue").resolve())
     def save():
         target.write_bytes(json.dumps(report, indent=2).encode())
     save()

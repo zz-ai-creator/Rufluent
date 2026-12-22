@@ -1,0 +1,5397 @@
+{
+  "engine": "v8",
+  "version": "9.75.0",
+  "cliSha256": "2bb1491ace26667e8d555f75048a0c7a0dea6838e443937b7f5c30080e2f8f5b",
+  "sources": {
+    "examples/compound/App.ruvue": "d1f7419139f9de6fc23ed86b32914aa61b54113106c3f967bd96e95fcae45620",
+    "crates/rufluent/components/RCompoundButton.ruvue": "356103d79ff7f2e873a60164c2fa09bb455d24b7f23db21ed7d3350e6cadb954",
+    "catalog/compound-react.json": "4893ba55861368c04672f0f2d00b034b0ffe0566dfaeae3812a26588fd7726ae",
+    "tools/compound.py": "f34190adb9c5e29f6a71cfd5e319a64f59043e3f0ab2a9c3779cf624b0545995",
+    "tools/preview.py": "77d19d5823b1c66f26911b0f5eb45f061332560c4773998e5d6f829a4b676243",
+    "crates/rufluent/components/RTheme.ruvue": "9722f7d9752969c9ee2a418fa242b703df13e8fd1b1ecc86a7dc30f2956e384b",
+    "tools/reference/compound.jsx": "85e6e58dbda2b5ba9add524f57be2cd1856250d766e761cf73d516e1e9e858d6",
+    "tools/reference/compound.cjs": "5e2ab2eafbcdb9901d41d1836aa91ee8f4fda2c85ddf087b22fe6c7d6dd4b9bd",
+    "tools/reference/stable.cjs": "c8ad7ca241ac44693449bdefa43a9a9eed466e94f1b415799598702ef31a607c",
+    "tools/reference/package-lock.json": "a3e002df9d629a3cf0c1761b0410df6fec4904d21507d502060c96c027c85a1c"
+  },
+  "cases": {
+    "light-1": {
+      "steps": 85,
+      "events": [
+        "Create",
+        "Import",
+        "Create"
+      ],
+      "boxes": [
+        {
+          "label": "Create",
+          "edgeError": 0.0,
+          "box": {
+            "height": 64.0,
+            "width": 111.84375,
+            "x": 16.0,
+            "y": 16.0
+          },
+          "secondary": {
+            "height": 12.0,
+            "width": 85.84375,
+            "x": 29.0,
+            "y": 51.0
+          }
+        },
+        {
+          "label": "Locked",
+          "edgeError": 0.0,
+          "box": {
+            "height": 64.0,
+            "width": 96.0,
+            "x": 16.0,
+            "y": 88.0
+          },
+          "secondary": {
+            "height": 12.0,
+            "width": 61.15625,
+            "x": 33.421875,
+            "y": 123.0
+          }
+        },
+        {
+          "label": "Import",
+          "edgeError": 0.0,
+          "box": {
+            "height": 72.0,
+            "width": 129.71875,
+            "x": 16.0,
+            "y": 160.0
+          },
+          "secondary": {
+            "height": 12.0,
+            "width": 51.71875,
+            "x": 81.0,
+            "y": 199.0
+          },
+          "icon": {
+            "height": 40.0,
+            "width": 40.0,
+            "x": 29.0,
+            "y": 175.0
+          }
+        },
+        {
+          "label": "Small",
+          "edgeError": 0.0,
+          "box": {
+            "height": 52.0,
+            "width": 65.578125,
+            "x": 16.0,
+            "y": 240.0
+          },
+          "secondary": {
+            "height": 12.0,
+            "width": 47.578125,
+            "x": 25.0,
+            "y": 269.0
+          }
+        },
+        {
+          "label": "Large",
+          "edgeError": 0.0,
+          "box": {
+            "height": 80.0,
+            "width": 195.015625,
+            "x": 16.0,
+            "y": 300.0
+          },
+          "secondary": {
+            "height": 14.0,
+            "width": 109.015625,
+            "x": 33.0,
+            "y": 343.0
+          },
+          "icon": {
+            "height": 40.0,
+            "width": 40.0,
+            "x": 154.015625,
+            "y": 319.0
+          }
+        },
+        {
+          "label": "Outline",
+          "edgeError": 0.0,
+          "box": {
+            "height": 64.0,
+            "width": 104.375,
+            "x": 16.0,
+            "y": 388.0
+          },
+          "secondary": {
+            "height": 12.0,
+            "width": 78.375,
+            "x": 29.0,
+            "y": 423.0
+          }
+        },
+        {
+          "label": "Subtle",
+          "edgeError": 0.0,
+          "box": {
+            "height": 64.0,
+            "width": 96.0,
+            "x": 16.0,
+            "y": 460.0
+          },
+          "secondary": {
+            "height": 12.0,
+            "width": 65.96875,
+            "x": 31.015625,
+            "y": 495.0
+          }
+        },
+        {
+          "label": "Transparent",
+          "edgeError": 0.0,
+          "box": {
+            "height": 64.0,
+            "width": 100.59375,
+            "x": 16.0,
+            "y": 532.0
+          },
+          "secondary": {
+            "height": 12.0,
+            "width": 74.59375,
+            "x": 29.0,
+            "y": 567.0
+          }
+        }
+      ],
+      "states": {
+        "rest": {
+          "focus": {
+            "focused": false,
+            "focusVisible": false,
+            "pressed": false
+          },
+          "native": "e425627df8224d7198f4895239756a9f5176163613495aa62f1f1acb24a52310",
+          "differentPixels": 1065,
+          "styles": {
+            "Create": {
+              "color": "#242424",
+              "fontSize": 14.0,
+              "fontWeight": 600
+            },
+            "Blank document": {
+              "color": "#424242",
+              "fontSize": 12.0,
+              "fontWeight": 400
+            },
+            "Locked": {
+              "color": "#bdbdbd",
+              "fontSize": 14.0,
+              "fontWeight": 600
+            },
+            "Unavailable": {
+              "color": "#bdbdbd",
+              "fontSize": 12.0,
+              "fontWeight": 400
+            },
+            "Import": {
+              "color": "#ffffff",
+              "fontSize": 14.0,
+              "fontWeight": 600
+            },
+            "From disk": {
+              "color": "#ffffff",
+              "fontSize": 12.0,
+              "fontWeight": 400
+            },
+            "Small": {
+              "color": "#242424",
+              "fontSize": 14.0,
+              "fontWeight": 400
+            },
+            "Compact": {
+              "color": "#424242",
+              "fontSize": 12.0,
+              "fontWeight": 400
+            },
+            "Large": {
+              "color": "#242424",
+              "fontSize": 16.0,
+              "fontWeight": 600
+            },
+            "More information": {
+              "color": "#424242",
+              "fontSize": 14.0,
+              "fontWeight": 400
+            },
+            "Outline": {
+              "color": "#242424",
+              "fontSize": 14.0,
+              "fontWeight": 600
+            },
+            "Secondary text": {
+              "color": "#424242",
+              "fontSize": 12.0,
+              "fontWeight": 400
+            },
+            "Subtle": {
+              "color": "#424242",
+              "fontSize": 14.0,
+              "fontWeight": 600
+            },
+            "More details": {
+              "color": "#424242",
+              "fontSize": 12.0,
+              "fontWeight": 400
+            },
+            "Transparent": {
+              "color": "#424242",
+              "fontSize": 14.0,
+              "fontWeight": 600
+            },
+            "Learn more": {
+              "color": "#424242",
+              "fontSize": 12.0,
+              "fontWeight": 400
+            }
+          },
+          "samples": {
+            "Create-stroke": [
+              [
+                209,
+                209,
+                209
+              ],
+              [
+                209,
+                209,
+                209
+              ]
+            ],
+            "Create-fill": [
+              [
+                255,
+                255,
+                255
+              ],
+              [
+                255,
+                255,
+                255
+              ]
+            ],
+            "Locked-stroke": [
+              [
+                224,
+                224,
+                224
+              ],
+              [
+                224,
+                224,
+                224
+              ]
+            ],
+            "Locked-fill": [
+              [
+                240,
+                240,
+                240
+              ],
+              [
+                240,
+                240,
+                240
+              ]
+            ],
+            "Import-stroke": [
+              [
+                15,
+                108,
+                189
+              ],
+              [
+                15,
+                108,
+                189
+              ]
+            ],
+            "Import-fill": [
+              [
+                15,
+                108,
+                189
+              ],
+              [
+                15,
+                108,
+                189
+              ]
+            ],
+            "Small-stroke": [
+              [
+                209,
+                209,
+                209
+              ],
+              [
+                209,
+                209,
+                209
+              ]
+            ],
+            "Small-fill": [
+              [
+                255,
+                255,
+                255
+              ],
+              [
+                255,
+                255,
+                255
+              ]
+            ],
+            "Large-stroke": [
+              [
+                209,
+                209,
+                209
+              ],
+              [
+                209,
+                209,
+                209
+              ]
+            ],
+            "Large-fill": [
+              [
+                255,
+                255,
+                255
+              ],
+              [
+                255,
+                255,
+                255
+              ]
+            ],
+            "Outline-stroke": [
+              [
+                209,
+                209,
+                209
+              ],
+              [
+                209,
+                209,
+                209
+              ]
+            ],
+            "Outline-fill": [
+              [
+                255,
+                255,
+                255
+              ],
+              [
+                255,
+                255,
+                255
+              ]
+            ],
+            "Subtle-stroke": [
+              [
+                255,
+                255,
+                255
+              ],
+              [
+                255,
+                255,
+                255
+              ]
+            ],
+            "Subtle-fill": [
+              [
+                255,
+                255,
+                255
+              ],
+              [
+                255,
+                255,
+                255
+              ]
+            ],
+            "Transparent-stroke": [
+              [
+                255,
+                255,
+                255
+              ],
+              [
+                255,
+                255,
+                255
+              ]
+            ],
+            "Transparent-fill": [
+              [
+                255,
+                255,
+                255
+              ],
+              [
+                255,
+                255,
+                255
+              ]
+            ]
+          }
+        },
+        "focus": {
+          "focus": {
+            "focused": true,
+            "focusVisible": true,
+            "pressed": false
+          },
+          "native": "c26b8b81b715ce441f753c78b3da9d3dc197c6b68570cfe4d25ed3c7a3166a15",
+          "differentPixels": 1089,
+          "styles": {
+            "Create": {
+              "color": "#242424",
+              "fontSize": 14.0,
+              "fontWeight": 600
+            },
+            "Blank document": {
+              "color": "#424242",
+              "fontSize": 12.0,
+              "fontWeight": 400
+            },
+            "Locked": {
+              "color": "#bdbdbd",
+              "fontSize": 14.0,
+              "fontWeight": 600
+            },
+            "Unavailable": {
+              "color": "#bdbdbd",
+              "fontSize": 12.0,
+              "fontWeight": 400
+            },
+            "Import": {
+              "color": "#ffffff",
+              "fontSize": 14.0,
+              "fontWeight": 600
+            },
+            "From disk": {
+              "color": "#ffffff",
+              "fontSize": 12.0,
+              "fontWeight": 400
+            },
+            "Small": {
+              "color": "#242424",
+              "fontSize": 14.0,
+              "fontWeight": 400
+            },
+            "Compact": {
+              "color": "#424242",
+              "fontSize": 12.0,
+              "fontWeight": 400
+            },
+            "Large": {
+              "color": "#242424",
+              "fontSize": 16.0,
+              "fontWeight": 600
+            },
+            "More information": {
+              "color": "#424242",
+              "fontSize": 14.0,
+              "fontWeight": 400
+            },
+            "Outline": {
+              "color": "#242424",
+              "fontSize": 14.0,
+              "fontWeight": 600
+            },
+            "Secondary text": {
+              "color": "#424242",
+              "fontSize": 12.0,
+              "fontWeight": 400
+            },
+            "Subtle": {
+              "color": "#424242",
+              "fontSize": 14.0,
+              "fontWeight": 600
+            },
+            "More details": {
+              "color": "#424242",
+              "fontSize": 12.0,
+              "fontWeight": 400
+            },
+            "Transparent": {
+              "color": "#424242",
+              "fontSize": 14.0,
+              "fontWeight": 600
+            },
+            "Learn more": {
+              "color": "#424242",
+              "fontSize": 12.0,
+              "fontWeight": 400
+            }
+          },
+          "samples": {
+            "Create-stroke": [
+              [
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0
+              ]
+            ],
+            "Create-fill": [
+              [
+                255,
+                255,
+                255
+              ],
+              [
+                255,
+                255,
+                255
+              ]
+            ],
+            "Locked-stroke": [
+              [
+                224,
+                224,
+                224
+              ],
+              [
+                224,
+                224,
+                224
+              ]
+            ],
+            "Locked-fill": [
+              [
+                240,
+                240,
+                240
+              ],
+              [
+                240,
+                240,
+                240
+              ]
+            ],
+            "Import-stroke": [
+              [
+                15,
+                108,
+                189
+              ],
+              [
+                15,
+                108,
+                189
+              ]
+            ],
+            "Import-fill": [
+              [
+                15,
+                108,
+                189
+              ],
+              [
+                15,
+                108,
+                189
+              ]
+            ],
+            "Small-stroke": [
+              [
+                209,
+                209,
+                209
+              ],
+              [
+                209,
+                209,
+                209
+              ]
+            ],
+            "Small-fill": [
+              [
+                255,
+                255,
+                255
+              ],
+              [
+                255,
+                255,
+                255
+              ]
+            ],
+            "Large-stroke": [
+              [
+                209,
+                209,
+                209
+              ],
+              [
+                209,
+                209,
+                209
+              ]
+            ],
+            "Large-fill": [
+              [
+                255,
+                255,
+                255
+              ],
+              [
+                255,
+                255,
+                255
+              ]
+            ],
+            "Outline-stroke": [
+              [
+                209,
+                209,
+                209
+              ],
+              [
+                209,
+                209,
+                209
+              ]
+            ],
+            "Outline-fill": [
+              [
+                255,
+                255,
+                255
+              ],
+              [
+                255,
+                255,
+                255
+              ]
+            ],
+            "Subtle-stroke": [
+              [
+                255,
+                255,
+                255
+              ],
+              [
+                255,
+                255,
+                255
+              ]
+            ],
+            "Subtle-fill": [
+              [
+                255,
+                255,
+                255
+              ],
+              [
+                255,
+                255,
+                255
+              ]
+            ],
+            "Transparent-stroke": [
+              [
+                255,
+                255,
+                255
+              ],
+              [
+                255,
+                255,
+                255
+              ]
+            ],
+            "Transparent-fill": [
+              [
+                255,
+                255,
+                255
+              ],
+              [
+                255,
+                255,
+                255
+              ]
+            ]
+          }
+        },
+        "hover": {
+          "focus": {
+            "focused": true,
+            "focusVisible": true,
+            "pressed": false
+          },
+          "native": "b233deac5bca2c50c6b85ab8df333324aea9467cf8a482337ad973c5b9ffdce1",
+          "differentPixels": 1247,
+          "styles": {
+            "Create": {
+              "color": "#242424",
+              "fontSize": 14.0,
+              "fontWeight": 600
+            },
+            "Blank document": {
+              "color": "#242424",
+              "fontSize": 12.0,
+              "fontWeight": 400
+            },
+            "Locked": {
+              "color": "#bdbdbd",
+              "fontSize": 14.0,
+              "fontWeight": 600
+            },
+            "Unavailable": {
+              "color": "#bdbdbd",
+              "fontSize": 12.0,
+              "fontWeight": 400
+            },
+            "Import": {
+              "color": "#ffffff",
+              "fontSize": 14.0,
+              "fontWeight": 600
+            },
+            "From disk": {
+              "color": "#ffffff",
+              "fontSize": 12.0,
+              "fontWeight": 400
+            },
+            "Small": {
+              "color": "#242424",
+              "fontSize": 14.0,
+              "fontWeight": 400
+            },
+            "Compact": {
+              "color": "#424242",
+              "fontSize": 12.0,
+              "fontWeight": 400
+            },
+            "Large": {
+              "color": "#242424",
+              "fontSize": 16.0,
+              "fontWeight": 600
+            },
+            "More information": {
+              "color": "#424242",
+              "fontSize": 14.0,
+              "fontWeight": 400
+            },
+            "Outline": {
+              "color": "#242424",
+              "fontSize": 14.0,
+              "fontWeight": 600
+            },
+            "Secondary text": {
+              "color": "#424242",
+              "fontSize": 12.0,
+              "fontWeight": 400
+            },
+            "Subtle": {
+              "color": "#424242",
+              "fontSize": 14.0,
+              "fontWeight": 600
+            },
+            "More details": {
+              "color": "#424242",
+              "fontSize": 12.0,
+              "fontWeight": 400
+            },
+            "Transparent": {
+              "color": "#424242",
+              "fontSize": 14.0,
+              "fontWeight": 600
+            },
+            "Learn more": {
+              "color": "#424242",
+              "fontSize": 12.0,
+              "fontWeight": 400
+            }
+          },
+          "samples": {
+            "Create-stroke": [
+              [
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0
+              ]
+            ],
+            "Create-fill": [
+              [
+                245,
+                245,
+                245
+              ],
+              [
+                245,
+                245,
+                245
+              ]
+            ],
+            "Locked-stroke": [
+              [
+                224,
+                224,
+                224
+              ],
+              [
+                224,
+                224,
+                224
+              ]
+            ],
+            "Locked-fill": [
+              [
+                240,
+                240,
+                240
+              ],
+              [
+                240,
+                240,
+                240
+              ]
+            ],
+            "Import-stroke": [
+              [
+                15,
+                108,
+                189
+              ],
+              [
+                15,
+                108,
+                189
+              ]
+            ],
+            "Import-fill": [
+              [
+                15,
+                108,
+                189
+              ],
+              [
+                15,
+                108,
+                189
+              ]
+            ],
+            "Small-stroke": [
+              [
+                209,
+                209,
+                209
+              ],
+              [
+                209,
+                209,
+                209
+              ]
+            ],
+            "Small-fill": [
+              [
+                255,
+                255,
+                255
+              ],
+              [
+                255,
+                255,
+                255
+              ]
+            ],
+            "Large-stroke": [
+              [
+                209,
+                209,
+                209
+              ],
+              [
+                209,
+                209,
+                209
+              ]
+            ],
+            "Large-fill": [
+              [
+                255,
+                255,
+                255
+              ],
+              [
+                255,
+                255,
+                255
+              ]
+            ],
+            "Outline-stroke": [
+              [
+                209,
+                209,
+                209
+              ],
+              [
+                209,
+                209,
+                209
+              ]
+            ],
+            "Outline-fill": [
+              [
+                255,
+                255,
+                255
+              ],
+              [
+                255,
+                255,
+                255
+              ]
+            ],
+            "Subtle-stroke": [
+              [
+                255,
+                255,
+                255
+              ],
+              [
+                255,
+                255,
+                255
+              ]
+            ],
+            "Subtle-fill": [
+              [
+                255,
+                255,
+                255
+              ],
+              [
+                255,
+                255,
+                255
+              ]
+            ],
+            "Transparent-stroke": [
+              [
+                255,
+                255,
+                255
+              ],
+              [
+                255,
+                255,
+                255
+              ]
+            ],
+            "Transparent-fill": [
+              [
+                255,
+                255,
+                255
+              ],
+              [
+                255,
+                255,
+                255
+              ]
+            ]
+          }
+        },
+        "press": {
+          "focus": {
+            "focused": true,
+            "focusVisible": true,
+            "pressed": true
+          },
+          "native": "d3991e68fb1ffaac71fa88b848a46651415d8e15c11ed66fa0c5b7f00658c7df",
+          "differentPixels": 1747,
+          "styles": {
+            "Create": {
+              "color": "#242424",
+              "fontSize": 14.0,
+              "fontWeight": 600
+            },
+            "Blank document": {
+              "color": "#242424",
+              "fontSize": 12.0,
+              "fontWeight": 400
+            },
+            "Locked": {
+              "color": "#bdbdbd",
+              "fontSize": 14.0,
+              "fontWeight": 600
+            },
+            "Unavailable": {
+              "color": "#bdbdbd",
+              "fontSize": 12.0,
+              "fontWeight": 400
+            },
+            "Import": {
+              "color": "#ffffff",
+              "fontSize": 14.0,
+              "fontWeight": 600
+            },
+            "From disk": {
+              "color": "#ffffff",
+              "fontSize": 12.0,
+              "fontWeight": 400
+            },
+            "Small": {
+              "color": "#242424",
+              "fontSize": 14.0,
+              "fontWeight": 400
+            },
+            "Compact": {
+              "color": "#424242",
+              "fontSize": 12.0,
+              "fontWeight": 400
+            },
+            "Large": {
+              "color": "#242424",
+              "fontSize": 16.0,
+              "fontWeight": 600
+            },
+            "More information": {
+              "color": "#424242",
+              "fontSize": 14.0,
+              "fontWeight": 400
+            },
+            "Outline": {
+              "color": "#242424",
+              "fontSize": 14.0,
+              "fontWeight": 600
+            },
+            "Secondary text": {
+              "color": "#424242",
+              "fontSize": 12.0,
+              "fontWeight": 400
+            },
+            "Subtle": {
+              "color": "#424242",
+              "fontSize": 14.0,
+              "fontWeight": 600
+            },
+            "More details": {
+              "color": "#424242",
+              "fontSize": 12.0,
+              "fontWeight": 400
+            },
+            "Transparent": {
+              "color": "#424242",
+              "fontSize": 14.0,
+              "fontWeight": 600
+            },
+            "Learn more": {
+              "color": "#424242",
+              "fontSize": 12.0,
+              "fontWeight": 400
+            }
+          },
+          "samples": {
+            "Create-stroke": [
+              [
+                0,
+                0,
+                0
+              ],
+              [
+                179,
+                179,
+                179
+              ]
+            ],
+            "Create-fill": [
+              [
+                224,
+                224,
+                224
+              ],
+              [
+                224,
+                224,
+                224
+              ]
+            ],
+            "Locked-stroke": [
+              [
+                224,
+                224,
+                224
+              ],
+              [
+                224,
+                224,
+                224
+              ]
+            ],
+            "Locked-fill": [
+              [
+                240,
+                240,
+                240
+              ],
+              [
+                240,
+                240,
+                240
+              ]
+            ],
+            "Import-stroke": [
+              [
+                15,
+                108,
+                189
+              ],
+              [
+                15,
+                108,
+                189
+              ]
+            ],
+            "Import-fill": [
+              [
+                15,
+                108,
+                189
+              ],
+              [
+                15,
+                108,
+                189
+              ]
+            ],
+            "Small-stroke": [
+              [
+                209,
+                209,
+                209
+              ],
+              [
+                209,
+                209,
+                209
+              ]
+            ],
+            "Small-fill": [
+              [
+                255,
+                255,
+                255
+              ],
+              [
+                255,
+                255,
+                255
+              ]
+            ],
+            "Large-stroke": [
+              [
+                209,
+                209,
+                209
+              ],
+              [
+                209,
+                209,
+                209
+              ]
+            ],
+            "Large-fill": [
+              [
+                255,
+                255,
+                255
+              ],
+              [
+                255,
+                255,
+                255
+              ]
+            ],
+            "Outline-stroke": [
+              [
+                209,
+                209,
+                209
+              ],
+              [
+                209,
+                209,
+                209
+              ]
+            ],
+            "Outline-fill": [
+              [
+                255,
+                255,
+                255
+              ],
+              [
+                255,
+                255,
+                255
+              ]
+            ],
+            "Subtle-stroke": [
+              [
+                255,
+                255,
+                255
+              ],
+              [
+                255,
+                255,
+                255
+              ]
+            ],
+            "Subtle-fill": [
+              [
+                255,
+                255,
+                255
+              ],
+              [
+                255,
+                255,
+                255
+              ]
+            ],
+            "Transparent-stroke": [
+              [
+                255,
+                255,
+                255
+              ],
+              [
+                255,
+                255,
+                255
+              ]
+            ],
+            "Transparent-fill": [
+              [
+                255,
+                255,
+                255
+              ],
+              [
+                255,
+                255,
+                255
+              ]
+            ]
+          }
+        }
+      }
+    },
+    "light-2": {
+      "steps": 85,
+      "events": [
+        "Create",
+        "Import",
+        "Create"
+      ],
+      "boxes": [
+        {
+          "label": "Create",
+          "edgeError": 0.0,
+          "box": {
+            "height": 64.0,
+            "width": 111.84375,
+            "x": 16.0,
+            "y": 16.0
+          },
+          "secondary": {
+            "height": 12.0,
+            "width": 85.84375,
+            "x": 29.0,
+            "y": 51.0
+          }
+        },
+        {
+          "label": "Locked",
+          "edgeError": 0.0,
+          "box": {
+            "height": 64.0,
+            "width": 96.0,
+            "x": 16.0,
+            "y": 88.0
+          },
+          "secondary": {
+            "height": 12.0,
+            "width": 61.15625,
+            "x": 33.421875,
+            "y": 123.0
+          }
+        },
+        {
+          "label": "Import",
+          "edgeError": 0.0,
+          "box": {
+            "height": 72.0,
+            "width": 129.71875,
+            "x": 16.0,
+            "y": 160.0
+          },
+          "secondary": {
+            "height": 12.0,
+            "width": 51.71875,
+            "x": 81.0,
+            "y": 199.0
+          },
+          "icon": {
+            "height": 40.0,
+            "width": 40.0,
+            "x": 29.0,
+            "y": 175.0
+          }
+        },
+        {
+          "label": "Small",
+          "edgeError": 0.0,
+          "box": {
+            "height": 52.0,
+            "width": 65.578125,
+            "x": 16.0,
+            "y": 240.0
+          },
+          "secondary": {
+            "height": 12.0,
+            "width": 47.578125,
+            "x": 25.0,
+            "y": 269.0
+          }
+        },
+        {
+          "label": "Large",
+          "edgeError": 0.0,
+          "box": {
+            "height": 80.0,
+            "width": 195.015625,
+            "x": 16.0,
+            "y": 300.0
+          },
+          "secondary": {
+            "height": 14.0,
+            "width": 109.015625,
+            "x": 33.0,
+            "y": 343.0
+          },
+          "icon": {
+            "height": 40.0,
+            "width": 40.0,
+            "x": 154.015625,
+            "y": 319.0
+          }
+        },
+        {
+          "label": "Outline",
+          "edgeError": 0.0,
+          "box": {
+            "height": 64.0,
+            "width": 104.375,
+            "x": 16.0,
+            "y": 388.0
+          },
+          "secondary": {
+            "height": 12.0,
+            "width": 78.375,
+            "x": 29.0,
+            "y": 423.0
+          }
+        },
+        {
+          "label": "Subtle",
+          "edgeError": 0.0,
+          "box": {
+            "height": 64.0,
+            "width": 96.0,
+            "x": 16.0,
+            "y": 460.0
+          },
+          "secondary": {
+            "height": 12.0,
+            "width": 65.96875,
+            "x": 31.015625,
+            "y": 495.0
+          }
+        },
+        {
+          "label": "Transparent",
+          "edgeError": 0.0,
+          "box": {
+            "height": 64.0,
+            "width": 100.59375,
+            "x": 16.0,
+            "y": 532.0
+          },
+          "secondary": {
+            "height": 12.0,
+            "width": 74.59375,
+            "x": 29.0,
+            "y": 567.0
+          }
+        }
+      ],
+      "states": {
+        "rest": {
+          "focus": {
+            "focused": false,
+            "focusVisible": false,
+            "pressed": false
+          },
+          "native": "ce2ee7cde8ee6d8e5dff861b3f03c61142802d87f53965d81b7adec39923bb8e",
+          "differentPixels": 3594,
+          "styles": {
+            "Create": {
+              "color": "#242424",
+              "fontSize": 14.0,
+              "fontWeight": 600
+            },
+            "Blank document": {
+              "color": "#424242",
+              "fontSize": 12.0,
+              "fontWeight": 400
+            },
+            "Locked": {
+              "color": "#bdbdbd",
+              "fontSize": 14.0,
+              "fontWeight": 600
+            },
+            "Unavailable": {
+              "color": "#bdbdbd",
+              "fontSize": 12.0,
+              "fontWeight": 400
+            },
+            "Import": {
+              "color": "#ffffff",
+              "fontSize": 14.0,
+              "fontWeight": 600
+            },
+            "From disk": {
+              "color": "#ffffff",
+              "fontSize": 12.0,
+              "fontWeight": 400
+            },
+            "Small": {
+              "color": "#242424",
+              "fontSize": 14.0,
+              "fontWeight": 400
+            },
+            "Compact": {
+              "color": "#424242",
+              "fontSize": 12.0,
+              "fontWeight": 400
+            },
+            "Large": {
+              "color": "#242424",
+              "fontSize": 16.0,
+              "fontWeight": 600
+            },
+            "More information": {
+              "color": "#424242",
+              "fontSize": 14.0,
+              "fontWeight": 400
+            },
+            "Outline": {
+              "color": "#242424",
+              "fontSize": 14.0,
+              "fontWeight": 600
+            },
+            "Secondary text": {
+              "color": "#424242",
+              "fontSize": 12.0,
+              "fontWeight": 400
+            },
+            "Subtle": {
+              "color": "#424242",
+              "fontSize": 14.0,
+              "fontWeight": 600
+            },
+            "More details": {
+              "color": "#424242",
+              "fontSize": 12.0,
+              "fontWeight": 400
+            },
+            "Transparent": {
+              "color": "#424242",
+              "fontSize": 14.0,
+              "fontWeight": 600
+            },
+            "Learn more": {
+              "color": "#424242",
+              "fontSize": 12.0,
+              "fontWeight": 400
+            }
+          },
+          "samples": {
+            "Create-stroke": [
+              [
+                209,
+                209,
+                209
+              ],
+              [
+                209,
+                209,
+                209
+              ]
+            ],
+            "Create-fill": [
+              [
+                255,
+                255,
+                255
+              ],
+              [
+                255,
+                255,
+                255
+              ]
+            ],
+            "Locked-stroke": [
+              [
+                224,
+                224,
+                224
+              ],
+              [
+                224,
+                224,
+                224
+              ]
+            ],
+            "Locked-fill": [
+              [
+                240,
+                240,
+                240
+              ],
+              [
+                240,
+                240,
+                240
+              ]
+            ],
+            "Import-stroke": [
+              [
+                15,
+                108,
+                189
+              ],
+              [
+                15,
+                108,
+                189
+              ]
+            ],
+            "Import-fill": [
+              [
+                15,
+                108,
+                189
+              ],
+              [
+                15,
+                108,
+                189
+              ]
+            ],
+            "Small-stroke": [
+              [
+                209,
+                209,
+                209
+              ],
+              [
+                209,
+                209,
+                209
+              ]
+            ],
+            "Small-fill": [
+              [
+                255,
+                255,
+                255
+              ],
+              [
+                255,
+                255,
+                255
+              ]
+            ],
+            "Large-stroke": [
+              [
+                209,
+                209,
+                209
+              ],
+              [
+                209,
+                209,
+                209
+              ]
+            ],
+            "Large-fill": [
+              [
+                255,
+                255,
+                255
+              ],
+              [
+                255,
+                255,
+                255
+              ]
+            ],
+            "Outline-stroke": [
+              [
+                209,
+                209,
+                209
+              ],
+              [
+                209,
+                209,
+                209
+              ]
+            ],
+            "Outline-fill": [
+              [
+                255,
+                255,
+                255
+              ],
+              [
+                255,
+                255,
+                255
+              ]
+            ],
+            "Subtle-stroke": [
+              [
+                255,
+                255,
+                255
+              ],
+              [
+                255,
+                255,
+                255
+              ]
+            ],
+            "Subtle-fill": [
+              [
+                255,
+                255,
+                255
+              ],
+              [
+                255,
+                255,
+                255
+              ]
+            ],
+            "Transparent-stroke": [
+              [
+                255,
+                255,
+                255
+              ],
+              [
+                255,
+                255,
+                255
+              ]
+            ],
+            "Transparent-fill": [
+              [
+                255,
+                255,
+                255
+              ],
+              [
+                255,
+                255,
+                255
+              ]
+            ]
+          }
+        },
+        "focus": {
+          "focus": {
+            "focused": true,
+            "focusVisible": true,
+            "pressed": false
+          },
+          "native": "24e90b6694487c140813a8ad4685af1daaff8bb4cf0f513722bc4e601f5fc505",
+          "differentPixels": 3654,
+          "styles": {
+            "Create": {
+              "color": "#242424",
+              "fontSize": 14.0,
+              "fontWeight": 600
+            },
+            "Blank document": {
+              "color": "#424242",
+              "fontSize": 12.0,
+              "fontWeight": 400
+            },
+            "Locked": {
+              "color": "#bdbdbd",
+              "fontSize": 14.0,
+              "fontWeight": 600
+            },
+            "Unavailable": {
+              "color": "#bdbdbd",
+              "fontSize": 12.0,
+              "fontWeight": 400
+            },
+            "Import": {
+              "color": "#ffffff",
+              "fontSize": 14.0,
+              "fontWeight": 600
+            },
+            "From disk": {
+              "color": "#ffffff",
+              "fontSize": 12.0,
+              "fontWeight": 400
+            },
+            "Small": {
+              "color": "#242424",
+              "fontSize": 14.0,
+              "fontWeight": 400
+            },
+            "Compact": {
+              "color": "#424242",
+              "fontSize": 12.0,
+              "fontWeight": 400
+            },
+            "Large": {
+              "color": "#242424",
+              "fontSize": 16.0,
+              "fontWeight": 600
+            },
+            "More information": {
+              "color": "#424242",
+              "fontSize": 14.0,
+              "fontWeight": 400
+            },
+            "Outline": {
+              "color": "#242424",
+              "fontSize": 14.0,
+              "fontWeight": 600
+            },
+            "Secondary text": {
+              "color": "#424242",
+              "fontSize": 12.0,
+              "fontWeight": 400
+            },
+            "Subtle": {
+              "color": "#424242",
+              "fontSize": 14.0,
+              "fontWeight": 600
+            },
+            "More details": {
+              "color": "#424242",
+              "fontSize": 12.0,
+              "fontWeight": 400
+            },
+            "Transparent": {
+              "color": "#424242",
+              "fontSize": 14.0,
+              "fontWeight": 600
+            },
+            "Learn more": {
+              "color": "#424242",
+              "fontSize": 12.0,
+              "fontWeight": 400
+            }
+          },
+          "samples": {
+            "Create-stroke": [
+              [
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0
+              ]
+            ],
+            "Create-fill": [
+              [
+                255,
+                255,
+                255
+              ],
+              [
+                255,
+                255,
+                255
+              ]
+            ],
+            "Locked-stroke": [
+              [
+                224,
+                224,
+                224
+              ],
+              [
+                224,
+                224,
+                224
+              ]
+            ],
+            "Locked-fill": [
+              [
+                240,
+                240,
+                240
+              ],
+              [
+                240,
+                240,
+                240
+              ]
+            ],
+            "Import-stroke": [
+              [
+                15,
+                108,
+                189
+              ],
+              [
+                15,
+                108,
+                189
+              ]
+            ],
+            "Import-fill": [
+              [
+                15,
+                108,
+                189
+              ],
+              [
+                15,
+                108,
+                189
+              ]
+            ],
+            "Small-stroke": [
+              [
+                209,
+                209,
+                209
+              ],
+              [
+                209,
+                209,
+                209
+              ]
+            ],
+            "Small-fill": [
+              [
+                255,
+                255,
+                255
+              ],
+              [
+                255,
+                255,
+                255
+              ]
+            ],
+            "Large-stroke": [
+              [
+                209,
+                209,
+                209
+              ],
+              [
+                209,
+                209,
+                209
+              ]
+            ],
+            "Large-fill": [
+              [
+                255,
+                255,
+                255
+              ],
+              [
+                255,
+                255,
+                255
+              ]
+            ],
+            "Outline-stroke": [
+              [
+                209,
+                209,
+                209
+              ],
+              [
+                209,
+                209,
+                209
+              ]
+            ],
+            "Outline-fill": [
+              [
+                255,
+                255,
+                255
+              ],
+              [
+                255,
+                255,
+                255
+              ]
+            ],
+            "Subtle-stroke": [
+              [
+                255,
+                255,
+                255
+              ],
+              [
+                255,
+                255,
+                255
+              ]
+            ],
+            "Subtle-fill": [
+              [
+                255,
+                255,
+                255
+              ],
+              [
+                255,
+                255,
+                255
+              ]
+            ],
+            "Transparent-stroke": [
+              [
+                255,
+                255,
+                255
+              ],
+              [
+                255,
+                255,
+                255
+              ]
+            ],
+            "Transparent-fill": [
+              [
+                255,
+                255,
+                255
+              ],
+              [
+                255,
+                255,
+                255
+              ]
+            ]
+          }
+        },
+        "hover": {
+          "focus": {
+            "focused": true,
+            "focusVisible": true,
+            "pressed": false
+          },
+          "native": "fdbf6df62a049d45ae706f5273b9a1cdc881bb053763b54b954c336c3bdf539b",
+          "differentPixels": 3931,
+          "styles": {
+            "Create": {
+              "color": "#242424",
+              "fontSize": 14.0,
+              "fontWeight": 600
+            },
+            "Blank document": {
+              "color": "#242424",
+              "fontSize": 12.0,
+              "fontWeight": 400
+            },
+            "Locked": {
+              "color": "#bdbdbd",
+              "fontSize": 14.0,
+              "fontWeight": 600
+            },
+            "Unavailable": {
+              "color": "#bdbdbd",
+              "fontSize": 12.0,
+              "fontWeight": 400
+            },
+            "Import": {
+              "color": "#ffffff",
+              "fontSize": 14.0,
+              "fontWeight": 600
+            },
+            "From disk": {
+              "color": "#ffffff",
+              "fontSize": 12.0,
+              "fontWeight": 400
+            },
+            "Small": {
+              "color": "#242424",
+              "fontSize": 14.0,
+              "fontWeight": 400
+            },
+            "Compact": {
+              "color": "#424242",
+              "fontSize": 12.0,
+              "fontWeight": 400
+            },
+            "Large": {
+              "color": "#242424",
+              "fontSize": 16.0,
+              "fontWeight": 600
+            },
+            "More information": {
+              "color": "#424242",
+              "fontSize": 14.0,
+              "fontWeight": 400
+            },
+            "Outline": {
+              "color": "#242424",
+              "fontSize": 14.0,
+              "fontWeight": 600
+            },
+            "Secondary text": {
+              "color": "#424242",
+              "fontSize": 12.0,
+              "fontWeight": 400
+            },
+            "Subtle": {
+              "color": "#424242",
+              "fontSize": 14.0,
+              "fontWeight": 600
+            },
+            "More details": {
+              "color": "#424242",
+              "fontSize": 12.0,
+              "fontWeight": 400
+            },
+            "Transparent": {
+              "color": "#424242",
+              "fontSize": 14.0,
+              "fontWeight": 600
+            },
+            "Learn more": {
+              "color": "#424242",
+              "fontSize": 12.0,
+              "fontWeight": 400
+            }
+          },
+          "samples": {
+            "Create-stroke": [
+              [
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0
+              ]
+            ],
+            "Create-fill": [
+              [
+                245,
+                245,
+                245
+              ],
+              [
+                245,
+                245,
+                245
+              ]
+            ],
+            "Locked-stroke": [
+              [
+                224,
+                224,
+                224
+              ],
+              [
+                224,
+                224,
+                224
+              ]
+            ],
+            "Locked-fill": [
+              [
+                240,
+                240,
+                240
+              ],
+              [
+                240,
+                240,
+                240
+              ]
+            ],
+            "Import-stroke": [
+              [
+                15,
+                108,
+                189
+              ],
+              [
+                15,
+                108,
+                189
+              ]
+            ],
+            "Import-fill": [
+              [
+                15,
+                108,
+                189
+              ],
+              [
+                15,
+                108,
+                189
+              ]
+            ],
+            "Small-stroke": [
+              [
+                209,
+                209,
+                209
+              ],
+              [
+                209,
+                209,
+                209
+              ]
+            ],
+            "Small-fill": [
+              [
+                255,
+                255,
+                255
+              ],
+              [
+                255,
+                255,
+                255
+              ]
+            ],
+            "Large-stroke": [
+              [
+                209,
+                209,
+                209
+              ],
+              [
+                209,
+                209,
+                209
+              ]
+            ],
+            "Large-fill": [
+              [
+                255,
+                255,
+                255
+              ],
+              [
+                255,
+                255,
+                255
+              ]
+            ],
+            "Outline-stroke": [
+              [
+                209,
+                209,
+                209
+              ],
+              [
+                209,
+                209,
+                209
+              ]
+            ],
+            "Outline-fill": [
+              [
+                255,
+                255,
+                255
+              ],
+              [
+                255,
+                255,
+                255
+              ]
+            ],
+            "Subtle-stroke": [
+              [
+                255,
+                255,
+                255
+              ],
+              [
+                255,
+                255,
+                255
+              ]
+            ],
+            "Subtle-fill": [
+              [
+                255,
+                255,
+                255
+              ],
+              [
+                255,
+                255,
+                255
+              ]
+            ],
+            "Transparent-stroke": [
+              [
+                255,
+                255,
+                255
+              ],
+              [
+                255,
+                255,
+                255
+              ]
+            ],
+            "Transparent-fill": [
+              [
+                255,
+                255,
+                255
+              ],
+              [
+                255,
+                255,
+                255
+              ]
+            ]
+          }
+        },
+        "press": {
+          "focus": {
+            "focused": true,
+            "focusVisible": true,
+            "pressed": true
+          },
+          "native": "c21d542fa15e1ec7cbfacead52b26d61dfcd9aab0d3249cd2782dd7241cbeec6",
+          "differentPixels": 6336,
+          "styles": {
+            "Create": {
+              "color": "#242424",
+              "fontSize": 14.0,
+              "fontWeight": 600
+            },
+            "Blank document": {
+              "color": "#242424",
+              "fontSize": 12.0,
+              "fontWeight": 400
+            },
+            "Locked": {
+              "color": "#bdbdbd",
+              "fontSize": 14.0,
+              "fontWeight": 600
+            },
+            "Unavailable": {
+              "color": "#bdbdbd",
+              "fontSize": 12.0,
+              "fontWeight": 400
+            },
+            "Import": {
+              "color": "#ffffff",
+              "fontSize": 14.0,
+              "fontWeight": 600
+            },
+            "From disk": {
+              "color": "#ffffff",
+              "fontSize": 12.0,
+              "fontWeight": 400
+            },
+            "Small": {
+              "color": "#242424",
+              "fontSize": 14.0,
+              "fontWeight": 400
+            },
+            "Compact": {
+              "color": "#424242",
+              "fontSize": 12.0,
+              "fontWeight": 400
+            },
+            "Large": {
+              "color": "#242424",
+              "fontSize": 16.0,
+              "fontWeight": 600
+            },
+            "More information": {
+              "color": "#424242",
+              "fontSize": 14.0,
+              "fontWeight": 400
+            },
+            "Outline": {
+              "color": "#242424",
+              "fontSize": 14.0,
+              "fontWeight": 600
+            },
+            "Secondary text": {
+              "color": "#424242",
+              "fontSize": 12.0,
+              "fontWeight": 400
+            },
+            "Subtle": {
+              "color": "#424242",
+              "fontSize": 14.0,
+              "fontWeight": 600
+            },
+            "More details": {
+              "color": "#424242",
+              "fontSize": 12.0,
+              "fontWeight": 400
+            },
+            "Transparent": {
+              "color": "#424242",
+              "fontSize": 14.0,
+              "fontWeight": 600
+            },
+            "Learn more": {
+              "color": "#424242",
+              "fontSize": 12.0,
+              "fontWeight": 400
+            }
+          },
+          "samples": {
+            "Create-stroke": [
+              [
+                0,
+                0,
+                0
+              ],
+              [
+                179,
+                179,
+                179
+              ]
+            ],
+            "Create-fill": [
+              [
+                224,
+                224,
+                224
+              ],
+              [
+                224,
+                224,
+                224
+              ]
+            ],
+            "Locked-stroke": [
+              [
+                224,
+                224,
+                224
+              ],
+              [
+                224,
+                224,
+                224
+              ]
+            ],
+            "Locked-fill": [
+              [
+                240,
+                240,
+                240
+              ],
+              [
+                240,
+                240,
+                240
+              ]
+            ],
+            "Import-stroke": [
+              [
+                15,
+                108,
+                189
+              ],
+              [
+                15,
+                108,
+                189
+              ]
+            ],
+            "Import-fill": [
+              [
+                15,
+                108,
+                189
+              ],
+              [
+                15,
+                108,
+                189
+              ]
+            ],
+            "Small-stroke": [
+              [
+                209,
+                209,
+                209
+              ],
+              [
+                209,
+                209,
+                209
+              ]
+            ],
+            "Small-fill": [
+              [
+                255,
+                255,
+                255
+              ],
+              [
+                255,
+                255,
+                255
+              ]
+            ],
+            "Large-stroke": [
+              [
+                209,
+                209,
+                209
+              ],
+              [
+                209,
+                209,
+                209
+              ]
+            ],
+            "Large-fill": [
+              [
+                255,
+                255,
+                255
+              ],
+              [
+                255,
+                255,
+                255
+              ]
+            ],
+            "Outline-stroke": [
+              [
+                209,
+                209,
+                209
+              ],
+              [
+                209,
+                209,
+                209
+              ]
+            ],
+            "Outline-fill": [
+              [
+                255,
+                255,
+                255
+              ],
+              [
+                255,
+                255,
+                255
+              ]
+            ],
+            "Subtle-stroke": [
+              [
+                255,
+                255,
+                255
+              ],
+              [
+                255,
+                255,
+                255
+              ]
+            ],
+            "Subtle-fill": [
+              [
+                255,
+                255,
+                255
+              ],
+              [
+                255,
+                255,
+                255
+              ]
+            ],
+            "Transparent-stroke": [
+              [
+                255,
+                255,
+                255
+              ],
+              [
+                255,
+                255,
+                255
+              ]
+            ],
+            "Transparent-fill": [
+              [
+                255,
+                255,
+                255
+              ],
+              [
+                255,
+                255,
+                255
+              ]
+            ]
+          }
+        }
+      }
+    },
+    "dark-1": {
+      "steps": 85,
+      "events": [
+        "Create",
+        "Import",
+        "Create"
+      ],
+      "boxes": [
+        {
+          "label": "Create",
+          "edgeError": 0.0,
+          "box": {
+            "height": 64.0,
+            "width": 111.84375,
+            "x": 16.0,
+            "y": 16.0
+          },
+          "secondary": {
+            "height": 12.0,
+            "width": 85.84375,
+            "x": 29.0,
+            "y": 51.0
+          }
+        },
+        {
+          "label": "Locked",
+          "edgeError": 0.0,
+          "box": {
+            "height": 64.0,
+            "width": 96.0,
+            "x": 16.0,
+            "y": 88.0
+          },
+          "secondary": {
+            "height": 12.0,
+            "width": 61.15625,
+            "x": 33.421875,
+            "y": 123.0
+          }
+        },
+        {
+          "label": "Import",
+          "edgeError": 0.0,
+          "box": {
+            "height": 72.0,
+            "width": 129.71875,
+            "x": 16.0,
+            "y": 160.0
+          },
+          "secondary": {
+            "height": 12.0,
+            "width": 51.71875,
+            "x": 81.0,
+            "y": 199.0
+          },
+          "icon": {
+            "height": 40.0,
+            "width": 40.0,
+            "x": 29.0,
+            "y": 175.0
+          }
+        },
+        {
+          "label": "Small",
+          "edgeError": 0.0,
+          "box": {
+            "height": 52.0,
+            "width": 65.578125,
+            "x": 16.0,
+            "y": 240.0
+          },
+          "secondary": {
+            "height": 12.0,
+            "width": 47.578125,
+            "x": 25.0,
+            "y": 269.0
+          }
+        },
+        {
+          "label": "Large",
+          "edgeError": 0.0,
+          "box": {
+            "height": 80.0,
+            "width": 195.015625,
+            "x": 16.0,
+            "y": 300.0
+          },
+          "secondary": {
+            "height": 14.0,
+            "width": 109.015625,
+            "x": 33.0,
+            "y": 343.0
+          },
+          "icon": {
+            "height": 40.0,
+            "width": 40.0,
+            "x": 154.015625,
+            "y": 319.0
+          }
+        },
+        {
+          "label": "Outline",
+          "edgeError": 0.0,
+          "box": {
+            "height": 64.0,
+            "width": 104.375,
+            "x": 16.0,
+            "y": 388.0
+          },
+          "secondary": {
+            "height": 12.0,
+            "width": 78.375,
+            "x": 29.0,
+            "y": 423.0
+          }
+        },
+        {
+          "label": "Subtle",
+          "edgeError": 0.0,
+          "box": {
+            "height": 64.0,
+            "width": 96.0,
+            "x": 16.0,
+            "y": 460.0
+          },
+          "secondary": {
+            "height": 12.0,
+            "width": 65.96875,
+            "x": 31.015625,
+            "y": 495.0
+          }
+        },
+        {
+          "label": "Transparent",
+          "edgeError": 0.0,
+          "box": {
+            "height": 64.0,
+            "width": 100.59375,
+            "x": 16.0,
+            "y": 532.0
+          },
+          "secondary": {
+            "height": 12.0,
+            "width": 74.59375,
+            "x": 29.0,
+            "y": 567.0
+          }
+        }
+      ],
+      "states": {
+        "rest": {
+          "focus": {
+            "focused": false,
+            "focusVisible": false,
+            "pressed": false
+          },
+          "native": "f3f2041f1082d7aec40449dd4e2c55974ca2683d0df37c6913595f406bdf7a1c",
+          "differentPixels": 2942,
+          "styles": {
+            "Create": {
+              "color": "#ffffff",
+              "fontSize": 14.0,
+              "fontWeight": 600
+            },
+            "Blank document": {
+              "color": "#d6d6d6",
+              "fontSize": 12.0,
+              "fontWeight": 400
+            },
+            "Locked": {
+              "color": "#5c5c5c",
+              "fontSize": 14.0,
+              "fontWeight": 600
+            },
+            "Unavailable": {
+              "color": "#5c5c5c",
+              "fontSize": 12.0,
+              "fontWeight": 400
+            },
+            "Import": {
+              "color": "#ffffff",
+              "fontSize": 14.0,
+              "fontWeight": 600
+            },
+            "From disk": {
+              "color": "#ffffff",
+              "fontSize": 12.0,
+              "fontWeight": 400
+            },
+            "Small": {
+              "color": "#ffffff",
+              "fontSize": 14.0,
+              "fontWeight": 400
+            },
+            "Compact": {
+              "color": "#d6d6d6",
+              "fontSize": 12.0,
+              "fontWeight": 400
+            },
+            "Large": {
+              "color": "#ffffff",
+              "fontSize": 16.0,
+              "fontWeight": 600
+            },
+            "More information": {
+              "color": "#d6d6d6",
+              "fontSize": 14.0,
+              "fontWeight": 400
+            },
+            "Outline": {
+              "color": "#ffffff",
+              "fontSize": 14.0,
+              "fontWeight": 600
+            },
+            "Secondary text": {
+              "color": "#d6d6d6",
+              "fontSize": 12.0,
+              "fontWeight": 400
+            },
+            "Subtle": {
+              "color": "#d6d6d6",
+              "fontSize": 14.0,
+              "fontWeight": 600
+            },
+            "More details": {
+              "color": "#d6d6d6",
+              "fontSize": 12.0,
+              "fontWeight": 400
+            },
+            "Transparent": {
+              "color": "#d6d6d6",
+              "fontSize": 14.0,
+              "fontWeight": 600
+            },
+            "Learn more": {
+              "color": "#d6d6d6",
+              "fontSize": 12.0,
+              "fontWeight": 400
+            }
+          },
+          "samples": {
+            "Create-stroke": [
+              [
+                102,
+                102,
+                102
+              ],
+              [
+                102,
+                102,
+                102
+              ]
+            ],
+            "Create-fill": [
+              [
+                41,
+                41,
+                41
+              ],
+              [
+                41,
+                41,
+                41
+              ]
+            ],
+            "Locked-stroke": [
+              [
+                66,
+                66,
+                66
+              ],
+              [
+                66,
+                66,
+                66
+              ]
+            ],
+            "Locked-fill": [
+              [
+                20,
+                20,
+                20
+              ],
+              [
+                20,
+                20,
+                20
+              ]
+            ],
+            "Import-stroke": [
+              [
+                17,
+                94,
+                163
+              ],
+              [
+                17,
+                94,
+                163
+              ]
+            ],
+            "Import-fill": [
+              [
+                17,
+                94,
+                163
+              ],
+              [
+                17,
+                94,
+                163
+              ]
+            ],
+            "Small-stroke": [
+              [
+                102,
+                102,
+                102
+              ],
+              [
+                102,
+                102,
+                102
+              ]
+            ],
+            "Small-fill": [
+              [
+                41,
+                41,
+                41
+              ],
+              [
+                41,
+                41,
+                41
+              ]
+            ],
+            "Large-stroke": [
+              [
+                102,
+                102,
+                102
+              ],
+              [
+                102,
+                102,
+                102
+              ]
+            ],
+            "Large-fill": [
+              [
+                41,
+                41,
+                41
+              ],
+              [
+                41,
+                41,
+                41
+              ]
+            ],
+            "Outline-stroke": [
+              [
+                102,
+                102,
+                102
+              ],
+              [
+                102,
+                102,
+                102
+              ]
+            ],
+            "Outline-fill": [
+              [
+                41,
+                41,
+                41
+              ],
+              [
+                41,
+                41,
+                41
+              ]
+            ],
+            "Subtle-stroke": [
+              [
+                41,
+                41,
+                41
+              ],
+              [
+                41,
+                41,
+                41
+              ]
+            ],
+            "Subtle-fill": [
+              [
+                41,
+                41,
+                41
+              ],
+              [
+                41,
+                41,
+                41
+              ]
+            ],
+            "Transparent-stroke": [
+              [
+                41,
+                41,
+                41
+              ],
+              [
+                41,
+                41,
+                41
+              ]
+            ],
+            "Transparent-fill": [
+              [
+                41,
+                41,
+                41
+              ],
+              [
+                41,
+                41,
+                41
+              ]
+            ]
+          }
+        },
+        "focus": {
+          "focus": {
+            "focused": true,
+            "focusVisible": true,
+            "pressed": false
+          },
+          "native": "4bec518e73b49fde26c0d8d4a546726b0f995a24357cfff07dc5469669d089ce",
+          "differentPixels": 2966,
+          "styles": {
+            "Create": {
+              "color": "#ffffff",
+              "fontSize": 14.0,
+              "fontWeight": 600
+            },
+            "Blank document": {
+              "color": "#d6d6d6",
+              "fontSize": 12.0,
+              "fontWeight": 400
+            },
+            "Locked": {
+              "color": "#5c5c5c",
+              "fontSize": 14.0,
+              "fontWeight": 600
+            },
+            "Unavailable": {
+              "color": "#5c5c5c",
+              "fontSize": 12.0,
+              "fontWeight": 400
+            },
+            "Import": {
+              "color": "#ffffff",
+              "fontSize": 14.0,
+              "fontWeight": 600
+            },
+            "From disk": {
+              "color": "#ffffff",
+              "fontSize": 12.0,
+              "fontWeight": 400
+            },
+            "Small": {
+              "color": "#ffffff",
+              "fontSize": 14.0,
+              "fontWeight": 400
+            },
+            "Compact": {
+              "color": "#d6d6d6",
+              "fontSize": 12.0,
+              "fontWeight": 400
+            },
+            "Large": {
+              "color": "#ffffff",
+              "fontSize": 16.0,
+              "fontWeight": 600
+            },
+            "More information": {
+              "color": "#d6d6d6",
+              "fontSize": 14.0,
+              "fontWeight": 400
+            },
+            "Outline": {
+              "color": "#ffffff",
+              "fontSize": 14.0,
+              "fontWeight": 600
+            },
+            "Secondary text": {
+              "color": "#d6d6d6",
+              "fontSize": 12.0,
+              "fontWeight": 400
+            },
+            "Subtle": {
+              "color": "#d6d6d6",
+              "fontSize": 14.0,
+              "fontWeight": 600
+            },
+            "More details": {
+              "color": "#d6d6d6",
+              "fontSize": 12.0,
+              "fontWeight": 400
+            },
+            "Transparent": {
+              "color": "#d6d6d6",
+              "fontSize": 14.0,
+              "fontWeight": 600
+            },
+            "Learn more": {
+              "color": "#d6d6d6",
+              "fontSize": 12.0,
+              "fontWeight": 400
+            }
+          },
+          "samples": {
+            "Create-stroke": [
+              [
+                255,
+                255,
+                255
+              ],
+              [
+                255,
+                255,
+                255
+              ]
+            ],
+            "Create-fill": [
+              [
+                41,
+                41,
+                41
+              ],
+              [
+                41,
+                41,
+                41
+              ]
+            ],
+            "Locked-stroke": [
+              [
+                66,
+                66,
+                66
+              ],
+              [
+                66,
+                66,
+                66
+              ]
+            ],
+            "Locked-fill": [
+              [
+                20,
+                20,
+                20
+              ],
+              [
+                20,
+                20,
+                20
+              ]
+            ],
+            "Import-stroke": [
+              [
+                17,
+                94,
+                163
+              ],
+              [
+                17,
+                94,
+                163
+              ]
+            ],
+            "Import-fill": [
+              [
+                17,
+                94,
+                163
+              ],
+              [
+                17,
+                94,
+                163
+              ]
+            ],
+            "Small-stroke": [
+              [
+                102,
+                102,
+                102
+              ],
+              [
+                102,
+                102,
+                102
+              ]
+            ],
+            "Small-fill": [
+              [
+                41,
+                41,
+                41
+              ],
+              [
+                41,
+                41,
+                41
+              ]
+            ],
+            "Large-stroke": [
+              [
+                102,
+                102,
+                102
+              ],
+              [
+                102,
+                102,
+                102
+              ]
+            ],
+            "Large-fill": [
+              [
+                41,
+                41,
+                41
+              ],
+              [
+                41,
+                41,
+                41
+              ]
+            ],
+            "Outline-stroke": [
+              [
+                102,
+                102,
+                102
+              ],
+              [
+                102,
+                102,
+                102
+              ]
+            ],
+            "Outline-fill": [
+              [
+                41,
+                41,
+                41
+              ],
+              [
+                41,
+                41,
+                41
+              ]
+            ],
+            "Subtle-stroke": [
+              [
+                41,
+                41,
+                41
+              ],
+              [
+                41,
+                41,
+                41
+              ]
+            ],
+            "Subtle-fill": [
+              [
+                41,
+                41,
+                41
+              ],
+              [
+                41,
+                41,
+                41
+              ]
+            ],
+            "Transparent-stroke": [
+              [
+                41,
+                41,
+                41
+              ],
+              [
+                41,
+                41,
+                41
+              ]
+            ],
+            "Transparent-fill": [
+              [
+                41,
+                41,
+                41
+              ],
+              [
+                41,
+                41,
+                41
+              ]
+            ]
+          }
+        },
+        "hover": {
+          "focus": {
+            "focused": true,
+            "focusVisible": true,
+            "pressed": false
+          },
+          "native": "4ee60189c18e9500f886837d6487e2e8f3798dc82f531cff4c566a88c483d7cd",
+          "differentPixels": 2628,
+          "styles": {
+            "Create": {
+              "color": "#ffffff",
+              "fontSize": 14.0,
+              "fontWeight": 600
+            },
+            "Blank document": {
+              "color": "#ffffff",
+              "fontSize": 12.0,
+              "fontWeight": 400
+            },
+            "Locked": {
+              "color": "#5c5c5c",
+              "fontSize": 14.0,
+              "fontWeight": 600
+            },
+            "Unavailable": {
+              "color": "#5c5c5c",
+              "fontSize": 12.0,
+              "fontWeight": 400
+            },
+            "Import": {
+              "color": "#ffffff",
+              "fontSize": 14.0,
+              "fontWeight": 600
+            },
+            "From disk": {
+              "color": "#ffffff",
+              "fontSize": 12.0,
+              "fontWeight": 400
+            },
+            "Small": {
+              "color": "#ffffff",
+              "fontSize": 14.0,
+              "fontWeight": 400
+            },
+            "Compact": {
+              "color": "#d6d6d6",
+              "fontSize": 12.0,
+              "fontWeight": 400
+            },
+            "Large": {
+              "color": "#ffffff",
+              "fontSize": 16.0,
+              "fontWeight": 600
+            },
+            "More information": {
+              "color": "#d6d6d6",
+              "fontSize": 14.0,
+              "fontWeight": 400
+            },
+            "Outline": {
+              "color": "#ffffff",
+              "fontSize": 14.0,
+              "fontWeight": 600
+            },
+            "Secondary text": {
+              "color": "#d6d6d6",
+              "fontSize": 12.0,
+              "fontWeight": 400
+            },
+            "Subtle": {
+              "color": "#d6d6d6",
+              "fontSize": 14.0,
+              "fontWeight": 600
+            },
+            "More details": {
+              "color": "#d6d6d6",
+              "fontSize": 12.0,
+              "fontWeight": 400
+            },
+            "Transparent": {
+              "color": "#d6d6d6",
+              "fontSize": 14.0,
+              "fontWeight": 600
+            },
+            "Learn more": {
+              "color": "#d6d6d6",
+              "fontSize": 12.0,
+              "fontWeight": 400
+            }
+          },
+          "samples": {
+            "Create-stroke": [
+              [
+                255,
+                255,
+                255
+              ],
+              [
+                255,
+                255,
+                255
+              ]
+            ],
+            "Create-fill": [
+              [
+                61,
+                61,
+                61
+              ],
+              [
+                61,
+                61,
+                61
+              ]
+            ],
+            "Locked-stroke": [
+              [
+                66,
+                66,
+                66
+              ],
+              [
+                66,
+                66,
+                66
+              ]
+            ],
+            "Locked-fill": [
+              [
+                20,
+                20,
+                20
+              ],
+              [
+                20,
+                20,
+                20
+              ]
+            ],
+            "Import-stroke": [
+              [
+                17,
+                94,
+                163
+              ],
+              [
+                17,
+                94,
+                163
+              ]
+            ],
+            "Import-fill": [
+              [
+                17,
+                94,
+                163
+              ],
+              [
+                17,
+                94,
+                163
+              ]
+            ],
+            "Small-stroke": [
+              [
+                102,
+                102,
+                102
+              ],
+              [
+                102,
+                102,
+                102
+              ]
+            ],
+            "Small-fill": [
+              [
+                41,
+                41,
+                41
+              ],
+              [
+                41,
+                41,
+                41
+              ]
+            ],
+            "Large-stroke": [
+              [
+                102,
+                102,
+                102
+              ],
+              [
+                102,
+                102,
+                102
+              ]
+            ],
+            "Large-fill": [
+              [
+                41,
+                41,
+                41
+              ],
+              [
+                41,
+                41,
+                41
+              ]
+            ],
+            "Outline-stroke": [
+              [
+                102,
+                102,
+                102
+              ],
+              [
+                102,
+                102,
+                102
+              ]
+            ],
+            "Outline-fill": [
+              [
+                41,
+                41,
+                41
+              ],
+              [
+                41,
+                41,
+                41
+              ]
+            ],
+            "Subtle-stroke": [
+              [
+                41,
+                41,
+                41
+              ],
+              [
+                41,
+                41,
+                41
+              ]
+            ],
+            "Subtle-fill": [
+              [
+                41,
+                41,
+                41
+              ],
+              [
+                41,
+                41,
+                41
+              ]
+            ],
+            "Transparent-stroke": [
+              [
+                41,
+                41,
+                41
+              ],
+              [
+                41,
+                41,
+                41
+              ]
+            ],
+            "Transparent-fill": [
+              [
+                41,
+                41,
+                41
+              ],
+              [
+                41,
+                41,
+                41
+              ]
+            ]
+          }
+        },
+        "press": {
+          "focus": {
+            "focused": true,
+            "focusVisible": true,
+            "pressed": true
+          },
+          "native": "0f3617b96fd9bf0e8d4516be103b9ca4f5bcb5fe0f0a2ce032cdbf251449f796",
+          "differentPixels": 3280,
+          "styles": {
+            "Create": {
+              "color": "#ffffff",
+              "fontSize": 14.0,
+              "fontWeight": 600
+            },
+            "Blank document": {
+              "color": "#ffffff",
+              "fontSize": 12.0,
+              "fontWeight": 400
+            },
+            "Locked": {
+              "color": "#5c5c5c",
+              "fontSize": 14.0,
+              "fontWeight": 600
+            },
+            "Unavailable": {
+              "color": "#5c5c5c",
+              "fontSize": 12.0,
+              "fontWeight": 400
+            },
+            "Import": {
+              "color": "#ffffff",
+              "fontSize": 14.0,
+              "fontWeight": 600
+            },
+            "From disk": {
+              "color": "#ffffff",
+              "fontSize": 12.0,
+              "fontWeight": 400
+            },
+            "Small": {
+              "color": "#ffffff",
+              "fontSize": 14.0,
+              "fontWeight": 400
+            },
+            "Compact": {
+              "color": "#d6d6d6",
+              "fontSize": 12.0,
+              "fontWeight": 400
+            },
+            "Large": {
+              "color": "#ffffff",
+              "fontSize": 16.0,
+              "fontWeight": 600
+            },
+            "More information": {
+              "color": "#d6d6d6",
+              "fontSize": 14.0,
+              "fontWeight": 400
+            },
+            "Outline": {
+              "color": "#ffffff",
+              "fontSize": 14.0,
+              "fontWeight": 600
+            },
+            "Secondary text": {
+              "color": "#d6d6d6",
+              "fontSize": 12.0,
+              "fontWeight": 400
+            },
+            "Subtle": {
+              "color": "#d6d6d6",
+              "fontSize": 14.0,
+              "fontWeight": 600
+            },
+            "More details": {
+              "color": "#d6d6d6",
+              "fontSize": 12.0,
+              "fontWeight": 400
+            },
+            "Transparent": {
+              "color": "#d6d6d6",
+              "fontSize": 14.0,
+              "fontWeight": 600
+            },
+            "Learn more": {
+              "color": "#d6d6d6",
+              "fontSize": 12.0,
+              "fontWeight": 400
+            }
+          },
+          "samples": {
+            "Create-stroke": [
+              [
+                255,
+                255,
+                255
+              ],
+              [
+                107,
+                107,
+                107
+              ]
+            ],
+            "Create-fill": [
+              [
+                31,
+                31,
+                31
+              ],
+              [
+                31,
+                31,
+                31
+              ]
+            ],
+            "Locked-stroke": [
+              [
+                66,
+                66,
+                66
+              ],
+              [
+                66,
+                66,
+                66
+              ]
+            ],
+            "Locked-fill": [
+              [
+                20,
+                20,
+                20
+              ],
+              [
+                20,
+                20,
+                20
+              ]
+            ],
+            "Import-stroke": [
+              [
+                17,
+                94,
+                163
+              ],
+              [
+                17,
+                94,
+                163
+              ]
+            ],
+            "Import-fill": [
+              [
+                17,
+                94,
+                163
+              ],
+              [
+                17,
+                94,
+                163
+              ]
+            ],
+            "Small-stroke": [
+              [
+                102,
+                102,
+                102
+              ],
+              [
+                102,
+                102,
+                102
+              ]
+            ],
+            "Small-fill": [
+              [
+                41,
+                41,
+                41
+              ],
+              [
+                41,
+                41,
+                41
+              ]
+            ],
+            "Large-stroke": [
+              [
+                102,
+                102,
+                102
+              ],
+              [
+                102,
+                102,
+                102
+              ]
+            ],
+            "Large-fill": [
+              [
+                41,
+                41,
+                41
+              ],
+              [
+                41,
+                41,
+                41
+              ]
+            ],
+            "Outline-stroke": [
+              [
+                102,
+                102,
+                102
+              ],
+              [
+                102,
+                102,
+                102
+              ]
+            ],
+            "Outline-fill": [
+              [
+                41,
+                41,
+                41
+              ],
+              [
+                41,
+                41,
+                41
+              ]
+            ],
+            "Subtle-stroke": [
+              [
+                41,
+                41,
+                41
+              ],
+              [
+                41,
+                41,
+                41
+              ]
+            ],
+            "Subtle-fill": [
+              [
+                41,
+                41,
+                41
+              ],
+              [
+                41,
+                41,
+                41
+              ]
+            ],
+            "Transparent-stroke": [
+              [
+                41,
+                41,
+                41
+              ],
+              [
+                41,
+                41,
+                41
+              ]
+            ],
+            "Transparent-fill": [
+              [
+                41,
+                41,
+                41
+              ],
+              [
+                41,
+                41,
+                41
+              ]
+            ]
+          }
+        }
+      }
+    },
+    "dark-2": {
+      "steps": 85,
+      "events": [
+        "Create",
+        "Import",
+        "Create"
+      ],
+      "boxes": [
+        {
+          "label": "Create",
+          "edgeError": 0.0,
+          "box": {
+            "height": 64.0,
+            "width": 111.84375,
+            "x": 16.0,
+            "y": 16.0
+          },
+          "secondary": {
+            "height": 12.0,
+            "width": 85.84375,
+            "x": 29.0,
+            "y": 51.0
+          }
+        },
+        {
+          "label": "Locked",
+          "edgeError": 0.0,
+          "box": {
+            "height": 64.0,
+            "width": 96.0,
+            "x": 16.0,
+            "y": 88.0
+          },
+          "secondary": {
+            "height": 12.0,
+            "width": 61.15625,
+            "x": 33.421875,
+            "y": 123.0
+          }
+        },
+        {
+          "label": "Import",
+          "edgeError": 0.0,
+          "box": {
+            "height": 72.0,
+            "width": 129.71875,
+            "x": 16.0,
+            "y": 160.0
+          },
+          "secondary": {
+            "height": 12.0,
+            "width": 51.71875,
+            "x": 81.0,
+            "y": 199.0
+          },
+          "icon": {
+            "height": 40.0,
+            "width": 40.0,
+            "x": 29.0,
+            "y": 175.0
+          }
+        },
+        {
+          "label": "Small",
+          "edgeError": 0.0,
+          "box": {
+            "height": 52.0,
+            "width": 65.578125,
+            "x": 16.0,
+            "y": 240.0
+          },
+          "secondary": {
+            "height": 12.0,
+            "width": 47.578125,
+            "x": 25.0,
+            "y": 269.0
+          }
+        },
+        {
+          "label": "Large",
+          "edgeError": 0.0,
+          "box": {
+            "height": 80.0,
+            "width": 195.015625,
+            "x": 16.0,
+            "y": 300.0
+          },
+          "secondary": {
+            "height": 14.0,
+            "width": 109.015625,
+            "x": 33.0,
+            "y": 343.0
+          },
+          "icon": {
+            "height": 40.0,
+            "width": 40.0,
+            "x": 154.015625,
+            "y": 319.0
+          }
+        },
+        {
+          "label": "Outline",
+          "edgeError": 0.0,
+          "box": {
+            "height": 64.0,
+            "width": 104.375,
+            "x": 16.0,
+            "y": 388.0
+          },
+          "secondary": {
+            "height": 12.0,
+            "width": 78.375,
+            "x": 29.0,
+            "y": 423.0
+          }
+        },
+        {
+          "label": "Subtle",
+          "edgeError": 0.0,
+          "box": {
+            "height": 64.0,
+            "width": 96.0,
+            "x": 16.0,
+            "y": 460.0
+          },
+          "secondary": {
+            "height": 12.0,
+            "width": 65.96875,
+            "x": 31.015625,
+            "y": 495.0
+          }
+        },
+        {
+          "label": "Transparent",
+          "edgeError": 0.0,
+          "box": {
+            "height": 64.0,
+            "width": 100.59375,
+            "x": 16.0,
+            "y": 532.0
+          },
+          "secondary": {
+            "height": 12.0,
+            "width": 74.59375,
+            "x": 29.0,
+            "y": 567.0
+          }
+        }
+      ],
+      "states": {
+        "rest": {
+          "focus": {
+            "focused": false,
+            "focusVisible": false,
+            "pressed": false
+          },
+          "native": "436eaac064e135d8f4aa0bbee7873c99d571d01eda7b9ac304a2e88b1a753360",
+          "differentPixels": 7848,
+          "styles": {
+            "Create": {
+              "color": "#ffffff",
+              "fontSize": 14.0,
+              "fontWeight": 600
+            },
+            "Blank document": {
+              "color": "#d6d6d6",
+              "fontSize": 12.0,
+              "fontWeight": 400
+            },
+            "Locked": {
+              "color": "#5c5c5c",
+              "fontSize": 14.0,
+              "fontWeight": 600
+            },
+            "Unavailable": {
+              "color": "#5c5c5c",
+              "fontSize": 12.0,
+              "fontWeight": 400
+            },
+            "Import": {
+              "color": "#ffffff",
+              "fontSize": 14.0,
+              "fontWeight": 600
+            },
+            "From disk": {
+              "color": "#ffffff",
+              "fontSize": 12.0,
+              "fontWeight": 400
+            },
+            "Small": {
+              "color": "#ffffff",
+              "fontSize": 14.0,
+              "fontWeight": 400
+            },
+            "Compact": {
+              "color": "#d6d6d6",
+              "fontSize": 12.0,
+              "fontWeight": 400
+            },
+            "Large": {
+              "color": "#ffffff",
+              "fontSize": 16.0,
+              "fontWeight": 600
+            },
+            "More information": {
+              "color": "#d6d6d6",
+              "fontSize": 14.0,
+              "fontWeight": 400
+            },
+            "Outline": {
+              "color": "#ffffff",
+              "fontSize": 14.0,
+              "fontWeight": 600
+            },
+            "Secondary text": {
+              "color": "#d6d6d6",
+              "fontSize": 12.0,
+              "fontWeight": 400
+            },
+            "Subtle": {
+              "color": "#d6d6d6",
+              "fontSize": 14.0,
+              "fontWeight": 600
+            },
+            "More details": {
+              "color": "#d6d6d6",
+              "fontSize": 12.0,
+              "fontWeight": 400
+            },
+            "Transparent": {
+              "color": "#d6d6d6",
+              "fontSize": 14.0,
+              "fontWeight": 600
+            },
+            "Learn more": {
+              "color": "#d6d6d6",
+              "fontSize": 12.0,
+              "fontWeight": 400
+            }
+          },
+          "samples": {
+            "Create-stroke": [
+              [
+                102,
+                102,
+                102
+              ],
+              [
+                102,
+                102,
+                102
+              ]
+            ],
+            "Create-fill": [
+              [
+                41,
+                41,
+                41
+              ],
+              [
+                41,
+                41,
+                41
+              ]
+            ],
+            "Locked-stroke": [
+              [
+                66,
+                66,
+                66
+              ],
+              [
+                66,
+                66,
+                66
+              ]
+            ],
+            "Locked-fill": [
+              [
+                20,
+                20,
+                20
+              ],
+              [
+                20,
+                20,
+                20
+              ]
+            ],
+            "Import-stroke": [
+              [
+                17,
+                94,
+                163
+              ],
+              [
+                17,
+                94,
+                163
+              ]
+            ],
+            "Import-fill": [
+              [
+                17,
+                94,
+                163
+              ],
+              [
+                17,
+                94,
+                163
+              ]
+            ],
+            "Small-stroke": [
+              [
+                102,
+                102,
+                102
+              ],
+              [
+                102,
+                102,
+                102
+              ]
+            ],
+            "Small-fill": [
+              [
+                41,
+                41,
+                41
+              ],
+              [
+                41,
+                41,
+                41
+              ]
+            ],
+            "Large-stroke": [
+              [
+                102,
+                102,
+                102
+              ],
+              [
+                102,
+                102,
+                102
+              ]
+            ],
+            "Large-fill": [
+              [
+                41,
+                41,
+                41
+              ],
+              [
+                41,
+                41,
+                41
+              ]
+            ],
+            "Outline-stroke": [
+              [
+                102,
+                102,
+                102
+              ],
+              [
+                102,
+                102,
+                102
+              ]
+            ],
+            "Outline-fill": [
+              [
+                41,
+                41,
+                41
+              ],
+              [
+                41,
+                41,
+                41
+              ]
+            ],
+            "Subtle-stroke": [
+              [
+                41,
+                41,
+                41
+              ],
+              [
+                41,
+                41,
+                41
+              ]
+            ],
+            "Subtle-fill": [
+              [
+                41,
+                41,
+                41
+              ],
+              [
+                41,
+                41,
+                41
+              ]
+            ],
+            "Transparent-stroke": [
+              [
+                41,
+                41,
+                41
+              ],
+              [
+                41,
+                41,
+                41
+              ]
+            ],
+            "Transparent-fill": [
+              [
+                41,
+                41,
+                41
+              ],
+              [
+                41,
+                41,
+                41
+              ]
+            ]
+          }
+        },
+        "focus": {
+          "focus": {
+            "focused": true,
+            "focusVisible": true,
+            "pressed": false
+          },
+          "native": "8388c037aa248edb54c17a918197418e88aa3946e379cb7bfd69482fc178a527",
+          "differentPixels": 7912,
+          "styles": {
+            "Create": {
+              "color": "#ffffff",
+              "fontSize": 14.0,
+              "fontWeight": 600
+            },
+            "Blank document": {
+              "color": "#d6d6d6",
+              "fontSize": 12.0,
+              "fontWeight": 400
+            },
+            "Locked": {
+              "color": "#5c5c5c",
+              "fontSize": 14.0,
+              "fontWeight": 600
+            },
+            "Unavailable": {
+              "color": "#5c5c5c",
+              "fontSize": 12.0,
+              "fontWeight": 400
+            },
+            "Import": {
+              "color": "#ffffff",
+              "fontSize": 14.0,
+              "fontWeight": 600
+            },
+            "From disk": {
+              "color": "#ffffff",
+              "fontSize": 12.0,
+              "fontWeight": 400
+            },
+            "Small": {
+              "color": "#ffffff",
+              "fontSize": 14.0,
+              "fontWeight": 400
+            },
+            "Compact": {
+              "color": "#d6d6d6",
+              "fontSize": 12.0,
+              "fontWeight": 400
+            },
+            "Large": {
+              "color": "#ffffff",
+              "fontSize": 16.0,
+              "fontWeight": 600
+            },
+            "More information": {
+              "color": "#d6d6d6",
+              "fontSize": 14.0,
+              "fontWeight": 400
+            },
+            "Outline": {
+              "color": "#ffffff",
+              "fontSize": 14.0,
+              "fontWeight": 600
+            },
+            "Secondary text": {
+              "color": "#d6d6d6",
+              "fontSize": 12.0,
+              "fontWeight": 400
+            },
+            "Subtle": {
+              "color": "#d6d6d6",
+              "fontSize": 14.0,
+              "fontWeight": 600
+            },
+            "More details": {
+              "color": "#d6d6d6",
+              "fontSize": 12.0,
+              "fontWeight": 400
+            },
+            "Transparent": {
+              "color": "#d6d6d6",
+              "fontSize": 14.0,
+              "fontWeight": 600
+            },
+            "Learn more": {
+              "color": "#d6d6d6",
+              "fontSize": 12.0,
+              "fontWeight": 400
+            }
+          },
+          "samples": {
+            "Create-stroke": [
+              [
+                255,
+                255,
+                255
+              ],
+              [
+                255,
+                255,
+                255
+              ]
+            ],
+            "Create-fill": [
+              [
+                41,
+                41,
+                41
+              ],
+              [
+                41,
+                41,
+                41
+              ]
+            ],
+            "Locked-stroke": [
+              [
+                66,
+                66,
+                66
+              ],
+              [
+                66,
+                66,
+                66
+              ]
+            ],
+            "Locked-fill": [
+              [
+                20,
+                20,
+                20
+              ],
+              [
+                20,
+                20,
+                20
+              ]
+            ],
+            "Import-stroke": [
+              [
+                17,
+                94,
+                163
+              ],
+              [
+                17,
+                94,
+                163
+              ]
+            ],
+            "Import-fill": [
+              [
+                17,
+                94,
+                163
+              ],
+              [
+                17,
+                94,
+                163
+              ]
+            ],
+            "Small-stroke": [
+              [
+                102,
+                102,
+                102
+              ],
+              [
+                102,
+                102,
+                102
+              ]
+            ],
+            "Small-fill": [
+              [
+                41,
+                41,
+                41
+              ],
+              [
+                41,
+                41,
+                41
+              ]
+            ],
+            "Large-stroke": [
+              [
+                102,
+                102,
+                102
+              ],
+              [
+                102,
+                102,
+                102
+              ]
+            ],
+            "Large-fill": [
+              [
+                41,
+                41,
+                41
+              ],
+              [
+                41,
+                41,
+                41
+              ]
+            ],
+            "Outline-stroke": [
+              [
+                102,
+                102,
+                102
+              ],
+              [
+                102,
+                102,
+                102
+              ]
+            ],
+            "Outline-fill": [
+              [
+                41,
+                41,
+                41
+              ],
+              [
+                41,
+                41,
+                41
+              ]
+            ],
+            "Subtle-stroke": [
+              [
+                41,
+                41,
+                41
+              ],
+              [
+                41,
+                41,
+                41
+              ]
+            ],
+            "Subtle-fill": [
+              [
+                41,
+                41,
+                41
+              ],
+              [
+                41,
+                41,
+                41
+              ]
+            ],
+            "Transparent-stroke": [
+              [
+                41,
+                41,
+                41
+              ],
+              [
+                41,
+                41,
+                41
+              ]
+            ],
+            "Transparent-fill": [
+              [
+                41,
+                41,
+                41
+              ],
+              [
+                41,
+                41,
+                41
+              ]
+            ]
+          }
+        },
+        "hover": {
+          "focus": {
+            "focused": true,
+            "focusVisible": true,
+            "pressed": false
+          },
+          "native": "b0a4ace637cffa51068e1255078637c8e8db28196ea8fa2f15dfb8669ec349c8",
+          "differentPixels": 6965,
+          "styles": {
+            "Create": {
+              "color": "#ffffff",
+              "fontSize": 14.0,
+              "fontWeight": 600
+            },
+            "Blank document": {
+              "color": "#ffffff",
+              "fontSize": 12.0,
+              "fontWeight": 400
+            },
+            "Locked": {
+              "color": "#5c5c5c",
+              "fontSize": 14.0,
+              "fontWeight": 600
+            },
+            "Unavailable": {
+              "color": "#5c5c5c",
+              "fontSize": 12.0,
+              "fontWeight": 400
+            },
+            "Import": {
+              "color": "#ffffff",
+              "fontSize": 14.0,
+              "fontWeight": 600
+            },
+            "From disk": {
+              "color": "#ffffff",
+              "fontSize": 12.0,
+              "fontWeight": 400
+            },
+            "Small": {
+              "color": "#ffffff",
+              "fontSize": 14.0,
+              "fontWeight": 400
+            },
+            "Compact": {
+              "color": "#d6d6d6",
+              "fontSize": 12.0,
+              "fontWeight": 400
+            },
+            "Large": {
+              "color": "#ffffff",
+              "fontSize": 16.0,
+              "fontWeight": 600
+            },
+            "More information": {
+              "color": "#d6d6d6",
+              "fontSize": 14.0,
+              "fontWeight": 400
+            },
+            "Outline": {
+              "color": "#ffffff",
+              "fontSize": 14.0,
+              "fontWeight": 600
+            },
+            "Secondary text": {
+              "color": "#d6d6d6",
+              "fontSize": 12.0,
+              "fontWeight": 400
+            },
+            "Subtle": {
+              "color": "#d6d6d6",
+              "fontSize": 14.0,
+              "fontWeight": 600
+            },
+            "More details": {
+              "color": "#d6d6d6",
+              "fontSize": 12.0,
+              "fontWeight": 400
+            },
+            "Transparent": {
+              "color": "#d6d6d6",
+              "fontSize": 14.0,
+              "fontWeight": 600
+            },
+            "Learn more": {
+              "color": "#d6d6d6",
+              "fontSize": 12.0,
+              "fontWeight": 400
+            }
+          },
+          "samples": {
+            "Create-stroke": [
+              [
+                255,
+                255,
+                255
+              ],
+              [
+                255,
+                255,
+                255
+              ]
+            ],
+            "Create-fill": [
+              [
+                61,
+                61,
+                61
+              ],
+              [
+                61,
+                61,
+                61
+              ]
+            ],
+            "Locked-stroke": [
+              [
+                66,
+                66,
+                66
+              ],
+              [
+                66,
+                66,
+                66
+              ]
+            ],
+            "Locked-fill": [
+              [
+                20,
+                20,
+                20
+              ],
+              [
+                20,
+                20,
+                20
+              ]
+            ],
+            "Import-stroke": [
+              [
+                17,
+                94,
+                163
+              ],
+              [
+                17,
+                94,
+                163
+              ]
+            ],
+            "Import-fill": [
+              [
+                17,
+                94,
+                163
+              ],
+              [
+                17,
+                94,
+                163
+              ]
+            ],
+            "Small-stroke": [
+              [
+                102,
+                102,
+                102
+              ],
+              [
+                102,
+                102,
+                102
+              ]
+            ],
+            "Small-fill": [
+              [
+                41,
+                41,
+                41
+              ],
+              [
+                41,
+                41,
+                41
+              ]
+            ],
+            "Large-stroke": [
+              [
+                102,
+                102,
+                102
+              ],
+              [
+                102,
+                102,
+                102
+              ]
+            ],
+            "Large-fill": [
+              [
+                41,
+                41,
+                41
+              ],
+              [
+                41,
+                41,
+                41
+              ]
+            ],
+            "Outline-stroke": [
+              [
+                102,
+                102,
+                102
+              ],
+              [
+                102,
+                102,
+                102
+              ]
+            ],
+            "Outline-fill": [
+              [
+                41,
+                41,
+                41
+              ],
+              [
+                41,
+                41,
+                41
+              ]
+            ],
+            "Subtle-stroke": [
+              [
+                41,
+                41,
+                41
+              ],
+              [
+                41,
+                41,
+                41
+              ]
+            ],
+            "Subtle-fill": [
+              [
+                41,
+                41,
+                41
+              ],
+              [
+                41,
+                41,
+                41
+              ]
+            ],
+            "Transparent-stroke": [
+              [
+                41,
+                41,
+                41
+              ],
+              [
+                41,
+                41,
+                41
+              ]
+            ],
+            "Transparent-fill": [
+              [
+                41,
+                41,
+                41
+              ],
+              [
+                41,
+                41,
+                41
+              ]
+            ]
+          }
+        },
+        "press": {
+          "focus": {
+            "focused": true,
+            "focusVisible": true,
+            "pressed": true
+          },
+          "native": "c3278f7c46372a3a0368c1e6cdfe49149b328830e0ecbfbdd310e708886a24f3",
+          "differentPixels": 9629,
+          "styles": {
+            "Create": {
+              "color": "#ffffff",
+              "fontSize": 14.0,
+              "fontWeight": 600
+            },
+            "Blank document": {
+              "color": "#ffffff",
+              "fontSize": 12.0,
+              "fontWeight": 400
+            },
+            "Locked": {
+              "color": "#5c5c5c",
+              "fontSize": 14.0,
+              "fontWeight": 600
+            },
+            "Unavailable": {
+              "color": "#5c5c5c",
+              "fontSize": 12.0,
+              "fontWeight": 400
+            },
+            "Import": {
+              "color": "#ffffff",
+              "fontSize": 14.0,
+              "fontWeight": 600
+            },
+            "From disk": {
+              "color": "#ffffff",
+              "fontSize": 12.0,
+              "fontWeight": 400
+            },
+            "Small": {
+              "color": "#ffffff",
+              "fontSize": 14.0,
+              "fontWeight": 400
+            },
+            "Compact": {
+              "color": "#d6d6d6",
+              "fontSize": 12.0,
+              "fontWeight": 400
+            },
+            "Large": {
+              "color": "#ffffff",
+              "fontSize": 16.0,
+              "fontWeight": 600
+            },
+            "More information": {
+              "color": "#d6d6d6",
+              "fontSize": 14.0,
+              "fontWeight": 400
+            },
+            "Outline": {
+              "color": "#ffffff",
+              "fontSize": 14.0,
+              "fontWeight": 600
+            },
+            "Secondary text": {
+              "color": "#d6d6d6",
+              "fontSize": 12.0,
+              "fontWeight": 400
+            },
+            "Subtle": {
+              "color": "#d6d6d6",
+              "fontSize": 14.0,
+              "fontWeight": 600
+            },
+            "More details": {
+              "color": "#d6d6d6",
+              "fontSize": 12.0,
+              "fontWeight": 400
+            },
+            "Transparent": {
+              "color": "#d6d6d6",
+              "fontSize": 14.0,
+              "fontWeight": 600
+            },
+            "Learn more": {
+              "color": "#d6d6d6",
+              "fontSize": 12.0,
+              "fontWeight": 400
+            }
+          },
+          "samples": {
+            "Create-stroke": [
+              [
+                255,
+                255,
+                255
+              ],
+              [
+                107,
+                107,
+                107
+              ]
+            ],
+            "Create-fill": [
+              [
+                31,
+                31,
+                31
+              ],
+              [
+                31,
+                31,
+                31
+              ]
+            ],
+            "Locked-stroke": [
+              [
+                66,
+                66,
+                66
+              ],
+              [
+                66,
+                66,
+                66
+              ]
+            ],
+            "Locked-fill": [
+              [
+                20,
+                20,
+                20
+              ],
+              [
+                20,
+                20,
+                20
+              ]
+            ],
+            "Import-stroke": [
+              [
+                17,
+                94,
+                163
+              ],
+              [
+                17,
+                94,
+                163
+              ]
+            ],
+            "Import-fill": [
+              [
+                17,
+                94,
+                163
+              ],
+              [
+                17,
+                94,
+                163
+              ]
+            ],
+            "Small-stroke": [
+              [
+                102,
+                102,
+                102
+              ],
+              [
+                102,
+                102,
+                102
+              ]
+            ],
+            "Small-fill": [
+              [
+                41,
+                41,
+                41
+              ],
+              [
+                41,
+                41,
+                41
+              ]
+            ],
+            "Large-stroke": [
+              [
+                102,
+                102,
+                102
+              ],
+              [
+                102,
+                102,
+                102
+              ]
+            ],
+            "Large-fill": [
+              [
+                41,
+                41,
+                41
+              ],
+              [
+                41,
+                41,
+                41
+              ]
+            ],
+            "Outline-stroke": [
+              [
+                102,
+                102,
+                102
+              ],
+              [
+                102,
+                102,
+                102
+              ]
+            ],
+            "Outline-fill": [
+              [
+                41,
+                41,
+                41
+              ],
+              [
+                41,
+                41,
+                41
+              ]
+            ],
+            "Subtle-stroke": [
+              [
+                41,
+                41,
+                41
+              ],
+              [
+                41,
+                41,
+                41
+              ]
+            ],
+            "Subtle-fill": [
+              [
+                41,
+                41,
+                41
+              ],
+              [
+                41,
+                41,
+                41
+              ]
+            ],
+            "Transparent-stroke": [
+              [
+                41,
+                41,
+                41
+              ],
+              [
+                41,
+                41,
+                41
+              ]
+            ],
+            "Transparent-fill": [
+              [
+                41,
+                41,
+                41
+              ],
+              [
+                41,
+                41,
+                41
+              ]
+            ]
+          }
+        }
+      }
+    }
+  },
+  "issues": [
+    [
+      "light-1",
+      "rest",
+      "pixels",
+      1065
+    ],
+    [
+      "light-1",
+      "focus",
+      "pixels",
+      1089
+    ],
+    [
+      "light-1",
+      "hover",
+      "pixels",
+      1247
+    ],
+    [
+      "light-1",
+      "press",
+      "focus",
+      {
+        "focused": true,
+        "focusVisible": true,
+        "pressed": true
+      }
+    ],
+    [
+      "light-1",
+      "press",
+      "pixels",
+      1747
+    ],
+    [
+      "light-1",
+      "press",
+      "Create",
+      "stroke",
+      [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          179,
+          179,
+          179
+        ]
+      ]
+    ],
+    [
+      "light-2",
+      "rest",
+      "pixels",
+      3594
+    ],
+    [
+      "light-2",
+      "focus",
+      "pixels",
+      3654
+    ],
+    [
+      "light-2",
+      "hover",
+      "pixels",
+      3931
+    ],
+    [
+      "light-2",
+      "press",
+      "focus",
+      {
+        "focused": true,
+        "focusVisible": true,
+        "pressed": true
+      }
+    ],
+    [
+      "light-2",
+      "press",
+      "pixels",
+      6336
+    ],
+    [
+      "light-2",
+      "press",
+      "Create",
+      "stroke",
+      [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          179,
+          179,
+          179
+        ]
+      ]
+    ],
+    [
+      "dark-1",
+      "rest",
+      "pixels",
+      2942
+    ],
+    [
+      "dark-1",
+      "focus",
+      "pixels",
+      2966
+    ],
+    [
+      "dark-1",
+      "hover",
+      "pixels",
+      2628
+    ],
+    [
+      "dark-1",
+      "press",
+      "focus",
+      {
+        "focused": true,
+        "focusVisible": true,
+        "pressed": true
+      }
+    ],
+    [
+      "dark-1",
+      "press",
+      "pixels",
+      3280
+    ],
+    [
+      "dark-1",
+      "press",
+      "Create",
+      "stroke",
+      [
+        [
+          255,
+          255,
+          255
+        ],
+        [
+          107,
+          107,
+          107
+        ]
+      ]
+    ],
+    [
+      "dark-2",
+      "rest",
+      "pixels",
+      7848
+    ],
+    [
+      "dark-2",
+      "focus",
+      "pixels",
+      7912
+    ],
+    [
+      "dark-2",
+      "hover",
+      "pixels",
+      6965
+    ],
+    [
+      "dark-2",
+      "press",
+      "focus",
+      {
+        "focused": true,
+        "focusVisible": true,
+        "pressed": true
+      }
+    ],
+    [
+      "dark-2",
+      "press",
+      "pixels",
+      9629
+    ],
+    [
+      "dark-2",
+      "press",
+      "Create",
+      "stroke",
+      [
+        [
+          255,
+          255,
+          255
+        ],
+        [
+          107,
+          107,
+          107
+        ]
+      ]
+    ]
+  ]
+}

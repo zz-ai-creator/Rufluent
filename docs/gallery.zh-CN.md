@@ -59,4 +59,16 @@ RTheme 提供组件依赖的 CSS 变量。使用 RText 获取 Fluent 排版，�
 
 [键盘](../apps/gallery/smoke.json)和[指针](../apps/gallery/pointer.json)场景使用不同方式激活搜索结果，再验证相同的状态变化。[独立对照样本](../apps/fixtures)保留在图库包之外，沿用原有直接源码导入方式复测历史数据。
 
-在工作区根目录运行 `python tools/gallery_checks.py ruvue --ruvis-path ../Ruvis` 可重新生成[图库结果](../catalog/gallery.json)。脚本比较两套引擎的七组截图，并核对两种操作路径的事件顺序与参数。语言示例仅覆盖文本与方向，未验证整套界面的翻译、输入法组合输入或字形覆盖。
+在工作区根目录运行 `python tools/gallery_checks.py ruvue --ruvis-path ../Ruvis` 可重新生成[图库结果](../catalog/gallery.json)。脚本比较两套引擎的十三组截图，并核对两种操作路径的事件顺序与参数。语言示例仅覆盖文本与方向，未验证整套界面的翻译、输入法组合输入或字形覆盖。
+
+[卡片](cards.zh-CN.md)页面展示页头、预览、页脚及三个可独立操作的按钮。
+
+Options 页的 Shared selection 标签关联复选框。离开页面时卸载控件，保留共享模型中的值。截图测试同时验证关联的目标 ID。
+
+Buttons 页提供 More actions 菜单。打开后按向下方向键和回车选择 Save，命令计数增加一次，焦点返回触发按钮。
+
+Create 和 Import 复合按钮每次激活都会让命令计数增加一次。
+
+Pinned 与 Checked、Enabled 共享同一个布尔值。鼠标点击 Pinned 后按空格可恢复原值。
+
+Run 执行主命令，Run options 单独打开菜单。选择 Repeat 后计数增加一次，焦点回到 Run options。

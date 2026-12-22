@@ -1,6 +1,6 @@
 {
   "engine": "v8",
-  "cliSha256": "8345c717103b99cbd0374da6978593389cddc3a0fde76a8627a578abf84dfd69",
+  "cliSha256": "72ed3e60570fcc31a42ee1530ce477695f3cc3979e1df8e7c58ba11e691b1369",
   "version": "9.75.0",
   "cases": {
     "light-1": {
@@ -730,14 +730,14 @@
   },
   "issues": [],
   "sources": {
-    "examples/presence-badge/Custom.ruvue": "d778958daaccc2add350291f4142db62f7e0d0093eeaf532ae9b4d748f00e8aa",
-    "apps/fixtures/presence-badge/Custom.ruvue": "cf45856b1cae10a7ae675c2c9fcd9053aa07c01bba2a567242e1bbc2207fc3ed",
+    "examples/presence-badge/Custom.ruvue": "6bc178a03f9cb6f30cd7e9db622544b4b7cdde348bfaab34f67347ca2185a84b",
+    "apps/fixtures/presence-badge/Custom.ruvue": "a5aa6415a515e94f7c2150ec50a2326677e39c2d6bc5fb8cf6c061cda3c7842c",
     "catalog/presence-slot-react.json": "797207a8f8be2bd85d3c593827f7796bda8535c2951afbe63a8f784bffda1303",
-    "examples/probes/AvatarRole.ruvue": "a141527ffbe885a377934af30a6004b298998f3d5a956536bf0cc41e8ddac87a",
-    "tools/presence_slot.py": "92d4f33d2f4105679039109da6cc37c754b98e21fddf255b89c4053f1c2a1e48",
+    "examples/probes/AvatarRole.ruvue": "2130066d53d93485dd12e6c967c8dada886a132b974c9d3addd8a7ebaee99463",
+    "tools/presence_slot.py": "fb46a0dd57658127f7eeecf23ee3e9be2890acadd01a3c637fc0fbfd34c7c6ca",
     "tools/preview.py": "77d19d5823b1c66f26911b0f5eb45f061332560c4773998e5d6f829a4b676243",
-    "crates/rufluent/components/feedback/PresenceBadge.ruvue": "1b42d438c0ada2cca6dae6eddbf3b6f59ab6e4297791507b9537f16bd6d0f8da",
-    "crates/rufluent/components/Theme.ruvue": "9722f7d9752969c9ee2a418fa242b703df13e8fd1b1ecc86a7dc30f2956e384b",
+    "crates/rufluent/components/feedback/RPresenceBadge.ruvue": "babf4c1588ddcd2888924569985aa5f6ca671613fa9abc42a922c476b412192b",
+    "crates/rufluent/components/RTheme.ruvue": "9722f7d9752969c9ee2a418fa242b703df13e8fd1b1ecc86a7dc30f2956e384b",
     "tools/reference/presence-slot.cjs": "8e870a5cda42310c690422f48b4eac08cb50799da5f777a91792ddb63e24e673",
     "tools/reference/presence-slot.jsx": "76a116978560416a875cf109494be4e1acd37eae756184bc3251bef240ffe08b",
     "tools/reference/stable.cjs": "c8ad7ca241ac44693449bdefa43a9a9eed466e94f1b415799598702ef31a607c",

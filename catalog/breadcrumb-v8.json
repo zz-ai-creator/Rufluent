@@ -2,17 +2,17 @@
   "version": "9.75.0",
   "browser": "159.0.8154.59",
   "engine": "v8",
-  "cliSha256": "56a9587153ebe29fa693fa7af051a32db257f9b0222b31b1f25fc492b4ee3262",
+  "cliSha256": "ba98e8103e82dc3a21fa690d8c32864983ec43d58707ba4f07ecbc3ee5e91365",
   "sources": {
-    "examples/breadcrumb/App.ruvue": "56e31716ebe1e57468c02b7bfa33db748c00146312fe33be91c8be64e7119404",
-    "examples/breadcrumb/Trails.ruvue": "75ded331db5f7dbeb31d32bec8826df9add4d050c879936f287cd91ddfdef989",
-    "tools/breadcrumb.py": "e46cc49a3d304c309bd18588d88c29c953e42fa374b16642114b2e511359dca0",
+    "examples/breadcrumb/App.ruvue": "ad0c5f60c40b9e8e302dae10b579ce27a93611163d3322321709f07d1dd9bc5c",
+    "examples/breadcrumb/Trails.ruvue": "a4a0b56da0d9f106d7d877ad1e817ffeedaefa97bf5553e1ae456eb8f0656859",
+    "tools/breadcrumb.py": "e102ce1440c4a06bce390dabf562d8226098cb4d4282d73b1957150c1e094bbf",
     "tools/preview.py": "77d19d5823b1c66f26911b0f5eb45f061332560c4773998e5d6f829a4b676243",
-    "crates/rufluent/components/Theme.ruvue": "9722f7d9752969c9ee2a418fa242b703df13e8fd1b1ecc86a7dc30f2956e384b",
-    "crates/rufluent/components/navigation/Breadcrumb.ruvue": "786d683a12b400b7816d031b9a02e17e8e663244fa60e987266590293cf46d8b",
-    "crates/rufluent/components/navigation/BreadcrumbButton.ruvue": "b0301ab4ceecd39ee1bdc42335e90f3aba164b63a8db153935b01b4ba04fe1b6",
-    "crates/rufluent/components/navigation/BreadcrumbDivider.ruvue": "85a12d9c888f288f370fdf412f4e6e9f3a28f6659aa4cd9142c5dc2caa3a96a8",
-    "crates/rufluent/components/navigation/BreadcrumbItem.ruvue": "dfbea518f1b4473aee01bb7f5fbcbe2a11c260fae4a1ecb7360898bb8ee833ac",
+    "crates/rufluent/components/RTheme.ruvue": "9722f7d9752969c9ee2a418fa242b703df13e8fd1b1ecc86a7dc30f2956e384b",
+    "crates/rufluent/components/navigation/RBreadcrumb.ruvue": "786d683a12b400b7816d031b9a02e17e8e663244fa60e987266590293cf46d8b",
+    "crates/rufluent/components/navigation/RBreadcrumbButton.ruvue": "de334c4c905c8e3dae98b05fcfca6de1337270ae331a86115f0ce7170a891532",
+    "crates/rufluent/components/navigation/RBreadcrumbDivider.ruvue": "f60584bec1c93045d41e6f18587ad0c587f0146a4d11163a3ca4570ce28eb0fc",
+    "crates/rufluent/components/navigation/RBreadcrumbItem.ruvue": "dadad99e90b82f8bc94c654a24e3441374b6b149f96a0cd5542681e847467863",
     "tools/reference/breadcrumb.cjs": "a2dfd6e18344ea3cc46a5a78406747efd7a628a19815c57dca384d3773ec1aef",
     "tools/reference/breadcrumb.jsx": "7496483f9502ca7ef73c3adfcb0d6152f2d2865af8df7e1c58dbd1c743c60c19",
     "tools/reference/stable.cjs": "c8ad7ca241ac44693449bdefa43a9a9eed466e94f1b415799598702ef31a607c",
@@ -518,7 +518,7 @@
               ]
             ]
           ],
-          "changedPixels": 1691
+          "changedPixels": 1699
         },
         "hover": {
           "reference": {
@@ -988,7 +988,7 @@
               ]
             ]
           ],
-          "changedPixels": 1691
+          "changedPixels": 1699
         },
         "press": {
           "reference": {
@@ -1458,7 +1458,7 @@
               ]
             ]
           ],
-          "changedPixels": 1691
+          "changedPixels": 1699
         },
         "release": {
           "reference": {
@@ -1930,7 +1930,7 @@
               ]
             ]
           ],
-          "changedPixels": 1691
+          "changedPixels": 1699
         },
         "current": {
           "reference": {
@@ -2402,7 +2402,7 @@
               ]
             ]
           ],
-          "changedPixels": 1691
+          "changedPixels": 1699
         },
         "tab": {
           "reference": {
@@ -2874,7 +2874,7 @@
               ]
             ]
           ],
-          "changedPixels": 1738
+          "changedPixels": 1746
         },
         "enter": {
           "reference": {
@@ -3347,7 +3347,7 @@
               ]
             ]
           ],
-          "changedPixels": 1738
+          "changedPixels": 1746
         },
         "space": {
           "reference": {
@@ -3821,7 +3821,7 @@
               ]
             ]
           ],
-          "changedPixels": 1738
+          "changedPixels": 1746
         },
         "next": {
           "reference": {
@@ -4295,7 +4295,7 @@
               ]
             ]
           ],
-          "changedPixels": 1737
+          "changedPixels": 1745
         }
       },
       "geometry": [
@@ -5134,7 +5134,7 @@
               ]
             ]
           ],
-          "changedPixels": 4812
+          "changedPixels": 4802
         },
         "hover": {
           "reference": {
@@ -5604,7 +5604,7 @@
               ]
             ]
           ],
-          "changedPixels": 4812
+          "changedPixels": 4802
         },
         "press": {
           "reference": {
@@ -6074,7 +6074,7 @@
               ]
             ]
           ],
-          "changedPixels": 4812
+          "changedPixels": 4802
         },
         "release": {
           "reference": {
@@ -6546,7 +6546,7 @@
               ]
             ]
           ],
-          "changedPixels": 4812
+          "changedPixels": 4802
         },
         "current": {
           "reference": {
@@ -7018,7 +7018,7 @@
               ]
             ]
           ],
-          "changedPixels": 4812
+          "changedPixels": 4802
         },
         "tab": {
           "reference": {
@@ -7490,7 +7490,7 @@
               ]
             ]
           ],
-          "changedPixels": 4932
+          "changedPixels": 4922
         },
         "enter": {
           "reference": {
@@ -7963,7 +7963,7 @@
               ]
             ]
           ],
-          "changedPixels": 4932
+          "changedPixels": 4922
         },
         "space": {
           "reference": {
@@ -8437,7 +8437,7 @@
               ]
             ]
           ],
-          "changedPixels": 4932
+          "changedPixels": 4922
         },
         "next": {
           "reference": {
@@ -8911,7 +8911,7 @@
               ]
             ]
           ],
-          "changedPixels": 4932
+          "changedPixels": 4922
         }
       },
       "geometry": [
@@ -9750,7 +9750,7 @@
               ]
             ]
           ],
-          "changedPixels": 2209
+          "changedPixels": 2211
         },
         "hover": {
           "reference": {
@@ -10220,7 +10220,7 @@
               ]
             ]
           ],
-          "changedPixels": 2209
+          "changedPixels": 2211
         },
         "press": {
           "reference": {
@@ -10690,7 +10690,7 @@
               ]
             ]
           ],
-          "changedPixels": 2209
+          "changedPixels": 2211
         },
         "release": {
           "reference": {
@@ -11162,7 +11162,7 @@
               ]
             ]
           ],
-          "changedPixels": 2209
+          "changedPixels": 2211
         },
         "current": {
           "reference": {
@@ -11634,7 +11634,7 @@
               ]
             ]
           ],
-          "changedPixels": 2209
+          "changedPixels": 2211
         },
         "tab": {
           "reference": {
@@ -12106,7 +12106,7 @@
               ]
             ]
           ],
-          "changedPixels": 2256
+          "changedPixels": 2258
         },
         "enter": {
           "reference": {
@@ -12579,7 +12579,7 @@
               ]
             ]
           ],
-          "changedPixels": 2256
+          "changedPixels": 2258
         },
         "space": {
           "reference": {
@@ -13053,7 +13053,7 @@
               ]
             ]
           ],
-          "changedPixels": 2256
+          "changedPixels": 2258
         },
         "next": {
           "reference": {
@@ -13527,7 +13527,7 @@
               ]
             ]
           ],
-          "changedPixels": 2255
+          "changedPixels": 2257
         }
       },
       "geometry": [
@@ -14366,7 +14366,7 @@
               ]
             ]
           ],
-          "changedPixels": 5992
+          "changedPixels": 5934
         },
         "hover": {
           "reference": {
@@ -14836,7 +14836,7 @@
               ]
             ]
           ],
-          "changedPixels": 5992
+          "changedPixels": 5934
         },
         "press": {
           "reference": {
@@ -15306,7 +15306,7 @@
               ]
             ]
           ],
-          "changedPixels": 5992
+          "changedPixels": 5934
         },
         "release": {
           "reference": {
@@ -15778,7 +15778,7 @@
               ]
             ]
           ],
-          "changedPixels": 5992
+          "changedPixels": 5934
         },
         "current": {
           "reference": {
@@ -16250,7 +16250,7 @@
               ]
             ]
           ],
-          "changedPixels": 5992
+          "changedPixels": 5934
         },
         "tab": {
           "reference": {
@@ -16722,7 +16722,7 @@
               ]
             ]
           ],
-          "changedPixels": 6112
+          "changedPixels": 6054
         },
         "enter": {
           "reference": {
@@ -17195,7 +17195,7 @@
               ]
             ]
           ],
-          "changedPixels": 6112
+          "changedPixels": 6054
         },
         "space": {
           "reference": {
@@ -17669,7 +17669,7 @@
               ]
             ]
           ],
-          "changedPixels": 6112
+          "changedPixels": 6054
         },
         "next": {
           "reference": {
@@ -18143,7 +18143,7 @@
               ]
             ]
           ],
-          "changedPixels": 6112
+          "changedPixels": 6054
         }
       },
       "geometry": [

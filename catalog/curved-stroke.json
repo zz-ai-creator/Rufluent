@@ -9,9 +9,9 @@
       "da19d3757dee60d2b3d723ca3e9b6caaa743bc3f836d3590205314f452be1573"
     ]
   },
-  "cliSha256": "56a9587153ebe29fa693fa7af051a32db257f9b0222b31b1f25fc492b4ee3262",
+  "cliSha256": "4fcbf84644cec7b0edb046aa80f4ec49d685d8b43a5b561e991479cf8555b06b",
   "sources": {
-    "examples/probes/CurvedStroke.ruvue": "082b04921eaf7572d7fe967cec345e33b33a2de33bc8f47a440b0a498d2ba1fc",
+    "examples/probes/CurvedStroke.ruvue": "e5d2384802d5972158380e198bdb7abb7f95b23e5b19b3da1e16985078df9d25",
     "tools/reference/curved-stroke.cjs": "0885f1e411ce5a1b731542c73efa590b2412a784b4bb770ecadcec5863316b88",
     "tools/reference/stable.cjs": "c8ad7ca241ac44693449bdefa43a9a9eed466e94f1b415799598702ef31a607c",
     "tools/curved_stroke.py": "787c5acebe53bd1e2416aa09ba6e965387ac71e815c5aaa5433b72c44774de1d"
@@ -201,32 +201,32 @@
           ],
           [
             65,
-            135,
+            134,
             204
           ],
           [
             69,
             150,
-            231
+            230
           ],
           [
-            71,
+            70,
             157,
             243
           ],
           [
-            71,
+            70,
             157,
             243
           ],
           [
             69,
             150,
-            231
+            230
           ],
           [
             65,
-            135,
+            134,
             204
           ],
           [
@@ -296,14 +296,14 @@
             64
           ],
           [
-            66,
-            66,
-            66
+            65,
+            65,
+            65
           ],
           [
-            66,
-            66,
-            66
+            65,
+            65,
+            65
           ],
           [
             64,

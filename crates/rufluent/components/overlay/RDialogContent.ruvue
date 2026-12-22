@@ -2,5 +2,5 @@
   <div class="content"><slot/></div>
 </template>
 <style scoped>
-.content { flex-direction: column; min-height: 32px; margin: -2px; padding: 2px; font-size: 14px; line-height: 20px; font-weight: 400; overflow-y: auto; }
+.content { display: flex; flex-direction: column; min-height: 32px; margin: -2px; padding: 2px; font-size: 14px; line-height: 20px; font-weight: 400; overflow-y: auto; }
 </style>

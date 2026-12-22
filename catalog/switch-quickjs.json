@@ -1,13 +1,13 @@
 {
   "engine": "quickjs",
-  "cliSha256": "6b597227ddc3d105253a5305d7d015e9c034735d022f3eea75902cf21deacace",
+  "cliSha256": "2bb1491ace26667e8d555f75048a0c7a0dea6838e443937b7f5c30080e2f8f5b",
   "sources": {
-    "examples/switch/App.ruvue": "cf1f40ab07cb1187aa9bafed7ec5e6de28a70617a4db55511b48d3ea787b56fd",
-    "tools/switch.py": "58ff8c5d405a36b29854d919b5f8d553a87c2e14d6cee86fcfb615ec86197c22",
+    "examples/switch/App.ruvue": "15b35b7f8f8a8567d962b6eb0a29eb5aeb8cf95405e90176fec05187ffb83671",
+    "tools/switch.py": "d796694bec978890a4ef17578438f72beca6b2638a888bb8b5da848c87d4f263",
     "tools/preview.py": "77d19d5823b1c66f26911b0f5eb45f061332560c4773998e5d6f829a4b676243",
-    "crates/rufluent/components/Theme.ruvue": "9722f7d9752969c9ee2a418fa242b703df13e8fd1b1ecc86a7dc30f2956e384b",
-    "crates/rufluent/components/forms/Label.ruvue": "7ee0985d1bd238bf8b1d2bfb79b5109c1d85e46c63ab49d3527b5ffa8434e848",
-    "crates/rufluent/components/forms/Switch.ruvue": "b44e0751b0d43dd348145dcc70c2037b3ee095ff86efa85c4f14508a7ba6ce04",
+    "crates/rufluent/components/RTheme.ruvue": "9722f7d9752969c9ee2a418fa242b703df13e8fd1b1ecc86a7dc30f2956e384b",
+    "crates/rufluent/components/forms/RLabel.ruvue": "dbb0f7644b53afddfbf26a4118e660bde6b2460398ed768959065068d307f171",
+    "crates/rufluent/components/forms/RSwitch.ruvue": "74ee6ae23fd7857919231df3b08f8452e6c03bc11e8e0bcb0e1027dc978f1f65",
     "tools/reference/switch.jsx": "4d24b4f271253f4ee0177899b982861e9a7abd410bc4c20c3ddb4630430cfed3",
     "tools/reference/switch.cjs": "28d5a42a7c6ba7245d5c85221bfa57f00b6d15344e351f694a257b590bb53d43",
     "tools/reference/stable.cjs": "c8ad7ca241ac44693449bdefa43a9a9eed466e94f1b415799598702ef31a607c",
@@ -112,11 +112,11 @@
           },
           "native": {
             "height": 36.0,
-            "width": 102.0,
+            "width": 101.0,
             "x": 16.0,
             "y": 60.0
           },
-          "error": 0.59375
+          "error": 0.40625
         },
         {
           "part": "track",
@@ -172,11 +172,11 @@
           },
           "native": {
             "height": 36.0,
-            "width": 46.0,
+            "width": 45.0,
             "x": 72.0,
             "y": 60.0
           },
-          "error": 0.59375
+          "error": 0.40625
         },
         {
           "part": "root",
@@ -192,11 +192,11 @@
           },
           "native": {
             "height": 36.0,
-            "width": 97.0,
+            "width": 96.0,
             "x": 16.0,
             "y": 104.0
           },
-          "error": 0.796875
+          "error": 0.203125
         },
         {
           "part": "track",
@@ -252,11 +252,11 @@
           },
           "native": {
             "height": 36.0,
-            "width": 41.0,
+            "width": 40.0,
             "x": 72.0,
             "y": 104.0
           },
-          "error": 0.796875
+          "error": 0.203125
         },
         {
           "part": "root",
@@ -3600,11 +3600,11 @@
           },
           "native": {
             "height": 36.0,
-            "width": 102.0,
+            "width": 101.0,
             "x": 16.0,
             "y": 60.0
           },
-          "error": 0.59375
+          "error": 0.40625
         },
         {
           "part": "track",
@@ -3660,11 +3660,11 @@
           },
           "native": {
             "height": 36.0,
-            "width": 46.0,
+            "width": 45.0,
             "x": 72.0,
             "y": 60.0
           },
-          "error": 0.59375
+          "error": 0.40625
         },
         {
           "part": "root",
@@ -3680,11 +3680,11 @@
           },
           "native": {
             "height": 36.0,
-            "width": 97.0,
+            "width": 96.0,
             "x": 16.0,
             "y": 104.0
           },
-          "error": 0.796875
+          "error": 0.203125
         },
         {
           "part": "track",
@@ -3740,11 +3740,11 @@
           },
           "native": {
             "height": 36.0,
-            "width": 41.0,
+            "width": 40.0,
             "x": 72.0,
             "y": 104.0
           },
-          "error": 0.796875
+          "error": 0.203125
         },
         {
           "part": "root",
@@ -7088,11 +7088,11 @@
           },
           "native": {
             "height": 36.0,
-            "width": 102.0,
+            "width": 101.0,
             "x": 16.0,
             "y": 60.0
           },
-          "error": 0.59375
+          "error": 0.40625
         },
         {
           "part": "track",
@@ -7148,11 +7148,11 @@
           },
           "native": {
             "height": 36.0,
-            "width": 46.0,
+            "width": 45.0,
             "x": 72.0,
             "y": 60.0
           },
-          "error": 0.59375
+          "error": 0.40625
         },
         {
           "part": "root",
@@ -7168,11 +7168,11 @@
           },
           "native": {
             "height": 36.0,
-            "width": 97.0,
+            "width": 96.0,
             "x": 16.0,
             "y": 104.0
           },
-          "error": 0.796875
+          "error": 0.203125
         },
         {
           "part": "track",
@@ -7228,11 +7228,11 @@
           },
           "native": {
             "height": 36.0,
-            "width": 41.0,
+            "width": 40.0,
             "x": 72.0,
             "y": 104.0
           },
-          "error": 0.796875
+          "error": 0.203125
         },
         {
           "part": "root",
@@ -10576,11 +10576,11 @@
           },
           "native": {
             "height": 36.0,
-            "width": 102.0,
+            "width": 101.0,
             "x": 16.0,
             "y": 60.0
           },
-          "error": 0.59375
+          "error": 0.40625
         },
         {
           "part": "track",
@@ -10636,11 +10636,11 @@
           },
           "native": {
             "height": 36.0,
-            "width": 46.0,
+            "width": 45.0,
             "x": 72.0,
             "y": 60.0
           },
-          "error": 0.59375
+          "error": 0.40625
         },
         {
           "part": "root",
@@ -10656,11 +10656,11 @@
           },
           "native": {
             "height": 36.0,
-            "width": 97.0,
+            "width": 96.0,
             "x": 16.0,
             "y": 104.0
           },
-          "error": 0.796875
+          "error": 0.203125
         },
         {
           "part": "track",
@@ -10716,11 +10716,11 @@
           },
           "native": {
             "height": 36.0,
-            "width": 41.0,
+            "width": 40.0,
             "x": 72.0,
             "y": 104.0
           },
-          "error": 0.796875
+          "error": 0.203125
         },
         {
           "part": "root",

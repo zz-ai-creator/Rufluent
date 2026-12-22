@@ -2511,7 +2511,7 @@
   "sources": {
     "catalog/badge-react.json": "048434939ab1558c4e773bd387646e6f25d11cb2dd6cc15dc91d372b1af5b0e4",
     "tools/badge_edges.py": "653db44ebcdf5849365c0b40b32116840e8d299101e649a5a9d38bfc0e7bcbcb",
-    "catalog/badge-quickjs.json": "50396a0fa2fbfbb08b5690b2fbff7eb8a3f73ee076a9ab55148dc0089a39a637",
-    "catalog/badge-v8.json": "6a9ee74df5eaa83900d6bc076432432e132ecc20742ee3554c955f4d0ab0cb1e"
+    "catalog/badge-quickjs.json": "c563d3f9235ac774f94b749f05cac6fd159f05c04cfd99988afdcaf7a855e829",
+    "catalog/badge-v8.json": "eeabe06a44eb364b7cc2c598492173e416bc5a219f42a62412ab747991ff1b5a"
   }
 }
