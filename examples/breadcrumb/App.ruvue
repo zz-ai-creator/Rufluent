@@ -1,7 +1,0 @@
-<script setup>
-import { RTheme } from "rufluent"
-import Trails from './Trails.ruvue'
-</script>
-<template>
-  <window width="360px" height="240px"><RTheme><Trails/></RTheme></window>
-</template>

@@ -1,6 +1,0 @@
-<template>
-  <div class="root"><slot/></div>
-</template>
-<style scoped>
-.root { flex-direction: column; padding: 24px 24px 8px; gap: 8px; }
-</style>

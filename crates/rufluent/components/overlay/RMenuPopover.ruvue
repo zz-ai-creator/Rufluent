@@ -1,6 +1,0 @@
-<template>
-  <div class="popup"><slot/></div>
-</template>
-<style scoped>
-.popup { display: flex; min-width: 138px; flex-direction: column; padding: 4px; border-width: 1px; max-width: 300px; box-shadow: 0 0 2px light-dark(#0000001f,#0000003d), 0 8px 16px light-dark(#00000024,#00000047); overflow-x: hidden; border-color: transparent; border-radius: 4px; background: var(--surface, light-dark(#ffffff, #292929)); }
-</style>

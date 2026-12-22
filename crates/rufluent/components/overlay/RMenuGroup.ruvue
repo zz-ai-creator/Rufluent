@@ -1,6 +1,0 @@
-<template>
-  <div role="group" class="group"><slot/></div>
-</template>
-<style scoped>
-.group { flex-direction: column; }
-</style>

@@ -1,5 +1,0 @@
-<template>
-  <window width="80px" height="80px">
-    <div role="separator" aria-orientation="vertical"/>
-  </window>
-</template>

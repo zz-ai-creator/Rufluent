@@ -1,8 +1,0 @@
-<script setup lang="ts">
-import RPresetLine from './RPresetLine.ruvue'
-const props = withDefaults(defineProps<{ align?: string; wrap?: boolean; block?: boolean; italic?: boolean; underline?: boolean }>(), { align: "start", wrap: true, block: false, italic: false, underline: false })
-</script>
-<template>
-  <RPresetLine class="largeTitle" :align="align" :wrap="wrap" :block="block" :italic="italic" :underline="underline"><slot/></RPresetLine>
-</template>
-<style scoped src="../../themes/typography.css"></style>

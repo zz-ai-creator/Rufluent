@@ -1,8 +1,0 @@
-<script setup lang="ts">
-const props = defineProps<{ id?: string; label: string }>()
-const count = ref(0)
-function change() { count.value++ }
-</script>
-<template>
-  <div :id="id" :aria-label="label" @click="change"><text>{{ label }}</text></div>
-</template>

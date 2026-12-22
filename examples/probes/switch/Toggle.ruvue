@@ -1,6 +1,0 @@
-<script setup>
-const checked = defineModel<boolean>()
-</script>
-<template>
-  <switch v-model="checked" aria-label="Read"><text>Read</text></switch>
-</template>

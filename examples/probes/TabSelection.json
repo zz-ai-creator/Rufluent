@@ -1,7 +1,0 @@
-[
-  {"key":"Tab"},
-  {"assertFocused":"Name"},
-  {"assertSelection":{"label":"Name","text":"Alex"}},
-  {"key":"a"},
-  {"assertValue":{"label":"Name","value":"a"}}
-]

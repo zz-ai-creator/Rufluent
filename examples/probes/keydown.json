@@ -1,7 +1,0 @@
-[
-  {"key":"Tab"},
-  {"key":"ArrowDown"},
-  {"assertVisible":"ArrowDown"},
-  {"key":"Escape"},
-  {"assertVisible":"Escape"}
-]

@@ -1,7 +1,0 @@
-<script setup>
-import { RTheme } from "rufluent"
-import Example from './Example.ruvue'
-</script>
-<template>
-  <window width="800px" height="600px"><RTheme><Example/></RTheme></window>
-</template>

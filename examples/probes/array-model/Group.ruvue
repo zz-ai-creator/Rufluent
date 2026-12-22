@@ -1,8 +1,0 @@
-<script setup lang="ts">
-const model = defineModel<string[]>()
-const count = computed<string>(() => String(model.value.length))
-function add() { model.value = [...model.value, "two"] }
-</script>
-<template>
-  <div aria-label="Add" @click="add"><text>{{ count }}</text></div>
-</template>

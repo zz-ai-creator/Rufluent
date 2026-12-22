@@ -1,9 +1,0 @@
-<script setup lang="ts">
-import { RTheme } from "rufluent"
-import Fields from "./Fields.ruvue"
-</script>
-<template>
-  <window width="320px" height="672px">
-    <RTheme><Fields/></RTheme>
-  </window>
-</template>

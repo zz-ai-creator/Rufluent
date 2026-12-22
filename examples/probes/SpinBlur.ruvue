@@ -1,9 +1,0 @@
-<script setup lang="ts">
-const text = ref("2")
-function commit() { text.value = String(parseFloat(text.value)) }
-</script>
-<template>
-  <window width="240px" height="48px">
-    <input v-model="text" accessible-label="Amount" @blur="commit"/>
-  </window>
-</template>

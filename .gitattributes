@@ -1,9 +1,0 @@
-* text=auto eol=lf
-
-# Preserve byte-exact sources for SHA-256 capture verification.
-apps/gallery/App.ruvue -text !eol whitespace=cr-at-eol
-apps/gallery/Disabled.ruvue -text !eol whitespace=cr-at-eol
-examples/button/test.json -text !eol whitespace=cr-at-eol
-examples/model/Choice.ruvue -text !eol whitespace=cr-at-eol
-tools/reference/app.jsx -text !eol whitespace=cr-at-eol
-tools/reference/package.json -text !eol whitespace=cr-at-eol

@@ -1,7 +1,0 @@
-<script setup>
-import { RTheme } from 'rufluent'
-import Presets from './Presets.ruvue'
-</script>
-<template>
-  <window width="400px" height="640px"><RTheme><Presets/></RTheme></window>
-</template>

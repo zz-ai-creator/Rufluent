@@ -1,7 +1,0 @@
-<script setup>
-import Toggle from './Toggle.ruvue'
-const on = ref(true)
-</script>
-<template>
-  <window width="240px" height="120px"><Toggle v-model="on"/></window>
-</template>

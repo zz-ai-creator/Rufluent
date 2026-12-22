@@ -1,6 +1,0 @@
-<template>
-  <div class="actions"><slot/></div>
-</template>
-<style scoped>
-.actions { display: flex; flex-direction: row; align-self: flex-end; gap: 8px; }
-</style>

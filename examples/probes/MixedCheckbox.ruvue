@@ -1,9 +1,0 @@
-<script setup>
-const checked = ref("mixed")
-function change() { checked.value = checked.value === "true" ? "false" : "true" }
-</script>
-<template>
-  <window width="240px" height="100px">
-    <div role="checkbox" aria-label="Read" :aria-checked="checked" @click="change"><text>Read</text></div>
-  </window>
-</template>

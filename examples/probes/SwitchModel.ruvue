@@ -1,8 +1,0 @@
-<script setup>
-const enabled = ref(false)
-</script>
-<template>
-  <window width="240px" height="120px">
-    <switch v-model="enabled" aria-label="Read"><text>Read</text></switch>
-  </window>
-</template>

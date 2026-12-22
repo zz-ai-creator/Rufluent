@@ -1,7 +1,0 @@
-<script setup lang="ts">
-import RDrawer from './RDrawer.ruvue'
-const props = withDefaults(defineProps<{ size?: string; position?: string; separator?: boolean }>(), { size: "small", position: "start", separator: false })
-</script>
-<template>
-  <RDrawer type="inline" :position="position" :size="size" :separator="separator"><slot/></RDrawer>
-</template>

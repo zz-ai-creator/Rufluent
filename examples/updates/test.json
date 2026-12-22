@@ -1,8 +1,0 @@
-[
-  {"click":"Name"},
-  {"assertVisible":"Ready"},
-  {"key":"a"},
-  {"assertVisible":"Edit 1 / Alexa / Alexa"},
-  {"key":"b"},
-  {"assertVisible":"Edit 2 / Alexab / Alexab"}
-]

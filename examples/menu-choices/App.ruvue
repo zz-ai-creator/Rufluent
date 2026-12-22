@@ -1,9 +1,0 @@
-<script setup lang="ts">
-import RTheme from '../../crates/rufluent/components/RTheme.ruvue'
-import Choices from './Choices.ruvue'
-</script>
-<template>
-  <window width="256px" height="360px">
-    <RTheme><Choices/></RTheme>
-  </window>
-</template>

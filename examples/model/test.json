@@ -1,7 +1,0 @@
-[
-  {"assertVisible":"Mode Auto"},
-  {"assertVisible":"Ready"},
-  {"click":"Choose"},
-  {"assertVisible":"Mode Manual"},
-  {"assertVisible":"Update 1 / Manual / Manual"}
-]

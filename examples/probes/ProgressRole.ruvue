@@ -1,8 +1,0 @@
-<script setup>
-const current = ref(25)
-</script>
-<template>
-  <window width="240px" height="80px">
-    <div role="progressbar" aria-label="Progress" :aria-valuemin="0" :aria-valuemax="100" :aria-valuenow="current"/>
-  </window>
-</template>

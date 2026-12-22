@@ -1,8 +1,0 @@
-<script setup lang="ts">
-const text = ref("2")
-</script>
-<template>
-  <window width="240px" height="48px">
-    <input role="spinbutton" v-model="text" aria-label="Amount" aria-valuemin="0" aria-valuemax="5" aria-valuenow="2"/>
-  </window>
-</template>

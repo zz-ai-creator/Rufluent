@@ -1,8 +1,0 @@
-<template>
-  <window width="80px" height="80px">
-    <img src="../../crates/rufluent/icons/fluent/ChevronDown20Regular.svg" class="icon"/>
-  </window>
-</template>
-<style scoped>
-.icon { width: 20px; height: 20px; color: #616161; }
-</style>
