@@ -1,0 +1,13 @@
+[workspace]
+members = ["crates/rufluent"]
+resolver = "3"
+
+[workspace.package]
+version = "0.2.0-dev"
+edition = "2024"
+repository = "https://github.com/zz-ai-creator/Rufluent"
+license-file = "LICENSE"
+publish = false
+
+[workspace.lints.rust]
+unsafe_code = "forbid"
