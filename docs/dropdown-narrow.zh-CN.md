@@ -41,4 +41,6 @@ Ruvis `7a7e69f` 与 Ruvue `0d70ac8c` 的 242 份内置源逐项核同。三组�
 
 Ruvis `c277e4c` 将无边框圆角填充的小数边界纳入绘制命令缓存。选项背景也使用圆角，故在 Ruvue `1aa8e386` 下按原命令定向确认。宿主 `d6efec19…` 的实际可执行文件 SHA-256 为 `6696e2ae35f0b4292e26395a4d06a07f24c5cd83cff856bf4cf25366c86875f5`。已核对链接库和 242 份内置源。438 步、108 帧、1,476 个区域、1,800 个框，原生严格差异仍为 0。每个画面的 RGB 与上一轮通过的默认组完全相同，离线复评分与本次首次报告一致。显式两组沿用各自原记录。
 
-本机证据在 `target/rust/integration932/narrow1389/`。查看 `completion.json`、`strict/totals.json`、`strict/narrow-over8.jsonl.gz`、`default-fixed/summary.json`、`rescore9.log` 和 `n11.json`。历史失败和原始参考仍在原处。复查仅使用窄下拉宿主，无需构建 Gallery。
+Ruvis `3884a24` 改动了运行时背景、边框和内阴影的绘制缓存刷新。窄下拉使用了动态边框，因此在 Ruvue `8e0c8217` 下复核同一入口。新宿主 `5cba2e5e…` 的可执行文件 SHA-256 为 `dce07f79e89c1e0610757b2884acbe0509fe6c2cf0b1bda396afc9dfeef469ed`。实际链接的七份库、依赖快照和 ICU 已核对。首次结果 `dropdown-narrow-i1qo8qiy` 和重评 `dropdown-narrow-rkkqp1zl` 均为 0 条失败，108 帧与第六轮默认组的 RGB 完全一致，参考图自身的 8 处越界照原样记录。
+
+本机证据在 `target/rust/integration932/narrow1389/`。查看 `completion.json`、`strict/totals.json`、`strict/narrow-over8.jsonl.gz`、`default-fixed/summary.json`、`rescore9.log`、`n11.json`、`n12.json` 和 `receipt12.json`。历史失败和原始参考仍在原处。复查仅使用窄下拉宿主，无需构建 Gallery。
