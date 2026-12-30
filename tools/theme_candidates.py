@@ -85,11 +85,47 @@ def scan(root):
                        sha256=hashlib.sha256(raw).hexdigest())
 
 
+def batches(rows, provider):
+    """Rank common color pairs within a role. Only React defines which token applies."""
+    tokens = defaultdict(list)
+    themes = {}
+    for name in ("webLight", "webDark"):
+        block = re.search(r'\.provider\[data-theme="' + name + r'"\]\s*\{([^{}]*)\}', provider)
+        if not block:
+            raise ValueError(f"Missing provider theme {name}")
+        themes[name] = dict(re.findall(r"--(color\w+):\s*(#[0-9A-Fa-f]{6})\s*;", block[1]))
+    for name, light in themes["webLight"].items():
+        dark = themes["webDark"].get(name)
+        if dark:
+            tokens[f"light-dark({light},{dark})".lower()].append(name)
+
+    grouped = defaultdict(list)
+    for row in rows:
+        # Don't conflate semantically different uses of the same color.
+        value = re.sub(r"\s+", "", row["value"]).lower()
+        grouped[row["group"], value].append(row)
+    result = []
+    for (role, value), uses in grouped.items():
+        entries = sorted({name for row in uses for name in row["entries"]})
+        files = {row["file"] for row in uses}
+        result.append(dict(group=role, value=value, tokenCandidates=sorted(tokens[value]),
+                           entries=entries, files=len(files), uses=uses))
+    return sorted(result, key=lambda item: (-len(item["entries"]), -item["files"],
+                                             -len(item["uses"]), item["group"], item["value"]))
+
+
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--json", action="store_true", help="Include source lines, file hashes and reachable entries")
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument("--json", action="store_true", help="Include source lines, file hashes and reachable entries")
+    mode.add_argument("--batches", action="store_true",
+                      help="Rank roles and light/dark pairs by unique reach, with possible web theme tokens (JSON)")
+    args = parser.parse_args()
     rows = list(scan(ROOT))
-    if parser.parse_args().json:
+    if args.batches:
+        provider = (ROOT / "crates/rufluent/src/provider.css").read_text(encoding="utf-8")
+        print(json.dumps(batches(rows, provider), indent=2, ensure_ascii=False))
+    elif args.json:
         print(json.dumps(rows, indent=2, ensure_ascii=False))
     else:
         for group in sorted({row["group"] for row in rows}):
