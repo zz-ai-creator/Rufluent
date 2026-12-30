@@ -9,8 +9,6 @@
         :aria-disabled="disabled" :tabindex="arrow_order" @mousedown="press_arrow" @keydown="arrow_key" @click="click_arrow">
           <!-- Microsoft Fluent System Icons, MIT. See licenses/fluent-icons.txt. -->
           <svg class="chevron" viewBox="0 0 20 20"><path fill="currentColor" d="M15.85 7.65c.2.2.2.5 0 .7l-5.46 5.49a.55.55 0 0 1-.78 0L4.15 8.35a.5.5 0 1 1 .7-.7L10 12.8l5.15-5.16c.2-.2.5-.2.7 0"/></svg>
-        <div class="ringOuter" aria-hidden="true"/>
-        <div class="ring" aria-hidden="true"/>
       </button>
       <div class="focus-line" aria-hidden="true"/>
     </div>
@@ -408,12 +406,7 @@ impl State {
 .editor { padding: 0 0 0 var(--startInset); height: auto; min-height: 0; align-self: stretch; }
 .arrow { margin-left: var(--arrowGap); position: relative; display: flex; align-self: center; width: 20px; height: 20px; color: light-dark(#616161,#adadad);
   outline: none; background: transparent; border: none; padding: 0; cursor: pointer; }
-.ringOuter, .ring {
-  position: absolute; display: none; pointer-events: none; border-radius: 4px;
-}
-.ringOuter { inset: -2px; border: 2px solid #ffffff; }
-.ring { inset: -1px; border: 2px solid #101010; }
-.arrow:focus-visible .ringOuter, .arrow:focus-visible .ring { display: block; }
+.arrow:focus-visible { outline: 1px auto #101010; }
 .dropdown.keyboardOptions:focus-within :deep(.optionRing) {
   border-color: var(--colorStrokeFocus2, light-dark(#000000,#ffffff));
 }

@@ -515,6 +515,12 @@ Ruvis 最后一轮全特性定向测试 645 过、26 忽略，ui-core 111 过。
 - `tools/swatches.py` 和 `tools/carousel.py` 原先只检查框内或外扩 3 CSS px。两者均保留原判据和整窗，新增可见 4 CSS px 扩区及整帧差值图。
 - 历史 `yhz5_fsu` 84 帧、`rtx290pm` 56 帧按原动作和参考离线复算，全部原评分一致。扩区分别增加 336 和 880 项，无超限。轮播末页 16 个滑轨框的水平区间为 −696 至 −336，完全在视口外，保留原 3px 裁切、几何和可见卡片检查，另记 `outsideViewport` 空交集坐标。复算 `wht67zbe`、`pkoe1m2j`，证据 `type1392/{past137.py,past137b.json}`。
 
+### 1441 三个焦点轮廓改由标准 CSS 绘制
+
+- Rufluent 移除图片轮播导航、空色板和组合框箭头各两个模拟轮廓节点。按 Chrome 实测使用 `outline: 1px auto #101010`，空色板保留聚焦虚线。轮播按 Fluent 使用 40/48 内容盒、2px 透明边框、圆角和间距令牌及溢出裁剪。
+- Ruvue `8b9d6daf`、Ruvis `ed328ba`，CLI `458d1c06…`。三个宿主分别核对七项链接和 ICU。浅暗两倍率共 12 路 980 步 244 帧。轮播图片 896 框相同，880 个可见扩区通过，16 个完全离屏的滑轨同 1440。组合框 708 框相同，708 个扩区通过，第 15 帧箭头峰值依次 1、1、2、2。
+- 媒体色板 336 框相同，空色板 84 个扩区峰 1。保留本轮失败 72 项，均来自相邻图片色板及其父区，浅暗两倍率各第 0、1、2、9、10、11 帧，按背景图片绘制单列。证据在 `type1392/{media138.json,images138.json,combo138.json,creview138.log,swfocus137.json,edge139.py}`，未编译 Gallery。
+
 ## 核对资料
 
 - 本地审计底稿在 `target/rust/integration932/audit1387/`。定向复验的 `archive/receipt.json`、`gallery/receipt.json`、`picker/`、`widgets/`、`drawer/`、`disclosure/` 和各轮日志均在 `fix1388/`。早期失败保留，未用诊断回算代替首次结果。

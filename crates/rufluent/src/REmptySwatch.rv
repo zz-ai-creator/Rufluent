@@ -1,9 +1,7 @@
 <template>
   <button class="swatch" type="button" :role="swatch_role" :id="item_id"
     :aria-label="aria_label" :disabled="disabled" :tabindex="order" :aria-checked="radio_checked"
-    :data-size="extent" :data-shape="form">
-    <div class="focusRing" aria-hidden="true"><div class="inner"/></div>
-  </button>
+    :data-size="extent" :data-shape="form"></button>
 </template>
 <script lang="rust">
 struct Props {
@@ -42,20 +40,8 @@ impl State {
 <style scoped>
 .swatch {
   background-color: transparent; box-sizing: border-box; width: 28px; height: 28px;
-  padding: 0; border-radius: 0; border: 1px dashed light-dark(#707070,#999999);
+  padding: 0; border-radius: 0; border: 1px dashed var(--colorNeutralForeground4, light-dark(#707070,#999999));
 }
-.swatch:focus-visible {
-  position: relative; border: none; outline: none; overflow: visible;
-}
-.focusRing { display: none; }
-.swatch:focus-visible .focusRing {
-  position: absolute; display: block; pointer-events: none;
-  top: -1px; left: -1px; bottom: -1px; right: -1px;
-  border: 2px solid #ffffff; border-radius: 4px; overflow: visible;
-}
-.inner {
-  position: absolute; top: -1px; left: -1px; bottom: -1px; right: -1px;
-  border: 2px solid #101010; border-radius: 4px;
-}
+.swatch:focus-visible { outline: 1px auto #101010; }
 </style>
 <style scoped src="./swatch-size.css"></style>

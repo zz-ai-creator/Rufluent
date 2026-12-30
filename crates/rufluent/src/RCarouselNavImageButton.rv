@@ -1,6 +1,6 @@
 <template>
   <button type="button" role="tab" :id="page_id" class="thumbnail slideCommand" :aria-label="aria_label" :aria-selected="selection"
-    :value="target" :tabindex="order" :class="{ current: current }"><img :src="src" alt="" aria-hidden="true" class="photo"/><div class="focusRing" aria-hidden="true"><div class="inner"/></div></button>
+    :value="target" :tabindex="order" :class="{ current: current }"><img :src="src" alt="" aria-hidden="true" class="photo"/></button>
 </template>
 <script lang="rust">
 struct Props { index: i32, src: String, aria_label: String }
@@ -12,19 +12,14 @@ fn order(props: &Props, ctx: &Inject) -> i32 { if current(props,ctx) { 0 } else 
 fn target(props: &Props) -> String { props.index.to_string() }
 </script>
 <style scoped>
-.thumbnail { display: flex; align-items: center; justify-content: center; width: 44px; height: 44px; padding: 0; margin: 0 4px; border: 2px solid transparent; background: #f0f0f0; border-radius: 2px; cursor: pointer; }
-.thumbnail.current { width: 52px; height: 52px; }
-.photo { width: 40px; height: 40px; border-radius: 2px; }
+.thumbnail {
+  display: flex; align-items: center; justify-content: center; box-sizing: content-box;
+  width: 40px; height: 40px; padding: 0; margin: 0 var(--spacingHorizontalXS, 4px);
+  border: 2px solid var(--colorTransparentStroke, transparent); background: #f0f0f0;
+  border-radius: var(--borderRadiusSmall, 2px); overflow: hidden; cursor: pointer;
+}
+.thumbnail.current { width: 48px; height: 48px; }
+.photo { width: 40px; height: 40px; border-radius: var(--borderRadiusSmall, 2px); }
 .current .photo { width: 48px; height: 48px; }
-.thumbnail:focus-visible { position: relative; padding: 2px; border: none; outline: none; overflow: visible; }
-.focusRing { display: none; }
-.thumbnail:focus-visible .focusRing {
-  position: absolute; display: block; pointer-events: none;
-  top: -1px; left: -1px; bottom: -1px; right: -1px;
-  border: 2px solid #ffffff; border-radius: 4px; overflow: visible;
-}
-.inner {
-  position: absolute; top: -1px; left: -1px; bottom: -1px; right: -1px;
-  border: 2px solid #101010; border-radius: 4px;
-}
+.thumbnail:focus-visible { outline: 1px auto #101010; }
 </style>
