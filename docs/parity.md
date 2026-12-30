@@ -2491,8 +2491,11 @@ Run `node menus.cjs --switches` from tools/reference and
 from the repository root. For Switches.rv, SwitchDetails.rv, Choices.rv
 and ChoiceDetails.rv, check the complete ordered
 `checkedValueChange` arguments after every action against the browser event
-history. Keep the history in `data-history` so it does not add a visible
-footer. Apply the same 1% pixel limit to the whole frame in addition to
+history. Also check the callback's `data-history` on `#settings` using
+`assertDataAttribute` after every action, including before the first change.
+PersistChoices.rv checks that same attribute against the full interleaved
+history of selections and link activations. Keep diagnostics out of the
+rendered page. Apply the same 1% pixel limit to the whole frame in addition to
 the individual rows, panel, and indicator regions. Use `--reuse-fixture DIR`
 to verify an unchanged controlled capture from the same CLI and renderer
 instead of running those steps again. Supply the same directory when

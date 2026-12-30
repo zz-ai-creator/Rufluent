@@ -193,6 +193,12 @@ Ruvis 最后一轮全特性定向测试 645 过、26 忽略，ui-core 111 过。
 - 三个示例保留同一回调，历史写入数据属性，改由工具按 React 每步事件记录核对选择组、空值、重复操作和选中项顺序。沿用 `cJmXMF`、`OxvUq6`、`dr4fRP`，不裁去底部。Ruvue `850edaa3`、Ruvis `bc48f74`，核实 6 个宿主，包括名称树与两份受控样例。主入口 12 路 2284 步，加两份受控各 112 步，共 2508 步。两个选择菜单共用同一份受控记录。
 - 新记录 `menu-choices-q4pp99m7`、`menu-choice-details-jvi1gbiq`、`menu-switch-details-qztm7ryw`。248 帧、1352 框，边界差 0，平色、局部与整窗均通过，整窗仍有 920 个超 8 点，峰 41。离线复算逐项相同。证据 `type1392/aux26.json`、`type1392/record27.json`。工具测试 320 过。普通点击菜单和带持久打开策略的混合事件另核。
 
+### 1393 菜单回调与可观察性
+
+- 事件参数通过仍需证明实际回调更新了状态。Ruvue `79347462` 增加 `assertDataAttribute`，按唯一元素 ID 读取挂载树中的 data 属性，区分缺失、空串及非空值。独立宿主验 5 个成功步骤和 9 个拒绝用例。Ruvis 仍为 `bc48f74`。Rufluent 保留逐步事件断言，增加初始、重复、清空及交错操作后的完整历史检查。
+- 旧混合入口 `menu-persist-choices-97tfm4nb` 的整窗超限 34 帧，32 帧仅底部日志带的超限点已超过整窗预算。两张 1× stay 画面还含带外差异，原局部判定和整窗判定分列。改为读取挂载的历史属性后，`web-TaxDQT` 原 64 帧对应 `menu-persist-choices-fao32ees`，4 路 592 步、316 框，边界差 0，局部和整窗均通过。整窗仍有 180 点超 8，峰 41，浅暗 stay 各余 2 点。独立复算一致。
+- 另 5 组 20 路共 4284 步，412 次历史断言，事件、检查结果及 412 张图的 RGB 分别与各自前次记录相同。未重新采集此前的受控样例。六组逐宿主复核来源、库指纹和 ICU。详见 `type1392/mix28.json`、`mix28proof.json` 和 `callback28.json`（SHA256 `e487a959d720966f839f08fd70f716f447e484fa7d564273ce790a1ce256dbcc`）。库 28 项、工具 320 项、设计检查、格式及严格 Clippy 通过。
+
 ## 核对资料
 
 - 本地审计底稿在 `target/rust/integration932/audit1387/`。定向复验的 `archive/receipt.json`、`gallery/receipt.json`、`picker/`、`widgets/`、`drawer/`、`disclosure/` 和各轮日志均在 `fix1388/`。早期失败保留，未用诊断回算代替首次结果。

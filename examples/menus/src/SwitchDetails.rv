@@ -1,6 +1,6 @@
 <template>
   <window title="View options" width="400px" height="320px">
-    <div class="page" :data-history="history">
+    <div id="settings" class="page" :data-history="history">
       <div class="row">
         <RMenu :default-checked-values="defaults" @checked-value-change="record">
           <template #trigger>View</template>

@@ -141,11 +141,13 @@ def plan(theme, scale):
             with Image.open(reference / f"{key}-{settled}.png") as a, Image.open(reference / f"{key}-{start}.png") as b:
                 assert a.crop(box).convert("RGB").tobytes() == b.crop(box).convert("RGB").tobytes(), (key, start)
     actions, starts = [], {}
-    # Earlier recordings checked an on-screen event log. Rebuild that exact
-    # scenario on offline replay only. The capture checksum is still required.
-    check_events = selection_only
-    if check_events and source:
-        check_events = any("assertEvents" in step for step in json.loads((source / f"{key}.json").read_bytes()))
+    # Offline replay must reconstruct exactly the original observation
+    # channels. Scenario bytes and the trace are checked by capture().
+    check_events, check_history = selection_only, choices
+    if choices and source:
+        recorded = json.loads((source / f"{key}.json").read_bytes())
+        check_events = selection_only and any("assertEvents" in step for step in recorded)
+        check_history = any("assertDataAttribute" in step for step in recorded)
     for state in web["states"]:
         phase = state["name"]
         shot = f"{key}-{phase}.png"
@@ -190,8 +192,13 @@ def plan(theme, scale):
             assert len(state["rows"]) == (9 if groups and opened else 8 if variant in ("--split", "--split-multiline") and opened else 7 if opened else 1 if choices else 2)
         if not opened:
             actions.append({"assertHidden": {"label": "View" if choices else "Actions", "role": "Menu"}})
-        actions.append(selection_history(state["events"]) if check_events else
-                       {"assertVisible": "Events " + "".join(state["events"]) + "."})
+        history = "".join(state["events"])
+        if check_events:
+            actions.append(selection_history(state["events"]))
+        if check_history:
+            actions.append({"assertDataAttribute": {"id": "settings", "name": "data-history", "value": history}})
+        elif not check_events:
+            actions.append({"assertVisible": "Events " + history + "."})
         starts[phase] = len(actions)
         actions.extend({"inspect": selector(row)} for row in state["rows"])
         actions.append({"screenshot": (folder/shot).as_posix()})
@@ -225,7 +232,7 @@ def compare(job, web, starts, steps, extra):
         assert actual.size == expected.size == (400*scale, 320*scale)
         red, green, blue = ImageChops.difference(actual, expected).split()
         diff = ImageChops.lighter(ImageChops.lighter(red, green), blue)
-        if selection_only:
+        if choices:
             over = sum(diff.histogram()[9:])
             case.setdefault("viewport", {})[phase] = [over, diff.getextrema()[1]]
             if over > diff.width * diff.height * .01:
