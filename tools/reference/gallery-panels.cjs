@@ -12,7 +12,7 @@ async function run(){
   try {
     for(const theme of ['light','dark'])for(const scale of [1,2]){
       const key=theme+'-'+scale
-      const page=await browser.newPage({locale:'en-US',viewport:{width:1080,height:940},deviceScaleFactor:scale,reducedMotion:'reduce'})
+      const page=await browser.newPage({locale:'en-US',viewport:{width:1080,height:1120},deviceScaleFactor:scale,reducedMotion:'reduce'})
       const errors=[]
       page.on('pageerror',e=>errors.push(e.stack))
       await page.setContent('<!doctype html><body style="margin:0"><div id="app"></div></body>')
@@ -50,7 +50,8 @@ async function run(){
             const items=[root,...root.querySelectorAll('button,input,[role=gridcell],[role=columnheader]')]
               .filter(n=>n.matches('button,input,[role=gridcell],[role=columnheader]')&&n.offsetHeight)
             const bounds=box(root)
-            return [name,{box:bounds,items:items.map(n=>({
+            const row=root.closest('[data-row]')
+            return [name,{box:bounds,row:row&&box(row),items:items.map(n=>({
               box:box(n),text:n.getAttribute('aria-label')||n.innerText,focus:n===document.activeElement,
               disabled:!!n.disabled||n.getAttribute('aria-disabled')==='true',current:n.getAttribute('aria-current'),
               expanded:n.getAttribute('aria-expanded'),sort:n.getAttribute('aria-sort'),
@@ -60,7 +61,7 @@ async function run(){
         },names)
         const ax=(await cdp.send('Accessibility.getFullAXTree')).nodes.filter(n=>!n.ignored).map(n=>[n.role.value,n.name?.value])
         assert.deepEqual(errors,[])
-        fs.writeFileSync(path+'.json',JSON.stringify({key,id,scale,version,browser:browser.version(),hashes,cells,ax}))
+        fs.writeFileSync(path+'.json',JSON.stringify({key,id,scale,version,layout:'gallery-rows-v1',browser:browser.version(),hashes,cells,ax}))
         if(hideNav)await hideNav.evaluate(style=>style.remove())
         console.log(key,id,await page.evaluate(()=>document.activeElement.innerText?.slice(0,18)))
       }

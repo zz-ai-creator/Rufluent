@@ -3,7 +3,8 @@ import hashlib
 import json
 from pathlib import Path
 import sys
-from visual_matrix import VisualMatrix
+from gallery_pixels import regions as score_regions
+from visual_matrix import VisualMatrix, region_from_crop
 from PIL import Image, ImageChops
 
 if not __debug__:
@@ -115,13 +116,12 @@ def compare(data, key, scale, states, starts, steps):
         for row in state["rows"]:
             label=row["label"]
             x,y,r,b=edges(row)
-            crop=maximum.crop(tuple(round(n*scale) for n in (x-4,y-4,r+4,b+4)))
-            fraction=sum(crop.histogram()[9:])/(crop.width*crop.height)
             points=[(x,(y+b)/2),(r-1/scale,(y+b)/2),((x+r)/2,y),((x+r)/2,b-1/scale),(x+row["height"]/2,y+5)]
-            regions.append(dict(name=label, box=[x-4, y-4, r-x+8, b-y+8], probes=points))
-            peak=max(max(diff.getpixel((round(i*scale),round(j*scale)))) for i,j in points)
+            regions.append(region_from_crop(label, (x-4, y-4, r+4, b+4), points, round_at_scale=scale))
+        for item in score_regions(dict(scale=scale, regions=regions), maximum):
+            label, fraction, peak = item["name"], item["ratio"], item["flatPeak"]
             frame["regions"][label]=dict(fraction=fraction,flatPeak=peak)
-            if fraction>0.01 or peak>1:
+            if item["flagged"]:
                 report["issues"].append([key,name,label,fraction,peak])
     print(key,case["steps"],case["maxEdge"],case["frames"]["rest"]["exact"],len(report["issues"]))
 

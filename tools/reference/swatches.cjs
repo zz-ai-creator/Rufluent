@@ -100,7 +100,8 @@ async function run(){
           break
         }
       }
-      fs.writeFileSync(root+'/'+key+'.json',JSON.stringify({version,browser:browser.version(),...(restore?{probe:'restore-frame',restoreAt,browser:browser.version()}:fullRaster?{probe:'disable-partial-raster'}:{}),states}))
+      const probe=restore?{probe:'restore-frame',restoreAt}:fullRaster?{probe:'disable-partial-raster'}:repaint!==null?{probe:'repaint'}:{}
+      fs.writeFileSync(root+'/'+key+'.json',JSON.stringify({version,browser:browser.version(),...probe,states}))
       await page.close()
     }
   }finally{await browser.close()}

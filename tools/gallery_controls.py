@@ -4,6 +4,7 @@ import argparse
 import hashlib
 import json
 import os
+import sys
 from html import escape
 from urllib.parse import quote
 import tempfile
@@ -12,19 +13,9 @@ from PIL import Image, ImageChops
 
 if not __debug__:
     raise RuntimeError("Enable assertions")
-args = argparse.ArgumentParser(description=__doc__)
-args.add_argument("gallery", type=Path)
-args.add_argument("reference", type=Path)
-sheets = args.add_mutually_exclusive_group()
-sheets.add_argument("--groups", action="store_true", help="Check the React tab, accordion and tree sheet")
-sheets.add_argument("--actions", action="store_true", help="Include the companion React button sheet")
-sheets.add_argument("--panels", action="store_true", help="Check Gallery panels, navigation and overlays")
-opts = args.parse_args()
-out = Path(tempfile.mkdtemp(dir="target/rust", prefix="gallery-controls-")).resolve()
-print(out, flush=True)
-roles = {"TextInput":"textbox", "SearchBox":"searchbox", "Select":"combobox", "ComboBox":"combobox",
+roles = {"Button":"button", "TextInput":"textbox", "SearchBox":"searchbox", "Select":"combobox", "ComboBox":"combobox",
          "EditableComboBox":"combobox", "ListBox":"listbox"}
-plan = {
+controls = {
     "lists":"list", "routed":"list", "reviewers":"picker", "form":"empty search",
     "saved":"saved search", "search":"saved search", "fields":"project summary contact",
     "info":"notes preview", "spinner":"notes preview", "textarea":"notes preview",
@@ -49,14 +40,9 @@ for view in ("cards", "cards-share", "tooltip", "popover"):
 for view in ("schedule", "schedule-playing", "overflow"):
     buttons[view] = "review"
 button_names = set(" ".join(buttons.values()).split())
+row_cells = (button_names - {"clear", "clearFields", "resetColor"}) | {"contrast", "summary"}
 button_focus = {"overlay":"overlay", "photo":"initial", "initials":"show", "online":"show", "away":"status",
                 "restored":"status", "buttons":"outline", "saved":"saveName", "cards-share":"share"}
-if opts.actions:
-    roles["Button"] = "button"
-    for view, controls in buttons.items():
-        plan[view] = (plan.get(view, "")+" "+controls).strip()
-
-
 groups = {
     "tabs": ("rest", "views period"), "tabs-selected": ("tabs", "views period"),
     "accordion": ("rest", "checklist"), "accordion-open": ("open", "checklist"),
@@ -64,15 +50,12 @@ groups = {
     "bookmarks": ("bookmarks", "files bookmarks flat"),
     "flat-tree": ("flat", "files bookmarks flat"),
 }
-if opts.groups:
-    plan = {view:names for view, (_,names) in groups.items()}
 
 
 panels = {"numbers":"hours limit pending", "budget-pinned":"budget", "calendar-notice":"calendar",
           "contrast":"contrast", "delivery":"delivery", "dialog":"dialog", "projects":"projects",
           "folders":"folders", "teaching":"teaching"}
-if opts.panels:
-    plan = panels
+
 
 
 def read(file):
@@ -90,6 +73,44 @@ def rect(node):
 def edges(box):
     x,y,w,h = box
     return [x,y,x+w,y+h]
+
+
+def validate_reference(state, groups):
+    if not groups and state.get("layout") != "gallery-rows-v1":
+        raise ValueError("Legacy phase-calibrated sheet is diagnostic only. Capture the natural React rows.")
+
+
+def check_row(result, cell, nodes, target):
+    if result["cell"] not in row_cells:
+        return
+    web = cell["row"]
+    if not web or len(web) != 4 or min(web[2:]) <= 0:
+        raise ValueError("Missing React row geometry")
+    # Flat native traces have no parent IDs. Use the closest preceding enclosing
+    # block wider than the control, skipping same-size action wrappers. Never
+    # select the rectangle whose dimensions happen to fit the reference.
+    l,t,r,b = edges(result["native"])
+    for node in reversed(nodes[:nodes.index(target)]):
+        if node["type"] != "div" or not node["layoutBounds"]:
+            continue
+        native = rect(node)
+        x,y,right,bottom = edges(native)
+        if x <= l and y <= t and r <= right and b <= bottom and right-x > r-l:
+            break
+    else:
+        result["issues"].append("missing native row")
+        return
+
+    def geometry(box, row):
+        x,y,w,h = row
+        # Rows share the Gallery's horizontal origin and size. Vertical order
+        # differs between sheets, so measure y within the row on both sides.
+        return [x,x+w,h,box[0],box[0]+box[2],*edges([box[0]-x,box[1]-y,*box[2:]])]
+
+    error = max(abs(a-b) for a,b in zip(geometry(result["native"],native), geometry(cell["box"],web)))
+    result.update(nativeRow=native, webRow=web, rowEdgeError=error, edgeError=max(result["edgeError"],error))
+    if error > 1:
+        result["issues"].append("row geometry")
 
 
 def crop(image, box, scale):
@@ -139,7 +160,9 @@ def compare(view, name, state, nodes, native, browser, scale):
     error = max(abs(a-b) for a,b in zip([*box[2:],*edges(element)],
                                         [w,h,*edges([dx,dy,*cell["editor"][2:]])]))
     if error>1: issues.append("geometry")
-    return pixels_for(view, name, state, cell, box, error, issues, native, browser, scale)
+    result = pixels_for(view, name, state, cell, box, error, issues, native, browser, scale)
+    check_row(result, cell, nodes, target)
+    return result
 
 
 def compare_group(view, name, state, nodes, native, browser, scale):
@@ -260,6 +283,7 @@ def compare_panel(view, name, state, nodes, native, browser, scale):
     if error>1:
         issues.append("geometry")
     result = pixels_for(view, name, state, cell, box, error, issues, native, browser, scale)
+    check_row(result, cell, nodes, root)
     result["items"] = [n["label"] for n in nodes_in_box]
     return result
 
@@ -287,7 +311,7 @@ def pixels_for(view, name, state, cell, box, error, issues, native, browser, sca
     return result
 
 
-def panel(path, box, scale, caption):
+def panel(path, box, scale, caption, out):
     l,t,r,b = edges(box)
     x,y,right,bottom = [round(n*scale) for n in (l-4,t-4,r+4,b+4)]
     url = escape(quote(Path(os.path.relpath(path, out)).as_posix()))
@@ -296,56 +320,87 @@ def panel(path, box, scale, caption):
             f'style="left:{-x}px;top:{-y}px"></a></div></figure>')
 
 
-html = ["""<!doctype html><html lang="en"><meta charset="utf-8"><title>Gallery controls</title>
-<style>body{font:15px system-ui;margin:24px;background:#edf2f6;color:#172940}
-article{padding:16px;background:white;border-radius:8px;margin-bottom:12px;overflow:auto}
-figure{margin:8px 0}div{overflow:hidden;position:relative}img{position:absolute}
-figcaption{color:#45637b;padding:4px 0}.failed{border-left:5px solid #bc371e}h2{font-size:16px}
-</style><h1>Gallery controls</h1><p>CSS margin 4 px. Select a crop to open the source frame.</p>
-<label><input type="checkbox" onchange="document.querySelectorAll('.passed').forEach(a=>a.hidden=this.checked)"> Only differences outside limits</label>"""]
-report = {}
-for key in ("light-1","light-2","dark-1","dark-2"):
-    scale = int(key[-1])
-    frames = read(opts.gallery / (key+".regions.json"))
-    shots = read(opts.gallery / "report.json")[key]
-    cache = {}
-    for view,names in plan.items():
-        path = opts.gallery / f"{key}-{view}.png"
-        frame = frames[path.name]
-        assert digest(path) == frame["sha256"] == shots[view]
-        with Image.open(path) as image:
-            assert image.size == (880*scale,640*scale)
-            for name in names.split():
-                mode = view if view in ("routed","reviewers","textarea","search","denim") else "rest"
-                if name=="color" and view in ("gold","accent","navigation"): mode="closed"
-                if name in button_names:
-                    mode = button_focus.get(view, "actions")
-                if opts.groups:
-                    mode = groups[view][0]
-                if opts.panels:
-                    mode = "rest" if view in ("numbers","budget-pinned","calendar-notice") else view
-                if mode not in cache:
-                    sample = opts.reference / f"{key}-{mode}.png"
-                    state = read(sample.with_suffix(".json"))
-                    assert (state["key"],state["id"],state["scale"],state["version"]) == (key,mode,scale,"9.75.0")
-                    assert state["hashes"] == [digest(sample)]*5
-                    with Image.open(sample) as im:
-                        assert im.size == ((1080*scale,940*scale) if opts.panels else (600*scale,800*scale) if opts.groups else (990*scale,640*scale))
-                        cache[mode] = state,im.convert("RGB")
-                web,sheet = cache[mode]
-                label = f"{key}/{view}/{name}"
-                row = (compare_panel if opts.panels else compare_group if opts.groups else compare)(view,name,web,frame["nodes"],image,sheet,scale)
-                report[label] = row
-                status = ", ".join(row["issues"]) or "OK"
-                category = "failed" if row["issues"] else "passed"
-                html.append(f'<article class="{category}"><h2>{label} · {status}</h2>'
-                            f'Edge error {row["edgeError"]:.3f} CSS px · over 8: {row.get("over8","n/a")} '
-                            f'· peak: {row.get("peak","n/a")} · flat probes: {row.get("flatPeak","n/a")}')
-                html.append(panel(opts.reference / f"{key}-{mode}.png", row["web"], scale, "React"))
-                html.append(panel(path, row["native"], scale, "Rufluent")+"</article>")
-    assert len(cache)==(6 if opts.groups else 15 if opts.actions else 7)
-(out/"index.html").write_text("\n".join(html),encoding="utf8")
-(out/"report.json").write_text(json.dumps(report,indent=2))
-failed = [k for k,r in report.items() if r["issues"]]
-print(len(report),len(failed),failed[:10])
-raise SystemExit(int(bool(failed)))
+def main():
+    args = argparse.ArgumentParser(description=__doc__)
+    args.add_argument("gallery", type=Path)
+    args.add_argument("reference", type=Path)
+    sheets = args.add_mutually_exclusive_group()
+    sheets.add_argument("--groups", action="store_true", help="Check the React tab, accordion and tree sheet")
+    sheets.add_argument("--actions", action="store_true", help="Include the companion React button sheet")
+    sheets.add_argument("--panels", action="store_true", help="Check Gallery panels, navigation and overlays")
+    opts = args.parse_args()
+    out = Path(tempfile.mkdtemp(dir="target/rust", prefix="gallery-controls-")).resolve()
+    print(out, flush=True)
+    plan = controls.copy()
+    if opts.actions:
+        for view, names in buttons.items():
+            plan[view] = (plan.get(view, "")+" "+names).strip()
+    elif opts.groups:
+        plan = {view:names for view, (_,names) in groups.items()}
+    elif opts.panels:
+        plan = panels
+
+    html = ["""<!doctype html><html lang="en"><meta charset="utf-8"><title>Gallery controls</title>
+    <style>body{font:15px system-ui;margin:24px;background:#edf2f6;color:#172940}
+    article{padding:16px;background:white;border-radius:8px;margin-bottom:12px;overflow:auto}
+    figure{margin:8px 0}div{overflow:hidden;position:relative}img{position:absolute}
+    figcaption{color:#45637b;padding:4px 0}.failed{border-left:5px solid #bc371e}h2{font-size:16px}
+    </style><h1>Gallery controls</h1><p>CSS margin 4 px. Select a crop to open the source frame.</p>
+    <p>Natural Gallery rows report horizontal position and row-relative edges. Vertical packing is independent.</p>
+    <label><input type="checkbox" onchange="document.querySelectorAll('.passed').forEach(a=>a.hidden=this.checked)"> Only differences outside limits</label>"""]
+    report = {}
+    for key in ("light-1","light-2","dark-1","dark-2"):
+        scale = int(key[-1])
+        frames = read(opts.gallery / (key+".regions.json"))
+        shots = read(opts.gallery / "report.json")[key]
+        cache = {}
+        for view,names in plan.items():
+            path = opts.gallery / f"{key}-{view}.png"
+            frame = frames[path.name]
+            assert digest(path) == frame["sha256"] == shots[view]
+            with Image.open(path) as image:
+                assert image.size == (880*scale,640*scale)
+                for name in names.split():
+                    mode = view if view in ("routed","reviewers","textarea","search","denim") else "rest"
+                    if name=="color" and view in ("gold","accent","navigation"): mode="closed"
+                    if name in button_names:
+                        mode = button_focus.get(view, "actions")
+                    if opts.groups:
+                        mode = groups[view][0]
+                    if opts.panels:
+                        mode = "rest" if view in ("numbers","budget-pinned","calendar-notice") else view
+                    if mode not in cache:
+                        sample = opts.reference / f"{key}-{mode}.png"
+                        state = read(sample.with_suffix(".json"))
+                        validate_reference(state, opts.groups)
+                        assert (state["key"],state["id"],state["scale"],state["version"]) == (key,mode,scale,"9.75.0")
+                        assert state["hashes"] == [digest(sample)]*5
+                        with Image.open(sample) as im:
+                            assert im.size == ((1080*scale,1120*scale) if opts.panels else (600*scale,800*scale) if opts.groups else (880*scale,1200*scale))
+                            cache[mode] = state,im.convert("RGB")
+                    web,sheet = cache[mode]
+                    label = f"{key}/{view}/{name}"
+                    row = (compare_panel if opts.panels else compare_group if opts.groups else compare)(view,name,web,frame["nodes"],image,sheet,scale)
+                    report[label] = row
+                    status = ", ".join(row["issues"]) or "OK"
+                    category = "failed" if row["issues"] else "passed"
+                    html.append(f'<article class="{category}"><h2>{label} · {status}</h2>'
+                                f'Edge error {row["edgeError"]:.3f} CSS px · over 8: {row.get("over8","n/a")} '
+                                f'· peak: {row.get("peak","n/a")} · flat probes: {row.get("flatPeak","n/a")}')
+                    html.append(panel(opts.reference / f"{key}-{mode}.png", row["web"], scale, "React", out))
+                    html.append(panel(path, row["native"], scale, "Rufluent", out)+"</article>")
+        assert len(cache)==(6 if opts.groups else 15 if opts.actions else 7)
+    (out/"index.html").write_text("\n".join(html),encoding="utf8")
+    (out/"report.json").write_text(json.dumps(report,indent=2))
+    failed = [k for k,r in report.items() if r["issues"]]
+    print(len(report),len(failed),failed[:10])
+    return int(bool(failed))
+
+
+if __name__ == "__main__":
+    try:
+        raise SystemExit(main())
+    except (AssertionError, ValueError, KeyError, OSError) as exc:
+        # gallery_review treats exit 1 as a completed report with differences.
+        print(f"Gallery comparison incomplete ({type(exc).__name__}): {exc}", file=sys.stderr)
+        raise SystemExit(2)

@@ -32,6 +32,9 @@ for theme in ("light", "dark"):
     for scale in (1, 2):
         key = f"{theme}-{scale}"
         web = json.loads((reference / f"{key}.json").read_bytes())
+        if "probe" in web:
+            print(f"{key} is a raster diagnostic. Use partial_raster.py for that comparison.", file=sys.stderr)
+            sys.exit(2)
         assert web["version"] == "9.75.0" and len(web["states"]) == 6
         assert web["localDir"] == local and web.get("direction",False) == direction
         references[key] = web["states"]

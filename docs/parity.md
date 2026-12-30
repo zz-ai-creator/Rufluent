@@ -8850,8 +8850,12 @@ captures per state, exact focus, expanded state and label order, including
 removal after exit. Compare header and following bar edges and sizes to
 within 1 CSS px. Check visible row positions relative to the header and
 clip, preserving natural row heights. Score each header, its 20 px icon
-slot, the complete reveal area and the following bar independently with
-4 CSS px margins. Each crop and the viewport may have at most 1% of
+slot, the complete reveal area, each visible child at its natural height
+and the following bar independently with 4 CSS px margins. Keep the full
+reveal region even when just one child is visible. Report the additional
+child regions separately when comparing with historical scores. A child
+and its enclosing region can fail in the same frame. Each crop and the
+viewport may have at most 1% of
 physical pixels with any channel error above 8. Sample solid header and
 bar interiors to within 1 level per channel. Keep intermediate differences
 even when both endpoints agree.

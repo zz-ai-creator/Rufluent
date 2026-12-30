@@ -138,6 +138,35 @@ class VisualArchiveTest(unittest.TestCase):
         self.assertEqual(report["totals"]["passed"], 2)
         self.assertEqual([p["id"] for p in pairs], ["A/rufluent-sample/frame.png", "B/rufluent-sample/frame.png"])
 
+    def test_native_contract_failures_count_once_per_group(self):
+        for browser, native in ((0, 0), (0, 1), (1, 0), (1, 1)):
+            name = f"status-{browser}-{native}"
+            folder = self.fixture(name, failed=bool(browser), shots=False, package="comboboxes",
+                                  source="examples/comboboxes/tests/CompositionPrevent.rv")
+            path = folder / "report.json"
+            report = json.loads(path.read_bytes())
+            report["nativeIssues"] = [["job", [["event counts by step"]]]] if native else []
+            self.groups[name]["report"] = save(path, report)
+            save(self.manifest, dict(groups={name: self.groups[name]}))
+            result = self.pixels(browser or native)
+            self.assertEqual(result["groups"][name]["nativeIssues"], native)
+        self.fixture("old-format", shots=False)
+        totals = self.pixels(1)["totals"]
+        self.assertEqual((totals["issues"], totals["nativeIssues"]), (2, 2))
+        self.assertEqual((totals["passed"], totals["failed"]), (2, 3))
+
+    def test_missing_or_invalid_native_contract_results_invalidate_the_archive(self):
+        folder = self.fixture("ime", shots=False, package="comboboxes",
+                              source="examples/comboboxes/tests/CompositionPrevent.rv")
+        path = folder / "report.json"
+        report = json.loads(path.read_bytes())
+        self.assertIn("Missing native contract", self.pixels(2)["invalid"]["ime"])
+        for issues in (None, {}, "lost", [[]], ["job"], [["other", ["failure"]]]):
+            with self.subTest(issues=issues):
+                self.groups["ime"]["report"] = save(path, dict(report, nativeIssues=issues))
+                save(self.manifest, dict(groups=self.groups))
+                self.assertIn("Invalid report issue", self.pixels(2)["invalid"]["ime"])
+
     def test_reject_changed_files_without_losing_unrelated_groups(self):
         self.fixture("good")
         for index, filename in enumerate(("matrix.json", "job.json", "matrix.trace.json", "frame.png",

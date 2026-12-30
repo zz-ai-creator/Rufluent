@@ -13,15 +13,15 @@ async function run(){
     for(const theme of ['light','dark'])for(const scale of [1,2]){
       const key=theme+'-'+scale
       for(const actions of process.argv.includes('--actions')?[false,true]:[false]){
-        const page=await browser.newPage({locale:'en-US',viewport:{width:990,height:640},deviceScaleFactor:scale,reducedMotion:'reduce'})
+        const page=await browser.newPage({locale:'en-US',viewport:{width:880,height:1200},deviceScaleFactor:scale,reducedMotion:'reduce'})
         await page.setContent('<!doctype html><body style="margin:0"><div id="app"></div></body>')
         await page.evaluate(dark=>window.dark=dark,theme==='dark')
         await page.evaluate(a=>window.actions=a,actions)
         await page.addScriptTag({content:code})
-        await page.waitForSelector(actions?'#show button':'#picker input')
+        await page.waitForSelector(actions?'button#show':'#picker input')
         await page.addStyleTag({content:'input, textarea {caret-animation:manual}'})
         const cdp=await page.context().newCDPSession(page)
-        for(const [id,selector,keys] of actions?['actions','initial','show','status','outline','saveName','share','overlay'].map(k=>[k,['actions','overlay'].includes(k)?null:'#'+k+' button',[]]):[
+        for(const [id,selector,keys] of actions?['actions','initial','show','status','outline','saveName','share','overlay'].map(k=>[k,['actions','overlay'].includes(k)?null:'button#'+k,[]]):[
           ['rest',null,[]],['routed','#list [role=listbox]',['ArrowDown','Enter']],
           ['reviewers','#picker input',['ArrowDown','ArrowDown','Enter','ArrowDown','Enter']],
           ['textarea','#notes textarea',['A','Enter','B']],['search','#search input',['a']],
@@ -33,7 +33,7 @@ async function run(){
           }
           if(id==='overlay'){
             await page.click('#launch')
-            await page.waitForSelector('#finish button')
+            await page.waitForSelector('button#finish')
             await settle(page)
           }
           if(selector)await page.focus(selector)
@@ -41,15 +41,17 @@ async function run(){
           const path=root+'/'+key+'-'+id
           const hashes=await capture(page,path+'.png',{store:root+'/frames',caret:'initial'})
           const cells=await page.evaluate(()=>Object.fromEntries([...document.querySelectorAll('[data-cell]')].map(parent=>{
-            const n=window.actions?parent.querySelector('button'):parent.firstElementChild,editor=window.actions?n:parent.querySelector('input,textarea,select')||parent.querySelector('button[role=combobox],[role=listbox]')
+            const n=window.actions||parent.matches('.fui-Textarea')?parent:parent.firstElementChild
+            const editor=window.actions?n:parent.querySelector('input,textarea,select')||parent.querySelector('button[role=combobox],[role=listbox]')
+            const row=parent.closest('[data-row]')
             const box=e=>{const {x,y,width,height}=e.getBoundingClientRect();return [x,y,width,height]}
             const style=e=>{const c=getComputedStyle(e);return [c.fontSize,c.fontWeight,c.lineHeight]}
-            return [parent.id,{box:box(n),editor:box(editor),font:style(editor),focused:editor===document.activeElement,
+            return [parent.id,{box:box(n),row:row&&box(row),editor:box(editor),font:style(editor),focused:editor===document.activeElement,
               disabled:!!editor.disabled,label:window.actions?n.textContent:editor.getAttribute('aria-label'),value:editor.value??editor.textContent,text:n.textContent,
               options:[...n.querySelectorAll('[role=option]')].map(e=>[e.textContent,e.getAttribute('aria-selected'),box(e)])}]
           })))
           const ax=(await cdp.send('Accessibility.getFullAXTree')).nodes.filter(n=>!n.ignored).map(n=>[n.role.value,n.name?.value])
-          fs.writeFileSync(path+'.json',JSON.stringify({key,id,scale,version,browser:browser.version(),hashes,cells,ax}))
+          fs.writeFileSync(path+'.json',JSON.stringify({key,id,scale,version,layout:'gallery-rows-v1',browser:browser.version(),hashes,cells,ax}))
           console.log(key,id)
         }
         await cdp.detach()

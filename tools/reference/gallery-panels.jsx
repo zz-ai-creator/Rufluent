@@ -1,6 +1,7 @@
 import React from 'react'
 import {createRoot} from 'react-dom/client'
-import {FluentProvider,webDarkTheme,webLightTheme,teamsHighContrastTheme,tokens,
+import {Gallery,ThemePreview} from './gallery-layout.jsx'
+import {FluentProvider,webDarkTheme,webLightTheme,tokens,
   Button,SpinButton,Toaster,useToastController,Toast,ToastTitle,ToastBody,ToastFooter,ToastTrigger,
   Nav,NavSectionHeader,NavCategory,NavCategoryItem,NavSubItemGroup,NavSubItem,NavItem,NavDivider,
   NavDrawer,NavDrawerHeader,NavDrawerBody,NavDrawerFooter,DataGrid,DataGridHeader,DataGridBody,
@@ -66,9 +67,6 @@ function Sheet(){
           incrementButton={{'aria-label':'Raise limit'}} decrementButton={{'aria-label':'Lower limit'}}/>
         <SpinButton id="pending" aria-label="Review team size" value={null} displayValue="Pending" min={3} max={7}
           incrementButton={{'aria-label':'Add reviewer'}} decrementButton={{'aria-label':'Remove reviewer'}}/>
-        <FluentProvider theme={contrast?teamsHighContrastTheme:webLightTheme} style={{padding:16}}>
-          <Button style={{marginLeft:.140625}} appearance="primary" id="contrast" onClick={()=>setContrast(true)}>Switch theme</Button>
-        </FluentProvider>
         <Dialog>
           <DialogTrigger disableButtonEnhancement><Button id="open">Review changes</Button></DialogTrigger>
           <DialogSurface><DialogBody>
@@ -110,6 +108,9 @@ function Sheet(){
         </div>
       </section>
     </main>
+    <Gallery>
+      <ThemePreview contrast={contrast} id="contrast" onClick={()=>setContrast(true)}/>
+    </Gallery>
   </FluentProvider>
 }
 function Guide(){

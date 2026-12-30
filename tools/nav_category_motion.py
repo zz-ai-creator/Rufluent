@@ -115,6 +115,15 @@ def compare(matrix, result, key, source, states, scale, actions):
             issues.append([key, i, "viewport", viewport])
         zones = matrix.regions(path, scale, source, f"/states/{i}")
         boxes = geometry(tree, state["rows"], zones)
+        # Keep the full reveal and tail for clipping and leakage checks. Also give
+        # each visible button its own budget, using the same visibility decision
+        # as geometry and the natural DOM box even during a partial reveal.
+        for row in state["rows"]:
+            for item in row["items"]:
+                if item["name"] in boxes:
+                    _, top, _, height = item["box"]
+                    zones.append(dict(name=item["name"], box=item["box"],
+                                      visibleHeight=min(height, row["tail"][1] - top)))
         for name, error in boxes.items():
             if error > 1:
                 issues.append([key, i, name, "layout", error])

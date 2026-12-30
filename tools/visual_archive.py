@@ -166,13 +166,17 @@ def verify_run(folder, capture, report):
             "Invalid final DOM availability")
     if final:
         require(list(final["cases"]) == samples, "Final DOM case inventory differs")
-    for issues in (report["issues"], final.get("issues", [])):
-        require(isinstance(issues, list) and all(i[0] in report["cases"] for i in issues),
+    if entry == "examples/comboboxes/tests/CompositionPrevent.rv":
+        require("nativeIssues" in report, "Missing native contract results")
+    native = report.get("nativeIssues", [])
+    for issues in (report["issues"], native, final.get("issues", [])):
+        require(isinstance(issues, list) and all(isinstance(i, list) and i and i[0] in report["cases"] for i in issues),
                 "Invalid report issue")
     steps = sum(len(c["result"]["steps"]) for c in trace["cases"])
     return shots, dict(package=package, cli=capture["cli"], renderer=capture["renderer"],
                        source=capture.get("source"), execution=execution, jobs=len(jobs), steps=steps,
-                       cases=len(samples), issues=len(report["issues"]), finalIssues=len(final.get("issues", [])),
+                       cases=len(samples), issues=len(report["issues"]), nativeIssues=len(native),
+                       finalIssues=len(final.get("issues", [])),
                        unavailable=final.get("unavailable", 0))
 
 
@@ -214,9 +218,10 @@ def audit(manifest: Path):
     image.cache_clear()
     gallery_pixels.read.cache_clear()
     gallery_pixels.attempts.cache_clear()
-    fields = ("jobs", "steps", "cases", "pairs", "regions", "issues", "finalIssues", "unavailable")
+    failures = ("issues", "nativeIssues", "finalIssues", "unavailable")
+    fields = ("jobs", "steps", "cases", "pairs", "regions", *failures)
     totals = {field: sum(stats[field] for stats in groups.values()) for field in fields}
-    failed = sum(bool(g["issues"] or g["finalIssues"] or g["unavailable"]) for g in groups.values())
+    failed = sum(any(g[k] for k in failures) for g in groups.values())
     totals.update(groups=len(entries), valid=len(groups), invalid=len(invalid), failed=failed,
                   passed=len(groups) - failed, zeroPairs=sum(not g["pairs"] for g in groups.values()),
                   packages=len({g["package"] for g in groups.values()}))

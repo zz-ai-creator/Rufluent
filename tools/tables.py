@@ -3,7 +3,8 @@ import hashlib
 import json
 from pathlib import Path
 import sys
-from visual_matrix import VisualMatrix
+from gallery_pixels import regions as score_regions
+from visual_matrix import VisualMatrix, region_from_crop
 
 from PIL import Image, ImageChops
 
@@ -141,7 +142,7 @@ def compare(data, key, scale, states, actions, checks):
         metrics["boxes"] += 1
         if delta > 1:
             report["issues"].append([key, "tree", box["tag"], box["text"], delta])
-    metrics["steps"] = len(actions)
+    metrics["steps"] = len(data["steps"])  # Include the initial tree action stored in the scenario.
     for idx, i, role, label, row in checks:
         step = steps[idx]
         sem = step["semantics"]
@@ -186,19 +187,21 @@ def compare(data, key, scale, states, actions, checks):
         for j,row in enumerate(boxes):
             name = f'{j}-{row["tag"]}'
             x,y,r,bottom = edges(row)
-            if row["tag"] == "tr" or (sorting and row["tag"] == "th"):
-                error = diff.getpixel((int((x+3)*scale), int((y+bottom)*scale/2)))
-                if error > 1:
-                    report["issues"].append([key, i, name, "flat", error])
             for pad in ([0,4] if (sorting and row["tag"] == "th") or (cell_actions and row["tag"] == "button") else [0]):
                 region = name if not pad else name+"+4"
-                crop = diff.crop(tuple(round(v*scale) for v in (x-pad,y-pad,r+pad,bottom+pad)))
-                over = sum(crop.histogram()[9:])
-                assert crop.width and crop.height
-                regions.append(dict(name=region, box=[x-pad, y-pad, r-x+2*pad, bottom-y+2*pad], probes=[]))
-                results[region] = [over, crop.getextrema()[1]]
-                if over > crop.width*crop.height*.01:
-                    report["issues"].append([key, i, region, "pixels", over])
+                area = region_from_crop(region, (x-pad, y-pad, r+pad, bottom+pad), [])
+                if not pad and (row["tag"] == "tr" or (sorting and row["tag"] == "th")):
+                    # The original probe is 3px inside the unpadded crop, in the
+                    # first 4px that the archive reads as its focus margin.
+                    area["marginProbes"] = [[x+3, (y+bottom)/2]]
+                regions.append(area)
+        for item in score_regions(dict(scale=scale, regions=regions), diff):
+            region, over, error = item["name"], item["over8"], item["flatPeak"]
+            if error is not None and error > 1:
+                report["issues"].append([key, i, region, "flat", error])
+            results[region] = [over, item["peak"]]
+            if over * 100 > item["pixels"]:
+                report["issues"].append([key, i, region, "pixels", over])
     for folder in (reference, matrix.root) if not single else ():
         with Image.open(folder / states[0]["shot"]) as a, Image.open(folder / states[-1]["shot"]) as b:
             region = (0,0,640*scale,480*scale)

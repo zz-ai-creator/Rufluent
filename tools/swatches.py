@@ -35,6 +35,10 @@ for theme in ("light", "dark"):
     for scale in (1, 2):
         key = f"{theme}-{scale}"
         web = json.loads((reference / f"{key}.json").read_bytes())
+        # Older repaint captures tagged only the affected frame.
+        if "probe" in web or any("repaint" in s or "repaintKind" in s for s in web["states"]):
+            print(f"{key} is a raster diagnostic. Use partial_raster.py or swatch_repaint.py.", file=sys.stderr)
+            sys.exit(2)
         assert web["version"] == "9.75.0" and len(web["states"]) == len(actions)
         assert [s["action"] for s in web["states"]] == actions
         references[key] = web["states"]
