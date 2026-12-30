@@ -627,6 +627,7 @@
         "examples/carousel/src/Circular.rv",
         "examples/carousel/src/Images.rv",
         "examples/carousel/src/Locked.rv",
+        "examples/carousel/src/Widths.rv",
         "examples/checkboxes/src/Direction.rv",
         "examples/color-sliders/src/Alpha.rv",
         "examples/color-sliders/src/App.rv",
@@ -970,7 +971,8 @@
         "examples/carousel/src/Autoplay.rv",
         "examples/carousel/src/Circular.rv",
         "examples/carousel/src/Images.rv",
-        "examples/carousel/src/Locked.rv"
+        "examples/carousel/src/Locked.rv",
+        "examples/carousel/src/Widths.rv"
       ],
       "gallery": [
         "apps/gallery/src/App.rv"
@@ -1001,7 +1003,8 @@
         "examples/carousel/src/Autoplay.rv",
         "examples/carousel/src/Circular.rv",
         "examples/carousel/src/Images.rv",
-        "examples/carousel/src/Locked.rv"
+        "examples/carousel/src/Locked.rv",
+        "examples/carousel/src/Widths.rv"
       ],
       "gallery": [
         "apps/gallery/src/App.rv"
@@ -1015,6 +1018,7 @@
         "examples/carousel/src/Circular.rv",
         "examples/carousel/src/Images.rv",
         "examples/carousel/src/Locked.rv",
+        "examples/carousel/src/Widths.rv",
         "examples/providers/src/Pages.rv"
       ],
       "gallery": [
@@ -1028,6 +1032,7 @@
         "examples/carousel/src/Autoplay.rv",
         "examples/carousel/src/Circular.rv",
         "examples/carousel/src/Locked.rv",
+        "examples/carousel/src/Widths.rv",
         "examples/providers/src/Pages.rv"
       ],
       "gallery": [
@@ -1041,7 +1046,8 @@
         "examples/carousel/src/Autoplay.rv",
         "examples/carousel/src/Circular.rv",
         "examples/carousel/src/Images.rv",
-        "examples/carousel/src/Locked.rv"
+        "examples/carousel/src/Locked.rv",
+        "examples/carousel/src/Widths.rv"
       ],
       "gallery": [
         "apps/gallery/src/App.rv"
@@ -1069,7 +1075,8 @@
         "examples/carousel/src/Autoplay.rv",
         "examples/carousel/src/Circular.rv",
         "examples/carousel/src/Images.rv",
-        "examples/carousel/src/Locked.rv"
+        "examples/carousel/src/Locked.rv",
+        "examples/carousel/src/Widths.rv"
       ],
       "gallery": [
         "apps/gallery/src/App.rv"
@@ -1082,7 +1089,8 @@
         "examples/carousel/src/Autoplay.rv",
         "examples/carousel/src/Circular.rv",
         "examples/carousel/src/Images.rv",
-        "examples/carousel/src/Locked.rv"
+        "examples/carousel/src/Locked.rv",
+        "examples/carousel/src/Widths.rv"
       ],
       "gallery": [
         "apps/gallery/src/App.rv"
@@ -1690,6 +1698,7 @@
         "examples/carousel/src/Circular.rv",
         "examples/carousel/src/Images.rv",
         "examples/carousel/src/Locked.rv",
+        "examples/carousel/src/Widths.rv",
         "examples/checkboxes/src/App.rv",
         "examples/checkboxes/src/Direction.rv",
         "examples/color-sliders/src/Alpha.rv",

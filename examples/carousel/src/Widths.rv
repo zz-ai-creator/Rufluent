@@ -1,0 +1,49 @@
+<template>
+  <window title="Card widths" width="408px" height="300px">
+    <RFluentProvider :dir="direction">
+      <div class="layout">
+        <RButton class="switch" @click="flip">Switch</RButton>
+        <RCarousel aria-label="Schedule" :count="4" @active-index-change="record">
+          <RCarouselViewport>
+            <RCarouselSlider class="track" aria-label="Periods">
+              <RCarouselCard :index="0" aria-label="One" auto-size><div class="period one">One</div></RCarouselCard>
+              <RCarouselCard :index="1" aria-label="Two" auto-size><div class="period two">Two</div></RCarouselCard>
+              <RCarouselCard :index="2" aria-label="Three" auto-size><div class="period three">Three</div></RCarouselCard>
+              <RCarouselCard :index="3" aria-label="Four" auto-size><div class="period four">Four</div></RCarouselCard>
+            </RCarouselSlider>
+          </RCarouselViewport>
+          <RCarouselNavContainer prev="Previous" next="Next">
+            <RCarouselNav aria-label="Pages">
+              <RCarouselNavButton :index="0" aria-label="Show One"/>
+              <RCarouselNavButton :index="1" aria-label="Show Two"/>
+              <RCarouselNavButton :index="2" aria-label="Show Three"/>
+              <RCarouselNavButton :index="3" aria-label="Show Four"/>
+            </RCarouselNav>
+          </RCarouselNavContainer>
+        </RCarousel>
+        <span>History {{ history }}.</span>
+      </div>
+    </RFluentProvider>
+  </window>
+</template>
+<script lang="rust">
+use rufluent::views::{RFluentProvider, RButton, RCarousel, RCarouselViewport, RCarouselSlider,
+    RCarouselCard, RCarouselNavContainer, RCarouselNav, RCarouselNavButton};
+#[derive(Default)]
+struct State { rtl: bool, history: String }
+impl State {
+    fn flip(&mut self, _event: PointerEvent) { self.rtl = !self.rtl; }
+    fn direction(&self) -> String { if self.rtl { "rtl" } else { "ltr" }.into() }
+    fn record(&mut self, index: i32) { self.history.push_str(&index.to_string()); }
+}
+</script>
+<style scoped>
+.layout { display: flex; flex-direction: column; gap: 16px; padding: 24px; }
+.switch { align-self: center; }
+.track { gap: 12px; }
+.period { display: flex; align-items: center; justify-content: center; height: 96px; color: white; }
+.one { width: 148px; background: #005a9e; }
+.two { width: 184px; background: #006b5f; }
+.three { width: 212px; background: #5c2e91; }
+.four { width: 172px; background: #8a2d0f; }
+</style>

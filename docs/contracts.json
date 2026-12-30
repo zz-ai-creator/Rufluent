@@ -893,6 +893,10 @@
           "type": "String",
           "required": true
         },
+        "autoSize": {
+          "type": "bool",
+          "required": false
+        },
         "index": {
           "type": "i32",
           "required": true

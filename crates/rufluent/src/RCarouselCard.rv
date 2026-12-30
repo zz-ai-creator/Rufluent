@@ -1,8 +1,9 @@
 <template>
-  <div class="carouselCard" role="tabpanel" :id="card_id" :aria-label="aria_label" :aria-hidden="inactive" :inert="inactive"><slot/></div>
+  <div class="carouselCard" :class="{ autoSize: auto_size }" role="tabpanel" :id="card_id"
+    :aria-label="aria_label" :aria-hidden="inactive" :inert="inactive"><slot/></div>
 </template>
 <script lang="rust">
-struct Props { index: i32, aria_label: String }
+struct Props { index: i32, aria_label: String, auto_size: Option<bool> }
 struct Inject { visible_slide: i32, visible_cards: Option<Vec<String>>, slide_root: String }
 fn card_id(props: &Props, ctx: &Inject) -> String { format!("{}-{}", ctx.slide_root, props.index) }
 fn inactive(props: &Props, ctx: &Inject) -> bool {
@@ -14,4 +15,5 @@ fn inactive(props: &Props, ctx: &Inject) -> bool {
 </script>
 <style scoped>
 .carouselCard { flex: 0 0 100%; max-width: 100%; }
+.carouselCard.autoSize { flex: 0 0 auto; min-width: 0; width: auto; }
 </style>

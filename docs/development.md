@@ -2099,8 +2099,12 @@ four seconds. Hover over the slide to pause. Moving away starts a fresh
 interval. Press Enter on the toggle to stop. When you return to the
 page, the first session is selected and playback is off.
 
-The tests cover one card per page. They do not certify swiping,
-intermediate animation frames or automatic grouping.
+Cards default to the full viewport width. In [Widths](../examples/carousel/src/Widths.rv),
+`auto-size` on each `RCarouselCard` lets the content determine its width,
+capped at the slider width. Set `gap` on the slider. Several cards can be
+visible together. Keep one page tab per card. Press **Switch** to change
+direction and resize the window to check which cards remain visible.
+Swiping, intermediate animation frames and automatic grouping remain unverified.
 
 ## Guided tours
 
