@@ -212,6 +212,8 @@ python -B tools/partial_raster.py --group <reference> <native> <probe-1> --group
 
 The raster command shares decoding and original region measurements across probes for each reference and native pair. Use additional groups for other pairs. Each numbered file corresponds to one group in command order. The ordinary comparison determines the result, including when the diagnostic passes. Exit 1 indicates ordinary differences. Exit 2 indicates invalid evidence.
 
+Batch replay checks every recorded region. If any frame includes the 4 CSS px margins, all profiles must include them, with budgets based on visible pixels. Each region's `referenceChange` compares the ordinary Chrome image with the diagnostic image. For each ordinary failure, `failedRegionGroups` records the first matching condition in order. The native image fails against both images, the two browser images exceed the limit against each other, or only the ordinary comparison fails. These observations do not establish cause or waive failures.
+
 ## Check standalone Rust examples
 
 After preparing the workspace, run the following command from its root with the pinned reference dependencies installed in `tools/reference`.

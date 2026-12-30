@@ -8,23 +8,35 @@ import sys
 import tempfile
 
 from avatar_cold import compare, frame, rect
+from context_regions import context_bounds
 
 
-def regions(state, scale):
-    def bounds(box, pad):
+def regions(state, scale, size, expanded):
+    def boxes(label, box, pad):
         x, y, w, h = rect(box)
-        return tuple(round(n * scale) for n in (x - pad, y - pad, x + w + pad, y + h + pad))
+        edges = x, y, x + w, y + h
+        yield label, context_bounds(size, scale, edges, pad)
+        if expanded:
+            yield label + " +4px", context_bounds(size, scale, edges, 4)
 
     yield "viewport", None
     if "groups" in state:
         for group in state["groups"]:
-            yield group["name"], bounds(group["box"], 3)
+            yield from boxes(group["name"], group["box"], 3)
             for item in group["items"]:
-                yield group["name"] + "/" + item["name"], bounds(item["avatar"], 3)
+                yield from boxes(group["name"] + "/" + item["name"], item["avatar"], 3)
     else:
-        for name in ["fui-SwatchPicker", "fui-ColorSwatch"]:
-            for i, box in enumerate(b for b in state["boxes"] if b["cls"] == name):
-                yield f"{i}-{name}", bounds(box, 0)
+        for names in ({"fui-SwatchPicker"}, {"fui-SwatchPickerRow"},
+                      {"fui-ColorSwatch", "fui-ImageSwatch", "fui-EmptySwatch"}):
+            for i, box in enumerate(b for b in state["boxes"] if b["cls"] in names):
+                yield from boxes(f"{i}-{box['cls']}", box, 0)
+
+
+def has_margins(cases):
+    # A historical report can predate the extra regions. Never downgrade
+    # individual frames or profiles when any frame records the new format.
+    return any(label.endswith(" +4px") for case in cases.values()
+               for sample in case["frames"] for label in sample)
 
 
 PROFILES = ("light-1", "light-2", "dark-1", "dark-2")
@@ -55,7 +67,7 @@ def region_image(image, box):
     return image if box is None else image.crop(box)
 
 
-def measure_group(reference, native, probes, key, case, prior_hashes):
+def measure_group(reference, native, probes, key, case, prior_hashes, expanded):
     """Decode each ordinary/native frame once and keep only this frame in memory."""
     ordinary = json.loads((reference / f"{key}.json").read_bytes())
     controls = {path: read_probe(path, key, ordinary) for path in probes}
@@ -70,7 +82,9 @@ def measure_group(reference, native, probes, key, case, prior_hashes):
         a = frame(reference / shot, before.pop("hashes"))
         original = frame(native / shot)
         baseline = {}
-        for label, box in regions(before, int(key[-1])):
+        for label, box in regions(before, int(key[-1]), a.size, expanded):
+            if label in baseline:
+                raise ValueError(f"Duplicate region in {shot} {label}")
             target = region_image(original, box)
             old = compare(region_image(a, box), target)
             if recorded[label] != [old["over8"], old["peak"]]:
@@ -91,7 +105,9 @@ def measure_group(reference, native, probes, key, case, prior_hashes):
             for label, (box, old, limit) in baseline.items():
                 target = region_image(original, box)
                 new = compare(region_image(b, box), target)
-                stats[label] = dict(ordinary=old, full=new, limit=limit)
+                reference_change = compare(region_image(a, box), region_image(b, box))
+                stats[label] = dict(ordinary=old, full=new, limit=limit,
+                                    referenceChange=reference_change)
                 if prior is not None:
                     stats[label]["beforeRestore"] = compare(region_image(prior, box), target)
             row = dict(diff=compare(a, b), regions=stats)
@@ -101,8 +117,28 @@ def measure_group(reference, native, probes, key, case, prior_hashes):
     return results
 
 
-def measure(args, key, case):
-    return measure_group(args.reference, args.native, [args.probe], key, case, {})[args.probe]
+def measure(args, key, cases):
+    return measure_group(args.reference, args.native, [args.probe], key, cases[key], {},
+                         has_margins(cases))[args.probe]
+
+
+def failed_regions(profiles):
+    """Partition ordinary failures by the other two comparisons, without waivers."""
+    groups = {"bothReferencesFail": [], "referenceChangeExceedsLimit": [], "combinedOnly": []}
+    for key, rows in profiles.items():
+        for index, row in enumerate(rows):
+            for label, stats in row["regions"].items():
+                limit = stats["limit"]
+                if stats["ordinary"]["over8"] <= limit:
+                    continue
+                if stats["full"]["over8"] > limit:
+                    reason = "bothReferencesFail"
+                elif stats["referenceChange"]["over8"] > limit:
+                    reason = "referenceChangeExceedsLimit"
+                else:
+                    reason = "combinedOnly"
+                groups[reason].append([key, index, label])
+    return groups
 
 
 def batch(groups):
@@ -119,11 +155,17 @@ def batch(groups):
         try:
             raw = (native / "report.json").read_bytes()
             entry["reportSha256"] = hashlib.sha256(raw).hexdigest()
-            cases = json.loads(raw)["cases"]
+            source = json.loads(raw)
+            cases = source["cases"]
+            entry["expanded"] = has_margins(cases)
+            entry["originalIssues"] = len(source["issues"])
+            if entry["originalIssues"]:
+                report["status"] = max(report["status"], 1)
             prior_hashes = {}
             data = {path: {} for path in probes}
             for key in PROFILES:
-                for path, rows in measure_group(reference, native, probes, key, cases[key], prior_hashes).items():
+                for path, rows in measure_group(reference, native, probes, key, cases[key], prior_hashes,
+                                                entry["expanded"]).items():
                     data[path][key] = rows
             for path, profiles in data.items():
                 rows = [row for frames in profiles.values() for row in frames]
@@ -135,6 +177,7 @@ def batch(groups):
                 for i in probes[path]:
                     (output / f"{i}.json").write_bytes(encoded)
                 entry["probes"].append(dict(path=str(path), indices=probes[path], diagnostic=diagnostic,
+                                            failedRegionGroups=failed_regions(profiles),
                                             sha256=hashlib.sha256(encoded).hexdigest()))
             print(native.name, entry["frames"], entry["regions"], "ordinary", entry["ordinary"],
                   "diagnostics", [v["diagnostic"] for v in entry["probes"]])
@@ -162,7 +205,7 @@ def main():
     cases = json.loads((args.native / "report.json").read_bytes())["cases"]
     data = {}
     for key in ("light-1", "light-2", "dark-1", "dark-2"):
-        rows = measure(args, key, cases[key])
+        rows = measure(args, key, cases)
         stats = [v for row in rows for v in row["regions"].values()]
         counts = [sum(v[mode]["over8"] > v["limit"] for v in stats)
                   for mode in ("ordinary", "full")]

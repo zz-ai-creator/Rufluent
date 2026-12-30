@@ -28,20 +28,25 @@ def add_context_margin(regions, label, scale, edges):
     _add_boxes(regions, label, scale, edges, (4,))
 
 
+def context_bounds(size, scale, edges, pad):
+    """Use the same visible margin for scoring and offline raster diagnostics."""
+    left, top, right, bottom = edges
+    x0, y0, x1, y1 = (
+        round(v * scale) for v in (left - pad, top - pad, right + pad, bottom + pad)
+    )
+    if pad == 4:
+        # Don't dilute the 1% budget with padding outside the screenshot.
+        x0, y0 = max(0, x0), max(0, y0)
+        x1, y1 = min(size[0], x1), min(size[1], y1)
+    if x0 >= x1 or y0 >= y1:
+        raise ValueError(f"Empty region at {edges}")
+    return x0, y0, x1, y1
+
+
 def _add_boxes(regions, label, scale, edges, margins):
     diff = regions["viewport"]
-    left, top, right, bottom = edges
     for pad in margins:
         name = f"{label} +4px" if pad == 4 else label
         if name in regions:
             raise ValueError(f"Duplicate region {name!r}")
-        x0, y0, x1, y1 = (
-            round(v * scale) for v in (left - pad, top - pad, right + pad, bottom + pad)
-        )
-        if pad == 4:
-            # Don't dilute the 1% budget with padding outside the screenshot.
-            x0, y0 = max(0, x0), max(0, y0)
-            x1, y1 = min(diff.width, x1), min(diff.height, y1)
-        if x0 >= x1 or y0 >= y1:
-            raise ValueError(f"Empty region {name!r} at {edges}")
-        regions[name] = diff.crop((x0, y0, x1, y1))
+        regions[name] = diff.crop(context_bounds(diff.size, scale, edges, pad))
