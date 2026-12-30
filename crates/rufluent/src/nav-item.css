@@ -3,7 +3,7 @@
   display: flex; position: relative; align-items: flex-start; justify-content: flex-start;
   box-sizing: border-box; width: 100%; gap: 16px; padding: 10px 8px 10px 10px;
   transition: background-color 100ms linear;
-  background-color: light-dark(#f0f0f0,#0a0a0a); color: light-dark(#424242,#d6d6d6);
+  background-color: light-dark(#f0f0f0,#0a0a0a); color: var(--colorNeutralForeground2, light-dark(#424242,#d6d6d6));
   border: 0; border-radius: 4px; cursor: pointer; text-decoration: none; text-align: left;
   font-family: var(--fontFamilyBase, "Segoe UI"); font-size: var(--fontSizeBase300, 14px); font-weight: var(--fontWeightRegular, 400); line-height: var(--lineHeightBase300, 20px);
 }

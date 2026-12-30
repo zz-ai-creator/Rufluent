@@ -70,14 +70,15 @@ fn indent(ctx: &Inject) -> String {
 /* Indentation follows the provider even when the row has a local direction. */
 .indent { flex-shrink: 0; }
 .indent.inLtr:dir(rtl), .indent:not(.inLtr):dir(ltr) { display: none; }
-.disclosure { display: flex; align-items: center; justify-content: center; min-width: 24px; flex: 0 0 auto; padding: 4px 0; color: light-dark(#616161,#adadad); }
+.disclosure { display: flex; align-items: center; justify-content: center; min-width: 24px; flex: 0 0 auto; padding: 4px 0; color: var(--colorNeutralForeground3, light-dark(#616161,#adadad)); }
 .main { padding: 0 2px; text-align: left; }
 .main.reverse { text-align: right; }
 .persona .main { display: flex; flex: 1 1 0px; padding: 0; }
 .arrow { width: 12px; height: 12px; }
 .arrow.reverse { transform: rotate(180deg); }
 .arrow.open { transform: rotate(90deg); }
-.treeLayout:hover, .treeLayout.persona:hover { background-color: light-dark(#f5f5f5,#383838); color: light-dark(#242424,#ffffff); }
-.treeLayout:active { background-color: light-dark(#e0e0e0,#2e2e2e); color: light-dark(#242424,#ffffff); }
-.treeLayout:hover .disclosure, .treeLayout:active .disclosure { color: light-dark(#424242,#d6d6d6); }
+.treeLayout:hover, .treeLayout.persona:hover { background-color: light-dark(#f5f5f5,#383838); color: var(--colorNeutralForeground2Hover, light-dark(#242424,#ffffff)); }
+.treeLayout:active { background-color: light-dark(#e0e0e0,#2e2e2e); color: var(--colorNeutralForeground2Pressed, light-dark(#242424,#ffffff)); }
+.treeLayout:hover .disclosure, .treeLayout.persona:hover .disclosure { color: var(--colorNeutralForeground3Hover, light-dark(#424242,#d6d6d6)); }
+.treeLayout:active .disclosure { color: var(--colorNeutralForeground3Pressed, light-dark(#424242,#d6d6d6)); }
 </style>

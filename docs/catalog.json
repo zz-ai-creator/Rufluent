@@ -359,7 +359,8 @@
         "examples/nav/src/Hover.rv",
         "examples/nav/src/NavLinks.rv",
         "examples/nav/src/Typography.rv",
-        "examples/themes/src/FocusTokens.rv"
+        "examples/themes/src/FocusTokens.rv",
+        "examples/themes/src/Foregrounds.rv"
       ],
       "gallery": [
         "apps/gallery/src/App.rv"
@@ -370,7 +371,8 @@
       "examples": [
         "examples/nav/src/Apps.rv",
         "examples/nav/src/NavLinks.rv",
-        "examples/nav/src/Typography.rv"
+        "examples/nav/src/Typography.rv",
+        "examples/themes/src/Foregrounds.rv"
       ],
       "gallery": [
         "apps/gallery/src/App.rv"
@@ -1947,6 +1949,7 @@
         "examples/themes/src/Feedback.rv",
         "examples/themes/src/Fields.rv",
         "examples/themes/src/FocusTokens.rv",
+        "examples/themes/src/Foregrounds.rv",
         "examples/themes/src/Identity.rv",
         "examples/themes/src/Menus.rv",
         "examples/themes/src/Status.rv",
@@ -2051,7 +2054,8 @@
         "examples/info/src/Controlled.rv",
         "examples/info/src/Events.rv",
         "examples/info/src/Initial.rv",
-        "examples/themes/src/FocusTokens.rv"
+        "examples/themes/src/FocusTokens.rv",
+        "examples/themes/src/Foregrounds.rv"
       ],
       "gallery": [
         "apps/gallery/src/SizePreview.rv"
@@ -2687,7 +2691,8 @@
         "examples/nav/src/SplitLife.rv",
         "examples/nav/src/SplitToggle.rv",
         "examples/nav/src/Typography.rv",
-        "examples/themes/src/FocusTokens.rv"
+        "examples/themes/src/FocusTokens.rv",
+        "examples/themes/src/Foregrounds.rv"
       ],
       "gallery": [
         "apps/gallery/src/App.rv"
@@ -2817,7 +2822,8 @@
         "examples/nav/src/Typography.rv",
         "examples/providers/src/Gap.rv",
         "examples/providers/src/Navigation.rv",
-        "examples/themes/src/FocusTokens.rv"
+        "examples/themes/src/FocusTokens.rv",
+        "examples/themes/src/Foregrounds.rv"
       ],
       "gallery": [
         "apps/gallery/src/App.rv"
@@ -3395,7 +3401,8 @@
         "examples/tabs/src/Motion.rv",
         "examples/tabs/src/Space.rv",
         "examples/tabs/src/WayColumn.rv",
-        "examples/themes/src/Elevation.rv"
+        "examples/themes/src/Elevation.rv",
+        "examples/themes/src/Foregrounds.rv"
       ],
       "gallery": [
         "apps/gallery/src/App.rv"
@@ -3411,7 +3418,8 @@
         "examples/tabs/src/Motion.rv",
         "examples/tabs/src/Space.rv",
         "examples/tabs/src/WayColumn.rv",
-        "examples/themes/src/Elevation.rv"
+        "examples/themes/src/Elevation.rv",
+        "examples/themes/src/Foregrounds.rv"
       ],
       "gallery": [
         "apps/gallery/src/App.rv"
@@ -3618,7 +3626,8 @@
         "examples/tags/src/App.rv",
         "examples/tags/src/Removal.rv",
         "examples/tags/src/TagColumn.rv",
-        "examples/themes/src/FocusTokens.rv"
+        "examples/themes/src/FocusTokens.rv",
+        "examples/themes/src/Foregrounds.rv"
       ],
       "gallery": [
         "apps/gallery/src/App.rv"
@@ -3879,7 +3888,8 @@
         "examples/teaching/src/Brand.rv",
         "examples/teaching/src/Count.rv",
         "examples/teaching/src/Steps.rv",
-        "examples/themes/src/FocusTokens.rv"
+        "examples/themes/src/FocusTokens.rv",
+        "examples/themes/src/Foregrounds.rv"
       ],
       "gallery": [
         "apps/gallery/src/App.rv"
@@ -3889,7 +3899,8 @@
     "RTeachingPopoverSurface": {
       "examples": [
         "examples/providers/src/ReviewPages.rv",
-        "examples/themes/src/FocusTokens.rv"
+        "examples/themes/src/FocusTokens.rv",
+        "examples/themes/src/Foregrounds.rv"
       ],
       "gallery": [],
       "composedBy": [
@@ -4196,6 +4207,7 @@
     "RTree": {
       "examples": [
         "examples/themes/src/FocusTokens.rv",
+        "examples/themes/src/Foregrounds.rv",
         "examples/tree/src/App.rv",
         "examples/tree/src/Both.rv",
         "examples/tree/src/Controlled.rv",
@@ -4219,6 +4231,7 @@
     "RTreeItem": {
       "examples": [
         "examples/themes/src/FocusTokens.rv",
+        "examples/themes/src/Foregrounds.rv",
         "examples/tree/src/App.rv",
         "examples/tree/src/Both.rv",
         "examples/tree/src/Controlled.rv",
@@ -4243,6 +4256,7 @@
       "examples": [
         "examples/providers/src/TreeScopes.rv",
         "examples/themes/src/FocusTokens.rv",
+        "examples/themes/src/Foregrounds.rv",
         "examples/tree/src/App.rv",
         "examples/tree/src/Both.rv",
         "examples/tree/src/Controlled.rv",

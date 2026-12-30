@@ -9,7 +9,10 @@ struct Props { aria_label: String, appearance: Option<String> }
 </script>
 <style scoped src="./popover.css"></style>
 <style scoped>
-.surface { width: 320px; border-radius: 8px; --caption: light-dark(#616161,#adadad); --symbol: light-dark(#424242,#d6d6d6); }
+.surface { width: 320px; border-radius: 8px;
+  --caption: var(--colorNeutralForeground3, light-dark(#616161,#adadad));
+  --symbol: var(--colorNeutralForeground2, light-dark(#424242,#d6d6d6));
+}
 .surface[data-appearance="brand"] { --caption: white; --symbol: white; }
 .tip {
   position: absolute; width: var(--edge); height: var(--edge);

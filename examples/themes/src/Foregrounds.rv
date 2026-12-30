@@ -1,0 +1,82 @@
+<template>
+  <window title="Foreground tokens" width="800px" height="440px">
+    <RFluentProvider>
+      <div class="sample" :class="{ custom: custom }">
+        <button class="switch" @click="toggle()">Theme</button>
+        <div class="navigationRegion">
+          <RNav>
+            <RAppItem>Calendar</RAppItem>
+            <RAppItemStatic>Workspace</RAppItemStatic>
+            <RNavItem value="inbox">Inbox</RNavItem>
+          </RNav>
+        </div>
+        <div class="tabs">
+          <RTabList aria-label="Tabs" default-selected-value="home">
+            <RTab value="home">Home</RTab>
+            <RTab value="files">Files</RTab>
+            <RTab value="locked" disabled>Locked</RTab>
+          </RTabList>
+        </div>
+        <div class="tree">
+          <RTree aria-label="Workspace">
+            <RTreeItem item-type="branch" value="work">
+              <RTreeItemLayout>Projects</RTreeItemLayout>
+              <RTree><RTreeItem value="sub"><RTreeItemLayout>Items</RTreeItemLayout></RTreeItem></RTree>
+            </RTreeItem>
+            <RTreeItem value="leaf"><RTreeItemLayout>Archive</RTreeItemLayout></RTreeItem>
+          </RTree>
+        </div>
+        <div class="tags">
+          <RTag>Design</RTag>
+          <RTag appearance="outline">Finance</RTag>
+          <RTag disabled>Draft</RTag>
+        </div>
+        <div class="info"><RInfoButton aria-label="Details" info="Reports"/></div>
+        <div class="tip">
+          <RTeachingPopoverSurface aria-label="Guide">
+            <RTeachingPopoverHeader dismiss-label="Dismiss">
+              <template #icon><span class="tile"/></template>
+              Sharing
+            </RTeachingPopoverHeader>
+          </RTeachingPopoverSurface>
+        </div>
+      </div>
+    </RFluentProvider>
+  </window>
+</template>
+<script lang="rust">
+use rufluent::views::{
+    RAppItem, RAppItemStatic, RFluentProvider, RInfoButton, RNav, RNavItem, RTab, RTabList,
+    RTag, RTeachingPopoverHeader, RTeachingPopoverSurface, RTree, RTreeItem, RTreeItemLayout,
+};
+struct State { custom: bool }
+impl Default for State {
+    fn default() -> Self { Self { custom: true } }
+}
+impl State {
+    fn toggle(&mut self) { self.custom = !self.custom; }
+}
+</script>
+<style scoped>
+.sample { position: relative; height: 440px; }
+.custom {
+  --colorNeutralForeground2: #ad167a;
+  --colorNeutralForeground2Link: #5a41d0;
+  --colorNeutralForeground2Hover: #006f59;
+  --colorNeutralForeground2Pressed: #913413;
+  --colorNeutralForeground3: #274ce7;
+  --colorNeutralForeground3Hover: #d01122;
+  --colorNeutralForeground3Pressed: #128c3e;
+  --colorNeutralForeground3Selected: #89531a;
+}
+.switch { position: absolute; top: 16px; left: 32px; width: 112px; height: 32px; }
+.navigationRegion, .tabs, .tree { position: absolute; left: 32px; width: 280px; }
+.navigationRegion { top: 80px; }
+.tabs { top: 224px; }
+.tree { top: 320px; }
+.tags, .info, .tip { position: absolute; left: 400px; display: flex; align-items: flex-start; gap: 16px; }
+.tags { top: 80px; }
+.info { top: 144px; }
+.tip { top: 232px; }
+.tile { display: flex; width: 10px; height: 10px; background: currentColor; }
+</style>

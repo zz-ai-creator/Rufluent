@@ -124,7 +124,7 @@ impl State {
   display: flex; align-items: center; justify-content: center;
   width: 24px; height: 24px; box-sizing: border-box;
   background-color: transparent; padding: 4px; border: 0; border-radius: 4px;
-  color: light-dark(#424242,#d6d6d6);
+  color: var(--colorNeutralForeground2, light-dark(#424242,#d6d6d6));
 }
 .anchor[data-size="small"] .info { width: 20px; height: 20px; }
 .anchor[data-size="large"] .info { padding: 2px; }

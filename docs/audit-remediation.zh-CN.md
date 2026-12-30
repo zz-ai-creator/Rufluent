@@ -849,6 +849,14 @@ d693937 复核后，50 份文件 233 处降至 46 份 208 处。文字与图标 
 - 按用途和浅深色值对分 44 组，21 组只匹配一个令牌、21 组多个、2 组无精确匹配。优先核对影响入口多的共用规则，再按组件状态分开验。最大一组 8 处可达 18 个入口，同一对色值匹配 5 个名字。已回读 React 源码，导航与应用项、信息按钮、选项卡、教学浮层标题的图标与关闭按钮、树项和标签这 7 处对应 `colorNeutralForeground2`。树项展开图标另用 `colorNeutralForeground3Hover` 和 `colorNeutralForeground3Pressed`。这一组仅定位，尚未修改或通过实测。
 - `target/rust/integration932/type1392` 下保留 `component-progress-1467.csv`、`component-progress-1467.html`、`coverage346.json`、`theme-groups-1467.csv`、`candidates347.json`、`batches347.json` 和 `foreground348.json`。组件明细共 260 项，1180 和 375 两档已核对筛选、展开和重置。
 
+### 1468 默认前景及指针状态的同色令牌
+
+- **归属与范围**。1467 排首位的 8 处浅深色对静态可达 18 个入口。React 9.75.0 的规则及实测均表明，7 处使用 `colorNeutralForeground2`，树项展开图标的悬停与按下用不同的第三层前景色。连同静止图标、教学标题文字、树项文字的关联状态，Rufluent 在 8 个文件内把 12 处直接取色改为读取 6 个语义令牌，保留原回退颜色。未动动画及选中、禁用的优先级。Ruvis 与 Ruvue 已能正确渲染这些令牌，未增加下层改动。
+- **对照和反例**。示例仅切换公开主题。最初的 `foreground-themes-1_o2tcwk` 中外层 `.nav` 也命中导航根，`foreground-themes-1hec4r0n` 中百分比高度未得到确定的父高。对照页拖出树项会留下选区，`foreground-themes-web-FbWwba` 和被检查拦下的 `foreground-themes-web-hkPieR` 留存。正式样例改用独立的容器类名和确定的示例高度，浏览器释放后点击空白。检查无拖选、六个状态色可区分、选中及禁用对照保持不变，并要求五连截图稳定。教学浮层在 React 端通过门户挂载，本组按标题局部坐标检验标题及插槽，未给定位记通过。
+- **原门槛实测**。以下目录相对 `target/rust`。参考 `foreground-themes-web-S6qVV1`，改前 `foreground-themes-rt9yeyvs`，改后 `foreground-themes-vclggfjd`。浅暗、1×/2× 共 4 路 188 步 36 帧，16 个目标外扩 4 CSS px，共 576 个区域。按通道差超过 8 的点占比不超过 1% 计，306 条超限清零，区域内超 8 点合计 146672→0，含重叠，峰值 3。12 张标准主题截图逐字节等于改前，切回自定义配色后 12 张逐字节等于首次，2664 个有序节点的角色、标签、选择、禁用、展开、焦点、布局及绘制框不变。改前和改后各两次离线评分一致。结论限于这些目标，未把静态可达的 18 个入口整体计为通过。
+- **同类反例**。普通树项同时悬停和按下时使用按下色，人员树项依 React 规则使用悬停色。独立样例 `trees-foreground-web-ROZrP2`、`persona-foreground-4smdkh7z` 共 24 帧，分别对照两行文字区域及展开图标，96 个框逐项相同，超 8 点为 0，峰值 2。
+- **验证材料**。Ruvue `f1d3098f`、Ruvis `3bb762f8`、CLI `d42efedb…`，两个实宿主 SHA256 分别为 `0386e4de…`、`390aa809…`。核过本地提交、内置 243 文件、宿主锁、实际链接及 ICU。`integration932/type1392` 下留存 `main363.json`、`verify360.json`、`delta363.json`、`tree362.cjs`、`person361.py`、`judge364.py` 和 `result364.json`。目录、设计检查、字体预设、260 个公开接口及 12 篇指南通过，工具测试 375 项通过。仅重新生成库和主题示例，未编译 Gallery。1467 的 7 条圆角及阴影差异继续保留。
+
 ## 核对资料
 
 - 本地审计底稿在 `target/rust/integration932/audit1387/`。定向复验的 `archive/receipt.json`、`gallery/receipt.json`、`picker/`、`widgets/`、`drawer/`、`disclosure/` 和各轮日志均在 `fix1388/`。早期失败保留，未用诊断回算代替首次结果。
