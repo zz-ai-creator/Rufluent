@@ -453,6 +453,11 @@ Ruvis 最后一轮全特性定向测试 645 过、26 忽略，ui-core 111 过。
 - RInput 的可用非填充外框在未持焦、未按下且有效时使用 NeutralStroke1Hover 和 NeutralStrokeAccessibleHover，保留已验证的焦点、填充、禁用和错误状态规则。没有新增输入事件或绘制补偿。
 - Ruvue `b767b7c4` 与 Ruvis `88e84a9` 同一表单宿主两组共 576 步、124 帧、744 框、1,612 区、2,356 个平色采样，均过原门槛，框与平色峰 0。未持焦组 8 → 0，超 8 点 7,368 → 468，持焦组仍为 4,980 点，两组均无新增位置。实链、ICU、离线复算、目录、接口、设计检查与工具 349 项通过。见 `type1392/verificationhover98-pointer98.json`（1997180b…）。
 
+### 1430 树方向组的可见区域
+
+- 方向组原先把越过屏幕的留白计入面积。现与统一工具共用视口裁切，保留原 4 CSS px 外扩、取整和平色点。角落反例在 1× 和 2× 均按可见的 81 平方 CSS px 计，差异占 1/81，原来补黑到 169 会漏报。
+- 用 `integration932/type1392/prev99.py` 离线复算 1339 原图和原树，12 帧 1,272 区的 cases 和 issues 逐项同原报告 `12a63f6c…`。此为工具核验。1337、1338 曾因样式组合上限固定选择器和头像插槽的继承值，待用当前编译器核对。
+
 ## 核对资料
 
 - 本地审计底稿在 `target/rust/integration932/audit1387/`。定向复验的 `archive/receipt.json`、`gallery/receipt.json`、`picker/`、`widgets/`、`drawer/`、`disclosure/` 和各轮日志均在 `fix1388/`。早期失败保留，未用诊断回算代替首次结果。

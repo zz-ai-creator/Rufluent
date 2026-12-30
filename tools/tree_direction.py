@@ -3,6 +3,7 @@ from collections import Counter
 import json
 from PIL import Image, ImageChops
 
+from gallery_pixels import regions
 from visual_matrix import VisualMatrix, digest, region_from_crop
 
 ENTRY = "examples/tree/src/Direction.rv"
@@ -62,12 +63,13 @@ def measure(diff, scale, manifest, name, box, node, background=False):
     dx, dy = layout["x"] - x, layout["y"] - y
     delta = max(abs(dx), abs(dy), abs(dx + layout["width"] - w), abs(dy + layout["height"] - h))
     points = [[x + w/2, y + 2]] if background else []
-    flat = [diff.getpixel((round(a*scale), round(b*scale))) for a, b in points]
     bounds = (x-4, y-4, x+w+4, y+h+4)
-    crop = diff.crop(tuple(round(v*scale) for v in bounds))
-    manifest.append(region_from_crop(name, bounds, points, round_at_scale=scale))
-    return dict(name=name, delta=delta, peak=crop.getextrema()[1], flat=flat,
-                over8=sum(crop.histogram()[9:]), area=crop.width*crop.height)
+    item = region_from_crop(name, bounds, points, round_at_scale=scale)
+    manifest.append(item)
+    area, = regions(dict(scale=scale, regions=[item]), diff)
+    flat = [area["flatPeak"]] if points else []
+    return dict(name=name, delta=delta, peak=area["peak"], flat=flat,
+                over8=area["over8"], area=area["pixels"])
 
 
 def parts_for(nodes, row):
