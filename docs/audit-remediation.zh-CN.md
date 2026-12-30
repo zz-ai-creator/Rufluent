@@ -510,6 +510,11 @@ Ruvis 最后一轮全特性定向测试 645 过、26 忽略，ui-core 111 过。
 - 移除头像组手绘节点和返回标记后，`7oady53i` 的 32 条全在点击空白后的第 8 帧。独立 Chrome 25 种起点及落点对照和真实事件序列确认，空白处按下改变输入来源，但未将焦点交给新目标。Ruvis `ed328ba` 区分两者，保留直接点击其他控件和指针打开的反例，581 过 10 忽略，格式和严格 Clippy 通过。Ruvue `8b9d6daf` 核 243 份快照。Rufluent 只保留标准轮廓和 Fluent 键盘边框规则，原点击关闭时的 tooltip 抑制逻辑保留。
 - 头像组 `vp_twooe` 244 步 52 帧，656 框全同，1364 区通过。仅四图变化，原 32 条清零，超 8 点 2812→12，峰 11，无新增位置。信息按钮 `izzvn7g2` 包含事件 440 步和 64 帧，1108 框最大差 1 CSS px，2320 区通过。两组原图原动作复算相同，三宿主各七库及 ICU 来源核同。证据 `type1392/{probe133,probe135,auto132,auto134,info134-*,focus135.json,neutral136.json,verified135.json,verified136.json,delta136.json,note135.json,info136.json}`。
 
+### 1440 空色板和轮播缩略图的焦点扩区
+
+- `tools/swatches.py` 和 `tools/carousel.py` 原先只检查框内或外扩 3 CSS px。两者均保留原判据和整窗，新增可见 4 CSS px 扩区及整帧差值图。
+- 历史 `yhz5_fsu` 84 帧、`rtx290pm` 56 帧按原动作和参考离线复算，全部原评分一致。扩区分别增加 336 和 880 项，无超限。轮播末页 16 个滑轨框的水平区间为 −696 至 −336，完全在视口外，保留原 3px 裁切、几何和可见卡片检查，另记 `outsideViewport` 空交集坐标。复算 `wht67zbe`、`pkoe1m2j`，证据 `type1392/{past137.py,past137b.json}`。
+
 ## 核对资料
 
 - 本地审计底稿在 `target/rust/integration932/audit1387/`。定向复验的 `archive/receipt.json`、`gallery/receipt.json`、`picker/`、`widgets/`、`drawer/`、`disclosure/` 和各轮日志均在 `fix1388/`。早期失败保留，未用诊断回算代替首次结果。

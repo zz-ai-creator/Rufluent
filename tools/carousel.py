@@ -7,6 +7,7 @@ import tempfile
 
 from PIL import Image, ImageChops
 
+from context_regions import add_context_margin, frame_regions
 from ruvis_pin import run_matrix
 
 if not __debug__:
@@ -87,7 +88,7 @@ def compare(key, scale, steps):
             assert a.size == b.size == (440*scale,420*scale)
             r,g,b = ImageChops.difference(a.convert("RGB"), b.convert("RGB")).split()
         diff = ImageChops.lighter(ImageChops.lighter(r,g),b)
-        regions = {"viewport": diff}
+        regions = frame_regions(out, shot, diff)
         frame = {}
         metrics["frames"].append(frame)
         nodes = trees[i]["elements"]
@@ -116,6 +117,13 @@ def compare(key, scale, steps):
                 if x>=r: continue
             name=str(index)+"-"+box["cls"]
             regions[name]=diff.crop(tuple(round(v*scale) for v in (x-3,y-3,r+3,b+3)))
+            # A translated slider can be wholly outside the window while
+            # a later card is visible. Keep its original crop and geometry.
+            if (round((r+4)*scale) <= 0 or round((x-4)*scale) >= diff.width
+                    or round((b+4)*scale) <= 0 or round((y-4)*scale) >= diff.height):
+                report.setdefault("outsideViewport", []).append([key, i, name, x, y, r, b])
+            else:
+                add_context_margin(regions, name, scale, (x, y, r, b))
             if box["label"]:
                 targets=[n for n in nodes if n["label"]==box["label"] and n["role"] is not None]
             else:
