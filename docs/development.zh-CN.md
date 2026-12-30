@@ -1534,7 +1534,8 @@ selected-category-value 和 open-categories。
 
 在[分类动效示例](../examples/nav/src/CategoryMotion.rv)中，按 Tab 后按 Enter 展开 Files，
 再按 Enter 收起，随后按 Tab 移到 Projects。箭头旋转用时 150 毫秒。
-子项组按内容实测高度，在 200 毫秒内改变高度上限和透明度。展开结束后移除高度限制，
+在 RNavSubItemGroup 的默认插槽中直接排列 RNavSubItem。组内只测量第一行顶端到
+末行底端的高度，额外的首尾内容不计入过渡高度。子项组在 200 毫秒内改变高度上限和透明度。展开结束后移除高度限制，
 收起时立即停用子项，淡出结束后移除。启用减少动态效果后，两段过渡均缩短到 1 毫秒。
 
 [受控示例](../examples/nav/src/Locked.rv)只记录 nav-item-select 与

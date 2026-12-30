@@ -9004,3 +9004,57 @@ line box height on every frame. Preserve the unmodified inspect records.
 The 45px example on Ruvue `63b12b80` and Ruvis `883392b8` passed the
 geometry and input checks. The original pixel gates still flagged 915 of
 1,560 overlapping regions across 104 frames.
+
+### Ownership and linked dependencies
+
+Reproduce raster and blending differences with direct Skia operations first.
+Use the same glyph origins, color type, alpha type and surface properties
+on both backends. Verify Ruvis layout, clipping, draw order and invalidation
+against those operations. Check Ruvue style evaluation, serialization and
+host generation before changing a Rufluent control. Keep a discrepancy at
+the first layer that reproduces it. Do not adjust an upstream component
+to offset a downstream error.
+
+The Windows verification for Ruvue `cdc86327` and Ruvis `5a191d1` compared
+238 bundled files against the Ruvis Git tree. The CLI sample and a Rufluent
+button sample used separate caches. Both linked the same sources for
+`ruvue-runtime`, `ruvue-view`, `ruvue-web` and `ruvis`. The generated
+`ruvue_api.rs` files and ICU data matched byte for byte. The raw Cargo
+fingerprints include cache paths. Only the four verified ICU paths were
+normalized for comparison. Keep the raw values alongside the comparison.
+
+The counter sample covered a passing action and an intentionally incorrect
+expectation. The button sample checked that a click changed the displayed
+count and that the target measured 45 × 45 CSS pixels. These checks establish
+the host identity and the specific interactions exercised. They do not
+certify visual parity across the library.
+
+### Targeted checks on the same renderer
+
+The following comparisons keep the original Chrome images, scales and
+thresholds. Regions can overlap. A passing subcheck does not close the
+whole image comparison.
+
+| Scenario | Observed result | Remaining region failures |
+| --- | --- | --- |
+| Table resize, 144 frames | All 864 boxes matched. The 240 original separator samples differed by at most one channel level. The updated sharp inset removed 1,024 pixels over the threshold. | 684 |
+| Navigation drawer, 96 frames | All 192 marker failures cleared. The largest marker channel difference was 1. | 528 |
+| Category motion, 160 frames | Across 216 labels, 92 LCD versus grayscale mismatches cleared. The largest layout error was below 0.015 CSS pixels. | 81 |
+
+For category motion, both component versions used the same renderer.
+The group now measures the rows directly and releases the vertical clip
+after expansion. The comparison used 480 actions and both motion settings.
+The number of failing regions fell from 107 to 81. The number of pixels
+with a channel difference greater than 8 fell from 88,066 to 68,484 with no
+new locations. The earlier 32 failures on the previous rendering engine
+remain a separate historical result. Matching the antialiasing mode does
+not guarantee the same glyph coverage. The exact number of colored pixels
+still differed on 34 of the 216 labels.
+
+Across 1,152 drawer text regions, the final native images matched a
+direct Skia Raster text sample within one channel level. Both showed
+165,078 pixels over the threshold against Chrome. A higher surface
+contrast reduced the maximum difference in the sample to 2, but the same
+setting exposed two strict Raster versus Vulkan failures in independent
+Skia tests. The shipping surface settings and exact device checks remain
+unchanged.

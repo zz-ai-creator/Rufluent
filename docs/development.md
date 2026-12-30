@@ -1778,8 +1778,11 @@ the supplied state. Use the corresponding update events to accept edits.
 
 In [CategoryMotion.rv](../examples/nav/src/CategoryMotion.rv), press Tab
 and Enter to expand Files, then Enter again to close it. Tab moves to
-Projects after Files closes. The arrow turns in 150 ms. The group measures
-its rows before changing the height limit and opacity over 200 ms.
+Projects after Files closes. The arrow turns in 150 ms. Place RNavSubItem
+rows directly in the default slot of RNavSubItemGroup. The group measures
+from the top of the first row to the bottom of the last row. Extra content
+above or below the rows falls outside that measurement. The height limit
+and opacity change over 200 ms.
 The limit is released after expansion so the open group can grow.
 Closing makes items inert immediately and removes them after the fade.
 Reduced motion shortens both transitions to 1 ms.

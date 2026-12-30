@@ -1,13 +1,24 @@
 <template>
-  <div class="reveal" :class="{ shown: visible }" :inert="!category_open"
+  <div class="reveal" :id="body_id" :class="{ shown: visible, settled: expanded }" :inert="!category_open"
     :style="{ maxHeight: limit }" @transitionend.self="finish">
-    <div v-if="present" class="rows" :id="body_id"><slot/></div>
+    <div v-if="present" class="rows"><slot/></div>
   </div>
 </template>
 <script lang="rust">
 struct Inject { category_open: bool }
 #[derive(Default)]
 struct State { body_id: String, present: bool, requested: bool, visible: bool, limit: String }
+fn expanded(state: &State) -> bool {
+    state.visible && state.requested && state.limit == "none"
+}
+// With display: contents the wrappers have no box. Measure the unclipped rows.
+fn natural_height(group: ruvue_runtime::app::WebElement) -> Option<String> {
+    let rows = group.query_selector_all(".navItem").ok()?;
+    let first = rows.first()?.get_bounding_client_rect()?;
+    let last = rows.last()?.get_bounding_client_rect()?;
+    let height = last.y + last.height - first.y;
+    (height > 0.0).then(|| format!("{height}px"))
+}
 fn mounted(state: &mut State, ctx: &Inject) {
     use std::sync::atomic::{AtomicU64, Ordering};
     static NEXT: AtomicU64 = AtomicU64::new(1);
@@ -31,14 +42,14 @@ fn props_changed(state: &mut State, ctx: &Inject, tasks: &mut Tasks<State>) {
     // Establish both numeric endpoints before transitioning the clip.
     if open {
         state.present = true;
-    } else if let Some(rect) = doc.get_element_by_id(&state.body_id).and_then(|el| el.get_bounding_client_rect()) {
-        state.limit = format!("{}px", rect.height);
+    } else if let Some(limit) = doc.get_element_by_id(&state.body_id).and_then(natural_height) {
+        state.limit = limit;
     }
     if tasks.after_frame("size", move |s| {
         s.visible = open;
         s.limit = if open {
-            doc.get_element_by_id(&s.body_id).and_then(|el| el.get_bounding_client_rect())
-                .map_or_else(|| "none".into(), |r| format!("{}px", r.height))
+            doc.get_element_by_id(&s.body_id).and_then(natural_height)
+                .unwrap_or_else(|| "none".into())
         } else { "0px".into() };
     }).is_err() {
         state.visible = open;
@@ -55,12 +66,15 @@ impl State {
 }
 </script>
 <style scoped>
-.reveal, .rows { display: flex; flex-direction: column; flex-shrink: 0; }
+.rows, .rows :deep(.subEntry) { display: contents; }
+.rows :deep(.navItem) { flex-shrink: 0; }
 .reveal {
-  overflow: hidden; will-change: transform; opacity: 0;
+  display: flex; flex-direction: column; flex-shrink: 0;
+  overflow: hidden; transform: translate3d(0,0,0); opacity: 0;
   transition: max-height 200ms cubic-bezier(.8,0,.2,1), opacity 200ms cubic-bezier(.8,0,.2,1);
 }
 .shown { opacity: 1; }
+.reveal.settled { overflow-y: auto; }
 @media (prefers-reduced-motion: reduce) {
   .reveal { transition: max-height 1ms cubic-bezier(.8,0,.2,1), opacity 1ms cubic-bezier(.8,0,.2,1); }
 }
