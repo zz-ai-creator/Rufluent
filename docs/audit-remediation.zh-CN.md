@@ -161,6 +161,13 @@ Ruvis 最后一轮全特性定向测试 645 过、26 忽略，ui-core 111 过。
 - 按原结构还原列和跨行。使用逻辑外边距，未给具体文案指定宽高。操作框从约 100.45 × 32 自然变成 96 × 52。浅暗 1×、2× 四图，84 区和整窗按原判据从 256 条变成 0 条，整图峰 2。原参考 `card-header-web-hBDRAI`，前后 `card-header-zeqe0hc5` 和 `card-header-k4dyps40`，离线复算 `visual-review-52w6k4mp`。单宿主 8 步实链核对通过，工具 319 项、库 28 项、格式、严格 Clippy、设计审计通过。证据在 `type1392/card-receipt.json`。
 - 本项核实组件自身的根因。54 个历史区域均未作为新版 Gallery 通过数，未编译 Gallery。其余 22 区继续分组。
 
+### 1392 表单、按钮和高对比度
+
+- 历史其余 22 区按成因拆为摘要 4，键盘焦点按钮 12，组合框闭合状态在三个视图各 2。沿用历史 `gallery_controls.py` 对原 React 拼板和当前组件的隔离帧同框评分。一次配对共 20 区，其中摘要 4 和 1× 组合框 2 通过，3 个按钮四档及 2× 组合框共 14 处文字像素超限。组合框本次只核已选 Denim 的闭合状态，未重复计算后续两次视图切换。
+- 验收输入首先要保留键盘模态。仅语义点击的诊断 `row-probe-2xl1_n2n` 与原焦点路径不同。补回 Tab、Enter、Space，`row-probe-q48n65ay` 的平色及焦点匹配。独立示例再按 React 将背景放回 Provider 下的整页盒，保留 8 帧未撑满的整窗失败 `form-rows-3347s58h`。最终 `form-rows-web-tbem6N` 和 `form-rows-0ebh3ag8` 单实链宿主 4 路 68 步，16 帧 128 区和整窗按原门槛通过，2× 仍有浅色每帧 185、暗色 173 个超 8 点。离线 `visual-review-1r0njbsj` 结果相同。工具 319、库 28、格式、严格 Clippy、设计审计通过。
+- 旧拼板文字差异归于页面合成环境，保留为跨布局诊断。Chrome 重放 16 个原状态，目标区对原图超 8 点全为 0。固定坐标、焦点和目标样式，仅切换其他行可见性，48 张图均连续五次一致。隐藏无关 InlineDrawer 后两种焦点按钮的 Overlap 层消失，对原生超 8 点四档均从 143–552 降至 0。隐藏其他主体区后切换按钮 475/1023 → 0，隐藏其他行后组合框 452/458 → 2。此证据不豁免原拼板，也不能证明真实 Gallery 在同一合成环境下已通过。后续全页验收检查层叠、光标和文字栅格，属于 Ruvis 的能力由该层处理。
+- 本机资料 `type1392/rows-receipt.json`、`paired.json`、`phase-2rQ678/summary.dat`，含原始严格结果、两版 React 对照和图层记录。原 54 区保留，未重编 Gallery。
+
 ## 核对资料
 
 - 本地审计底稿在 `target/rust/integration932/audit1387/`。定向复验的 `archive/receipt.json`、`gallery/receipt.json`、`picker/`、`widgets/`、`drawer/`、`disclosure/` 和各轮日志均在 `fix1388/`。早期失败保留，未用诊断回算代替首次结果。

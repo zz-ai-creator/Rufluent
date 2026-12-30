@@ -1,0 +1,63 @@
+<template>
+  <window title="Form rows" width="880px" height="528px">
+    <RFluentProvider class="page">
+      <div class="gallery">
+        <div class="rail"/>
+        <div class="main">
+          <div class="card">
+            <div class="actions">
+              <RButton appearance="primary"><template #icon><svg class="button-mark" viewBox="0 0 20 20"><path fill="currentColor" d="M9 3H11V9H17V11H11V17H9V11H3V9H9Z"/></svg></template>Primary</RButton>
+              <RButton>Secondary</RButton>
+              <RButton appearance="outline">Outline</RButton>
+            </div>
+            <div class="actions">
+              <RButton appearance="primary">Save</RButton>
+              <RButton>Reset</RButton>
+            </div>
+            <RField label="Summary" orientation="horizontal" hint="Optional">
+              <RTextarea v-model="summary" placeholder="Describe the project"/>
+            </RField>
+            <div class="choices">
+              <RCombobox aria-label="Label color" placeholder="Choose a color" default-value="Denim">
+                <ROption value="Amber">Amber</ROption>
+                <ROption value="Blue">Blue</ROption>
+                <ROption value="Denim">Denim</ROption>
+              </RCombobox>
+            </div>
+          </div>
+          <RFluentProvider :theme="preview_theme">
+            <div class="previewTheme">
+              <span>{{ preview_name }}</span>
+              <RButton appearance="primary" @click="switch_theme()">Switch theme</RButton>
+            </div>
+          </RFluentProvider>
+        </div>
+      </div>
+    </RFluentProvider>
+  </window>
+</template>
+<script lang="rust">
+use rufluent::views::{RFluentProvider, RButton, RField, RTextarea, RCombobox, ROption};
+#[derive(Default)]
+struct State { summary: String, contrast: bool }
+impl State {
+    fn preview_theme(&self) -> String {
+        if self.contrast { "teamsHighContrast" } else { "teamsLight" }.into()
+    }
+    fn preview_name(&self) -> String {
+        if self.contrast { "High contrast preview" } else { "Teams preview" }.into()
+    }
+    fn switch_theme(&mut self) { self.contrast = !self.contrast; }
+}
+</script>
+<style scoped>
+.page { height: 100%; }
+.gallery { display: flex; height: 100%; background: var(--colorNeutralBackground2); }
+.rail { width: 220px; flex-shrink: 0; background: var(--colorNeutralBackground1); }
+.main { display: flex; flex-direction: column; flex-grow: 1; min-width: 0; padding: 32px; gap: 16px; }
+.card { display: flex; flex-direction: column; gap: 16px; padding: 24px; border-radius: 8px; border: 1px solid var(--colorNeutralStroke2); background: var(--colorNeutralBackground1); }
+.actions { display: flex; gap: 12px; align-items: center; }
+.choices { display: flex; }
+.button-mark { width: 1em; height: 1em; }
+.previewTheme { display: flex; flex-direction: row; align-items: center; padding: 16px; gap: 16px; }
+</style>
