@@ -430,6 +430,12 @@ Ruvis 最后一轮全特性定向测试 645 过、26 忽略，ui-core 111 过。
 - 沿用 1424 实链宿主，384 步，456 框边差 0。首次采集和离线重评分均为 988 区中 36 条超限。Name、Files、Notes 按下时下沿颜色 24 条（含重叠外框），Format、Notes 悬停时外框 8 条，均查 Rufluent 状态样式。Count 按下时选区提前折叠 4 条，先查 Ruvis 输入时序。整窗超 8 点 34,993，平色 1,444 点峰 49。
 - 保留 `target/rust/focus-pointer-web-ttz0kj`、`focus-pointer-c5z7xdnm`、`focus-pointer-x9blxbh5` 与 `integration932/type1392/verificationpre91.json`（8922055e…）。目录、契约、设计检查和工具 349 项通过。
 
+### 1426 编辑框按下已有选区
+
+- Chrome 159 独立 input 与 textarea 两种控件、五组范围、十三个横坐标。130 次按下与释放均符合单击非空选区内含端点保留，释放折叠到命中点。Ruvis 新增两项测试均在改前失败，保留 `type1392/{select92.json,selection92.py,red92.log}`。
+- Ruvis `88e84a9` 在已聚焦编辑器的无修饰单击上暂存命中位置，首次延伸从原点拖选。覆盖反向选择、两端、外点、取消、失焦、程序改选、预编辑和双击。全特性库与应用、契约、设备、编辑组 451 过 11 忽略，ui-core 库 124 过，严格 Clippy 与格式过。Ruvue `694d6eae` 同步 243 份快照，指针契约两项过，无需改派发路径。
+- 未改组件样式的首次消费 `focus-pointer-3_z4703a`，实链 `ed45f102…` 的七个库及 ICU 核同。按原组 384 步、76 帧、456 框全同，Count 按下四条清零，移出后选区已折叠。超 8 点 34,993 → 31,942，新增位置 0。离线复算同余 32 条边框，见 `type1392/verificationcontrol92.json`（abd508bf…）。
+
 ## 核对资料
 
 - 本地审计底稿在 `target/rust/integration932/audit1387/`。定向复验的 `archive/receipt.json`、`gallery/receipt.json`、`picker/`、`widgets/`、`drawer/`、`disclosure/` 和各轮日志均在 `fix1388/`。早期失败保留，未用诊断回算代替首次结果。
