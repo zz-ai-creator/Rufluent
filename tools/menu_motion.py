@@ -4,6 +4,7 @@ import json
 import math
 from pathlib import Path
 import sys
+from gallery_pixels import check_viewport
 from menu_matrix import capture, capture_folder, capture_options, scenario_file
 
 from PIL import Image, ImageChops
@@ -88,7 +89,7 @@ def plan(theme, scale, motion):
 def compare(job, states, offsets, steps):
     key, scale = job["id"], job["scale"]
     report_steps = len(steps)
-    case = report["cases"][key] = {"steps": report_steps, "frames": {}}
+    case = report["cases"][key] = {"steps": report_steps, "frames": {}, "viewport": {}}
     for s, (index, shot) in zip(states, offsets, strict=True):
         box = steps[index]["bounds"]
         m = s["metrics"]
@@ -104,6 +105,7 @@ def compare(job, states, offsets, steps):
         assert actual.size == expected.size == ((600*scale,400*scale) if popover else (400*scale,320*scale))
         r, g, b = ImageChops.difference(actual, expected).split()
         diff = ImageChops.lighter(ImageChops.lighter(r,g),b)
+        case["viewport"][shot] = check_viewport(diff, report["issues"], shot)
         crop = diff.crop(tuple(round(v*scale) for v in (x-4,y-4,x+w+4,y+h+4)))
         count = sum(crop.histogram()[9:])
         flat = diff.getpixel((round((x+w-8)*scale),round((y+h-9)*scale)))

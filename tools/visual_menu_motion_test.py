@@ -31,6 +31,18 @@ def reference(rtl):
 
 
 class SubmenuMotion(unittest.TestCase):
+    def test_viewport_catches_changes_outside_every_menu_region(self):
+        from gallery_pixels import check_viewport
+
+        diff = Image.new("L", (100, 20), 8)
+        issues = []
+        diff.paste(9, (0, 0, 20, 1))
+        self.assertEqual(check_viewport(diff, issues, "open", 1), [20, 9])
+        self.assertEqual(issues, [])
+        diff.putpixel((99, 19), 17)
+        self.assertEqual(check_viewport(diff, issues, "open", 1), [21, 17])
+        self.assertEqual(issues, [["open", 1, "viewport", 21]])
+
     def test_same_viewport_uses_the_original_line_coordinates_and_full_margin(self):
         for scale in (1, 2):
             before = Image.new("RGB", (590*scale, 360*scale), "white")

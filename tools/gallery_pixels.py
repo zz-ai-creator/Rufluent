@@ -133,6 +133,14 @@ def add_desktop_regions(pairs, folders):
             ])
 
 
+def check_viewport(diff, issues, *frame):
+    """Apply the browser frame budget independently of all region budgets."""
+    over = sum(diff.histogram()[9:])
+    if over * 100 > diff.width * diff.height:
+        issues.append([*frame, "viewport", over])
+    return [over, diff.getextrema()[1]]
+
+
 def regions(pair, diff, exact=False, identical=False):
     """Measure named CSS rectangles against one full-resolution difference map."""
     scale = pair.get("scale", 1)

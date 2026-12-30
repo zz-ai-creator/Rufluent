@@ -4,7 +4,7 @@ from itertools import product
 
 from PIL import Image, ImageChops
 
-from gallery_pixels import regions
+from gallery_pixels import check_viewport, regions
 from menu_direction import text_lines
 from menu_popup_direction import SEND, SUBTITLE, native_boxes
 from menu_popup_motion import above_boxes, above_lines, edges
@@ -175,7 +175,8 @@ def compare(matrix, result, key, source, states, scale, actions):
         for row in metrics:
             if row["flagged"]:
                 issues.append([key, i, row["name"], "pixels", row["over8"], row["flatPeak"]])
-        frames.append(dict(stage=state["stage"], ms=state["ms"], width=state["width"], regions=metrics))
+        frames.append(dict(stage=state["stage"], ms=state["ms"], width=state["width"], regions=metrics,
+                           viewport=check_viewport(diff, issues, key, i)))
     matrix.report["cases"][key] = dict(steps=len(steps), frames=frames)
 
 
