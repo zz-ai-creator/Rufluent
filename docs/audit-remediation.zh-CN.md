@@ -56,6 +56,7 @@
 | ToggleButton、Button | 自定义状态色 88 帧，标准主题 120 帧。原区、扩区及平色均通过 | 1459 |
 | Label、Field、SearchBox 及上述表单、下拉和数字输入 | 16 个主题令牌联动，4 路 44 帧，836 个布局框一致，1480 条超限清零 | 1460、1461 |
 | MenuList、MenuGroup、MenuGroupHeader、MenuDivider、MenuSplitGroup、MenuItem、MenuItemLink、MenuItemCheckbox、MenuItemRadio、MenuItemSwitch、MenuSubTrigger | 菜单共用颜色与默认箭头 2160 → 12 → 0。方向、插槽和嵌套开关另验 60 帧 | 1462 |
+| Link、CompoundButton、Breadcrumb、BreadcrumbItem、BreadcrumbButton、BreadcrumbDivider | 命令文字、状态色与当前项，4152 → 0。Policy 下划线附近仍有 348 个超 8 点，均在区域门槛内 | 1463 |
 
 17 份固定字体声明已处理。已核专项以对应记录中的提交、宿主、动作和门槛为准。未列的变体与组件不据此判定通过。
 
@@ -769,6 +770,13 @@ Ruvis 最后一轮全特性定向测试 645 过、26 忽略，ui-core 111 过。
 d693937 复核后，50 份文件 233 处降至 46 份 208 处。文字与图标 73，表面与背景 67，层级阴影 20，焦点指示 18，描边与分隔线 30。去重关联 76 个入口，其中 58 个待核。不能从 button.css 可达 22 个入口推断所有入口都会使用它的四处固定颜色，需先核对实际选择器和变体。
 
 证据同目录 `component-progress-1462.csv`、`component-progress-1462.html`、`coverage244.json`、`themes244.json`、`theme-groups-1462.csv`。CSV 和 HTML 均覆盖 260 个入口，已核对 1180 与 375 两种宽度的筛选、展开和重置。
+
+### 1463 链接、复合按钮与面包屑的主题文字
+
+- **归属**。Rufluent 的固定色不能区分 Fluent v9 在默认主题下恰好同色的令牌。按 Link、CompoundButton、BreadcrumbItem 和 BreadcrumbButton 的原始样式，分别恢复品牌与次要链接、键盘下划线、按钮副标题、当前页文字和图标的取色。保留标准回退。Ruvis bd56eac、Ruvue 92a2e605 不变，未调整动画。
+- **工具**。预采集时从按下处拖出再松开会选中文字，原件留在 `command-themes-web-wYSfvR`。两端统一在目标松开再移出。固定参考 `command-themes-web-YmL4Yf`，React 9.75.0、Chrome 159，14 个自定义令牌，浅暗 × 1×/2×。每帧五次哈希相同，切回标准主题与自定义主题不同，再恢复与初始逐字节一致。
+- **定向复验**。4 路 776 步 156 帧，2808 个布局框精确一致。4152 条超限（原框 2000、扩区及整窗 2152）清零，2964 区通过，平色峰 76 → 0。4 张标准主题图修前修后逐字节一致。另核 1248 个副标题、当前项图标和文字小区，末轮峰 2。整窗超 8 点 892164 → 348，无新增位置。余点在 Policy 下划线附近，峰 237，保留逐点记录，不计作像素全同。
+- **证据**。`target/rust` 下 `command-themes-czm0jopb` 与 `command-themes-8xzq4507` 使用同一宿主 0d716d7e。七库链接、ICU、快照及离线评分已核。见 `target/rust/integration932/type1392` 的 `proofcbase246.json`、`proofcafter247.json`、`cafter247-delta.json`、`dots248.json`。目录、组件契约、设计审计和 368 个工具测试通过。未编译 Gallery。
 
 ## 核对资料
 

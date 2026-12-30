@@ -515,6 +515,8 @@ Run `node field_themes.cjs` in `tools/reference`, then `python -B tools/field_th
 
 For menu labels, icons, dividers and switch indicators, run `node menu_themes.cjs` in `tools/reference`, then `python -B tools/menu_themes.py <cli> git <reference-directory>` at the root. The [menu example](../examples/themes/src/Menus.rv) uses distinct resting, hovered, pressed and disabled colors. Release the pointer outside the command to keep the same selection.
 
+For links, compound buttons and breadcrumbs, run `node command_themes.cjs` in `tools/reference`, then `python -B tools/command_themes.py <cli> git <reference-directory>` at the repository root. The [command example](../examples/themes/src/Commands.rv) exercises keyboard focus, hover, press and theme restoration. Release on the target before moving away so the browser does not drag-select text.
+
 ### RBadge
 
 Use `<RBadge appearance="tint" color="success">Ready</RBadge>` for noninteractive status text. The default is filled, brand, medium and circular. The [consumer](../examples/badges/src/App.rv) covers the 32 appearance and color pairs, all six sizes in three shapes and the default. Use the `#icon` slot for an optional leading icon, or set `icon-position="after"` for a trailing icon. The 16 additional samples cover both orders, an icon alone and text alongside an icon. Forced colors remain unverified.

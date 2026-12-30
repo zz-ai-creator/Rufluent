@@ -1,0 +1,81 @@
+<template>
+  <window title="Command colors" width="608px" height="328px">
+    <RFluentProvider class="surface">
+      <RButton @click="toggle()">Change palette</RButton>
+      <div class="samples" :class="{ custom: custom }">
+        <div class="links">
+          <RLink href="#read">Read</RLink>
+          <RLink>Show</RLink>
+          <RLink href="#terms" appearance="subtle">Terms</RLink>
+          <RLink appearance="subtle" :inline="true">Policy</RLink>
+          <RLink href="#closed" :disabled="true">Closed</RLink>
+          <RLink :disabled-focusable="true">Blocked</RLink>
+        </div>
+        <div class="stack">
+          <div class="buttons">
+            <RCompoundButton aria-label="Create" appearance="secondary" secondary-content="New file">Create</RCompoundButton>
+            <RCompoundButton aria-label="Share" appearance="primary" secondary-content="By email">Share</RCompoundButton>
+            <RCompoundButton aria-label="Save" appearance="outline" secondary-content="As draft">Save</RCompoundButton>
+            <RCompoundButton aria-label="Reply" appearance="subtle" secondary-content="Reply all">Reply</RCompoundButton>
+            <RCompoundButton aria-label="View" appearance="transparent" secondary-content="Full size">View</RCompoundButton>
+            <RCompoundButton aria-label="Denied" appearance="primary" secondary-content="No access" :disabled="true">Denied</RCompoundButton>
+          </div>
+          <RBreadcrumb aria-label="Pages">
+            <RBreadcrumbItem>Workspace</RBreadcrumbItem>
+            <RBreadcrumbDivider/>
+            <RBreadcrumbItem><RBreadcrumbButton href="#folder">Folder</RBreadcrumbButton></RBreadcrumbItem>
+            <RBreadcrumbDivider/>
+            <RBreadcrumbItem>
+              <RBreadcrumbButton :current="true">
+                <template #icon><svg class="icon" viewBox="0 0 16 16"><path fill="currentColor" d="M2 2H14V14H2Z"/></svg></template>
+                Page
+              </RBreadcrumbButton>
+            </RBreadcrumbItem>
+          </RBreadcrumb>
+          <RBreadcrumb size="small" aria-label="Files">
+            <RBreadcrumbItem><RBreadcrumbButton>Home</RBreadcrumbButton></RBreadcrumbItem>
+            <RBreadcrumbDivider/>
+            <RBreadcrumbItem><RBreadcrumbButton href="#file" :current="true">File</RBreadcrumbButton></RBreadcrumbItem>
+          </RBreadcrumb>
+        </div>
+      </div>
+    </RFluentProvider>
+  </window>
+</template>
+<script lang="rust">
+use rufluent::views::{
+    RBreadcrumb, RBreadcrumbButton, RBreadcrumbDivider, RBreadcrumbItem,
+    RButton, RCompoundButton, RFluentProvider, RLink,
+};
+struct State { custom: bool }
+impl Default for State {
+    fn default() -> Self { Self { custom: true } }
+}
+impl State {
+    fn toggle(&mut self) { self.custom = !self.custom; }
+}
+</script>
+<style scoped>
+.surface { height: 100%; box-sizing: border-box; padding: 16px; display: flex; flex-direction: column; align-items: flex-start; }
+.samples { display: flex; gap: 24px; margin-top: 16px; }
+.links, .stack { display: flex; flex-direction: column; align-items: flex-start; gap: 16px; }
+.links { width: 104px; }
+.buttons { display: flex; flex-wrap: wrap; gap: 12px; width: 432px; }
+.icon { width: 1em; height: 1em; }
+.custom {
+  --colorNeutralForeground2: #543182;
+  --colorNeutralForeground2Hover: #267036;
+  --colorNeutralForeground2Pressed: #911952;
+  --colorNeutralForeground2BrandHover: #087687;
+  --colorNeutralForeground2BrandPressed: #712861;
+  --colorNeutralForegroundOnBrand: #ffed91;
+  --colorNeutralForegroundDisabled: #93722b;
+  --colorBrandForegroundLink: #954528;
+  --colorBrandForegroundLinkHover: #257938;
+  --colorBrandForegroundLinkPressed: #721f76;
+  --colorNeutralForeground2Link: #395f89;
+  --colorNeutralForeground2LinkHover: #982035;
+  --colorNeutralForeground2LinkPressed: #683d12;
+  --colorStrokeFocus2: #ab37c3;
+}
+</style>

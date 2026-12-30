@@ -6,5 +6,5 @@
 struct State {}
 </script>
 <style scoped>
-.item { display: flex; align-items: center; color: light-dark(#424242,#d6d6d6); white-space: nowrap; }
+.item { display: flex; align-items: center; color: var(--colorNeutralForeground2, light-dark(#424242,#d6d6d6)); white-space: nowrap; }
 </style>

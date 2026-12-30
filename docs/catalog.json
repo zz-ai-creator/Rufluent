@@ -529,7 +529,8 @@
         "examples/breadcrumbs/src/LinksRtl.rv",
         "examples/breadcrumbs/src/Mixed.rv",
         "examples/breadcrumbs/src/Rtl.rv",
-        "examples/tabs/src/WayColumn.rv"
+        "examples/tabs/src/WayColumn.rv",
+        "examples/themes/src/Commands.rv"
       ],
       "gallery": [
         "apps/gallery/src/App.rv"
@@ -548,7 +549,8 @@
         "examples/breadcrumbs/src/Rtl.rv",
         "examples/providers/src/App.rv",
         "examples/providers/src/Portal.rv",
-        "examples/tabs/src/WayColumn.rv"
+        "examples/tabs/src/WayColumn.rv",
+        "examples/themes/src/Commands.rv"
       ],
       "gallery": [
         "apps/gallery/src/App.rv",
@@ -565,7 +567,8 @@
         "examples/breadcrumbs/src/LinksRtl.rv",
         "examples/breadcrumbs/src/Mixed.rv",
         "examples/breadcrumbs/src/Rtl.rv",
-        "examples/tabs/src/WayColumn.rv"
+        "examples/tabs/src/WayColumn.rv",
+        "examples/themes/src/Commands.rv"
       ],
       "gallery": [
         "apps/gallery/src/App.rv"
@@ -582,7 +585,8 @@
         "examples/breadcrumbs/src/LinksRtl.rv",
         "examples/breadcrumbs/src/Mixed.rv",
         "examples/breadcrumbs/src/Rtl.rv",
-        "examples/tabs/src/WayColumn.rv"
+        "examples/tabs/src/WayColumn.rv",
+        "examples/themes/src/Commands.rv"
       ],
       "gallery": [
         "apps/gallery/src/App.rv"
@@ -829,6 +833,7 @@
         "examples/themes/src/App.rv",
         "examples/themes/src/Buttons.rv",
         "examples/themes/src/Choices.rv",
+        "examples/themes/src/Commands.rv",
         "examples/themes/src/Feedback.rv",
         "examples/themes/src/Fields.rv",
         "examples/themes/src/Identity.rv",
@@ -1223,7 +1228,8 @@
       "examples": [
         "examples/button-icons/src/App.rv",
         "examples/compound/src/App.rv",
-        "examples/compound/src/Direction.rv"
+        "examples/compound/src/Direction.rv",
+        "examples/themes/src/Commands.rv"
       ],
       "gallery": [
         "apps/gallery/src/App.rv"
@@ -1921,6 +1927,7 @@
         "examples/themes/src/App.rv",
         "examples/themes/src/Buttons.rv",
         "examples/themes/src/Choices.rv",
+        "examples/themes/src/Commands.rv",
         "examples/themes/src/Feedback.rv",
         "examples/themes/src/Fields.rv",
         "examples/themes/src/Identity.rv",
@@ -2148,7 +2155,8 @@
     "RLink": {
       "examples": [
         "examples/fields/src/Typography.rv",
-        "examples/links/src/App.rv"
+        "examples/links/src/App.rv",
+        "examples/themes/src/Commands.rv"
       ],
       "gallery": [
         "apps/gallery/src/App.rv"

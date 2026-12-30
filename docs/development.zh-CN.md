@@ -475,6 +475,8 @@ python tools/inputs.py ../Ruvue/target/debug/ruvue.exe git <reference> --textare
 
 在 `tools/reference` 运行 `node menu_themes.cjs`，再在仓库根目录运行 `python -B tools/menu_themes.py <cli> git <reference-directory>`。[菜单示例](../examples/themes/src/Menus.rv) 对照菜单文字、图标、分隔线和开关。各状态采用不同令牌值，按下后在菜单外松开，避免改变选中项。
 
+在 `tools/reference` 运行 `node command_themes.cjs`，再从仓库根目录运行 `python -B tools/command_themes.py <cli> git <参考目录>`。[命令示例](../examples/themes/src/Commands.rv) 对照链接、复合按钮与面包屑的键盘焦点、悬停、按下和主题还原。在目标上松开后再移出，避免浏览器拖选文字。
+
 ### RBadge
 
 使用 `<RBadge appearance="tint" color="success">Ready</RBadge>` 展示非交互状态。默认使用品牌色、中等尺寸、实心和圆形。[独立示例](../examples/badges/src/App.rv)覆盖 32 个外观与颜色组合、6 种尺寸与 3 种形状的组合，以及默认值。使用 `#icon` 插槽添加前置图标，设置 `icon-position="after"` 可后置。另有 16 个样本覆盖前后位置、仅图标及图文组合。系统强制颜色仍待验证。

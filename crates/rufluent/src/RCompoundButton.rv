@@ -38,18 +38,23 @@ fn locked(props: &Props) -> bool {
 .compound {
   padding: 14px 12px 16px;
   gap: 12px;
-  --detail: light-dark(#424242,#d6d6d6);
+  --detail: var(--colorNeutralForeground2, light-dark(#424242,#d6d6d6));
 }
 .compound[data-size="small"] { padding: 8px 8px 10px; font-size: 14px; line-height: 20px; }
 .compound[data-size="large"] { padding: 18px 16px 20px; }
 .content { display: flex; flex-direction: column; text-align: start; white-space: normal; min-width: 0; }
 .detail { font-size: 12px; line-height: 12px; font-weight: 400; color: var(--detail); }
 [data-size="large"] .detail { font-size: 14px; line-height: 14px; }
-.compound:hover, .compound:active { --detail: light-dark(#242424,#ffffff); }
-[data-appearance="transparent"]:hover { --detail: light-dark(#0f6cbd,#479ef5); }
-[data-appearance="transparent"]:active { --detail: light-dark(#115ea3,#2886de); }
-[data-appearance="primary"], [data-appearance="primary"]:hover, [data-appearance="primary"]:active { --detail: #ffffff; }
-.locked, .locked:hover, .locked:active { --detail: light-dark(#bdbdbd,#5c5c5c); }
+.compound:hover { --detail: var(--colorNeutralForeground2Hover, light-dark(#242424,#ffffff)); }
+.compound:hover:active, .compound:active:focus-visible {
+  --detail: var(--colorNeutralForeground2Pressed, light-dark(#242424,#ffffff));
+}
+[data-appearance="transparent"]:hover { --detail: var(--colorNeutralForeground2BrandHover, light-dark(#0f6cbd,#479ef5)); }
+[data-appearance="transparent"]:hover:active, [data-appearance="transparent"]:active:focus-visible {
+  --detail: var(--colorNeutralForeground2BrandPressed, light-dark(#115ea3,#2886de));
+}
+[data-appearance="primary"] .detail { color: var(--colorNeutralForegroundOnBrand, #ffffff); }
+.locked .detail { color: var(--colorNeutralForegroundDisabled, light-dark(#bdbdbd,#5c5c5c)); }
 .compound .glyph { width: 40px; height: 40px; font-size: 40px; }
 .compound.iconOnly { min-width: 52px; max-width: 52px; padding: 6px; }
 .compound.iconOnly[data-size="small"] { min-width: 48px; max-width: 48px; padding: 4px; }

@@ -50,26 +50,27 @@ fn forward(event: PointerEvent, props: &Props) -> Vec<Emit> {
   font-family: var(--fontFamilyBase, "Segoe UI");
   font-weight: var(--fontWeightRegular, 400);
   font-size: var(--fontSizeBase300, 14px);
-  color: light-dark(#115ea3,#479ef5);
+  color: var(--colorBrandForegroundLink, light-dark(#115ea3,#479ef5));
   text-decoration-line: none;
   cursor: pointer;
 }
 a.link { font-size: inherit; }
 .action { line-height: normal; }
-.link:hover { color: light-dark(#0f548c,#62abf5); text-decoration-line: underline; }
-.link:active { color: light-dark(#0c3b5e,#2886de); text-decoration-line: underline; }
-.subtle { color: light-dark(#424242,#d6d6d6); }
-.subtle:hover, .subtle:active { color: light-dark(#242424,#ffffff); }
+.link:hover { color: var(--colorBrandForegroundLinkHover, light-dark(#0f548c,#62abf5)); text-decoration-line: underline; }
+.link:active { color: var(--colorBrandForegroundLinkPressed, light-dark(#0c3b5e,#2886de)); text-decoration-line: underline; }
+.subtle { color: var(--colorNeutralForeground2Link, light-dark(#424242,#d6d6d6)); }
+.subtle:hover { color: var(--colorNeutralForeground2LinkHover, light-dark(#242424,#ffffff)); }
+.subtle:active { color: var(--colorNeutralForeground2LinkPressed, light-dark(#242424,#ffffff)); }
 .inline { text-decoration-line: underline; }
 .link.locked, .locked:hover, .locked:active {
   text-decoration-line: none;
-  color: light-dark(#bdbdbd,#5c5c5c);
+  color: var(--colorNeutralForegroundDisabled, light-dark(#bdbdbd,#5c5c5c));
   cursor: not-allowed;
 }
 .link:focus-visible { outline: none; }
 .link:focus:input-modality(keyboard) {
   text-decoration-line: underline;
   text-decoration-style: double;
-  text-decoration-color: light-dark(#000000,#ffffff);
+  text-decoration-color: var(--colorStrokeFocus2, light-dark(#000000,#ffffff));
 }
 </style>
