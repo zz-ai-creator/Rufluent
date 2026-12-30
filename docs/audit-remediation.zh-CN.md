@@ -372,6 +372,13 @@ Ruvis 最后一轮全特性定向测试 645 过、26 忽略，ui-core 111 过。
 - 窄下拉框 438 步 108 帧，1,800 框最大差 0.401 CSS px 以内，1,476 区通过，整图超 8 点仍 790，参考越界 8 条单列。组合框 44 场 743 步 189 态差异 0，Chrome 未解析 ID 仍为 3。标签选择器按钮 188 步 48 帧，240 框全同，288 区均过。对 `tag-picker-button-ole1u_bw`，超 8 点由 788 到 804，2× 边缘新增 24、消失 8，新旧原生峰 2，保留明细。
 - 五个消费宿主各七个链接、两个独立宿主各五个链接及 ICU 同源。五份复算与首次 cases、issues 相等。证据 `target/rust/integration932/type1392/{verification64.json,related64.json,probe63,ctrl60.cjs,ctrl61.cjs,ctrl62.cjs}`，含原始反例。未覆盖富文本编辑、系统剪贴板、所有双向选区或整库回归。
 
+### 1418 标签选择器选项、换行与行内居中
+
+- Rufluent 的标签选项使用固定色、行高和间距，且没有为禁用项应用按下态。新增 `picker_palette` 先对真实 Fluent 9.75.0 的公开令牌、禁用、焦点、悬停和按下采集四档 36 帧，每帧五连一致。原组 `picker-palette-web-etlDFM` 的 216 条几何及 252 条像素差异均清零，252 框全同，288 区通过，180 个平色样本峰 0。保留主标题的搜索边界，移除强制对齐和媒体 Flex 布局后，既有长文本组暴露 816 条差异。
+- Ruvis `e2c0b25` 支持按父字体 x 高度和外边距盒居中，支持重新布置和恢复默认基线。全特性库、契约和行内专项共 282 过、10 忽略，ui-core 库 121 过，严格 Clippy 和格式通过。Ruvue `5dd96681` 接入 `inline-middle`，修正 Flex 和 Grid 内文字 span 的缺省换行。RVUI v9 和 IR 42 需要视图与宿主配套生成。后端库 160、契约 119、二进制 26、视图库 19 和 CLI 新建示例均过。独立宿主三档 57 个盒与 Chrome 布局相同，窗口尺寸一致，包含 nowrap、双向与非对称外边距。
+- Rufluent 恢复头像标准 `vertical-align: middle`、媒体跨行和令牌。原 `tag-details-web-0K5Owg` 的 64 帧 1,328 框全同，816 条清零，键盘请求、可访问标签与选项状态通过。和历史 `tag-details-igq2npmv` 对照，整图超 8 点 128 → 1,472，新增 1,344 个位置均在触发器下圆角。当前焦点线没有 Fluent 的混合长度裁剪，独立跟进。与本轮中间失败版对比无新增超 8 位置。
+- 同组标签按钮 188 步、输入 292 步、共享列表色板 296 步均通过。按钮超 8 点仍为 804，列表仍为 28。输入对 `tag-picker-editing-mv16d0v8` 从 662 到 684，新增 24、消失 2，变化帧两版原生峰 2。本轮五宿主逐个核对七份链接和 ICU，原始报告与离线重评分一致。证据 `type1392/{verification65,past65,caption65}.json` 及 `probe65`。组件契约 260 项和工具 349 项通过。未运行 Gallery。
+
 ## 核对资料
 
 - 本地审计底稿在 `target/rust/integration932/audit1387/`。定向复验的 `archive/receipt.json`、`gallery/receipt.json`、`picker/`、`widgets/`、`drawer/`、`disclosure/` 和各轮日志均在 `fix1388/`。早期失败保留，未用诊断回算代替首次结果。

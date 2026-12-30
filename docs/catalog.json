@@ -1884,6 +1884,7 @@
         "examples/tag-picker/src/Directory.rv",
         "examples/tag-picker/src/Dismiss.rv",
         "examples/tag-picker/src/Locked.rv",
+        "examples/tag-picker/src/Palette.rv",
         "examples/tag-picker/src/Replacement.rv",
         "examples/tag-picker/src/Variants.rv",
         "examples/tag-picker/src/Widths.rv",
@@ -3543,6 +3544,7 @@
         "examples/tag-picker/src/Directory.rv",
         "examples/tag-picker/src/Dismiss.rv",
         "examples/tag-picker/src/Locked.rv",
+        "examples/tag-picker/src/Palette.rv",
         "examples/tag-picker/src/PickerSample.rv",
         "examples/tag-picker/src/Replacement.rv",
         "examples/tag-picker/src/Widths.rv"
@@ -3558,6 +3560,7 @@
         "examples/fields/src/Typography.rv",
         "examples/tag-picker/src/Button.rv",
         "examples/tag-picker/src/Directory.rv",
+        "examples/tag-picker/src/Palette.rv",
         "examples/tag-picker/src/PickerSample.rv"
       ],
       "gallery": [],
@@ -3573,6 +3576,7 @@
         "examples/tag-picker/src/Directory.rv",
         "examples/tag-picker/src/Dismiss.rv",
         "examples/tag-picker/src/Locked.rv",
+        "examples/tag-picker/src/Palette.rv",
         "examples/tag-picker/src/PickerSample.rv",
         "examples/tag-picker/src/Replacement.rv",
         "examples/tag-picker/src/Widths.rv"
@@ -3592,6 +3596,7 @@
         "examples/tag-picker/src/Directory.rv",
         "examples/tag-picker/src/Dismiss.rv",
         "examples/tag-picker/src/Locked.rv",
+        "examples/tag-picker/src/Palette.rv",
         "examples/tag-picker/src/PickerSample.rv",
         "examples/tag-picker/src/Replacement.rv",
         "examples/tag-picker/src/Widths.rv"
@@ -3626,6 +3631,7 @@
         "examples/tag-picker/src/Directory.rv",
         "examples/tag-picker/src/Dismiss.rv",
         "examples/tag-picker/src/Locked.rv",
+        "examples/tag-picker/src/Palette.rv",
         "examples/tag-picker/src/PickerSample.rv",
         "examples/tag-picker/src/Replacement.rv",
         "examples/tag-picker/src/Widths.rv"
@@ -3645,6 +3651,7 @@
         "examples/tag-picker/src/Directory.rv",
         "examples/tag-picker/src/Dismiss.rv",
         "examples/tag-picker/src/Locked.rv",
+        "examples/tag-picker/src/Palette.rv",
         "examples/tag-picker/src/PickerSample.rv",
         "examples/tag-picker/src/Replacement.rv",
         "examples/tag-picker/src/Widths.rv"

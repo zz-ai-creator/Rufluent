@@ -120,6 +120,7 @@ fn tone(props: &Props) -> String {
 
 .avatar {
   display: inline-block;
+  vertical-align: middle;
   position: relative;
   flex-shrink: 0;
   font-family: var(--fontFamilyBase, "Segoe UI");

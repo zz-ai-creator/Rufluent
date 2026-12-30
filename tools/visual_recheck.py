@@ -30,7 +30,7 @@ DIRECT = (
     "menu_popup_edges", "menu_child_transition", "menu_root_transition", "menu_availability",
     "way_direction", "notice_direction", "tree_direction",
     "listbox_direction", "option_themes",
-    "tag_picker_details",
+    "tag_picker_details", "picker_palette",
     "tooltip_arrow", "tooltip_direction", "tooltip_reflow", "tooltips",
     "edge_direction", "badge_direction", "compound_direction", "split_direction", "icon_direction",
     "fields", "images", "links", "listboxes", "selects", "sliders", "switches",

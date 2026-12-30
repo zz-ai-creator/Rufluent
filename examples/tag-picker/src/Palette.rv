@@ -1,0 +1,48 @@
+<template>
+  <window title="Option palette" width="392px" height="286px">
+    <RFluentProvider class="page">
+      <RTagPicker>
+        <RTagPickerControl aria-label="People">
+          <RTagPickerGroup aria-label="Selected"/>
+          <RTagPickerButton aria-label="People" placeholder="Choose people"/>
+        </RTagPickerControl>
+        <template #list>
+          <RTagPickerList class="palette">
+            <RTagPickerOption value="Ada">Ada</RTagPickerOption>
+            <RTagPickerOption value="Ben" disabled>Ben</RTagPickerOption>
+            <RTagPickerOption value="Studio">
+              <template #media><span>AB</span></template>
+              Studio
+              <template #secondaryContent>Design team</template>
+            </RTagPickerOption>
+          </RTagPickerList>
+        </template>
+      </RTagPicker>
+    </RFluentProvider>
+  </window>
+</template>
+<script lang="rust">
+use rufluent::views::{RFluentProvider, RTagPicker, RTagPickerButton, RTagPickerControl,
+    RTagPickerGroup, RTagPickerList, RTagPickerOption};
+#[derive(Default)]
+struct State {}
+</script>
+<style scoped>
+.page { padding: 24px; }
+.palette {
+  --colorNeutralBackground1: #fff8f0;
+  --colorNeutralBackground1Hover: #ffe8d4;
+  --colorNeutralBackground1Pressed: #ffcfac;
+  --colorNeutralForeground1: #502800;
+  --colorNeutralForeground1Hover: #963900;
+  --colorNeutralForeground1Pressed: #821533;
+  --colorStrokeFocus2: #6429ce;
+  --spacingHorizontalXS: 8px;
+  --spacingHorizontalS: 12px;
+  --spacingVerticalSNudge: 8px;
+  --fontSizeBase300: 16px;
+  --lineHeightBase300: 22px;
+  --fontSizeBase200: 14px;
+  --lineHeightBase200: 18px;
+}
+</style>

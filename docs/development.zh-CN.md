@@ -1719,6 +1719,12 @@ Enter、空格和 Escape 均保留最新宽度。空闲时分隔符跳过 Tab，
 列表中，则保持高亮。移除该项后，高亮移至剩余选项的第一项。
 双向布局示例见 `examples/tag-picker/src/Details.rv`。
 
+可在 `RTagPickerList` 上用公开令牌单独调整弹层色板、间距和文字大小，
+见 [Palette.rv](../examples/tag-picker/src/Palette.rv)。
+标题使用 `--fontSizeBase300` 和 `--lineHeightBase300`，说明使用
+`--fontSizeBase200` 和 `--lineHeightBase200`。与 Fluent 的 TagPickerOption
+一致，禁用项仍有悬停和按下样式，不能通过颜色判断是否可选。
+
 由父组件渲染标签并决定哪些选项继续显示。受控时绑定 `:selected-options`，
 在 `@option-select` 中接收本次变动的值和新的选项列表。写回第二个参数
 即可接受变更，保留旧列表即可拒绝。输入文字会按前缀定位选项。
