@@ -1,0 +1,46 @@
+<template>
+  <window title="Card header layout" width="644px" height="432px">
+    <RFluentProvider class="page">
+      <RCard aria-label="Launch brief">
+        <RCardHeader>
+          <template #header><RBody1Strong>Quarterly report</RBody1Strong></template>
+          <template #description><RBody1>Finance team</RBody1></template>
+          <template #action><RButton>View report</RButton></template>
+        </RCardHeader>
+        <RCardFooter>
+          <RButton appearance="primary">Save report</RButton>
+          <template #action><RButton>Share report</RButton></template>
+        </RCardFooter>
+      </RCard>
+      <RCard aria-label="Files">
+        <RCardHeader>
+          <template #image><div class="tile"/></template>
+          <template #header><RBody1Strong>Project</RBody1Strong></template>
+          <template #description><RBody1>Updated today</RBody1></template>
+          <template #action><RButton>Open</RButton></template>
+        </RCardHeader>
+      </RCard>
+      <RCard aria-label="Summary">
+        <RCardHeader>
+          <template #header><RBody1Strong>Roadmap</RBody1Strong></template>
+          <template #action><RButton>Download report</RButton></template>
+        </RCardHeader>
+      </RCard>
+      <RCard aria-label="Details">
+        <RCardHeader>
+          <template #header><RBody1Strong>Release plan</RBody1Strong></template>
+          <template #description><RBody1>Approved</RBody1></template>
+        </RCardHeader>
+      </RCard>
+    </RFluentProvider>
+  </window>
+</template>
+<script lang="rust">
+use rufluent::views::{RFluentProvider, RCard, RCardHeader, RCardFooter, RButton, RBody1Strong, RBody1};
+#[derive(Default)]
+struct State {}
+</script>
+<style scoped>
+.page { display: flex; flex-direction: column; gap: 24px; padding: 24px; height: 100%; box-sizing: border-box; }
+.tile { width: 36px; height: 36px; background: #008272; }
+</style>

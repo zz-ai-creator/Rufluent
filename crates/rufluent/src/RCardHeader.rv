@@ -1,10 +1,8 @@
 <template>
-  <div class="cardHeader">
+  <div class="cardHeader" :class="{ described: !!$slots.description }">
     <div class="image" v-if="!!$slots.image"><slot name="image"/></div>
-    <div class="text">
-      <div class="title"><slot name="header"><slot/></slot></div>
-      <div class="description" v-if="!!$slots.description"><slot name="description"/></div>
-    </div>
+    <div class="title"><slot name="header"><slot/></slot></div>
+    <div class="description" v-if="!!$slots.description"><slot name="description"/></div>
     <div class="action" v-if="!!$slots.action"><slot name="action"/></div>
   </div>
 </template>
@@ -13,8 +11,14 @@
 struct State {}
 </script>
 <style scoped>
-.cardHeader { display: flex; flex-direction: row; align-items: center; gap: 12px; flex-shrink: 0; }
-.text { display: flex; flex-direction: column; flex-grow: 1; min-width: 0; }
-.title, .description, .image, .action { display: flex; }
-.image, .action { flex-shrink: 0; }
+.cardHeader { display: flex; flex-direction: row; align-items: center; flex-shrink: 0; }
+.image { display: inline-flex; margin-inline-end: 12px; }
+.title, .description { display: flex; }
+.title { flex-grow: 1; }
+.action { margin-inline-start: 12px; }
+.described { display: grid; grid-auto-columns: min-content 1fr min-content; }
+.described .image { grid-column-start: 1; grid-row-start: span 2; }
+.described .title { grid-column-start: 2; grid-row-start: 1; }
+.described .description { grid-column-start: 2; grid-row-start: 2; }
+.described .action { grid-column-start: 3; grid-row-start: span 2; }
 </style>

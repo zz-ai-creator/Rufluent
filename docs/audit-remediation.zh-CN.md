@@ -155,6 +155,12 @@ Ruvis 最后一轮全特性定向测试 645 过、26 忽略，ui-core 111 过。
 - 原图为 Fluent 9.75.0，浅暗和两倍率、标准和自定义主题。44 场 204 步、1 个实链宿主，88 区布局均通过，区域外扩 4px 后峰值 3。严格报告及复算均有 **1 条平色失败**。dark-2-DialogSurface-0 的 (81,586)、(1278,586) 在圆角外的阴影带，Chrome 灰度 17，原生 15。暂归 Ruvis 栅格待查，不减小计分范围。另记录 Ruvue 拒绝菜单开关的 line-height 为 0，Ruvis 文字样式同样拒绝，需先处理底层。未将这两项归为通过。
 - 在 tools/reference 运行 `node overlay_type.cjs`，根目录运行 `python -B tools/overlay_type.py "$CLI" git "$REFERENCE"`。本机 `target/rust/integration932/type1392/overlay-receipt.json` 关联原输入、重新采集的哈希、失败明细和实链。门禁 319 项工具、28 项库、格式、严格 Clippy 与设计审计通过。
 
+### 1392 卡片标题与页脚
+
+- 历史 Gallery 的 `view`、`share` 各 16 区共用卡片结构。独立提取同文案，加入有图、无描述长操作、无操作三种组合。Fluent 9.75.0 为带描述的标题启用隐式三列网格，图像和操作跨两行，无描述时才使用弹性布局。Rufluent 过去始终用弹性布局并禁止操作收缩，导致按钮单行和页脚上移。
+- 按原结构还原列和跨行。使用逻辑外边距，未给具体文案指定宽高。操作框从约 100.45 × 32 自然变成 96 × 52。浅暗 1×、2× 四图，84 区和整窗按原判据从 256 条变成 0 条，整图峰 2。原参考 `card-header-web-hBDRAI`，前后 `card-header-zeqe0hc5` 和 `card-header-k4dyps40`，离线复算 `visual-review-52w6k4mp`。单宿主 8 步实链核对通过，工具 319 项、库 28 项、格式、严格 Clippy、设计审计通过。证据在 `type1392/card-receipt.json`。
+- 本项核实组件自身的根因。54 个历史区域均未作为新版 Gallery 通过数，未编译 Gallery。其余 22 区继续分组。
+
 ## 核对资料
 
 - 本地审计底稿在 `target/rust/integration932/audit1387/`。定向复验的 `archive/receipt.json`、`gallery/receipt.json`、`picker/`、`widgets/`、`drawer/`、`disclosure/` 和各轮日志均在 `fix1388/`。早期失败保留，未用诊断回算代替首次结果。
