@@ -214,11 +214,10 @@ impl State {
         if from_empty { return events; }
         let delay = hold.delay as u64;
         hold.elapsed += hold.delay;
-        // Fluent interpolates from 300 to 80 ms over the first second.
-        // Nested browser timers have a 4 ms minimum.
-        hold.delay = (300.0 - 220.0 * hold.elapsed / 1000.0).max(4.0);
+        // Keep Fluent's fractional timing curve independent of the timer resolution.
+        hold.delay = 300.0 - 220.0 * (hold.elapsed / 1000.0);
         self.hold = Some(hold);
-        tasks.after_action("spin", delay, "repeat").expect("valid spin timer");
+        tasks.set_timeout_action("spin", delay, "repeat").expect("valid spin timer");
         events
     }
     fn increase(&mut self, event: MouseEvent, props: &Props, tasks: &mut Tasks<Self>) -> Vec<Emit> {
