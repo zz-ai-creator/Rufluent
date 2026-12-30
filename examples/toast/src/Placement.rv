@@ -50,5 +50,5 @@ impl State {
 <style scoped>
 .page { height: 100%; }
 .board { position: relative; height: 100%; }
-.toolbar { position: absolute; z-index: 1; top: 224px; left: 20px; }
+.toolbar { position: absolute; top: 224px; left: 20px; }
 </style>

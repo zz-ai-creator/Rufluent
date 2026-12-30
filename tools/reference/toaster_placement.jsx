@@ -29,7 +29,7 @@ function Page(){
     setStep(step%4+1)
   }
   return <FluentProvider theme={window.dark?webDarkTheme:webLightTheme} style={{height:'100vh'}}>
-    <div style={{position:'absolute',zIndex:1,top:224,left:20}}><Button onClick={advance}>Next</Button></div>
+    <div style={{position:'absolute',top:224,left:20}}><Button onClick={advance}>Next</Button></div>
     <FluentProvider dir={step===2||step===3?'rtl':'ltr'} style={{height:'100%'}}>
       <div dir={step===2||step===4?'rtl':'ltr'} style={{position:'relative',height:'100%'}}>
         <Toaster inline toasterId="board"/>

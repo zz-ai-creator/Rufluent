@@ -93,7 +93,15 @@ def boxes(state, ordered):
         yield position, group["box"], ordered[start], "list"
         rows = [i for i in range(start+1, end) if ordered[i]["role"] == "ListItem"]
         for item, row in zip(group["items"], rows, strict=True):
-            li, toast, title, name, body, message, text = ordered[row:row+7]
+            # Newer toasts wrap the surface in a height-transition clip.
+            # Keep scoring the surface and its original slots on both trees.
+            li = ordered[row]
+            first = row + 1
+            clip = ordered[first]
+            if (clip.get("elementId") or "").startswith("toast-clip-"):
+                assert clip["type"] == "div" and clip["role"] is None
+                first += 1
+            toast, title, name, body, message, text = ordered[first:first+6]
             assert li["label"] == name["label"] == item["title"]
             assert li["description"] == text["label"] == item["body"]
             assert all(n["type"] == "div" for n in (toast, title, body, message))
