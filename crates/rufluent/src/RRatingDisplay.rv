@@ -52,7 +52,7 @@ fn refs(state: &State, props: &Props) -> String {
 </script>
 <style scoped>
 .rating { --ratingGap: 4px; display: flex; flex-wrap: wrap; align-items: center; }
-.score, .total { font-size: 12px; line-height: 16px; margin-left: var(--ratingGap); color: light-dark(#242424,#fff); }
+.score, .total { font-size: 12px; line-height: 16px; margin-left: var(--ratingGap); color: var(--colorNeutralForeground1, light-dark(#242424,#fff)); }
 .reverse .score, .reverse .total { margin-left: 0; margin-right: var(--ratingGap); }
 .score { font-weight: 600; }
 [data-size="large"] { --ratingGap: 6px; }

@@ -59,6 +59,7 @@
 | MenuList、MenuGroup、MenuGroupHeader、MenuDivider、MenuSplitGroup、MenuItem、MenuItemLink、MenuItemCheckbox、MenuItemRadio、MenuItemSwitch、MenuSubTrigger | 菜单共用颜色与默认箭头 2160 → 12 → 0。方向、插槽和嵌套开关另验 60 帧 | 1462 |
 | Link、CompoundButton、Breadcrumb、BreadcrumbItem、BreadcrumbButton、BreadcrumbDivider | 命令文字、状态色与当前项，4152 → 0。Policy 下划线附近仍有 348 个超 8 点，均在区域门槛内 | 1463 |
 | Image、Toast、MenuPopover | 主题阴影与还原通过。同组 Button、Tab 焦点及 Dropdown 弹层已核，不重复计入口 | 1464 |
+| PresenceBadge、Rating、RatingItem、RatingDisplay、ToastBody | 状态色、评分、消息主题还原通过。RatingItem 随可编辑 Rating 核，Persona、MessageBar、Toast 不重复计入口 | 1465 |
 
 17 份固定字体声明已处理。已核专项以对应记录中的提交、宿主、动作和门槛为准。未列的变体与组件不据此判定通过。
 
@@ -801,6 +802,17 @@ d693937 复核后，50 份文件 233 处降至 46 份 208 处。文字与图标 
 - 以 c8fd82d 为基点，43 份文件 193 处降至 41 份 169 处，去重关联 53 个入口，其中 36 个待核。按可达入口数列出后续顺序。文字与图标 60 处，关联 42 个入口。表面与背景 65 处，关联 38 个。焦点指示 14 处，关联 24 个。描边与分隔线 30 处，关联 15 个。各组有重叠，须按同一令牌、同一行为归并实测。20 处层级阴影候选已处理，不能据此推断所有阴影像素均相同。
 - 在根目录运行 `python -B tools/theme_candidates.py`，加 `--json` 输出文件、哈希、行、属性、选择器和静态可达入口。只统计组件样式中不在 var 回退内的 light-dark。初次汇总的正则未跳过多层回退第二项，虚增 11 条。已按括号层级修正，169 条与独立清单逐项核同。静态引用范围只用于选组。
 - 见 `target/rust/integration932/type1392` 下 `component-progress-1464.csv`、`component-progress-1464.html`、`coverage274.json`、`themes274.json`、`theme-groups-1464.csv`、`candidates275.json`。260 个入口已核，1180 和 375 两种宽度均验证筛选、展开和重置。
+
+### 1465 状态色、行内基线、背景裁剪和凸路径覆盖
+
+- 先按公开令牌和共用样式归组，再分离布局与栅格。1464 留下 41 份文件 169 处候选。本轮覆盖状态徽章及 Persona、评分及内部星形、消息条、常规与反色通知。交互、无障碍和动画未作新增结论。
+- 以 `target/rust/status-themes-web-MHZvUP` 的 Fluent UI React 9.75.0 和 Chrome 159 原图为准。浅深色、1× 和 2×，每组自定义、标准、还原三帧，每帧参考五连同哈希。原始 `status-themes-72q5sjm2` 576 项中布局 156、原区像素 204、扩区 216。中间记录 `1zz43n7v`、`hf3sn87j`、`at8_gaqj` 分别余 480、216、4。各批保留原输入与版本，不合计。
+- **基线**。20px 行内图形缺少行下空间，影响同一行和后续行。标准文档模式独立对照包含不同高度、居中、文本、嵌套、隐藏与绝对定位首项。Ruvis `d72e08b` 从首个流内项及实际偏移求 flex 基线，缺基线时按规则合成。Ruvue `369a43d6` 将混排行内 flex 的度量传到块排版。原生专项 295 过 11 忽略，后端和契约 292 过。布局核同后，徽章和 Persona 仍有 108 个原区与 108 个扩区差异。
+- **纯色背景**。Ruvis `f0b13c0` 接入 border-box、padding-box、content-box 的圆角背景范围，处理盒大小不变而百分比内边距改变的失效。Ruvue `426532f4` 接入能力声明、CSS、生成代码和 RVUI。未扩大到渐变、文字裁剪和多重背景。Rufluent 用标准 background-clip 移除额外背景层，恢复 Fluent 的图标盒和内容盒结构。原生 434 过 24 忽略，视图 19、后端和契约 294 过。上述两组均核对格式及专项严格 Clippy。
+- **验收工具**。按实际已支持的属性核对原诊断位置，保留 vertical-align 顶对齐的拒绝。Pico 对照要求六档响应式居中高度均成立且空样式表均不成立。属性矩阵 496 项，六库导入 101 例、生成样式 11 项、警告 1814 条逐条核同。原始警告基线与视觉评分规则未放宽。
+- **凸轮廓**。最后四条均为 busy 在 2× 的 SVG 圆边，每帧 24 点。Ruvis `3bb762f` 在凸路径弦内扇形三角区用端点切线距离，曲线带沿用二次曲线覆盖。独立圆、内缩圆和椭圆各 10 至 64 物理像素，1×、2× 同物理尺寸参考一致。去重后 165 例的超 8 点 1448 → 0，原始 SVG 直接绘制对照未变，分块与全绘同图。相关原生 435 过 24 忽略，严格 Clippy 与格式通过。未改 Skia。
+- **正式宿主**。Ruvue `aa5d8d77` 同步 Ruvis `3bb762f`，核对 243 份清单、CLI `96450b63…`、实际宿主 `893328a1…` 七库和 ICU。Rufluent 七份组件及样式改用对应语义色、正文继承、反色插槽与回退。原门槛下 `status-themes-fu52q2we` 4 路 68 步 12 帧，228 盒精确相同，144 平色点峰 0，228 原区及 240 个含整图的扩区通过，首次与还原 PNG 逐字节相同。对原始和上一批均无新增超 8 位置。整图累计 2161316 → 176109 → 46948 → 205 → 93 点，最终峰 32，余点在 blocked、消息和评分区域内。按原区域预算通过，未声称全图无差异。
+- 证据位于 `target/rust/integration932/type1392` 的 line280、g284、after286、g290、after293、props295、imports296、arc303base、arc303、coverage304.json、g305、verify297.json、verify306.json、safter306-delta.json 和 new306.json。独立重评分 `status-themes-hwa47ka6` 同判。组件目录、接口、设计审计及工具测试 371 项在组件修改后通过，最后一轮仅同步渲染依赖并重验受影响宿主。未构建 Gallery。
 
 ## 核对资料
 

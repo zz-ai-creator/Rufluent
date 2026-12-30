@@ -111,18 +111,18 @@ fn glyph(props: &Props) -> String {
 .message {
   display: grid; grid-template-columns: auto 1fr auto auto; grid-template-rows: 1fr;
   align-items: center; box-sizing: border-box; min-height: 36px; padding-left: 12px;
-  white-space: nowrap; border: 1px solid light-dark(#d1d1d1,#666666); border-radius: 4px;
-  background: light-dark(#f5f5f5,#141414); color: light-dark(#242424,#ffffff);
+  white-space: nowrap; border: 1px solid var(--colorNeutralStroke1, light-dark(#d1d1d1,#666666)); border-radius: 4px;
+  background: var(--colorNeutralBackground3, light-dark(#f5f5f5,#141414));
 }
 .square { border-radius: 0; }
-.symbol { grid-column: 1; grid-row: 1; display: flex; align-items: center; margin-right: 8px; color: light-dark(#616161,#adadad); }
+.symbol { grid-column: 1; grid-row: 1; display: flex; align-items: center; margin-right: 8px; color: var(--colorNeutralForeground3, light-dark(#616161,#adadad)); }
 svg { width: 20px; height: 20px; }
-.message[data-intent="success"] { background: light-dark(#f1faf1,#052505); border-color: light-dark(#9fd89f,#107c10); }
-.message[data-intent="success"] .symbol { color: light-dark(#0e700e,#54b054); }
-.message[data-intent="warning"] { background: light-dark(#fff9f5,#4a1e04); border-color: light-dark(#fdcfb4,#f7630c); }
-.message[data-intent="warning"] .symbol { color: light-dark(#bc4b09,#f98845); }
-.message[data-intent="error"] { background: light-dark(#fdf3f4,#3b0509); border-color: light-dark(#eeacb2,#c50f1f); }
-.message[data-intent="error"] .symbol { color: light-dark(#b10e1c,#dc626d); }
+.message[data-intent="success"] { background: var(--colorStatusSuccessBackground1, light-dark(#f1faf1,#052505)); border-color: var(--colorStatusSuccessBorder1, light-dark(#9fd89f,#107c10)); }
+.message[data-intent="success"] .symbol { color: var(--colorStatusSuccessForeground1, light-dark(#0e700e,#54b054)); }
+.message[data-intent="warning"] { background: var(--colorStatusWarningBackground1, light-dark(#fff9f5,#4a1e04)); border-color: var(--colorStatusWarningBorder1, light-dark(#fdcfb4,#f7630c)); }
+.message[data-intent="warning"] .symbol { color: var(--colorStatusWarningForeground3, light-dark(#bc4b09,#f98845)); }
+.message[data-intent="error"] { background: var(--colorStatusDangerBackground1, light-dark(#fdf3f4,#3b0509)); border-color: var(--colorStatusDangerBorder1, light-dark(#eeacb2,#c50f1f)); }
+.message[data-intent="error"] .symbol { color: var(--colorStatusDangerForeground1, light-dark(#b10e1c,#dc626d)); }
 .multiline { grid-template-columns: auto 1fr auto; align-items: start; padding-top: 10px; white-space: normal; }
 .reflowSpacer { grid-column: 1 / 4; grid-row: 2; margin-bottom: 8px; }
 .multiline :deep(.messageActions) { grid-row: 2; grid-column: 1 / 4; justify-content: flex-end; margin-top: 10px; margin-bottom: 8px; }

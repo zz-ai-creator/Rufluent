@@ -839,6 +839,7 @@
         "examples/themes/src/Fields.rv",
         "examples/themes/src/Identity.rv",
         "examples/themes/src/Menus.rv",
+        "examples/themes/src/Status.rv",
         "examples/themes/src/ThemeRow.rv",
         "examples/toast/src/App.rv",
         "examples/toast/src/Direction.rv",
@@ -1936,6 +1937,7 @@
         "examples/themes/src/Fields.rv",
         "examples/themes/src/Identity.rv",
         "examples/themes/src/Menus.rv",
+        "examples/themes/src/Status.rv",
         "examples/toast/src/App.rv",
         "examples/toast/src/Direction.rv",
         "examples/toast/src/Durations.rv",
@@ -2588,6 +2590,7 @@
       "examples": [
         "examples/messages/src/App.rv",
         "examples/messages/src/Update.rv",
+        "examples/themes/src/Status.rv",
         "examples/toast/src/NoticeColumn.rv",
         "examples/toast/src/Typography.rv"
       ],
@@ -2613,6 +2616,7 @@
       "examples": [
         "examples/messages/src/App.rv",
         "examples/messages/src/Update.rv",
+        "examples/themes/src/Status.rv",
         "examples/toast/src/NoticeColumn.rv",
         "examples/toast/src/Typography.rv"
       ],
@@ -2970,7 +2974,8 @@
         "examples/personas/src/Photos.rv",
         "examples/personas/src/Rtl.rv",
         "examples/personas/src/Typography.rv",
-        "examples/themes/src/Identity.rv"
+        "examples/themes/src/Identity.rv",
+        "examples/themes/src/Status.rv"
       ],
       "gallery": [
         "apps/gallery/src/App.rv"
@@ -3046,7 +3051,8 @@
     },
     "RPresenceBadge": {
       "examples": [
-        "examples/presence/src/App.rv"
+        "examples/presence/src/App.rv",
+        "examples/themes/src/Status.rv"
       ],
       "gallery": [
         "apps/gallery/src/App.rv"
@@ -3113,7 +3119,8 @@
     "RRating": {
       "examples": [
         "examples/ratings/src/Direction.rv",
-        "examples/ratings/src/Interactive.rv"
+        "examples/ratings/src/Interactive.rv",
+        "examples/themes/src/Status.rv"
       ],
       "gallery": [
         "apps/gallery/src/App.rv"
@@ -3123,7 +3130,8 @@
     "RRatingDisplay": {
       "examples": [
         "examples/cards/src/Direction.rv",
-        "examples/ratings/src/App.rv"
+        "examples/ratings/src/App.rv",
+        "examples/themes/src/Status.rv"
       ],
       "gallery": [
         "apps/gallery/src/App.rv"
@@ -3966,6 +3974,7 @@
     "RToast": {
       "examples": [
         "examples/themes/src/Elevation.rv",
+        "examples/themes/src/Status.rv",
         "examples/toast/src/App.rv",
         "examples/toast/src/Durations.rv",
         "examples/toast/src/Live.rv",
@@ -3981,6 +3990,7 @@
     },
     "RToastBody": {
       "examples": [
+        "examples/themes/src/Status.rv",
         "examples/toast/src/App.rv",
         "examples/toast/src/Durations.rv",
         "examples/toast/src/Live.rv",
@@ -4007,6 +4017,7 @@
     "RToastTitle": {
       "examples": [
         "examples/themes/src/Elevation.rv",
+        "examples/themes/src/Status.rv",
         "examples/toast/src/App.rv",
         "examples/toast/src/Durations.rv",
         "examples/toast/src/Live.rv",

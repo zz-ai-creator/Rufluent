@@ -519,6 +519,8 @@ For links, compound buttons and breadcrumbs, run `node command_themes.cjs` in `t
 
 For surface shadows and keyboard focus, run `node elevation.cjs` in `tools/reference`, then `python -B tools/elevation.py <cli> git <reference-directory>` at the root. The [elevation example](../examples/themes/src/Elevation.rv) uses four distinct shadow tokens and toggles back to the standard theme. Keep `tools/cards.py --choice` as the original timed input. To compare independent Playwright clicks, also run `python -B tools/cards.py --choice --separate-clicks <cli> git <card-choice-reference>`. This second run advances the simulated clock between consecutive clicks and writes a separate report.
 
+In `tools/reference`, run `node status_themes.cjs` and keep the printed reference directory. From the root run `python -B tools/status_themes.py <cli> git <reference-directory>`. The [status example](../examples/themes/src/Status.rv) checks presence, persona, ratings, message bars and toasts. The parent text color differs from the overridden foreground tokens so inheritance and explicit token use can be checked separately.
+
 ### RBadge
 
 Use `<RBadge appearance="tint" color="success">Ready</RBadge>` for noninteractive status text. The default is filled, brand, medium and circular. The [consumer](../examples/badges/src/App.rv) covers the 32 appearance and color pairs, all six sizes in three shapes and the default. Use the `#icon` slot for an optional leading icon, or set `icon-position="after"` for a trailing icon. The 16 additional samples cover both orders, an icon alone and text alongside an icon. Forced colors remain unverified.

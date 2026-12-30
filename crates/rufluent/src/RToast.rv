@@ -76,11 +76,13 @@ fn provide_toast_inverted(props: &Props) -> bool { props.appearance.as_deref() =
   padding: 12px; border: 1px solid transparent; border-radius: 4px;
   box-shadow: var(--shadow8, 0 0 2px light-dark(rgba(0,0,0,.12),rgba(0,0,0,.24)), 0 4px 8px light-dark(rgba(0,0,0,.14),rgba(0,0,0,.28)));
   font-size: var(--fontSizeBase300, 14px); line-height: 20px; font-weight: var(--fontWeightSemibold, 600);
-  color: light-dark(#242424,#ffffff); background-color: light-dark(#ffffff,#292929);
+  color: var(--colorNeutralForeground1, light-dark(#242424,#ffffff)); background-color: var(--colorNeutralBackground1, light-dark(#ffffff,#292929));
 }
-.inverted { color: light-dark(#ffffff,#242424); background-color: light-dark(#292929,#ffffff); }
+.inverted { color: var(--colorNeutralForegroundInverted2, light-dark(#ffffff,#242424)); background-color: var(--colorNeutralBackgroundInverted, light-dark(#292929,#ffffff)); }
 .toastMedia { display: flex; grid-column: 1; grid-row: 1; padding-top: 2px; padding-right: 8px; font-size: 16px; }
-.toastAction { display: flex; align-items: flex-start; grid-column: 3; grid-row: 1; padding-left: 12px; color: light-dark(#0f6cbd,#479ef5); }
+.toastAction { display: flex; align-items: flex-start; grid-column: 3; grid-row: 1; padding-left: 12px; color: var(--colorBrandForeground1, light-dark(#0f6cbd,#479ef5)); }
+.inverted .toastMedia { color: var(--colorNeutralForegroundInverted, light-dark(#ffffff,#242424)); }
+.inverted .toastAction { color: var(--colorBrandForegroundInverted, light-dark(#479ef5,#0f6cbd)); }
 .toast.reverse .toastMedia { padding-right: 0; padding-left: 8px; }
 .toast.reverse .toastAction { padding-left: 0; padding-right: 12px; }
 .toastTimer { position: absolute; width: 1px; height: 1px; pointer-events: none; opacity: 0; animation: lifetime 3s linear; }
