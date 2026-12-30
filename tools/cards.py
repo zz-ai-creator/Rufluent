@@ -9,9 +9,16 @@ if not __debug__:
     raise RuntimeError("Assertions required")
 parser = argparse.ArgumentParser(add_help=False)
 parser.add_argument("--choice", action="store_true")
+parser.add_argument("--separate-clicks", action="store_true",
+                    help="Also model the reference's independent mouse.click calls in a separate run")
 options, argv = parser.parse_known_args()
 choice = options.choice
-matrix = VisualMatrix("cards", argv, prefix="card-choice" if choice else "cards")
+if options.separate_clicks and not choice:
+    parser.error("--separate-clicks requires --choice")
+prefix = "card-choice" if choice else "cards"
+if options.separate_clicks:
+    prefix += "-single"
+matrix = VisualMatrix("cards", argv, prefix=prefix)
 root, reference, report = matrix.root, matrix.args.reference, matrix.report
 issues = report["issues"]
 
@@ -25,6 +32,11 @@ def prepare(theme, scale):
     actions,indexes = [],[]
     for i,s in enumerate(states):
         if "point" in s:
+            if options.separate_clicks and i and "point" in states[i - 1]:
+                # Playwright sends clickCount=1 for each mouse.click call. The
+                # native input router groups nearby presses by simulated time.
+                # Exceed both Windows' maximum (5000 ms) and the portable interval.
+                actions.append({"advanceMs": 5001})
             actions.append({"clickAt":s["point"]})
         elif i:
             actions.append({"key":s["action"]})

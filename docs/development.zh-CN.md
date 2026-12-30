@@ -477,6 +477,8 @@ python tools/inputs.py ../Ruvue/target/debug/ruvue.exe git <reference> --textare
 
 在 `tools/reference` 运行 `node command_themes.cjs`，再从仓库根目录运行 `python -B tools/command_themes.py <cli> git <参考目录>`。[命令示例](../examples/themes/src/Commands.rv) 对照链接、复合按钮与面包屑的键盘焦点、悬停、按下和主题还原。在目标上松开后再移出，避免浏览器拖选文字。
 
+在 `tools/reference` 运行 `node elevation.cjs`，再在根目录运行 `python -B tools/elevation.py <cli> git <参考目录>`。[阴影示例](../examples/themes/src/Elevation.rv) 对照四档独立的阴影令牌、键盘焦点和默认主题还原。保留 `tools/cards.py --choice` 的原时序。另用 `python -B tools/cards.py --choice --separate-clicks <cli> git <卡片参考目录>` 对照 Playwright 的独立单击。该组在连续单击之间推进模拟时钟，报告与原组分开。
+
 ### RBadge
 
 使用 `<RBadge appearance="tint" color="success">Ready</RBadge>` 展示非交互状态。默认使用品牌色、中等尺寸、实心和圆形。[独立示例](../examples/badges/src/App.rv)覆盖 32 个外观与颜色组合、6 种尺寸与 3 种形状的组合，以及默认值。使用 `#icon` 插槽添加前置图标，设置 `icon-position="after"` 可后置。另有 16 个样本覆盖前后位置、仅图标及图文组合。系统强制颜色仍待验证。

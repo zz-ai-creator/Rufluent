@@ -19,7 +19,7 @@
   transform: translate(0, 0);
   width: 250px;
   border-radius: 4px;
-  box-shadow: 0 0 2px light-dark(#0000001f,#0000003d), 0 8px 16px light-dark(#00000024,#00000047);
+  box-shadow: var(--shadow16, 0 0 2px light-dark(#0000001f,#0000003d), 0 8px 16px light-dark(#00000024,#00000047));
 }
 .dropdown:focus-within:input-modality(keyboard) :deep(.optionRing) {
   border-color: var(--colorStrokeFocus2, light-dark(#000000,#ffffff));

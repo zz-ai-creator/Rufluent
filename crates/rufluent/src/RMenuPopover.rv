@@ -27,9 +27,7 @@ struct State {}
   padding: 4px;
   background: light-dark(#ffffff,#292929);
   color: light-dark(#242424,#ffffff);
-  --key: light-dark(#0000001f,#0000003d);
-  --ambient: light-dark(#00000024,#00000047);
-  box-shadow: 0 0 2px var(--key), 0 8px 16px var(--ambient);
+  box-shadow: var(--shadow16, 0 0 2px light-dark(#0000001f,#0000003d), 0 8px 16px light-dark(#00000024,#00000047));
 }
 .above { --menu-slide-y: 10px; }
 /* Keep the running animation when placement changes. */

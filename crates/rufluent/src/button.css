@@ -69,9 +69,7 @@ button:focus:input-modality(keyboard), a.crumb:focus:input-modality(keyboard) {
   outline: 2px solid var(--colorTransparentStroke, transparent);
 }
 [data-appearance="primary"]:focus:input-modality(keyboard) {
-  --key: light-dark(#0000001f,#0000003d);
-  --ambient: light-dark(#00000024,#00000047);
-  box-shadow: 0 0 2px var(--key), 0 1px 2px var(--ambient), 0 0 0 1px var(--focus) inset, 0 0 0 2px var(--colorNeutralForegroundOnBrand, #ffffff) inset;
+  box-shadow: var(--shadow2, 0 0 2px light-dark(#0000001f,#0000003d), 0 1px 2px light-dark(#00000024,#00000047)), 0 0 0 1px var(--focus) inset, 0 0 0 2px var(--colorNeutralForegroundOnBrand, #ffffff) inset;
 }
 [data-size="small"]:focus:input-modality(keyboard) { border-radius: 2px; }
 [data-size="large"]:focus:input-modality(keyboard) { border-radius: 6px; }
@@ -147,7 +145,7 @@ button:disabled, .locked, .locked:hover, .locked:active { --glyph: var(--colorNe
    The primary inner contrast stroke yields to the hover surface. */
 .menuTrigger.checked[data-appearance="outline"]:focus:input-modality(keyboard) { border-width: 1px; }
 .menuTrigger.checked[data-appearance="primary"]:hover:focus:input-modality(keyboard) {
-  box-shadow: 0 0 2px var(--key), 0 1px 2px var(--ambient), 0 0 0 1px var(--focus) inset;
+  box-shadow: var(--shadow2, 0 0 2px light-dark(#0000001f,#0000003d), 0 1px 2px light-dark(#00000024,#00000047)), 0 0 0 1px var(--focus) inset;
 }
 .menuTrigger.checked[data-appearance="subtle"]:hover:focus:input-modality(keyboard),
 .menuTrigger.checked[data-appearance="transparent"]:hover:focus:input-modality(keyboard) { border-color: transparent; }

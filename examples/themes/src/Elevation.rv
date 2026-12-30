@@ -1,0 +1,62 @@
+<template>
+  <window title="Elevation" width="576px" height="352px">
+    <RFluentProvider class="surface">
+      <RButton @click="toggle()">Change palette</RButton>
+      <div class="stack" :class="{ custom: custom }">
+        <div class="row">
+          <RButton appearance="primary">Apply</RButton>
+          <RTabList aria-label="Mode" default-selected-value="A"><RTab value="A">Overview</RTab></RTabList>
+          <RTabList aria-label="Format" appearance="filled-circular" default-selected-value="B">
+            <RTab value="B">Notes</RTab>
+          </RTabList>
+        </div>
+        <div class="row">
+          <RCard aria-label="Document" :default-selected="false"><span>Document</span></RCard>
+          <RCard aria-label="Locked" :disabled="true"><span>Locked</span></RCard>
+          <RImage src="./tile.svg" alt="Tile" :width="48" :height="40" :shadow="true"/>
+          <div class="notice" role="group" aria-label="Notice">
+            <RToast><RToastTitle>Saved</RToastTitle></RToast>
+          </div>
+        </div>
+        <div class="row">
+          <RDropdown aria-label="City" placeholder="Choose">
+            <ROption value="Oslo">Oslo</ROption><ROption value="Rome">Rome</ROption>
+          </RDropdown>
+          <RMenu>
+            <template #trigger>Actions</template>
+            <RMenuList aria-label="Commands">
+              <RMenuItem>Copy</RMenuItem><RMenuItem>Paste</RMenuItem>
+            </RMenuList>
+          </RMenu>
+        </div>
+      </div>
+    </RFluentProvider>
+  </window>
+</template>
+<script lang="rust">
+use rufluent::views::{
+    RButton, RCard, RDropdown, RFluentProvider, RImage, RMenu, RMenuItem,
+    RMenuList, ROption, RTab, RTabList, RToast, RToastTitle,
+};
+struct State { custom: bool }
+impl Default for State {
+    fn default() -> Self { Self { custom: true } }
+}
+impl State {
+    fn toggle(&mut self) { self.custom = !self.custom; }
+}
+</script>
+<style scoped>
+.surface { height: 100%; box-sizing: border-box; padding: 16px; display: flex; flex-direction: column; align-items: flex-start; }
+.stack { display: flex; flex-direction: column; margin-top: 16px; gap: 28px; }
+.row { display: flex; gap: 32px; align-items: flex-start; }
+.notice { width: 144px; }
+.custom {
+  --shadow2: 0 0 2px #b32549, 0 1px 2px #ca6579;
+  --shadow4: 0 0 2px #27755e, 0 2px 4px #2d966b;
+  --shadow8: 0 0 2px #5966d5, 0 4px 8px #7687d9;
+  --shadow16: 0 0 2px #8e3497, 0 8px 16px #a667b4;
+  --colorStrokeFocus2: #8d4d12;
+  --colorNeutralStrokeOnBrand: #d6a951;
+}
+</style>

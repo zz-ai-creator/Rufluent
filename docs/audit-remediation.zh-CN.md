@@ -28,6 +28,7 @@
 | AvatarGroup 头像组 | 1437 计数 12 → 0，溢出 732 → 0，普通和动态方向通过，局部方向剩 4 条。1439 空白处关闭 32 → 0 | 深色 1× 同一圆周。Chrome 常规和全绘的差异已核，保留原判定 |
 | Menu 菜单 | 1448 键盘和嵌套通过。主菜单 F2 原 64 条仍在。1397 另有直接打开与换边绘制框记录 | Ruvis 绘制包围框与逻辑框分别归档，焦点线按原区域审查。不把绘制框记为通过 |
 | Gallery | 旧图 484 区中 430 区通过，54 区已有隔离核查 | Rufluent 留到最终联合验收，未重复编译或重算为新版本通过 |
+| Card 卡片 | 1464 阴影通过。选择组原时序 4 条选区差异。另验独立单击通过 | 两端单击与双击语义已分离。保留原结果，示例历史文字另查 |
 
 ### 已通过所列专项
 
@@ -57,6 +58,7 @@
 | Label、Field、SearchBox 及上述表单、下拉和数字输入 | 16 个主题令牌联动，4 路 44 帧，836 个布局框一致，1480 条超限清零 | 1460、1461 |
 | MenuList、MenuGroup、MenuGroupHeader、MenuDivider、MenuSplitGroup、MenuItem、MenuItemLink、MenuItemCheckbox、MenuItemRadio、MenuItemSwitch、MenuSubTrigger | 菜单共用颜色与默认箭头 2160 → 12 → 0。方向、插槽和嵌套开关另验 60 帧 | 1462 |
 | Link、CompoundButton、Breadcrumb、BreadcrumbItem、BreadcrumbButton、BreadcrumbDivider | 命令文字、状态色与当前项，4152 → 0。Policy 下划线附近仍有 348 个超 8 点，均在区域门槛内 | 1463 |
+| Image、Toast、MenuPopover | 主题阴影与还原通过。同组 Button、Tab 焦点及 Dropdown 弹层已核，不重复计入口 | 1464 |
 
 17 份固定字体声明已处理。已核专项以对应记录中的提交、宿主、动作和门槛为准。未列的变体与组件不据此判定通过。
 
@@ -783,6 +785,16 @@ d693937 复核后，50 份文件 233 处降至 46 份 208 处。文字与图标 
 74649b5 复核后，46 份文件 208 处降至 43 份 193 处。文字与图标 60，表面与背景 66，层级阴影 20，焦点指示 17，描边与分隔线 30。去重关联 74 个入口，其中 54 个待核。以选择器和实际变体判定各组范围，静态命中不计作缺陷。
 
 同目录 `component-progress-1463.csv`、`component-progress-1463.html`、`coverage249.json`、`themes249.json`、`theme-groups-1463.csv`。260 个入口全数核对，1180 与 375 两种宽度的筛选、展开和重置均通过。
+
+### 1464 共用阴影令牌、圆角模糊与卡片点击
+
+- **复现**。从 7 份样式的 20 个固定值追到 4 档 Fluent 阴影。React 9.75.0、Chrome 159 的 `elevation-web-s8n9e0`，浅暗和 1×/2×，36 帧各 5 次哈希一致。包含默认主题切回、再还原、主按钮及两种标签页的键盘焦点、卡片、图片、通知、下拉与菜单弹层。首次评分器漏配 List，保留 `elevation-ifw43nr3` 首次采集，按角色、名称和面板标识修正匹配后在 `elevation-ms86ebyi` 离线评分，不改参考。
+- **归属**。原框 66、扩区和整窗 192，共 258 条。单独恢复令牌后 `elevation-z36r6dhs` 仍有 29 条，卡片悬停整片背景错误，另有主按钮和禁用卡片圆角边缘。Chrome 同板上不同小半径阴影存在绘制次序影响，另按独立进程核对。Ruvis 原蒙版路径首个采样 67 对独立参考 76。Skia 自带图像模糊在第二档仍为 105/64 而参考 102/57，分轴卷积为 102/57。
+- **Ruvis**。c51ce9c 在平移下的紧凑圆角外阴影用 Skia 分轴高斯卷积生成覆盖，着色一次；每轴至多 25 项。矩形、大核、原圆盘和非平移路径保留。最小例先失败后在 1、1.25、1.5、2× 通过，含半透明阴影与大核叠加的局部及全量重绘对照。Windows 软件离屏全特性定向 461 过 24 忽略，ui-core 库另 130 过，严格 Clippy 和格式通过。首次命令的 effects 目标不存在，修正为实际专项后统计。未改 Skia，未执行硬件呈现或全量门禁。
+- **Ruvue**。4ffbc25f 仅同步 243 文件快照及其版本引用，摘要 `2a707155…`。CSS 变量和复合阴影映射正常。CLI `94b96488…`，构建、ruvue-build 严格 Clippy 及格式通过。Rufluent 更新 Cargo.toml 的三项来源，解析未要求更改锁文件。
+- **Rufluent**。button.css、RTab、RCard、RImage、RToast、combobox.css、RMenuPopover 取 shadow2、4、8、16，保留无 Provider 回退。Tab 焦点边及卡片悬停按原语义取色。未改动画。复核 `elevation-b5zmof1i` 宿主 b1af7f90，4 路 192 步 36 帧，332 个布局框精确一致，368 区通过，平色峰 0。整图超 8 点 555607 → 40927 → 84，峰 18。相对初版新增 4 点，在深色 List 帧触发器下角，令牌单改阶段已有。四张标准图保留差异，超 8 点数均未增加。
+- **输入反例**。卡片 4 外观组 `card-choice-web-z5oVV6`、`card-choice-z31ziy0f`，原时序 4 路 932 步 72 帧，保留第 15 号帧 Rejected 的 4 条严格失败。Playwright 两次 mouse.click 均为 detail=1，原生同坐标同一模拟时刻连续按下会按双击选词。独立 Chrome 实验中两次单击逐字节还原原图，第二次改为 detail=2 触发 dblclick 并选中 Rejected，选区对原生峰 0/1。未禁用选择。另用 `--separate-clicks` 对连续单击间隔 5001ms，单列 `card-choice-single-eb8djz42`，同宿主 4024a08c，4 路 952 步 72 帧按原门槛通过。两次原生 68 对同字节，余 4 对的超 8 位置与 Chrome 单双击变化集合一致。原组和补充组均有 History 行整图差异，y≥340 CSS px 在 1× 共 48 点、2× 共 10853 点，独立待查，不记为像素全同。
+- **证据**。`target/rust/integration932/type1392` 的 blur254、blur256、sample258、red259、green260、gate260、gate261、shadows261、vue262、oldproof262、efix263-delta.json、card268、control270.json、loc271.json、cstrip272.json 和 verify270.json。两宿主逐一核七库、ICU、动作和离线复算。组件目录、接口、设计审计及工具 368 测试通过。未编译 Gallery。
 
 ## 核对资料
 

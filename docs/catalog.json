@@ -834,6 +834,7 @@
         "examples/themes/src/Buttons.rv",
         "examples/themes/src/Choices.rv",
         "examples/themes/src/Commands.rv",
+        "examples/themes/src/Elevation.rv",
         "examples/themes/src/Feedback.rv",
         "examples/themes/src/Fields.rv",
         "examples/themes/src/Identity.rv",
@@ -941,7 +942,8 @@
         "examples/cards/src/CornerColumn.rv",
         "examples/cards/src/EdgeColumn.rv",
         "examples/cards/src/HeaderLayout.rv",
-        "examples/cards/src/Targets.rv"
+        "examples/cards/src/Targets.rv",
+        "examples/themes/src/Elevation.rv"
       ],
       "gallery": [
         "apps/gallery/src/App.rv"
@@ -1638,6 +1640,7 @@
         "examples/dropdowns/src/Selection.rv",
         "examples/dropdowns/src/Styles.rv",
         "examples/fields/src/EditorColumn.rv",
+        "examples/themes/src/Elevation.rv",
         "examples/themes/src/Fields.rv"
       ],
       "gallery": [
@@ -1928,6 +1931,7 @@
         "examples/themes/src/Buttons.rv",
         "examples/themes/src/Choices.rv",
         "examples/themes/src/Commands.rv",
+        "examples/themes/src/Elevation.rv",
         "examples/themes/src/Feedback.rv",
         "examples/themes/src/Fields.rv",
         "examples/themes/src/Identity.rv",
@@ -2007,7 +2011,8 @@
     },
     "RImage": {
       "examples": [
-        "examples/images/src/App.rv"
+        "examples/images/src/App.rv",
+        "examples/themes/src/Elevation.rv"
       ],
       "gallery": [
         "apps/gallery/src/App.rv"
@@ -2235,7 +2240,8 @@
         "examples/menus/src/SwitchDetails.rv",
         "examples/menus/src/Switches.rv",
         "examples/menus/src/TriggerPairColumn.rv",
-        "examples/popovers/src/TypeRow.rv"
+        "examples/popovers/src/TypeRow.rv",
+        "examples/themes/src/Elevation.rv"
       ],
       "gallery": [
         "apps/gallery/src/App.rv"
@@ -2361,6 +2367,7 @@
         "examples/nav/src/Typography.rv",
         "examples/providers/src/MenuScopes.rv",
         "examples/providers/src/ReviewPages.rv",
+        "examples/themes/src/Elevation.rv",
         "examples/themes/src/Menus.rv"
       ],
       "gallery": [
@@ -2501,6 +2508,7 @@
         "examples/menus/src/WrappedColumn.rv",
         "examples/nav/src/Typography.rv",
         "examples/providers/src/ReviewPages.rv",
+        "examples/themes/src/Elevation.rv",
         "examples/themes/src/Menus.rv"
       ],
       "gallery": [
@@ -2878,6 +2886,7 @@
         "examples/listboxes/src/Controlled.rv",
         "examples/listboxes/src/Palette.rv",
         "examples/providers/src/BoxScopes.rv",
+        "examples/themes/src/Elevation.rv",
         "examples/themes/src/Fields.rv"
       ],
       "gallery": [
@@ -3354,7 +3363,8 @@
         "examples/tabs/src/Models.rv",
         "examples/tabs/src/Motion.rv",
         "examples/tabs/src/Space.rv",
-        "examples/tabs/src/WayColumn.rv"
+        "examples/tabs/src/WayColumn.rv",
+        "examples/themes/src/Elevation.rv"
       ],
       "gallery": [
         "apps/gallery/src/App.rv"
@@ -3369,7 +3379,8 @@
         "examples/tabs/src/Models.rv",
         "examples/tabs/src/Motion.rv",
         "examples/tabs/src/Space.rv",
-        "examples/tabs/src/WayColumn.rv"
+        "examples/tabs/src/WayColumn.rv",
+        "examples/themes/src/Elevation.rv"
       ],
       "gallery": [
         "apps/gallery/src/App.rv"
@@ -3954,6 +3965,7 @@
     },
     "RToast": {
       "examples": [
+        "examples/themes/src/Elevation.rv",
         "examples/toast/src/App.rv",
         "examples/toast/src/Durations.rv",
         "examples/toast/src/Live.rv",
@@ -3994,6 +4006,7 @@
     },
     "RToastTitle": {
       "examples": [
+        "examples/themes/src/Elevation.rv",
         "examples/toast/src/App.rv",
         "examples/toast/src/Durations.rv",
         "examples/toast/src/Live.rv",
