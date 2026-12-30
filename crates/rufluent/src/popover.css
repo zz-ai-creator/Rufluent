@@ -1,5 +1,5 @@
 .surface {
-  --fill: light-dark(#ffffff,#292929);
+  --fill: var(--colorNeutralBackground1, light-dark(#ffffff,#292929));
   --edge: 11.312px;
   --half: -5.656px;
   position: relative;
@@ -11,14 +11,14 @@
   padding: 16px;
   border: 1px solid transparent;
   border-radius: 4px;
-  color: light-dark(#242424,#ffffff);
+  color: var(--colorNeutralForeground1, light-dark(#242424,#ffffff));
   background: var(--fill);
   filter: drop-shadow(0 0 2px #0000001f) drop-shadow(0 8px 16px #00000024);
 }
 .surface[data-size="small"] { padding: 12px; --edge: 8.484px; --half: -4.242px; }
 .surface[data-size="large"] { padding: 20px; }
-.surface[data-appearance="inverted"] { --fill: light-dark(#333333,#3d3d3d); color: #ffffff; }
-.surface[data-appearance="brand"] { --fill: light-dark(#0f6cbd,#115ea3); color: #ffffff; }
+.surface[data-appearance="inverted"] { --fill: var(--colorNeutralBackgroundStatic, light-dark(#333333,#3d3d3d)); color: var(--colorNeutralForegroundStaticInverted, #ffffff); }
+.surface[data-appearance="brand"] { --fill: var(--colorBrandBackground, light-dark(#0f6cbd,#115ea3)); color: var(--colorNeutralForegroundOnBrand, #ffffff); }
 @media (prefers-color-scheme: dark) {
   .surface { filter: drop-shadow(0 0 2px #0000003d) drop-shadow(0 8px 16px #00000047); }
 }

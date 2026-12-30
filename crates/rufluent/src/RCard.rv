@@ -79,17 +79,17 @@ fn row(props: &Props) -> bool { props.orientation.as_deref() == Some("horizontal
   --cardSpace: 12px; --cardInset: -12px; --cardRadius: 4px;
   display: flex; position: relative; box-sizing: border-box; overflow: hidden;
   gap: var(--cardSpace); padding: var(--cardSpace); border-radius: var(--cardRadius);
-  color: light-dark(#242424,#ffffff); background: light-dark(#ffffff,#292929);
+  color: var(--colorNeutralForeground1, light-dark(#242424,#ffffff)); background: var(--colorNeutralBackground1, light-dark(#ffffff,#292929));
   box-shadow: var(--shadow4, 0 0 2px light-dark(rgba(0,0,0,.12),rgba(0,0,0,.24)), 0 2px 4px light-dark(rgba(0,0,0,.14),rgba(0,0,0,.28)));
 }
 .card[data-size="small"] { --cardSpace: 8px; --cardInset: -8px; --cardRadius: 2px; }
 .card[data-size="large"] { --cardSpace: 16px; --cardInset: -16px; --cardRadius: 6px; }
-.card[data-appearance="filled-alternative"] { background: light-dark(#fafafa,#1f1f1f); }
+.card[data-appearance="filled-alternative"] { background: var(--colorNeutralBackground2, light-dark(#fafafa,#1f1f1f)); }
 .card[data-appearance="outline"], .card[data-appearance="subtle"] { background: transparent; box-shadow: none; }
 .floating { display: flex; position: absolute; top: 4px; right: 4px; z-index: 1; }
 .card.reverse > .floating { right: auto; left: 4px; }
 .rim { display: flex; position: absolute; inset: 0; border-radius: var(--cardRadius); pointer-events: none; }
-.card[data-appearance="outline"] .rim { border: 1px solid light-dark(#d1d1d1,#666666); }
+.card[data-appearance="outline"] .rim { border: 1px solid var(--colorNeutralStroke1, light-dark(#d1d1d1,#666666)); }
 .vertical { flex-direction: column; }
 .horizontal { flex-direction: row; align-items: center; }
 .vertical > :deep(.cardPreview) { margin-left: var(--cardInset); margin-right: var(--cardInset); }
@@ -104,7 +104,7 @@ fn row(props: &Props) -> bool { props.orientation.as_deref() == Some("horizontal
 .selectable { cursor: pointer; }
 .cardSelector { position: absolute; left: 0; top: 0; width: 1px; height: 1px; opacity: 0; appearance: none; }
 .chosen { background: light-dark(#ebebeb,#383838); }
-.card.locked { color: light-dark(#bdbdbd,#5c5c5c); background: light-dark(#f0f0f0,#141414); }
+.card.locked { color: var(--colorNeutralForegroundDisabled, light-dark(#bdbdbd,#5c5c5c)); background: var(--colorNeutralBackgroundDisabled, light-dark(#f0f0f0,#141414)); }
 .selectable:hover {
   box-shadow: var(--shadow8, 0 0 2px light-dark(rgba(0,0,0,.12),rgba(0,0,0,.24)), 0 4px 8px light-dark(rgba(0,0,0,.14),rgba(0,0,0,.28)));
 }
@@ -123,6 +123,6 @@ fn row(props: &Props) -> bool { props.orientation.as_deref() == Some("horizontal
 .card.chosen .rim { border: 1px solid light-dark(#bdbdbd,#707070); }
 .card.selectable[data-appearance="outline"]:hover .rim { border: 1px solid light-dark(#c7c7c7,#757575); }
 .card.locked { cursor: default; box-shadow: var(--shadow2, 0 0 2px light-dark(rgba(0,0,0,.12),rgba(0,0,0,.24)), 0 1px 2px light-dark(rgba(0,0,0,.14),rgba(0,0,0,.28))); }
-.card.locked .rim { border: 1px solid light-dark(#e0e0e0,#424242); }
+.card.locked .rim { border: 1px solid var(--colorNeutralStrokeDisabled, light-dark(#e0e0e0,#424242)); }
 .card.selectable .rim.focused { border: 2px solid var(--colorStrokeFocus2, light-dark(#000000,#ffffff)); }
 </style>

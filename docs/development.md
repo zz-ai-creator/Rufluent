@@ -523,6 +523,8 @@ In `tools/reference`, run `node status_themes.cjs` and keep the printed referenc
 
 In `tools/reference`, run `node focus_tokens.cjs`. From the repository root run `python -B tools/focus_tokens.py <cli> git <reference-directory>` using the printed directory. The [focus example](../examples/themes/src/FocusTokens.rv) checks `--colorStrokeFocus2` against computed React focus styles, then uses Tab to check the native focus target, color and geometry before and after restoring the default theme. Transient node IDs are recorded separately. Full visual parity requires a separate comparison.
 
+Run `node surface_themes.cjs` in `tools/reference`, then `python -B tools/surface_themes.py <cli> git <reference-directory>` at the repository root. The [surface example](../examples/themes/src/Surfaces.rv) switches from a custom palette to the default and back. It checks foregrounds, fills, edges and modal backdrops against computed React colors and verifies that layout stays fixed and the restored images match. A curved edge or a nearby shadow can change the painted pixel. Keep those differences in the report and inspect the same pixels in Chrome before attributing them to a token.
+
 ### RBadge
 
 Use `<RBadge appearance="tint" color="success">Ready</RBadge>` for noninteractive status text. The default is filled, brand, medium and circular. The [consumer](../examples/badges/src/App.rv) covers the 32 appearance and color pairs, all six sizes in three shapes and the default. Use the `#icon` slot for an optional leading icon, or set `icon-position="after"` for a trailing icon. The 16 additional samples cover both orders, an icon alone and text alongside an icon. Forced colors remain unverified.

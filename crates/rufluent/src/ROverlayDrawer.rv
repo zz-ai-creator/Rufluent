@@ -63,7 +63,7 @@ impl State {
 @media (prefers-reduced-motion: reduce) {
   .frame, .frame[data-size] { --duration: 1ms; }
 }
-.backdrop { position: absolute; inset: 0; background: light-dark(#00000066,#00000080); }
+.backdrop { position: absolute; inset: 0; background: var(--colorBackgroundOverlay, light-dark(#00000066,#00000080)); }
 .panel {
   --offset-x: calc(0px - var(--extent)); --offset-y: 0px;
   --panel-shadow: 0 0 8px #0000001f, 0 32px 64px #00000024;
@@ -71,7 +71,7 @@ impl State {
   max-width: 100%; max-height: 100%; box-sizing: border-box;
   display: flex; flex-direction: column; align-items: flex-start;
   overflow: hidden; border-right: 1px solid transparent;
-  background: light-dark(#ffffff,#292929); color: light-dark(#242424,#ffffff);
+  background: var(--colorNeutralBackground1, light-dark(#ffffff,#292929)); color: var(--colorNeutralForeground1, light-dark(#242424,#ffffff));
   box-shadow: var(--panel-shadow);
 }
 @media (prefers-color-scheme: dark) {

@@ -114,8 +114,8 @@ impl State {
 .overflowAnchor { display: flex; border-radius: 10000px; }
 .trigger { position: relative; display: inline-flex; flex-shrink: 0; justify-content: center; align-items: center;
   box-shadow: var(--groupRing, none);
-  padding: 0; border: 1px solid light-dark(#d1d1d1,#666666); box-sizing: border-box;
-  color: light-dark(#242424,#ffffff); background: light-dark(#ffffff,#292929);
+  padding: 0; border: 1px solid var(--colorNeutralStroke1, light-dark(#d1d1d1,#666666)); box-sizing: border-box;
+  color: var(--colorNeutralForeground1, light-dark(#242424,#ffffff)); background: var(--colorNeutralBackground1, light-dark(#ffffff,#292929));
   font-family: var(--fontFamilyBase, "Segoe UI"); font-size: var(--fontSizeBase300, 14px); line-height: var(--lineHeightBase300, 20px); font-weight: var(--fontWeightSemibold, 600); border-radius: 10000px;
 }
 .trigger[data-stroke="medium"] { border-width: 2px; }

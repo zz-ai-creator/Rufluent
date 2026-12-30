@@ -132,14 +132,14 @@ impl State {
   border-radius: 4px;
   border: 1px solid transparent;
   padding: 4px 11px 6px 11px;
-  --fill: light-dark(#ffffff,#292929);
+  --fill: var(--colorNeutralBackground1, light-dark(#ffffff,#292929));
   background-color: var(--fill);
-  color: light-dark(#242424,#ffffff);
+  color: var(--colorNeutralForeground1, light-dark(#242424,#ffffff));
   filter: drop-shadow(0 0 2px #0000001f) drop-shadow(0 4px 8px #00000024);
 }
 @media (prefers-color-scheme: dark) {
   .rfTooltip { filter: drop-shadow(0 0 2px #0000003d) drop-shadow(0 4px 8px #00000047); }
 }
-.rfTooltip[data-appearance="inverted"] { --fill: light-dark(#333333,#3d3d3d); color: #ffffff; }
+.rfTooltip[data-appearance="inverted"] { --fill: var(--colorNeutralBackgroundStatic, light-dark(#333333,#3d3d3d)); color: var(--colorNeutralForegroundStaticInverted, #ffffff); }
 </style>
 <style scoped src="./overlay-arrow.css"></style>

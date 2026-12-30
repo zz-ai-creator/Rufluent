@@ -483,6 +483,8 @@ python tools/inputs.py ../Ruvue/target/debug/ruvue.exe git <reference> --textare
 
 在 `tools/reference` 运行 `node focus_tokens.cjs`，用输出目录在仓库根目录运行 `python -B tools/focus_tokens.py <cli> git <参考目录>`。[焦点示例](../examples/themes/src/FocusTokens.rv) 对照 React 计算样式核对 `--colorStrokeFocus2`，再通过 Tab 检查原生端恢复默认主题前后的焦点目标、颜色和几何。临时节点的编号变化单列。组件整体视觉仍须另行比对。
 
+在 `tools/reference` 运行 `node surface_themes.cjs`，用输出目录在仓库根目录运行 `python -B tools/surface_themes.py <cli> git <参考目录>`。[面板示例](../examples/themes/src/Surfaces.rv) 从自定义配色切换到默认主题再切回，对照 React 计算色检查前景、填充、描边和模态遮罩，同时核对布局稳定性和恢复后的截图。圆角或相邻阴影可能改变实际像素。保留原始差异，核对 Chrome 同位置的像素后再判断是否属于令牌问题。
+
 ### RBadge
 
 使用 `<RBadge appearance="tint" color="success">Ready</RBadge>` 展示非交互状态。默认使用品牌色、中等尺寸、实心和圆形。[独立示例](../examples/badges/src/App.rv)覆盖 32 个外观与颜色组合、6 种尺寸与 3 种形状的组合，以及默认值。使用 `#icon` 插槽添加前置图标，设置 `icon-position="after"` 可后置。另有 16 个样本覆盖前后位置、仅图标及图文组合。系统强制颜色仍待验证。

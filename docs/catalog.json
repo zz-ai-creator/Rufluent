@@ -416,7 +416,8 @@
         "examples/avatar-groups/src/Overflow.rv",
         "examples/popovers/src/TypeRow.rv",
         "examples/themes/src/FocusTokens.rv",
-        "examples/themes/src/Identity.rv"
+        "examples/themes/src/Identity.rv",
+        "examples/themes/src/Surfaces.rv"
       ],
       "gallery": [
         "apps/gallery/src/App.rv"
@@ -449,7 +450,8 @@
         "examples/avatar-groups/src/Initial.rv",
         "examples/avatar-groups/src/Overflow.rv",
         "examples/popovers/src/TypeRow.rv",
-        "examples/themes/src/FocusTokens.rv"
+        "examples/themes/src/FocusTokens.rv",
+        "examples/themes/src/Surfaces.rv"
       ],
       "gallery": [
         "apps/gallery/src/App.rv"
@@ -948,7 +950,8 @@
         "examples/cards/src/HeaderLayout.rv",
         "examples/cards/src/Targets.rv",
         "examples/themes/src/Elevation.rv",
-        "examples/themes/src/FocusTokens.rv"
+        "examples/themes/src/FocusTokens.rv",
+        "examples/themes/src/Surfaces.rv"
       ],
       "gallery": [
         "apps/gallery/src/App.rv"
@@ -1395,7 +1398,8 @@
         "examples/dialogs/src/TitleAction.rv",
         "examples/dialogs/src/Trailing.rv",
         "examples/dialogs/src/Triggerless.rv",
-        "examples/popovers/src/TypeRow.rv"
+        "examples/popovers/src/TypeRow.rv",
+        "examples/themes/src/Surfaces.rv"
       ],
       "gallery": [
         "apps/gallery/src/App.rv"
@@ -1484,7 +1488,8 @@
         "examples/dialogs/src/TitleAction.rv",
         "examples/dialogs/src/Trailing.rv",
         "examples/dialogs/src/Triggerless.rv",
-        "examples/popovers/src/TypeRow.rv"
+        "examples/popovers/src/TypeRow.rv",
+        "examples/themes/src/Surfaces.rv"
       ],
       "gallery": [
         "apps/gallery/src/App.rv"
@@ -1945,6 +1950,7 @@
         "examples/themes/src/Identity.rv",
         "examples/themes/src/Menus.rv",
         "examples/themes/src/Status.rv",
+        "examples/themes/src/Surfaces.rv",
         "examples/toast/src/App.rv",
         "examples/toast/src/Direction.rv",
         "examples/toast/src/Durations.rv",
@@ -2067,7 +2073,8 @@
     "RInlineDrawer": {
       "examples": [
         "examples/drawers/src/App.rv",
-        "examples/drawers/src/Lifecycle.rv"
+        "examples/drawers/src/Lifecycle.rv",
+        "examples/themes/src/Surfaces.rv"
       ],
       "gallery": [
         "apps/gallery/src/App.rv"
@@ -2537,7 +2544,8 @@
     },
     "RMenuPopover": {
       "examples": [
-        "examples/providers/src/ReviewPages.rv"
+        "examples/providers/src/ReviewPages.rv",
+        "examples/themes/src/Surfaces.rv"
       ],
       "gallery": [],
       "composedBy": [
@@ -2970,7 +2978,8 @@
     "ROverlayDrawer": {
       "examples": [
         "examples/drawers/src/Overlay.rv",
-        "examples/popovers/src/TypeRow.rv"
+        "examples/popovers/src/TypeRow.rv",
+        "examples/themes/src/Surfaces.rv"
       ],
       "gallery": [
         "apps/gallery/src/App.rv"
@@ -3020,7 +3029,8 @@
     },
     "RPopoverSurface": {
       "examples": [
-        "examples/popovers/src/Inline.rv"
+        "examples/popovers/src/Inline.rv",
+        "examples/themes/src/Surfaces.rv"
       ],
       "gallery": [],
       "composedBy": [
@@ -4166,6 +4176,7 @@
     "RTooltip": {
       "examples": [
         "examples/popovers/src/TypeRow.rv",
+        "examples/themes/src/Surfaces.rv",
         "examples/tooltips/src/App.rv",
         "examples/tooltips/src/Arrow.rv",
         "examples/tooltips/src/Controlled.rv",

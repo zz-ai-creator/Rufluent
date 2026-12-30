@@ -1,0 +1,84 @@
+<template>
+  <window title="Surface colors" width="928px" height="510px">
+    <RFluentProvider>
+      <div class="page" :class="{ custom: custom }">
+        <div class="actions">
+          <button @click="toggle()">Theme</button>
+          <button @click="show_dialog()">Dialog</button>
+          <button @click="show_drawer()">Drawer</button>
+          <RTooltip relationship="description" content="MMMMM" positioning="below-start">
+            <template #default="tip"><button v-bind="tip">Hint</button></template>
+          </RTooltip>
+          <RTooltip relationship="description" content="MMMMM" positioning="below-start" appearance="inverted">
+            <template #default="tip"><button v-bind="tip">Inverted</button></template>
+          </RTooltip>
+        </div>
+        <div class="samples">
+          <div class="column">
+            <RCard aria-label="Card"><div class="ink">Card</div></RCard>
+            <RCard aria-label="Alternative" appearance="filled-alternative"><div class="ink">Alternative</div></RCard>
+            <RCard aria-label="Disabled" disabled :default-selected="false"><div class="ink">Disabled</div></RCard>
+            <RCard aria-label="Outline" appearance="outline"><div class="ink">Outline</div></RCard>
+          </div>
+          <div class="column">
+            <RPopoverSurface aria-label="Default"><div class="ink">Default</div></RPopoverSurface>
+            <RPopoverSurface aria-label="Inverted" appearance="inverted"><div class="ink">Inverted</div></RPopoverSurface>
+            <RPopoverSurface aria-label="Brand" appearance="brand"><div class="ink">Brand</div></RPopoverSurface>
+          </div>
+          <div class="wide">
+            <RInlineDrawer open separator><div class="ink">Inline</div></RInlineDrawer>
+            <RMenuPopover><div class="ink">Menu</div></RMenuPopover>
+            <RAvatarGroup :size="56"><RAvatarGroupPopover :count="12"><li>Alex</li></RAvatarGroupPopover></RAvatarGroup>
+          </div>
+        </div>
+        <RDialog :open="dialog" @update:open="change_dialog">
+          <RDialogSurface aria-label="Surface"><div class="ink">Dialog</div></RDialogSurface>
+        </RDialog>
+        <ROverlayDrawer :open="drawer" @update:open="change_drawer" aria-label="Panel">
+          <div class="ink">Overlay</div>
+        </ROverlayDrawer>
+      </div>
+    </RFluentProvider>
+  </window>
+</template>
+<script lang="rust">
+use rufluent::views::{
+    RAvatarGroup, RAvatarGroupPopover, RCard, RDialog, RDialogSurface, RFluentProvider,
+    RInlineDrawer, RMenuPopover, ROverlayDrawer, RPopoverSurface, RTooltip,
+};
+struct State { custom: bool, dialog: bool, drawer: bool }
+impl Default for State {
+    fn default() -> Self { Self { custom: true, dialog: false, drawer: false } }
+}
+impl State {
+    fn toggle(&mut self) { self.custom = !self.custom; }
+    fn change_dialog(&mut self, open: bool) { self.dialog = open; }
+    fn change_drawer(&mut self, open: bool) { self.drawer = open; }
+    fn show_dialog(&mut self) { self.dialog = true; }
+    fn show_drawer(&mut self) { self.drawer = true; }
+}
+</script>
+<style scoped>
+.page { height: 100%; box-sizing: border-box; padding: 24px; color: #284e82; }
+.actions, .samples { display: flex; align-items: flex-start; gap: 32px; }
+button { width: 112px; height: 32px; }
+.samples { margin-top: 80px; }
+.column, .wide { display: flex; flex-direction: column; gap: 28px; width: 248px; }
+.wide { width: 320px; }
+.ink { font-size: 24px; font-weight: 700; line-height: 32px; }
+.custom {
+  --colorNeutralForeground1: #482469;
+  --colorNeutralBackground1: #f2eaf7;
+  --colorNeutralBackground2: #bcdbe9;
+  --colorNeutralBackground3: #7336ad;
+  --colorNeutralBackgroundStatic: #163e3e;
+  --colorNeutralForegroundStaticInverted: #a1fec6;
+  --colorBrandBackground: #90206e;
+  --colorNeutralForegroundOnBrand: #ffdc80;
+  --colorNeutralStroke1: #8d2819;
+  --colorNeutralForegroundDisabled: #367159;
+  --colorNeutralBackgroundDisabled: #dfebbc;
+  --colorNeutralStrokeDisabled: #138090;
+  --colorBackgroundOverlay: #345a76;
+}
+</style>
