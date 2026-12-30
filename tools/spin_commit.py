@@ -4,7 +4,7 @@ from collections import Counter
 import hashlib
 import json
 from pathlib import Path
-import subprocess
+import ruvis_pin
 import tempfile
 
 NAMES = ["Local", "Accepted", "Rejected", "Fixed"]
@@ -163,12 +163,8 @@ def main():
                 records.append(entry)
     matrix = out / "matrix.json"
     matrix.write_text(json.dumps(jobs), encoding="utf8")
-    cmd = [args.cli, "test", "-p", "rufluent-spins", "examples/spins/src/Commit.rv",
-           "--engine", "native", "--ruvis-path", args.renderer, "--matrix", matrix, "--json"]
-    if args.release:
-        cmd.append("--release")
-    proc = subprocess.run(cmd, capture_output=True)
-    (out / "trace.json").write_bytes(proc.stdout)
+    proc = ruvis_pin.run_matrix(args.cli, args.renderer, "rufluent-spins", matrix,
+                                out / "trace.json", "examples/spins/src/Commit.rv", release=args.release)
     (out / "stderr.log").write_bytes(proc.stderr)
     data = json.loads(proc.stdout)
     assert proc.returncode == 0 and data["ok"], str(data.get("diagnostics"))[:500]

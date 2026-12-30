@@ -2,7 +2,7 @@
 import hashlib
 import json
 from pathlib import Path
-import subprocess
+import ruvis_pin
 import sys
 import tempfile
 
@@ -43,10 +43,10 @@ def compare(key, scale):
         actions.append({"screenshot": (root / f"{key}-{i}.png").as_posix()})
     scenario = root / (key+".json")
     scenario.write_text(json.dumps(actions))
-    proc = subprocess.run([cli, "test", "-p", "rufluent-accordion", "--scenario", scenario,
-                           "--engine", "native", "--ruvis-path", renderer, "--theme", key.split("-")[0],
-                           "--scale", str(scale), "--motion", "reduce", "--json"], capture_output=True)
-    (root / (key+".trace.json")).write_bytes(proc.stdout)
+    proc = ruvis_pin.run_native(renderer, root / (key + ".trace.json"), [
+        cli, "test", "-p", "rufluent-accordion", "--scenario", scenario, "--theme", key.split("-")[0],
+        "--scale", str(scale), "--motion", "reduce",
+    ])
     result = json.loads(proc.stdout)
     assert proc.returncode == 0 and result["ok"], str(result["diagnostics"])[:400]
     assert result["behavior"] == "rust" and not result["requiresVm"]
@@ -95,10 +95,9 @@ def compare(key, scale):
 
 def check_lifecycle():
     scenario = Path("examples/accordion/lifecycle.json")
-    proc = subprocess.run([cli,"test","examples/accordion/src/Lifecycle.rv","--scenario",scenario,
-                           "--engine","native","--ruvis-path",renderer,"--motion","no-preference","--json"],
-                          capture_output=True)
-    (root/"lifecycle.trace.json").write_bytes(proc.stdout)
+    proc = ruvis_pin.run_native(renderer, root / "lifecycle.trace.json", [
+        cli, "test", "examples/accordion/src/Lifecycle.rv", "--scenario", scenario, "--motion", "no-preference",
+    ])
     result = json.loads(proc.stdout)
     assert proc.returncode == 0 and result["ok"], str(result["diagnostics"])[:400]
     assert result["behavior"] == "rust" and not result["requiresVm"]

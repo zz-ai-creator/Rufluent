@@ -1,7 +1,7 @@
 """Replay the reference event requests without assuming that a request was accepted."""
 import json
 from pathlib import Path
-import subprocess
+import ruvis_pin
 import sys
 import tempfile
 
@@ -20,10 +20,10 @@ def replay(mode, steps):
     entry = "Initial" if mode in ("reverse", "action") else mode.title()
     if mode.startswith("trailing"):
         entry = "Trailing"
-    proc = subprocess.run([cli, "test", "-p", "rufluent-dialogs", f"examples/dialogs/src/{entry}.rv",
-                           "--scenario", scenario, "--ruvis-path", renderer, "--motion", "reduce",
-                           "--engine", "native", "--json"],capture_output=True)
-    (out / f"{mode}.trace.json").write_bytes(proc.stdout)
+    proc = ruvis_pin.run_native(renderer, out / f"{mode}.trace.json", [
+        cli, "test", "-p", "rufluent-dialogs", f"examples/dialogs/src/{entry}.rv", "--scenario", scenario,
+        "--motion", "reduce",
+    ])
     data = json.loads(proc.stdout)
     if proc.returncode or not data["ok"]:
         errors[mode] = data["diagnostics"][0]["message"][:400]

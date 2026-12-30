@@ -3,7 +3,7 @@ import argparse
 import hashlib
 import json
 from pathlib import Path
-import subprocess
+import ruvis_pin
 import sys
 import tempfile
 
@@ -166,10 +166,8 @@ if args.recheck:
     assert trace["ok"]
 else:
     matrix.write_text(json.dumps(jobs, indent=2), encoding="utf-8")
-    command = [cli, "test", "-p", "rufluent-providers", "examples/providers/src/Announce.rv",
-               "--engine", "native", "--ruvis-path", renderer, "--matrix", matrix, "--json"]
-    proc = subprocess.run(command, capture_output=True)
-    (out / "trace.json").write_bytes(proc.stdout)
+    proc = ruvis_pin.run_matrix(cli, renderer, "rufluent-providers", matrix,
+                                out / "trace.json", "examples/providers/src/Announce.rv")
     (out / "stderr.log").write_bytes(proc.stderr)
     trace = json.loads(proc.stdout)
     assert proc.returncode == 0 and trace["ok"], str(trace.get("diagnostics", ""))[:500]
@@ -185,7 +183,11 @@ if not args.recheck or receipt.exists():
     for key in plans:
         paths.extend([capture / f"{key}.json", ref / f"{key}.json"])
         paths.extend(capture / f"{key}-{stage}.png" for stage in stages)
-    inputs = dict(renderer=str(renderer.resolve()), cli=digest(cli),
+    pin = capture / "trace.pin.json"
+    if pin.exists():
+        ruvis_pin.check_record(pin, capture / "trace.json")
+        paths.append(pin)
+    inputs = dict(renderer=ruvis_pin.renderer_id(renderer), cli=digest(cli),
                   files={str(path.resolve()): digest(path) for path in paths})
     if args.recheck:
         assert read(receipt) == inputs, "Capture inputs changed"

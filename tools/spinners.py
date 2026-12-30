@@ -2,7 +2,7 @@
 import hashlib
 import json
 from pathlib import Path
-import subprocess
+import ruvis_pin
 import sys
 
 from PIL import Image, ImageChops
@@ -83,15 +83,18 @@ def check_delay(matrix):
     entry = Path("examples/spinners/src/Delay.rv")
     trace = matrix.root / "delay.trace.json"
     if not matrix.replay:
-        result = subprocess.run([matrix.cli, "test", "-p", "rufluent-spinners", entry,
-                                 "--engine", "native", "--ruvis-path", matrix.renderer,
-                                 "--scenario", scenario, "--json"], capture_output=True)
-        trace.write_bytes(result.stdout)
+        result = ruvis_pin.run_native(matrix.renderer, trace, [
+            matrix.cli, "test", "-p", "rufluent-spinners", entry, "--scenario", scenario,
+        ])
         (matrix.out / "delay.stderr").write_bytes(result.stderr)
         if result.returncode:
             raise RuntimeError(f"Delay test failed. See {matrix.out}")
     if not matrix.legacy:
         stamp = {p.name: digest(p) for p in (entry, scenario, trace)}
+        pin = trace.with_suffix(".pin.json")
+        if pin.exists():
+            ruvis_pin.check_record(pin, trace)
+            stamp[pin.name] = digest(pin)
         if matrix.replay and stamp != matrix.read("delay.capture.json"):
             raise ValueError("Delay scenario, entry or trace changed")
         (matrix.out / "delay.capture.json").write_text(json.dumps(stamp, indent=2), encoding="utf8")

@@ -2,7 +2,7 @@
 import hashlib
 import json
 from pathlib import Path
-import subprocess
+import ruvis_pin
 import sys
 import tempfile
 
@@ -38,12 +38,10 @@ def compare(theme, scale):
     if meta.get("skins"):
         assert meta["skins"] == ["subtle-circular", "filled-circular", "subtle"] and meta["icons"]
         entrypoint = ["examples/tabs/src/Appearances.rv"]
-    options = [*entrypoint, "--engine", "native", "--ruvis-path", renderer,
-               "--theme", theme, "--scale", str(scale), "--motion", "reduce", "--json"]
+    options = [*entrypoint, "--theme", theme, "--scale", str(scale), "--motion", "reduce"]
 
     def run(cmd, *args):
-        p = subprocess.run([cli, cmd, *options, *args], capture_output=True)
-        (root / f"{key}.{cmd}.json").write_bytes(p.stdout)
+        p = ruvis_pin.run_native(renderer, root / f"{key}.{cmd}.json", [cli, cmd, *options, *args])
         result = json.loads(p.stdout)
         assert not p.returncode and result["ok"], str(result["diagnostics"])[:420]
         assert not result["requiresVm"] and result["behavior"] == "rust"
@@ -152,9 +150,9 @@ def compare(theme, scale):
 
 def check_model():
     scenario = Path("examples/tabs/models.json")
-    p = subprocess.run([cli, "test", "examples/tabs/src/Models.rv", "--engine", "native",
-                        "--ruvis-path", renderer, "--scenario", scenario, "--json"], capture_output=True)
-    (root / "models.json").write_bytes(p.stdout)
+    p = ruvis_pin.run_native(renderer, root / "models.json", [
+        cli, "test", "examples/tabs/src/Models.rv", "--scenario", scenario,
+    ])
     result = json.loads(p.stdout)
     assert not p.returncode and result["ok"], str(result["diagnostics"])[:420]
     assert not result["requiresVm"] and result["behavior"] == "rust"

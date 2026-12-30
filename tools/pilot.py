@@ -1,5 +1,6 @@
 from pathlib import Path
-import json,sys,subprocess,tempfile,hashlib
+import json,sys,tempfile,hashlib
+import ruvis_pin
 from PIL import Image,ImageChops
 cli,ruvis,ref=sys.argv[1:]
 ref=Path(ref)
@@ -19,8 +20,10 @@ for key in ['light-1','light-2','dark-1','dark-2']:
  steps=steps[:1]+checks+[shot('rest')]+steps[1:3]+[shot('focus')]+steps[3:9]+[shot('edit')]+steps[9:]
  scenario=root/f'{key}.json'
  scenario.write_text(json.dumps(steps))
- p=subprocess.run([cli,'test','-p','rufluent-pilot','--engine','native','--ruvis-path',ruvis,'--scenario',str(scenario),'--theme',theme,'--scale',ratio,'--json'],capture_output=True)
- (root/f'{key}.trace.json').write_bytes(p.stdout)
+ p = ruvis_pin.run_native(ruvis, root / f"{key}.trace.json", [
+     cli, 'test', '-p', 'rufluent-pilot', '--scenario', str(scenario), '--theme', theme, '--scale',
+     ratio,
+ ])
  d=json.loads(p.stdout)
  assert d['ok'],str(d['diagnostics'])[:500]
  assert set(web)=={'rest','focus','edit'}

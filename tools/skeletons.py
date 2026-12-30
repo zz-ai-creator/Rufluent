@@ -2,7 +2,7 @@
 import hashlib
 import json
 from pathlib import Path
-import subprocess
+import ruvis_pin
 import sys
 import tempfile
 
@@ -24,10 +24,9 @@ def compare(theme, scale, motion):
     key = f"{theme}-{scale}-{motion}"
     times = [1, 3000] if motion == "reduce" else [0, 250, 500, 750, 1500, 2250, 3000]
     actions = json.loads(Path("examples/skeletons/test.json").read_bytes())
-    tree = subprocess.run([cli, "tree", "-p", "rufluent-skeletons", "--engine", "native",
-                           "--ruvis-path", renderer, "--theme", theme, "--scale", str(scale),
-                           "--motion", motion, "--json"], capture_output=True)
-    (root / (key + ".tree.json")).write_bytes(tree.stdout)
+    tree = ruvis_pin.run_native(renderer, root / (key + ".tree.json"), [
+        cli, "tree", "-p", "rufluent-skeletons", "--theme", theme, "--scale", str(scale), "--motion", motion,
+    ])
     ui = json.loads(tree.stdout)
     assert tree.returncode == 0 and ui["ok"], ui["diagnostics"]
     # Each item wraps one leaf effect. Tree element IDs start at one.
@@ -43,10 +42,10 @@ def compare(theme, scale, motion):
         actions.append({"screenshot": (root / f"{key}-{time}.png").as_posix()})
     scenario = root / (key + ".json")
     scenario.write_text(json.dumps(actions))
-    result = subprocess.run([cli, "test", "-p", "rufluent-skeletons", "--engine", "native",
-                             "--ruvis-path", renderer, "--theme", theme, "--scale", str(scale),
-                             "--motion", motion, "--scenario", scenario, "--json"], capture_output=True)
-    (root / (key + ".trace.json")).write_bytes(result.stdout)
+    result = ruvis_pin.run_native(renderer, root / (key + ".trace.json"), [
+        cli, "test", "-p", "rufluent-skeletons", "--theme", theme, "--scale", str(scale), "--motion", motion,
+        "--scenario", scenario,
+    ])
     data = json.loads(result.stdout)
     assert result.returncode == 0 and data["ok"], str(data["diagnostics"])[:500]
     assert not data["requiresVm"] and data["behavior"] == "rust"

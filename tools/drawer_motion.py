@@ -2,7 +2,7 @@
 import hashlib
 import json
 from pathlib import Path
-import subprocess
+import ruvis_pin
 import sys
 import tempfile
 from PIL import Image, ImageChops
@@ -42,10 +42,10 @@ def compare(theme, scale, motion):
         shots.append(shot)
     path = out / f"{key}.json"
     path.write_text(json.dumps(actions, indent=2))
-    proc = subprocess.run([cli, "test", "-p", "rufluent-drawers", "--engine", "native",
-                           "--ruvis-path", renderer, "--theme", theme, "--scale", str(scale),
-                           "--motion", motion, "--scenario", path, "--json"], capture_output=True)
-    (out / f"{key}.trace.json").write_bytes(proc.stdout)
+    proc = ruvis_pin.run_native(renderer, out / f"{key}.trace.json", [
+        cli, "test", "-p", "rufluent-drawers", "--theme", theme, "--scale", str(scale), "--motion", motion,
+        "--scenario", path,
+    ])
     data = json.loads(proc.stdout)
     assert data["ok"] and not proc.returncode, data["diagnostics"]
     assert not data["requiresVm"] and data["behavior"] == "rust"

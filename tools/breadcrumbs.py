@@ -2,7 +2,7 @@
 import hashlib
 import json
 from pathlib import Path
-import subprocess
+import ruvis_pin
 import sys
 import tempfile
 
@@ -33,12 +33,10 @@ def compare(theme, scale):
     meta = json.loads((reference / (key + ".json")).read_bytes())
     states = meta["states"]
     assert meta["version"] == "9.75.0" and states["up7"]["events"] == ([0, 3, 6, 0] if links else [0, 4, 0])
-    options = [*target, "--engine", "native", "--ruvis-path", renderer,
-               "--theme", theme, "--scale", str(scale), "--motion", "reduce", "--json"]
+    options = [*target, "--theme", theme, "--scale", str(scale), "--motion", "reduce"]
 
     def run(cmd, *args):
-        p = subprocess.run([cli, cmd, *options, *args], capture_output=True)
-        (root / f"{key}.{cmd}.json").write_bytes(p.stdout)
+        p = ruvis_pin.run_native(renderer, root / f"{key}.{cmd}.json", [cli, cmd, *options, *args])
         result = json.loads(p.stdout)
         assert not p.returncode and result["ok"], str(result["diagnostics"])[:420]
         assert not result["requiresVm"] and result["behavior"] == "rust"
@@ -126,9 +124,9 @@ def compare_arrows():
     assert len(expected) == 14 and actions == [
         action for step in expected for action in ({"key": step["key"]}, {"assertFocused": step["focus"]})
     ]
-    result = subprocess.run([cli, "test", directory / ("ArrowsRtl.rv" if rtl else "Arrows.rv"), "--engine", "native",
-                             "--ruvis-path", renderer, "--scenario", scenario, "--json"], capture_output=True)
-    (root / "arrows.json").write_bytes(result.stdout)
+    result = ruvis_pin.run_native(renderer, root / "arrows.json", [
+        cli, "test", directory / ("ArrowsRtl.rv" if rtl else "Arrows.rv"), "--scenario", scenario,
+    ])
     data = json.loads(result.stdout)
     assert not result.returncode and data["ok"], data["diagnostics"]
     assert not data["requiresVm"] and data["behavior"] == "rust"
@@ -138,9 +136,9 @@ def compare_arrows():
 
 def check_activation():
     scenario = directory.parent / "activation.json"
-    result = subprocess.run([cli, "test", directory / "Activation.rv", "--engine", "native",
-                             "--ruvis-path", renderer, "--scenario", scenario, "--json"], capture_output=True)
-    (root / "activation.json").write_bytes(result.stdout)
+    result = ruvis_pin.run_native(renderer, root / "activation.json", [
+        cli, "test", directory / "Activation.rv", "--scenario", scenario,
+    ])
     data = json.loads(result.stdout)
     assert not result.returncode and data["ok"], data["diagnostics"]
     assert not data["requiresVm"] and data["behavior"] == "rust"

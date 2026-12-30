@@ -1,7 +1,7 @@
 """Compare application announcements with pinned React ariaNotify and DOM traces."""
 import json
 from pathlib import Path
-import subprocess
+import ruvis_pin
 import sys
 import tempfile
 
@@ -26,10 +26,11 @@ def expected(name):
 def run(entry):
     scenario = source / (entry + ".json")
     path = out / (entry + ".json")
-    with path.open("wb") as log:
-        subprocess.run([cli, "test", "-p", "rufluent-providers", str(source / "src" / (entry + ".rv")),
-                        "--scenario", str(scenario), "--engine", "native", "--ruvis-path", renderer,
-                        "--json"], stdout=log, check=True)
+    proc = ruvis_pin.run_native(renderer, path, [
+        cli, "test", "-p", "rufluent-providers", str(source / "src" / (entry + ".rv")),
+        "--scenario", str(scenario),
+    ])
+    proc.check_returncode()
     steps = json.loads(path.read_bytes())["steps"]
     assert len(steps) == len(json.loads(scenario.read_bytes()))
     return [step["announcement"] for step in steps if "announcement" in step]

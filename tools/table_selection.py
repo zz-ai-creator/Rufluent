@@ -2,7 +2,7 @@
 import hashlib
 import json
 from pathlib import Path
-import subprocess
+import ruvis_pin
 import sys
 import tempfile
 
@@ -41,12 +41,10 @@ def compare(theme, scale):
     assert all(len([b for b in state["boxes"] if b["tag"] == "td" and b["width"] == 44]) == 6
                for state in states)
     metrics = report["cases"][key] = {"steps":0, "boxes":0, "maxEdge":0, "regions":{}}
-    args = ["-p", "rufluent-tables", entry, "--engine", "native",
-            "--ruvis-path", renderer, "--theme", theme, "--scale", str(scale), "--motion", "reduce", "--json"]
+    args = ["-p", "rufluent-tables", entry, "--theme", theme, "--scale", str(scale), "--motion", "reduce"]
 
     def invoke(command, *extra):
-        proc = subprocess.run([cli, command, *args, *extra], capture_output=True)
-        (out / f"{key}.{command}.json").write_bytes(proc.stdout)
+        proc = ruvis_pin.run_native(renderer, out / f"{key}.{command}.json", [cli, command, *args, *extra])
         data = json.loads(proc.stdout)
         assert not proc.returncode and data["ok"], str(data["diagnostics"])[:500]
         return data

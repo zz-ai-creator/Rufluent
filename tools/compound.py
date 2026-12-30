@@ -2,7 +2,7 @@
 import hashlib
 import json
 from pathlib import Path
-import subprocess
+import ruvis_pin
 import sys
 import argparse
 from visual_matrix import VisualMatrix
@@ -30,10 +30,13 @@ root, report = matrix.root, matrix.report
 def evidence(filename, args):
     path = root / filename
     if not matrix.args.recheck:
-        proc = subprocess.run(args, capture_output=True)
-        path.write_bytes(proc.stdout)
+        proc = ruvis_pin.run_native(renderer, path, args)
         if proc.returncode:
             raise RuntimeError(f"Native check failed. See {path}")
+    pin = path.with_suffix(".pin.json")
+    if pin.exists():
+        ruvis_pin.check_record(pin, path)
+        matrix.files.append(pin)
     matrix.files.append(path)
     payload = json.loads(path.read_bytes())
     assert payload["ok"], payload["diagnostics"]
@@ -122,9 +125,7 @@ def prepare(theme, scale):
     matrix.add(key, theme, scale, actions)
     tree = None
     if icons or menu or split:
-        tree = evidence(f"{key}.tree.json", [cli, "tree", "-p", matrix.package, "--engine", "native",
-                                             "--ruvis-path", renderer, "--theme", theme, "--scale", str(scale),
-                                             "--json"])
+        tree = evidence(f"{key}.tree.json", [cli, "tree", "-p", matrix.package, "--theme", theme, "--scale", str(scale)])
     return key, scale, actions, states, names, starts, fonts, tree
 
 
@@ -224,8 +225,7 @@ def compare(data, key, scale, actions, states, names, starts, fonts, tree):
 
 if split:
     payload = evidence("names.tree.json", [cli, "tree", "-p", matrix.package,
-                                           "examples/split-buttons/src/Names.rv", "--engine", "native",
-                                           "--ruvis-path", renderer, "--json"])
+                                           "examples/split-buttons/src/Names.rv"])
     buttons = [el for el in payload["elements"] if el["role"]]
     assert all(el["role"] == "Button" for el in buttons)
     assert [el["label"] for el in buttons] == ["Publish", "Publish", "Download", "Download", "Upload", "Upload choices"]
@@ -235,8 +235,8 @@ if split:
     for source, scenario in (("Names", "names"), ("App", "test")):
         result = evidence(f"{scenario}.trace.json", [
             cli, "test", "-p", matrix.package, f"examples/split-buttons/src/{source}.rv",
-            "--engine", "native", "--ruvis-path", renderer, "--scenario",
-            f"examples/split-buttons/{scenario}.json", "--json"])
+            "--scenario",
+            f"examples/split-buttons/{scenario}.json"])
         assert len(result["steps"]) == (10 if source == "Names" else 15)
         assert all(step["ok"] for step in result["steps"])
 

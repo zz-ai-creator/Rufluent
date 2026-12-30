@@ -10,13 +10,13 @@ import argparse
 import hashlib
 import json
 import math
-import os
 from pathlib import Path
 import subprocess
 import sys
 import tempfile
 
 from PIL import Image, ImageChops
+import ruvis_pin
 
 
 PROFILES = ("light-1", "light-2", "dark-1", "dark-2")
@@ -226,7 +226,7 @@ def matrix(folder, create):
     return rows
 
 
-def verify(folder):
+def verify(folder, *, capture=None):
     plan = matrix(folder, False)
     assert read(folder / "matrix.json") == plan
     raw = read(folder / "trace.json")
@@ -238,6 +238,13 @@ def verify(folder):
         assert case["result"]["ok"] and case["result"]["engine"] == "native"
         reports[profile] = check_profile(folder / profile, job["scale"], case["result"])
     pins = [folder / "matrix.json", folder / "trace.json"]
+    receipt = folder / "trace.pin.json"
+    if capture is not None:
+        renderer, env = capture
+        ruvis_pin.record_hosts(raw, renderer, env, receipt, folder / "trace.json")
+    if receipt.exists():
+        ruvis_pin.check_record(receipt, folder / "trace.json")
+        pins.append(receipt)
     for profile in PROFILES:
         path = folder / profile
         pins.append(path / "hours.json")
@@ -267,13 +274,13 @@ def main():
         jobs = folder / "matrix.json"
         save(jobs, matrix(folder, True))
         cmd = [args.cli, "test", "-p", "rufluent-gallery", "--engine", "native",
-               "--ruvis-path", args.renderer, "--matrix", jobs, "--json"]
+               *ruvis_pin.renderer_args(args.renderer), "--matrix", jobs, "--json"]
+        env = ruvis_pin.environment(args.renderer)
         with (folder / "trace.json").open("xb") as out, (folder / "stderr").open("xb") as err:
-            env = os.environ.copy()
             # Capturing a development view here would duplicate it for each profile.
             env.pop("RUVUE_CAPTURE_OFFLINE", None)
             subprocess.run(cmd, stdout=out, stderr=err, check=True, env=env)
-        result = verify(folder)
+        result = verify(folder, capture=(args.renderer, env))
         save(folder / "report.json", result)
     profiles = result["profiles"]
     failures = {k: v["issues"] for k, v in profiles.items() if v["issues"]}

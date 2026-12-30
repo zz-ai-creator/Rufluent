@@ -196,22 +196,38 @@ def renderer_id(renderer):
     return SOURCE if str(renderer) == "git" else str(Path(renderer).resolve())
 
 
-def run_matrix(cli, renderer, package, matrix, trace, *entry):
-    """Run one native test matrix and retain its original trace and link evidence."""
+def run_native(renderer, trace, command, *, matrix=None, release=False):
+    """Capture a tree or test, keeping failures for diagnosis without certifying them."""
     env = environment(renderer)
-    cmd = [cli, "test", "-p", package, *entry, "--engine", "native",
-           *renderer_args(renderer), "--matrix", matrix, "--json"]
+    cmd = [*command, "--engine", "native", *renderer_args(renderer)]
+    if matrix is not None:
+        jobs = json.loads(Path(matrix).read_bytes())
+        cmd.extend(["--matrix", matrix])
+    cmd.append("--json")
+    if release:
+        cmd.append("--release")
     proc = subprocess.run(cmd, capture_output=True, env=env)
     trace.write_bytes(proc.stdout)
     if proc.stderr:
         trace.with_suffix(".stderr.log").write_bytes(proc.stderr)
     if not proc.returncode:
         result = json.loads(proc.stdout)
-        jobs = json.loads(Path(matrix).read_bytes())
-        if not result.get("ok") or [case["id"] for case in result["cases"]] != [job["id"] for job in jobs]:
-            raise ValueError(f"Incomplete native matrix at {trace}")
+        if not result.get("ok"):
+            raise ValueError(f"Unsuccessful native capture at {trace}")
+        if matrix is not None:
+            cases = result["cases"]
+            if ([case["id"] for case in cases] != [job["id"] for job in jobs]
+                    or any(case["exitCode"] or not case["result"]["ok"] for case in cases)):
+                raise ValueError(f"Incomplete native matrix at {trace}")
+        elif "cases" in result:
+            raise ValueError(f"Unexpected matrix in single capture at {trace}")
         record_hosts(result, renderer, env, trace.with_suffix(".pin.json"), trace)
     return proc
+
+
+def run_matrix(cli, renderer, package, matrix, trace, *entry, release=False):
+    """Run one native test matrix and retain its original trace and link evidence."""
+    return run_native(renderer, trace, [cli, "test", "-p", package, *entry], matrix=matrix, release=release)
 
 
 def check_host(executable, renderer, *, links=False, profile=None):

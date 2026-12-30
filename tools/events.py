@@ -2,7 +2,7 @@
 import hashlib
 import json
 from pathlib import Path
-import subprocess
+import ruvis_pin
 import sys
 import tempfile
 
@@ -18,13 +18,11 @@ report = {"cli": hashlib.sha256(Path(cli).read_bytes()).hexdigest(), "cases": {}
 for theme in ("light", "dark"):
     for scale in ("1", "2"):
         key = f"{theme}-{scale}"
-        command = [cli, "test", "-p", "rufluent-events", "--engine", "native",
-                   "--ruvis-path", renderer, "--theme", theme, "--scale", scale, "--json"]
+        command = [cli, "test", "-p", "rufluent-events", "--theme", theme, "--scale", scale]
         def run(actions, suffix):
             path = out / f"{key}-{suffix}.json"
             path.write_text(json.dumps(actions))
-            result = subprocess.run(command + ["--scenario", str(path)], capture_output=True)
-            (out / f"{key}-{suffix}.trace.json").write_bytes(result.stdout)
+            result = ruvis_pin.run_native(renderer, out / f"{key}-{suffix}.trace.json", command + ["--scenario", str(path)])
             data = json.loads(result.stdout)
             assert not result.returncode and data["ok"], str(data["diagnostics"])[:500]
             assert not data["requiresVm"] and data["behavior"] == "rust"

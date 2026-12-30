@@ -1,7 +1,7 @@
 """Audit tab traversal, including the portal boundary where Chrome leaves the document."""
 import json
 from pathlib import Path
-import subprocess
+import ruvis_pin
 import sys
 import tempfile
 
@@ -29,9 +29,9 @@ for i,case in enumerate(cases):
         actions.extend({"inspect":label} for label in labels)
     scenario = out/f"case-{i}.json"
     scenario.write_text(json.dumps(actions))
-    p = subprocess.run([cli,"test","-p","rufluent-popovers","--scenario",scenario,"--engine","native",
-                        "--ruvis-path",renderer,"--motion","reduce","--json"],capture_output=True)
-    (out/f"case-{i}.trace.json").write_bytes(p.stdout)
+    p = ruvis_pin.run_native(renderer, out / f"case-{i}.trace.json", [
+        cli, "test", "-p", "rufluent-popovers", "--scenario", scenario, "--motion", "reduce",
+    ])
     data = json.loads(p.stdout)
     assert not p.returncode and data["ok"] and not data["requiresVm"], str(data["diagnostics"])[:300]
     for j,(start,labels,focus) in enumerate(probes):

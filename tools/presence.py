@@ -2,6 +2,7 @@
 import hashlib
 import json
 from pathlib import Path
+import ruvis_pin
 import subprocess
 import sys
 import tempfile
@@ -29,10 +30,9 @@ def compare(theme, scale):
     assert browser["version"] == "9.75.0" and list(states) == ["rest", "away", "back"]
 
     def run(operation, *args):
-        proc = subprocess.run([cli, operation, "-p", "rufluent-presence", "--engine", "native",
-                               "--ruvis-path", renderer, "--theme", theme, "--scale", str(scale),
-                               *args, "--json"], capture_output=True)
-        (root / f"{key}.{operation}.json").write_bytes(proc.stdout)
+        proc = ruvis_pin.run_native(renderer, root / f"{key}.{operation}.json", [
+            cli, operation, "-p", "rufluent-presence", "--theme", theme, "--scale", str(scale), *args,
+        ])
         data = json.loads(proc.stdout)
         assert proc.returncode == 0 and data["ok"], str(data["diagnostics"])[:600]
         assert not data["requiresVm"] and data["behavior"] == "rust"

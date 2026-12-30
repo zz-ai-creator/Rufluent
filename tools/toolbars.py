@@ -2,7 +2,7 @@
 import hashlib
 import json
 from pathlib import Path
-import subprocess
+import ruvis_pin
 import sys
 import tempfile
 
@@ -32,15 +32,13 @@ def compare(theme, scale):
         assert len(states) == 18 and states[-1]["history"] == "History f:B,I;f:I;a:R;a:R;a:L;x:D;x:D;f:I,B;."
     else:
         assert len(states) == 24 and states[-1]["history"] == "History PUMC."
-    args = ["-p", "rufluent-toolbars", "--engine", "native", "--ruvis-path", renderer,
-            "--theme", theme, "--scale", str(scale), "--motion", "reduce", "--json"]
+    args = ["-p", "rufluent-toolbars", "--theme", theme, "--scale", str(scale), "--motion", "reduce"]
 
     if choices:
         args.insert(2, "examples/toolbars/src/Choices.rv")
 
     def invoke(cmd, *extra):
-        proc = subprocess.run([cli, cmd, *args, *extra], capture_output=True)
-        (out / f"{key}.{cmd}.json").write_bytes(proc.stdout)
+        proc = ruvis_pin.run_native(renderer, out / f"{key}.{cmd}.json", [cli, cmd, *args, *extra])
         data = json.loads(proc.stdout)
         assert data["ok"] and not proc.returncode, data["diagnostics"]
         return data

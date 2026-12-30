@@ -54,6 +54,37 @@ class MatrixCaptureTest(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "Unverified cached host"):
             self.capture("git")
 
+    def test_tree_and_scenario_bind_same_cached_host(self):
+        for operation in ("tree", "test"):
+            trace = self.base / f"{operation}.json"
+            args = ["cli", operation, "Entry.rv"]
+            if operation == "test":
+                args.extend(["--scenario", "click.json"])
+            raw = json.dumps(self.row).encode()
+            with patch("subprocess.run", return_value=CompletedProcess([], 0, raw, b"")) as run:
+                pin.run_native("git", trace, args)
+            self.assertEqual(run.call_args.args[0], [*args, "--engine", "native", "--json"])
+            pin.check_record(trace.with_suffix(".pin.json"), trace)
+            self.row["cached"] = True
+
+    def test_successful_process_cannot_certify_unsuccessful_or_mixed_results(self):
+        case = dict(id="first", exitCode=0, result=self.row)
+        for row, matrix in ((dict(self.row, ok=False), None),
+                            (dict(ok=True, cases=[case]), None),
+                            (dict(ok=True, cases=[dict(case, exitCode=1)]), self.matrix),
+                            (dict(ok=True, cases=[dict(case, result=dict(self.row, ok=False))]), self.matrix)):
+            raw = json.dumps(row).encode()
+            with patch("subprocess.run", return_value=CompletedProcess([], 0, raw, b"")):
+                with self.assertRaises(ValueError):
+                    pin.run_native("git", self.trace, ["cli", "test"], matrix=matrix)
+            self.assertEqual(self.trace.read_bytes(), raw)
+            self.assertFalse(self.receipt.exists())
+
+    def test_release_flag_survives_matrix_capture(self):
+        with patch("subprocess.run", return_value=CompletedProcess([], 1, b"", b"")) as run:
+            pin.run_matrix("cli", "git", "example", self.matrix, self.trace, "Entry.rv", release=True)
+        self.assertEqual(run.call_args.args[0][-4:], ["--matrix", self.matrix, "--json", "--release"])
+
 
 class BundledRendererTest(unittest.TestCase):
     def setUp(self):
