@@ -44,9 +44,6 @@ impl State {
 .field.darker:hover:focus-within, .field.lighter:hover:focus-within,
 .field.darker:focus-within:active, .field.lighter:focus-within:active { border-color: transparent; }
 .field.underline { border-bottom-color: var(--colorNeutralStrokeAccessible); }
-.field:focus-within:active .focus-line {
-  border-bottom-color: var(--colorCompoundBrandStrokePressed, light-dark(#0f548c,#2886de));
-}
 .arrow { position: absolute; display: flex; right: 12px; top: 0; align-items: center; width: 16px; height: 32px; color: light-dark(#616161,#adadad); cursor: pointer; }
 .field.reverse { padding: 0 12px 0 var(--arrowInset); }
 .reverse .arrow { left: 12px; right: auto; }

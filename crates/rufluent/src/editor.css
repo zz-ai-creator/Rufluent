@@ -57,6 +57,9 @@
   transform: scaleX(1);
   transition-duration: var(--durationNormal, 200ms);
 }
+.field:focus-within:active .focus-line, .spin:focus-within:active .focus-line {
+  border-bottom-color: var(--colorCompoundBrandStrokePressed, light-dark(#0f548c,#2886de));
+}
 @media (prefers-reduced-motion: reduce) {
   .focus-line, .selectIndicator,
   .field:focus-within .focus-line, .spin:focus-within .focus-line, .selectBox:focus-within .selectIndicator {

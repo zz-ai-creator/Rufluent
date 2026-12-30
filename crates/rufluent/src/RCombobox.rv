@@ -404,9 +404,6 @@ impl State {
   border-bottom-color: var(--colorCompoundBrandStrokePressed, light-dark(#0f548c,#2886de));
 }
 .field.darker:focus-within:active, .field.lighter:focus-within:active { border-color: transparent; }
-.field:focus-within:active .focus-line {
-  border-bottom-color: var(--colorCompoundBrandStrokePressed, light-dark(#0f548c,#2886de));
-}
 .field { --endInset: 10px; --startInset: 12px; --arrowGap: 2px; padding-right: var(--endInset); column-gap: var(--arrowGap); height: 32px; }
 .editor { padding: 0 0 0 var(--startInset); height: auto; min-height: 0; align-self: stretch; }
 .arrow { margin-left: var(--arrowGap); position: relative; display: flex; align-self: center; width: 20px; height: 20px; color: light-dark(#616161,#adadad);

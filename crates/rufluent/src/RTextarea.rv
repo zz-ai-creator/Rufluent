@@ -49,7 +49,15 @@ struct Models { model_value: Option<String> }
 <style scoped src="./editor.css"></style>
 <style scoped>
 .field { padding-bottom: 2px; }
-.field:focus-within { border-bottom-color: var(--brand); }
+.field:not(.disabled):not(.invalid):not(.darker):not(.lighter):hover {
+  border-color: var(--colorNeutralStroke1Hover, light-dark(#c7c7c7,#757575));
+  border-bottom-color: var(--colorNeutralStrokeAccessibleHover, light-dark(#575757,#bdbdbd));
+}
+.field:not(.disabled):not(.invalid):not(.darker):not(.lighter):active {
+  border-color: var(--colorNeutralStroke1Pressed, light-dark(#b3b3b3,#6b6b6b));
+  border-bottom-color: var(--colorNeutralStrokeAccessiblePressed, light-dark(#4d4d4d,#b3b3b3));
+}
+.field:not(.darker):not(.lighter):focus-within { border-bottom-color: var(--brand); }
 .focus-line {
   height: max(var(--strokeWidthThick, 2px), var(--borderRadiusMedium, 4px));
   clip-path: inset(calc(100% - var(--strokeWidthThick, 2px)) 0 0 0);

@@ -229,9 +229,6 @@ impl State {
 .focus-line {
   height: max(var(--strokeWidthThick, 2px), var(--borderRadiusMedium, 4px));
 }
-.field:focus-within:active .focus-line {
-  border-bottom-color: var(--colorCompoundBrandStrokePressed, light-dark(#0f548c,#2886de));
-}
 
 .caption {
   flex-grow: 1;

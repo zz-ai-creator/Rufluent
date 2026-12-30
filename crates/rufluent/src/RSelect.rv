@@ -81,7 +81,19 @@ select.small { height: 24px; font-size: var(--fontSizeBase200, 12px); line-heigh
 select.large { height: 40px; font-size: var(--fontSizeBase400, 16px); line-height: var(--lineHeightBase400, 22px); padding: 0 48px 0 18px; }
 select.underline { border-color: transparent; border-bottom-color: light-dark(#616161,#adadad); border-radius: 0; background: transparent; }
 select.disabled { color: light-dark(#bdbdbd,#5c5c5c); }
-select.field:focus-within { outline: 2px solid transparent; border-color: light-dark(#d1d1d1,#666666); border-bottom-color: light-dark(#616161,#adadad); }
+select.field:focus-within {
+  outline: 2px solid transparent;
+  border-color: var(--colorNeutralStroke1, light-dark(#d1d1d1,#666666));
+  border-bottom-color: var(--colorNeutralStrokeAccessible, light-dark(#616161,#adadad));
+}
+select.field:not(.disabled):not(.invalid):not(.darker):not(.lighter):not(.underline):hover {
+  border-color: var(--colorNeutralStroke1Hover, light-dark(#c7c7c7,#757575));
+  border-bottom-color: var(--colorNeutralStrokeAccessible, light-dark(#616161,#adadad));
+}
+select.field:not(.disabled):not(.invalid):not(.darker):not(.lighter):not(.underline):active {
+  border-color: var(--colorNeutralStroke1Pressed, light-dark(#b3b3b3,#6b6b6b));
+  border-bottom-color: var(--colorNeutralStrokeAccessible, light-dark(#616161,#adadad));
+}
 select.underline:focus-within { border-color: transparent; border-bottom-color: light-dark(#616161,#adadad); }
 select.invalid:focus-within { border-color: light-dark(#d13438,#e37d80); }
 .selectIndicator {
