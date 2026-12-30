@@ -7,36 +7,77 @@ assert.equal(version, '9.75.0')
 const code = require('esbuild').buildSync({entryPoints:['focus_lines.jsx'],bundle:true,write:false}).outputFiles[0].text
 const viewport = {width:368, height:408}
 const names = ['Name','Files','Count','Format','Color','Notes']
+const motion = process.argv.includes('--motion')
+
+async function sample(page, root, key, name, time) {
+  const data = await page.evaluate(({names, time}) => {
+    if (time !== null) {
+      for (const animation of window.indicators) animation.currentTime = time
+    }
+    const fields = names.map(label => {
+      const element = document.querySelector('[aria-label="'+label+'"]')
+      let outer = element
+      while (!outer.parentElement.classList.contains('fui-FluentProvider')) outer=outer.parentElement
+      const {x,y,width,height} = outer.getBoundingClientRect()
+      const field = {label,box:[x,y,width,height],focused:outer.contains(document.activeElement)}
+      if (time !== null) {
+        const style = getComputedStyle(outer,'::after')
+        field.scaleX = new DOMMatrix(style.transform).a
+        field.timing = [style.transitionDuration,style.transitionDelay,style.transitionTimingFunction]
+      }
+      return field
+    })
+    return {fields,active:document.activeElement.getAttribute('aria-label')}
+  }, {names, time})
+  assert.equal(data.active,name)
+  assert.deepEqual(data.fields.filter(f=>f.focused).map(f=>f.label),[name === 'Open Color' ? 'Color' : name])
+  const suffix = time === null ? name : name+'-'+time
+  const hashes = await capture(page,root+'/'+key+'-'+suffix+'.png',{store:root+'/frames',frozen:time !== null})
+  return time === null ? {...data,hashes} : {...data,hashes,time}
+}
+
 async function run() {
-  const root = fs.mkdtempSync('../../target/rust/focus-lines-web-')
+  const root = fs.mkdtempSync('../../target/rust/'+(motion?'focus-motion':'focus-lines')+'-web-')
   console.log(root)
   const browser = await chromium.launch({channel:'chrome'})
   try {
     for (const theme of ['light','dark']) for (const scale of [1,2]) {
       const key = theme+'-'+scale, states = []
       const page = await browser.newPage({offline:true,locale:'en-US',viewport,
-        deviceScaleFactor:scale,reducedMotion:'reduce'})
+        deviceScaleFactor:scale,reducedMotion:motion?'no-preference':'reduce'})
       await page.setContent('<!doctype html><body style="margin:0"><div id="app"></div></body>')
       await page.evaluate(dark => window.dark = dark, theme === 'dark')
       await page.addScriptTag({content:code})
       await page.waitForSelector('textarea')
+      if (motion) {
+        await settle(page)
+        await page.evaluate(() => {
+          document.addEventListener('focusin', () => {
+            window.indicators = document.getAnimations()
+            for (const animation of window.indicators) animation.pause()
+          })
+        })
+      }
       for (const name of [...names.slice(0,5),'Open Color','Notes']) {
         await page.keyboard.press('Tab')
+        if (!motion) {
+          await settle(page)
+          states.push(await sample(page,root,key,name,null))
+          continue
+        }
+        const durations = await page.evaluate(async () => {
+          await Promise.all(window.indicators.map(a=>a.ready))
+          return window.indicators.map(a => {
+            if (a.transitionProperty !== 'transform' || a.effect.pseudoElement !== '::after')
+              throw Error('Unexpected editor transition')
+            return a.effect.getTiming().duration
+          }).sort((a,b)=>a-b)
+        })
+        assert.deepEqual(durations, name === 'Name' ? [200] : name === 'Open Color' ? [] : [50,200])
+        for (const time of durations.length ? [0,25,50,100,150,200] : [200])
+          states.push(await sample(page,root,key,name,time))
+        await page.evaluate(() => { for (const a of window.indicators) a.finish() })
         await settle(page)
-        const data = await page.evaluate(names => {
-          const fields = names.map(label => {
-            const element = document.querySelector('[aria-label="'+label+'"]')
-            let outer = element
-            while (!outer.parentElement.classList.contains('fui-FluentProvider')) outer=outer.parentElement
-            const {x,y,width,height} = outer.getBoundingClientRect()
-            return {label,box:[x,y,width,height],focused:outer.contains(document.activeElement)}
-          })
-          return {fields,active:document.activeElement.getAttribute('aria-label')}
-        }, names)
-        assert.equal(data.active,name)
-        assert.deepEqual(data.fields.filter(f=>f.focused).map(f=>f.label),[name === 'Open Color' ? 'Color' : name])
-        const hashes = await capture(page,root+'/'+key+'-'+name+'.png',{store:root+'/frames'})
-        states.push({...data,hashes})
       }
       fs.writeFileSync(root+'/'+key+'.json',JSON.stringify({version,theme,scale,viewport,chrome:browser.version(),states},null,2))
       await page.close()
