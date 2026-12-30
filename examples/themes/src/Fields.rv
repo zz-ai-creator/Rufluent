@@ -1,0 +1,71 @@
+<template>
+  <window title="Field colors" width="832px" height="480px">
+    <RFluentProvider class="surface">
+      <RButton @click="toggle()">Change palette</RButton>
+      <div class="grid" :class="{ custom: custom }">
+        <div class="column">
+          <div role="group" aria-label="Invalid"><RField label="Alias" :required="true" hint="Letters only" validation-message="Enter an alias"><RInput placeholder="Name"/></RField></div>
+          <div role="group" aria-label="Warning"><RField label="Code" size="small" validation-state="warning" validation-message="Check code"><RInput v-model="warning"/></RField></div>
+          <div role="group" aria-label="Success"><RField label="Address" size="large" validation-state="success" validation-message="Verified"><RInput v-model="success"/></RField></div>
+          <div role="group" aria-label="Notes"><RField label="Comments" hint="Two lines"><RTextarea placeholder="Notes"/></RField></div>
+        </div>
+        <div class="column">
+          <div role="group" aria-label="Required"><RLabel :required="true">Visible label</RLabel></div>
+          <div role="group" aria-label="Locked"><RLabel :required="true" :disabled="true">Locked label</RLabel></div>
+          <div role="group" aria-label="Outline"><RInput label="Plain" placeholder="Edit"/></div>
+          <div role="group" aria-label="Filled"><RInput label="Filled" appearance="filled-darker" v-model="filled"/></div>
+          <div role="group" aria-label="Disabled"><RInput label="Unavailable" :disabled="true" placeholder="Locked"/></div>
+          <div role="group" aria-label="Search"><RSearchBox label="Find" placeholder="Find"/></div>
+          <div role="group" aria-label="Inactive"><RSearchBox label="Inactive" :disabled="true" placeholder="Search"/></div>
+          <div role="group" aria-label="Memo"><RTextarea label="Memo" appearance="filled-darker" v-model="memo"/></div>
+        </div>
+        <div class="column">
+          <div role="group" aria-label="Options"><RSelect label="Local"><option value="a">Alpha</option><option value="b">Beta</option></RSelect></div>
+          <div role="group" aria-label="Fixed"><RSelect label="Fixed" :disabled="true"><option value="a">Alpha</option></RSelect></div>
+          <div role="group" aria-label="Number"><RSpinButton increment-label="Up" decrement-label="Down" label="Amount" :default-value="2"/></div>
+          <div role="group" aria-label="Frozen"><RSpinButton increment-label="Up" decrement-label="Down" label="Frozen" :disabled="true" :default-value="4"/></div>
+          <div role="group" aria-label="List"><RDropdown aria-label="Colors" placeholder="Choose"><ROption value="A">Amber</ROption></RDropdown></div>
+          <div role="group" aria-label="Entry"><RCombobox aria-label="Place" placeholder="Place"><ROption value="B">Blue</ROption></RCombobox></div>
+          <div role="group" aria-label="Area"><RTextarea label="Area" :disabled="true" placeholder="Unavailable"/></div>
+        </div>
+      </div>
+    </RFluentProvider>
+  </window>
+</template>
+<script lang="rust">
+use rufluent::views::{RButton, RFluentProvider, RCombobox, RDropdown, RField, RInput, RLabel, ROption, RSearchBox, RSelect, RSpinButton, RTextarea};
+struct State { custom: bool, warning: String, success: String, filled: String, memo: String }
+impl Default for State {
+    fn default() -> Self {
+        Self { custom: true, warning: "Beta".into(), success: "Home".into(),
+               filled: "Beta".into(), memo: "Home".into() }
+    }
+}
+impl State {
+    fn toggle(&mut self) { self.custom = !self.custom; }
+}
+</script>
+<style scoped>
+.surface { height: 100%; box-sizing: border-box; padding: 16px; display: flex; flex-direction: column; align-items: flex-start; }
+.grid { display: flex; gap: 16px; margin-top: 16px; }
+.column, [role="group"] { display: flex; flex-direction: column; }
+.column { gap: 12px; width: 256px; }
+.custom {
+  --colorNeutralForeground1: #56237d;
+  --colorNeutralForeground3: #7f3849;
+  --colorNeutralForeground4: #1a5b63;
+  --colorNeutralForegroundDisabled: #946d28;
+  --colorNeutralBackground1: #fae7fa;
+  --colorNeutralBackground3: #cfeefa;
+  --colorNeutralStroke1: #3e7698;
+  --colorNeutralStrokeAccessible: #5a1f45;
+  --colorNeutralStroke1Hover: #1a562c;
+  --colorNeutralStrokeAccessibleHover: #c55814;
+  --colorNeutralStrokeDisabled: #9a763d;
+  --colorPaletteRedForeground1: #680742;
+  --colorPaletteRedForeground3: #78000d;
+  --colorPaletteGreenForeground1: #087f7d;
+  --colorPaletteDarkOrangeForeground1: #bd2117;
+  --colorPaletteRedBorder2: #83212a;
+}
+</style>

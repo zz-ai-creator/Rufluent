@@ -511,6 +511,8 @@ From `tools/reference`, run `node buttons.cjs --toggle`. From the workspace root
 
 For custom state colors, run `node button_themes.cjs` in `tools/reference` and `python -B tools/button_themes.py <cli> git <reference-directory>` at the root. The [example](../examples/themes/src/Buttons.rv) sets distinct colors for selected, hovered and pressed controls. The text and number remain separate children on both sides to preserve inline measurements.
 
+Run `node field_themes.cjs` in `tools/reference`, then `python -B tools/field_themes.py <cli> git <reference-directory>` at the root. The [form example](../examples/themes/src/Fields.rv) changes 16 tokens, hovers over eight fields and switches back to the default palette before restoring the overrides.
+
 ### RBadge
 
 Use `<RBadge appearance="tint" color="success">Ready</RBadge>` for noninteractive status text. The default is filled, brand, medium and circular. The [consumer](../examples/badges/src/App.rv) covers the 32 appearance and color pairs, all six sizes in three shapes and the default. Use the `#icon` slot for an optional leading icon, or set `icon-position="after"` for a trailing icon. The 16 additional samples cover both orders, an icon alone and text alongside an icon. Forced colors remain unverified.

@@ -830,6 +830,7 @@
         "examples/themes/src/Buttons.rv",
         "examples/themes/src/Choices.rv",
         "examples/themes/src/Feedback.rv",
+        "examples/themes/src/Fields.rv",
         "examples/themes/src/Identity.rv",
         "examples/themes/src/ThemeRow.rv",
         "examples/toast/src/App.rv",
@@ -1202,7 +1203,8 @@
         "examples/comboboxes/src/ToggleDisabled.rv",
         "examples/fields/src/EditorColumn.rv",
         "examples/fields/src/FocusLines.rv",
-        "examples/fields/src/Rows.rv"
+        "examples/fields/src/Rows.rv",
+        "examples/themes/src/Fields.rv"
       ],
       "gallery": [
         "apps/gallery/src/App.rv"
@@ -1628,7 +1630,8 @@
         "examples/dropdowns/src/Narrow.rv",
         "examples/dropdowns/src/Selection.rv",
         "examples/dropdowns/src/Styles.rv",
-        "examples/fields/src/EditorColumn.rv"
+        "examples/fields/src/EditorColumn.rv",
+        "examples/themes/src/Fields.rv"
       ],
       "gallery": [
         "apps/gallery/src/App.rv"
@@ -1651,7 +1654,8 @@
         "examples/fields/src/App.rv",
         "examples/fields/src/Rows.rv",
         "examples/fields/src/Typography.rv",
-        "examples/providers/src/Identity.rv"
+        "examples/providers/src/Identity.rv",
+        "examples/themes/src/Fields.rv"
       ],
       "gallery": [
         "apps/gallery/src/App.rv",
@@ -1917,6 +1921,7 @@
         "examples/themes/src/Buttons.rv",
         "examples/themes/src/Choices.rv",
         "examples/themes/src/Feedback.rv",
+        "examples/themes/src/Fields.rv",
         "examples/themes/src/Identity.rv",
         "examples/toast/src/App.rv",
         "examples/toast/src/Direction.rv",
@@ -2061,7 +2066,8 @@
         "examples/inputs/src/Tabs.rv",
         "examples/pilot/src/App.rv",
         "examples/providers/src/Form.rv",
-        "examples/providers/src/Identity.rv"
+        "examples/providers/src/Identity.rv",
+        "examples/themes/src/Fields.rv"
       ],
       "gallery": [
         "apps/gallery/src/App.rv",
@@ -2114,7 +2120,8 @@
       "examples": [
         "examples/fields/src/EditorColumn.rv",
         "examples/labels/src/App.rv",
-        "examples/labels/src/Typography.rv"
+        "examples/labels/src/Typography.rv",
+        "examples/themes/src/Fields.rv"
       ],
       "gallery": [
         "apps/gallery/src/App.rv"
@@ -2850,7 +2857,8 @@
         "examples/listboxes/src/Choices.rv",
         "examples/listboxes/src/Controlled.rv",
         "examples/listboxes/src/Palette.rv",
-        "examples/providers/src/BoxScopes.rv"
+        "examples/providers/src/BoxScopes.rv",
+        "examples/themes/src/Fields.rv"
       ],
       "gallery": [
         "apps/gallery/src/App.rv"
@@ -3128,7 +3136,8 @@
         "examples/fields/src/EditorColumn.rv",
         "examples/fields/src/FocusLines.rv",
         "examples/search/src/App.rv",
-        "examples/search/src/Events.rv"
+        "examples/search/src/Events.rv",
+        "examples/themes/src/Fields.rv"
       ],
       "gallery": [
         "apps/gallery/src/App.rv"
@@ -3141,7 +3150,8 @@
         "examples/fields/src/FocusLines.rv",
         "examples/fields/src/Typography.rv",
         "examples/selects/src/App.rv",
-        "examples/selects/src/Tabs.rv"
+        "examples/selects/src/Tabs.rv",
+        "examples/themes/src/Fields.rv"
       ],
       "gallery": [
         "apps/gallery/src/App.rv"
@@ -3205,7 +3215,8 @@
         "examples/spins/src/Measurements.rv",
         "examples/spins/src/Pending.rv",
         "examples/spins/src/Precision.rv",
-        "examples/spins/src/Release.rv"
+        "examples/spins/src/Release.rv",
+        "examples/themes/src/Fields.rv"
       ],
       "gallery": [
         "apps/gallery/src/App.rv"
@@ -3878,7 +3889,8 @@
         "examples/textareas/src/App.rv",
         "examples/textareas/src/Resize.rv",
         "examples/textareas/src/ResizeFlex.rv",
-        "examples/textareas/src/ResizeLimits.rv"
+        "examples/textareas/src/ResizeLimits.rv",
+        "examples/themes/src/Fields.rv"
       ],
       "gallery": [
         "apps/gallery/src/App.rv"

@@ -728,6 +728,12 @@ Ruvis 最后一轮全特性定向测试 645 过、26 忽略，ui-core 111 过。
 
 - 1459 的 260 入口索引已更新到同目录下的 `component-progress-1459.csv` 和 `component-progress-1459.html`。剩余 216 个入口按引用范围分列，未把其他入口的历史通过折入这轮。可达性复查见 `coverage223.json` 和 `themes223.json`。57 份文件还有 282 处候选，button.css 剩下的四处属焦点阴影和面包屑当前项，按独立语义另核。优先继续核对标签、编辑框等共享表单样式。
 
+### 1460 表单组合的后代状态计算和对照基线
+
+- Ruvue 原点 bceb9d0 在同页组合时因 select 的样式映射超出 8192 被拒。无匹配后代也会保留祖先状态。最小例空分支生成 6 行，仅需 1 行。首次剪枝又令相同祖先但不同后代共用错误的样式缓存。92a2e60 先验证后续选择器是否可达，把被剪掉的规则纳入缓存区分，保留动态后代、同掩码不同规则及互换顺序反例。原两项上限均未改。后端包 332 项通过，格式和严格 Clippy 通过。Ruvis bd56eac 未改。
+- 原组合重新生成并通过实宿主挂载。React 9.75.0 的 `field-themes-web-V34alH` 对照 19 个区域，浅暗 1×/2×，4 路 196 步 44 帧。标准主题无超限，所有布局过。其余 40 帧均为 18 个区域原框、外扩及整图同时超限，共 1480 条评分记录，同一批像素存在重叠。属于 Rufluent 表单颜色消费，另行验收。
+- 证据在 `target/rust/integration932/type1392` 的 field224.log、test226b 至 test231 各轮日志、clippy230.log、pin232.json、base232.log 和 proofbase232.json。首次宿主 `field-themes-5aibqb6u`，离线重评一致，实链七库和 ICU 已核。
+
 ## 核对资料
 
 - 本地审计底稿在 `target/rust/integration932/audit1387/`。定向复验的 `archive/receipt.json`、`gallery/receipt.json`、`picker/`、`widgets/`、`drawer/`、`disclosure/` 和各轮日志均在 `fix1388/`。早期失败保留，未用诊断回算代替首次结果。

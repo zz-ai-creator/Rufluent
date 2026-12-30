@@ -471,6 +471,8 @@ python tools/inputs.py ../Ruvue/target/debug/ruvue.exe git <reference> --textare
 
 核对自定义状态色时，在 `tools/reference` 运行 `node button_themes.cjs`，回到仓库根目录运行 `python -B tools/button_themes.py <cli> git <reference-directory>`。[按钮示例](../examples/themes/src/Buttons.rv) 为选中、悬停和按下分别指定不同颜色。两端文字与数字都分成两个子节点，保持行内测量条件相同。
 
+在 `tools/reference` 运行 `node field_themes.cjs`，再在仓库根目录运行 `python -B tools/field_themes.py <cli> git <reference-directory>`。[表单示例](../examples/themes/src/Fields.rv) 改变 16 个令牌，依次悬停 8 个区域，切回默认主题再恢复自定义配色。
+
 ### RBadge
 
 使用 `<RBadge appearance="tint" color="success">Ready</RBadge>` 展示非交互状态。默认使用品牌色、中等尺寸、实心和圆形。[独立示例](../examples/badges/src/App.rv)覆盖 32 个外观与颜色组合、6 种尺寸与 3 种形状的组合，以及默认值。使用 `#icon` 插槽添加前置图标，设置 `icon-position="after"` 可后置。另有 16 个样本覆盖前后位置、仅图标及图文组合。系统强制颜色仍待验证。
