@@ -424,6 +424,12 @@ Ruvis 最后一轮全特性定向测试 645 过、26 忽略，ui-core 111 过。
 - 真实焦点线宿主 `41b0af29…` 448 步 148 帧与 1422 原生图逐像素相同。888 框全同、1,924 区通过，平色峰 1，初评和离线复验一致。保留 9,813 个整窗超 8 点。实链与 ICU 已核，无 Gallery 构建。
 - 证据 `type1392/{trace87,red87.log,compare87b,compare88b,compare89b,compare89,probe89/final.json,verificationmotion90.json}`。
 
+### 1425 持焦字段的悬停、按下与移出
+
+- 在同一份 FocusLines 上增加独立指针组。真实 React 9.75.0、Chrome 159、浅暗两倍率共 76 帧，每帧连续五次图像相同。依次 Tab 到七个停靠点，核焦点、命中坐标原点与 6 个字段。原生单选的系统弹窗和同一组合框第二次按下不在该组范围内。
+- 沿用 1424 实链宿主，384 步，456 框边差 0。首次采集和离线重评分均为 988 区中 36 条超限。Name、Files、Notes 按下时下沿颜色 24 条（含重叠外框），Format、Notes 悬停时外框 8 条，均查 Rufluent 状态样式。Count 按下时选区提前折叠 4 条，先查 Ruvis 输入时序。整窗超 8 点 34,993，平色 1,444 点峰 49。
+- 保留 `target/rust/focus-pointer-web-ttz0kj`、`focus-pointer-c5z7xdnm`、`focus-pointer-x9blxbh5` 与 `integration932/type1392/verificationpre91.json`（8922055e…）。目录、契约、设计检查和工具 349 项通过。
+
 ## 核对资料
 
 - 本地审计底稿在 `target/rust/integration932/audit1387/`。定向复验的 `archive/receipt.json`、`gallery/receipt.json`、`picker/`、`widgets/`、`drawer/`、`disclosure/` 和各轮日志均在 `fix1388/`。早期失败保留，未用诊断回算代替首次结果。

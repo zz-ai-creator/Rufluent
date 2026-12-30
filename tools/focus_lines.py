@@ -13,6 +13,8 @@ ORDER = (*FIELDS[:5], "Open Color", "Notes")
 
 
 def frame_name(state):
+    if "phase" in state:
+        return state["active"] + "-" + state["phase"]
     return state["active"] + (f"-{state['time']}" if "time" in state else "")
 
 
@@ -71,9 +73,10 @@ def compare(matrix, key, source, states, scale, actions, result):
             if error > 1:
                 issues.append([name, "geometry", error])
             x, y, w, h = row["box"]
-            zones.append(dict(name=name, box=row["box"], probes=[]))
+            top = [[x+w/2, y]] if "phase" in state else []
+            zones.append(dict(name=name, box=row["box"], probes=top))
             samples = [[x+w/2, y+h-1]] if row["focused"] else []
-            if "time" in state:
+            if "time" in state or "phase" in state:
                 samples = [[x+w/2, y+h-1], [x+w/2, y+h-2]]
             zones.append(dict(name=name+" border", box=[x, y+h-2, w, 2], probes=samples))
         with Image.open(image) as web, Image.open(matrix.root / image.name) as native:
