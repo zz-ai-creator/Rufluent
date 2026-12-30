@@ -1543,6 +1543,13 @@ for each directory printed by the recorder. The two recordings can disagree
 after a prefix miss. Keep their reports separate. The replay compares the
 component and container logs. Browser document events are extra diagnostics.
 
+With the workspace renderer, set `$renderer` to `git`. Add `--case cursor`
+to check the active option during left and right arrow navigation across
+all four profiles. Omit the filter for all 37 sequences. To score a capture
+offline, repeat its arguments and add `--recheck <capture-directory>`.
+The scene's `hasPopup` flag marks an explicit menu. An editable combobox
+without that flag still exposes a listbox popup to AccessKit.
+
 [Activation.rv](../examples/comboboxes/src/Activation.rv) separates
 press and release on the input and its expand button. Test a drag
 outside before releasing, a return to the button, and individual Enter,
