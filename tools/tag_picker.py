@@ -172,7 +172,22 @@ def compare(key, scale, steps):
         check("popup count",len(popup),int(expanded))
         if popup:
             check("controls target",combos[0]["controls"],popup[0]["elementId"])
-        shells = [n for n in nodes if n["role"]=="Generic" ]
+        # Generic is a structural role. A keyboard entry is not the field
+        # owning the popup. Account for both, including hidden nodes.
+        generic = by_role("Generic")
+        entry_id = combos[0]["elementId"] + "-tags"
+        entries = [n for n in generic if n["elementId"] == entry_id]
+        shells = [n for n in generic if n["elementId"] != entry_id]
+        if entries:
+            check("tag entry count", len(entries), int(bool(tags)))
+            for entry in entries:
+                check("tag entry semantics",
+                      [entry["type"], entry["accessibilityHidden"], entry["focused"],
+                       entry["label"], entry["ariaOwns"]],
+                      ["div", True, False, "", None])
+                check("tag entry layout", entry["layoutBounds"],
+                      {"x": 0, "y": 0, "width": 1, "height": 1})
+        check("control exposed", [n["accessibilityHidden"] for n in shells], [False])
         check("owns", [n["ariaOwns"] for n in shells], [combos[0]["controls"]])
         for cls,children in [("fui-TagPickerControl",shells),("fui-TagPickerButton" if mode=="--button" else "fui-TagPickerInput",combos),
                              ("fui-TagPickerGroup",group),("fui-Tag",tags),("fui-Listbox",popup),

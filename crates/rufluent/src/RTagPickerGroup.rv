@@ -1,13 +1,67 @@
 <template>
-  <div class="chosenTags" :data-size="picker_size" :class="{ emptyGroup: empty }" role="listbox" :aria-label="aria_label"><slot/></div>
+  <div class="chosenTags" :data-size="picker_size" :class="{ emptyGroup: empty }" role="listbox" :aria-label="aria_label"
+    @focusin="entered" @focusout="left">
+    <div v-if="!empty" class="tagEntry" :id="entry_id" :tabindex="entry_order" role="none" aria-hidden="true"/>
+    <slot/>
+  </div>
 </template>
 <script lang="rust">
 struct Props { aria_label: String }
-struct Inject { picker_size: String, picker_appearance: String, box_selection: Vec<String> }
+struct Inject { picker_size: String, picker_appearance: String, box_selection: Vec<String>, picker_editor: String }
 fn empty(ctx: &Inject) -> bool { ctx.box_selection.is_empty() }
+fn entry_id(ctx: &Inject) -> String { format!("{}-tags", ctx.picker_editor) }
 #[derive(Default)]
-struct State {}
+struct State { current: Option<String>, inside: bool, has_commands: bool }
+fn mounted(state: &mut State, ctx: &Inject, tasks: &mut Tasks<State>) {
+    refresh_commands(state, ctx, tasks);
+}
+fn props_changed(state: &mut State, ctx: &Inject, tasks: &mut Tasks<State>) {
+    refresh_commands(state, ctx, tasks);
+}
+fn refresh_commands(state: &mut State, ctx: &Inject, tasks: &mut Tasks<State>) {
+    if empty(ctx) {
+        state.has_commands = false;
+        state.inside = false;
+        state.current = None;
+        return;
+    }
+    let doc = tasks.host().document();
+    let id = entry_id(ctx);
+    tasks.after_frame("tags", move |state| {
+        // Static or disabled tags must not add a keyboard stop.
+        state.has_commands = doc.get_element_by_id(&id)
+            .and_then(|el| el.closest(".chosenTags").ok().flatten())
+            .and_then(|group| group.query_selector_all(".tagCommand").ok())
+            .is_some_and(|items| items.iter().any(|item| !item.disabled()));
+    }).unwrap();
+}
 impl State {
+    // A single sequential stop, like Fluent's memorizing arrow-navigation group.
+    // On entry, hand the stop to the actual tag before the next Tab or Shift+Tab.
+    fn entry_order(&self) -> i32 { if self.has_commands && !self.inside { 0 } else { -1 } }
+    fn provide_tag_stop(&self, ctx: &Inject) -> Option<String> {
+        if self.entry_order() == 0 { Some(entry_id(ctx)) } else { self.current.clone() }
+    }
+    fn entered(&mut self, event: FocusEvent) {
+        let Some(node) = event.target().as_element() else { return; };
+        if node.matches(".tagCommand").unwrap_or(false) {
+            self.current = Some(node.id().to_string());
+            self.inside = true;
+        } else if node.matches(".tagEntry").unwrap_or(false) {
+            let Some(group) = event.current_target().and_then(|t| t.as_element()) else { return; };
+            let Ok(tags) = group.query_selector_all(".tagCommand") else { return; };
+            let mut enabled = tags.iter().filter(|el| !el.disabled());
+            if let Some(tag) = enabled.clone().find(|el| self.current.as_ref() == Some(&el.id()))
+                .or_else(|| enabled.next()) {
+                tag.focus();
+            }
+        }
+    }
+    fn left(&mut self, event: FocusEvent) {
+        if let Some(group) = event.current_target().and_then(|t| t.as_element()) {
+            self.inside = event.related_target().and_then(|t| t.as_element()).is_some_and(|el| group.contains(&el));
+        }
+    }
     fn provide_tag_size(&self, ctx: &Inject) -> String {
         match ctx.picker_size.as_str() {
             "large" => "small", "extra-large" => "medium", _ => "extra-small",
@@ -24,4 +78,6 @@ impl State {
 .chosenTags[data-size="large"] { gap: 6px; padding: 8px 0; }
 .chosenTags[data-size="extra-large"] { gap: 8px; padding: 8px 0; }
 .emptyGroup { display: none; }
+/* A focus boundary stays out of the wrapping row and never scrolls a tag into view itself. */
+.tagEntry { position: fixed; top: 0; left: 0; width: 1px; height: 1px; z-index: -1; opacity: 0.001; pointer-events: none; }
 </style>
