@@ -6,12 +6,15 @@ import subprocess
 import sys
 import tempfile
 
+import ruvis_pin
+
 from PIL import Image, ImageChops
 
 if not __debug__:
     raise RuntimeError("Enable assertions")
 
 cli, renderer, reference = map(Path, sys.argv[1:])
+env = ruvis_pin.environment(renderer)
 out = Path(tempfile.mkdtemp(dir="target/rust", prefix="info-")).resolve()
 print(out, flush=True)
 report = {"cli": hashlib.sha256(cli.read_bytes()).hexdigest(), "cases": {}, "issues": []}
@@ -53,11 +56,12 @@ def run(matrix, name, *entry):
     path = out / f"{name}.json"
     path.write_text(json.dumps(matrix, indent=2))
     proc = subprocess.run([cli, "test", "-p", "rufluent-info", *entry, "--engine", "native",
-                           "--ruvis-path", renderer, "--matrix", path, "--json"], capture_output=True)
+                           *ruvis_pin.renderer_args(renderer), "--matrix", path, "--json"], capture_output=True, env=env)
     (out / f"{name}.trace.json").write_bytes(proc.stdout)
     data = json.loads(proc.stdout)
     assert [c["id"] for c in data["cases"]] == [j["id"] for j in matrix]
     assert not proc.returncode, out
+    ruvis_pin.record_hosts(data, renderer, env, out / f"{name}.pin.json", out / f"{name}.trace.json")
     for case in data["cases"]:
         result = case["result"]
         assert case["exitCode"] == 0 and result["ok"] and not result["requiresVm"]

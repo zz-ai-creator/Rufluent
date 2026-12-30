@@ -8,11 +8,10 @@
       <svg v-if="size === 'large'" class="symbol regular" aria-hidden="true" viewBox="0 0 20 20"><path d="M10.5 8.91a.5.5 0 0 0-1 .09v4.6a.5.5 0 0 0 1-.1V8.91m.3-2.16a.75.75 0 1 0-1.5 0 .75.75 0 0 0 1.5 0M18 10a8 8 0 1 0-16 0 8 8 0 0 0 16 0M3 10a7 7 0 1 1 14 0 7 7 0 0 1-14 0" fill="currentColor"></path></svg>
       <svg v-if="size === 'large'" class="symbol filled" aria-hidden="true" viewBox="0 0 20 20"><path d="M18 10a8 8 0 1 0-16 0 8 8 0 0 0 16 0M9.5 8.91a.5.5 0 0 1 1 0v4.69a.5.5 0 0 1-1 0V8.9m-.25-2.16a.75.75 0 1 1 1.5 0 .75.75 0 0 1-1.5 0" fill="currentColor"></path></svg>
     </button>
-    <dialog class="layer" popover="manual" placement="above-start" tab-order="anchor" :cross-offset="offset" pixel-snap :gap="gap" width="auto" height="auto" v-model="shown" autofocus>
-      <div role="note" autofocus tabindex="-1" :aria-label="note_name" class="surface" :data-size="surface_size" @focusout="left" @keydown.escape="escape()">
-        <div class="diamond" aria-hidden="true"><div class="edge"/></div>
+    <dialog class="layer" popover="manual" placement="above-start" tab-order="anchor" :cross-offset="offset" pixel-snap :gap="gap" width="auto" height="auto" v-model="shown" autofocus @toggle="toggled($event.newState)">
+      <div role="note" :id="surface_id" autofocus tabindex="-1" :aria-label="note_name" class="surface" :data-size="surface_size" :data-positioning="entrance" @focusout="left" @keydown.escape="escape()">
+        <div class="diamond" :class="{ below: below }" :style="{ left: arrow_x, top: arrow_y }" aria-hidden="true"><div class="edge"/></div>
         <span>{{ info }}</span>
-        <div class="ring" aria-hidden="true"/>
       </div>
     </dialog>
   </div>
@@ -28,19 +27,28 @@ struct Props {
     disabled: Option<bool>,
 }
 #[derive(Default)]
-struct State { anchor_id: String, pressed_inside: bool, trigger: String, shown: bool }
+struct State {
+    anchor_id: String, pressed_inside: bool, trigger: String, shown: bool,
+    surface_id: String, offset: String, arrow_x: String, arrow_y: String,
+    entrance: String, below: bool,
+}
+struct Inject { fluent_dir: Option<String> }
 enum Emit { UpdateOpen(bool), OpenChange(bool) }
-fn mounted(state: &mut State, props: &Props, tasks: &mut Tasks<State>) {
+fn mounted(state: &mut State, props: &Props, ctx: &Inject, tasks: &mut Tasks<State>) {
     use std::sync::atomic::{AtomicU64, Ordering};
     static NEXT: AtomicU64 = AtomicU64::new(1);
     state.trigger = format!("info-trigger-{}", NEXT.fetch_add(1, Ordering::Relaxed));
     state.anchor_id = format!("{}-anchor", state.trigger);
+    state.surface_id = format!("{}-surface", state.trigger);
+    state.offset = "0px".into();
     state.shown = props.open.or(props.default_open).unwrap_or(false);
+    if state.shown { state.align(props, ctx, tasks); }
     tasks.listen_document("press", "mousedown", true, "press").unwrap();
     tasks.listen_document("outside", "click", true, "outside").unwrap();
 }
-fn props_changed(state: &mut State, props: &Props) {
+fn props_changed(state: &mut State, props: &Props, ctx: &Inject, tasks: &mut Tasks<State>) {
     if let Some(value) = props.open { state.shown = value; }
+    if state.shown { state.align(props, ctx, tasks); }
 }
 fn request(state: &mut State, props: &Props, next: bool) -> Vec<Emit> {
     if props.open.is_none() { state.shown = next; }
@@ -54,16 +62,6 @@ fn ids(state: &State, props: &Props) -> Option<String> {
 fn note_name(props: &Props) -> Option<String> { props.label_id.as_ref().map(|_| props.info.clone()) }
 fn surface_size(props: &Props) -> String { if props.size.as_deref() == Some("large") { "medium" } else { "small" }.into() }
 fn gap(props: &Props) -> String { if props.size.as_deref() == Some("large") { "8px" } else { "6px" }.into() }
-fn offset(props: &Props) -> String {
-    let (width, edge): (f64, f64) = match props.size.as_deref() {
-        Some("large") => (24.0, 11.312),
-        Some("small") => (20.0, 8.484),
-        _ => (24.0, 8.484),
-    };
-    // The anchor uses the CSS layout width before device-pixel snapping.
-    let arrow = (edge * 64.0).floor() / 64.0;
-    format!("{}px", (width - arrow) / 2.0 - 9.0)
-}
 fn toggle(state: &mut State, props: &Props) -> Vec<Emit> {
     if props.disabled == Some(true) { return vec![]; }
     let next = !state.shown;
@@ -73,6 +71,30 @@ fn escape(state: &mut State, props: &Props) -> Vec<Emit> {
     request(state, props, false)
 }
 impl State {
+    fn toggled(&mut self, phase: String, props: &Props, ctx: &Inject, tasks: &mut Tasks<Self>) {
+        if phase == "open" {
+            self.align(props, ctx, tasks);
+        } else {
+            crate::arrow::stop(tasks);
+            self.entrance.clear();
+            self.offset = "0px".into();
+        }
+    }
+    fn align(&mut self, props: &Props, ctx: &Inject, tasks: &mut Tasks<Self>) {
+        let small = props.size.as_deref() != Some("large");
+        let rtl = ctx.fluent_dir.as_deref() == Some("rtl");
+        crate::arrow::watch_dimensions(tasks, |s| s.shown.then_some(s.surface_id.as_str()), true, move |s, placed, client, width| {
+            let shift = crate::arrow::start_offset(&placed, client[0], width, small, rtl);
+            let Some((side, x, y)) = crate::arrow::position(placed, client, small) else { return; };
+            s.offset = format!("{shift}px");
+            s.below = side == "below";
+            if s.entrance.is_empty() {
+                s.entrance = if s.below { "below-start" } else { "above-start" }.into();
+            }
+            s.arrow_x = format!("{x}px");
+            s.arrow_y = format!("{y}px");
+        });
+    }
     fn press(&mut self, event: MouseEvent) {
         self.pressed_inside = self.shown && event.composed_path().iter().any(|node| node.id == self.anchor_id);
     }
@@ -110,12 +132,7 @@ impl State {
 .anchor[data-size="large"] .info { padding: 2px; }
 .info:hover, .info[aria-expanded="true"] { color: light-dark(#0f6cbd,#479ef5); }
 .info:active { color: light-dark(#115ea3,#2886de); }
-.surface:focus-visible { outline: none; }
-.ring { position: absolute; top: -1px; left: -1px; right: -1px; bottom: -1px;
-  pointer-events: none; display: none; border-radius: 4px;
-  border: 2px solid #101010; box-shadow: 0 0 0 1px #ffffff;
-}
-.surface:focus-visible .ring { display: block; }
+.surface:focus-visible { outline: auto; }
 .info:focus-visible { border-radius: 2px; outline: 2px solid light-dark(#000000,#ffffff); outline-offset: 0px; }
 .symbol { width: 16px; height: 16px; }
 .anchor[data-size="small"] .symbol { width: 12px; height: 12px; }
@@ -126,8 +143,9 @@ impl State {
 
 .surface[data-size="small"] { font-size: 12px; line-height: 16px; }
 .diamond {
-  position: absolute; left: 8px; bottom: var(--half);
+  position: absolute;
   width: var(--edge); height: var(--edge); background-color: var(--fill);
   border-bottom-left-radius: 2px; transform: rotate(-45deg);
 }
+.diamond.below { transform: rotate(135deg); }
 </style>

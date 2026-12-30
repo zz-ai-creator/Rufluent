@@ -16,6 +16,20 @@ pub(crate) fn watch<S: 'static>(
     watch_scroll: bool,
     update: impl Fn(&mut S, OverlayGeometry, [u32; 2]) + Clone + 'static,
 ) {
+    watch_dimensions(
+        tasks,
+        surface,
+        watch_scroll,
+        move |state, placed, client, _| update(state, placed, client),
+    );
+}
+
+pub(crate) fn watch_dimensions<S: 'static>(
+    tasks: &mut Tasks<S>,
+    surface: fn(&S) -> Option<&str>,
+    watch_scroll: bool,
+    update: impl Fn(&mut S, OverlayGeometry, [u32; 2], u32) + Clone + 'static,
+) {
     stop(tasks);
     let doc = tasks.host().document();
     let measure = move |s: &mut S| {
@@ -24,7 +38,7 @@ pub(crate) fn watch<S: 'static>(
         let anchor = layer.parent_element()?;
         let placed = layer.overlay_geometry()?;
         let client = [panel.client_width()?, panel.client_height()?];
-        update(s, placed, client);
+        update(s, placed, client, panel.offset_width()?);
         Some(anchor)
     };
     let first = measure.clone();
@@ -70,6 +84,39 @@ pub(crate) fn watch<S: 'static>(
         .expect("valid overlay viewport subscription");
 }
 
+fn half_edge(small: bool) -> f64 {
+    // Half the layout edge of the rotated 6px or 8px square.
+    if small { 4.234375 } else { 5.6484375 }
+}
+
+/// For a start-aligned popup, move the surface only when the anchor
+/// cannot contain the padded arrow. The arrow itself can move on wide anchors.
+pub(crate) fn start_offset(
+    placed: &OverlayGeometry,
+    client_width: u32,
+    offset_width: u32,
+    small: bool,
+    rtl: bool,
+) -> f64 {
+    let client = f64::from(client_width);
+    let half = half_edge(small);
+    let padding = 8f64.min(client / 2. - half - 1.);
+    let available = placed.anchor.width / 2. - half - padding;
+    // Floating UI aligns the border box by offsetWidth, then fits the arrow
+    // within clientWidth. The layout box may have fractional CSS dimensions.
+    let outer = f64::from(offset_width);
+    let shift = if available < 0. {
+        available - (outer - client) / 2.
+    } else {
+        0.
+    };
+    if rtl {
+        placed.bounds.width - outer - shift
+    } else {
+        shift
+    }
+}
+
 /// CSS insets relative to the padding box of the settled overlay.
 pub(crate) fn position(
     placed: OverlayGeometry,
@@ -95,8 +142,7 @@ pub(crate) fn position(
     } else {
         (a.y - b.y + (a.height - b.height) / 2., height)
     };
-    // Half the layout edge of the 6px or 8px rotated square in overlay-arrow.css.
-    let half = if small { 4.234375 } else { 5.6484375 };
+    let half = half_edge(small);
     let limit = (client / 2.0 - 8.0 - half).max(1.0);
     let offset = client / 2.0 - half + center.clamp(-limit, limit);
     let (x, y) = match side {
@@ -118,6 +164,20 @@ mod tests {
             anchor,
             bounds,
             side,
+        }
+    }
+
+    #[test]
+    fn start_alignment_uses_the_measured_border_box_in_both_directions() {
+        let popup = DomRect::new(0., 0., 61.765625, 42.);
+        for (width, left) in [(16., -5.234375), (24., -1.234375), (48., 0.)] {
+            let anchor = DomRect::new(0., 80., width, 24.);
+            let p = placed(anchor, popup, "top");
+            assert_eq!(start_offset(&p, 60, 62, true, false), left);
+            assert_eq!(
+                start_offset(&p, 60, 62, true, true),
+                popup.width - 62. - left
+            );
         }
     }
 

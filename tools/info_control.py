@@ -5,9 +5,12 @@ import subprocess
 import sys
 import tempfile
 
+import ruvis_pin
+
 if not __debug__:
     raise RuntimeError("Enable assertions")
 cli, renderer, reference = map(Path, sys.argv[1:])
+env = ruvis_pin.environment(renderer)
 out = Path(tempfile.mkdtemp(dir="target/rust",prefix="info-control-")).resolve()
 print(out,flush=True)
 points = {"Details":[52,132], "Locked":[96,132], "Allow":[176,136], "External":[292,136]}
@@ -38,10 +41,11 @@ for mode in ("controlled","initial"):
     matrix = out/f"{mode}.json"
     matrix.write_text(json.dumps(jobs,indent=2))
     proc = subprocess.run([cli,"test","-p","rufluent-info",f"examples/info/src/{mode.title()}.rv",
-                           "--engine","native","--matrix",matrix,"--ruvis-path",renderer,"--json"],capture_output=True)
+                           "--engine","native","--matrix",matrix,*ruvis_pin.renderer_args(renderer),"--json"],capture_output=True, env=env)
     (out/f"{mode}.trace.json").write_bytes(proc.stdout)
     data = json.loads(proc.stdout)
     assert [j["id"] for j in jobs] == [c["id"] for c in data["cases"]]
+    ruvis_pin.record_hosts(data, renderer, env, out / f"{mode}.pin.json", out / f"{mode}.trace.json")
     for case in data["cases"]:
         key = case["id"]
         result = case["result"]
