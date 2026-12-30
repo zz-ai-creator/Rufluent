@@ -1,0 +1,50 @@
+<template>
+  <nav :aria-label="name" @keydown="navigate" @focusin="remember"><ol role="list" class="trail"><slot/></ol></nav>
+</template>
+<script lang="rust">
+struct Props {
+    aria_label: Option<String>,
+    size: Option<String>,
+    focus_mode: Option<String>,
+}
+fn name(props: &Props) -> String {
+    props.aria_label.clone().unwrap_or_else(|| "breadcrumb".into())
+}
+fn provide_breadcrumb_size(props: &Props) -> String {
+    props.size.clone().unwrap_or_else(|| "medium".into())
+}
+#[derive(Default)]
+struct State { last: String }
+impl State {
+    fn provide_breadcrumb_stop(&self, props: &Props) -> Option<String> {
+        (props.focus_mode.as_deref() == Some("arrow")).then(|| self.last.clone())
+    }
+    fn remember(&mut self, _event: FocusEvent, props: &Props, tasks: &mut Tasks<Self>) {
+        if props.focus_mode.as_deref() != Some("arrow") { return; }
+        if let Some(active) = tasks.host().document().active_element() {
+            self.last = active.id().to_string();
+        }
+    }
+    fn navigate(&mut self, event: KeyboardEvent, props: &Props, tasks: &mut Tasks<Self>) {
+        if props.focus_mode.as_deref() != Some("arrow") || event.default_prevented() { return; }
+        let key = event.keyboard().key.as_str();
+        if !matches!(key, "ArrowLeft" | "ArrowRight" | "Home" | "End") { return; }
+        let Some(active) = tasks.host().document().active_element() else { return; };
+        let Ok(Some(list)) = active.closest(".trail") else { return; };
+        let Ok(items) = list.query_selector_all(".trailStop") else { return; };
+        let Some(index) = items.iter().position(|item| item.id() == active.id()) else { return; };
+        let rtl = list.matches(":dir(rtl)").unwrap_or(false);
+        let next = match key {
+            "Home" => 0,
+            "End" => items.len() - 1,
+            _ if (key == "ArrowLeft") != rtl => (index + items.len() - 1) % items.len(),
+            _ => (index + 1) % items.len(),
+        };
+        event.prevent_default();
+        items[next].focus();
+    }
+}
+</script>
+<style scoped>
+.trail { list-style-type: none; display: flex; align-items: center; margin: 0; padding: 0; }
+</style>

@@ -1,0 +1,91 @@
+<template>
+  <div class="row">
+    <div class="control">
+      <RSpinButton v-if="local" :label="name" :input-id="name" :increment-label="up" :decrement-label="down"
+        :default-empty="empty" :default-value="3" :min="1" :max="30" @update:value="request"/>
+      <RSpinButton v-else :label="name" :input-id="name" :increment-label="up" :decrement-label="down"
+        :value="value" :empty="empty" :min="1" :max="maximum" :step="step" :required="required" @update:value="request"/>
+    </div>
+    <!-- Keep the request trace available to inspect without changing the control layout. -->
+    <span class="history" :aria-label="trace">[{{ history }}]</span>
+  </div>
+</template>
+<script lang="rust">
+use rufluent::views::RSpinButton;
+struct Props { name: String }
+struct State {
+    value: f64, maximum: f64, step: f64, empty: bool, required: bool,
+    local: bool, other: bool, history: String,
+}
+impl Default for State {
+    fn default() -> Self {
+        Self { value: 3.0, maximum: 30.0, step: 1.0, empty: false, required: false,
+            local: false, other: false, history: String::new() }
+    }
+}
+fn up(props: &Props) -> String { format!("{} up", props.name) }
+fn down(props: &Props) -> String { format!("{} down", props.name) }
+fn trace(props: &Props) -> String { format!("{} requests", props.name) }
+fn mounted(state: &mut State, props: &Props) {
+    state.value = if props.name == "LowClear" { 2.0 } else { 3.0 };
+    state.maximum = 30.0;
+    state.step = if props.name == "Fraction" { 0.25 } else { 1.0 };
+    state.empty = props.name.starts_with("Empty");
+    state.local = matches!(props.name.as_str(), "Local" | "EmptyLocal");
+}
+impl State {
+    fn request(&mut self, value: f64, props: &Props, tasks: &mut Tasks<Self>) {
+        let first = self.history.is_empty();
+        self.history.push_str(&format!("{value},"));
+        let name = props.name.as_str();
+        if first {
+            match name {
+                "Async" | "Restore" | "Caption" | "ParentOnly" | "Clear" | "ClearRestore"
+                | "PreRestore" | "ChangeStep" | "ChangeMax" | "LowClear" => {
+                    tasks.after_action("first", 150, "update").expect("parent update");
+                }
+                _ => {}
+            }
+            match name {
+                "ClearRestore" | "ReturnRecover" | "Late" => {
+                    tasks.after_action("late", 450, "rewrite").expect("late update");
+                }
+                "PreRestore" => { tasks.after_action("late", 250, "rewrite").expect("early update"); }
+                _ => {}
+            }
+        }
+        if self.local || matches!(name, "Reject" | "RepeatedReject" | "EmptyReject" | "Caption" | "ParentOnly") {
+            return;
+        }
+        self.empty = false;
+        self.value = if first {
+            match name {
+                "Rewrite" | "Down" => 20.0,
+                "Fraction" => 8.5,
+                "Ceiling" => 30.0,
+                "Floor" => 1.0,
+                "Same" => 3.0,
+                "Return" | "ReturnRecover" => 2.0,
+                _ => value,
+            }
+        } else { value };
+    }
+    fn update(&mut self, props: &Props) {
+        match props.name.as_str() {
+            "Async" => self.rewrite(),
+            "Restore" => self.value = 3.0,
+            "Caption" => self.required = true,
+            "ParentOnly" => self.other = true,
+            "ChangeStep" => self.step = 2.0,
+            "ChangeMax" => self.maximum = 4.0,
+            _ => self.empty = true,
+        }
+    }
+    fn rewrite(&mut self) { self.value = 20.0; self.empty = false; }
+}
+</script>
+<style scoped>
+.row { display: flex; align-items: center; height: 32px; gap: 4px; }
+.control { width: 197px; flex-shrink: 0; }
+.history { width: 1px; height: 1px; overflow: hidden; white-space: nowrap; }
+</style>

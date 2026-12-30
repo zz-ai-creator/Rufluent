@@ -1,0 +1,55 @@
+[
+  {
+    "key": "Tab"
+  },
+  {
+    "assertFocused": "Save"
+  },
+  {
+    "key": "Enter"
+  },
+  {
+    "key": "Tab"
+  },
+  {
+    "assertFocused": "Save options"
+  },
+  {
+    "key": "Space"
+  },
+  {
+    "assertSemantics": {
+      "label": "Save options",
+      "role": "Button",
+      "expanded": true
+    }
+  },
+  {
+    "assertVisible": "Events P0M0."
+  },
+  {
+    "key": "Shift+Tab"
+  },
+  {
+    "assertFocused": "Save"
+  },
+  {
+    "key": "Tab"
+  },
+  {
+    "assertFocused": "Save options"
+  },
+  {
+    "key": "Enter"
+  },
+  {
+    "assertSemantics": {
+      "label": "Save options",
+      "role": "Button",
+      "expanded": false
+    }
+  },
+  {
+    "assertVisible": "Events P0M0M0."
+  }
+]

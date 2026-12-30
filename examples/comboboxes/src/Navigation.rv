@@ -1,0 +1,73 @@
+<template>
+  <window width="480px" height="520px" title="Combobox navigation">
+    <RFluentProvider>
+      <div class="page" @keydown.capture="mutate" @keyup.capture="rows">
+        <RButton>Before</RButton>
+        <RCombobox :disable-auto-focus="off" aria-label="Colors" placeholder="Choose a color" @input.capture="track" @open-change="opened" @option-select="record">
+          <ROption v-for="name in names" :key="name" :value="name">{{ name }}</ROption>
+        </RCombobox>
+        <RButton>After</RButton>
+        <span>Rows {{ options }}.</span><span>History {{ history }}.</span>
+      </div>
+    </RFluentProvider>
+  </window>
+</template>
+<script lang="rust">
+use rufluent::views::{RButton,RFluentProvider,RCombobox,ROption};
+struct State {
+    history: String,
+    options: String,
+    off: bool,
+    stop: bool,
+    cancel: bool,
+    names: Vec<String>,
+}
+impl Default for State {
+    fn default() -> Self {
+        Self { history: String::new(), options: String::new(), off: false, stop: false,
+            cancel: false, names: Self::original() }
+    }
+}
+impl State {
+    fn original() -> Vec<String> {
+        ["Amber", "Blue", "Coral", "Denim"].into_iter().map(str::to_owned).collect()
+    }
+    fn rows(&self, _event: KeyboardEvent, tasks: &mut Tasks<Self>) {
+        let document = tasks.host().document();
+        tasks.after_frame("read-options", move |state| {
+            let rows = document.query_selector_all("[role=option]").unwrap();
+            state.options = rows.iter().map(|row| row.text_content()).collect::<Vec<_>>().join(",");
+        }).unwrap();
+    }
+    fn mutate(&mut self, event: KeyboardEvent) {
+        let key = event.keyboard().key.as_str();
+        if key.len() != 1 || !key.as_bytes()[0].is_ascii_digit() {
+            if self.cancel { event.prevent_default(); }
+            return;
+        }
+        event.prevent_default();
+        if self.stop || matches!(key, "0" | "6" | "7") { event.stop_propagation(); }
+        match key {
+            "0" => self.cancel = !self.cancel,
+            "6" => self.off = !self.off,
+            "7" => self.stop = !self.stop,
+            "1" => {
+                self.names = Self::original();
+                self.names.extend((0..12).map(|i| format!("Extra{i}")));
+            }
+            "2" => self.names = vec!["Amber".into(), "Coral".into(), "Denim".into()],
+            "4" => self.names.clear(),
+            "8" => self.names = vec!["Denim".into(), "Blue".into(), "Amber".into(), "Coral".into()],
+            _ => self.names = Self::original(),
+        }
+    }
+    fn track(&mut self, event: InputEvent) { self.history.push_str(&format!("({})",event.target().value.as_deref().unwrap_or_default())); }
+    fn opened(&mut self, open: bool) { self.history.push(if open { '+' } else { '-' }); }
+    fn record(&mut self, _value: String, items: Vec<String>) {
+        self.history.push_str(&format!("[{}]",items.concat()));
+    }
+}
+</script>
+<style scoped>
+.page { display: flex; flex-direction: column; align-items: flex-start; padding: 24px; gap: 16px; }
+</style>

@@ -1,0 +1,45 @@
+<template>
+  <window title="Preedit keyboard events" width="600px" height="360px">
+    <div id="form" class="form" @keydown="bubble" @keyup="bubble">
+      <RInput id="name-field" input-id="name" label="Name" v-model="name"
+        @keydown="observe" @keyup="observe"/>
+      <RTextarea id="memo-field" textarea-id="memo" label="Memo" v-model="memo"
+        @keydown="observe" @keyup="observe"/>
+      <text>Keys {{ trace }}.</text>
+      <text>Model {{ name }}|{{ memo }}.</text>
+    </div>
+  </window>
+</template>
+<script lang="rust">
+use rufluent::views::{RInput, RTextarea};
+#[derive(Default)]
+struct State {
+    name: String,
+    memo: String,
+    trace: String,
+}
+impl State {
+    fn observe(&mut self, event: KeyboardEvent) {
+        if event.target().id == "memo" && event.keyboard().is_composing {
+            event.prevent_default();
+        }
+        self.record(event, true);
+    }
+    fn bubble(&mut self, event: KeyboardEvent) {
+        self.record(event, false);
+    }
+    fn record(&mut self, event: KeyboardEvent, wrapper: bool) {
+        let target = event.target();
+        let expected = if wrapper { format!("{}-field", target.id) } else { "form".into() };
+        let current = event.current_target().is_some_and(|node| node.id == expected);
+        let key = event.keyboard();
+        self.trace.push_str(&format!("{}:{}:{}:{}:{}{}{}{}{}|",
+            if wrapper { "wrapper" } else { "form" }, event.event_type(), key.key, target.id,
+            u8::from(current), u8::from(key.is_composing), u8::from(event.cancelable()),
+            u8::from(event.default_prevented()), u8::from(event.bubbles())));
+    }
+}
+</script>
+<style scoped>
+.form { display: flex; flex-direction: column; gap: 8px; padding: 16px; }
+</style>

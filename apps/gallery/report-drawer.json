@@ -1,0 +1,643 @@
+[
+  {
+    "click": "Cards"
+  },
+  {
+    "click": "Report details"
+  },
+  {
+    "advanceMs": 300
+  },
+  {
+    "assertVisible": "Report status"
+  },
+  {
+    "inspect": "Report navigation"
+  },
+  {
+    "click": "Export copy"
+  },
+  {
+    "click": "Done"
+  },
+  {
+    "advanceMs": 300
+  },
+  {
+    "assertHidden": "Report status"
+  },
+  {
+    "assertVisible": "Last action: Export"
+  },
+  {
+    "click": "Show details"
+  },
+  {
+    "advanceMs": 300
+  },
+  {
+    "assertVisible": "Report status"
+  },
+  {
+    "click": "Dismiss"
+  },
+  {
+    "advanceMs": 300
+  },
+  {
+    "assertHidden": "Report status"
+  },
+  {
+    "click": "Review report"
+  },
+  {
+    "advanceMs": 400
+  },
+  {
+    "assertVisible": "Report preview"
+  },
+  {
+    "assertFocused": "Close preview"
+  },
+  {
+    "key": "Tab"
+  },
+  {
+    "assertFocused": "Finish review"
+  },
+  {
+    "key": "Escape"
+  },
+  {
+    "advanceMs": 400
+  },
+  {
+    "assertHidden": "Report preview"
+  },
+  {
+    "assertFocused": null
+  },
+  {
+    "key": "Tab"
+  },
+  {
+    "assertFocused": "View notifications"
+  },
+  {
+    "key": "Shift+Tab"
+  },
+  {
+    "assertFocused": "Back to cards"
+  },
+  {
+    "click": "Edit feedback"
+  },
+  {
+    "advanceMs": 400
+  },
+  {
+    "assertVisible": "Report feedback"
+  },
+  {
+    "assertFocused": "Close editor"
+  },
+  {
+    "assertSemantics": {
+      "label": "Report feedback",
+      "role": "Dialog",
+      "ariaModal": true
+    }
+  },
+  {
+    "assertBounds": {
+      "label": "Report feedback",
+      "role": "Dialog",
+      "width": 320
+    }
+  },
+  {
+    "assertHidden": "Save or discard your changes first."
+  },
+  {
+    "assertValue": {
+      "role": "TextInput",
+      "label": "Reviewer note",
+      "value": ""
+    }
+  },
+  {
+    "key": "Tab"
+  },
+  {
+    "assertFocused": {
+      "role": "TextInput",
+      "label": "Reviewer note"
+    }
+  },
+  {
+    "key": "Tab"
+  },
+  {
+    "assertFocused": "Save feedback"
+  },
+  {
+    "key": "Tab"
+  },
+  {
+    "assertFocused": "Discard"
+  },
+  {
+    "key": "Tab"
+  },
+  {
+    "assertFocused": "Close editor"
+  },
+  {
+    "key": "Escape"
+  },
+  {
+    "advanceMs": 400
+  },
+  {
+    "assertHidden": "Report feedback"
+  },
+  {
+    "assertHidden": "Save feedback"
+  },
+  {
+    "assertVisible": "Edit feedback"
+  },
+  {
+    "assertFocused": null
+  },
+  {
+    "key": "Tab"
+  },
+  {
+    "assertFocused": "View notifications"
+  },
+  {
+    "key": "Shift+Tab"
+  },
+  {
+    "assertFocused": "Back to cards"
+  },
+  {
+    "click": "Edit feedback"
+  },
+  {
+    "advanceMs": 400
+  },
+  {
+    "assertVisible": "Report feedback"
+  },
+  {
+    "assertFocused": "Close editor"
+  },
+  {
+    "assertSemantics": {
+      "label": "Report feedback",
+      "role": "Dialog",
+      "ariaModal": true
+    }
+  },
+  {
+    "assertBounds": {
+      "label": "Report feedback",
+      "role": "Dialog",
+      "width": 320
+    }
+  },
+  {
+    "assertHidden": "Save or discard your changes first."
+  },
+  {
+    "assertValue": {
+      "role": "TextInput",
+      "label": "Reviewer note",
+      "value": ""
+    }
+  },
+  {
+    "key": "Tab"
+  },
+  {
+    "assertFocused": {
+      "role": "TextInput",
+      "label": "Reviewer note"
+    }
+  },
+  {
+    "type": "Check totals"
+  },
+  {
+    "assertValue": {
+      "role": "TextInput",
+      "label": "Reviewer note",
+      "value": "Check totals"
+    }
+  },
+  {
+    "assertHidden": "Save or discard your changes first."
+  },
+  {
+    "key": "Escape"
+  },
+  {
+    "assertVisible": "Report feedback"
+  },
+  {
+    "assertVisible": "Save or discard your changes first."
+  },
+  {
+    "assertValue": {
+      "role": "TextInput",
+      "label": "Reviewer note",
+      "value": "Check totals"
+    }
+  },
+  {
+    "inspect": {
+      "label": "Reviewer note",
+      "role": "TextInput"
+    }
+  },
+  {
+    "click": "Save feedback"
+  },
+  {
+    "advanceMs": 400
+  },
+  {
+    "assertHidden": "Report feedback"
+  },
+  {
+    "assertHidden": "Save feedback"
+  },
+  {
+    "assertVisible": "Edit feedback"
+  },
+  {
+    "assertVisible": "Last action: Saved feedback"
+  },
+  {
+    "click": "Edit feedback"
+  },
+  {
+    "advanceMs": 400
+  },
+  {
+    "assertVisible": "Report feedback"
+  },
+  {
+    "assertFocused": "Close editor"
+  },
+  {
+    "assertSemantics": {
+      "label": "Report feedback",
+      "role": "Dialog",
+      "ariaModal": true
+    }
+  },
+  {
+    "assertBounds": {
+      "label": "Report feedback",
+      "role": "Dialog",
+      "width": 320
+    }
+  },
+  {
+    "assertHidden": "Save or discard your changes first."
+  },
+  {
+    "assertValue": {
+      "role": "TextInput",
+      "label": "Reviewer note",
+      "value": "Check totals"
+    }
+  },
+  {
+    "key": "Tab"
+  },
+  {
+    "assertFocused": {
+      "role": "TextInput",
+      "label": "Reviewer note"
+    }
+  },
+  {
+    "key": "Control+a"
+  },
+  {
+    "type": "Check dates"
+  },
+  {
+    "assertValue": {
+      "role": "TextInput",
+      "label": "Reviewer note",
+      "value": "Check dates"
+    }
+  },
+  {
+    "assertHidden": "Save or discard your changes first."
+  },
+  {
+    "pointerMove": [
+      92,
+      320
+    ]
+  },
+  {
+    "pointerDown": [
+      92,
+      320
+    ]
+  },
+  {
+    "pointerUp": [
+      92,
+      320
+    ]
+  },
+  {
+    "assertVisible": "Report feedback"
+  },
+  {
+    "assertVisible": "Save or discard your changes first."
+  },
+  {
+    "assertValue": {
+      "role": "TextInput",
+      "label": "Reviewer note",
+      "value": "Check dates"
+    }
+  },
+  {
+    "inspect": {
+      "label": "Reviewer note",
+      "role": "TextInput"
+    }
+  },
+  {
+    "click": "Discard"
+  },
+  {
+    "advanceMs": 400
+  },
+  {
+    "assertHidden": "Report feedback"
+  },
+  {
+    "assertHidden": "Save feedback"
+  },
+  {
+    "assertVisible": "Edit feedback"
+  },
+  {
+    "click": "Edit feedback"
+  },
+  {
+    "advanceMs": 400
+  },
+  {
+    "assertVisible": "Report feedback"
+  },
+  {
+    "assertFocused": "Close editor"
+  },
+  {
+    "assertSemantics": {
+      "label": "Report feedback",
+      "role": "Dialog",
+      "ariaModal": true
+    }
+  },
+  {
+    "assertBounds": {
+      "label": "Report feedback",
+      "role": "Dialog",
+      "width": 320
+    }
+  },
+  {
+    "assertHidden": "Save or discard your changes first."
+  },
+  {
+    "assertValue": {
+      "role": "TextInput",
+      "label": "Reviewer note",
+      "value": "Check totals"
+    }
+  },
+  {
+    "key": "Tab"
+  },
+  {
+    "assertFocused": {
+      "role": "TextInput",
+      "label": "Reviewer note"
+    }
+  },
+  {
+    "key": "Control+a"
+  },
+  {
+    "type": "Check dates"
+  },
+  {
+    "assertHidden": "Save or discard your changes first."
+  },
+  {
+    "click": "Close editor"
+  },
+  {
+    "assertVisible": "Report feedback"
+  },
+  {
+    "assertVisible": "Save or discard your changes first."
+  },
+  {
+    "assertValue": {
+      "role": "TextInput",
+      "label": "Reviewer note",
+      "value": "Check dates"
+    }
+  },
+  {
+    "inspect": {
+      "label": "Reviewer note",
+      "role": "TextInput"
+    }
+  },
+  {
+    "click": "Discard"
+  },
+  {
+    "advanceMs": 400
+  },
+  {
+    "assertHidden": "Report feedback"
+  },
+  {
+    "assertHidden": "Save feedback"
+  },
+  {
+    "assertVisible": "Edit feedback"
+  },
+  {
+    "click": "Edit feedback"
+  },
+  {
+    "advanceMs": 400
+  },
+  {
+    "assertVisible": "Report feedback"
+  },
+  {
+    "assertFocused": "Close editor"
+  },
+  {
+    "assertSemantics": {
+      "label": "Report feedback",
+      "role": "Dialog",
+      "ariaModal": true
+    }
+  },
+  {
+    "assertBounds": {
+      "label": "Report feedback",
+      "role": "Dialog",
+      "width": 320
+    }
+  },
+  {
+    "assertHidden": "Save or discard your changes first."
+  },
+  {
+    "assertValue": {
+      "role": "TextInput",
+      "label": "Reviewer note",
+      "value": "Check totals"
+    }
+  },
+  {
+    "pointerMove": [
+      92,
+      320
+    ]
+  },
+  {
+    "pointerDown": [
+      92,
+      320
+    ]
+  },
+  {
+    "pointerUp": [
+      92,
+      320
+    ]
+  },
+  {
+    "advanceMs": 400
+  },
+  {
+    "assertHidden": "Report feedback"
+  },
+  {
+    "assertHidden": "Save feedback"
+  },
+  {
+    "assertVisible": "Edit feedback"
+  },
+  {
+    "assertFocused": null
+  },
+  {
+    "key": "Tab"
+  },
+  {
+    "assertFocused": "View notifications"
+  },
+  {
+    "click": "Show details"
+  },
+  {
+    "advanceMs": 300
+  },
+  {
+    "assertVisible": "Report status"
+  },
+  {
+    "assertHidden": "Edit feedback"
+  },
+  {
+    "click": "Done"
+  },
+  {
+    "advanceMs": 300
+  },
+  {
+    "assertHidden": "Report status"
+  },
+  {
+    "assertVisible": "Edit feedback"
+  },
+  {
+    "click": "Edit feedback"
+  },
+  {
+    "advanceMs": 400
+  },
+  {
+    "assertVisible": "Report feedback"
+  },
+  {
+    "assertFocused": "Close editor"
+  },
+  {
+    "assertSemantics": {
+      "label": "Report feedback",
+      "role": "Dialog",
+      "ariaModal": true
+    }
+  },
+  {
+    "assertBounds": {
+      "label": "Report feedback",
+      "role": "Dialog",
+      "width": 320
+    }
+  },
+  {
+    "assertHidden": "Save or discard your changes first."
+  },
+  {
+    "assertValue": {
+      "role": "TextInput",
+      "label": "Reviewer note",
+      "value": "Check totals"
+    }
+  },
+  {
+    "click": "Close editor"
+  },
+  {
+    "advanceMs": 400
+  },
+  {
+    "assertHidden": "Report feedback"
+  },
+  {
+    "assertHidden": "Save feedback"
+  },
+  {
+    "assertVisible": "Edit feedback"
+  },
+  {
+    "click": "Back to cards"
+  },
+  {
+    "assertVisible": "Project cards"
+  }
+]

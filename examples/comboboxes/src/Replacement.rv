@@ -1,0 +1,118 @@
+<template>
+  <window title="Combobox replacement" width="620px" height="520px">
+    <RFluentProvider>
+      <div class="page" @input="typed" @change="changed" @focusin="focused" @focusout="focused" @keyup="released">
+        <div class="modes">
+          <RButton @click="local()">Local</RButton>
+          <RButton @click="accept()">Accept</RButton>
+          <RButton @click="reject()">Reject</RButton>
+          <RButton @click="rewrite()">Rewrite</RButton>
+        </div>
+        <RCombobox aria-label="Colors" placeholder="Choose a color"
+          :value="caption" :selected-options="choices" @input.capture="track"
+          @open-change="opened" @option-select="record">
+          <ROption value="A">Amber</ROption>
+          <ROption value="B">Blue</ROption>
+          <ROption value="C" disabled>Coral</ROption>
+          <ROption value="D">Denim</ROption>
+        </RCombobox>
+        <RButton>Done</RButton>
+        <span>Mode {{ mode }}.</span>
+        <span>Model {{ model }}.</span>
+        <span>History {{ history }}.</span>
+        <span>Events {{ events }}.</span>
+        <span>Options {{ options }}.</span>
+        <span>Preedit {{ range }}.</span>
+      </div>
+    </RFluentProvider>
+  </window>
+</template>
+<script lang="rust">
+use rufluent::views::{RButton, RCombobox, RFluentProvider, ROption};
+
+#[derive(Default)]
+struct State {
+    mode: String,
+    value: Option<String>,
+    selected: Option<Vec<String>>,
+    history: String,
+    events: String,
+    options: String,
+    range: String,
+}
+
+fn init() -> State { State { mode: "Local".into(), ..Default::default() } }
+
+impl State {
+    fn reset(&mut self, mode: &str) {
+        self.mode = mode.into();
+        self.value = (mode != "Local").then(|| "Blue".into());
+        self.selected = (mode != "Local").then(|| vec!["B".into()]);
+        self.history.clear();
+        self.events.clear();
+    }
+    fn local(&mut self) { self.reset("Local"); }
+    fn accept(&mut self) { self.reset("Accept"); }
+    fn reject(&mut self) { self.reset("Reject"); }
+    fn rewrite(&mut self) { self.reset("Rewrite"); }
+    fn caption(&self) -> Option<String> { self.value.clone() }
+    fn choices(&self) -> Option<Vec<String>> { self.selected.clone() }
+    fn model(&self) -> String {
+        format!("{}|{}", self.value.as_deref().unwrap_or_default(), self.selected.as_deref().unwrap_or_default().concat())
+    }
+    fn track(&mut self, event: InputEvent) {
+        let text = event.target().value.clone().unwrap_or_default();
+        self.history.push_str(&format!("({text})"));
+        match self.mode.as_str() {
+            "Accept" => self.value = Some(text),
+            "Rewrite" => self.value = Some("Denim".into()),
+            _ => {}
+        }
+    }
+    fn opened(&mut self, open: bool) { self.history.push(if open { '+' } else { '-' }); }
+    fn record(&mut self, _value: String, options: Vec<String>) {
+        self.history.push_str(&format!("[{}]", options.concat()));
+        if self.mode == "Accept" {
+            self.value = Some(match options.first().map(String::as_str) {
+                Some("A") => "Amber",
+                Some("B") => "Blue",
+                Some("D") => "Denim",
+                _ => "",
+            }.into());
+            self.selected = Some(options);
+        }
+    }
+    // Hidden options are DOM nodes. Check them separately from visible accessibility roles.
+    fn read_options(&self, tasks: &mut Tasks<Self>) {
+        let document = tasks.host().document();
+        tasks.after_frame("options", move |state| {
+            let options = document.query_selector_all("[role=option]").unwrap();
+            state.options = options.iter().map(|node| {
+                let selected = node.get_attribute("aria-selected").unwrap_or_default();
+                format!("{}={selected}", node.text_content())
+            }).collect::<Vec<_>>().join(",");
+        }).unwrap();
+    }
+    fn focused(&mut self, _event: FocusEvent, tasks: &mut Tasks<Self>) { self.read_options(tasks); }
+    fn released(&mut self, _event: KeyboardEvent, tasks: &mut Tasks<Self>) { self.read_options(tasks); }
+    fn typed(&mut self, event: InputEvent, tasks: &mut Tasks<Self>) {
+        self.events.push_str(&format!("I{}|", event.target().value.as_deref().unwrap_or_default()));
+        self.read_options(tasks);
+        if event.is_composing() {
+            let field = event.target().as_element().unwrap();
+            tasks.after_frame("preedit", move |state| {
+                if let Some([start, end]) = field.selection() {
+                    state.range = format!("{start},{end}");
+                }
+            }).unwrap();
+        }
+    }
+    fn changed(&mut self, event: Event) {
+        self.events.push_str(&format!("C{}|", event.target().value.as_deref().unwrap_or_default()));
+    }
+}
+</script>
+<style scoped>
+.page { display: flex; flex-direction: column; align-items: flex-start; padding: 20px; gap: 12px; }
+.modes { display: flex; gap: 8px; }
+</style>

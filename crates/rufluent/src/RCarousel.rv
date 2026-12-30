@@ -1,0 +1,113 @@
+<template>
+  <div class="carousel" role="region" :aria-label="aria_label" :id="root_id" @click="activate"
+    @mouseover="hover" @mouseleave="leave()" @focusin="entered" @focusout="departed"><slot/></div>
+</template>
+<script lang="rust">
+struct Props { aria_label: String, count: i32, autoplay_interval: Option<i32>, active_index: Option<i32>, default_active_index: Option<i32>, circular: Option<bool> }
+struct State { root_id: String, local: i32, controlled: Option<i32>, playing: bool, hover_pause: bool, focus_pause: bool }
+impl Default for State {
+    fn default() -> Self {
+        use std::sync::atomic::{AtomicU64,Ordering};
+        static NEXT: AtomicU64 = AtomicU64::new(1);
+        Self { root_id: format!("carousel-{}", NEXT.fetch_add(1,Ordering::Relaxed)), local: 0, controlled: None, playing: false, hover_pause: false, focus_pause: false }
+    }
+}
+fn mounted(state: &mut State, props: &Props) {
+    state.local = props.active_index.or(props.default_active_index).unwrap_or(0);
+    state.controlled = props.active_index;
+}
+fn props_changed(state: &mut State, props: &Props) {
+    if state.controlled != props.active_index {
+        state.controlled = props.active_index;
+        if let Some(index) = props.active_index { state.local = index; }
+    }
+    state.local = state.local.clamp(0,(props.count-1).max(0));
+}
+enum Emit { ActiveIndexChange(i32), UpdateActiveIndex(i32) }
+fn provide_slide_count(props: &Props) -> i32 { props.count }
+fn provide_slide_loop(props: &Props) -> bool { props.circular.unwrap_or(false) }
+impl State {
+    fn provide_slide_root(&self) -> String { self.root_id.clone() }
+    // A scroll request moves the viewport even if a controlled nav keeps its selection.
+    fn provide_visible_slide(&self, props: &Props) -> i32 {
+        self.local.clamp(0,(props.count-1).max(0))
+    }
+    fn provide_slide_index(&self, props: &Props) -> i32 {
+        props.active_index.unwrap_or(self.local).clamp(0,(props.count-1).max(0))
+    }
+    fn provide_slide_playing(&self) -> bool { self.playing }
+    fn schedule(&self, props: &Props, tasks: &mut Tasks<Self>) {
+        tasks.cancel("rotation");
+        if self.playing && !self.hover_pause && !self.focus_pause && props.count > 1 {
+            let delay = props.autoplay_interval.unwrap_or(4000).max(1);
+            tasks.after_action("rotation", delay as _, "tick").expect("carousel timer");
+        }
+    }
+    fn tick(&mut self, props: &Props, tasks: &mut Tasks<Self>) -> Vec<Emit> {
+        if !self.playing || self.hover_pause || self.focus_pause || props.count <= 1 { return vec![]; }
+        let next = (self.provide_visible_slide(props)+1) % props.count;
+        self.local = next;
+        self.schedule(props,tasks);
+        vec![Emit::UpdateActiveIndex(next), Emit::ActiveIndexChange(next)]
+    }
+    fn hover(&mut self, event: MouseEvent, props: &Props, tasks: &mut Tasks<Self>) {
+        let inside = event.target().as_element().is_some_and(|node| node.closest(".slideViewport").ok().flatten().is_some());
+        if self.hover_pause != inside {
+            self.hover_pause = inside;
+            self.schedule(props,tasks);
+        }
+    }
+    fn leave(&mut self, props: &Props, tasks: &mut Tasks<Self>) {
+        if self.hover_pause { self.hover_pause = false; self.schedule(props,tasks); }
+    }
+    fn entered(&mut self, event: FocusEvent, props: &Props, tasks: &mut Tasks<Self>) {
+        if event.target().as_element().is_some_and(|node| node.closest(".slideViewport").ok().flatten().is_some()) {
+            self.focus_pause = true;
+            self.schedule(props,tasks);
+        }
+    }
+    fn departed(&mut self, event: FocusEvent, props: &Props, tasks: &mut Tasks<Self>) {
+        if self.focus_pause && !event.related_target().and_then(|t|t.as_element()).is_some_and(|node| node.closest(".slideViewport").ok().flatten().is_some()) {
+            self.focus_pause = false;
+            self.schedule(props,tasks);
+        }
+    }
+    fn activate(&mut self, event: PointerEvent, props: &Props, tasks: &mut Tasks<Self>) -> Vec<Emit> {
+        if event.default_prevented() || props.count < 1 { return vec![]; }
+        let Some(target) = event.target().as_element() else { return vec![]; };
+        let Ok(Some(cmd)) = target.closest(".slideCommand") else { return vec![]; };
+        let Ok(Some(root)) = cmd.closest(".carousel") else { return vec![]; };
+        if root.id() != self.root_id { return vec![]; }
+        let index = self.provide_visible_slide(props);
+        let action = if cmd.matches(".playback").unwrap_or(false) { "rotate".into() } else { cmd.get_attribute("value").unwrap_or_default() };
+        let next = match action.as_str() {
+            "rotate" => {
+                self.playing = !self.playing;
+                self.schedule(props,tasks);
+                return vec![];
+            }
+            "prev" => index - 1,
+            "next" => index + 1,
+            s => match s.parse::<i32>() { Ok(n) => n, Err(_) => return vec![] },
+        };
+        let circular = provide_slide_loop(props);
+        let next = if circular { next.rem_euclid(props.count) } else { next.clamp(0,props.count-1) };
+        self.local = next;
+        self.schedule(props,tasks);
+        if props.count > 1 {
+            let swap = (action == "next" && next == props.count - 1) || (action == "prev" && next == 0);
+            if swap && !circular {
+                let doc = tasks.host().document();
+                tasks.after_frame("edge", move |state| {
+                    let direction = if next == 0 { "next" } else { "prev" };
+                    if let Some(el) = doc.get_element_by_id(&format!("{}-{direction}",state.root_id)) { el.focus(); }
+                }).expect("schedule focus after reaching a carousel boundary");
+            }
+        }
+        vec![Emit::UpdateActiveIndex(next), Emit::ActiveIndexChange(next)]
+    }
+}
+</script>
+<style scoped>
+.carousel { overflow: hidden; display: flex; flex-direction: column; width: 100%; }
+</style>

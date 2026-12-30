@@ -1,0 +1,133 @@
+<template>
+  <window title="Event delivery" width="680px" height="560px">
+    <div class="events" id="form" @input="bubble" @change="commit">
+      <RInput id="field" input-id="name" label="Name" v-model="name"
+        @beforeinput="guard" @input="observe" @change="committed"/>
+      <RButton id="save" @click="activate">Save</RButton>
+      <RButton id="locked" :disabled="true" @click="activate">Locked</RButton>
+      <span>Events{{ log }}|end</span>
+      <span>Value {{ name }}|end</span>
+      <span>Order {{ order }}|end</span>
+      <span>Bubble{{ bubble_values }}|end</span>
+      <span>Changes{{ changes }}|end</span>
+      <RInput id="reject-field" label="Rejected" input-id="rejected" :model-value="fixed"
+        @update:modelValue="request" @input="attempt"/>
+      <RTextarea id="memo-field" textarea-id="memo-editor" label="Memo" @input="observe_memo" v-model="memo" @beforeinput="line_limit" @change="memo_commit"/>
+      <span>Memo events{{ memo_events }}|end</span>
+      <span>Breaks{{ breaks }}|end</span>
+      <span>Parent {{ fixed }}|end</span>
+      <span>Attempts{{ attempts }}|end</span>
+    </div>
+  </window>
+</template>
+<script lang="rust">
+use rufluent::views::{RButton, RInput, RTextarea};
+#[derive(Default)]
+struct State { bubble_values: String, memo_events: String, memo: String, breaks: String, name: String, log: String, changes: String, order: String, fixed: String, attempts: String }
+fn init() -> State { State { fixed: "Base".into(), ..Default::default() } }
+impl State {
+    fn line_limit(&mut self, event: InputEvent) {
+        if event.input_type() == "insertLineBreak" {
+            if event.event_type() != "beforeinput" || event.data().is_some() || !event.cancelable() {
+                self.breaks.push_str(" invalid");
+            }
+            if self.memo.contains('\n') {
+                event.prevent_default();
+                if event.default_prevented() { self.breaks.push_str(" blocked"); }
+            }
+        }
+    }
+    fn memo_commit(&mut self, event: Event) {
+        if event.event_type() != "change" || !event.bubbles() || event.cancelable()
+            || event.current_target().unwrap().id != "memo-field" || event.target().id != "memo-editor"
+            || event.target().value.as_ref() != Some(&self.memo) {
+            self.memo_events.push_str(" invalid");
+        }
+        self.memo_events.push_str(" change");
+    }
+    fn request(&mut self, value: String) {
+        self.attempts.push_str(&format!(" update-{value}"));
+    }
+    fn attempt(&mut self, event: InputEvent) {
+        let value = event.target().value.clone().expect("editor value");
+        if event.event_type() != "input" || event.target().id != "rejected"
+            || event.current_target().unwrap().id != "reject-field" {
+            self.attempts.push_str(" invalid");
+        }
+        self.attempts.push_str(&format!(" input-{value}"));
+    }
+    fn guard(&mut self, event: InputEvent) {
+        if event.event_type() != "beforeinput" || event.current_target().unwrap().id != "field"
+            || event.target().id != "name" || !event.cancelable() {
+            self.changes.push_str(" invalid");
+        }
+        if event.data() == Some("X") {
+            event.prevent_default();
+            if event.default_prevented() {
+                self.changes.push_str(" blocked");
+            }
+        }
+    }
+    fn committed(&mut self, event: Event) {
+        if event.event_type() != "change" || !event.bubbles() || event.cancelable()
+            || event.current_target().unwrap().id != "field" || event.target().id != "name"
+            || event.target().value.as_ref() != Some(&self.name) {
+            self.changes.push_str(" invalid");
+        }
+        self.order.push('C');
+    }
+    fn observe(&mut self, event: InputEvent) {
+        self.order.push('I');
+        self.changes.push_str(&format!(" {}", self.name));
+        if event.event_type() != "input" || !event.bubbles() || event.cancelable() || event.target().id != "name"
+            || event.current_target().unwrap().id != "field"
+            || event.target().value.as_ref() != Some(&self.name) {
+            self.log.push_str(" invalid");
+        }
+        self.log.push_str(&format!(" {}-{}",event.event_type(),event.target().id));
+    }
+    fn observe_memo(&mut self, event: InputEvent) {
+        if event.event_type() != "input" || !event.bubbles() || event.cancelable()
+            || event.current_target().unwrap().id != "memo-field" || event.target().id != "memo-editor"
+            || event.target().value.as_ref() != Some(&self.memo) {
+            self.memo_events.push_str(" invalid");
+        }
+        if event.is_composing() { self.breaks.push_str(" invalid"); }
+        self.breaks.push_str(&format!(" {}-{}", event.input_type(), event.data().unwrap_or("null")));
+        self.memo_events.push_str(" input");
+    }
+    fn bubble(&mut self, event: InputEvent) {
+        if event.event_type() != "input" || !event.bubbles() || event.cancelable()
+            || event.current_target().unwrap().id != "form" {
+            self.bubble_values.push_str(" invalid");
+        }
+        let value = event.target().value.clone().expect("editor value");
+        self.bubble_values.push_str(&format!(" {}-{}", event.target().id, value.replace('\n', "/")));
+    }
+    fn commit(&mut self, event: Event) {
+        if event.target().id == "memo-editor" {
+            if event.event_type() != "change" || !event.bubbles() || event.cancelable()
+                || event.current_target().unwrap().id != "form" || event.target().value.as_ref() != Some(&self.memo) {
+                self.memo_events.push_str(" invalid");
+            }
+            self.memo_events.push_str(" form");
+            return;
+        }
+        self.order.push('F');
+        if event.event_type() != "change" || event.target().id != "name" || !event.bubbles() || event.cancelable() || event.current_target().unwrap().id != "form"
+            || event.target().value.as_ref() != Some(&self.name) {
+            self.log.push_str(" invalid");
+        }
+        self.log.push_str(&format!(" {}-{}",event.event_type(),event.target().id));
+    }
+    fn activate(&mut self, event: PointerEvent) {
+        if !event.bubbles() || !event.cancelable() {
+            self.log.push_str(" invalid");
+        }
+        self.log.push_str(&format!(" {}-{}",event.event_type(),event.current_target().unwrap().id));
+    }
+}
+</script>
+<style scoped>
+.events { display: flex; flex-direction: column; gap: 8px; padding: 16px; }
+</style>

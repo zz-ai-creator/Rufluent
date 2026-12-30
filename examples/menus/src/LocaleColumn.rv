@@ -1,0 +1,60 @@
+<template>
+  <div class="column">
+    <RMenuList aria-label="Document">
+      <RMenuItem>{{ open_file }}<template #secondaryContent>Ctrl+O</template></RMenuItem>
+      <RMenuItem>
+        {{ export_pdf }}
+        <template #subText>{{ export_hint }}</template>
+        <template #secondaryContent>Ctrl+Shift+E</template>
+      </RMenuItem>
+      <RMenuItem :has-submenu="true">{{ recent }}<template #subText>{{ timestamp }}</template></RMenuItem>
+      <RMenuItemCheckbox name="view" value="comments" :checked="true">
+        {{ comments }}<template #secondaryContent>Ctrl+K Ctrl+C</template>
+      </RMenuItemCheckbox>
+      <RMenuItemLink href="#guide">{{ manual }}<template #secondaryContent>F1</template></RMenuItemLink>
+      <RMenuItem :disabled="true">{{ remove }}<template #secondaryContent>{{ delete_key }}</template></RMenuItem>
+      <RMenuItem :has-submenu="true">{{ permissions }}</RMenuItem>
+      <RMenuItem>{{ version }}</RMenuItem>
+    </RMenuList>
+  </div>
+</template>
+<script lang="rust">
+use rufluent::views::{RMenuItem, RMenuItemCheckbox, RMenuItemLink, RMenuList};
+struct Props { language: i32 }
+fn open_file(props: &Props) -> String {
+    ["Open", "فتح مستند من مساحة العمل المشتركة", "פתיחה"][props.language as usize].into()
+}
+fn export_pdf(props: &Props) -> String {
+    ["Export a copy as PDF", "تصدير نسخة بصيغة PDF", "ייצוא עותק של המסמך בפורמט PDF"][props.language as usize].into()
+}
+fn export_hint(props: &Props) -> String {
+    ["Keep comments", "الاحتفاظ بالتعليقات والتغييرات الأخيرة", "כולל הערות"][props.language as usize].into()
+}
+fn recent(props: &Props) -> String {
+    ["Recently opened documents", "المستندات الأخيرة", "מסמכים שנפתחו לאחרונה בפרויקט"][props.language as usize].into()
+}
+fn timestamp(props: &Props) -> String {
+    ["Today, 12:30", "اليوم، 12:30", "היום, 12:30"][props.language as usize].into()
+}
+fn comments(props: &Props) -> String {
+    ["Show document comments", "عرض التعليقات", "הצגת כל ההערות במסמך"][props.language as usize].into()
+}
+fn manual(props: &Props) -> String {
+    ["Help", "دليل استخدام التطبيق (2026)", "מדריך למשתמש (2026)"][props.language as usize].into()
+}
+fn remove(props: &Props) -> String {
+    ["Remove from shared documents", "إزالة من المستندات المشتركة", "הסרה"][props.language as usize].into()
+}
+fn delete_key(props: &Props) -> String {
+    ["Delete", "حذف", "מחיקה"][props.language as usize].into()
+}
+fn permissions(props: &Props) -> String {
+    ["Manage access", "إدارة أذونات الوصول إلى المجلد المشترك", "ניהול גישה"][props.language as usize].into()
+}
+fn version(props: &Props) -> String {
+    ["Version 2.1 (2026)", "الإصدار 2.1 (2026)", "גרסה 2.1 (2026)"][props.language as usize].into()
+}
+</script>
+<style scoped>
+.column { display: flex; flex-direction: column; width: 260px; }
+</style>

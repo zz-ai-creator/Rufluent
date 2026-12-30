@@ -1,0 +1,24 @@
+<template>
+  <window title="Inline surface" width="580px" height="360px">
+    <RFluentProvider>
+      <div class="demo">
+        <RPopoverProvider :open="open" size="small" appearance="brand">
+          <RPopoverTrigger @click="toggle()">View details</RPopoverTrigger>
+          <RPopoverSurface v-if="open" aria-label="Update"><span>Ready to share</span></RPopoverSurface>
+        </RPopoverProvider>
+        <RButton>After</RButton>
+      </div>
+    </RFluentProvider>
+  </window>
+</template>
+<script lang="rust">
+use rufluent::views::{RPopoverProvider,RPopoverTrigger,RPopoverSurface,RButton,RFluentProvider};
+#[derive(Default)]
+struct State { open: bool }
+impl State {
+    fn toggle(&mut self) { self.open = !self.open; }
+}
+</script>
+<style scoped>
+.demo { padding:36px; display:flex; flex-direction:column; align-items:flex-start; gap:28px; }
+</style>

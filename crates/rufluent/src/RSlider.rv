@@ -1,0 +1,203 @@
+<template>
+  <div class="slider" :class="{ small: compact, vertical: vertical, locked: disabled }">
+    <div v-if="keyboard_focus" class="focus" aria-hidden="true"/>
+    <input type="range" class="range" :aria-label="label" :id="editor_id"
+      :aria-labelledby="labelled_by" :aria-describedby="described_by"
+      :min="minimum" :max="maximum" :step="increment" :value="current"
+      :disabled="disabled" @focus="entered" @blur="left" @input="slide"/>
+    <div class="rail" aria-hidden="true">
+      <div class="segments">
+        <div class="end"/>
+        <div class="fill" :style="{ width: fill_width, height: fill_height }"/>
+      </div>
+      <div class="ticks" :style="{ backgroundImage: ticks }"/>
+      <div class="tail"/>
+      <div class="position" :style="{ width: fill_width, height: fill_height }">
+        <div class="knob"><div class="rim"/></div>
+      </div>
+    </div>
+  </div>
+</template>
+<script lang="rust">
+struct Props {
+    label: Option<String>,
+    input_id: Option<String>,
+    size: Option<String>,
+    disabled: Option<bool>,
+    vertical: Option<bool>,
+    value: Option<f64>,
+    default_value: Option<f64>,
+    min: Option<f64>,
+    max: Option<f64>,
+    step: Option<f64>,
+}
+struct Inject {
+    field_id: Option<String>,
+    field_size: Option<String>,
+    field_labelled_by: Option<String>,
+    field_described_by: Option<String>,
+}
+fn editor_id(props: &Props, ctx: &Inject) -> String {
+    props.input_id.clone().or_else(|| ctx.field_id.clone()).unwrap_or_default()
+}
+fn labelled_by(ctx: &Inject) -> String { ctx.field_labelled_by.clone().unwrap_or_default() }
+fn described_by(ctx: &Inject) -> String { ctx.field_described_by.clone().unwrap_or_default() }
+fn compact(props: &Props, ctx: &Inject) -> bool {
+    props.size.as_deref().or(ctx.field_size.as_deref()) == Some("small")
+}
+fn minimum(props: &Props) -> f64 { props.min.unwrap_or(0.0) }
+fn maximum(props: &Props) -> f64 { props.max.unwrap_or(100.0).max(minimum(props)) }
+fn increment(props: &Props) -> f64 { props.step.filter(|v| *v > 0.0).unwrap_or(1.0) }
+
+fn ticks(props: &Props) -> String {
+    let span = maximum(props) - minimum(props);
+    let Some(step) = props.step.filter(|s| *s > 0.0 && span > 0.0) else {
+        return "none".into();
+    };
+    let direction = if props.vertical.unwrap_or(false) { "top" } else { "right" };
+    let period = step / span * 100.0;
+    let start = format!("calc({period}% - 1px)");
+    let color = "light-dark(#ffffff,#292929)";
+    format!("repeating-linear-gradient(to {direction}, transparent 0%, transparent {start}, {color} {start}, {color} {period}%)")
+}
+
+enum Emit { UpdateValue(f64) }
+#[derive(Default)]
+struct State { local: f64, navigating: bool, keyboard_focus: bool }
+fn mounted(state: &mut State, props: &Props, tasks: &mut Tasks<State>) {
+    state.local = props.default_value.unwrap_or_default();
+    tasks.listen_document("navigation", "keydown", true, "origin").unwrap();
+    tasks.listen_document("pointer", "mousedown", true, "pointer").unwrap();
+}
+impl State {
+    // Editing a value with arrows does not start keyboard navigation.
+    fn origin(&mut self, event: KeyboardEvent) {
+        let editing = event.target().as_element().is_some_and(|node| {
+            node.matches("input").unwrap_or(false) || node.matches("textarea").unwrap_or(false)
+                || node.get_attribute("contenteditable").is_some_and(|v| v != "false")
+        });
+        if event.keyboard().key == "Tab" || !editing { self.navigating = true; }
+    }
+    fn pointer(&mut self, _event: MouseEvent) {
+        self.navigating = false;
+        self.keyboard_focus = false;
+    }
+    fn entered(&mut self, _event: FocusEvent) { self.keyboard_focus = self.navigating; }
+    fn left(&mut self, _event: FocusEvent) { self.keyboard_focus = false; }
+
+    fn current(&self, props: &Props) -> f64 {
+        props.value.unwrap_or(self.local).clamp(minimum(props), maximum(props))
+    }
+    fn percent(&self, props: &Props) -> String {
+        let span = maximum(props) - minimum(props);
+        let fraction = if span > 0.0 { (self.current(props) - minimum(props)) / span } else { 0.0 };
+        format!("{}%", fraction * 100.0)
+    }
+    fn fill_width(&self, props: &Props) -> String {
+        if props.vertical.unwrap_or(false) { "100%".into() } else { self.percent(props) }
+    }
+    fn fill_height(&self, props: &Props) -> String {
+        if props.vertical.unwrap_or(false) { self.percent(props) } else { "100%".into() }
+    }
+    fn slide(&mut self, event: Event, props: &Props) -> Emit {
+        let value = event.target().value.as_deref().and_then(|s| s.parse().ok()).unwrap_or(self.current(props));
+        if props.value.is_none() { self.local = value; }
+        Emit::UpdateValue(value)
+    }
+}
+</script>
+<style scoped>
+.slider {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 120px;
+  min-height: 32px;
+  --diameter: 20px;
+  --radius: 10px;
+  --offset: -10px;
+  --cross: -8px;
+  --limit: 6px;
+  --thickness: 4px;
+  --color: light-dark(#0f6cbd,#479ef5);
+  --track: light-dark(#616161,#adadad);
+  --rim: light-dark(#d1d1d1,#666666);
+}
+.small {
+  min-height: 24px;
+  --diameter: 16px;
+  --radius: 8px;
+  --offset: -8px;
+  --cross: -7px;
+  --limit: 5px;
+  --thickness: 2px;
+}
+.vertical { min-height: 120px; min-width: 0; width: var(--diameter); }
+.slider:hover { --color: light-dark(#115ea3,#62abf5); }
+.slider:active { --color: light-dark(#0f548c,#2886de); }
+.slider.locked {
+  --color: light-dark(#bdbdbd,#5c5c5c);
+  --track: light-dark(#f0f0f0,#141414);
+  --rim: light-dark(#bdbdbd,#5c5c5c);
+}
+.focus {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 2px;
+  right: 2px;
+  pointer-events: none;
+}
+.vertical .focus { left: -6px; right: -6px; }
+.slider:focus-within:input-modality(keyboard) .focus {
+  outline: 2px solid light-dark(#000000,#ffffff);
+  outline-offset: -2px;
+  border-radius: 4px;
+}
+.range { box-sizing: border-box; border: 0; width: 100%; height: var(--diameter); margin: 0; padding: 0; opacity: 0; cursor: pointer; }
+.locked .range { cursor: default; }
+.vertical .range { height: 100%; width: var(--diameter); writing-mode: vertical-lr; direction: rtl; }
+.rail {
+  position: absolute;
+  left: var(--radius);
+  right: var(--radius);
+  height: var(--thickness);
+  display: flex;
+  flex-direction: row-reverse;
+  border-radius: 10000px;
+  pointer-events: none;
+}
+.vertical .rail {
+  left: auto;
+  right: auto;
+  top: var(--radius);
+  bottom: var(--radius);
+  height: auto;
+  width: var(--thickness);
+  flex-direction: column;
+}
+.segments { position: absolute; width: 100%; height: 100%; display: flex; flex-direction: row-reverse; }
+.vertical .segments { flex-direction: column; }
+.fill { background: var(--color); border-radius: 10000px; }
+.end { background: var(--track); border-radius: 10000px; }
+.position, .fill { position: relative; flex-shrink: 1; }
+.tail, .end { flex-grow: 1; flex-shrink: 0; }
+.position, .tail, .fill, .end { min-width: var(--limit); }
+.vertical .position, .vertical .tail, .vertical .fill, .vertical .end { min-width: 0; min-height: var(--limit); }
+.ticks { position: absolute; top: 0; bottom: 0; left: -1px; right: -1px; }
+.vertical .ticks { top: -1px; bottom: -1px; left: 0; right: 0; }
+.knob {
+  position: absolute;
+  top: var(--cross);
+  right: var(--offset);
+  width: var(--diameter);
+  height: var(--diameter);
+  background: var(--color);
+  border-radius: 10000px;
+  box-shadow: 0 0 0 4px light-dark(#ffffff,#292929) inset;
+}
+.small .knob { box-shadow: 0 0 0 3.2px light-dark(#ffffff,#292929) inset; }
+.vertical .knob { top: var(--offset); right: var(--cross); }
+.rim { box-sizing: border-box; width: 100%; height: 100%; border: 1px solid var(--rim); border-radius: 10000px; }
+</style>

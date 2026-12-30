@@ -1,0 +1,110 @@
+[
+  {
+    "key": "Tab"
+  },
+  {
+    "assertFocused": "Next"
+  },
+  {
+    "assertSemantics": {
+      "role": "Image",
+      "label": "3.5"
+    }
+  },
+  {
+    "key": "Enter"
+  },
+  {
+    "assertFocused": "Next"
+  },
+  {
+    "assertSemantics": {
+      "role": "Image",
+      "label": "0 0"
+    }
+  },
+  {
+    "key": "Enter"
+  },
+  {
+    "assertFocused": "Next"
+  },
+  {
+    "assertSemantics": {
+      "role": "Image",
+      "label": "1.24 25"
+    }
+  },
+  {
+    "key": "Enter"
+  },
+  {
+    "assertFocused": "Next"
+  },
+  {
+    "assertSemantics": {
+      "role": "Image",
+      "label": "1.25 1,234"
+    }
+  },
+  {
+    "key": "Enter"
+  },
+  {
+    "assertFocused": "Next"
+  },
+  {
+    "assertSemantics": {
+      "role": "Image",
+      "label": "4.75 1,234,567"
+    }
+  },
+  {
+    "key": "Enter"
+  },
+  {
+    "assertFocused": "Next"
+  },
+  {
+    "assertSemantics": {
+      "role": "Image",
+      "label": "2.5 18"
+    }
+  },
+  {
+    "key": "Enter"
+  },
+  {
+    "assertFocused": "Next"
+  },
+  {
+    "assertSemantics": {
+      "role": "Image",
+      "label": "Three stars"
+    }
+  },
+  {
+    "key": "Enter"
+  },
+  {
+    "assertFocused": "Next"
+  },
+  {
+    "assertSemantics": {
+      "role": "Image",
+      "label": "5.5"
+    }
+  },
+  {
+    "key": "Enter"
+  },
+  {
+    "assertFocused": "Next"
+  },
+  {
+    "assertSemantics": {
+      "role": "Image",
+      "label": "3.5"
+    }
+  }
+]

@@ -1,0 +1,26 @@
+<template>
+  <div class="column">
+    <RMenuList aria-label="Workspace actions">
+      <RMenuItem>שמירת פרויקט<template #secondaryContent>Ctrl+S</template></RMenuItem>
+      <RMenuItemLink href="#manual">دليل النشر (PDF)<template #secondaryContent>F1</template></RMenuItemLink>
+      <RMenuItem :has-submenu="true">העברה אל תיקיית הפרויקט המשותפת</RMenuItem>
+      <RMenuItem :has-submenu="true">مشاركة<template #subText>إدارة الوصول</template></RMenuItem>
+      <RMenuItem :has-submenu="true">פתח את הגרסה האחרונה של מסמך 2026<template #subText>עדכון 12:30</template></RMenuItem>
+      <RMenuItem :disabled="true">إزالة مساحة العمل من قائمة المفضلة<template #secondaryContent>Del</template></RMenuItem>
+      <RMenuItem>إعدادات<template #subText>الإصدار 2.1</template><template #secondaryContent>F2</template></RMenuItem>
+      <RMenuItem>פתיחה<template #secondaryContent>Ctrl+O</template></RMenuItem>
+      <RMenuItem>PDF (גרסה 3)<template #secondaryContent>F3</template></RMenuItem>
+      <RMenuItem>حفظ الملف Report.pdf<template #secondaryContent>Ctrl+P</template></RMenuItem>
+      <RMenuItem :has-submenu="true">דוח 2026!<template #subText>Status: מוכן</template></RMenuItem>
+      <RMenuItem :has-submenu="true">عرض ١٢ ملفًا</RMenuItem>
+    </RMenuList>
+  </div>
+</template>
+<script lang="rust">
+use rufluent::views::{RMenuList, RMenuItem, RMenuItemLink};
+#[derive(Default)]
+struct State {}
+</script>
+<style scoped>
+.column { display: flex; flex-direction: column; width: 226px; }
+</style>

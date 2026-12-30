@@ -1,0 +1,12 @@
+<template>
+  <RButton>{{ status }}</RButton>
+</template>
+<script lang="rust">
+use rufluent::views::RButton;
+#[derive(Default)]
+struct State {}
+struct Inject { combobox_size: String, combobox_open: bool }
+fn status(ctx: &Inject) -> String {
+    format!("{} {}",ctx.combobox_size, if ctx.combobox_open { "open" } else { "closed" })
+}
+</script>

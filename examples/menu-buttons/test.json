@@ -1,0 +1,9 @@
+[
+  {"key":"Tab"},
+  {"assertFocused":"Actions"},
+  {"key":"Space"},
+  {"assertSemantics":{"label":"Actions","role":"Button","expanded":true}},
+  {"key":"Enter"},
+  {"assertSemantics":{"label":"Actions","role":"Button","expanded":false}},
+  {"assertVisible":"Events 00."}
+]

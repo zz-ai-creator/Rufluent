@@ -1,0 +1,23 @@
+[
+  {"key":"Tab"},
+  {"assertFocused":"PDF"},
+  {"key":"ArrowDown"},
+  {"assertFocused":"CSV"},
+  {"key":"ArrowRight"},
+  {"assertFocused":"PDF"},
+  {"key":"Tab"},
+  {"assertFocused":"Medium"},
+  {"key":"ArrowLeft"},
+  {"assertFocused":"Small"},
+  {"click":"Edit"},
+  {"click":"Edit"},
+  {"assertFocused":"Edit"},
+  {"assertVisible":"s 2 csv pdf s edit edit|end"},
+  {"key":"Tab"},
+  {"assertFocused":"Recent"},
+  {"key":"Space"},
+  {"key":"Tab"},
+  {"assertFocused":"Other"},
+  {"key":"Space"},
+  {"assertVisible":"s 2 csv pdf s edit edit recent other|end"}
+]

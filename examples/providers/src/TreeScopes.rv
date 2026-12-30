@@ -1,0 +1,36 @@
+<template>
+  <window title="Tree contexts" width="580px" height="360px">
+    <RFluentProvider>
+      <div class="demo">
+        <RButton @click="next()">Change tree</RButton>
+        <RTreeProvider :size="size" selection-mode="none">
+          <RTreeItemProvider value="Projects" item-type="branch" :open="open">
+            <RTreeItemLayout>Projects</RTreeItemLayout>
+          </RTreeItemProvider>
+          <RTreeProvider size="medium" selection-mode="none">
+            <RTreeItemProvider value="Reports">
+              <RTreeItemLayout>Reports</RTreeItemLayout>
+            </RTreeItemProvider>
+          </RTreeProvider>
+          <RTreeItemProvider value="Files">
+            <RTreeItemLayout>Files</RTreeItemLayout>
+          </RTreeItemProvider>
+        </RTreeProvider>
+        <RButton>After</RButton>
+      </div>
+    </RFluentProvider>
+  </window>
+</template>
+<script lang="rust">
+use rufluent::views::{RTreeProvider,RTreeItemProvider,RTreeItemLayout,RFluentProvider,RButton};
+#[derive(Default)]
+struct State { index: i32 }
+impl State {
+    fn next(&mut self) { self.index=(self.index+1)%4; }
+    fn size(&self) -> String { if self.index>=2 { "small" } else { "medium" }.into() }
+    fn open(&self) -> bool { self.index%2==1 }
+}
+</script>
+<style scoped>
+.demo { padding:20px; width:320px; box-sizing:border-box; display:flex; flex-direction:column; gap:12px; }
+</style>

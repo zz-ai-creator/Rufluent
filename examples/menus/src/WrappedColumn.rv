@@ -1,0 +1,22 @@
+<template>
+  <div class="column">
+    <RMenuList aria-label="Workspace actions">
+      <RMenuItem>Save changes to the current workspace<template #secondaryContent>Ctrl+S</template></RMenuItem>
+      <RMenuItemLink href="#manual">Read the desktop deployment guide<template #secondaryContent>F1</template></RMenuItemLink>
+      <RMenuItem :has-submenu="true">Publish to another workspace folder</RMenuItem>
+      <RMenuItem :has-submenu="true">Share<template #subText>Manage access</template></RMenuItem>
+      <RMenuItem :has-submenu="true">Move to another project folder<template #subText>Keep a copy</template></RMenuItem>
+      <RMenuItem :disabled="true">Remove this workspace from favorites<template #secondaryContent>Del</template></RMenuItem>
+      <RMenuItem>Settings<template #subText>Customize this workspace</template><template #secondaryContent>F2</template></RMenuItem>
+      <RMenuItem>Open<template #secondaryContent>Ctrl+O</template></RMenuItem>
+    </RMenuList>
+  </div>
+</template>
+<script lang="rust">
+use rufluent::views::{RMenuList, RMenuItem, RMenuItemLink};
+#[derive(Default)]
+struct State {}
+</script>
+<style scoped>
+.column { display: flex; flex-direction: column; width: 226px; }
+</style>

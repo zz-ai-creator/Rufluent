@@ -1,0 +1,75 @@
+<template>
+  <div class="badge" :data-appearance="variant" :data-color="color" :data-icon-position="icon_position" :data-size="size" :data-shape="shape">
+    <div v-if="!!$slots.icon" class="icon" :data-icon-size="size" :class="{ withText: !!$slots.default, gapLeft: gap_left }">
+      <slot name="icon"/>
+    </div>
+    <span v-if="!!$slots.default"><slot/></span>
+    <div class="stroke" aria-hidden="true"/>
+  </div>
+</template>
+<script lang="rust">
+struct Inject { fluent_dir: Option<String> }
+struct Props {
+    appearance: Option<String>,
+    color: Option<String>,
+    size: Option<String>,
+    shape: Option<String>,
+    icon_position: Option<String>,
+}
+// FluentProvider mirrors the icon margins. A local dir changes only the flex order.
+fn gap_left(props: &Props, ctx: &Inject) -> bool {
+    (props.icon_position.as_deref() == Some("after")) != (ctx.fluent_dir.as_deref() == Some("rtl"))
+}
+fn variant(props: &Props) -> String {
+    props.appearance.clone().filter(|value| !value.is_empty()).unwrap_or_else(|| "filled".into())
+}
+</script>
+<style scoped src="./badge-palette.css"></style>
+<style scoped>
+[data-icon-position="after"] { flex-direction: row-reverse; }
+.icon {
+  display: flex;
+  line-height: 1;
+  font-size: 12px;
+  margin: 0 -2px;
+}
+[data-icon-size="tiny"] { font-size: 6px; }
+[data-icon-size="extra-small"] { font-size: 10px; }
+[data-icon-size="large"] { font-size: 16px; }
+[data-icon-size="extra-large"] { font-size: 20px; }
+.withText { margin-right: 4px; }
+.withText[data-icon-size="extra-large"] { margin-right: 6px; }
+.withText.gapLeft { margin-left: 4px; margin-right: -2px; }
+.withText.gapLeft[data-icon-size="extra-large"] { margin-left: 6px; }
+.stroke {
+  position: absolute; top: 0; right: 0; bottom: 0; left: 0;
+  border: 1px solid transparent; border-radius: 10000px; pointer-events: none;
+}
+.badge {
+  display: flex;
+  box-sizing: border-box;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  font-family: "Segoe UI";
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 16px;
+  min-width: 20px;
+  height: 20px;
+  padding: 0 6px;
+  border-radius: 10000px;
+}
+[data-size="tiny"] { min-width: 0; width: 6px; height: 6px; padding: 0; font-size: 4px; line-height: 4px; }
+[data-size="extra-small"] { min-width: 0; width: 10px; height: 10px; padding: 0; font-size: 6px; line-height: 6px; }
+[data-size="small"] { min-width: 16px; height: 16px; padding: 0 4px; font-size: 10px; line-height: 14px; }
+[data-size="large"] { min-width: 24px; height: 24px; }
+[data-size="extra-large"] { min-width: 32px; height: 32px; padding: 0 8px; }
+[data-shape="square"], [data-shape="square"] .stroke { border-radius: 0; }
+[data-shape="rounded"], [data-shape="rounded"] .stroke { border-radius: 4px; }
+[data-shape="rounded"][data-size="small"] .stroke,
+[data-shape="rounded"][data-size="small"],
+[data-shape="rounded"][data-size="extra-small"] .stroke,
+[data-shape="rounded"][data-size="extra-small"],
+[data-shape="rounded"][data-size="tiny"], [data-shape="rounded"][data-size="tiny"] .stroke { border-radius: 2px; }
+</style>

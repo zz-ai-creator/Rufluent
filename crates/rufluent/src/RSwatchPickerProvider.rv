@@ -1,0 +1,17 @@
+<template>
+  <slot/>
+</template>
+<script lang="rust">
+#[derive(Default)]
+struct State {}
+struct Props {
+    selected_value: Option<String>, size: Option<String>, shape: Option<String>,
+    spacing: Option<String>, is_grid: Option<bool>,
+}
+fn provide_swatch_grid(props: &Props) -> bool { props.is_grid.unwrap_or(false) }
+fn provide_swatch_spacing(props: &Props) -> Option<String> { props.spacing.clone() }
+fn provide_swatch_size(props: &Props) -> Option<String> { props.size.clone() }
+fn provide_swatch_shape(props: &Props) -> Option<String> { props.shape.clone() }
+fn provide_swatch_stop() -> Option<String> { None }
+fn provide_swatch_value(props: &Props) -> Option<String> { props.selected_value.clone() }
+</script>

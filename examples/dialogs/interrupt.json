@@ -1,0 +1,83 @@
+[
+  {
+    "key": "Tab"
+  },
+  {
+    "key": "Enter"
+  },
+  {
+    "advanceMs": 250
+  },
+  {
+    "assertFocused": "Toggle"
+  },
+  {
+    "key": "Escape"
+  },
+  {
+    "advanceMs": 99
+  },
+  {
+    "assertFocused": "Toggle"
+  },
+  {
+    "assertVisible": "Log OE."
+  },
+  {
+    "advanceMs": 1
+  },
+  {
+    "assertVisible": "Log OER."
+  },
+  {
+    "advanceMs": 150
+  },
+  {
+    "assertFocused": "Toggle"
+  },
+  {
+    "advanceMs": 100
+  },
+  {
+    "assertFocused": "Toggle"
+  },
+  {
+    "key": "Escape"
+  },
+  {
+    "advanceMs": 249
+  },
+  {
+    "assertFocused": "Toggle"
+  },
+  {
+    "assertVisible": "Log OERE."
+  },
+  {
+    "advanceMs": 1
+  },
+  {
+    "assertFocused": "Open"
+  },
+  {
+    "key": "Enter"
+  },
+  {
+    "advanceMs": 250
+  },
+  {
+    "assertFocused": "Toggle"
+  },
+  {
+    "key": "Escape"
+  },
+  {
+    "advanceMs": 250
+  },
+  {
+    "assertFocused": "Open"
+  },
+  {
+    "assertVisible": "Log OEREOE."
+  }
+]

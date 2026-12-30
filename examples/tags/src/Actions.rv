@@ -1,0 +1,34 @@
+<template>
+  <window title="Tags" width="480px" height="320px">
+    <RFluentProvider>
+      <div class="page">
+        <button type="button">Before</button>
+        <RTagGroup aria-label="Actions" selectable @tag-select="select" @dismiss="dismiss">
+          <RTag value="A" dismissible>Alpha</RTag>
+          <RInteractionTag value="B">
+            <RInteractionTagPrimary has-secondary-action>Ben</RInteractionTagPrimary>
+            <RInteractionTagSecondary disabled aria-label="Remove"/>
+          </RInteractionTag>
+          <RInteractionTag value="C">
+            <RInteractionTagPrimary disabled has-secondary-action>Cleo</RInteractionTagPrimary>
+            <RInteractionTagSecondary aria-label="Remove"/>
+          </RInteractionTag>
+        </RTagGroup>
+        <button type="button">After</button>
+        <div>History {{ history }}.</div>
+      </div>
+    </RFluentProvider>
+  </window>
+</template>
+<script lang="rust">
+use rufluent::views::{RFluentProvider, RTag, RTagGroup, RInteractionTag, RInteractionTagPrimary, RInteractionTagSecondary};
+#[derive(Default)]
+struct State { history: String }
+impl State {
+    fn dismiss(&mut self, value: String) { self.history.push('-'); self.history.push_str(&value); }
+    fn select(&mut self, value: String) { self.history.push('+'); self.history.push_str(&value); }
+}
+</script>
+<style scoped>
+.page { display: flex; flex-direction: column; align-items: flex-start; gap: 16px; padding: 16px; height: 320px; box-sizing: border-box; }
+</style>

@@ -1,0 +1,57 @@
+<template>
+  <div class="splitGroup" :class="{ reverse: fluent_dir === 'rtl' }" role="group" :aria-label="aria_label" @keydown="navigate"><slot/></div>
+</template>
+<script lang="rust">
+struct Inject { fluent_dir: Option<String> }
+struct Props { aria_label: Option<String> }
+#[derive(Default)]
+struct State {}
+impl State {
+    fn provide_menu_split(&self) -> bool { true }
+    fn navigate(&self, event: KeyboardEvent, tasks: &mut Tasks<Self>) {
+        let key = event.keyboard().key.as_str();
+        if event.default_prevented() || !matches!(key, "ArrowLeft" | "ArrowRight") { return; }
+        let Some(active) = tasks.host().document().active_element() else { return; };
+        let Ok(Some(group)) = active.closest(".splitGroup") else { return; };
+        let Ok(items) = group.query_selector_all(".menuItem") else { return; };
+        let Some(index) = items.iter().position(|item| item.id() == active.id()) else { return; };
+        let back = (key == "ArrowLeft") != group.matches(":dir(rtl)").unwrap_or(false);
+
+        let next = if back { index.checked_sub(1) } else { Some(index + 1) };
+        if let Some(item) = next.and_then(|i| items.get(i)) {
+            event.prevent_default();
+            event.stop_propagation();
+            item.focus();
+        }
+    }
+}
+</script>
+<style scoped>
+.splitGroup { display: flex; }
+/* Fluent counts actions of each element type separately. A link and a
+   command are both first of their type, so both share the available width. */
+.splitGroup > :deep(.menuItem) { flex: 1 1 0%; }
+/* The anchor has no padding of its own. Match the two 6px insets of
+   its sibling before distributing the remaining space. */
+.splitGroup > :deep(.anchor) { flex: 1 1 12px; }
+.splitGroup > :deep(.menuItem:nth-of-type(2)),
+:global(.splitGroup:has(> button.menuItem) > .anchor) { flex: 0 0 auto; }
+.splitGroup > :deep(.menuItem:nth-of-type(2)),
+:global(.splitGroup:has(> button.menuItem) > .anchor > .menuItem) { border-radius: 0 4px 4px 0; padding-left: 0; }
+.splitGroup.reverse > :deep(.menuItem:nth-of-type(2)),
+:global(.splitGroup.reverse:has(> button.menuItem) > .anchor > .menuItem) { border-radius: 4px 0 0 4px; padding-left: 6px; padding-right: 0; }
+.splitGroup > :deep(.menuItem:nth-of-type(2) > .splitDivider),
+:global(.splitGroup:has(> button.menuItem) > .anchor > .menuItem > .splitDivider) {
+  display: block; width: 1px; height: 20px; background-color: light-dark(#d1d1d1,#666666);
+}
+/* In a nested RMenu the anchor shares the row with the primary action.
+   Stretch its trigger with the anchor, leaving the popup independent. */
+.splitGroup > :deep(.anchor > .menuItem) { flex-grow: 1; }
+.splitGroup > :deep(.menuItem:focus) { z-index: 1; }
+
+/* The last ordinary command supplies the subtitle state. A submenu
+   trigger takes it from the primary command, even if both have captions. */
+:global(.splitGroup:has(> .menuItem:nth-of-type(2) > .splitCaption) > .menuItem:nth-of-type(2)),
+:global(.splitGroup:has(> .menuItem > .splitCaption):has(> .menuItem > .splitTrigger) > .menuItem:nth-of-type(2)),
+:global(.splitGroup:has(> .menuItem > .splitCaption) > .anchor) { align-self: center; }
+</style>

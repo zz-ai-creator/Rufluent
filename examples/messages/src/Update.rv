@@ -1,0 +1,25 @@
+<template>
+  <window title="Upload status" width="640px" height="360px">
+    <div class="page">
+      <RMessageBar :intent="intent" :layout="layout">
+        <RMessageBarBody><RMessageBarTitle>{{ heading }}</RMessageBarTitle>{{ description }}</RMessageBarBody>
+        <RMessageBarActions><RButton size="medium" @click="toggle()">Toggle</RButton></RMessageBarActions>
+      </RMessageBar>
+    </div>
+  </window>
+</template>
+<script lang="rust">
+use rufluent::views::{RMessageBar, RMessageBarBody, RMessageBarTitle, RMessageBarActions, RButton};
+#[derive(Default)]
+struct State { saved: bool }
+impl State {
+    fn toggle(&mut self) { self.saved = !self.saved; }
+    fn intent(&self) -> String { if self.saved { "success" } else { "error" }.into() }
+    fn layout(&self) -> String { if self.saved { "singleline" } else { "multiline" }.into() }
+    fn heading(&self) -> String { if self.saved { "Uploaded" } else { "Unavailable" }.into() }
+    fn description(&self) -> String { if self.saved { "File saved." } else { "Upload failed." }.into() }
+}
+</script>
+<style>
+.page { width: 100%; height: 100%; padding: 20px; box-sizing: border-box; background: light-dark(#ffffff,#292929); }
+</style>

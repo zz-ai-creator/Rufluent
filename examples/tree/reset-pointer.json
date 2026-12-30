@@ -1,0 +1,140 @@
+[
+  {
+    "key": "Tab"
+  },
+  {
+    "assertFocused": {
+      "role": "Button",
+      "label": "Before"
+    }
+  },
+  {
+    "key": "Tab"
+  },
+  {
+    "assertFocused": {
+      "role": "TreeItem",
+      "label": "Private"
+    }
+  },
+  {
+    "pointerMove": [
+      60,
+      116
+    ]
+  },
+  {
+    "pointerDown": [
+      60,
+      116
+    ]
+  },
+  {
+    "assertFocused": {
+      "role": "Checkbox",
+      "label": "Private"
+    }
+  },
+  {
+    "assertSemantics": {
+      "role": "Checkbox",
+      "label": "Private",
+      "checked": false
+    }
+  },
+  {
+    "assertSemantics": {
+      "role": "Checkbox",
+      "label": "Shared",
+      "checked": false
+    }
+  },
+  {
+    "assertVisible": "History ."
+  },
+  {
+    "pointerUp": [
+      60,
+      116
+    ]
+  },
+  {
+    "assertFocused": {
+      "role": "TreeItem",
+      "label": "Shared Local"
+    }
+  },
+  {
+    "assertVisible": "History -IO."
+  },
+  {
+    "assertSemantics": {
+      "role": "Checkbox",
+      "label": "Private",
+      "checked": true
+    }
+  },
+  {
+    "assertSemantics": {
+      "role": "Checkbox",
+      "label": "Shared",
+      "checked": true
+    }
+  },
+  {
+    "key": "Tab"
+  },
+  {
+    "assertFocused": {
+      "role": "Button",
+      "label": "After"
+    }
+  },
+  {
+    "key": "Shift+Tab"
+  },
+  {
+    "assertFocused": {
+      "role": "TreeItem",
+      "label": "Shared Local"
+    }
+  },
+  {
+    "key": "Shift+Tab"
+  },
+  {
+    "assertFocused": {
+      "role": "Button",
+      "label": "Before"
+    }
+  },
+  {
+    "key": "Tab"
+  },
+  {
+    "assertFocused": {
+      "role": "TreeItem",
+      "label": "Shared Local"
+    }
+  },
+  {
+    "key": "ArrowRight"
+  },
+  {
+    "assertVisible": "History -IO+."
+  },
+  {
+    "assertSemantics": {
+      "role": "Checkbox",
+      "label": "Shared",
+      "checked": true
+    }
+  },
+  {
+    "assertSemantics": {
+      "role": "Checkbox",
+      "label": "Private",
+      "checked": true
+    }
+  }
+]

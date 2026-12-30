@@ -1,0 +1,13 @@
+[
+  {"assertSemantics":{"label":"More","role":"Image"}},
+  {"assertSemantics":{"label":"Expand","role":"Image"}},
+  {"assertSemantics":{"label":"Default","role":"Image"}},
+  {"assertSemantics":{"label":"Dynamic","role":"Image"}},
+  {"key":"Tab"},
+  {"assertFocused":"Change icon"},
+  {"key":"Space"},
+  {"assertHidden":"Dynamic"},
+  {"assertFocused":"Change icon"},
+  {"key":"Enter"},
+  {"assertSemantics":{"label":"Dynamic","role":"Image"}}
+]

@@ -1,0 +1,42 @@
+<template>
+  <window title="Notifications" width="400px" height="480px">
+    <RFluentProvider>
+      <div class="page">
+        <div class="stack">
+          <RToast><RToastTitle>Upload complete</RToastTitle></RToast>
+          <RToast>
+            <template #media><svg class="tile" viewBox="0 0 16 16"><path fill="currentColor" d="M2 2H14V14H2Z"/></svg></template>
+            <template #action><RButton size="small" @click="open()">Open</RButton></template>
+            <RToastTitle>New file</RToastTitle>
+            <RToastBody>Research notes<template #subtitle>Shared today</template></RToastBody>
+            <RToastFooter>
+              <RButton size="small" @click="save()">Save</RButton>
+              <RButton size="small" @click="undo()">Undo</RButton>
+            </RToastFooter>
+          </RToast>
+          <RToast appearance="inverted">
+            <RToastTitle>Offline</RToastTitle>
+            <RToastBody>Reconnect to continue.<template #subtitle>Last sync at noon</template></RToastBody>
+          </RToast>
+        </div>
+        <RButton>After</RButton>
+        <span>Requests {{ history }}.</span>
+      </div>
+    </RFluentProvider>
+  </window>
+</template>
+<script lang="rust">
+use rufluent::views::{RFluentProvider, RButton, RToast, RToastTitle, RToastBody, RToastFooter};
+#[derive(Default)]
+struct State { history: String }
+impl State {
+    fn open(&mut self) { self.history.push('O'); }
+    fn save(&mut self) { self.history.push('S'); }
+    fn undo(&mut self) { self.history.push('U'); }
+}
+</script>
+<style scoped>
+.page { box-sizing: border-box; height: 100vh; display: flex; flex-direction: column; align-items: flex-start; gap: 20px; padding: 24px; }
+.stack { display: flex; flex-direction: column; width: 292px; gap: 20px; }
+.tile { width: 16px; height: 16px; }
+</style>

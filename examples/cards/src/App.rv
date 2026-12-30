@@ -1,0 +1,67 @@
+<template>
+  <window title="Cards" width="400px" height="620px">
+    <div class="page">
+      <RCard aria-label="Project">
+        <template #floatingAction><RButton @click="pin()">Pin</RButton></template>
+        <RCardPreview>
+          <template #logo><div class="logoTile"/></template>
+          <div class="cover"/>
+        </RCardPreview>
+        <RCardHeader>
+          <template #image><div class="tile"/></template>
+          <template #header><span>Quarterly report</span></template>
+          <template #description><span>Finance team</span></template>
+          <template #action><RButton @click="open()">Open</RButton></template>
+        </RCardHeader>
+        <RCardFooter>
+          <RButton appearance="primary" @click="save()">Save</RButton>
+          <RButton @click="edit()">Edit</RButton>
+          <template #action><RButton @click="share()">Share</RButton></template>
+        </RCardFooter>
+      </RCard>
+      <RCard aria-label="Overview" orientation="horizontal" size="small" appearance="outline">
+        <RCardPreview class="side"><div class="landscape"/></RCardPreview>
+        <RCardHeader><template #header><span>Roadmap</span></template></RCardHeader>
+        <RCardFooter><template #action><RButton @click="read()">Read</RButton></template></RCardFooter>
+      </RCard>
+      <RCard aria-label="Summary" size="large" appearance="filled-alternative">
+        <RCardHeader>
+          <template #header><span>Release plan</span></template>
+          <template #description><span>Updated today</span></template>
+        </RCardHeader>
+        <RCardPreview><div class="plan"/></RCardPreview>
+      </RCard>
+      <RCard aria-label="Nested" appearance="subtle">
+        <div><RCardPreview><div class="nested"/></RCardPreview></div>
+      </RCard>
+      <span>History {{ history }}.</span>
+    </div>
+  </window>
+</template>
+<script lang="rust">
+use rufluent::views::{RCard, RCardHeader, RCardFooter, RCardPreview, RButton};
+#[derive(Default)]
+struct State { history: String }
+impl State {
+    fn pin(&mut self) { self.history.push('P'); }
+    fn open(&mut self) { self.history.push('O'); }
+    fn save(&mut self) { self.history.push('S'); }
+    fn edit(&mut self) { self.history.push('E'); }
+    fn share(&mut self) { self.history.push('H'); }
+    fn read(&mut self) { self.history.push('R'); }
+}
+</script>
+<style scoped>
+.page {
+  display: flex; flex-direction: column; height: 100%; padding: 20px; gap: 20px; color-scheme: light dark;
+  font-family: "Segoe UI"; font-size: 14px; line-height: 20px;
+  color: light-dark(#242424,#ffffff); background: light-dark(#fafafa,#1f1f1f);
+}
+.logoTile { width: 32px; height: 32px; background: #ffb900; }
+.tile { width: 36px; height: 36px; background: #008272; }
+.cover { height: 80px; background: #005a9e; }
+.side { width: 72px; }
+.landscape { height: 64px; background: #038387; }
+.plan { height: 48px; background: #5c2d91; }
+.nested { height: 36px; background: #c239b3; }
+</style>

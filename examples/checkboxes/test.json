@@ -1,0 +1,79 @@
+[
+  {
+    "key": "Tab"
+  },
+  {
+    "assertFocused": "Updates"
+  },
+  {
+    "key": "Space"
+  },
+  {
+    "assertVisible": "Updates true +|end"
+  },
+  {
+    "key": "Tab"
+  },
+  {
+    "assertFocused": "Archive"
+  },
+  {
+    "key": "Tab"
+  },
+  {
+    "assertFocused": "Partial"
+  },
+  {
+    "key": "Space"
+  },
+  {
+    "assertVisible": "Updates true ++|end"
+  },
+  {
+    "click": "Before"
+  },
+  {
+    "assertVisible": "Updates true +++|end"
+  },
+  {
+    "click": "Locked"
+  },
+  {
+    "click": "Locked"
+  },
+  {
+    "assertVisible": "Updates true +++T+T+|end"
+  },
+  {
+    "key": "Tab"
+  },
+  {
+    "assertFocused": "Options"
+  },
+  {
+    "key": "Space"
+  },
+  {
+    "assertVisible": "Updates true +++T+T+X|end"
+  },
+  {
+    "assertSemantics": {
+      "label": "Options",
+      "role": "Checkbox",
+      "checked": false
+    }
+  },
+  {
+    "key": "Space"
+  },
+  {
+    "assertVisible": "Updates true +++T+T+XI+|end"
+  },
+  {
+    "assertSemantics": {
+      "label": "Options",
+      "role": "Checkbox",
+      "checked": true
+    }
+  }
+]

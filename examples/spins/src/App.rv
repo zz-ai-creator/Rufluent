@@ -1,0 +1,33 @@
+<template>
+  <window title="Spin buttons" width="272px" height="512px">
+    <RFluentProvider class="spins">
+      <RSpinButton label="Quantity" increment-label="Quantity up" decrement-label="Quantity down" :default-value="2" :min="0" :max="5" :step="0.25" :step-page="2"/>
+      <RSpinButton label="Disabled" increment-label="Disabled up" decrement-label="Disabled down" :disabled="true" :default-value="4"/>
+      <RSpinButton label="Read only" increment-label="Read only up" decrement-label="Read only down" :read-only="true" :default-value="3"/>
+      <RSpinButton label="Small" increment-label="Small up" decrement-label="Small down" size="small" :min="0"/>
+      <RSpinButton label="Limit" @update:value="observe_limit" increment-label="Limit up" decrement-label="Limit down" :max="5" :default-value="5"/>
+      <RSpinButton label="Default" increment-label="Default up" decrement-label="Default down" />
+      <RSpinButton label="Underline" increment-label="Underline up" decrement-label="Underline down" appearance="underline" :default-value="-1"/>
+      <RSpinButton label="Light" increment-label="Light up" decrement-label="Light down" appearance="filled-lighter" :default-value="7"/>
+      <RSpinButton label="Dark" increment-label="Dark up" decrement-label="Dark down" appearance="filled-darker" :default-value="8"/>
+      <RSpinButton label="Rejected" increment-label="Rejected up" decrement-label="Rejected down" :value="3" :step="0.25" @update:value="reject"/>
+      <div class="trace">
+        <span>Trace {{ requests }}|end</span>
+        <span>Limit {{ limits }}|end</span>
+      </div>
+    </RFluentProvider>
+  </window>
+</template>
+<script lang="rust">
+use rufluent::views::{RFluentProvider, RSpinButton};
+#[derive(Default)]
+struct State { requests: String, limits: String }
+impl State {
+    fn observe_limit(&mut self, value: f64) { self.limits.push_str(&format!("{value},")); }
+    fn reject(&mut self, value: f64) { self.requests.push_str(&format!("{value},")); }
+}
+</script>
+<style scoped>
+.trace { display: flex; flex-direction: column; }
+.spins { display: flex; flex-direction: column; gap: 12px; padding: 16px; height: 100%; box-sizing: border-box; }
+</style>

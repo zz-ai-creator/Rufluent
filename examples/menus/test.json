@@ -1,0 +1,101 @@
+[
+  {
+    "key": "Tab"
+  },
+  {
+    "assertFocused": {"label": "Actions", "role": "Button"}
+  },
+  {
+    "key": "Enter"
+  },
+  {
+    "assertFocused": "Copy"
+  },
+  {
+    "key": "ArrowDown"
+  },
+  {
+    "assertFocused": "Paste"
+  },
+  {
+    "key": "End"
+  },
+  {
+    "assertFocused": "Rename"
+  },
+  {
+    "key": "Escape"
+  },
+  {
+    "assertFocused": {"label": "Actions", "role": "Button"}
+  },
+  {
+    "key": "ArrowDown"
+  },
+  {
+    "assertFocused": "Copy"
+  },
+  {
+    "key": "Enter"
+  },
+  {
+    "assertFocused": {"label": "Actions", "role": "Button"}
+  },
+  {
+    "assertVisible": "Events C."
+  },
+  {
+    "pointerMove": [
+      80,
+      48
+    ]
+  },
+  {
+    "pointerDown": [
+      80,
+      48
+    ]
+  },
+  {
+    "pointerUp": [
+      80,
+      48
+    ]
+  },
+  {
+    "assertFocused": "Copy"
+  },
+  {
+    "pointerMove": [
+      101,
+      198
+    ]
+  },
+  {
+    "assertFocused": "Rename"
+  },
+  {
+    "pointerMove": [
+      101,
+      119
+    ]
+  },
+  {
+    "assertFocused": "Paste"
+  },
+  {
+    "key": "Enter"
+  },
+  {
+    "assertFocused": "Paste"
+  },
+  {
+    "assertVisible": "Events C."
+  },
+  {
+    "key": "Escape"
+  },
+  {
+    "assertFocused": {"label": "Actions", "role": "Button"}
+  }
+]

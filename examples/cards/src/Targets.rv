@@ -1,0 +1,35 @@
+<template>
+  <window title="Card targets" width="400px" height="400px">
+    <div class="page">
+      <RCard aria-label="Targets" :default-selected="false" @selection-change="choose">
+        <RButton tabindex="-1" @click="manual()"><span>Manual</span></RButton>
+        <RButton :disabled="true">Disabled</RButton>
+        <RButton @click="child()"><span class="selector">Child</span></RButton>
+      </RCard>
+      <RCard aria-label="Pinned" :default-selected="false" @selection-change="pin_card">
+        <template #floatingAction><RButton @click="pin()">Pin</RButton></template>
+        <div class="report">Report</div>
+      </RCard>
+      <RButton @click="done()">Done</RButton>
+      <span>History {{ history }}.</span>
+    </div>
+  </window>
+</template>
+<script lang="rust">
+use rufluent::views::{RCard, RButton};
+#[derive(Default)]
+struct State { history: String }
+impl State {
+    fn manual(&mut self) { self.history.push('B'); }
+    fn child(&mut self) { self.history.push('C'); }
+    fn pin(&mut self) { self.history.push('F'); }
+    fn done(&mut self) { self.history.push('D'); }
+    fn choose(&mut self, value: bool) { self.history.push(if value { 'Y' } else { 'N' }); }
+    fn pin_card(&mut self, value: bool) { self.history.push(if value { 'P' } else { 'U' }); }
+}
+</script>
+<style scoped>
+.page { display: flex; flex-direction: column; padding: 20px; gap: 20px; }
+.report { height: 32px; }
+.selector { font-size: 14px; }
+</style>

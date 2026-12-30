@@ -1,0 +1,15 @@
+<template>
+  <table :aria-label="aria_label"><slot/></table>
+</template>
+<script lang="rust">
+struct Props { aria_label: Option<String>, size: Option<String>, sortable: Option<bool> }
+#[derive(Default)]
+struct State {}
+impl State {
+    fn provide_table_sortable(&self, props: &Props) -> Option<bool> { props.sortable }
+    fn provide_table_size(&self, props: &Props) -> Option<String> { props.size.clone() }
+}
+</script>
+<style scoped>
+table { display: table; width: 100%; table-layout: fixed; border-collapse: collapse; vertical-align: middle; }
+</style>

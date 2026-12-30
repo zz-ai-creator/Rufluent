@@ -1,0 +1,40 @@
+<template>
+  <window title="RTL dialog" width="800px" height="520px">
+    <RFluentProvider dir="rtl">
+      <div class="page">
+        <RDialog @open-change="record">
+          <template #trigger>Open report</template>
+          <RDialogSurface>
+            <RDialogBody>
+              <RDialogTitle>Save changes?</RDialogTitle>
+              <RDialogContent>The report has unsaved changes.</RDialogContent>
+              <RDialogActions>
+                <RDialogTrigger>Cancel</RDialogTrigger>
+                <RDialogTrigger appearance="primary">Save</RDialogTrigger>
+              </RDialogActions>
+            </RDialogBody>
+          </RDialogSurface>
+        </RDialog>
+        <RButton>After</RButton>
+        <span>Log {{ log }}.</span>
+      </div>
+    </RFluentProvider>
+  </window>
+</template>
+<script lang="rust">
+use rufluent::views::{RButton, RFluentProvider, RDialog, RDialogSurface, RDialogBody,
+    RDialogTitle, RDialogContent, RDialogActions, RDialogTrigger};
+#[derive(Default)]
+struct State { log: String }
+impl State {
+    fn record(&mut self, open: bool, reason: String) {
+        self.log.push(if open { 'O' } else if reason == "escapeKeyDown" { 'E' } else if reason == "backdropClick" { 'B' } else { 'C' });
+    }
+}
+</script>
+<style scoped>
+.page {
+  display: flex; flex-wrap: wrap; align-content: flex-start; align-items: flex-start; gap: 24px;
+  box-sizing: border-box; padding: 40px; height: 520px; background: light-dark(#fafafa,#1f1f1f);
+}
+</style>

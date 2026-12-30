@@ -1,0 +1,30 @@
+<template>
+  <window width="480px" height="400px" title="Information">
+    <RFluentProvider>
+      <div class="page">
+        <RInfoButton aria-label="About" info="About reports" @open-change="a_changed"/>
+        <RInfoLabel size="small" info="Unique identifier" @open-change="c_changed">Code</RInfoLabel>
+        <RInfoLabel info="Shown on reports" @open-change="n_changed">Name</RInfoLabel>
+        <RInfoLabel size="large" info="Visible to your team" @open-change="t_changed">Team</RInfoLabel>
+        <RInfoLabel>Optional</RInfoLabel>
+        <RButton @click="proceed()">Continue</RButton>
+        <span>Log {{ log }}.</span>
+      </div>
+    </RFluentProvider>
+  </window>
+</template>
+<script lang="rust">
+use rufluent::views::{RFluentProvider, RInfoButton, RInfoLabel, RButton};
+#[derive(Default)]
+struct State { log: String }
+impl State { fn proceed(&mut self) { self.log.push('!'); } }
+impl State {
+    fn a_changed(&mut self, open: bool) { self.log.push_str(if open { "A+" } else { "A-" }); }
+    fn c_changed(&mut self, open: bool) { self.log.push_str(if open { "C+" } else { "C-" }); }
+    fn n_changed(&mut self, open: bool) { self.log.push_str(if open { "N+" } else { "N-" }); }
+    fn t_changed(&mut self, open: bool) { self.log.push_str(if open { "T+" } else { "T-" }); }
+}
+</script>
+<style scoped>
+.page { display: flex; flex-direction: column; align-items: flex-start; gap: 20px; padding: 88px 32px 0; }
+</style>

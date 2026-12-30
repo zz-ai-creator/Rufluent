@@ -1,0 +1,37 @@
+<template>
+  <window title="Spin keyboard events" width="640px" height="240px">
+    <div class="spins">
+      <RSpinButton label="Quantity" input-id="quantity" increment-label="Quantity up" decrement-label="Quantity down" :default-value="2" :min="0" :max="5" :step="0.25" :step-page="2"/>
+      <RSpinButton label="Read only" input-id="readonly" increment-label="Read only up" decrement-label="Read only down" :read-only="true" :default-value="3"/>
+      <text>Document {{ trace }}.</text>
+    </div>
+  </window>
+</template>
+<script lang="rust">
+use rufluent::views::RSpinButton;
+#[derive(Default)]
+struct State { count: i32, trace: String }
+fn mounted(_state: &mut State, tasks: &mut Tasks<State>) {
+    for name in ["keydown", "keyup"] {
+        tasks.listen_document(name, name, false, "observe").unwrap();
+    }
+}
+impl State {
+    fn observe(&mut self, event: KeyboardEvent, tasks: &mut Tasks<Self>) {
+        if event.keyboard().key == "ArrowLeft" { return; }
+        let target = event.target();
+        let node = target.as_element();
+        let value = node.as_ref().and_then(|el| el.value()).or_else(|| target.value.clone()).unwrap_or_default();
+        let active = tasks.host().document().active_element().map(|el| el.id()).unwrap_or_default();
+        let selection = node.and_then(|el| el.selection()).map(|[a,b]| format!("{a}:{b}"))
+            .unwrap_or_else(|| "~:~".into());
+        self.count += 1;
+        self.trace = format!("{}:{}:{}:{}:{}:{}:{}:{}:{}:{}", self.count, event.event_type(),
+            event.keyboard().key, target.id, event.bubbles(), event.cancelable(),
+            event.default_prevented(), value, active, selection);
+    }
+}
+</script>
+<style scoped>
+.spins { display: flex; flex-direction: column; gap: 12px; padding: 16px; }
+</style>

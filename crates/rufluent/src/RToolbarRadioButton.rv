@@ -1,0 +1,31 @@
+<template>
+  <RToolbarButton role="radio" :aria-checked="marked" :name="name" :value="value" :class="{ checked: marked }"
+    :size="dimension" :appearance="appearance" :disabled="disabled" :aria-label="aria_label">
+    <template v-if="!!$slots.icon" #icon><slot name="icon"/></template>
+    <template v-if="!!$slots.default" #default><slot/></template>
+  </RToolbarButton>
+</template>
+<script lang="rust">
+use crate::views::RToolbarButton;
+struct Props {
+    name: String,
+    value: String,
+    size: Option<String>,
+    checked: Option<bool>,
+    disabled: Option<bool>,
+    appearance: Option<String>,
+    aria_label: Option<String>,
+}
+struct Inject {
+    toolbar_values: Option<Vec<(String,String)>>,
+    toolbar_size: Option<String>,
+}
+fn dimension(props: &Props, ctx: &Inject) -> Option<String> {
+    props.size.clone().or_else(|| ctx.toolbar_size.clone())
+}
+fn marked(props: &Props, ctx: &Inject) -> bool {
+    props.checked.unwrap_or_else(|| ctx.toolbar_values.iter().flatten().any(|(name,value)| {
+        name == &props.name && value == &props.value
+    }))
+}
+</script>

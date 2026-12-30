@@ -1,0 +1,39 @@
+<template>
+  <window title="Breadcrumbs" width="360px" height="180px">
+    <div class="page" dir="rtl">
+      <RBreadcrumb size="small" aria-label="Path">
+        <RBreadcrumbItem><RBreadcrumbButton @click="visit(0)">Home</RBreadcrumbButton></RBreadcrumbItem>
+        <RBreadcrumbDivider/>
+        <RBreadcrumbItem><RBreadcrumbButton @click="visit(1)">Files</RBreadcrumbButton></RBreadcrumbItem>
+        <RBreadcrumbDivider/>
+        <RBreadcrumbItem><RBreadcrumbButton :current="true" @click="visit(2)">Notes</RBreadcrumbButton></RBreadcrumbItem>
+      </RBreadcrumb>
+      <RBreadcrumb aria-label="Location">
+        <RBreadcrumbItem><RBreadcrumbButton @click="visit(3)">Start</RBreadcrumbButton></RBreadcrumbItem>
+        <RBreadcrumbDivider/>
+        <RBreadcrumbItem><RBreadcrumbButton @click="visit(4)">Folder</RBreadcrumbButton></RBreadcrumbItem>
+        <RBreadcrumbDivider/>
+        <RBreadcrumbItem><RBreadcrumbButton :current="true" @click="visit(5)">Article</RBreadcrumbButton></RBreadcrumbItem>
+      </RBreadcrumb>
+      <RBreadcrumb size="large" aria-label="History">
+        <RBreadcrumbItem><RBreadcrumbButton @click="visit(6)">Root</RBreadcrumbButton></RBreadcrumbItem>
+        <RBreadcrumbDivider/>
+        <RBreadcrumbItem><RBreadcrumbButton :disabled="true" @click="visit(7)">Locked</RBreadcrumbButton></RBreadcrumbItem>
+        <RBreadcrumbDivider/>
+        <RBreadcrumbItem><RBreadcrumbButton :current="true" @click="visit(8)">Report</RBreadcrumbButton></RBreadcrumbItem>
+      </RBreadcrumb>
+      <span>Visited {{ history }}.</span>
+    </div>
+  </window>
+</template>
+<script lang="rust">
+use rufluent::views::{RBreadcrumb, RBreadcrumbItem, RBreadcrumbDivider, RBreadcrumbButton};
+#[derive(Default)]
+struct State { history: String }
+impl State {
+    fn visit(&mut self, index: i32) { self.history.push_str(&index.to_string()); }
+}
+</script>
+<style scoped>
+.page { display: flex; flex-direction: column; gap: 8px; padding: 16px; height: 100%; color-scheme: light dark; background: light-dark(#ffffff,#292929); color: light-dark(#242424,#ffffff); font-family: "Segoe UI"; font-size: 14px; line-height: 20px; }
+</style>

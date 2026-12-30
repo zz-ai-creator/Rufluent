@@ -1,0 +1,32 @@
+<template>
+  <window title="Information" width="480px" height="320px">
+    <RFluentProvider>
+      <div class="page">
+        <div class="row">
+          <RInfoButton aria-label="Details" info="Reports" :default-open="true" @open-change="request"/>
+          <RInfoButton aria-label="Locked" info="Private" disabled/>
+          <RButton @click="allow()">Allow</RButton>
+          <RButton @click="outside()">External</RButton>
+        </div>
+        <span>Log {{ log }}.</span>
+      </div>
+    </RFluentProvider>
+  </window>
+</template>
+<script lang="rust">
+use rufluent::views::{RFluentProvider, RInfoButton, RButton};
+#[derive(Default)]
+struct State { log: String, shown: bool, accept: bool }
+impl State {
+    fn request(&mut self, next: bool) {
+        self.log.push(if next { 'O' } else { 'C' });
+        if self.accept { self.shown = next; }
+    }
+    fn allow(&mut self) { self.accept = !self.accept; self.log.push('A'); }
+    fn outside(&mut self) { self.log.push('X'); }
+}
+</script>
+<style scoped>
+.page { display: flex; flex-direction: column; padding: 120px 40px 0; gap: 20px; }
+.row { display: flex; gap: 20px; }
+</style>

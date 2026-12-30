@@ -1,0 +1,56 @@
+<template>
+  <window title="Color channels" width="380px" height="320px">
+    <RFluentProvider>
+      <div class="page">
+        <RButton>Before</RButton>
+        <div class="fields">
+          <RColorPicker :hue="hue" :saturation="sat" :value="brightness" @color-change="update">
+            <RColorSlider aria-label="Hue"/>
+            <RColorSlider channel="saturation" aria-label="Saturation" shape="square"/>
+            <RColorSlider channel="value" aria-label="Value"/>
+          </RColorPicker>
+        </div>
+        <RButton>After</RButton>
+        <span>{{ status }}</span>
+      </div>
+    </RFluentProvider>
+  </window>
+</template>
+<script lang="rust">
+use rufluent::views::{RButton, RColorPicker, RColorSlider, RFluentProvider};
+struct State {
+    hue: f64,
+    sat: f64,
+    brightness: f64,
+    count: i32,
+}
+impl Default for State {
+    fn default() -> Self {
+        Self {
+            hue: 210.0,
+            sat: 0.6,
+            brightness: 0.8,
+            count: 0,
+        }
+    }
+}
+impl State {
+    fn status(&self) -> String {
+        format!(
+            "HSV {:.0} {:.0} {:.0} / {}",
+            self.hue,
+            self.sat * 100.0,
+            self.brightness * 100.0,
+            self.count
+        )
+    }
+    fn update(&mut self, channel: String, n: f64) {
+        self.count += 1;
+        let _ = (channel, n);
+    }
+}
+</script>
+<style scoped>
+.page { box-sizing: border-box; height: 100vh; display: flex; flex-direction: column; align-items: flex-start; padding: 24px; gap: 16px; }
+.fields { width: 300px; display: flex; flex-direction: column; }
+</style>

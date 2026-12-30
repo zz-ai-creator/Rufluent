@@ -1,0 +1,36 @@
+<template>
+  <window width="572px" height="420px" title="Dropdown sizes">
+    <RFluentProvider>
+      <div class="page">
+        <div class="column">
+          <RDropdown appearance="outline" size="small" aria-label="outline small" placeholder="outline small"><ROption value="A">Amber</ROption></RDropdown>
+          <RDropdown appearance="outline" size="medium" aria-label="outline medium" placeholder="outline medium"><ROption value="A">Amber</ROption></RDropdown>
+          <RDropdown appearance="outline" size="large" aria-label="outline large" placeholder="outline large"><ROption value="A">Amber</ROption></RDropdown>
+          <RDropdown appearance="filled-lighter" size="small" aria-label="filled-lighter small" placeholder="filled-lighter small"><ROption value="A">Amber</ROption></RDropdown>
+          <RDropdown appearance="filled-lighter" size="medium" aria-label="filled-lighter medium" placeholder="filled-lighter medium"><ROption value="A">Amber</ROption></RDropdown>
+          <RDropdown appearance="filled-lighter" size="large" aria-label="filled-lighter large" placeholder="filled-lighter large"><ROption value="A">Amber</ROption></RDropdown>
+          <RDropdown appearance="filled-darker" size="small" aria-label="filled-darker small" placeholder="filled-darker small"><ROption value="A">Amber</ROption></RDropdown>
+          <RDropdown appearance="filled-darker" size="medium" aria-label="filled-darker medium" placeholder="filled-darker medium"><ROption value="A">Amber</ROption></RDropdown>
+        </div>
+        <div class="column">
+          <RDropdown appearance="filled-darker" size="large" aria-label="filled-darker large" placeholder="filled-darker large"><ROption value="A">Amber</ROption></RDropdown>
+          <RDropdown appearance="underline" size="small" aria-label="underline small" placeholder="underline small"><ROption value="A">Amber</ROption></RDropdown>
+          <RDropdown appearance="underline" size="medium" aria-label="underline medium" placeholder="underline medium"><ROption value="A">Amber</ROption></RDropdown>
+          <RDropdown appearance="underline" size="large" aria-label="underline large" placeholder="underline large"><ROption value="A">Amber</ROption></RDropdown>
+          <RDropdown disabled size="small" aria-label="disabled small" placeholder="disabled small"><ROption value="A">Amber</ROption></RDropdown>
+          <RDropdown disabled size="medium" aria-label="disabled medium" placeholder="disabled medium"><ROption value="A">Amber</ROption></RDropdown>
+          <RDropdown disabled size="large" aria-label="disabled large" placeholder="disabled large"><ROption value="A">Amber</ROption></RDropdown>
+        </div>
+      </div>
+    </RFluentProvider>
+  </window>
+</template>
+<script lang="rust">
+use rufluent::views::{RFluentProvider,RDropdown,ROption};
+#[derive(Default)]
+struct State {}
+</script>
+<style scoped>
+.page { display: flex; padding: 24px; gap: 24px; }
+.column { display: flex; flex-direction: column; gap: 12px; }
+</style>

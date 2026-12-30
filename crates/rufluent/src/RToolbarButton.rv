@@ -1,0 +1,39 @@
+<template>
+  <button type="button" :name="name" :value="value" :id="item_id" :tabindex="order" :disabled="disabled" :aria-label="aria_label" :data-shape="shape"
+    :data-appearance="look" :data-size="effective_size" :data-icon-position="icon_position"
+    class="commandStop" :class="{ stacked: vertical, withIcon: !!$slots.icon, iconOnly: !!$slots.icon && !$slots.default }">
+    <span v-if="!!$slots.icon" class="glyph" aria-hidden="true"
+      :class="{ withText: !!$slots.default && !vertical, reverse: fluent_dir === 'rtl' }"><slot name="icon"/></span>
+    <span v-if="!!$slots.default" class="caption"><slot/></span>
+  </button>
+</template>
+<script lang="rust">
+struct Props {
+    name: Option<String>,
+    value: Option<String>,
+    appearance: Option<String>,
+    vertical: Option<bool>,
+    size: Option<String>,
+    shape: Option<String>,
+    disabled: Option<bool>,
+    icon_position: Option<String>,
+    aria_label: Option<String>,
+}
+struct Inject { toolbar_stop: Option<String>, fluent_dir: Option<String> }
+fn look(props: &Props) -> String { props.appearance.clone().unwrap_or_else(|| "subtle".into()) }
+fn effective_size(props: &Props) -> String { props.size.clone().unwrap_or_else(|| "medium".into()) }
+struct State { item_id: String }
+impl Default for State {
+    fn default() -> Self {
+        use std::sync::atomic::{AtomicU64, Ordering};
+        static NEXT: AtomicU64 = AtomicU64::new(1);
+        Self { item_id: format!("toolbar-button-{}", NEXT.fetch_add(1, Ordering::Relaxed)) }
+    }
+}
+impl State {
+    fn order(&self, ctx: &Inject) -> i32 {
+        if ctx.toolbar_stop.as_ref().is_some_and(|id| id != &self.item_id) { -1 } else { 0 }
+    }
+}
+</script>
+<style scoped src="./button.css"></style>

@@ -1,0 +1,71 @@
+<template>
+  <div class="column">
+    <RMenuList aria-label="Reading">
+      <RMenuItem>
+        Unused
+        <template #content>Print</template>
+        <template #secondaryContent>Ctrl+P</template>
+      </RMenuItem>
+      <RMenuItemLink href="#help">
+        <template #content>دليل</template>
+        <template #secondaryContent>F1</template>
+      </RMenuItemLink>
+      <RMenuItem :has-submenu="true">
+        <template #content>שיתוף</template>
+        <template #subText>Send a link</template>
+      </RMenuItem>
+      <RMenuItemCheckbox name="flags" value="pin" :checked="true">
+        Unused
+        <template #content>Pin</template>
+        <template #subText>Keep visible</template>
+        <template #secondaryContent>F3</template>
+      </RMenuItemCheckbox>
+      <RMenuItemRadio name="view" value="grid" :checked="true">
+        <template #content>Grid</template>
+        <template #secondaryContent>Ctrl+1</template>
+      </RMenuItemRadio>
+      <RMenuItemSwitch name="sync" value="offline" :checked="true">
+        Unused
+        <template #content>Offline</template>
+        <template #subText>Keep a copy</template>
+      </RMenuItemSwitch>
+      <RMenuItem aria-label="Settings">
+        <template #icon><svg class="glyph" viewBox="0 0 20 20"><path fill="currentColor" d="M4 4H16V16H4Z"/></svg></template>
+        <template #subText>Unused</template>
+        <template #secondaryContent>F2</template>
+      </RMenuItem>
+      <RMenuItem aria-label="Help">
+        <template #icon><svg class="glyph" viewBox="0 0 20 20"><path fill="currentColor" d="M4 4H16V16H4Z"/></svg></template>
+        <template #secondaryContent>F4</template>
+      </RMenuItem>
+      <RMenuItemLink href="#guide" :disabled="true">
+        Unused
+        <template #content>Guide</template>
+        <template #secondaryContent>F5</template>
+      </RMenuItemLink>
+      <RMenuItem>
+        <template #content>Export</template>
+        <template #subText>Save as PDF</template>
+        <template #secondaryContent>Ctrl+E</template>
+      </RMenuItem>
+      <RMenuItem>
+        Export
+        <template #subText>Save as PDF</template>
+        <template #secondaryContent>Ctrl+E</template>
+      </RMenuItem>
+      <RMenuItemLink href="#manual">
+        Manual
+        <template #secondaryContent>F6</template>
+      </RMenuItemLink>
+    </RMenuList>
+  </div>
+</template>
+<script lang="rust">
+use rufluent::views::{RMenuList, RMenuItem, RMenuItemLink, RMenuItemCheckbox, RMenuItemRadio, RMenuItemSwitch};
+#[derive(Default)]
+struct State {}
+</script>
+<style scoped>
+.column { display: flex; flex-direction: column; width: 260px; }
+.glyph { width: 1em; height: 1em; }
+</style>

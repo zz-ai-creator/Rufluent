@@ -1,0 +1,68 @@
+<template>
+  <window title="Selection" width="640px" height="480px">
+    <RFluentProvider>
+      <div class="files">
+        <RTable aria-label="Documents">
+          <RTableHeader>
+            <RTableRow>
+              <RTableSelectionCell indicator-label="Select all" :checked="all" :indeterminate="mixed" @click="toggle_all()"/>
+              <RTableHeaderCell>File</RTableHeaderCell>
+              <RTableHeaderCell>Owner</RTableHeaderCell>
+            </RTableRow>
+          </RTableHeader>
+          <RTableBody>
+            <RTableRow :appearance="draft_style">
+              <RTableSelectionCell indicator-label="Select draft" :checked="draft" @click="toggle_draft()"/>
+              <RTableCell>Draft</RTableCell><RTableCell>Ada</RTableCell>
+            </RTableRow>
+            <RTableRow :appearance="notes_style">
+              <RTableSelectionCell indicator-label="Select notes" subtle :checked="notes" @click="toggle_notes()"/>
+              <RTableCell>Notes</RTableCell><RTableCell>Grace</RTableCell>
+            </RTableRow>
+          </RTableBody>
+        </RTable>
+        <RTable aria-label="Destination" size="small">
+          <RTableHeader>
+            <RTableRow>
+              <RTableSelectionCell type="radio" invisible/>
+              <RTableHeaderCell>Folder</RTableHeaderCell>
+              <RTableHeaderCell>Access</RTableHeaderCell>
+            </RTableRow>
+          </RTableHeader>
+          <RTableBody>
+            <RTableRow :appearance="inbox_style">
+              <RTableSelectionCell type="radio" indicator-label="Inbox" :checked="!archive" @click="inbox()"/>
+              <RTableCell>Inbox</RTableCell><RTableCell>Edit</RTableCell>
+            </RTableRow>
+            <RTableRow :appearance="archive_style">
+              <RTableSelectionCell type="radio" indicator-label="Archive" :checked="archive" @click="store()"/>
+              <RTableCell>Archive</RTableCell><RTableCell>Read</RTableCell>
+            </RTableRow>
+          </RTableBody>
+        </RTable>
+        <div>History {{ log }}.</div>
+      </div>
+    </RFluentProvider>
+  </window>
+</template>
+<script lang="rust">
+use rufluent::views::{RFluentProvider, RTable, RTableHeader, RTableBody, RTableRow, RTableHeaderCell, RTableCell, RTableSelectionCell};
+#[derive(Default)]
+struct State { log: String, draft: bool, notes: bool, archive: bool }
+impl State {
+    fn draft_style(&self) -> String { if self.draft { "brand" } else { "none" }.into() }
+    fn notes_style(&self) -> String { if self.notes { "neutral" } else { "none" }.into() }
+    fn inbox_style(&self) -> String { if self.archive { "none" } else { "brand" }.into() }
+    fn archive_style(&self) -> String { if self.archive { "brand" } else { "none" }.into() }
+    fn mixed(&self) -> bool { self.draft != self.notes }
+    fn all(&self) -> bool { self.draft && self.notes }
+    fn toggle_all(&mut self) { self.draft = !self.all(); self.notes = self.draft; self.log.push('A'); }
+    fn toggle_draft(&mut self) { self.draft = !self.draft; self.log.push('D'); }
+    fn toggle_notes(&mut self) { self.notes = !self.notes; self.log.push('N'); }
+    fn inbox(&mut self) { self.archive = false; self.log.push('I'); }
+    fn store(&mut self) { self.archive = true; self.log.push('A'); }
+}
+</script>
+<style scoped>
+.files { box-sizing: border-box; display: flex; flex-direction: column; gap: 16px; padding: 16px; height: 480px; }
+</style>

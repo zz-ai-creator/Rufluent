@@ -1,0 +1,69 @@
+<template>
+  <window title="Review pages" width="580px" height="420px">
+    <RFluentProvider>
+      <div class="review">
+        <RTitle1>Design review</RTitle1>
+        <div class="slide"><RBody1>{{ title }}</RBody1></div>
+        <div class="commands">
+          <RCarouselProvider :active-index="page" :count="3">
+            <RCarouselButton previous aria-label="Previous topic" @click="previous()"/>
+            <RCarouselButton aria-label="Next topic" @click="next()"/>
+          </RCarouselProvider>
+          <div class="anchor">
+            <RMenuTrigger :expanded="menu" @click="toggle()" @keydown.down.prevent="open_menu">Jump to</RMenuTrigger>
+            <dialog class="layer" popover="auto" placement="below-start" width="auto" height="auto" gap="0px" v-model="menu" autofocus>
+              <RMenuPopover>
+                <RMenuList aria-label="Topics">
+                  <RMenuItem @click="choose(0)">Overview</RMenuItem>
+                  <RMenuItem @click="choose(1)">Accessibility</RMenuItem>
+                  <RMenuItem @click="choose(2)">Next steps</RMenuItem>
+                </RMenuList>
+              </RMenuPopover>
+            </dialog>
+          </div>
+          <div class="anchor">
+            <RTeachingPopoverTrigger :expanded="help" @click="explain()">Page help</RTeachingPopoverTrigger>
+            <dialog class="tip" popover="manual" trap-focus autofocus pixel-snap placement="above-center" width="auto" height="auto" gap="0px" v-model="help">
+              <RTeachingPopoverSurface aria-label="Choosing a topic" @keydown.escape="dismiss">
+                <RTeachingPopoverBody>Use the arrows to move one page or choose a topic from the menu.</RTeachingPopoverBody>
+                <RButton @click="close()">Got it</RButton>
+              </RTeachingPopoverSurface>
+            </dialog>
+          </div>
+        </div>
+      </div>
+    </RFluentProvider>
+  </window>
+</template>
+<script lang="rust">
+use rufluent::views::{RFluentProvider, RTitle1, RBody1, RButton, RCarouselProvider, RCarouselButton,
+    RMenuTrigger, RMenuPopover, RMenuList, RMenuItem, RTeachingPopoverTrigger,
+    RTeachingPopoverSurface, RTeachingPopoverBody};
+#[derive(Default)]
+struct State { page: i32, menu: bool, help: bool }
+impl State {
+    fn title(&self) -> String {
+        match self.page {
+            0 => "1 of 3. Overview",
+            1 => "2 of 3. Accessibility",
+            _ => "3 of 3. Next steps",
+        }.into()
+    }
+    fn previous(&mut self) { self.page = (self.page - 1).max(0); }
+    fn next(&mut self) { self.page = (self.page + 1).min(2); }
+    fn toggle(&mut self) { self.menu = !self.menu; }
+    fn open_menu(&mut self, _event: KeyboardEvent) { self.menu = true; }
+    fn choose(&mut self, page: i32) { self.page = page; self.menu = false; }
+    fn explain(&mut self) { self.help = true; }
+    fn close(&mut self) { self.help = false; }
+    fn dismiss(&mut self, event: KeyboardEvent) { event.prevent_default(); self.close(); }
+}
+</script>
+<style scoped>
+.review { min-height:420px; box-sizing:border-box; display:flex; flex-direction:column; padding:48px; gap:24px; }
+.slide { display:flex; overflow:hidden; will-change:transform; }
+.commands { display:flex; align-items:center; gap:12px; }
+.anchor { display:flex; flex-direction:column; position:relative; }
+.layer, .tip { overflow:visible; }
+.tip :deep(.surface) { width:auto; align-items:flex-start; }
+</style>

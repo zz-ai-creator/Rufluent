@@ -1,0 +1,43 @@
+<template>
+  <window title="Editing colors" width="480px" height="520px">
+    <RFluentProvider>
+      <div class="page" @compositionstart.capture="compose" @compositionupdate.capture="compose"
+        @compositionend.capture="compose" @beforeinput.capture="input" @input.capture="input">
+        <RButton>Before</RButton>
+        <RCombobox aria-label="Colors" placeholder="Choose a color">
+          <ROption value="A">Amber</ROption>
+          <ROption value="B">Blue</ROption>
+          <ROption value="C" disabled>Coral</ROption>
+          <ROption value="D">Denim</ROption>
+        </RCombobox>
+        <RButton>After</RButton>
+        <text>Trace {{ trace }}.</text>
+      </div>
+    </RFluentProvider>
+  </window>
+</template>
+<script lang="rust">
+use rufluent::views::{RButton, RCombobox, RFluentProvider, ROption};
+#[derive(Default)]
+struct State { trace: String }
+impl State {
+    fn compose(&mut self, event: CompositionEvent) {
+        let target = event.target();
+        let selection = target.as_element().and_then(|node| node.selection())
+            .map(|[a,b]| format!("{a}:{b}")).unwrap_or_else(|| "~:~".into());
+        self.trace.push_str(&format!("{}:~:{}:~:{}:{}:{}|", event.event_type(), event.data(),
+            event.cancelable(), target.value.as_deref().unwrap_or("~"), selection));
+    }
+    fn input(&mut self, event: InputEvent) {
+        let target = event.target();
+        let selection = target.as_element().and_then(|node| node.selection())
+            .map(|[a,b]| format!("{a}:{b}")).unwrap_or_else(|| "~:~".into());
+        self.trace.push_str(&format!("{}:{}:{}:{}:{}:{}:{}|", event.event_type(),
+            event.input_type(), event.data().unwrap_or("~"), event.is_composing(),
+            event.cancelable(), target.value.as_deref().unwrap_or("~"), selection));
+    }
+}
+</script>
+<style scoped>
+.page { display: flex; flex-direction: column; align-items: flex-start; gap: 16px; padding: 24px; }
+</style>

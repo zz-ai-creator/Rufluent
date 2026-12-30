@@ -1,0 +1,122 @@
+[
+  {
+    "advanceMs": 380
+  },
+  {
+    "assertVisible": "Events ."
+  },
+  {
+    "key": "Tab"
+  },
+  {
+    "advanceMs": 380
+  },
+  {
+    "assertVisible": "Events Save+."
+  },
+  {
+    "key": "Escape"
+  },
+  {
+    "advanceMs": 380
+  },
+  {
+    "assertVisible": "Events Save+Save-."
+  },
+  {
+    "key": "Tab"
+  },
+  {
+    "advanceMs": 380
+  },
+  {
+    "assertVisible": "Events Save+Save-Copy+."
+  },
+  {
+    "key": "Tab"
+  },
+  {
+    "advanceMs": 380
+  },
+  {
+    "assertVisible": "Events Save+Save-Copy+Copy-Info+."
+  },
+  {
+    "key": "Tab"
+  },
+  {
+    "advanceMs": 380
+  },
+  {
+    "assertVisible": "Events Save+Save-Copy+Copy-Info+Info-."
+  },
+  {
+    "pointerMove": [
+      112,
+      126
+    ]
+  },
+  {
+    "advanceMs": 380
+  },
+  {
+    "assertVisible": "Events Save+Save-Copy+Copy-Info+Info-Save+."
+  },
+  {
+    "pointerMove": [
+      112,
+      92
+    ]
+  },
+  {
+    "advanceMs": 380
+  },
+  {
+    "assertVisible": "Events Save+Save-Copy+Copy-Info+Info-Save+."
+  },
+  {
+    "pointerMove": [
+      12,
+      12
+    ]
+  },
+  {
+    "advanceMs": 380
+  },
+  {
+    "assertVisible": "Events Save+Save-Copy+Copy-Info+Info-Save+Save-."
+  },
+  {
+    "pointerMove": [
+      232,
+      126
+    ]
+  },
+  {
+    "advanceMs": 380
+  },
+  {
+    "assertVisible": "Events Save+Save-Copy+Copy-Info+Info-Save+Save-Copy+."
+  },
+  {
+    "pointerMove": [
+      112,
+      126
+    ]
+  },
+  {
+    "advanceMs": 380
+  },
+  {
+    "assertVisible": "Events Save+Save-Copy+Copy-Info+Info-Save+Save-Copy+Save+Copy-."
+  },
+  {
+    "key": "Escape"
+  },
+  {
+    "advanceMs": 380
+  },
+  {
+    "assertVisible": "Events Save+Save-Copy+Copy-Info+Info-Save+Save-Copy+Save+Copy-Save-."
+  }
+]

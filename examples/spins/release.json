@@ -1,0 +1,104 @@
+[
+  {
+    "pointerMove": [
+      292,
+      24
+    ]
+  },
+  {
+    "pointerDown": [
+      292,
+      24
+    ]
+  },
+  {
+    "advanceMs": 150
+  },
+  {
+    "assertVisible": "Steps +4."
+  },
+  {
+    "pointerUp": [
+      292,
+      24
+    ]
+  },
+  {
+    "assertVisible": "Pointer releases 1."
+  },
+  {
+    "assertVisible": "Intercepted 1."
+  },
+  {
+    "advanceMs": 800
+  },
+  {
+    "assertVisible": "Steps +4."
+  },
+  {
+    "pointerMove": [
+      282,
+      84
+    ]
+  },
+  {
+    "pointerDown": [
+      282,
+      84
+    ]
+  },
+  {
+    "advanceMs": 600
+  },
+  {
+    "assertVisible": "Steps +4-4-3-3."
+  },
+  {
+    "pointerUp": [
+      282,
+      84
+    ]
+  },
+  {
+    "assertVisible": "Pointer releases 2."
+  },
+  {
+    "advanceMs": 800
+  },
+  {
+    "assertVisible": "Steps +4-4-3-3."
+  },
+  {
+    "pointerMove": [
+      282,
+      24
+    ]
+  },
+  {
+    "pointerDown": [
+      282,
+      24
+    ]
+  },
+  {
+    "advanceMs": 600
+  },
+  {
+    "assertVisible": "Steps +4-4-3-3+5+5+5."
+  },
+  {
+    "pointerUp": [
+      282,
+      24
+    ]
+  },
+  {
+    "assertVisible": "Pointer releases 3."
+  },
+  {
+    "advanceMs": 800
+  },
+  {
+    "assertVisible": "Steps +4-4-3-3+5+5+5."
+  }
+]

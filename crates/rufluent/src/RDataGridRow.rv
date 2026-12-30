@@ -1,0 +1,34 @@
+<template>
+  <div class="dataRow" role="row" :aria-selected="selected" :data-value="effective_id" :data-size="density" :class="{ heading: heading, chosen: provide_grid_row_selected }"><slot/></div>
+</template>
+<script lang="rust">
+struct Props { row_id: Option<String> }
+struct Inject {
+    grid_selected: Option<Vec<String>>, grid_size: Option<String>, grid_header: Option<bool>,
+    table_row_id: Option<String>,
+}
+#[derive(Default)]
+struct State {}
+fn density(ctx: &Inject) -> String { ctx.grid_size.clone().unwrap_or_default() }
+fn effective_id(props: &Props, ctx: &Inject) -> Option<String> {
+    if heading(ctx) { return None; }
+    props.row_id.as_ref().or(ctx.table_row_id.as_ref()).cloned()
+}
+fn provide_grid_row_selected(props: &Props, ctx: &Inject) -> bool {
+    effective_id(props, ctx).as_ref().is_some_and(|id| ctx.grid_selected.as_ref().is_some_and(|items| items.contains(id)))
+}
+fn selected(props: &Props, ctx: &Inject) -> Option<bool> {
+    ctx.grid_selected.as_ref().map(|_| provide_grid_row_selected(props,ctx))
+}
+fn heading(ctx: &Inject) -> bool { ctx.grid_header.unwrap_or(false) }
+</script>
+<style scoped>
+.dataRow { display: flex; align-items: center; color: var(--colorNeutralForeground1); border-bottom: 1px solid var(--colorNeutralStroke2); }
+[data-size="extra-small"] { font-size: 12px; border-bottom: 0; }
+.chosen { background-color: var(--colorBrandBackground2); border-bottom-color: var(--colorTransparentStrokeInteractive); }
+.dataRow:hover { background-color: var(--colorSubtleBackgroundHover); color: var(--colorNeutralForeground1Hover); }
+.dataRow:active { background-color: var(--colorSubtleBackgroundPressed); color: var(--colorNeutralForeground1Pressed); }
+.chosen:active { background-color: var(--colorBrandBackground2); color: var(--colorNeutralForeground1); }
+.heading:hover { background-color: transparent; }
+.dataRow:focus-within { position: relative; z-index: 1; }
+</style>

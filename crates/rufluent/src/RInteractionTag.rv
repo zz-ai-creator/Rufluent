@@ -1,0 +1,42 @@
+<template>
+  <div class="interaction"><slot/></div>
+</template>
+<script lang="rust">
+struct Props {
+    value: Option<String>, size: Option<String>, shape: Option<String>,
+    appearance: Option<String>, disabled: Option<bool>, selected: Option<bool>,
+}
+struct Inject {
+    tag_size: Option<String>, tag_appearance: Option<String>, tag_disabled: Option<bool>,
+    tag_values: Option<Vec<String>>,
+}
+struct State { primary_id: String }
+impl Default for State {
+    fn default() -> Self {
+        use std::sync::atomic::{AtomicU64, Ordering};
+        static NEXT: AtomicU64 = AtomicU64::new(1);
+        Self { primary_id: format!("interaction-tag-{}", NEXT.fetch_add(1, Ordering::Relaxed)) }
+    }
+}
+impl State {
+    fn provide_primary_id(&self) -> String { self.primary_id.clone() }
+    fn provide_action_value(&self, props: &Props) -> String { props.value.clone().unwrap_or_else(|| self.primary_id.clone()) }
+    fn provide_action_selected(&self, props: &Props, ctx: &Inject) -> bool {
+        props.selected.unwrap_or(false) || ctx.tag_values.as_ref().is_some_and(|values| values.contains(&self.provide_action_value(props)))
+    }
+}
+fn provide_action_selectable(ctx: &Inject) -> bool { ctx.tag_values.is_some() }
+fn provide_action_size(props: &Props, ctx: &Inject) -> String {
+    props.size.clone().or_else(|| ctx.tag_size.clone()).unwrap_or_else(|| "medium".into())
+}
+fn provide_action_appearance(props: &Props, ctx: &Inject) -> String {
+    props.appearance.clone().or_else(|| ctx.tag_appearance.clone()).unwrap_or_else(|| "filled".into())
+}
+fn provide_action_disabled(props: &Props, ctx: &Inject) -> bool {
+    props.disabled.unwrap_or(false) || ctx.tag_disabled.unwrap_or(false)
+}
+fn provide_action_round(props: &Props) -> bool { props.shape.as_deref() == Some("circular") }
+</script>
+<style scoped>
+.interaction { display: flex; align-items: center; }
+</style>

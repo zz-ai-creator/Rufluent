@@ -1,0 +1,166 @@
+<template>
+  <div class="dataGrid" role="grid" :aria-label="aria_label" @focusin="entered" @keydown="navigate" @click="clicked"><slot/></div>
+</template>
+<script lang="rust">
+struct Props { aria_label: String, size: Option<String>,
+    items: Option<Vec<String>>, selection_mode: Option<String>,
+    sortable: Option<bool>, sort_column: Option<String>, sort_direction: Option<String>,
+    default_sort_column: Option<String>, default_sort_direction: Option<String>,
+    selected_items: Option<Vec<String>>, default_selected_items: Option<Vec<String>>,
+}
+#[derive(Default)]
+struct State {
+    current: Option<String>, local: Vec<String>,
+    column: Option<String>, descending: bool,
+}
+enum Emit {
+    SelectionChange(Vec<String>), UpdateSelectedItems(Vec<String>),
+    SortChange(String, String), UpdateSortColumn(String), UpdateSortDirection(String),
+}
+fn mounted(state: &mut State, props: &Props) {
+    state.local = props.default_selected_items.clone().unwrap_or_default();
+    state.column = props.default_sort_column.clone();
+    state.descending = props.default_sort_direction.as_deref() == Some("descending");
+}
+fn provide_grid_mode(props: &Props) -> Option<String> { props.selection_mode.clone() }
+fn controlled_sort(props: &Props) -> bool {
+    props.sort_column.is_some() || props.sort_direction.is_some()
+}
+fn selectable(props: &Props) -> bool {
+    matches!(props.selection_mode.as_deref(),Some("single" | "multiselect"))
+}
+fn provide_grid_size(props: &Props) -> Option<String> { props.size.clone() }
+fn provide_grid_sortable(props: &Props) -> Option<bool> { props.sortable }
+impl State {
+    fn provide_grid_sort_column(&self, props: &Props) -> Option<String> {
+        if controlled_sort(props) { props.sort_column.clone() } else { self.column.clone() }
+    }
+    fn provide_grid_sort_direction(&self, props: &Props) -> Option<String> {
+        let descending = if controlled_sort(props) {
+            props.sort_direction.as_deref() == Some("descending")
+        } else { self.descending };
+        Some(if descending { "descending" } else { "ascending" }.into())
+    }
+    fn sort(&mut self, props: &Props, column: String) -> Vec<Emit> {
+        let descending = self.provide_grid_sort_column(props).as_ref() == Some(&column)
+            && self.provide_grid_sort_direction(props).as_deref() != Some("descending");
+        if !controlled_sort(props) {
+            self.column = Some(column.clone());
+            self.descending = descending;
+        }
+        let direction = String::from(if descending { "descending" } else { "ascending" });
+        vec![Emit::UpdateSortColumn(column.clone()), Emit::UpdateSortDirection(direction.clone()),
+            Emit::SortChange(column, direction)]
+    }
+    fn provide_grid_selected(&self, props: &Props) -> Option<Vec<String>> {
+        selectable(props).then(|| props.selected_items.as_ref().unwrap_or(&self.local).clone())
+    }
+    fn provide_grid_all(&self, props: &Props) -> bool {
+        let selected = props.selected_items.as_ref().unwrap_or(&self.local);
+        props.items.as_ref().is_some_and(|items| !items.is_empty() && items.iter().all(|id| selected.contains(id)))
+    }
+    fn toggle(&mut self, props: &Props, value: Option<String>) -> Vec<Emit> {
+        let Some(mut next) = self.provide_grid_selected(props) else { return vec![]; };
+        if let Some(id) = value {
+            if props.selection_mode.as_deref() == Some("single") { next = vec![id]; }
+            else if let Some(index) = next.iter().position(|item| item == &id) { next.remove(index); }
+            else { next.push(id); }
+        } else if props.selection_mode.as_deref() == Some("multiselect") {
+            let Some(items) = &props.items else { return vec![]; };
+            if self.provide_grid_all(props) { next.clear(); }
+            else { for id in items { if !next.contains(id) { next.push(id.clone()); } } }
+        } else { return vec![]; }
+        if props.selected_items.is_none() { self.local = next.clone(); }
+        vec![Emit::UpdateSelectedItems(next.clone()), Emit::SelectionChange(next)]
+    }
+    fn clicked(&mut self, event: PointerEvent, props: &Props) -> Vec<Emit> {
+        if event.default_prevented() { return vec![]; }
+        if props.sortable.unwrap_or(false) {
+            if let Some(header) = event.target().as_element()
+                .and_then(|node| node.closest(".dataCell.sortable").ok().flatten())
+                && let Some(grid) = header.closest(".dataGrid").ok().flatten()
+                && event.current_target().and_then(|t| t.as_element()).is_some_and(|owner| grid.is_same_node(&owner))
+                && let Some(column) = header.get_attribute("data-sort-column")
+            {
+                return self.sort(props, column);
+            }
+        }
+        if !selectable(props) { return vec![]; }
+        let mut indicator = false;
+        for part in event.composed_path() {
+            let Some(node) = part.as_element() else { continue; };
+            if node.matches(".dataGrid").unwrap_or(false) { break; }
+            if node.matches(".gridIndicator").unwrap_or(false) { indicator = true; }
+            if node.matches(".dataRow").unwrap_or(false) {
+                if node.matches(".heading").unwrap_or(false) {
+                    if indicator { return self.toggle(props,None); }
+                } else if let Some(id) = node.get_attribute("data-value") { return self.toggle(props,Some(id)); }
+                break;
+            }
+        }
+        vec![]
+    }
+    fn provide_grid_stop(&self) -> Option<String> { self.current.clone() }
+    fn entered(&mut self, _event: FocusEvent, tasks: &mut Tasks<Self>) {
+        if let Some(node) = tasks.host().document().active_element() {
+            if node.closest(".dataCell").ok().flatten().is_some() { self.current = Some(node.id().to_string()); }
+        }
+    }
+    fn navigate(&mut self, event: KeyboardEvent, props: &Props, tasks: &mut Tasks<Self>) -> Vec<Emit> {
+        if event.default_prevented() { return vec![]; }
+        if event.keyboard().key == " " && selectable(props) {
+            if let Some(active) = tasks.host().document().active_element() {
+                if active.matches(".dataCell").unwrap_or(false) {
+                    if let Ok(Some(row)) = active.closest(".dataRow") {
+                        if row.matches(".heading").unwrap_or(false) { return vec![]; }
+                        if let Some(id) = row.get_attribute("data-value") {
+                            event.prevent_default();
+                            return self.toggle(props,Some(id));
+                        }
+                    }
+                }
+            }
+        }
+        self.move_cell(event,tasks);
+        vec![]
+    }
+    fn move_cell(&self, event: KeyboardEvent, tasks: &mut Tasks<Self>) {
+        if event.default_prevented() { return; }
+        let key = event.keyboard().key.as_str();
+        let ctrl = event.keyboard().modifiers.ctrl_key;
+        let Some(active) = tasks.host().document().active_element() else { return; };
+        let Ok(Some(active_cell)) = active.closest(".dataCell") else { return; };
+        let Ok(Some(grid)) = active.closest(".dataGrid") else { return; };
+        let Ok(rows) = grid.query_selector_all(".dataRow") else { return; };
+        for (r,row) in rows.iter().enumerate() {
+            let Ok(cells) = row.query_selector_all(".dataCell") else { continue; };
+            let Some(c) = cells.iter().position(|cell| cell.id() == active_cell.id()) else { continue; };
+            let (y,x) = match key {
+                "ArrowUp" => (r.saturating_sub(1),c),
+                "ArrowDown" => (r+1,c),
+                "ArrowLeft" | "ArrowRight" => {
+                    let left = (key == "ArrowLeft") != grid.matches(":dir(rtl)").unwrap_or(false);
+                    (r, if left { c.saturating_sub(1) } else { c+1 })
+                }
+                "Home" => (if ctrl { 0 } else { r },0),
+                "End" => (if ctrl { rows.len()-1 } else { r },usize::MAX),
+                _ => return,
+            };
+            event.prevent_default();
+            let Some(target) = rows.get(y) else { return; };
+            let Ok(items) = target.query_selector_all(".dataCell") else { return; };
+            if let Some(cell) = items.get(x.min(items.len().saturating_sub(1))) {
+                if cell.matches(".gridIndicator").unwrap_or(false) {
+                    if let Ok(Some(control)) = cell.query_selector("input") { control.focus(); }
+                } else if cell.matches(".sortable").unwrap_or(false) {
+                    if let Ok(Some(control)) = cell.query_selector("button.sortControl") { control.focus(); }
+                } else { cell.focus(); }
+            }
+            return;
+        }
+    }
+}
+</script>
+<style scoped>
+.dataGrid { display: block; }
+</style>

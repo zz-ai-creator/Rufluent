@@ -1,0 +1,19 @@
+<template>
+  <RDataGridRow :row-id="file">
+    <RDataGridCell>{{ file }}</RDataGridCell>
+    <RDataGridCell>{{ owner }}</RDataGridCell>
+    <RDataGridCell>{{ modified }}</RDataGridCell>
+  </RDataGridRow>
+</template>
+<script lang="rust">
+use rufluent::views::{RDataGridCell, RDataGridRow};
+struct Props { file: String }
+struct Inject { names: Vec<String>, owners: Vec<String>, dates: Vec<String> }
+#[derive(Default)]
+struct State {}
+fn index(props: &Props, ctx: &Inject) -> usize {
+    ctx.names.iter().position(|name| name == &props.file).expect("unknown file")
+}
+fn owner(props: &Props, ctx: &Inject) -> String { ctx.owners[index(props, ctx)].clone() }
+fn modified(props: &Props, ctx: &Inject) -> String { ctx.dates[index(props, ctx)].clone() }
+</script>

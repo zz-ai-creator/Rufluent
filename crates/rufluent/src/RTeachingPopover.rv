@@ -1,0 +1,76 @@
+<template>
+  <div class="anchor" :id="anchor_id" @click="action">
+    <RTeachingPopoverTrigger :expanded="shown" :disabled="disabled" @click="toggle"><slot name="trigger"/></RTeachingPopoverTrigger>
+    <dialog class="layer" popover="manual" trap-focus autofocus pixel-snap placement="above-center" width="auto" height="auto" gap="0px" v-model="shown">
+      <RTeachingPopoverSurface :aria-label="aria_label" :appearance="appearance" @keydown.escape="escape"><slot/></RTeachingPopoverSurface>
+    </dialog>
+  </div>
+</template>
+<script lang="rust">
+use crate::views::{RTeachingPopoverTrigger, RTeachingPopoverSurface};
+struct Props {
+    aria_label: Option<String>,
+    disabled: Option<bool>,
+    appearance: Option<String>,
+    open: Option<bool>,
+    default_open: Option<bool>,
+}
+#[derive(Default)]
+struct State { shown: bool, anchor_id: String, pressed_inside: bool }
+enum Emit { UpdateOpen(bool), OpenChange(bool), Primary, Secondary }
+fn mounted(state: &mut State, props: &Props, tasks: &mut Tasks<State>) {
+    use std::sync::atomic::{AtomicU64, Ordering};
+    static NEXT: AtomicU64 = AtomicU64::new(1);
+    state.anchor_id = format!("teaching-anchor-{}", NEXT.fetch_add(1, Ordering::Relaxed));
+    state.shown = props.open.or(props.default_open).unwrap_or(false);
+    tasks.listen_document("press", "mousedown", true, "press").unwrap();
+    tasks.listen_document("outside", "click", true, "outside").unwrap();
+}
+fn props_changed(state: &mut State, props: &Props) {
+    if let Some(value) = props.open { state.shown = value; }
+}
+fn provide_teach_brand(props: &Props) -> bool { props.appearance.as_deref() == Some("brand") }
+fn request(state: &mut State, props: &Props, next: bool) -> Vec<Emit> {
+    if props.open.is_none() { state.shown = next; }
+    vec![Emit::UpdateOpen(next), Emit::OpenChange(next)]
+}
+impl State {
+    fn provide_teach_shown(&self) -> bool { self.shown }
+    fn press(&mut self, event: MouseEvent) {
+        self.pressed_inside = self.shown && event.composed_path().iter().any(|node| node.id == self.anchor_id);
+    }
+    fn outside(&mut self, event: PointerEvent, props: &Props) -> Vec<Emit> {
+        let started_inside = std::mem::take(&mut self.pressed_inside);
+        if !self.shown || started_inside || event.composed_path().iter().any(|node| node.id == self.anchor_id) {
+            return vec![];
+        }
+        request(self, props, false)
+    }
+    fn action(&mut self, event: PointerEvent, props: &Props) -> Vec<Emit> {
+        if !self.shown || event.default_prevented() { return vec![]; }
+        let Some(el) = event.target().as_element() else { return vec![]; };
+        let hit = |selector: &str| el.closest(selector).ok().flatten().is_some();
+        if hit(".teachPrimary") { return vec![Emit::Primary]; }
+        if hit(".teachDismiss") || hit(".tourExit") { return request(self, props, false); }
+        if !hit(".teachSecondary") { return vec![]; }
+        let mut events = request(self, props, false);
+        events.push(Emit::Secondary);
+        events
+    }
+    fn toggle(&mut self, event: PointerEvent, props: &Props) -> Vec<Emit> {
+        if event.default_prevented() || props.disabled.unwrap_or(false) { return vec![]; }
+        let next = !self.shown;
+        request(self, props, next)
+    }
+    fn escape(&mut self, event: KeyboardEvent, props: &Props) -> Vec<Emit> {
+        if !self.shown || event.default_prevented() { return vec![]; }
+        event.prevent_default();
+        event.stop_propagation();
+        request(self, props, false)
+    }
+}
+</script>
+<style scoped>
+.anchor { display: flex; flex-direction: column; position: relative; }
+.layer { overflow: visible; }
+</style>

@@ -1,0 +1,48 @@
+<template>
+  <window title="Toolbars" width="480px" height="360px">
+    <RFluentProvider>
+      <div class="page">
+        <RToolbar aria-label="Edit">
+          <RToolbarGroup>
+            <RToolbarButton @click="copy()">Copy</RToolbarButton>
+            <RToolbarButton :disabled="true">Cut</RToolbarButton>
+          </RToolbarGroup>
+          <RToolbarDivider/>
+          <RToolbarButton @click="paste()">Paste</RToolbarButton>
+          <RToolbarButton @click="undo()">Undo</RToolbarButton>
+        </RToolbar>
+        <RToolbar aria-label="View" size="small">
+          <RToolbarButton>Zoom</RToolbarButton>
+          <RToolbarButton>Reset</RToolbarButton>
+        </RToolbar>
+        <RToolbar aria-label="Share" size="large">
+          <RToolbarButton>Send</RToolbarButton>
+          <RToolbarButton>Export</RToolbarButton>
+        </RToolbar>
+        <RToolbar aria-label="Arrange" :vertical="true">
+          <RToolbarGroup>
+            <RToolbarButton>Raise</RToolbarButton>
+            <RToolbarButton>Lower</RToolbarButton>
+          </RToolbarGroup>
+          <RToolbarDivider/>
+          <RToolbarButton @click="relocate()">Move</RToolbarButton>
+        </RToolbar>
+        <div>History {{ history }}.</div>
+      </div>
+    </RFluentProvider>
+  </window>
+</template>
+<script lang="rust">
+use rufluent::views::{RFluentProvider, RToolbar, RToolbarButton, RToolbarDivider, RToolbarGroup};
+#[derive(Default)]
+struct State { history: String }
+impl State {
+    fn copy(&mut self) { self.history.push('C'); }
+    fn paste(&mut self) { self.history.push('P'); }
+    fn undo(&mut self) { self.history.push('U'); }
+    fn relocate(&mut self) { self.history.push('M'); }
+}
+</script>
+<style scoped>
+.page { display: flex; flex-direction: column; padding: 16px; gap: 12px; height: 360px; box-sizing: border-box; }
+</style>

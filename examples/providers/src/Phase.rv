@@ -1,0 +1,13 @@
+<template>
+  <RButton>{{ phase }}</RButton>
+</template>
+<script lang="rust">
+use rufluent::views::RButton;
+struct Props { name: String }
+struct Inject { initial_render: bool, renderer_id: String }
+#[derive(Default)]
+struct State {}
+fn phase(props: &Props, ctx: &Inject) -> String {
+    format!("{} {} {}", props.name, if ctx.initial_render { "initial" } else { "ready" }, ctx.renderer_id)
+}
+</script>

@@ -1,0 +1,9 @@
+<template><div><slot/></div></template>
+<script lang="rust">
+struct Props { animate: Option<String> }
+fn provide_message_animate(props: &Props) -> String {
+    props.animate.clone().unwrap_or_else(|| "exit-only".into())
+}
+#[derive(Default)]
+struct State {}
+</script>

@@ -1,0 +1,49 @@
+<template>
+  <window title="View options" width="400px" height="320px">
+    <div class="page">
+      <div class="row">
+        <RMenu :default-checked-values="defaults" @checked-value-change="record">
+          <template #trigger>View</template>
+          <RMenuList aria-label="View options" :has-checkmarks="true" :has-icons="true">
+            <RMenuItemCheckbox name="extras" value="tags" aria-label="Tags">
+              <template #icon><svg class="symbol" viewBox="0 0 20 20"><path fill="currentColor" d="M3 8H8V3H12V8H17V12H12V17H8V12H3Z"/></svg></template>
+              Tags
+              <template #subText>View setting</template>
+              <template #secondaryContent>T</template>
+            </RMenuItemCheckbox>
+            <RMenuItemCheckbox name="extras" value="icons">Icons</RMenuItemCheckbox>
+            <RMenuItemCheckbox name="extras" value="notes" :disabled="true">Notes</RMenuItemCheckbox>
+            <RMenuDivider/>
+            <RMenuItemRadio name="layout" value="grid">Grid</RMenuItemRadio>
+            <RMenuItemRadio name="layout" value="list" aria-label="List">
+              <template #icon><svg class="symbol" viewBox="0 0 20 20"><path fill="currentColor" d="M3 8H8V3H12V8H17V12H12V17H8V12H3Z"/></svg></template>
+              List
+              <template #subText>View setting</template>
+              <template #secondaryContent>L</template>
+            </RMenuItemRadio>
+          </RMenuList>
+        </RMenu>
+      </div>
+      <span>Events {{ history }}.</span>
+    </div>
+  </window>
+</template>
+<script lang="rust">
+use rufluent::views::{RMenu, RMenuList, RMenuItemCheckbox, RMenuItemRadio, RMenuDivider};
+#[derive(Default)]
+struct State { history: String }
+impl State {
+    fn defaults(&self) -> Vec<(String, String)> {
+        vec![("layout".into(),"grid".into()), ("extras".into(),"tags".into())]
+    }
+    fn record(&mut self, name: String, values: Vec<String>) {
+        self.history.push_str(&format!("{name}={};", values.join(",")));
+    }
+}
+</script>
+<style scoped>
+.symbol { width: 20px; height: 20px; }
+.page { display: flex; flex-direction: column; height: 100%; justify-content: space-between;
+  color-scheme: light dark; color: light-dark(#242424,#ffffff); background: light-dark(#ffffff,#292929); }
+.row { display: flex; align-items: flex-start; padding: 32px; }
+</style>

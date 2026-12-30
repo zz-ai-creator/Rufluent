@@ -1,0 +1,101 @@
+<template>
+  <div class="formField" :class="{ reverse: fluent_dir === 'rtl', horizontal: orientation === 'horizontal' }">
+    <div class="labelArea" :class="{ compact: size === 'small', spacious: size === 'large' }">
+      <RLabel v-if="has_label" :id="label_id" :html-for="editor_id" :size="size" :required="required">{{ label }}</RLabel>
+    </div>
+    <div class="body">
+      <slot/>
+      <div v-if="alert" role="alert" class="secondary withIcon" :id="message_id" :class="{ error: error }">
+        <svg v-if="error" class="symbol" aria-hidden="true" viewBox="0 0 12 12"><path fill="currentColor" d="M4.59 1.09a2 2 0 0 1 2.82 0l3.5 3.5a2 2 0 0 1 0 2.82l-3.5 3.5a2 2 0 0 1-2.82 0l-3.5-3.5a2 2 0 0 1 0-2.83zm3.26 3.06a.5.5 0 0 0-.7 0L6 5.29 4.85 4.15a.5.5 0 0 0-.7.7L5.29 6 4.15 7.15a.5.5 0 0 0 .7.7L6 6.71l1.15 1.14a.5.5 0 1 0 .7-.7L6.71 6l1.14-1.15a.5.5 0 0 0 0-.7"/></svg>
+        <svg v-if="warning" class="symbol warning" aria-hidden="true" viewBox="0 0 12 12"><path fill="currentColor" d="M4.28 1.97a2 2 0 0 1 3.43 0l3 5A2 2 0 0 1 9 10H3A2 2 0 0 1 1.3 6.98zM6 6.75a.75.75 0 1 0 0 1.5.75.75 0 0 0 0-1.5M6 3.5a.5.5 0 0 0-.5.5v1.5a.5.5 0 0 0 1 0V4a.5.5 0 0 0-.5-.5"/></svg>
+        <span>{{ validation_message }}</span>
+      </div>
+      <div v-if="plain_message" class="secondary" :class="{ withIcon: success }" :id="message_id">
+        <svg v-if="success" class="symbol success" aria-hidden="true" viewBox="0 0 12 12"><path fill="currentColor" d="M1 6a5 5 0 1 1 10 0A5 5 0 0 1 1 6m7.35-.9a.5.5 0 1 0-.7-.7L5.5 6.54 4.35 5.4a.5.5 0 1 0-.7.7l1.5 1.5c.2.2.5.2.7 0z"/></svg>
+        <span>{{ validation_message }}</span>
+      </div>
+      <div v-if="has_hint" class="secondary" :id="hint_id">{{ hint }}</div>
+    </div>
+  </div>
+</template>
+<script lang="rust">
+use crate::views::RLabel;
+struct Props {
+    label: Option<String>,
+    hint: Option<String>,
+    required: Option<bool>,
+    size: Option<String>,
+    orientation: Option<String>,
+    validation_message: Option<String>,
+    validation_state: Option<String>,
+    control_id: Option<String>,
+}
+struct Inject { fluent_dir: Option<String>, id_prefix: Option<String> }
+struct State { base: String }
+impl Default for State {
+    fn default() -> Self {
+        use std::sync::atomic::{AtomicU64, Ordering};
+        static NEXT: AtomicU64 = AtomicU64::new(1);
+        Self { base: format!("field-{}", NEXT.fetch_add(1, Ordering::Relaxed)) }
+    }
+}
+impl State {
+    fn label_id(&self, ctx: &Inject) -> String { format!("{}{}-label", ctx.id_prefix.as_deref().unwrap_or_default(), self.base) }
+    fn hint_id(&self, ctx: &Inject) -> String { format!("{}{}-hint", ctx.id_prefix.as_deref().unwrap_or_default(), self.base) }
+    fn message_id(&self, ctx: &Inject) -> String { format!("{}{}-message", ctx.id_prefix.as_deref().unwrap_or_default(), self.base) }
+    fn editor_id(&self, props: &Props, ctx: &Inject) -> String {
+        props.control_id.clone().unwrap_or_else(|| format!("{}{}-control", ctx.id_prefix.as_deref().unwrap_or_default(), self.base))
+    }
+    fn provide_field_id(&self, props: &Props, ctx: &Inject) -> String { self.editor_id(props,ctx) }
+    fn provide_field_labelled_by(&self, props: &Props, ctx: &Inject) -> String {
+        if has_label(props) { self.label_id(ctx) } else { String::new() }
+    }
+    fn provide_field_described_by(&self, props: &Props, ctx: &Inject) -> String {
+        let mut ids = Vec::new();
+        if has_message(props) { ids.push(self.message_id(ctx)); }
+        if has_hint(props) { ids.push(self.hint_id(ctx)); }
+        ids.join(" ")
+    }
+}
+fn provide_field_size(props: &Props) -> String { props.size.clone().unwrap_or_default() }
+fn provide_field_required(props: &Props) -> bool { props.required.unwrap_or(false) }
+fn provide_field_invalid(props: &Props) -> bool { error(props) }
+fn has_label(props: &Props) -> bool { props.label.as_deref().is_some_and(|s| !s.is_empty()) }
+fn has_hint(props: &Props) -> bool { props.hint.as_deref().is_some_and(|s| !s.is_empty()) }
+fn has_message(props: &Props) -> bool { props.validation_message.as_deref().is_some_and(|s| !s.is_empty()) }
+fn error(props: &Props) -> bool {
+    props.validation_state.as_deref().map_or_else(|| has_message(props), |v| v == "error")
+}
+fn warning(props: &Props) -> bool { props.validation_state.as_deref() == Some("warning") }
+fn success(props: &Props) -> bool { props.validation_state.as_deref() == Some("success") }
+fn alert(props: &Props) -> bool { has_message(props) && (error(props) || warning(props)) }
+fn plain_message(props: &Props) -> bool { has_message(props) && !alert(props) }
+</script>
+<style scoped>
+.formField, .body { display: flex; flex-direction: column; }
+.horizontal { display: grid; grid-template-columns: 33% 1fr; grid-template-rows: auto; align-items: start; }
+.body { flex-grow: 1; }
+.labelArea { display: flex; align-items: flex-start; }
+.labelArea > :deep(label) { padding: 2px 0; margin-bottom: 2px; }
+.spacious > :deep(label) { padding: 1px 0; margin-bottom: 4px; }
+.horizontal .labelArea > :deep(label) { padding: 6px 0; margin: 0 12px 0 0; }
+.horizontal.reverse .labelArea > :deep(label) { margin-left: 12px; margin-right: 0; }
+.horizontal .compact > :deep(label) { padding: 4px 0; }
+.horizontal .spacious > :deep(label) { padding: 9px 0; }
+.secondary {
+  display: flex;
+  margin-top: 2px;
+  color: light-dark(#616161,#adadad);
+  font-family: "Segoe UI";
+  font-size: 12px;
+  line-height: 16px;
+}
+.withIcon { padding-left: 16px; }
+.reverse .withIcon { padding-left: 0; padding-right: 16px; }
+.formField:not(.reverse):dir(rtl) .withIcon, .reverse:dir(ltr) .withIcon { justify-content: flex-end; }
+.reverse .symbol { margin-left: 4px; margin-right: -16px; }
+.symbol { margin-left: -16px; width: 12px; height: 12px; margin-right: 4px; margin-top: 2px; flex-shrink: 0; }
+.error { color: light-dark(#bc2f32,#e37d80); }
+.warning { color: light-dark(#c43501,#e9835e); }
+.success { color: light-dark(#0e700e,#54b054); }
+</style>

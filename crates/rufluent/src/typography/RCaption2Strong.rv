@@ -1,0 +1,8 @@
+<template>
+  <RText class="caption2Strong"><slot/></RText>
+</template>
+<script lang="rust">
+use crate::views::RText;
+#[derive(Default)]
+struct State {}
+</script>

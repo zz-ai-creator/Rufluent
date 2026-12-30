@@ -1,0 +1,34 @@
+<template>
+  <button :disabled="unavailable" :aria-disabled="disabled_focusable"
+    :aria-expanded="expanded" :aria-label="aria_label"
+    :data-appearance="appearance" :data-size="effective_size" :data-shape="shape"
+    :class="{ menuTrigger: true, locked: disabled_focusable, reverse: fluent_dir === 'rtl', checked: expanded, withIcon: !!$slots.icon || !$slots.default, iconOnly: !$slots.default }">
+    <span v-if="!!$slots.icon" class="glyph" aria-hidden="true"><slot name="icon"/></span>
+    <span v-if="!!$slots.default" class="caption"><slot/></span>
+    <span v-if="!!$slots.default || !$slots.icon" class="menuGlyph" aria-hidden="true">
+      <slot name="menuIcon">
+        <!-- Microsoft Fluent System Icons, MIT. See licenses/fluent-icons.txt. -->
+        <svg class="chevron" viewBox="0 0 20 20"><path fill="currentColor" d="M15.85 7.65c.2.2.2.5 0 .7l-5.46 5.49a.55.55 0 0 1-.78 0L4.15 8.35a.5.5 0 1 1 .7-.7L10 12.8l5.15-5.16c.2-.2.5-.2.7 0"/></svg>
+      </slot>
+    </span>
+  </button>
+</template>
+<script lang="rust">
+struct Inject { button_size: Option<String>, fluent_dir: Option<String> }
+struct Props {
+    appearance: Option<String>,
+    size: Option<String>,
+    shape: Option<String>,
+    disabled: Option<bool>,
+    disabled_focusable: Option<bool>,
+    aria_label: Option<String>,
+    expanded: Option<bool>,
+}
+fn unavailable(props: &Props) -> bool {
+    props.disabled.unwrap_or(false) && !props.disabled_focusable.unwrap_or(false)
+}
+fn effective_size(props: &Props, ctx: &Inject) -> String {
+    props.size.clone().or_else(|| ctx.button_size.clone()).unwrap_or_default()
+}
+</script>
+<style scoped src="./button.css"></style>

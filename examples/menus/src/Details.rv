@@ -1,0 +1,51 @@
+<template>
+  <window title="Menu" width="400px" height="320px">
+    <div class="page">
+      <div class="row">
+        <RMenu :has-icons="true" :has-checkmarks="false">
+          <template #trigger>Actions</template>
+          <RMenuList aria-label="Commands" :has-checkmarks="true">
+            <RMenuItem @click="record('C')" aria-label="Copy">
+              <template #icon><svg class="symbol" viewBox="0 0 20 20"><path fill="currentColor" d="M3 8H8V3H12V8H17V12H12V17H8V12H3Z"/></svg></template>
+              Copy
+              <template #subText>To clipboard</template>
+              <template #secondaryContent>Ctrl+C</template>
+            </RMenuItem>
+            <RMenuItem :disabled="true" @click="record('P')" aria-label="Paste">
+              <template #icon><svg class="symbol" viewBox="0 0 20 20"><path fill="currentColor" d="M3 8H8V3H12V8H17V12H12V17H8V12H3Z"/></svg></template>
+              Paste
+              <template #subText>Unavailable</template>
+              <template #secondaryContent>Ctrl+V</template>
+            </RMenuItem>
+            <RMenuDivider/>
+            <RMenuItem @click="record('D')" aria-label="Delete">
+              Delete
+              <template #secondaryContent>Del</template>
+            </RMenuItem>
+            <RMenuItem @click="record('R')" aria-label="Rename">
+              <template #icon><svg class="symbol" viewBox="0 0 20 20"><path fill="currentColor" d="M3 8H8V3H12V8H17V12H12V17H8V12H3Z"/></svg></template>
+              Rename
+              <template #secondaryContent>F2</template>
+            </RMenuItem>
+          </RMenuList>
+        </RMenu>
+        <RButton @click="record('A')">After</RButton>
+      </div>
+      <span>Events {{ history }}.</span>
+    </div>
+  </window>
+</template>
+<script lang="rust">
+use rufluent::views::{RButton, RMenu, RMenuList, RMenuItem, RMenuDivider};
+#[derive(Default)]
+struct State { history: String }
+impl State {
+    fn record(&mut self, code: String) { self.history.push_str(&code); }
+}
+</script>
+<style scoped>
+.symbol { width: 20px; height: 20px; }
+.page { display: flex; flex-direction: column; height: 100%; justify-content: space-between;
+  color-scheme: light dark; color: light-dark(#242424,#ffffff); background: light-dark(#ffffff,#292929); }
+.row { display: flex; align-items: flex-start; padding: 32px; gap: 100px; }
+</style>

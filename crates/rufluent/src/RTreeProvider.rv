@@ -1,0 +1,19 @@
+<template>
+  <slot/>
+</template>
+<script lang="rust">
+#[derive(Default)]
+struct State {}
+struct Props {
+    size: Option<String>, selection_mode: Option<String>, level: Option<i32>,
+    open_items: Option<Vec<String>>, checked_items: Option<Vec<String>>,
+    tab_stop: Option<String>,
+}
+fn provide_tree_level(props: &Props) -> i32 { props.level.unwrap_or(1).max(1) }
+fn provide_tree_mode(props: &Props) -> Option<String> { props.selection_mode.clone() }
+fn provide_tree_size(props: &Props) -> Option<String> { props.size.clone() }
+fn provide_tree_items(props: &Props) -> Option<Vec<String>> { props.open_items.clone() }
+fn provide_tree_checked(props: &Props) -> Option<Vec<String>> { props.checked_items.clone() }
+fn provide_tree_stop(props: &Props) -> Option<String> { props.tab_stop.clone() }
+fn provide_tree_delegated() -> bool { false }
+</script>

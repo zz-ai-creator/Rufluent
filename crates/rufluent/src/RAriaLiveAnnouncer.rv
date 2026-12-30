@@ -1,0 +1,59 @@
+<template>
+  <div class="scope">
+    <span class="sink" :id="sink" aria-hidden="true" @announce="receive"/>
+    <slot/>
+  </div>
+</template>
+<script lang="rust">
+struct Props { batch: Option<bool> }
+struct State { sink: String, pending: crate::announcement::LiveBatch, scheduled: bool }
+impl Default for State {
+    fn default() -> Self {
+        use std::sync::atomic::{AtomicU64, Ordering};
+        static NEXT: AtomicU64 = AtomicU64::new(1);
+        Self { sink: format!("announce-{}", NEXT.fetch_add(1,Ordering::Relaxed)),
+               pending: Default::default(), scheduled: false }
+    }
+}
+impl State {
+    fn provide_announce_target(&self) -> String { self.sink.clone() }
+    fn receive(&mut self, event: Event, props: &Props, tasks: &mut Tasks<Self>) {
+        let Some(item) = crate::announcement::Announcement::from_detail(event.detail()) else { return; };
+        if !props.batch.unwrap_or(false) {
+            let high = item.assertive();
+            if let Some(el) = tasks.host().document().get_element_by_id(&self.sink) {
+                let _ = el.announce(item.message, high);
+            }
+            return;
+        }
+        self.pending.push(item);
+        if !self.scheduled {
+            let doc = tasks.host().document();
+            tasks.after_frame("initial",move |state| {
+                if let Some(text) = state.pending.take().filter(|s| !s.is_empty()) {
+                    if let Some(el) = doc.get_element_by_id(&state.sink) {
+                        let _ = el.announce(text, true);
+                    }
+                }
+            }).unwrap();
+            tasks.after_action("announce",500,"flush").unwrap();
+            self.scheduled = true;
+        }
+    }
+    fn flush(&mut self, tasks: &mut Tasks<Self>) {
+        self.scheduled = false;
+        let Some(text) = self.pending.take() else { return; };
+        if !text.is_empty() {
+            if let Some(el) = tasks.host().document().get_element_by_id(&self.sink) {
+                let _ = el.announce(text, true);
+            }
+        }
+        tasks.after_action("announce", 500, "flush").unwrap();
+        self.scheduled = true;
+    }
+}
+</script>
+<style scoped>
+.scope { display: contents; }
+.sink { position:absolute; width:1px; height:1px; overflow:hidden; pointer-events:none; }
+</style>

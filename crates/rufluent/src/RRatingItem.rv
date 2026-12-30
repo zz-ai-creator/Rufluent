@@ -1,0 +1,56 @@
+<template>
+  <span class="item" :class="{ reverse: fluent_dir === 'rtl' }" :data-size="dimension" :data-color="tone">
+    <input v-if="split" class="hit lower" type="radio" :name="group" :aria-label="lower" :value="lower" :checked="lower_checked"/>
+    <input v-if="interactive" class="hit" :class="{ upper: split }" type="radio" :name="group" :aria-label="upper" :value="upper" :checked="upper_checked"/>
+    <!-- Fluent UI System Icons, MIT. See licenses/fluent-icons.txt. -->
+    <div v-if="empty_display" class="off"><svg viewBox="0 0 20 20"><path d="M9.1 2.9a1 1 0 0 1 1.8 0l1.93 3.91 4.31.63a1 1 0 0 1 .56 1.7l-3.12 3.05.73 4.3a1 1 0 0 1-1.45 1.05L10 15.51l-3.86 2.03a1 1 0 0 1-1.45-1.05l.74-4.3L2.3 9.14a1 1 0 0 1 .56-1.7l4.31-.63z" fill="currentColor"></path></svg></div>
+    <div v-if="outlined" class="on" aria-hidden="true"><svg viewBox="0 0 20 20"><path d="M9.1 2.9a1 1 0 0 1 1.8 0l1.93 3.91 4.31.63a1 1 0 0 1 .56 1.7l-3.12 3.05.73 4.3a1 1 0 0 1-1.45 1.05L10 15.51l-3.86 2.03a1 1 0 0 1-1.45-1.05l.74-4.3L2.3 9.14a1 1 0 0 1 .56-1.7l4.31-.63zm.9.44L8.07 7.25a1 1 0 0 1-.75.55L3 8.43l3.12 3.04a1 1 0 0 1 .3.89l-.75 4.3 3.87-2.03a1 1 0 0 1 .93 0l3.86 2.03-.74-4.3a1 1 0 0 1 .29-.89L17 8.43l-4.32-.63a1 1 0 0 1-.75-.55z" fill="currentColor"></path></svg></div>
+    <div v-if="filled" aria-hidden="true" class="on" :class="{ half: half, reverse: fluent_dir === 'rtl' }"><svg viewBox="0 0 20 20"><path d="M9.1 2.9a1 1 0 0 1 1.8 0l1.93 3.91 4.31.63a1 1 0 0 1 .56 1.7l-3.12 3.05.73 4.3a1 1 0 0 1-1.45 1.05L10 15.51l-3.86 2.03a1 1 0 0 1-1.45-1.05l.74-4.3L2.3 9.14a1 1 0 0 1 .56-1.7l4.31-.63z" fill="currentColor"></path></svg></div>
+  </span>
+</template>
+<script lang="rust">
+struct Props { value: i32, rating: Option<f64>, size: Option<String>, color: Option<String>,
+    name: Option<String>, step: Option<f64>, selected: Option<f64>,
+}
+struct Inject {
+    fluent_dir: Option<String>,
+    rating_value: Option<f64>, rating_hover: Option<f64>, rating_step: Option<f64>,
+    rating_interactive: Option<bool>, rating_compact: Option<bool>,
+    rating_color: Option<String>, rating_size: Option<String>, rating_name: Option<String>,
+}
+fn interactive(props: &Props, ctx: &Inject) -> bool {
+    props.rating.is_some() || ctx.rating_interactive.unwrap_or(false)
+}
+fn split(props: &Props, ctx: &Inject) -> bool {
+    interactive(props, ctx) && props.step.or(ctx.rating_step) == Some(0.5)
+}
+fn dimension(props: &Props, ctx: &Inject) -> Option<String> { props.size.clone().or_else(|| ctx.rating_size.clone()) }
+fn tone(props: &Props, ctx: &Inject) -> Option<String> { props.color.clone().or_else(|| ctx.rating_color.clone()) }
+fn group(props: &Props, ctx: &Inject) -> String { props.name.clone().or_else(|| ctx.rating_name.clone()).unwrap_or_default() }
+fn upper(props: &Props) -> String { props.value.to_string() }
+fn lower(props: &Props) -> String { (f64::from(props.value)-0.5).to_string() }
+fn checked_units(props: &Props, ctx: &Inject) -> f64 {
+    (props.selected.or(ctx.rating_value).unwrap_or_default()*2.0).round()
+}
+fn upper_checked(props: &Props, ctx: &Inject) -> bool { checked_units(props,ctx)==f64::from(props.value)*2.0 }
+fn lower_checked(props: &Props, ctx: &Inject) -> bool { checked_units(props,ctx)==f64::from(props.value)*2.0-1.0 }
+fn remaining(props: &Props, ctx: &Inject) -> f64 {
+    if props.rating.is_none() && ctx.rating_compact.unwrap_or(false) { return 0.0; }
+    let units = props.rating.map(|v| (v*2.0).round())
+        .or_else(|| ctx.rating_hover.map(|v| v*2.0)).unwrap_or_else(|| checked_units(props,ctx));
+    f64::from(props.value)*2.0 - units
+}
+fn outlined(props: &Props, ctx: &Inject) -> bool { interactive(props,ctx) && remaining(props,ctx)>0.0 }
+fn empty_display(props: &Props, ctx: &Inject) -> bool { !interactive(props,ctx) && remaining(props,ctx)>0.0 }
+fn half(props: &Props, ctx: &Inject) -> bool { filled(props,ctx) && remaining(props,ctx)>0.0 }
+fn filled(props: &Props, ctx: &Inject) -> bool { remaining(props,ctx)<=1.0 }
+</script>
+<style scoped src="./rating-star.css"></style>
+<style scoped>
+.hit { position: absolute; top: 0; left: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.lower, .upper { width: 50%; }
+.upper { left: 50%; }
+.reverse > .lower { left: 50%; }
+.reverse > .upper { left: 0; }
+.item:focus-within:input-modality(keyboard) { outline: 2px solid light-dark(#000000,#ffffff); border-radius: 2px; }
+</style>

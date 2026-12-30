@@ -1,0 +1,20 @@
+<template>
+  <div class="column">
+    <RMenuButton>إعدادات مساحة العمل المشتركة للفريق</RMenuButton>
+    <RMenuButton size="small" appearance="primary"><template #icon><svg class="tile" viewBox="0 0 20 20"><path fill="currentColor" d="M4 4H16V16H4Z"/></svg></template>שיתוף מסמכי הפרויקט עם הצוות שלי</RMenuButton>
+    <RMenuButton><template #icon><svg class="tile" viewBox="0 0 20 20"><path fill="currentColor" d="M4 4H16V16H4Z"/></svg></template>Manage project notifications</RMenuButton>
+    <RMenuButton size="large"><template #icon><svg class="tile" viewBox="0 0 20 20"><path fill="currentColor" d="M4 4H16V16H4Z"/></svg></template>גישה לקבצים ולתיקיות משותפים</RMenuButton>
+    <RMenuButton appearance="subtle">تصدير التقارير الشهرية بصيغة PDF</RMenuButton>
+    <RMenuButton :disabled="true">מסמכים שנערכו לאחרונה (2026)</RMenuButton>
+    <RMenuButton>ملفات</RMenuButton>
+  </div>
+</template>
+<script lang="rust">
+use rufluent::views::RMenuButton;
+#[derive(Default)]
+struct State {}
+</script>
+<style scoped>
+.column { display: flex; flex-direction: column; gap: 8px; width: 226px; }
+.tile { width: 1em; height: 1em; }
+</style>

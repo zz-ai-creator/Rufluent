@@ -1,0 +1,49 @@
+<template>
+  <div class="column">
+    <div class="buttons">
+      <RMenuButton>Actions</RMenuButton>
+      <RMenuButton size="small" appearance="primary"><template #icon><svg class="tile" viewBox="0 0 20 20"><path fill="currentColor" d="M4 4H16V16H4Z"/></svg></template>Save</RMenuButton>
+      <RMenuButton><template #icon><svg class="tile" viewBox="0 0 20 20"><path fill="currentColor" d="M4 4H16V16H4Z"/></svg></template>Preview</RMenuButton>
+      <RMenuButton size="large"><template #icon><svg class="tile" viewBox="0 0 20 20"><path fill="currentColor" d="M4 4H16V16H4Z"/></svg></template>Downloads</RMenuButton>
+      <RMenuButton aria-label="Tools"><template #icon><svg class="tile" viewBox="0 0 20 20"><path fill="currentColor" d="M4 4H16V16H4Z"/></svg></template></RMenuButton>
+      <RMenuButton aria-label="More"/>
+      <RMenuButton appearance="subtle"><template #menuIcon><svg class="tile" viewBox="0 0 20 20"><path fill="currentColor" d="M4 4H16V16H4Z"/></svg></template>Custom</RMenuButton>
+    </div>
+    <RMenuList aria-label="Commands">
+      <RMenuItem>Open</RMenuItem>
+      <RMenuItem>
+        <template #icon><svg class="tile" viewBox="0 0 20 20"><path fill="currentColor" d="M4 4H16V16H4Z"/></svg></template>
+        Copy
+        <template #subText>To clipboard</template>
+        <template #secondaryContent>Ctrl+C</template>
+      </RMenuItem>
+      <RMenuItemLink href="#help">Help<template #secondaryContent>F1</template></RMenuItemLink>
+      <RMenuItem :disabled="true">Delete<template #secondaryContent>Del</template></RMenuItem>
+      <RMenuItem :has-submenu="true">Share</RMenuItem>
+      <RMenuItem :has-submenu="true">Send<template #submenuIndicator><svg class="arrow" viewBox="0 0 20 20"><path fill="currentColor" d="M4 4H16V16H4Z"/></svg></template></RMenuItem>
+      <RMenuItemCheckbox name="extras" value="tags" :checked="true">Tags</RMenuItemCheckbox>
+      <RMenuItemCheckbox name="extras" value="links" :checked="false">Links</RMenuItemCheckbox>
+      <RMenuItemRadio name="layout" value="grid" :checked="true">Grid</RMenuItemRadio>
+      <RMenuItemSwitch name="sync" value="files" :checked="true">
+        Files<template #subText>Keep in sync</template>
+      </RMenuItemSwitch>
+      <RMenuItemSwitch name="sync" value="photos" :checked="false">Photos</RMenuItemSwitch>
+      <RMenuSplitGroup aria-label="Edit actions">
+        <RMenuItem>Edit</RMenuItem>
+        <RMenuItem>Rename</RMenuItem>
+      </RMenuSplitGroup>
+    </RMenuList>
+  </div>
+</template>
+<script lang="rust">
+use rufluent::views::{RMenuButton, RMenuList, RMenuItem, RMenuItemLink, RMenuItemCheckbox,
+    RMenuItemRadio, RMenuItemSwitch, RMenuSplitGroup};
+#[derive(Default)]
+struct State {}
+</script>
+<style scoped>
+.column { display: flex; flex-direction: column; gap: 16px; width: 300px; }
+.buttons { display: flex; flex-direction: column; gap: 8px; align-items: flex-start; }
+.tile { width: 1em; height: 1em; }
+.arrow { width: 20px; height: 20px; }
+</style>

@@ -1,0 +1,45 @@
+<template>
+  <window title="Schedule" width="440px" height="420px">
+    <RFluentProvider>
+      <div class="page">
+        <RButton>Before</RButton>
+        <div class="schedule">
+          <RCarousel aria-label="Schedule" :count="3" @active-index-change="record">
+            <RCarouselViewport>
+              <RCarouselSlider aria-label="Periods">
+                <RCarouselCard :index="0" aria-label="Morning"><div class="period morning">Morning</div></RCarouselCard>
+                <RCarouselCard :index="1" aria-label="Noon"><div class="period noon">Noon</div></RCarouselCard>
+                <RCarouselCard :index="2" aria-label="Evening"><div class="period evening">Evening</div></RCarouselCard>
+              </RCarouselSlider>
+            </RCarouselViewport>
+            <RCarouselNavContainer prev="Previous" next="Next">
+              <RCarouselNav aria-label="Pages">
+                <RCarouselNavImageButton src="./morning.svg" :index="0" aria-label="Show Morning"/>
+                <RCarouselNavImageButton src="./noon.svg" :index="1" aria-label="Show Noon"/>
+                <RCarouselNavImageButton src="./evening.svg" :index="2" aria-label="Show Evening"/>
+              </RCarouselNav>
+            </RCarouselNavContainer>
+          </RCarousel>
+        </div>
+        <RButton>After</RButton>
+        <span>History {{ log }}.</span>
+      </div>
+    </RFluentProvider>
+  </window>
+</template>
+<script lang="rust">
+use rufluent::views::{RFluentProvider, RButton, RCarousel, RCarouselViewport, RCarouselSlider, RCarouselCard, RCarouselNavContainer, RCarouselNav, RCarouselNavImageButton};
+#[derive(Default)]
+struct State { log: String }
+impl State {
+    fn record(&mut self, index: i32) { self.log.push_str(&index.to_string()); }
+}
+</script>
+<style scoped>
+.page { display: flex; flex-direction: column; align-items: flex-start; gap: 16px; padding: 24px; }
+.schedule { width: 360px; }
+.period { display: flex; align-items: center; justify-content: center; height: 120px; color: white; }
+.morning { background: #005a9e; }
+.noon { background: #006b5f; }
+.evening { background: #5c2e91; }
+</style>

@@ -1,0 +1,99 @@
+<template>
+  <div class="rfDialogHost">
+    <RDialogTrigger v-if="!!$slots.trigger" :disabled="disabled" @click="open_dialog"><slot name="trigger"/></RDialogTrigger>
+    <dialog tab-origin="end" width="100%" height="100%" v-model="shown" @cancel.prevent="cancel()">
+      <div class="rfDialogFrame" :class="{ closing: closing }" @click="activate">
+        <div class="backdrop" @animationend="finished($event.animationName)" role="group" dismiss-focus="clear-within-modal" @click="backdrop()"/>
+        <slot/>
+      </div>
+    </dialog>
+  </div>
+</template>
+<script lang="rust">
+use crate::views::RDialogTrigger;
+struct Props { modal_type: Option<String>, open: Option<bool>, default_open: Option<bool>, disabled: Option<bool> }
+#[derive(Default)]
+struct State { shown: bool, closing: bool }
+enum Emit { UpdateOpen(bool), OpenChange(bool, String) }
+fn mounted(state: &mut State, props: &Props) {
+    state.shown = props.open.or(props.default_open).unwrap_or(false);
+}
+fn props_changed(state: &mut State, props: &Props) {
+    if let Some(value) = props.open {
+        // Keep the modal mounted through exit. Reopening cancels the pending close.
+        state.closing = state.shown && !value;
+        if value { state.shown = true; }
+    }
+}
+impl State {
+    fn provide_dialog_alert(&self, props: &Props) -> bool {
+        props.modal_type.as_deref() == Some("alert")
+    }
+
+    fn request(&mut self, props: &Props, next: bool, reason: &str) -> Vec<Emit> {
+        if self.closing { return vec![]; }
+        if props.open.is_none() {
+            if next { self.shown = true; }
+            else { self.closing = true; }
+        }
+        vec![Emit::UpdateOpen(next), Emit::OpenChange(next, reason.into())]
+    }
+    fn finished(&mut self, name: String) {
+        if self.closing && name == "backdropOut" {
+            self.shown = false;
+            self.closing = false;
+        }
+    }
+    fn open_dialog(&mut self, event: PointerEvent, props: &Props) -> Vec<Emit> {
+        if event.default_prevented() { return vec![]; }
+        self.request(props, true, "triggerClick")
+    }
+    fn cancel(&mut self, props: &Props, tasks: &mut Tasks<Self>) -> Vec<Emit> {
+        if tasks.host().document().active_element().is_none() { return vec![]; }
+        self.request(props, false, "escapeKeyDown")
+    }
+    fn backdrop(&mut self, props: &Props) -> Vec<Emit> {
+        if self.provide_dialog_alert(props) { return vec![]; }
+        self.request(props, false, "backdropClick")
+    }
+    fn activate(&mut self, event: PointerEvent, props: &Props) -> Vec<Emit> {
+        if event.default_prevented() { return vec![]; }
+        let mut trigger = false;
+        for target in event.composed_path() {
+            if Some(target.element) == event.current_target().map(|t| t.element) { break; }
+            if let Some(node) = target.as_element() {
+                if node.matches(".rfDialogHost").unwrap_or(false) || node.matches(".rfDialogFrame").unwrap_or(false) { return vec![]; }
+                if node.matches(".rfDialogTrigger").unwrap_or(false) {
+                    trigger = true;
+                }
+            }
+        }
+        if trigger { self.request(props, false, "triggerClick") } else { vec![] }
+    }
+}
+</script>
+<style scoped>
+.rfDialogHost { display: flex; }
+.rfDialogFrame { position: relative; width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; }
+.backdrop { position: absolute; inset: 0; background: light-dark(#00000066,#00000080); }
+.backdrop { animation: backdropIn 250ms cubic-bezier(.33,0,.67,1) both; }
+.closing .backdrop { animation: backdropOut 250ms cubic-bezier(.33,0,.67,1) both; }
+.rfDialogFrame > :deep(.surface) { animation: dialogIn 250ms cubic-bezier(0,0,0,1) both; }
+.closing > :deep(.surface) { animation: dialogOut 250ms cubic-bezier(.8,0,.78,1) both; }
+@keyframes backdropIn { from { opacity: 0; } to { opacity: 1; } }
+@keyframes backdropOut { from { opacity: 1; } to { opacity: 0; } }
+@keyframes dialogIn {
+  from { transform: scale(.85); opacity: 0; }
+  to { transform: scale(1); opacity: 1; }
+}
+@keyframes dialogOut {
+  from { transform: scale(1); opacity: 1; }
+  to { transform: scale(.85); opacity: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .backdrop { animation: backdropIn 1ms cubic-bezier(.33,0,.67,1) both; }
+  .closing .backdrop { animation: backdropOut 1ms cubic-bezier(.33,0,.67,1) both; }
+  .rfDialogFrame > :deep(.surface) { animation: dialogIn 1ms cubic-bezier(0,0,0,1) both; }
+  .closing > :deep(.surface) { animation: dialogOut 1ms cubic-bezier(.8,0,.78,1) both; }
+}
+</style>

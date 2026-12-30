@@ -1,0 +1,150 @@
+<template>
+  <ul class="toaster" :id="root_id" role="list" :data-position="position"
+      :class="{ reverse: fluent_dir === 'rtl' }" @animationend="expire" @click="clicked" @keydown="key"><slot/></ul>
+</template>
+<script lang="rust">
+struct Props {
+    items: Vec<String>, assertive_items: Option<Vec<String>>,
+    timeout: Option<i32>, position: Option<String>,
+}
+struct Inject { fluent_dir: Option<String> }
+struct State {
+    root_id: String,
+    known: Vec<String>,
+    pending: Vec<String>,
+    queue: Vec<(String, bool)>,
+    current: Option<String>,
+    scheduled: bool,
+}
+impl Default for State {
+    fn default() -> Self {
+        use std::sync::atomic::{AtomicU64, Ordering};
+        static NEXT: AtomicU64 = AtomicU64::new(1);
+        Self { root_id: format!("toaster-{}", NEXT.fetch_add(1,Ordering::Relaxed)), known: vec![],
+            pending: vec![], queue: vec![], current: None, scheduled: false }
+    }
+}
+fn provide_toast_timeout(props: &Props) -> i32 { props.timeout.unwrap_or(3000) }
+fn mounted(state: &mut State, props: &Props, tasks: &mut Tasks<State>) { state.refresh(props,tasks); }
+fn props_changed(state: &mut State, props: &Props, tasks: &mut Tasks<State>) { state.refresh(props,tasks); }
+enum Emit { Dismiss(String), DismissAll }
+impl State {
+    fn refresh(&mut self, props: &Props, tasks: &mut Tasks<Self>) {
+        self.pending.retain(|id| props.items.contains(id));
+        for id in &props.items {
+            if !self.known.contains(id) { self.pending.push(id.clone()); }
+        }
+        self.known.clone_from(&props.items);
+        if self.pending.is_empty() { return; }
+        let doc = tasks.host().document();
+        let assertive = props.assertive_items.clone().unwrap_or_default();
+        tasks.after_frame("read", move |state| {
+            let pending = std::mem::take(&mut state.pending);
+            let Some(root) = doc.get_element_by_id(&state.root_id) else { return; };
+            if doc.active_element().is_some_and(|el| root.contains(&el)) { return; }
+            for id in pending {
+                let Some(item) = doc.get_element_by_id(&id) else { continue; };
+                if !root.contains(&item) { continue; }
+                let text = [".toastMedia", ".toastTitle", ".toastAction", ".toastBody", ".toastFooter"]
+                    .iter().filter_map(|s| item.query_selector(s).ok().flatten())
+                    .map(|n| n.text_content()).collect::<String>();
+                if text.is_empty() || state.current.as_ref() == Some(&text) { continue; }
+                let urgent = assertive.contains(&id);
+                if state.current.is_none() {
+                    let _ = root.announce(text.clone(), urgent);
+                    state.current = Some(text);
+                } else {
+                    state.queue.push((text,urgent));
+                }
+            }
+        }).expect("toast frame");
+        if !self.scheduled {
+            tasks.after_action("speak",500,"advance").expect("toast announcement timer");
+            self.scheduled = true;
+        }
+    }
+    fn advance(&mut self, tasks: &mut Tasks<Self>) {
+        self.current = None;
+        self.scheduled = false;
+        if self.queue.is_empty() { return; }
+        let i = self.queue.iter().position(|(_,urgent)| *urgent).unwrap_or(0);
+        let (text,urgent) = self.queue.remove(i);
+        if let Some(root) = tasks.host().document().get_element_by_id(&self.root_id) {
+            let _ = root.announce(text.clone(),urgent);
+            self.current = Some(text);
+            tasks.after_action("speak",500,"advance").expect("toast announcement timer");
+            self.scheduled = true;
+        }
+    }
+    fn expire(&mut self, event: AnimationEvent) -> Vec<Emit> {
+        let Some(node) = event.target().as_element() else { return vec![]; };
+        if !node.matches(".toastTimer").unwrap_or(false) { return vec![]; }
+        let Ok(Some(item)) = node.closest("li") else { return vec![]; };
+        vec![Emit::Dismiss(item.id())]
+    }
+    fn dismiss(&self, id: String, tasks: &mut Tasks<Self>) -> Vec<Emit> {
+        let doc = tasks.host().document();
+        let Some(item) = doc.get_element_by_id(&id) else { return vec![]; };
+        if !doc.active_element().is_some_and(|node| item.contains(&node)) {
+            return vec![Emit::Dismiss(id)];
+        }
+        let Ok(Some(root)) = item.closest(".toaster") else { return vec![]; };
+        let Ok(items) = root.query_selector_all("li") else { return vec![]; };
+        if let Some(i) = items.iter().position(|el| el.id() == item.id()) {
+            if let Some(next) = items.get(i + 1).or_else(|| i.checked_sub(1).and_then(|j| items.get(j))) {
+                let next_id = next.id();
+                tasks.after_frame("restore", move |_| {
+                    if doc.get_element_by_id(&id).is_none() && doc.active_element().is_none() {
+                        if let Some(node) = doc.get_element_by_id(&next_id) { node.focus(); }
+                    }
+                }).unwrap();
+            }
+        }
+        vec![Emit::Dismiss(item.id())]
+    }
+    fn clicked(&mut self, event: PointerEvent, tasks: &mut Tasks<Self>) -> Vec<Emit> {
+        if event.default_prevented() { return vec![]; }
+        for target in event.composed_path() {
+            let Some(node) = target.as_element() else { continue; };
+            if node.matches(".toastTrigger").unwrap_or(false) {
+                if let Ok(Some(item)) = node.closest("li") { return self.dismiss(item.id(),tasks); }
+            }
+            if node.matches(".toaster").unwrap_or(false) { break; }
+        }
+        vec![]
+    }
+    fn key(&mut self, event: KeyboardEvent, tasks: &mut Tasks<Self>) -> Vec<Emit> {
+        match event.keyboard().key.as_str() {
+            "Escape" => { event.prevent_default(); vec![Emit::DismissAll] }
+            "Delete" => {
+                let Some(node) = event.target().as_element() else { return vec![]; };
+                let Ok(Some(item)) = node.closest("li") else { return vec![]; };
+                event.prevent_default();
+                self.dismiss(item.id(),tasks)
+            }
+            _ => vec![]
+        }
+    }
+}
+</script>
+<style scoped>
+.toaster {
+  position: absolute; width: 292px; bottom: 16px; right: 20px; pointer-events: none;
+  display: flex; flex-direction: column; list-style: none; margin: 0; padding: 0;
+}
+.toaster[data-position="top-start"], .toaster[data-position="top-end"], .toaster[data-position="top"] {
+  top: 16px; bottom: auto;
+}
+.toaster.reverse, .toaster[data-position="top-start"], .toaster[data-position="bottom-start"] {
+  left: 20px; right: auto;
+}
+.toaster.reverse[data-position="top-start"], .toaster.reverse[data-position="bottom-start"] {
+  left: auto; right: 20px;
+}
+.toaster[data-position="top"], .toaster[data-position="bottom"] {
+  left: 0; right: 0; margin-left: auto; margin-right: auto;
+}
+.toaster > :deep(li) { margin-top: 16px; will-change: transform; border-radius: 4px; pointer-events: auto; }
+.toaster > :deep(li:focus-visible) { outline: 2px solid light-dark(#000000,#ffffff); }
+.toaster > :deep(li:hover .toastTimer), .toaster > :deep(li:focus-within .toastTimer) { animation-play-state: paused; }
+</style>

@@ -1,0 +1,92 @@
+[
+  {
+    "assertSemantics": {
+      "label": "H1",
+      "role": "Separator",
+      "orientation": "horizontal"
+    }
+  },
+  {
+    "assertSemantics": {
+      "label": "H2",
+      "role": "Separator",
+      "orientation": "horizontal"
+    }
+  },
+  {
+    "assertSemantics": {
+      "label": "H3",
+      "role": "Separator",
+      "orientation": "horizontal"
+    }
+  },
+  {
+    "assertSemantics": {
+      "label": "H5",
+      "role": "Separator",
+      "orientation": "horizontal"
+    }
+  },
+  {
+    "assertSemantics": {
+      "label": "H6",
+      "role": "Separator",
+      "orientation": "horizontal"
+    }
+  },
+  {
+    "assertSemantics": {
+      "label": "H7",
+      "role": "Separator",
+      "orientation": "horizontal"
+    }
+  },
+  {
+    "assertSemantics": {
+      "label": "V1",
+      "role": "Separator",
+      "orientation": "vertical"
+    }
+  },
+  {
+    "assertSemantics": {
+      "label": "V2",
+      "role": "Separator",
+      "orientation": "vertical"
+    }
+  },
+  {
+    "assertSemantics": {
+      "label": "V3",
+      "role": "Separator",
+      "orientation": "vertical"
+    }
+  },
+  {
+    "assertSemantics": {
+      "label": "V5",
+      "role": "Separator",
+      "orientation": "vertical"
+    }
+  },
+  {
+    "assertSemantics": {
+      "label": "V6",
+      "role": "Separator",
+      "orientation": "vertical"
+    }
+  },
+  {
+    "assertSemantics": {
+      "label": "V7",
+      "role": "Separator",
+      "orientation": "vertical"
+    }
+  },
+  {
+    "key": "Tab"
+  },
+  {
+    "assertFocused": null
+  }
+]

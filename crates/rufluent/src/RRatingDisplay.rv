@@ -1,0 +1,62 @@
+<template>
+  <div class="rating" :class="{ reverse: fluent_dir === 'rtl' }" :data-size="size" role="img" :aria-label="label" :aria-labelledby="refs">
+    <RatingDisplayStar v-for="n in stars" :key="n" :value="n" :rating="value" :size="size" :color="color" :compact="compact"/>
+    <span class="score" :id="score_id" aria-hidden="true">{{ score }}</span>
+    <span class="total" v-if="has_count" aria-hidden="true"><span>· </span><span :id="total_id">{{ total }}</span></span>
+  </div>
+</template>
+<script lang="rust">
+use crate::views::RatingDisplayStar;
+struct Inject { fluent_dir: Option<String> }
+struct Props {
+    value: f64, count: Option<i32>, max: Option<i32>, compact: Option<bool>,
+    color: Option<String>, size: Option<String>, aria_label: Option<String>,
+}
+fn stars(props: &Props) -> i32 {
+    if props.compact.unwrap_or(false) { 1 } else { props.max.unwrap_or(5).max(0) }
+}
+fn score(props: &Props) -> String { props.value.to_string() }
+fn has_count(props: &Props) -> bool { props.count.is_some() }
+fn grouped(n: i32) -> String {
+    let digits = n.unsigned_abs().to_string();
+    let mut out = String::new();
+    if n < 0 { out.push('-'); }
+    for (i, ch) in digits.chars().enumerate() {
+        if i > 0 && (digits.len()-i).is_multiple_of(3) { out.push(','); }
+        out.push(ch);
+    }
+    out
+}
+fn total(props: &Props) -> String { grouped(props.count.unwrap_or_default()) }
+fn label(props: &Props) -> String {
+    if let Some(name) = props.aria_label.as_ref().filter(|s| !s.is_empty()) { return name.clone(); }
+    match props.count {
+        Some(n) => format!("{} {}", score(props), grouped(n)),
+        None => score(props),
+    }
+}
+#[derive(Default)]
+struct State { score_id: String, total_id: String }
+fn mounted(state: &mut State) {
+    use std::sync::atomic::{AtomicU64, Ordering};
+    static NEXT: AtomicU64 = AtomicU64::new(1);
+    let id = NEXT.fetch_add(1, Ordering::Relaxed);
+    state.score_id = format!("rating-score-{id}");
+    state.total_id = format!("rating-total-{id}");
+}
+fn refs(state: &State, props: &Props) -> String {
+    if props.aria_label.as_ref().is_some_and(|s| !s.is_empty()) { return String::new(); }
+    if has_count(props) { format!("{} {}", state.score_id, state.total_id) }
+    else { state.score_id.clone() }
+}
+</script>
+<style scoped>
+.rating { --ratingGap: 4px; display: flex; flex-wrap: wrap; align-items: center; }
+.score, .total { font-size: 12px; line-height: 16px; margin-left: var(--ratingGap); color: light-dark(#242424,#fff); }
+.reverse .score, .reverse .total { margin-left: 0; margin-right: var(--ratingGap); }
+.score { font-weight: 600; }
+[data-size="large"] { --ratingGap: 6px; }
+[data-size="large"] .score, [data-size="large"] .total { font-size: 14px; line-height: 20px; }
+[data-size="extra-large"] { --ratingGap: 8px; }
+[data-size="extra-large"] .score, [data-size="extra-large"] .total { font-size: 16px; line-height: 22px; }
+</style>

@@ -1,0 +1,55 @@
+<template>
+  <window title="Tags" width="480px" height="320px">
+    <RFluentProvider>
+      <div class="page">
+        <RTagGroup aria-label="Topics">
+          <RTag>Work</RTag>
+          <RTag shape="circular" appearance="outline">Ideas</RTag>
+          <RTag>Ada<template #secondaryText>Editor</template></RTag>
+          <RTag disabled>Locked</RTag>
+        </RTagGroup>
+        <RTagGroup aria-label="Review" dismissible @dismiss="dismiss">
+          <RTag value="A">Alpha</RTag>
+          <RTag value="B" disabled>Beta</RTag>
+          <RTag value="C" appearance="outline" shape="circular">City</RTag>
+          <RTag value="D" appearance="brand">Done</RTag>
+        </RTagGroup>
+        <RTagGroup aria-label="People" selectable @tag-select="select" @dismiss="dismiss">
+          <RInteractionTag value="E">
+            <RInteractionTagPrimary has-secondary-action>Emma</RInteractionTagPrimary>
+            <RInteractionTagSecondary aria-label="Remove"/>
+          </RInteractionTag>
+          <RInteractionTag value="F" shape="circular" appearance="outline">
+            <RInteractionTagPrimary has-secondary-action>Finn</RInteractionTagPrimary>
+            <RInteractionTagSecondary aria-label="Remove"/>
+          </RInteractionTag>
+          <RInteractionTag value="G" disabled>
+            <RInteractionTagPrimary>Guest</RInteractionTagPrimary>
+          </RInteractionTag>
+        </RTagGroup>
+        <RTagGroup aria-label="Small" dismissible size="small" appearance="outline" @dismiss="dismiss">
+          <RTag value="H">High</RTag>
+          <RTag value="I" shape="circular">Inbox</RTag>
+          <RTag :dismissible="false">Text</RTag>
+        </RTagGroup>
+        <RTagGroup aria-label="Compact" dismissible size="extra-small" @dismiss="dismiss">
+          <RTag value="J">June</RTag>
+          <RTag shape="circular" value="K">July</RTag>
+        </RTagGroup>
+        <div>History {{ history }}.</div>
+      </div>
+    </RFluentProvider>
+  </window>
+</template>
+<script lang="rust">
+use rufluent::views::{RFluentProvider, RTag, RTagGroup, RInteractionTag, RInteractionTagPrimary, RInteractionTagSecondary};
+#[derive(Default)]
+struct State { history: String }
+impl State {
+    fn dismiss(&mut self, value: String) { self.history.push('-'); self.history.push_str(&value); }
+    fn select(&mut self, value: String) { self.history.push('+'); self.history.push_str(&value); }
+}
+</script>
+<style scoped>
+.page { display: flex; flex-direction: column; align-items: flex-start; gap: 16px; padding: 16px; height: 320px; box-sizing: border-box; }
+</style>

@@ -1,0 +1,52 @@
+<template>
+  <div class="column">
+    <RMenuList aria-label="File actions">
+      <RMenuItem :has-submenu="true">
+        Choose
+        <template #submenuIndicator><svg aria-hidden="true" class="small" viewBox="0 0 12 12"><path fill="currentColor" d="M2 2H6V8H10V10H2Z"/></svg></template>
+      </RMenuItem>
+      <RMenuItem :has-submenu="true">
+        Select a different destination folder
+        <template #submenuIndicator><svg aria-hidden="true" class="em" viewBox="0 0 12 12"><path fill="currentColor" d="M2 2H6V8H10V10H2Z"/></svg></template>
+      </RMenuItem>
+      <RMenuItem :has-submenu="true">
+        <template #icon><svg aria-hidden="true" class="em" viewBox="0 0 12 12"><path fill="currentColor" d="M2 2H10V10H2Z"/></svg></template>
+        Show
+        <template #subText>Recent locations</template>
+        <template #submenuIndicator><svg aria-hidden="true" class="small" viewBox="0 0 12 12"><path fill="currentColor" d="M2 2H6V8H10V10H2Z"/></svg></template>
+      </RMenuItem>
+      <RMenuItem :has-submenu="true">
+        <template #icon><svg aria-hidden="true" class="em" viewBox="0 0 12 12"><path fill="currentColor" d="M2 2H10V10H2Z"/></svg></template>
+        Move to a different workspace
+        <template #subText>Keep original files</template>
+        <template #secondaryContent>F4</template>
+        <template #submenuIndicator><svg aria-hidden="true" class="em" viewBox="0 0 12 12"><path fill="currentColor" d="M2 2H6V8H10V10H2Z"/></svg></template>
+      </RMenuItem>
+      <RMenuItem>
+        History
+        <template #submenuIndicator><svg aria-hidden="true" class="small" viewBox="0 0 12 12"><path fill="currentColor" d="M2 2H6V8H10V10H2Z"/></svg></template>
+      </RMenuItem>
+      <RMenuItem :disabled="true" :has-submenu="true">
+        Change sharing permissions
+        <template #subText>Administrator only</template>
+        <template #submenuIndicator><svg aria-hidden="true" class="small" viewBox="0 0 12 12"><path fill="currentColor" d="M2 2H6V8H10V10H2Z"/></svg></template>
+      </RMenuItem>
+      <RMenuSubTrigger label="Groups"/>
+      <RMenuSubTrigger label="Invite collaborators to this workspace"/>
+      <RMenuSubTrigger label="Export">
+        <template #submenuIndicator><svg aria-hidden="true" class="small" viewBox="0 0 12 12"><path fill="currentColor" d="M2 2H6V8H10V10H2Z"/></svg></template>
+      </RMenuSubTrigger>
+      <RMenuItem>Close</RMenuItem>
+    </RMenuList>
+  </div>
+</template>
+<script lang="rust">
+use rufluent::views::{RMenuList, RMenuItem, RMenuSubTrigger};
+#[derive(Default)]
+struct State {}
+</script>
+<style scoped>
+.column { display: flex; flex-direction: column; width: 226px; }
+.small { width: 12px; height: 12px; }
+.em { width: 1em; height: 1em; }
+</style>

@@ -1,0 +1,7 @@
+<template>
+  <ROptionGroup :label="label"><slot/></ROptionGroup>
+</template>
+<script lang="rust">
+use crate::views::ROptionGroup;
+struct Props { label: Option<String> }
+</script>

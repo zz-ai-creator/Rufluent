@@ -1,0 +1,95 @@
+[
+  {
+    "key": "Tab"
+  },
+  {
+    "assertFocused": "Home"
+  },
+  {
+    "keyDown": "Space"
+  },
+  {
+    "assertVisible": "History ."
+  },
+  {
+    "keyUp": "Space"
+  },
+  {
+    "assertVisible": "History A."
+  },
+  {
+    "key": "Tab"
+  },
+  {
+    "assertFocused": "Blocked"
+  },
+  {
+    "key": "Space"
+  },
+  {
+    "assertVisible": "History A."
+  },
+  {
+    "pointerMove": [
+      72,
+      16
+    ]
+  },
+  {
+    "pointerDown": [
+      72,
+      16
+    ]
+  },
+  {
+    "pointerUp": [
+      72,
+      16
+    ]
+  },
+  {
+    "assertVisible": "History A."
+  },
+  {
+    "pointerMove": [
+      120,
+      16
+    ]
+  },
+  {
+    "pointerDown": [
+      120,
+      16
+    ]
+  },
+  {
+    "pointerUp": [
+      120,
+      16
+    ]
+  },
+  {
+    "assertVisible": "History A."
+  },
+  {
+    "pointerMove": [
+      176,
+      16
+    ]
+  },
+  {
+    "pointerDown": [
+      176,
+      16
+    ]
+  },
+  {
+    "pointerUp": [
+      176,
+      16
+    ]
+  },
+  {
+    "assertVisible": "History A."
+  }
+]

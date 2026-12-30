@@ -1,0 +1,37 @@
+<template>
+  <window title="Overflow" width="580px" height="260px">
+    <RFluentProvider>
+      <div class="demo">
+        <RButton @click="resize()">Resize</RButton>
+        <RButton @click="reorder()">Reorder</RButton>
+        <div :style="{ width: width }">
+          <ROverflow more-label="More" overflow-direction="start" :minimum-visible="1">
+            <ROverflowReorderObserver/>
+            <ROverflowItem item-id="Save" pinned><RButton>Save</RButton></ROverflowItem>
+            <ROverflowItem v-for="id in labels" :key="id" :item-id="id"><RButton>{{ id }}</RButton></ROverflowItem>
+            <ROverflowDivider group-id="history"><div class="rule"/></ROverflowDivider>
+            <ROverflowItem item-id="Undo" group-id="history" :priority="1"><RButton>Undo</RButton></ROverflowItem>
+            <ROverflowItem item-id="Redo" group-id="history"><RButton>Redo</RButton></ROverflowItem>
+          </ROverflow>
+        </div>
+        <RButton>After</RButton>
+      </div>
+    </RFluentProvider>
+  </window>
+</template>
+<script lang="rust">
+use rufluent::views::{RFluentProvider, RButton, ROverflow, ROverflowItem, ROverflowDivider, ROverflowReorderObserver};
+struct State { step: i32, labels: Vec<String> }
+impl Default for State {
+    fn default() -> Self { Self { step:0, labels:vec!["Edit".into(),"Copy".into()] } }
+}
+impl State {
+    fn width(&self) -> String { format!("{}px",[520,420,300,200,130,420,520][self.step as usize]) }
+    fn resize(&mut self) { self.step=(self.step+1)%7; }
+    fn reorder(&mut self) { self.labels.reverse(); }
+}
+</script>
+<style scoped>
+.demo { display: flex; flex-direction: column; align-items: flex-start; gap: 16px; padding: 20px; }
+.rule { width: 12px; height: 20px; background: #888888; }
+</style>

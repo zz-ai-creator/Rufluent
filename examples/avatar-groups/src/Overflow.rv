@@ -1,0 +1,32 @@
+<template>
+  <window width="480px" height="520px" title="Overflow">
+    <RFluentProvider>
+      <div class="page">
+        <RButton>Before</RButton>
+        <RAvatarGroup aria-label="Reviewers" layout="stack">
+          <RAvatarGroupItem name="Alan Turing"/>
+          <RAvatarGroupItem name="Katherine Johnson"/>
+          <RAvatarGroupItem name="Charles Babbage"/>
+          <RAvatarGroupPopover :count="4">
+            <li><RAvatarGroupItem name="Ada Lovelace"/></li>
+            <li><RAvatarGroupItem name="Grace Hopper"/></li>
+            <li><RAvatarGroupItem name="Mary Jackson"/></li>
+            <li><RAvatarGroupItem name="Dorothy Vaughan"/></li>
+          </RAvatarGroupPopover>
+        </RAvatarGroup>
+        <RButton @click="hit()">After</RButton>
+        <span>Hits {{ hits }}</span>
+      </div>
+    </RFluentProvider>
+  </window>
+</template>
+<script lang="rust">
+use rufluent::views::{RAvatarGroup,RAvatarGroupItem,RAvatarGroupPopover,RButton,RFluentProvider};
+#[derive(Default)]
+struct State { hits: i32 }
+impl State { fn hit(&mut self) { self.hits+=1; } }
+</script>
+<style scoped>
+.page { display: flex; flex-direction: column; align-items: flex-start; gap: 16px; padding: 24px; }
+li { flex-shrink: 0; }
+</style>

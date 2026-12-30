@@ -1,5 +1,5 @@
 [workspace]
-members = ["crates/rufluent"]
+members = ["crates/rufluent", "apps/gallery", "examples/typography", "examples/buttons", "examples/badges", "examples/dividers", "examples/progress", "examples/spinners", "examples/skeletons", "examples/tabs", "examples/accordion", "examples/cards", "examples/carousel", "examples/teaching", "examples/overflow", "examples/providers", "examples/popovers", "examples/tooltips", "examples/dialogs", "examples/drawers", "examples/messages", "examples/themes", "examples/tables", "examples/datagrids", "examples/nav", "examples/toast", "examples/tree", "examples/toolbars", "examples/tags", "examples/tag-picker", "examples/breadcrumbs", "examples/images", "examples/avatars", "examples/avatar-groups", "examples/lists", "examples/listboxes", "examples/dropdowns", "examples/comboboxes", "examples/swatches", "examples/color-sliders", "examples/ratings", "examples/personas", "examples/fields", "examples/checkboxes", "examples/radios", "examples/switches", "examples/selects", "examples/spins", "examples/sliders", "examples/links", "examples/presence", "examples/icons", "examples/compound", "examples/menu-buttons", "examples/menus", "examples/split-buttons", "examples/button-icons", "examples/toggles", "examples/inputs", "examples/search", "examples/info", "examples/labels", "examples/events", "examples/pilot", "examples/textareas"]
 resolver = "3"
 
 [workspace.package]
@@ -11,3 +11,12 @@ publish = false
 
 [workspace.lints.rust]
 unsafe_code = "forbid"
+
+[workspace.dependencies]
+ruvue = { path = "../Ruvue/crates/ruvue" }
+ruvue-runtime = { path = "../Ruvue/crates/ruvue-runtime" }
+
+[workspace.metadata.rufluent]
+ruvue-rev = "d09c52303d1772c72db764c0848d70688255c4a2"
+ruvis-rev = "b40f0d91dffac4b006a482f88fbcc96c3149a8b5"
+ruvis-snapshot = "329aa410d43dfbf7b37476d912a94cfb23712549476fb3bff71a9de105c4156b"

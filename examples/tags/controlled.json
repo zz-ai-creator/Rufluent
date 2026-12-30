@@ -1,0 +1,110 @@
+[
+  {
+    "key": "Tab"
+  },
+  {
+    "assertFocused": "Apple"
+  },
+  {
+    "assertVisible": "History ."
+  },
+  {
+    "key": "ArrowLeft"
+  },
+  {
+    "assertFocused": "Berry"
+  },
+  {
+    "assertVisible": "History ."
+  },
+  {
+    "key": "Enter"
+  },
+  {
+    "assertFocused": "Berry"
+  },
+  {
+    "assertVisible": "History B."
+  },
+  {
+    "key": "ArrowRight"
+  },
+  {
+    "assertFocused": "Apple"
+  },
+  {
+    "assertVisible": "History B."
+  },
+  {
+    "key": "Space"
+  },
+  {
+    "assertFocused": "Apple"
+  },
+  {
+    "assertVisible": "History BA."
+  },
+  {
+    "key": "Tab"
+  },
+  {
+    "assertFocused": "Cherry"
+  },
+  {
+    "assertVisible": "History BA."
+  },
+  {
+    "key": "Space"
+  },
+  {
+    "assertFocused": "Cherry"
+  },
+  {
+    "assertVisible": "History BAC."
+  },
+  {
+    "key": "Enter"
+  },
+  {
+    "assertFocused": "Cherry"
+  },
+  {
+    "assertVisible": "History BACC."
+  },
+  {
+    "key": "ArrowDown"
+  },
+  {
+    "assertFocused": "Date"
+  },
+  {
+    "assertVisible": "History BACC."
+  },
+  {
+    "key": "Enter"
+  },
+  {
+    "assertFocused": "Date"
+  },
+  {
+    "assertVisible": "History BACCD."
+  },
+  {
+    "key": "Shift+Tab"
+  },
+  {
+    "assertFocused": "Apple"
+  },
+  {
+    "assertVisible": "History BACCD."
+  },
+  {
+    "key": "Tab"
+  },
+  {
+    "assertFocused": "Date"
+  },
+  {
+    "assertVisible": "History BACCD."
+  }
+]

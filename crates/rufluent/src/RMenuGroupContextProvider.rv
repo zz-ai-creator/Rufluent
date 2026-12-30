@@ -1,0 +1,9 @@
+<template>
+  <slot/>
+</template>
+<script lang="rust">
+#[derive(Default)]
+struct State {}
+struct Props { header_id: String }
+fn provide_menu_header_id(props: &Props) -> String { props.header_id.clone() }
+</script>

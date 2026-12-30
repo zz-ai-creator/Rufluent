@@ -1,0 +1,36 @@
+<template>
+  <div class="surface" role="dialog" aria-modal="true" :aria-label="aria_label" :data-appearance="appearance">
+    <div class="tip" aria-hidden="true"><div class="diamond"><div class="edge"/></div></div>
+    <slot/>
+  </div>
+</template>
+<script lang="rust">
+struct Props { aria_label: String, appearance: Option<String> }
+</script>
+<style scoped src="./popover.css"></style>
+<style scoped>
+.surface { width: 320px; border-radius: 8px; --caption: light-dark(#616161,#adadad); --symbol: light-dark(#424242,#d6d6d6); }
+.surface[data-appearance="brand"] { --caption: white; --symbol: white; }
+.tip {
+  position: absolute; width: var(--edge); height: var(--edge);
+  left: 50%; bottom: var(--half); margin-left: var(--half);
+}
+.diamond {
+  position: absolute; top: 0; left: 0;
+  width: 100%; height: 100%;
+  border-bottom-left-radius: 2px;
+  background: var(--fill);
+  transform: rotate(-45deg);
+}
+.surface[data-appearance="brand"] :deep(.teachPrimary) {
+  background: #ffffff;
+
+  color: light-dark(#0f6cbd,#479ef5);
+}
+.surface[data-appearance="brand"] :deep(.teachSecondary) {
+  background: var(--fill);
+
+  color: #ffffff;
+}
+.surface[data-appearance="brand"] :deep(.teachSecondary:not(:focus-visible)) { border-color: #ffffff; }
+</style>

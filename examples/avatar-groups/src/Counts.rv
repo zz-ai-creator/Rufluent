@@ -1,0 +1,28 @@
+<template>
+  <window width="480px" height="300px" title="Counts">
+    <RFluentProvider>
+      <div class="page">
+        <RButton @click="next()">Next</RButton>
+        <RAvatarGroup aria-label="Readers" :layout="layout" :size="size">
+          <RAvatarGroupItem name="Ada Lovelace"/>
+          <RAvatarGroupPopover :count="count"><li><RAvatarGroupItem name="Grace Hopper"/></li></RAvatarGroupPopover>
+        </RAvatarGroup>
+      </div>
+    </RFluentProvider>
+  </window>
+</template>
+<script lang="rust">
+use rufluent::views::{RAvatarGroup,RAvatarGroupItem,RAvatarGroupPopover,RButton,RFluentProvider};
+#[derive(Default)]
+struct State { index: usize }
+const CASES: [(i32,i32);12] = [(16,2),(20,3),(24,4),(28,9),(32,12),(36,99),(40,100),(48,5),(56,3),(72,101),(96,6),(120,8)];
+impl State {
+    fn next(&mut self) { self.index = (self.index+1)%CASES.len(); }
+    fn size(&self) -> i32 { CASES[self.index].0 }
+    fn count(&self) -> i32 { CASES[self.index].1 }
+    fn layout(&self) -> String { if self.index.is_multiple_of(2) { "stack" } else { "spread" }.into() }
+}
+</script>
+<style scoped>
+.page { display: flex; flex-direction: column; align-items: flex-start; gap: 24px; padding: 24px; }
+</style>

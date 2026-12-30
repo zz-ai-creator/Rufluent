@@ -1,0 +1,23 @@
+[
+  {"key":"Tab"},
+  {"assertFocused":"Volume"},
+  {"key":"ArrowRight"},
+  {"assertVisible":"Events 3 U4I4C4|end"},
+  {"key":"Tab"},
+  {"assertFocused":"Small"},
+  {"focus":"Gain"},
+  {"key":"ArrowUp"},
+  {"assertVisible":"Events 6 U1I1C1|end"},
+  {"focus":"Rejected"},
+  {"key":"ArrowRight"},
+  {"key":"ArrowRight"},
+  {"assertVisible":"Events 12 U31I31C30|end"},
+  {"click":"Change step"},
+  {"focus":"Gain"},
+  {"key":"ArrowDown"},
+  {"assertVisible":"Events 15 U-1I-1C-1|end"},
+  {"click":"Change step"},
+  {"focus":"Gain"},
+  {"key":"ArrowUp"},
+  {"assertVisible":"Events 18 U0I0C0|end"}
+]

@@ -1,0 +1,10 @@
+<template>
+  <slot/>
+</template>
+<script lang="rust">
+#[derive(Default)]
+struct State {}
+struct Props { dialog_title_id: String, modal_type: Option<String> }
+fn provide_dialog_title_id(props: &Props) -> String { props.dialog_title_id.clone() }
+fn provide_dialog_alert(props: &Props) -> bool { props.modal_type.as_deref()==Some("alert") }
+</script>

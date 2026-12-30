@@ -1,0 +1,44 @@
+<template>
+  <window width="480px" height="520px" title="Swatches">
+    <RFluentProvider>
+      <div class="page" @keydown="observe">
+        <RButton>Before</RButton>
+        <RSwatchPicker aria-label="Palette" default-selected-value="Blue" :focus-mode="mode" @selection-change="record">
+          <RColorSwatch aria-label="Red" value="Red" color="#c4314b"/>
+          <RColorSwatch aria-label="Blue" value="Blue" color="#0078d4"/>
+          <RColorSwatch aria-label="Mint" value="Mint" color="#00ad56" disabled/>
+          <RColorSwatch aria-label="Gold" value="Gold" color="#f7b500"/>
+        </RSwatchPicker>
+        <RButton>After</RButton>
+        <RButton @click="switch_mode()">Switch mode</RButton>
+        <span>Mode {{ mode }}.</span>
+        <span>History {{ history }}.</span>
+        <span>Keys {{ keys }}.</span>
+      </div>
+    </RFluentProvider>
+  </window>
+</template>
+<script lang="rust">
+use rufluent::views::{RButton, RFluentProvider, RSwatchPicker, RColorSwatch};
+#[derive(Default)]
+struct State { history: String, keys: String, arrows: bool }
+impl State {
+    fn mode(&self) -> String { if self.arrows { "arrow" } else { "tab" }.into() }
+    fn switch_mode(&mut self) { self.arrows = !self.arrows; }
+    fn record(&mut self, value: String, _color: String) {
+        self.history.push_str(&format!("[{value}]"));
+    }
+    fn observe(&mut self, event: KeyboardEvent) {
+        if self.arrows { return; }
+        let code = match event.keyboard().key.as_str() {
+            "ArrowRight" => 'R', "ArrowLeft" => 'L', "ArrowUp" => 'U', "ArrowDown" => 'D',
+            "Home" => 'H', "End" => 'E',
+            _ => return,
+        };
+        self.keys.push(if event.default_prevented() { 'X' } else { code });
+    }
+}
+</script>
+<style scoped>
+.page { display: flex; flex-direction: column; align-items: flex-start; padding: 24px; gap: 16px; }
+</style>

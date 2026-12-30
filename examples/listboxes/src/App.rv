@@ -1,0 +1,40 @@
+<template>
+  <window width="480px" height="520px" title="Listboxes">
+    <RFluentProvider>
+      <div class="page">
+        <RButton class="edge">Before</RButton>
+        <RListbox aria-label="Colors" :default-selected-options="colors" @option-select="record">
+          <ROptionGroup label="Palette">
+            <ROption value="A">Amber</ROption>
+            <ROption value="B">Blue</ROption>
+            <ROption value="C" disabled>Coral</ROption>
+            <ROption value="D">Denim</ROption>
+          </ROptionGroup>
+        </RListbox>
+        <RListbox aria-label="Fruit" multiselect :default-selected-options="fruit" @option-select="record">
+          <ROption value="M">Mango</ROption>
+          <ROption value="P">Pear</ROption>
+          <ROption value="L" disabled>Lemon</ROption>
+        </RListbox>
+        <RButton class="edge">After</RButton>
+        <span>History {{ history }}.</span>
+      </div>
+    </RFluentProvider>
+  </window>
+</template>
+<script lang="rust">
+use rufluent::views::{RButton,RFluentProvider,RListbox,ROption,ROptionGroup};
+#[derive(Default)]
+struct State { history: String }
+impl State {
+    fn colors(&self) -> Vec<String> { vec!["B".into()] }
+    fn fruit(&self) -> Vec<String> { vec!["P".into()] }
+    fn record(&mut self, _value: String, items: Vec<String>) {
+        self.history.push_str(&format!("[{}]",items.concat()));
+    }
+}
+</script>
+<style scoped>
+.page { display: flex; flex-direction: column; align-items: stretch; padding: 24px; gap: 16px; }
+.edge { align-self: flex-start; }
+</style>

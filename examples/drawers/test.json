@@ -1,0 +1,56 @@
+[
+  {
+    "advanceMs": 250
+  },
+  {
+    "assertVisible": "Saved 0"
+  },
+  {
+    "key": "Tab"
+  },
+  {
+    "assertFocused": "Reset"
+  },
+  {
+    "key": "Tab"
+  },
+  {
+    "assertFocused": "Close"
+  },
+  {
+    "key": "Tab"
+  },
+  {
+    "assertFocused": "Save"
+  },
+  {
+    "key": "Space"
+  },
+  {
+    "assertVisible": "Saved 1"
+  },
+  {
+    "key": "Tab"
+  },
+  {
+    "assertFocused": "Cancel"
+  },
+  {
+    "key": "Enter"
+  },
+  {
+    "advanceMs": 250
+  },
+  {
+    "assertHidden": "Report"
+  },
+  {
+    "click": "Open"
+  },
+  {
+    "advanceMs": 250
+  },
+  {
+    "assertVisible": "Saved 1"
+  }
+]

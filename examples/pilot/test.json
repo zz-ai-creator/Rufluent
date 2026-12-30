@@ -1,0 +1,8 @@
+[
+  {"assertVisible":"Account"},
+  {"key":"Tab"}, {"assertFocused":"Save"},
+  {"key":"Space"}, {"key":"Tab"}, {"assertFocused":"Name"},
+  {"type":"A"}, {"type":"B"},
+  {"assertSelection":{"label":"Name","display":"AB","caret":2}},
+  {"assertHidden":"Saved AB"}, {"key":"Shift+Tab"}, {"key":"Enter"}, {"assertVisible":"Saved AB"}
+]

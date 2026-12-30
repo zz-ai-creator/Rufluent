@@ -1,0 +1,101 @@
+[
+  {
+    "key": "Tab"
+  },
+  {
+    "advanceMs": 1
+  },
+  {
+    "assertFocused": {"label": "Actions", "role": "Button"}
+  },
+  {
+    "key": "Enter"
+  },
+  {
+    "advanceMs": 1
+  },
+  {
+    "assertFocused": "Copy"
+  },
+  {
+    "key": "ArrowDown"
+  },
+  {
+    "advanceMs": 1
+  },
+  {
+    "assertFocused": "Paste"
+  },
+  {
+    "key": "ArrowDown"
+  },
+  {
+    "advanceMs": 1
+  },
+  {
+    "assertFocused": {"label": "Share", "role": "MenuItem"}
+  },
+  {
+    "key": "ArrowRight"
+  },
+  {
+    "advanceMs": 1
+  },
+  {
+    "assertFocused": "Mail"
+  },
+  {
+    "key": "ArrowDown"
+  },
+  {
+    "advanceMs": 1
+  },
+  {
+    "assertFocused": "Link"
+  },
+  {
+    "key": "ArrowLeft"
+  },
+  {
+    "advanceMs": 1
+  },
+  {
+    "assertFocused": "Mail"
+  },
+  {
+    "key": "ArrowRight"
+  },
+  {
+    "advanceMs": 1
+  },
+  {
+    "assertFocused": "Link"
+  },
+  {
+    "key": "ArrowLeft"
+  },
+  {
+    "advanceMs": 1
+  },
+  {
+    "assertFocused": "Mail"
+  },
+  {
+    "key": "ArrowLeft"
+  },
+  {
+    "advanceMs": 1
+  },
+  {
+    "assertFocused": {"label": "Share", "role": "MenuItem"}
+  },
+  {
+    "key": "Escape"
+  },
+  {
+    "advanceMs": 1
+  },
+  {
+    "assertFocused": {"label": "Actions", "role": "Button"}
+  }
+]

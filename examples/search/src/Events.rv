@@ -1,0 +1,30 @@
+<template>
+  <window title="Search" width="320px" height="336px">
+    <RFluentProvider>
+      <div class="page" @input="typed($event.target.value)" @change="changed($event.target.value)" @search="searched($event.target.value)">
+        <RSearchBox label="Files" placeholder="Files" v-model="files"/>
+        <RSearchBox label="Offline" placeholder="Offline" size="small" disabled :model-value="offline"/>
+        <RSearchBox label="Locked" placeholder="Locked" size="large" read-only :model-value="locked"/>
+        <RSearchBox label="Notes" placeholder="Notes" size="small" appearance="filled-darker" v-model="notes"/>
+        <RSearchBox label="People" placeholder="People" size="large" appearance="filled-lighter"/>
+        <RSearchBox label="Issues" placeholder="Issues" invalid appearance="underline"/>
+        <div>Events {{ log }}.</div>
+      </div>
+    </RFluentProvider>
+  </window>
+</template>
+<script lang="rust">
+use rufluent::views::{RFluentProvider, RSearchBox};
+#[derive(Default)]
+struct State { log: String, files: String, notes: String }
+impl State {
+    fn typed(&mut self, v: String) { self.log.push_str(&format!("I{v}|")); }
+    fn changed(&mut self, v: String) { self.log.push_str(&format!("C{v}|")); }
+    fn searched(&mut self, v: String) { self.log.push_str(&format!("S{v}|")); }
+    fn offline(&self) -> String { "Draft".into() }
+    fn locked(&self) -> String { "Report".into() }
+}
+</script>
+<style scoped>
+.page { display: flex; flex-direction: column; width: 240px; gap: 16px; margin: 16px; }
+</style>

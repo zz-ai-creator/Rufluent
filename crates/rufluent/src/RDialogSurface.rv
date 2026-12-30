@@ -1,0 +1,49 @@
+<template>
+  <div class="surface" :class="{ reverse: fluent_dir === 'rtl' }" :role="surface_role" aria-modal="true" :aria-labelledby="title_id"><slot/></div>
+</template>
+<script lang="rust">
+struct Inject { dialog_alert: Option<bool>, fluent_dir: Option<String> }
+struct State { title_id: String }
+impl Default for State {
+    fn default() -> Self {
+        use std::sync::atomic::{AtomicU64, Ordering};
+        static NEXT: AtomicU64 = AtomicU64::new(1);
+        Self { title_id: format!("dialog-title-{}", NEXT.fetch_add(1, Ordering::Relaxed)) }
+    }
+}
+impl State {
+    fn surface_role(&self, ctx: &Inject) -> String {
+        if ctx.dialog_alert.unwrap_or(false) { "alertdialog" } else { "dialog" }.into()
+    }
+    fn provide_dialog_title_id(&self) -> String { self.title_id.clone() }
+}
+</script>
+<style scoped>
+.surface {
+  position: relative;
+  will-change: transform;
+  width: 100%; max-width: 600px; max-height: 100%; box-sizing: border-box;
+  padding: 24px; border: 1px solid transparent; border-radius: 8px;
+  background: light-dark(#ffffff,#292929); color: light-dark(#242424,#ffffff);
+  font-family: "Segoe UI"; font-size: 14px; line-height: 20px;
+  box-shadow: 0 0 8px #0000001f, 0 32px 64px #00000024;
+}
+@media (prefers-color-scheme: dark) {
+  .surface { box-shadow: 0 0 8px #0000003d, 0 32px 64px #00000047; }
+}
+@media (max-height: 359px) {
+  .surface {
+    overflow-y: auto;
+    padding-right: 20px;
+    border-right-width: 4px;
+    border-top-width: 4px;
+    border-bottom-width: 4px;
+  }
+  .surface.reverse {
+    padding-left: 20px;
+    padding-right: 24px;
+    border-left-width: 4px;
+    border-right-width: 1px;
+  }
+}
+</style>

@@ -1,0 +1,72 @@
+<template>
+  <div role="menu" class="menuList" :id="list_id" @focusin="entered" :aria-label="aria_label" :aria-labelledby="labelled_by"><slot/></div>
+</template>
+<script lang="rust">
+struct Inject { menu_trigger_id: Option<String> }
+fn labelled_by(ctx: &Inject) -> String { ctx.menu_trigger_id.clone().unwrap_or_default() }
+struct Props {
+    aria_label: String,
+    has_icons: Option<bool>,
+    has_checkmarks: Option<bool>,
+}
+#[derive(Default)]
+struct State { list_id: String, current: String }
+fn mounted(state: &mut State, ctx: &Inject, tasks: &mut Tasks<State>) {
+    // A popover owns entry, exit and focus restoration for its menu.
+    if ctx.menu_trigger_id.is_some() { return; }
+    use std::sync::atomic::{AtomicU64, Ordering};
+    static NEXT: AtomicU64 = AtomicU64::new(1);
+    state.list_id = format!("menu-list-{}", NEXT.fetch_add(1, Ordering::Relaxed));
+    let doc = tasks.host().document();
+    let watch = std::rc::Rc::new(std::cell::RefCell::new(None));
+    let subscription = watch.clone();
+    tasks.after_frame("observe", move |st| {
+        if let Some(list) = doc.get_element_by_id(&st.list_id) {
+            *subscription.borrow_mut() = list.observe(ruvue_runtime::app::ObservationKind::Subtree {
+                attribute_filter: vec!["id".into(), "tabindex".into()],
+            });
+        }
+    }).unwrap();
+    let doc = tasks.host().document();
+    // Track the remembered item's box even when hiding it leaves the list height unchanged.
+    let mut tracked = String::new();
+    let mut size: Option<ruvue_runtime::app::LayoutObserver> = None;
+    tasks.on_web_ready("items", &[ruvue_runtime::tasks::WebSource::Layout], move |st| {
+        let changed = watch.borrow().as_ref().is_some_and(|obs| obs.take_record().is_some());
+        let resized = size.as_ref().is_some_and(|obs| obs.take_record().is_some());
+        if st.current.is_empty() || !(changed || resized) { return; }
+        let Some(list) = doc.get_element_by_id(&st.list_id) else { return; };
+        let visible = doc.get_element_by_id(&st.current).filter(|node| list.contains(node))
+            .filter(|node| node.get_bounding_client_rect().is_some_and(|r| r.width > 0.0 && r.height > 0.0));
+        if let Some(item) = visible {
+            if tracked != st.current {
+                size = item.observe(ruvue_runtime::app::ObservationKind::BorderBox);
+                tracked.clone_from(&st.current);
+            }
+        } else {
+            st.current.clear();
+            tracked.clear();
+            size = None;
+        }
+    }).unwrap();
+}
+impl State {
+    // Let native Tab choose the entry edge until the user visits an item.
+    fn provide_list_stop(&self, ctx: &Inject) -> Option<String> {
+        ctx.menu_trigger_id.is_none().then(|| self.current.clone())
+    }
+    fn entered(&mut self, _event: FocusEvent, tasks: &mut Tasks<Self>) {
+        if self.list_id.is_empty() { return; }
+        let Some(item) = tasks.host().document().active_element() else { return; };
+        if !item.matches(".menuItem").unwrap_or(false) { return; }
+        let Ok(Some(list)) = item.closest(".menuList") else { return; };
+        if list.id() == self.list_id { self.current = item.id().to_string(); }
+    }
+    fn provide_list_icons(&self, props: &Props) -> Option<bool> { props.has_icons }
+    fn provide_list_checks(&self, props: &Props) -> Option<bool> { props.has_checkmarks }
+    fn provide_in_menu(&self) -> bool { true }
+}
+</script>
+<style scoped>
+.menuList { display: flex; flex-direction: column; gap: 2px; }
+</style>

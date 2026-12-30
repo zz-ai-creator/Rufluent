@@ -1,0 +1,11 @@
+<template>
+  <div role="rowgroup"><slot/></div>
+</template>
+<script lang="rust">
+#[derive(Default)]
+struct State {}
+fn provide_grid_header() -> bool { false }
+</script>
+<style scoped>
+div:focus-within { position: relative; z-index: 1; }
+</style>

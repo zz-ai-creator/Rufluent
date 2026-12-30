@@ -1,0 +1,18 @@
+[
+  {"key":"Tab"},
+  {"assertFocused":"Details"},
+  {"key":"Enter"},
+  {"assertFocused":"Review"},
+  {"key":"Tab"},
+  {"assertFocused":"Keep"},
+  {"key":"Space"},
+  {"assertVisible":"History K."},
+  {"key":"Escape"},
+  {"assertFocused":"Details"},
+  {"clickAt":[232,196]},
+  {"assertFocused":"Review"},
+  {"clickAt":[472,196]},
+  {"assertFocused":"After"},
+  {"assertHidden":"Status panel"},
+  {"assertVisible":"History KA."}
+]

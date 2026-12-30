@@ -1,0 +1,95 @@
+[
+  {
+    "click": "Alias"
+  },
+  {
+    "assertFocused": {
+      "label": "Alias",
+      "role": "TextInput"
+    }
+  },
+  {
+    "inspect": {
+      "label": "Alias",
+      "role": "TextInput"
+    }
+  },
+  {
+    "type": "A"
+  },
+  {
+    "inspect": {
+      "label": "Alias",
+      "role": "TextInput"
+    }
+  },
+  {
+    "key": "Backspace"
+  },
+  {
+    "inspect": {
+      "label": "Alias",
+      "role": "TextInput"
+    }
+  },
+  {
+    "click": "Code"
+  },
+  {
+    "assertFocused": {
+      "label": "Code",
+      "role": "TextInput"
+    }
+  },
+  {
+    "inspect": {
+      "label": "Code",
+      "role": "TextInput"
+    }
+  },
+  {
+    "click": "Address"
+  },
+  {
+    "assertFocused": {
+      "label": "Address",
+      "role": "TextInput"
+    }
+  },
+  {
+    "inspect": {
+      "label": "Address",
+      "role": "TextInput"
+    }
+  },
+  {
+    "click": "Comments"
+  },
+  {
+    "assertFocused": {
+      "label": "Comments",
+      "role": "TextInput"
+    }
+  },
+  {
+    "inspect": {
+      "label": "Comments",
+      "role": "TextInput"
+    }
+  },
+  {
+    "click": "Reference"
+  },
+  {
+    "assertFocused": {
+      "label": "Reference",
+      "role": "TextInput"
+    }
+  },
+  {
+    "inspect": {
+      "label": "Reference",
+      "role": "TextInput"
+    }
+  }
+]

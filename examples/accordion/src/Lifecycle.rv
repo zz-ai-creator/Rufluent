@@ -1,0 +1,37 @@
+<template>
+  <window title="Accordion state" width="360px" height="360px">
+    <RAccordion :open-items="opened" :collapsible="true" @update:open-items="accept">
+      <RAccordionItem value="group">
+        <RAccordionHeader @click.prevent.once="cancel">Options</RAccordionHeader>
+        <RAccordionPanel>
+          <div class="stack">
+            <RToggleButton>Flag</RToggleButton>
+            <RAccordion :collapsible="true">
+              <RAccordionItem value="group">
+                <RAccordionHeader>Advanced</RAccordionHeader>
+                <RAccordionPanel><span>More options</span></RAccordionPanel>
+              </RAccordionItem>
+            </RAccordion>
+          </div>
+        </RAccordionPanel>
+      </RAccordionItem>
+    </RAccordion>
+    <button type="button">After</button>
+    <span>Cancelled {{ cancelled }}.</span>
+  </window>
+</template>
+<script lang="rust">
+use rufluent::views::{RAccordion, RAccordionItem, RAccordionHeader, RAccordionPanel, RToggleButton};
+#[derive(Default)]
+struct State { cancelled: bool, current: Option<Vec<String>> }
+impl State {
+    fn cancel(&mut self, event: PointerEvent) {
+        self.cancelled = event.default_prevented();
+    }
+    fn opened(&self) -> Option<Vec<String>> { Some(self.current.clone().unwrap_or_default()) }
+    fn accept(&mut self, values: Vec<String>) { self.current = Some(values); }
+}
+</script>
+<style scoped>
+.stack { display: flex; flex-direction: column; }
+</style>

@@ -1,0 +1,15 @@
+<template>
+  <div class="column">
+    <RNavProvider density="medium" selected-value="home" selected-category-value="files"><NavLinks/></RNavProvider>
+    <RNavProvider density="small" selected-value="notes" selected-category-value="files"><NavLinks/></RNavProvider>
+  </div>
+</template>
+<script lang="rust">
+use rufluent::views::RNavProvider;
+use crate::views::NavLinks;
+#[derive(Default)]
+struct State {}
+</script>
+<style scoped>
+.column { display: flex; flex-direction: column; gap: 12px; width: 300px; }
+</style>

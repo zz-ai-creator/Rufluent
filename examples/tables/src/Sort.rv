@@ -1,0 +1,70 @@
+<template>
+  <window title="Sort files" width="640px" height="480px">
+    <RFluentProvider>
+      <div class="files">
+        <RTable :sortable="true" aria-label="Files">
+          <RTableHeader>
+            <RTableRow>
+              <RTableHeaderCell :sort-direction="file_direction" @click="sort_file()">File</RTableHeaderCell>
+              <RTableHeaderCell :sort-direction="owner_direction" @click="sort_owner()">Owner</RTableHeaderCell>
+              <RTableHeaderCell :sortable="false">Modified</RTableHeaderCell>
+            </RTableRow>
+          </RTableHeader>
+          <RTableBody>
+            <RTableRow>
+              <RTableCell>{{ file0 }}</RTableCell>
+              <RTableCell>{{ owner0 }}</RTableCell>
+              <RTableCell>{{ modified0 }}</RTableCell>
+            </RTableRow>
+            <RTableRow>
+              <RTableCell>{{ file1 }}</RTableCell>
+              <RTableCell>{{ owner1 }}</RTableCell>
+              <RTableCell>{{ modified1 }}</RTableCell>
+            </RTableRow>
+          </RTableBody>
+        </RTable>
+      </div>
+    </RFluentProvider>
+  </window>
+</template>
+<script lang="rust">
+use rufluent::views::{RFluentProvider, RTable, RTableHeader, RTableBody, RTableRow, RTableHeaderCell, RTableCell};
+struct State {
+    rows: [[&'static str; 3]; 2],
+    column: Option<usize>,
+    descending: bool,
+}
+impl Default for State {
+    fn default() -> Self {
+        Self {
+            rows: [["Draft", "Grace", "Today"], ["Research notes", "Ada", "Monday"]],
+            column: None,
+            descending: false,
+        }
+    }
+}
+impl State {
+    fn sort_file(&mut self) { self.choose(0); }
+    fn sort_owner(&mut self) { self.choose(1); }
+    fn choose(&mut self, index: usize) {
+        self.descending = self.column == Some(index) && !self.descending;
+        self.column = Some(index);
+        self.rows.sort_by_key(|r| r[index]);
+        if self.descending { self.rows.reverse(); }
+    }
+    fn direction(&self, index: usize) -> Option<String> {
+        (self.column == Some(index)).then(|| if self.descending { "descending" } else { "ascending" }.into())
+    }
+    fn file_direction(&self) -> Option<String> { self.direction(0) }
+    fn owner_direction(&self) -> Option<String> { self.direction(1) }
+    fn file0(&self) -> String { self.rows[0][0].into() }
+    fn owner0(&self) -> String { self.rows[0][1].into() }
+    fn modified0(&self) -> String { self.rows[0][2].into() }
+    fn file1(&self) -> String { self.rows[1][0].into() }
+    fn owner1(&self) -> String { self.rows[1][1].into() }
+    fn modified1(&self) -> String { self.rows[1][2].into() }
+}
+</script>
+<style scoped>
+.files { box-sizing: border-box; display: flex; flex-direction: column; padding: 16px; height: 480px; }
+</style>

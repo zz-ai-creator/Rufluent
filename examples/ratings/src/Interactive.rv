@@ -1,0 +1,29 @@
+<template>
+  <window width="480px" height="300px" title="Ratings">
+    <RFluentProvider>
+      <div class="page">
+        <RButton>Before</RButton>
+        <RRating aria-label="Quality" name="quality" :default-value="3.0" @update:value="record"/>
+        <RRating aria-label="Service" name="service" color="brand" :step="0.5" :value="score" @update:value="propose"/>
+        <RButton>After</RButton>
+        <span>History {{ history }}.</span>
+      </div>
+    </RFluentProvider>
+  </window>
+</template>
+<script lang="rust">
+use rufluent::views::{RButton,RFluentProvider,RRating};
+#[derive(Default)]
+struct State { score: f64, history: String }
+fn mounted(state: &mut State) { state.score = 1.5; }
+impl State {
+    fn record(&mut self, value: f64) { self.history.push_str(&format!("{value} ")); }
+    fn propose(&mut self, value: f64) {
+        self.record(value);
+        if value != 2.0 { self.score = value; }
+    }
+}
+</script>
+<style scoped>
+.page { display: flex; flex-direction: column; align-items: flex-start; gap: 24px; padding: 24px; }
+</style>

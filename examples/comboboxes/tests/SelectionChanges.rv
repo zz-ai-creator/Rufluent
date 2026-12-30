@@ -1,0 +1,82 @@
+<template>
+  <window width="480px" height="350px" title="Single selection guard">
+    <RFluentProvider>
+      <div class="page" @keydown.capture="command">
+        <button type="button">Before</button>
+        <RCombobox v-if="ready" aria-label="Colors" :options-revision="revision"
+          :default-selected-options="defaults" :selected-options="controlled"
+          :default-value="seed" :value="caption" :freeform="free"
+          @input.capture="track" @open-change="opened" @option-select="record">
+          <ROption value="A">Amber</ROption>
+          <ROption v-if="present" value="B">{{ label }}</ROption>
+          <ROption value="C" disabled>Coral</ROption>
+          <ROption value="D">Denim</ROption>
+        </RCombobox>
+        <button type="button">After</button>
+        <span>{{ trace }}</span>
+        <span>{{ status }}</span>
+      </div>
+    </RFluentProvider>
+  </window>
+</template>
+<script lang="rust">
+use rufluent::views::{RCombobox, RFluentProvider, ROption};
+
+#[derive(Default)]
+struct State {
+    kind: i32,
+    revision: i32,
+    other: i32,
+    mode: i32,
+    journal: String,
+}
+
+impl State {
+    fn ready(&self) -> bool { self.kind != 0 }
+    fn defaults(&self) -> Option<Vec<String>> {
+        matches!(self.kind, 2 | 4 | 6).then(|| vec!["B".into()])
+    }
+    fn controlled(&self) -> Option<Vec<String>> {
+        matches!(self.kind, 5 | 7).then(|| vec!["B".into()])
+    }
+    fn seed(&self) -> Option<String> { matches!(self.kind, 3 | 4).then(|| "seed".into()) }
+    fn caption(&self) -> Option<String> { (self.kind == 7).then(|| "Blue".into()) }
+    fn free(&self) -> bool { self.kind == 6 }
+    fn present(&self) -> bool { self.mode != 3 }
+    fn label(&self) -> String { if self.mode == 4 { "Berry" } else { "Blue" }.into() }
+    fn trace(&self) -> String { format!("Calls|{}.", self.journal) }
+    fn status(&self) -> String {
+        format!("Status|{}|{}|{}|{}.", self.kind, self.revision, self.other, self.mode)
+    }
+
+    fn command(&mut self, event: KeyboardEvent) {
+        // Configure the initial props once, before the first Tab mounts the options.
+        if self.kind == 0 {
+            self.kind = match event.keyboard().key.as_str() {
+                "1" => 1, "2" => 2, "3" => 3, "4" => 4,
+                "5" => 5, "6" => 6, "7" => 7, _ => return,
+            };
+        } else {
+            match event.keyboard().key.as_str() {
+                "1" => self.revision += 1,
+                "2" => self.other += 1,
+                "3" => { self.mode = 3; self.revision += 1; }
+                "4" => { self.mode = 4; self.revision += 1; }
+                _ => return,
+            }
+        }
+        event.prevent_default();
+        event.stop_propagation();
+    }
+    fn track(&mut self, event: InputEvent) {
+        self.journal.push_str(&format!("({})", event.target().value.as_deref().unwrap_or_default()));
+    }
+    fn opened(&mut self, open: bool) { self.journal.push(if open { '+' } else { '-' }); }
+    fn record(&mut self, item: String, items: Vec<String>) {
+        self.journal.push_str(&format!("{item}[{}]", items.concat()));
+    }
+}
+</script>
+<style scoped>
+.page { display: flex; flex-direction: column; align-items: flex-start; gap: 8px; padding: 12px; }
+</style>

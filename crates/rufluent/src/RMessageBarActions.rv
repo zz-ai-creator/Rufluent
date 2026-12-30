@@ -1,0 +1,13 @@
+<template><div class="messageActions" :class="{ reverse: fluent_dir === 'rtl', local: fluent_dir !== 'ltr' }"><slot/></div></template>
+<script lang="rust">
+struct Inject { fluent_dir: Option<String> }
+#[derive(Default)]
+struct State {}
+impl State {
+    fn provide_button_size(&self) -> String { "small".into() }
+}
+</script>
+<style scoped>
+.messageActions { grid-column: 3; grid-row: 1; display: flex; flex-direction: row; gap: 12px; padding-right: 12px; }
+.messageActions.reverse, .messageActions.local:dir(rtl) { padding-right: 0; padding-left: 12px; }
+</style>

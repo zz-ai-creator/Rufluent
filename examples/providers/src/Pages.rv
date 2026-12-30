@@ -1,0 +1,34 @@
+<template>
+  <window title="Page navigation" width="580px" height="360px">
+    <RFluentProvider>
+      <div id="host" class="demo" @click="select">
+        <RCarouselProvider :active-index="active" :count="3">
+          <RCarouselNav aria-label="Pages">
+            <RCarouselNavButton :index="0" aria-label="Show 0"/>
+            <RCarouselNavButton :index="1" aria-label="Show 1"/>
+            <RCarouselNavButton :index="2" aria-label="Show 2"/>
+          </RCarouselNav>
+        </RCarouselProvider>
+        <RButton>History {{ history }}.</RButton>
+      </div>
+    </RFluentProvider>
+  </window>
+</template>
+<script lang="rust">
+use rufluent::views::{RFluentProvider,RButton,RCarouselProvider,RCarouselNav,RCarouselNavButton};
+#[derive(Default)]
+struct State { active: i32, history: String }
+impl State {
+    fn select(&mut self, event: PointerEvent) {
+        let Some(target) = event.target().as_element() else { return; };
+        let Ok(Some(cmd)) = target.closest("[role=tab]") else { return; };
+        if let Some(index) = cmd.get_attribute("value").and_then(|v| v.parse::<i32>().ok()) {
+            self.active = index;
+            self.history.push_str(&index.to_string());
+        }
+    }
+}
+</script>
+<style scoped>
+.demo { padding:20px; display:flex; flex-direction:column; align-items:flex-start; gap:12px; }
+</style>

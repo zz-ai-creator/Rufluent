@@ -1,0 +1,55 @@
+<template>
+  <window title="Messages" width="640px" height="360px">
+    <div class="page">
+      <RMessageBarGroup class="stack">
+        <RMessageBar>
+          <RMessageBarBody><RMessageBarTitle>Sync</RMessageBarTitle><span>{{ status }}</span></RMessageBarBody>
+          <RMessageBarActions><RButton @click="upload()">Upload</RButton></RMessageBarActions>
+        </RMessageBar>
+        <RMessageBar intent="success" shape="square">
+          <RMessageBarBody><RMessageBarTitle>Connected</RMessageBarTitle><span>All services are online.</span></RMessageBarBody>
+        </RMessageBar>
+        <RMessageBar intent="warning" layout="multiline">
+          <RMessageBarBody><RMessageBarTitle>Storage</RMessageBarTitle><span>Review your files before the next backup.</span></RMessageBarBody>
+          <RMessageBarActions>
+            <RButton :disabled="true">Manage</RButton>
+            <RButton @click="retry()">Retry</RButton>
+          </RMessageBarActions>
+        </RMessageBar>
+        <RMessageBar v-if="mounted_error" intent="error" :exiting="closing" :appearing="added" @exited="remove()">
+          <RMessageBarBody><RMessageBarTitle>Offline</RMessageBarTitle><span>Connection lost.</span></RMessageBarBody>
+          <RMessageBarActions><RButton appearance="subtle" @click="dismiss()">Dismiss</RButton></RMessageBarActions>
+        </RMessageBar>
+        <RMessageBar :hide-icon="true" layout="singleline"><RMessageBarBody>Local changes only.</RMessageBarBody></RMessageBar>
+      </RMessageBarGroup>
+    </div>
+  </window>
+</template>
+<script lang="rust">
+use rufluent::views::{RMessageBar, RMessageBarGroup, RMessageBarTitle, RMessageBarActions, RMessageBarBody, RButton};
+#[derive(Default)]
+struct State { dismissed: bool, closing: bool, added: bool, saved: bool }
+impl State {
+    fn status(&self) -> String { if self.saved { "Changes saved." } else { "Ready to upload." }.into() }
+    fn upload(&mut self) { self.saved = true; }
+    fn mounted_error(&self) -> bool { !self.dismissed }
+    fn retry(&mut self) {
+        if self.closing || self.dismissed {
+            self.dismissed = false;
+            self.closing = false;
+            self.added = true;
+        }
+    }
+    fn remove(&mut self) {
+        if self.closing {
+            self.dismissed = true;
+            self.closing = false;
+        }
+    }
+    fn dismiss(&mut self) { self.closing = true; self.added = false; }
+}
+</script>
+<style>
+.page { width: 100%; height: 100%; padding: 20px; box-sizing: border-box; background: light-dark(#ffffff,#292929); }
+.stack { display: flex; flex-direction: column; gap: 16px; }
+</style>

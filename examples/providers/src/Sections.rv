@@ -1,0 +1,47 @@
+<template>
+  <window title="Section contexts" width="580px" height="360px">
+    <RFluentProvider>
+      <div class="demo">
+        <RButton @click="toggle()">Change mode</RButton>
+        <div class="container" id="container" @click="request">
+          <RAccordionProvider :open-items="items" collapsible>
+            <RAccordionItem value="A">
+              <RAccordionHeader>Work</RAccordionHeader>
+              <RAccordionPanel><div class="detail">One pending upload</div></RAccordionPanel>
+            </RAccordionItem>
+            <RAccordionItemProvider value="B" :open="second">
+              <RAccordionHeader>Travel</RAccordionHeader>
+              <RAccordionPanel v-if="second"><div class="detail">No upcoming trips</div></RAccordionPanel>
+            </RAccordionItemProvider>
+            <RAccordionItemProvider value="C" disabled>
+              <RAccordionHeader>Archived</RAccordionHeader>
+            </RAccordionItemProvider>
+          </RAccordionProvider>
+        </div>
+        <RButton>After</RButton>
+        <span id="history">History {{ log }}.</span>
+      </div>
+    </RFluentProvider>
+  </window>
+</template>
+<script lang="rust">
+use rufluent::views::{RFluentProvider,RButton,RAccordionProvider,RAccordionItemProvider,RAccordionItem,RAccordionHeader,RAccordionPanel};
+#[derive(Default)]
+struct State { second: bool, log: String }
+impl State {
+    fn toggle(&mut self) { self.second = !self.second; }
+    fn items(&self) -> Vec<String> { vec![if self.second { "B" } else { "A" }.into()] }
+    fn request(&mut self, event: PointerEvent, tasks: &mut Tasks<Self>) {
+        let doc = tasks.host().document();
+        let group = doc.get_element_by_id("container").unwrap();
+        assert_eq!(group.children().iter().count(), if self.second {4} else {3});
+        if let Some(button) = event.target().as_element().and_then(|n| n.closest("button").ok().flatten()) {
+            if let Some(value) = button.get_attribute("value") { self.log.push_str(&value); }
+        }
+    }
+}
+</script>
+<style scoped>
+.demo { padding:20px; display:flex; flex-direction:column; align-items:flex-start; gap:12px; }
+.container { display:flex; flex-direction:column; width:320px; }
+</style>

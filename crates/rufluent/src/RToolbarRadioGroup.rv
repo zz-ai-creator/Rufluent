@@ -1,0 +1,7 @@
+<template>
+  <RToolbarGroup role="radiogroup" :aria-label="aria_label"><slot/></RToolbarGroup>
+</template>
+<script lang="rust">
+use crate::views::RToolbarGroup;
+struct Props { aria_label: Option<String> }
+</script>

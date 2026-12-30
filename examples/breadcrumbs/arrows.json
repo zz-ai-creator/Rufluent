@@ -1,0 +1,86 @@
+[
+  {
+    "key": "Tab"
+  },
+  {
+    "assertFocused": "Before"
+  },
+  {
+    "key": "Tab"
+  },
+  {
+    "assertFocused": "Root"
+  },
+  {
+    "key": "ArrowRight"
+  },
+  {
+    "assertFocused": "Folder"
+  },
+  {
+    "key": "ArrowDown"
+  },
+  {
+    "assertFocused": "Folder"
+  },
+  {
+    "key": "ArrowRight"
+  },
+  {
+    "assertFocused": "Page"
+  },
+  {
+    "key": "ArrowRight"
+  },
+  {
+    "assertFocused": "Root"
+  },
+  {
+    "key": "ArrowLeft"
+  },
+  {
+    "assertFocused": "Page"
+  },
+  {
+    "key": "Home"
+  },
+  {
+    "assertFocused": "Root"
+  },
+  {
+    "key": "End"
+  },
+  {
+    "assertFocused": "Page"
+  },
+  {
+    "key": "ArrowLeft"
+  },
+  {
+    "assertFocused": "Folder"
+  },
+  {
+    "key": "Tab"
+  },
+  {
+    "assertFocused": "After"
+  },
+  {
+    "key": "Shift+Tab"
+  },
+  {
+    "assertFocused": "Folder"
+  },
+  {
+    "key": "Shift+Tab"
+  },
+  {
+    "assertFocused": "Before"
+  },
+  {
+    "key": "Tab"
+  },
+  {
+    "assertFocused": "Folder"
+  }
+]

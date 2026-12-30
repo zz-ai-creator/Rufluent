@@ -1,0 +1,26 @@
+<template>
+  <div class="column">
+    <RMenuButton :expanded="true"><template #icon><svg class="tile" viewBox="0 0 20 20"><path fill="currentColor" d="M4 4H16V16H4Z"/></svg></template>إعدادات مساحة العمل المشتركة للفريق</RMenuButton>
+    <RMenuButton :expanded="true" appearance="primary" size="small"><template #icon><svg class="tile" viewBox="0 0 20 20"><path fill="currentColor" d="M4 4H16V16H4Z"/></svg></template>שיתוף מסמכי הפרויקט עם הצוות שלי</RMenuButton>
+    <RMenuButton :expanded="true" appearance="outline"><template #icon><svg class="tile" viewBox="0 0 20 20"><path fill="currentColor" d="M4 4H16V16H4Z"/></svg></template>Manage project notifications</RMenuButton>
+    <RMenuButton :expanded="true" appearance="outline" size="large"><template #icon><svg class="tile" viewBox="0 0 20 20"><path fill="currentColor" d="M4 4H16V16H4Z"/></svg></template>גישה לקבצים ולתיקיות משותפים</RMenuButton>
+    <RMenuButton :expanded="true" appearance="subtle"><template #icon><svg class="tile" viewBox="0 0 20 20"><path fill="currentColor" d="M4 4H16V16H4Z"/></svg></template>الملفات المشتركة</RMenuButton>
+    <RMenuButton :expanded="true" appearance="transparent"><template #menuIcon><svg class="tile" viewBox="0 0 20 20"><path fill="currentColor" d="M4 4H16V16H4Z"/></svg></template>אפשרויות הדפסה</RMenuButton>
+    <RMenuButton :expanded="true" :disabled-focusable="true"><template #icon><svg class="tile" viewBox="0 0 20 20"><path fill="currentColor" d="M4 4H16V16H4Z"/></svg></template>Workspace permissions</RMenuButton>
+    <RMenuButton :expanded="true" :disabled="true" :disabled-focusable="true" appearance="outline">أرشيف المشروع</RMenuButton>
+    <RMenuButton :expanded="true" :disabled="true" appearance="outline">תיקיות</RMenuButton>
+    <RMenuButton :expanded="false" appearance="outline"><template #icon><svg class="tile" viewBox="0 0 20 20"><path fill="currentColor" d="M4 4H16V16H4Z"/></svg></template>Manage project notifications</RMenuButton>
+    <RMenuButton :expanded="true" :disabled="true" appearance="primary"><template #icon><svg class="tile" viewBox="0 0 20 20"><path fill="currentColor" d="M4 4H16V16H4Z"/></svg></template>הגדרות צוות</RMenuButton>
+    <RMenuButton :expanded="true" :disabled-focusable="true" appearance="subtle"><template #icon><svg class="tile" viewBox="0 0 20 20"><path fill="currentColor" d="M4 4H16V16H4Z"/></svg></template>إدارة الفريق</RMenuButton>
+    <RMenuButton :expanded="true" :disabled="true" appearance="transparent"><template #icon><svg class="tile" viewBox="0 0 20 20"><path fill="currentColor" d="M4 4H16V16H4Z"/></svg></template>Shared files</RMenuButton>
+  </div>
+</template>
+<script lang="rust">
+use rufluent::views::RMenuButton;
+#[derive(Default)]
+struct State {}
+</script>
+<style scoped>
+.column { display: flex; flex-direction: column; gap: 4px; width: 226px; }
+.tile { width: 1em; height: 1em; }
+</style>

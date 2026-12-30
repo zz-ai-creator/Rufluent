@@ -1,0 +1,9 @@
+<template>
+  <slot/>
+</template>
+<script lang="rust">
+#[derive(Default)]
+struct State {}
+struct Props { value: bool }
+fn provide_menu_trigger(props: &Props) -> bool { props.value }
+</script>

@@ -1,0 +1,39 @@
+<template>
+  <window title="Files" width="440px" height="420px">
+    <RFluentProvider>
+      <div class="page">
+        <RButton>Before</RButton>
+        <div class="files">
+          <RTree aria-label="Library" size="small" :default-open-items="opened">
+            <RTreeItem item-type="branch" value="S">
+              <RTreeItemLayout>Shared</RTreeItemLayout>
+              <RTreeRootReset>
+                <RTree aria-label="Local">
+                  <RTreeItem item-type="branch" value="P">
+                    <RTreeItemLayout>Private</RTreeItemLayout>
+                    <RTree>
+                      <RTreeItem value="N"><RTreeItemLayout>Notes</RTreeItemLayout></RTreeItem>
+                    </RTree>
+                  </RTreeItem>
+                  <RTreeItem value="D"><RTreeItemLayout>Downloads</RTreeItemLayout></RTreeItem>
+                </RTree>
+              </RTreeRootReset>
+            </RTreeItem>
+            <RTreeItem value="R"><RTreeItemLayout>Recent</RTreeItemLayout></RTreeItem>
+          </RTree>
+        </div>
+        <RButton>After</RButton>
+      </div>
+    </RFluentProvider>
+  </window>
+</template>
+<script lang="rust">
+use rufluent::views::{RButton, RFluentProvider, RTree, RTreeItem, RTreeItemLayout, RTreeRootReset};
+#[derive(Default)]
+struct State {}
+fn opened() -> Vec<String> { vec!["S".into()] }
+</script>
+<style scoped>
+.page { box-sizing: border-box; height: 100vh; display: flex; flex-direction: column; align-items: flex-start; padding: 20px; gap: 16px; }
+.files { display: flex; flex-direction: column; width: 300px; }
+</style>

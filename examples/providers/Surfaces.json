@@ -1,0 +1,68 @@
+[
+  {
+    "tree": true
+  },
+  {
+    "key": "Tab"
+  },
+  {
+    "advanceMs": 350
+  },
+  {
+    "tree": true
+  },
+  {
+    "key": "Enter"
+  },
+  {
+    "advanceMs": 350
+  },
+  {
+    "tree": true
+  },
+  {
+    "key": "Enter"
+  },
+  {
+    "advanceMs": 350
+  },
+  {
+    "tree": true
+  },
+  {
+    "key": "Space"
+  },
+  {
+    "advanceMs": 350
+  },
+  {
+    "tree": true
+  },
+  {
+    "key": "Tab"
+  },
+  {
+    "advanceMs": 350
+  },
+  {
+    "tree": true
+  },
+  {
+    "key": "Shift+Tab"
+  },
+  {
+    "advanceMs": 350
+  },
+  {
+    "tree": true
+  },
+  {
+    "key": "Enter"
+  },
+  {
+    "advanceMs": 350
+  },
+  {
+    "tree": true
+  }
+]

@@ -1,0 +1,26 @@
+<template>
+  <window title="Group names" width="320px" height="320px">
+    <RMenuList aria-label="Tools menu">
+      <RMenuGroup>
+        <RMenuGroupHeader>Tools</RMenuGroupHeader>
+        <RMenuItem>First</RMenuItem>
+      </RMenuGroup>
+      <RMenuGroup>
+        <RMenuGroupHeader>Tools</RMenuGroupHeader>
+        <RMenuItem>Second</RMenuItem>
+      </RMenuGroup>
+      <RMenuGroup>
+        <RMenuItem>Other</RMenuItem>
+      </RMenuGroup>
+      <RMenuGroup>
+        <RMenuGroupHeader/>
+        <RMenuItem>Blank</RMenuItem>
+      </RMenuGroup>
+    </RMenuList>
+  </window>
+</template>
+<script lang="rust">
+use rufluent::views::{RMenuList, RMenuGroup, RMenuGroupHeader, RMenuItem};
+#[derive(Default)]
+struct State {}
+</script>

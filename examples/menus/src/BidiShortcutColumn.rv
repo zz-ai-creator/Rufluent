@@ -1,0 +1,20 @@
+<template>
+  <div class="column">
+    <RMenuList aria-label="Workspace actions">
+      <RMenuItem>הוספת הערה לבחירה<template #secondaryContent>Ctrl+K Ctrl+C</template></RMenuItem>
+      <RMenuItemLink href="#manual">قراءة دليل نشر المشروع (PDF)<template #secondaryContent>Ctrl+Shift+K F1</template></RMenuItemLink>
+      <RMenuItem>פרסום השינויים בפרויקט<template #subText>עדכון הצוות בשעה 12:30</template><template #secondaryContent>Ctrl+Alt+P Enter</template></RMenuItem>
+      <RMenuItem>فتح مجلد التقارير لعام ٢٠٢٦<template #secondaryContent>Alt+F ثم O</template></RMenuItem>
+      <RMenuItem>העתקה<template #subText>ללוח</template><template #secondaryContent>Ctrl+C</template></RMenuItem>
+      <RMenuItem :disabled="true">إزالة الإشارات المرجعية القديمة<template #secondaryContent>Ctrl+Shift+D Del</template></RMenuItem>
+    </RMenuList>
+  </div>
+</template>
+<script lang="rust">
+use rufluent::views::{RMenuList, RMenuItem, RMenuItemLink};
+#[derive(Default)]
+struct State {}
+</script>
+<style scoped>
+.column { display: flex; flex-direction: column; width: 226px; }
+</style>

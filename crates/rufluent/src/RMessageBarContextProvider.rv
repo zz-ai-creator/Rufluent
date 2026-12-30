@@ -1,0 +1,9 @@
+<template>
+  <slot/>
+</template>
+<script lang="rust">
+#[derive(Default)]
+struct State {}
+struct Props { title_id: String }
+fn provide_message_title_id(props: &Props) -> String { props.title_id.clone() }
+</script>

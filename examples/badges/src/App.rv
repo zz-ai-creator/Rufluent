@@ -1,0 +1,128 @@
+<template>
+  <window title="Badges" width="520px" height="604px">
+    <div class="stack">
+      <div class="row">
+        <RBadge appearance="filled" color="brand">B1</RBadge>
+        <RBadge appearance="filled" color="danger">B2</RBadge>
+        <RBadge appearance="filled" color="important">B3</RBadge>
+        <RBadge appearance="filled" color="informative">B4</RBadge>
+        <RBadge appearance="filled" color="severe">B5</RBadge>
+        <RBadge appearance="filled" color="subtle">B6</RBadge>
+        <RBadge appearance="filled" color="success">B7</RBadge>
+        <RBadge appearance="filled" color="warning">B8</RBadge>
+      </div>
+      <div class="row">
+        <RBadge appearance="outline" color="brand">B9</RBadge>
+        <RBadge appearance="outline" color="danger">B10</RBadge>
+        <RBadge appearance="outline" color="important">B11</RBadge>
+        <RBadge appearance="outline" color="informative">B12</RBadge>
+        <RBadge appearance="outline" color="severe">B13</RBadge>
+        <RBadge appearance="outline" color="subtle">B14</RBadge>
+        <RBadge appearance="outline" color="success">B15</RBadge>
+        <RBadge appearance="outline" color="warning">B16</RBadge>
+      </div>
+      <div class="row">
+        <RBadge appearance="tint" color="brand">B17</RBadge>
+        <RBadge appearance="tint" color="danger">B18</RBadge>
+        <RBadge appearance="tint" color="important">B19</RBadge>
+        <RBadge appearance="tint" color="informative">B20</RBadge>
+        <RBadge appearance="tint" color="severe">B21</RBadge>
+        <RBadge appearance="tint" color="subtle">B22</RBadge>
+        <RBadge appearance="tint" color="success">B23</RBadge>
+        <RBadge appearance="tint" color="warning">B24</RBadge>
+      </div>
+      <div class="row">
+        <RBadge appearance="ghost" color="brand">B25</RBadge>
+        <RBadge appearance="ghost" color="danger">B26</RBadge>
+        <RBadge appearance="ghost" color="important">B27</RBadge>
+        <RBadge appearance="ghost" color="informative">B28</RBadge>
+        <RBadge appearance="ghost" color="severe">B29</RBadge>
+        <RBadge appearance="ghost" color="subtle">B30</RBadge>
+        <RBadge appearance="ghost" color="success">B31</RBadge>
+        <RBadge appearance="ghost" color="warning">B32</RBadge>
+      </div>
+      <div class="row">
+        <RBadge size="tiny" shape="circular"></RBadge>
+        <RBadge size="extra-small" shape="circular"></RBadge>
+        <RBadge size="small" shape="circular">S42</RBadge>
+        <RBadge size="medium" shape="circular">S43</RBadge>
+        <RBadge size="large" shape="circular">S44</RBadge>
+        <RBadge size="extra-large" shape="circular">S45</RBadge>
+      </div>
+      <div class="row">
+        <RBadge size="tiny" shape="rounded"></RBadge>
+        <RBadge size="extra-small" shape="rounded"></RBadge>
+        <RBadge size="small" shape="rounded">S52</RBadge>
+        <RBadge size="medium" shape="rounded">S53</RBadge>
+        <RBadge size="large" shape="rounded">S54</RBadge>
+        <RBadge size="extra-large" shape="rounded">S55</RBadge>
+      </div>
+      <div class="row">
+        <RBadge size="tiny" shape="square"></RBadge>
+        <RBadge size="extra-small" shape="square"></RBadge>
+        <RBadge size="small" shape="square">S62</RBadge>
+        <RBadge size="medium" shape="square">S63</RBadge>
+        <RBadge size="large" shape="square">S64</RBadge>
+        <RBadge size="extra-large" shape="square">S65</RBadge>
+      </div>
+      <div class="row">
+        <RBadge>Default</RBadge>
+      </div>
+      <div class="row">
+        <RBadge size="small"><template #icon><span class="mark" aria-hidden="true"/></template>L8</RBadge>
+        <RBadge size="small" icon-position="after"><template #icon><span class="mark" aria-hidden="true"/></template>R8</RBadge>
+        <RBadge size="small"><template #icon><span class="mark" aria-hidden="true"/></template></RBadge>
+        <RBadge size="small"><template #icon><span class="mark" aria-hidden="true"/></template>N8</RBadge>
+      </div>
+      <div class="row">
+        <RBadge size="medium"><template #icon><span class="mark" aria-hidden="true"/></template>L9</RBadge>
+        <RBadge size="medium" icon-position="after"><template #icon><span class="mark" aria-hidden="true"/></template>R9</RBadge>
+        <RBadge size="medium"><template #icon><span class="mark" aria-hidden="true"/></template></RBadge>
+        <RBadge size="medium"><template #icon><span class="mark" aria-hidden="true"/></template>N9</RBadge>
+      </div>
+      <div class="row">
+        <RBadge size="large"><template #icon><span class="mark" aria-hidden="true"/></template>L10</RBadge>
+        <RBadge size="large" icon-position="after"><template #icon><span class="mark" aria-hidden="true"/></template>R10</RBadge>
+        <RBadge size="large"><template #icon><span class="mark" aria-hidden="true"/></template></RBadge>
+        <RBadge size="large"><template #icon><span class="mark" aria-hidden="true"/></template>N10</RBadge>
+      </div>
+      <div class="row">
+        <RBadge size="extra-large"><template #icon><span class="mark" aria-hidden="true"/></template>L11</RBadge>
+        <RBadge size="extra-large" icon-position="after"><template #icon><span class="mark" aria-hidden="true"/></template>R11</RBadge>
+        <RBadge size="extra-large"><template #icon><span class="mark" aria-hidden="true"/></template></RBadge>
+        <RBadge size="extra-large"><template #icon><span class="mark" aria-hidden="true"/></template>N11</RBadge>
+      </div>
+      <div class="row">
+        <RCounterBadge/>
+        <RCounterBadge :count="17"/>
+        <RCounterBadge :count="99"/>
+        <RCounterBadge :count="100"/>
+        <RCounterBadge :count="22" :overflow-count="9" color="danger"/>
+        <RCounterBadge :count="-3" appearance="outline"/>
+        <RCounterBadge :dot="true" :count="20"/>
+        <RCounterBadge :count="77">New</RCounterBadge>
+        <RCounterBadge :show-zero="true" size="large"/>
+      </div>
+    </div>
+  </window>
+</template>
+<script lang="rust">
+use rufluent::views::RBadge;
+use rufluent::views::RCounterBadge;
+#[derive(Default)]
+struct State {}
+</script>
+<style scoped>
+.stack {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 16px;
+  height: 100%;
+  box-sizing: border-box;
+  color-scheme: light dark;
+  background: light-dark(#ffffff,#292929);
+}
+.row { display: flex; align-items: center; gap: 16px; }
+.mark { width: 1em; height: 1em; background: currentColor; }
+</style>

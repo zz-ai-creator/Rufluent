@@ -1,0 +1,10 @@
+<template>
+  <div class="viewport slideViewport"><slot/></div>
+</template>
+<script lang="rust">
+#[derive(Default)]
+struct State {}
+</script>
+<style scoped>
+.viewport { overflow: visible; }
+</style>

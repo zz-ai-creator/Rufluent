@@ -1,0 +1,40 @@
+<template>
+  <window title="Overlay drawer" width="1040px" height="640px">
+    <div class="workspace">
+      <RButton @click="show()">Open</RButton>
+      <ROverlayDrawer :open="open" @update:open="change">
+        <RDrawerHeader>
+          <RDrawerHeaderTitle>
+            Report
+            <template #action><RButton appearance="subtle" @click="close()">Close</RButton></template>
+          </RDrawerHeaderTitle>
+        </RDrawerHeader>
+        <RDrawerBody><div>Saved {{ count }}</div></RDrawerBody>
+        <RDrawerFooter>
+          <RButton appearance="primary" @click="save()">Save</RButton>
+          <RButton @click="close()">Cancel</RButton>
+        </RDrawerFooter>
+      </ROverlayDrawer>
+      <RButton>After</RButton>
+    </div>
+  </window>
+</template>
+<script lang="rust">
+use rufluent::views::{RButton, ROverlayDrawer, RDrawerBody, RDrawerHeader, RDrawerHeaderTitle, RDrawerFooter};
+#[derive(Default)]
+struct State { open: bool, count: i32 }
+impl State {
+    fn change(&mut self, value: bool) { self.open = value; }
+    fn show(&mut self) { self.open = true; }
+    fn close(&mut self) { self.open = false; }
+    fn save(&mut self) { self.count += 1; }
+}
+</script>
+<style scoped>
+.workspace {
+  display: flex; flex-direction: row; gap: 12px; align-items: flex-start;
+  width: 100%; height: 100%; padding: 32px; box-sizing: border-box;
+  background: light-dark(#ffffff,#292929); color: light-dark(#242424,#ffffff);
+  font-family: "Segoe UI"; font-size: 14px; line-height: 20px;
+}
+</style>

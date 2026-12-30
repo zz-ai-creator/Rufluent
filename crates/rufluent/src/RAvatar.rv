@@ -1,0 +1,155 @@
+<template>
+  <div role="img" :aria-label="identity" class="avatar" :data-corner="corner"
+    :style="{ width: extent, height: extent }">
+    <div v-if="has_letters || !has_photo" class="face avatarPaint" :data-tone="tone" :data-badge="cutout" aria-hidden="true">
+      <span v-if="has_letters" :data-scale="scale">{{ letters }}</span>
+      <div v-if="!has_letters" class="symbol" :style="{ width: icon_extent, height: icon_extent }">
+        <slot name="icon">
+          <svg class="person" viewBox="0 0 20 20"><path fill="currentColor" d="M10 2a4 4 0 1 0 0 8 4 4 0 0 0 0-8M7 6a3 3 0 1 1 6 0 3 3 0 0 1-6 0m-2 5a2 2 0 0 0-2 2c0 1.7.83 2.97 2.13 3.8A9 9 0 0 0 10 18c1.85 0 3.58-.39 4.87-1.2A4.4 4.4 0 0 0 17 13a2 2 0 0 0-2-2zm-1 2a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1c0 1.3-.62 2.28-1.67 2.95A8 8 0 0 1 10 17a8 8 0 0 1-4.33-1.05A3.4 3.4 0 0 1 4 13"/></svg>
+        </slot>
+      </div>
+    </div>
+    <img v-if="has_photo" :src="image" alt="" class="photo avatarPaint" :data-tone="tone" :data-badge="cutout" @load="loaded" @error="failed"/>
+    <slot name="badge">
+      <div v-if="has_status" class="badge" aria-hidden="true">
+        <RPresenceBadge :size="badge_size" :status="status">
+          <template v-if="!!$slots.badgeIcon" #icon><slot name="badgeIcon"/></template>
+        </RPresenceBadge>
+      </div>
+    </slot>
+  </div>
+</template>
+<script lang="rust">
+use crate::views::RPresenceBadge;
+
+struct Inject { avatar_size: Option<i32>, fluent_dir: Option<String> }
+struct Props {
+    status: Option<String>,
+    name: Option<String>,
+    initials: Option<String>,
+    image: Option<String>,
+    size: Option<i32>,
+    shape: Option<String>,
+    color: Option<String>,
+    id_for_color: Option<String>,
+    aria_label: Option<String>,
+}
+#[derive(Default)]
+struct State { failed_image: String }
+impl State {
+    fn loaded(&mut self, _event: Event) { self.failed_image.clear(); }
+    fn failed(&mut self, _event: Event, props: &Props) {
+        self.failed_image = props.image.clone().unwrap_or_default();
+    }
+    fn has_photo(&self, props: &Props) -> bool {
+        props.image.as_deref().is_some_and(|src| !src.is_empty() && src != self.failed_image)
+    }
+}
+fn effective_size(props: &Props, ctx: &Inject) -> i32 {
+    props.size.or(ctx.avatar_size).unwrap_or(32)
+}
+fn identity(props: &Props) -> String {
+    if let Some(label) = &props.aria_label { return label.clone(); }
+    let name = props.name.as_ref().or(props.initials.as_ref()).cloned().unwrap_or_default();
+    if let Some(status) = &props.status {
+        return format!("{name} {}", status.replace('-', " ")).trim().to_owned();
+    }
+    name
+}
+fn has_status(props: &Props) -> bool { props.status.is_some() }
+impl State {
+    fn cutout(&self, props: &Props, ctx: &Inject) -> String { if has_status(props) { self.badge_size(props, ctx) } else { String::new() } }
+    fn badge_size(&self, props: &Props, ctx: &Inject) -> String {
+        match effective_size(props, ctx) {
+            ..=27 => "tiny", 28..=39 => "extra-small", 40..=55 => "small",
+            56..=63 => "medium", 64..=95 => "large", _ => "extra-large",
+        }.to_owned()
+    }
+}
+fn icon_extent(props: &Props, ctx: &Inject) -> String {
+    let size = match effective_size(props, ctx) {
+        ..=16 => 12, 17..=24 => 16, 25..=40 => 20, 41..=48 => 24,
+        49..=56 => 28, 57..=72 => 32, _ => 48,
+    };
+    format!("{size}px")
+}
+fn extent(props: &Props, ctx: &Inject) -> String { format!("{}px", effective_size(props, ctx)) }
+fn letters(props: &Props, ctx: &Inject) -> String {
+    props.initials.clone().unwrap_or_else(|| crate::initials(
+        props.name.as_deref().unwrap_or_default(), ctx.fluent_dir.as_deref() == Some("rtl"),
+        effective_size(props, ctx) <= 16))
+}
+fn has_letters(props: &Props, ctx: &Inject) -> bool { !letters(props, ctx).is_empty() }
+fn scale(props: &Props, ctx: &Inject) -> String {
+    match effective_size(props, ctx) {
+        ..=24 => "caption2", 25..=28 => "caption1", 29..=40 => "body1",
+        41..=56 => "subtitle2", 57..=96 => "subtitle1", _ => "title3",
+    }.into()
+}
+fn corner(props: &Props, ctx: &Inject) -> String {
+    if props.shape.as_deref() != Some("square") { return "round".into(); }
+    match effective_size(props, ctx) {
+        ..=24 => "small", 25..=48 => "medium", 49..=72 => "large", _ => "extra-large",
+    }.into()
+}
+fn tone(props: &Props) -> String {
+    match props.color.as_deref() {
+        Some("colorful") => crate::avatar_color(props.id_for_color.as_deref()
+            .or(props.name.as_deref()).unwrap_or_default()).to_owned(),
+        Some(color) if !color.is_empty() => color.to_owned(),
+        _ => "neutral".into(),
+    }
+}
+</script>
+<style scoped src="./avatar-palette.css"></style>
+<style scoped>
+.badge:dir(rtl) { left: 0; right: auto; }
+.badge { position: absolute; bottom: 0; right: 0; display: flex; }
+[data-badge="tiny"] { mask-image: radial-gradient(circle at calc(100% - 3px) calc(100% - 3px), transparent 3.75px, white 4.25px); }
+[data-badge="tiny"]:dir(rtl) { mask-image: radial-gradient(circle at 3px calc(100% - 3px), transparent 3.75px, white 4.25px); }
+[data-badge="extra-small"] { mask-image: radial-gradient(circle at calc(100% - 5px) calc(100% - 5px), transparent 5.75px, white 6.25px); }
+[data-badge="extra-small"]:dir(rtl) { mask-image: radial-gradient(circle at 5px calc(100% - 5px), transparent 5.75px, white 6.25px); }
+[data-badge="small"] { mask-image: radial-gradient(circle at calc(100% - 6px) calc(100% - 6px), transparent 6.75px, white 7.25px); }
+[data-badge="small"]:dir(rtl) { mask-image: radial-gradient(circle at 6px calc(100% - 6px), transparent 6.75px, white 7.25px); }
+[data-badge="medium"] { mask-image: radial-gradient(circle at calc(100% - 8px) calc(100% - 8px), transparent 8.75px, white 9.25px); }
+[data-badge="medium"]:dir(rtl) { mask-image: radial-gradient(circle at 8px calc(100% - 8px), transparent 8.75px, white 9.25px); }
+[data-badge="large"] { mask-image: radial-gradient(circle at calc(100% - 10px) calc(100% - 10px), transparent 11.75px, white 12.25px); }
+[data-badge="large"]:dir(rtl) { mask-image: radial-gradient(circle at 10px calc(100% - 10px), transparent 11.75px, white 12.25px); }
+[data-badge="extra-large"] { mask-image: radial-gradient(circle at calc(100% - 14px) calc(100% - 14px), transparent 15.75px, white 16.25px); }
+[data-badge="extra-large"]:dir(rtl) { mask-image: radial-gradient(circle at 14px calc(100% - 14px), transparent 15.75px, white 16.25px); }
+
+.avatar {
+  display: inline-block;
+  position: relative;
+  flex-shrink: 0;
+  font-family: "Segoe UI";
+  font-weight: 600;
+  font-size: 14px;
+  --avatarRadius: 10000px;
+}
+[data-scale="caption2"] { font-size: 10px; }
+[data-scale="caption1"] { font-size: 12px; }
+[data-scale="subtitle2"] { font-size: 16px; }
+[data-scale="subtitle1"] { font-size: 20px; }
+[data-scale="title3"] { font-size: 24px; }
+[data-corner="small"] { --avatarRadius: 2px; }
+[data-corner="medium"] { --avatarRadius: 4px; }
+[data-corner="large"] { --avatarRadius: 6px; }
+[data-corner="extra-large"] { --avatarRadius: 8px; }
+.avatar, .photo, .face { border-radius: var(--avatarRadius); }
+.symbol { display: flex; }
+.person, .photo, .face { width: 100%; height: 100%; }
+.photo { position: absolute; top: 0; left: 0; object-fit: cover; }
+.face {
+  display: flex;
+  position: absolute;
+  top: 0;
+  left: 0;
+  box-sizing: border-box;
+  border: 1px solid transparent;
+  line-height: 1;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+</style>

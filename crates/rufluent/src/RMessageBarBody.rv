@@ -1,0 +1,11 @@
+<template><div class="messageBody" :class="{ reverse: fluent_dir === 'rtl', local: fluent_dir !== 'ltr' }"><slot/></div></template>
+<script lang="rust">
+struct Inject { fluent_dir: Option<String> }
+#[derive(Default)]
+struct State {}
+fn provide_message_inline() -> bool { true }
+</script>
+<style scoped>
+.messageBody { display: block; grid-column: 2; grid-row: 1; padding-right: 12px; }
+.messageBody.reverse, .messageBody.local:dir(rtl) { padding-right: 0; padding-left: 12px; }
+</style>

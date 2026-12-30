@@ -1,0 +1,71 @@
+<template>
+  <div class="editors">
+    <RLabel size="small" required>Name</RLabel>
+    <RLabel size="medium" required>Name</RLabel>
+    <RLabel size="large" required>Name</RLabel>
+    <RSearchBox label="Files small" placeholder="Find files" size="small"/>
+    <RSearchBox label="Files medium" placeholder="Find files" size="medium"/>
+    <RSearchBox label="Files large" placeholder="Find files" size="large"/>
+    <RCombobox aria-label="Color small" placeholder="Choose a color" size="small">
+      <ROption value="A">Amber</ROption>
+      <ROption value="B">Blue</ROption>
+    </RCombobox>
+    <RCombobox aria-label="Color medium" placeholder="Choose a color" size="medium">
+      <ROption value="A">Amber</ROption>
+      <ROption value="B">Blue</ROption>
+    </RCombobox>
+    <RCombobox aria-label="Color large" placeholder="Choose a color" size="large">
+      <ROption value="A">Amber</ROption>
+      <ROption value="B">Blue</ROption>
+    </RCombobox>
+    <RSpinButton label="Count small" size="small" :default-value="25"/>
+    <RSpinButton label="Count medium" size="medium" :default-value="25"/>
+    <RTagPicker size="medium">
+      <RTagPickerControl aria-label="Names medium">
+        <RTagPickerGroup aria-label="Team medium"/>
+        <RTagPickerInput aria-label="Names medium" placeholder="Add people"/>
+      </RTagPickerControl>
+      <template #list>
+        <RTagPickerList><RTagPickerOption value="Cleo">Cleo</RTagPickerOption></RTagPickerList>
+      </template>
+    </RTagPicker>
+    <RTagPicker size="large">
+      <RTagPickerControl aria-label="Names large">
+        <RTagPickerGroup aria-label="Team large"/>
+        <RTagPickerInput aria-label="Names large" placeholder="Add people"/>
+      </RTagPickerControl>
+      <template #list>
+        <RTagPickerList><RTagPickerOption value="Cleo">Cleo</RTagPickerOption></RTagPickerList>
+      </template>
+    </RTagPicker>
+    <RTagPicker size="extra-large">
+      <RTagPickerControl aria-label="Names extra-large">
+        <RTagPickerGroup aria-label="Team extra-large"/>
+        <RTagPickerInput aria-label="Names extra-large" placeholder="Add people"/>
+      </RTagPickerControl>
+      <template #list>
+        <RTagPickerList><RTagPickerOption value="Cleo">Cleo</RTagPickerOption></RTagPickerList>
+      </template>
+    </RTagPicker>
+    <RDropdown aria-label="Place small" placeholder="Choose a place" size="small">
+      <ROption value="A">Athens</ROption>
+    </RDropdown>
+    <RDropdown aria-label="Place medium" placeholder="Choose a place" size="medium">
+      <ROption value="A">Athens</ROption>
+    </RDropdown>
+    <RDropdown aria-label="Place large" placeholder="Choose a place" size="large">
+      <ROption value="A">Athens</ROption>
+    </RDropdown>
+  </div>
+</template>
+<script lang="rust">
+use rufluent::views::{
+    RCombobox, RDropdown, RLabel, ROption, RSearchBox, RSpinButton, RTagPicker, RTagPickerControl,
+    RTagPickerGroup, RTagPickerInput, RTagPickerList, RTagPickerOption,
+};
+#[derive(Default)]
+struct State {}
+</script>
+<style scoped>
+.editors { display: flex; flex-direction: column; width: 300px; gap: 14px; }
+</style>

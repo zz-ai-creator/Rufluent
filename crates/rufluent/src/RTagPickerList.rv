@@ -1,0 +1,16 @@
+<template>
+  <div role="listbox" class="box" :class="{ layered: with_tags }" :style="{ width: picker_width }" :id="box_owner"><slot/></div>
+</template>
+<script lang="rust">
+struct Inject { picker_width: String, box_owner: String, box_selection: Vec<String> }
+fn with_tags(ctx: &Inject) -> bool { !ctx.box_selection.is_empty() }
+</script>
+<style scoped src="./listbox.css"></style>
+<style scoped src="./combobox.css"></style>
+<style scoped>
+/* The focus sentinels in a populated tag group put the popup on its own layer. */
+.layered { will-change: transform; }
+@media (resolution > 1dppx) {
+  .box { will-change: transform; }
+}
+</style>

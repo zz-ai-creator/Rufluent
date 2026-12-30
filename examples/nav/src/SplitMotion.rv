@@ -1,0 +1,39 @@
+<template>
+  <window title="Split navigation" width="320px" height="224px">
+    <RFluentProvider class="page">
+      <RFluentProvider dir="ltr">
+        <RNavProvider density="medium" selected-value="Budget">
+          <RSplitNavItem value="Budget" action-label="Pin budget">Budget</RSplitNavItem>
+        </RNavProvider>
+      </RFluentProvider>
+      <RFluentProvider dir="rtl">
+        <RNavProvider density="medium" selected-value="Budget">
+          <RNavCategoryProvider value="files" :open="true">
+            <RSplitNavItem value="Drafts" href="#drafts" toggle-label="Pin drafts">Drafts</RSplitNavItem>
+          </RNavCategoryProvider>
+        </RNavProvider>
+      </RFluentProvider>
+      <RFluentProvider dir="ltr">
+        <RNavProvider density="small" selected-value="Budget">
+          <RNavCategoryProvider value="files" :open="true">
+            <RSplitNavItem value="Reports" action-label="Open reports" toggle-label="Pin reports"
+              :default-checked="true">Reports</RSplitNavItem>
+          </RNavCategoryProvider>
+        </RNavProvider>
+      </RFluentProvider>
+      <RFluentProvider dir="rtl">
+        <RNavProvider density="small" selected-value="Budget">
+          <RSplitNavItem value="Calendar" action-label="Open calendar" toggle-label="Pin calendar">Calendar</RSplitNavItem>
+        </RNavProvider>
+      </RFluentProvider>
+    </RFluentProvider>
+  </window>
+</template>
+<script lang="rust">
+use rufluent::views::{RFluentProvider, RNavCategoryProvider, RNavProvider, RSplitNavItem};
+#[derive(Default)]
+struct State {}
+</script>
+<style scoped>
+.page { display: flex; flex-direction: column; box-sizing: border-box; height: 100%; padding: 20px; gap: 12px; }
+</style>

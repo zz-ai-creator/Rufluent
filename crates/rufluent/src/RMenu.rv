@@ -1,0 +1,171 @@
+<template>
+  <div class="anchor">
+    <RMenuTrigger :id="trigger_id" v-if="!nested" :expanded="open" :disabled="disabled" @click="toggle" @keydown.down.prevent="show">
+      <template v-if="!!$slots.icon" #icon><slot name="icon"/></template>
+      <slot name="trigger"/>
+      <template v-if="!!$slots.menuIcon" #menuIcon><slot name="menuIcon"/></template>
+    </RMenuTrigger>
+    <RMenuSubTrigger :trigger-id="trigger_id" v-if="nested" :model-value="open" :disabled="disabled"
+      @mouseenter="queue_open" @mouseleave="queue_close" @click.stop="toggle" @keydown="open_submenu">
+      <template v-if="!!$slots.checkmark" #checkmark><slot name="checkmark"/></template>
+      <template v-if="!!$slots.icon" #icon><slot name="icon"/></template>
+      <slot name="trigger"/>
+      <template v-if="!!$slots.subText" #subText><slot name="subText"/></template>
+      <template v-if="!!$slots.secondaryContent" #secondaryContent><slot name="secondaryContent"/></template>
+      <template v-if="!!$slots.submenuIndicator" #submenuIndicator><slot name="submenuIndicator"/></template>
+    </RMenuSubTrigger>
+    <dialog class="layer" :dir="fluent_dir" popover="auto" :placement="placement" width="auto" height="auto" pixel-snap gap="0px" v-model="open" autofocus @toggle="align($event.newState)">
+      <RMenuPopover :id="panel_id" :flipped="flipped" :above="above" @click="select_item" @keydown="back" @mouseenter="keep_open" @mouseleave="queue_close"><slot/></RMenuPopover>
+    </dialog>
+  </div>
+</template>
+<script lang="rust">
+use crate::views::{RMenuTrigger, RMenuPopover, RMenuSubTrigger};
+struct Inject { in_menu: Option<bool>, fluent_dir: Option<String> }
+fn nested(ctx: &Inject) -> bool { ctx.in_menu.unwrap_or(false) }
+fn placement(ctx: &Inject) -> String {
+    // The provider chooses the popup edge even when the trigger overrides dir.
+    match (nested(ctx), ctx.fluent_dir.as_deref() == Some("rtl")) {
+        (false, false) => "below-left,below-right,above-left,above-right",
+        (false, true) => "below-right,below-left,above-right,above-left",
+        (true, false) => "right-start,right-center,right-end,left-start,left-center,left-end,above-center",
+        (true, true) => "left-start,left-center,left-end,right-start,right-center,right-end,above-center",
+    }.to_owned()
+}
+struct Props {
+    disabled: Option<bool>,
+    persist_on_item_click: Option<bool>,
+    has_icons: Option<bool>,
+    has_checkmarks: Option<bool>,
+    checked_values: Option<Vec<(String, String)>>,
+    default_checked_values: Option<Vec<(String, String)>>,
+}
+enum Emit { CheckedValueChange(String, Vec<String>) }
+#[derive(Default)]
+struct State { trigger_id: String, panel_id: String, open: bool, flipped: bool, above: bool, local: Vec<(String, String)> }
+fn mounted(state: &mut State, props: &Props) {
+    use std::sync::atomic::{AtomicU64, Ordering};
+    static NEXT: AtomicU64 = AtomicU64::new(1);
+    state.panel_id = format!("menu-panel-{}", NEXT.fetch_add(1, Ordering::Relaxed));
+    state.trigger_id = format!("{}-trigger", state.panel_id);
+    state.local = props.default_checked_values.clone().unwrap_or_default();
+}
+impl State {
+    fn provide_menu_trigger_id(&self) -> String { self.trigger_id.clone() }
+    fn provide_menu_persist(&self, props: &Props) -> bool { props.persist_on_item_click.unwrap_or(false) }
+    fn provide_menu_icons(&self, props: &Props) -> bool { props.has_icons.unwrap_or(false) }
+    fn provide_menu_checks(&self, props: &Props) -> bool { props.has_checkmarks.unwrap_or(false) }
+    fn provide_menu_values(&self, props: &Props) -> Option<Vec<(String, String)>> {
+        Some(props.checked_values.as_ref().unwrap_or(&self.local).clone())
+    }
+    fn align(&mut self, phase: String, ctx: &Inject, tasks: &mut Tasks<Self>) {
+        tasks.cancel("menu-side");
+        tasks.cancel("menu-viewport");
+        self.flipped = false;
+        self.above = false;
+        if phase != "open" { return; }
+        let rtl = ctx.fluent_dir.as_deref() == Some("rtl");
+        let doc = tasks.host().document();
+        let measure = move |s: &mut State| {
+            // Read the selected side before the cross-axis shift and pixel snapping.
+            let Some(position) = doc.get_element_by_id(&s.panel_id)
+                .and_then(|panel| panel.parent_element())
+                .and_then(|dialog| dialog.selected_overlay_candidate()) else { return; };
+            let above = position.side == "top";
+            let flipped = position.side == if rtl { "right" } else { "left" };
+            if s.above != above || s.flipped != flipped {
+                s.above = above;
+                s.flipped = flipped;
+            }
+        };
+        // A resize can change the side while the entrance is still running.
+        tasks.on_web_ready("menu-viewport", &[ruvue_runtime::tasks::WebSource::Viewport], measure.clone())
+            .expect("valid menu viewport subscription");
+        tasks.after_frame("menu-side", measure).expect("valid menu frame");
+    }
+    fn queue_open(&mut self, _event: MouseEvent, props: &Props, tasks: &mut Tasks<Self>) {
+        tasks.cancel("hover");
+        if !self.open && !props.disabled.unwrap_or(false) {
+            tasks.after("hover", 500, |state| state.open = true).expect("valid menu timer");
+        }
+    }
+    fn keep_open(&mut self, _event: MouseEvent, tasks: &mut Tasks<Self>) {
+        tasks.cancel("hover");
+    }
+    fn queue_close(&mut self, _event: MouseEvent, ctx: &Inject, tasks: &mut Tasks<Self>) {
+        tasks.cancel("hover");
+        if self.open && ctx.in_menu.unwrap_or(false) {
+            tasks.after("hover", 500, |state| state.open = false).expect("valid menu timer");
+        }
+    }
+    fn open_submenu(&mut self, event: KeyboardEvent, props: &Props, ctx: &Inject, tasks: &mut Tasks<Self>) {
+        let key = if ctx.fluent_dir.as_deref() == Some("rtl") { "ArrowLeft" } else { "ArrowRight" };
+        if event.keyboard().key == key && !event.default_prevented() && !props.disabled.unwrap_or(false) {
+            event.prevent_default();
+            tasks.cancel("hover");
+            self.open = true;
+        }
+    }
+    fn back(&mut self, event: KeyboardEvent, ctx: &Inject) {
+        let key = if ctx.fluent_dir.as_deref() == Some("rtl") { "ArrowRight" } else { "ArrowLeft" };
+        if ctx.in_menu.unwrap_or(false) && event.keyboard().key == key && !event.default_prevented() {
+            event.prevent_default();
+            self.open = false;
+        }
+    }
+    fn toggle(&mut self, event: PointerEvent, tasks: &mut Tasks<Self>) {
+        tasks.cancel("hover");
+        if !event.default_prevented() { self.open = !self.open; }
+    }
+    fn show(&mut self, _event: KeyboardEvent, tasks: &mut Tasks<Self>) {
+        tasks.cancel("hover");
+        self.open = true;
+    }
+    fn select_item(&mut self, event: PointerEvent, props: &Props, tasks: &mut Tasks<Self>) -> Vec<Emit> {
+        let document = tasks.host().document();
+        for target in event.composed_path() {
+            if target.id.is_empty() { continue; }
+            if let Some(node) = document.get_element_by_id(&target.id) {
+                let role = node.get_attribute("role");
+                // A nested item's effective policy applies to the entire dismiss chain.
+                let persist = node.get_attribute("data-menu-persist").as_deref() == Some("true");
+                if event.default_prevented() {
+                    // A menu link dismisses before its caller can cancel navigation.
+                    if !persist && role.as_deref() == Some("menuitem") && node.get_attribute("href").is_some()
+                        && node.get_attribute("aria-disabled").as_deref() != Some("true") {
+                        self.open = false;
+                    }
+                    break;
+                }
+                let radio = role.as_deref() == Some("menuitemradio");
+                let checkbox = role.as_deref() == Some("menuitemcheckbox");
+                if !persist && (radio || checkbox || role.as_deref() == Some("menuitem")) { self.open = false; }
+                if radio || checkbox {
+                    // Only the nearest panel owns the group, even when ancestors also dismiss.
+                    let Ok(Some(owner)) = node.closest(".menuPanel") else { break; };
+                    if owner.id() != self.panel_id { break; }
+                    let (Some(name), Some(value)) = (node.get_attribute("name"), node.get_attribute("value")) else { break; };
+                    let mut next = props.checked_values.as_ref().unwrap_or(&self.local).clone();
+                    if radio {
+                        next.retain(|(group, _)| group != &name);
+                        next.push((name.clone(), value));
+                    } else if let Some(index) = next.iter().position(|(group, v)| group == &name && v == &value) {
+                        next.remove(index);
+                    } else {
+                        next.push((name.clone(), value));
+                    }
+                    let values = next.iter().filter(|(group, _)| group == &name).map(|(_, v)| v.clone()).collect();
+                    if props.checked_values.is_none() { self.local = next; }
+                    return vec![Emit::CheckedValueChange(name, values)];
+                }
+                if role.as_deref() == Some("menuitem") { break; }
+            }
+        }
+        vec![]
+    }
+}
+</script>
+<style scoped>
+.layer { overflow: visible; }
+.anchor { display: flex; flex-direction: column; position: relative; }
+</style>

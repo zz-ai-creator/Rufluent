@@ -1,0 +1,31 @@
+<template>
+  <button type="button" class="tag tagCommand primary" :id="identity" :value="item"
+    :aria-label="aria_label" :aria-pressed="pressed" :tabindex="order" :disabled="inactive"
+    :data-size="dimension" :data-appearance="look"
+    :class="{ reverse: fluent_dir === 'rtl', round: circular, split: has_secondary_action, chosen: selected }">
+    <slot name="media"/><slot name="icon"/>
+    <div class="labels" :class="{ pair: !!$slots.secondaryText }">
+      <span class="title"><slot/></span>
+      <span class="detail" v-if="!!$slots.secondaryText"><slot name="secondaryText"/></span>
+    </div>
+  </button>
+</template>
+<script lang="rust">
+struct Props { has_secondary_action: Option<bool>, aria_label: Option<String> }
+struct Inject {
+    fluent_dir: Option<String>,
+    primary_id: String, action_value: String, action_disabled: bool, action_appearance: String,
+    action_round: bool, action_size: String, action_selected: bool, action_selectable: bool,
+    tag_stop: Option<String>,
+}
+fn identity(ctx: &Inject) -> String { ctx.primary_id.clone() }
+fn item(ctx: &Inject) -> String { ctx.action_value.clone() }
+fn dimension(ctx: &Inject) -> String { ctx.action_size.clone() }
+fn look(ctx: &Inject) -> String { ctx.action_appearance.clone() }
+fn inactive(ctx: &Inject) -> bool { ctx.action_disabled }
+fn selected(ctx: &Inject) -> bool { ctx.action_selected }
+fn circular(ctx: &Inject) -> bool { ctx.action_round }
+fn pressed(ctx: &Inject) -> Option<bool> { ctx.action_selectable.then_some(ctx.action_selected) }
+fn order(ctx: &Inject) -> i32 { if ctx.tag_stop.as_ref().is_some_and(|id| id != &ctx.primary_id) { -1 } else { 0 } }
+</script>
+<style scoped src="./tag.css"></style>

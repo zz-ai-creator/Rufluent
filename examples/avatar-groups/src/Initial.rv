@@ -1,0 +1,38 @@
+<template>
+  <window width="480px" height="520px" title="Overflow">
+    <RFluentProvider>
+      <div class="page">
+        <RButton>Before</RButton>
+        <RAvatarGroup aria-label="Reviewers" layout="stack">
+          <RAvatarGroupItem name="Alan Turing"/>
+          <RAvatarGroupItem name="Katherine Johnson"/>
+          <RAvatarGroupItem name="Charles Babbage"/>
+          <RAvatarGroupPopover :count="4" default-open @open-change="request">
+            <li><RAvatarGroupItem name="Ada Lovelace"/></li>
+            <li><RAvatarGroupItem name="Grace Hopper"/></li>
+            <li><RAvatarGroupItem name="Mary Jackson"/></li>
+            <li><RAvatarGroupItem name="Dorothy Vaughan"/></li>
+          </RAvatarGroupPopover>
+        </RAvatarGroup>
+        <RButton>After</RButton>
+        <span>Log {{ log }}.</span>
+      </div>
+    </RFluentProvider>
+  </window>
+</template>
+<script lang="rust">
+use rufluent::views::{RAvatarGroup,RAvatarGroupItem,RAvatarGroupPopover,RButton,RFluentProvider};
+#[derive(Default)]
+struct State { shown: bool, log: String }
+impl State {
+    fn request(&mut self, next: bool) {
+        let code = if next { 'O' } else { 'C' };
+        if self.log.ends_with(code) { self.shown = next; }
+        self.log.push(code);
+    }
+}
+</script>
+<style scoped>
+.page { display: flex; flex-direction: column; align-items: flex-start; gap: 16px; padding: 24px; }
+li { flex-shrink: 0; }
+</style>

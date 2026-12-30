@@ -1,0 +1,56 @@
+<template>
+  <window width="320px" height="544px" title="Checkboxes">
+    <RFluentProvider>
+      <div class="stack" @change="observe">
+        <RCheckbox label="Updates" :required="true" v-model:checked="updates"/>
+        <RCheckbox label="Archive" size="large" :default-checked="true"/>
+        <RCheckbox label="Partial" :default-indeterminate="true"/>
+        <RCheckbox label="Circle" shape="circular" :default-checked="true"/>
+        <RCheckbox label="Round mix" shape="circular" size="large" :default-indeterminate="true"/>
+        <RCheckbox label="Before" label-position="before"/>
+        <RCheckbox label="Locked" :checked="false" @update:checked="request"/>
+        <RCheckbox label="Off" :disabled="true"/>
+        <RCheckbox label="On" :disabled="true" :default-checked="true"/>
+        <RCheckbox label="Mixed" :disabled="true" :default-indeterminate="true"/>
+        <RCheckbox aria-label="Options" @click="guard" @input="observe_input"/>
+        <span>{{ status }}</span>
+      </div>
+    </RFluentProvider>
+  </window>
+</template>
+<script lang="rust">
+use rufluent::views::{RCheckbox, RFluentProvider};
+#[derive(Default)]
+struct State { updates: bool, log: String }
+impl State {
+    fn guard(&mut self, event: PointerEvent) {
+        if !self.log.contains('X') {
+            event.prevent_default();
+            self.log.push('X');
+        }
+    }
+    fn observe_input(&mut self, event: Event) {
+        if event.bubbles() && event.event_type() == "input" && event.target().checked == Some(true) {
+            self.log.push('I');
+        }
+    }
+    fn request(&mut self, checked: bool) { self.log.push(if checked { 'T' } else { 'F' }); }
+    fn observe(&mut self, event: Event) {
+        if event.bubbles() && event.event_type() == "change" {
+            self.log.push(if event.target().checked == Some(true) { '+' } else { '-' });
+        }
+    }
+    fn status(&self) -> String { format!("Updates {} {}|end", self.updates, self.log) }
+}
+</script>
+<style scoped>
+.stack {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 16px;
+  height: 100%;
+  box-sizing: border-box;
+}
+</style>

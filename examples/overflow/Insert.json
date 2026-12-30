@@ -1,0 +1,104 @@
+[
+  {
+    "advanceMs": 64
+  },
+  {
+    "assertVisible": "Send"
+  },
+  {
+    "click": "Insert"
+  },
+  {
+    "advanceMs": 96
+  },
+  {
+    "assertVisible": "Review"
+  },
+  {
+    "tree": true
+  },
+  {
+    "click": "Resize item"
+  },
+  {
+    "advanceMs": 96
+  },
+  {
+    "assertVisible": "More 2"
+  },
+  {
+    "tree": true
+  },
+  {
+    "click": "Resize item"
+  },
+  {
+    "advanceMs": 96
+  },
+  {
+    "assertVisible": "Send"
+  },
+  {
+    "tree": true
+  },
+  {
+    "click": "Insert"
+  },
+  {
+    "advanceMs": 96
+  },
+  {
+    "assertVisible": "Send"
+  },
+  {
+    "tree": true
+  },
+  {
+    "click": "Insert"
+  },
+  {
+    "advanceMs": 96
+  },
+  {
+    "assertVisible": "Review"
+  },
+  {
+    "tree": true
+  },
+  {
+    "click": "Resize item"
+  },
+  {
+    "advanceMs": 96
+  },
+  {
+    "assertVisible": "More 2"
+  },
+  {
+    "tree": true
+  },
+  {
+    "click": "Resize item"
+  },
+  {
+    "advanceMs": 96
+  },
+  {
+    "assertVisible": "Send"
+  },
+  {
+    "tree": true
+  },
+  {
+    "click": "Insert"
+  },
+  {
+    "advanceMs": 96
+  },
+  {
+    "assertVisible": "Send"
+  },
+  {
+    "tree": true
+  }
+]

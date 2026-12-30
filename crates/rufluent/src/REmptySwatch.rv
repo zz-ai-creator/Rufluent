@@ -1,0 +1,61 @@
+<template>
+  <button class="swatch" type="button" :role="swatch_role" :id="item_id"
+    :aria-label="aria_label" :disabled="disabled" :tabindex="order" :aria-checked="radio_checked"
+    :data-size="extent" :data-shape="form">
+    <div class="focusRing" aria-hidden="true"><div class="inner"/></div>
+  </button>
+</template>
+<script lang="rust">
+struct Props {
+    aria_label: String, disabled: Option<bool>,
+    size: Option<String>, shape: Option<String>,
+}
+struct Inject {
+    swatch_grid: Option<bool>,
+    swatch_stop: Option<String>, swatch_size: Option<String>,
+    swatch_shape: Option<String>, swatch_value: Option<String>,
+}
+fn swatch_role(ctx: &Inject) -> String {
+    if ctx.swatch_grid.unwrap_or(false) { "gridcell" } else { "radio" }.into()
+}
+fn radio_checked(ctx: &Inject) -> Option<bool> { (!ctx.swatch_grid.unwrap_or(false)).then_some(false) }
+fn extent(props: &Props, ctx: &Inject) -> String {
+    props.size.clone().or_else(||ctx.swatch_size.clone()).unwrap_or_else(||"medium".into())
+}
+fn form(props: &Props, ctx: &Inject) -> String {
+    props.shape.clone().or_else(||ctx.swatch_shape.clone()).unwrap_or_else(||"square".into())
+}
+struct State { item_id: String }
+impl Default for State {
+    fn default() -> Self {
+        use std::sync::atomic::{AtomicU64, Ordering};
+        static NEXT: AtomicU64 = AtomicU64::new(1);
+        Self { item_id: format!("empty-swatch-{}", NEXT.fetch_add(1, Ordering::Relaxed)) }
+    }
+}
+impl State {
+    fn order(&self, ctx: &Inject) -> i32 {
+        if ctx.swatch_stop.as_ref().is_some_and(|id| id != &self.item_id) { -1 } else { 0 }
+    }
+}
+</script>
+<style scoped>
+.swatch {
+  background-color: transparent; box-sizing: border-box; width: 28px; height: 28px;
+  padding: 0; border-radius: 0; border: 1px dashed light-dark(#707070,#999999);
+}
+.swatch:focus-visible {
+  position: relative; border: none; outline: none; overflow: visible;
+}
+.focusRing { display: none; }
+.swatch:focus-visible .focusRing {
+  position: absolute; display: block; pointer-events: none;
+  top: -1px; left: -1px; bottom: -1px; right: -1px;
+  border: 2px solid #ffffff; border-radius: 4px; overflow: visible;
+}
+.inner {
+  position: absolute; top: -1px; left: -1px; bottom: -1px; right: -1px;
+  border: 2px solid #101010; border-radius: 4px;
+}
+</style>
+<style scoped src="./swatch-size.css"></style>

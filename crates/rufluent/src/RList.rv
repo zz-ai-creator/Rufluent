@@ -1,0 +1,95 @@
+<template>
+  <ul class="listRoot" :role="list_role" :aria-label="aria_label" :aria-multiselectable="multi"
+    @focusin="entered" @keydown="navigate" @click="clicked" @change="changed"><slot/></ul>
+</template>
+<script lang="rust">
+struct Props {
+    aria_label: Option<String>, navigation_mode: Option<String>, selection_mode: Option<String>,
+    selected_items: Option<Vec<String>>, default_selected_items: Option<Vec<String>>,
+}
+#[derive(Default)]
+struct State { current: Option<String>, local: Vec<String> }
+enum Emit { UpdateSelectedItems(Vec<String>), SelectionChange(Vec<String>) }
+fn mounted(state: &mut State, props: &Props) {
+    state.local = props.default_selected_items.clone().unwrap_or_default();
+}
+fn selectable(props: &Props) -> bool {
+    matches!(props.selection_mode.as_deref(), Some("multiselect" | "single"))
+}
+fn list_role(props: &Props) -> String {
+    if selectable(props) { "listbox" } else { "list" }.into()
+}
+fn multi(props: &Props) -> Option<bool> {
+    (props.selection_mode.as_deref() == Some("multiselect")).then_some(true)
+}
+fn provide_list_navigation(props: &Props) -> bool {
+    selectable(props) || props.navigation_mode.as_deref() == Some("items")
+}
+impl State {
+    fn provide_list_current(&self) -> Option<String> { self.current.clone() }
+    fn provide_list_selected(&self, props: &Props) -> Option<Vec<String>> {
+        selectable(props).then(|| props.selected_items.as_ref().unwrap_or(&self.local).clone())
+    }
+    fn entered(&mut self, _event: FocusEvent, tasks: &mut Tasks<Self>) {
+        let Some(el) = tasks.host().document().active_element() else { return; };
+        if let Ok(Some(row)) = el.closest(".listRow") { self.current = Some(row.id().to_string()); }
+    }
+    fn toggle(&mut self, value: String, props: &Props) -> Vec<Emit> {
+        if !selectable(props) { return vec![]; }
+        let mut next = props.selected_items.as_ref().unwrap_or(&self.local).clone();
+        if props.selection_mode.as_deref() == Some("single") {
+            next = vec![value];
+        } else if let Some(index) = next.iter().position(|v| v == &value) {
+            next.remove(index);
+        } else {
+            next.push(value);
+        }
+        if props.selected_items.is_none() { self.local = next.clone(); }
+        vec![Emit::UpdateSelectedItems(next.clone()), Emit::SelectionChange(next)]
+    }
+    fn navigate(&mut self, event: KeyboardEvent, props: &Props, tasks: &mut Tasks<Self>) -> Vec<Emit> {
+        if event.default_prevented() || !provide_list_navigation(props) { return vec![]; }
+        let Some(active) = tasks.host().document().active_element() else { return vec![]; };
+        if !active.matches(".listRow").unwrap_or(false) { return vec![]; }
+        let key = event.keyboard().key.as_str();
+        if matches!(key, " " | "Enter") && selectable(props) {
+            if key == " " { event.prevent_default(); }
+            if active.get_attribute("aria-disabled").as_deref() == Some("true") { return vec![]; }
+            return self.toggle(active.id().to_string(), props);
+        }
+        let Ok(Some(list)) = active.closest(".listRoot") else { return vec![]; };
+        let Ok(rows) = list.query_selector_all(".listRow") else { return vec![]; };
+        let Some(i) = rows.iter().position(|el| el.id() == active.id()) else { return vec![]; };
+        let next = match key {
+            "Home" => 0, "End" => rows.len()-1,
+            "ArrowUp" => i.saturating_sub(1),
+            "ArrowDown" => (i+1).min(rows.len()-1),
+            _ => return vec![],
+        };
+        event.prevent_default();
+        rows[next].focus();
+        vec![]
+    }
+    fn clicked(&mut self, event: PointerEvent, props: &Props) -> Vec<Emit> {
+        if !selectable(props) || event.default_prevented() { return vec![]; }
+        for part in event.composed_path() {
+            let Some(el) = part.as_element() else { continue; };
+            if el.matches(".listRoot").unwrap_or(false) || el.matches(".choice").unwrap_or(false) { break; }
+            if el.matches(".listRow").unwrap_or(false) {
+                if el.get_attribute("aria-disabled").as_deref() == Some("true") { break; }
+                return self.toggle(el.id().to_string(),props);
+            }
+        }
+        vec![]
+    }
+    fn changed(&mut self, event: Event, props: &Props) -> Vec<Emit> {
+        if event.target().r#type != Some("checkbox") { return vec![]; }
+        let Some(input) = event.target().as_element() else { return vec![]; };
+        let Ok(Some(row)) = input.closest(".listRow") else { return vec![]; };
+        self.toggle(row.id().to_string(),props)
+    }
+}
+</script>
+<style scoped>
+.listRoot { margin: 0; padding: 0; list-style: none; }
+</style>

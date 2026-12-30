@@ -1,0 +1,167 @@
+[
+  {
+    "focus": "After"
+  },
+  {
+    "key": "Shift+Tab"
+  },
+  {
+    "assertFocused": "Projects"
+  },
+  {
+    "assertVisible": "Requests ."
+  },
+  {
+    "key": "ArrowUp"
+  },
+  {
+    "assertFocused": "Projects"
+  },
+  {
+    "assertVisible": "Requests ."
+  },
+  {
+    "key": "ArrowRight"
+  },
+  {
+    "assertFocused": "Projects"
+  },
+  {
+    "assertVisible": "Requests P+."
+  },
+  {
+    "key": "f"
+  },
+  {
+    "assertFocused": "Projects"
+  },
+  {
+    "assertVisible": "Requests P+."
+  },
+  {
+    "key": "d"
+  },
+  {
+    "assertFocused": "Projects"
+  },
+  {
+    "assertVisible": "Requests P+."
+  },
+  {
+    "key": "ArrowRight"
+  },
+  {
+    "assertFocused": "Projects"
+  },
+  {
+    "assertVisible": "Requests P+P+."
+  },
+  {
+    "key": "t"
+  },
+  {
+    "assertFocused": "Projects"
+  },
+  {
+    "assertVisible": "Requests P+P+."
+  },
+  {
+    "key": "i"
+  },
+  {
+    "assertFocused": "Projects"
+  },
+  {
+    "assertVisible": "Requests P+P+."
+  },
+  {
+    "key": "a"
+  },
+  {
+    "assertFocused": "Archive"
+  },
+  {
+    "assertVisible": "Requests P+P+."
+  },
+  {
+    "key": "ArrowDown"
+  },
+  {
+    "assertFocused": "Archive"
+  },
+  {
+    "assertVisible": "Requests P+P+."
+  },
+  {
+    "key": "ArrowUp"
+  },
+  {
+    "assertFocused": "Projects"
+  },
+  {
+    "assertVisible": "Requests P+P+."
+  },
+  {
+    "key": "p"
+  },
+  {
+    "assertFocused": "Projects"
+  },
+  {
+    "assertVisible": "Requests P+P+."
+  },
+  {
+    "key": "Tab"
+  },
+  {
+    "assertFocused": "After"
+  },
+  {
+    "assertVisible": "Requests P+P+."
+  },
+  {
+    "key": "Shift+Tab"
+  },
+  {
+    "assertFocused": "Projects"
+  },
+  {
+    "assertVisible": "Requests P+P+."
+  },
+  {
+    "key": "z"
+  },
+  {
+    "assertFocused": "Projects"
+  },
+  {
+    "assertVisible": "Requests P+P+."
+  },
+  {
+    "key": "End"
+  },
+  {
+    "assertFocused": "Archive"
+  },
+  {
+    "assertVisible": "Requests P+P+."
+  },
+  {
+    "key": "Tab"
+  },
+  {
+    "assertFocused": "After"
+  },
+  {
+    "assertVisible": "Requests P+P+."
+  },
+  {
+    "key": "Shift+Tab"
+  },
+  {
+    "assertFocused": "Archive"
+  },
+  {
+    "assertVisible": "Requests P+P+."
+  }
+]

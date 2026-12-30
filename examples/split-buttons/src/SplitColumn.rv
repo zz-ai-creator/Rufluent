@@ -1,0 +1,25 @@
+<template>
+  <div class="column">
+    <RSplitButton menu-label="Save options">Save</RSplitButton>
+    <RSplitButton menu-label="Export options" appearance="primary">Export</RSplitButton>
+    <RSplitButton menu-label="Small options" size="small">Small</RSplitButton>
+    <RSplitButton menu-label="Large options" size="large">Large</RSplitButton>
+    <RSplitButton menu-label="Round options" shape="circular">Round</RSplitButton>
+    <RSplitButton menu-label="Square options" shape="square">Square</RSplitButton>
+    <RSplitButton menu-label="Outline options" appearance="outline">Outline</RSplitButton>
+    <RSplitButton menu-label="Subtle options" appearance="subtle">Subtle</RSplitButton>
+    <RSplitButton menu-label="Clear options" appearance="transparent">Clear</RSplitButton>
+    <RSplitButton menu-label="Locked options" :disabled="true">Locked</RSplitButton>
+    <RSplitButton menu-label="Publish options" appearance="primary" :disabled="true">Publish</RSplitButton>
+    <RSplitButton menu-label="Pin options"><template #icon><svg class="tile" viewBox="0 0 20 20"><path fill="currentColor" d="M4 4H16V16H4Z"/></svg></template>Pin</RSplitButton>
+  </div>
+</template>
+<script lang="rust">
+use rufluent::views::RSplitButton;
+#[derive(Default)]
+struct State {}
+</script>
+<style scoped>
+.column { display: flex; flex-direction: column; align-items: flex-start; width: 224px; gap: 12px; }
+.tile { width: 1em; height: 1em; }
+</style>

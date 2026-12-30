@@ -1,0 +1,27 @@
+<template>
+  <div class="footer" :class="{ divided: divided }"><slot/></div>
+</template>
+<script lang="rust">
+#[derive(Default)]
+struct State {}
+struct Inject { drawer_scroll: Option<String> }
+fn divided(ctx: &Inject) -> bool { matches!(ctx.drawer_scroll.as_deref(), Some("middle" | "top")) }
+</script>
+<style scoped>
+.footer {
+  display: flex;
+  flex-direction: row;
+  width: 100%;
+  max-width: 100%;
+  box-sizing: border-box;
+  padding: 16px 24px 24px;
+  align-items: center;
+  column-gap: 8px;
+  position: relative;
+  z-index: 2;
+}
+.divided::before {
+  content: ""; position: absolute; left: 0; right: 0; top: 0; height: 1px;
+  background-color: var(--colorNeutralStroke1, light-dark(#d1d1d1,#666666));
+}
+</style>

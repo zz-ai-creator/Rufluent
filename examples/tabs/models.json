@@ -1,0 +1,56 @@
+[
+  {
+    "assertVisible": "View List."
+  },
+  {
+    "key": "Tab"
+  },
+  {
+    "assertFocused": "List"
+  },
+  {
+    "key": "ArrowRight"
+  },
+  {
+    "assertFocused": "Grid"
+  },
+  {
+    "assertVisible": "View List."
+  },
+  {
+    "key": "Space"
+  },
+  {
+    "assertVisible": "View Grid."
+  },
+  {
+    "assertVisible": "Requests Grid."
+  },
+  {
+    "key": "Enter"
+  },
+  {
+    "assertVisible": "Requests GridGrid."
+  },
+  {
+    "key": "Tab"
+  },
+  {
+    "assertFocused": "Reset"
+  },
+  {
+    "key": "Enter"
+  },
+  {
+    "assertVisible": "View List."
+  },
+  {
+    "key": "Shift+Tab"
+  },
+  {
+    "assertFocused": "List"
+  },
+  {
+    "assertVisible": "Requests GridGrid."
+  }
+]

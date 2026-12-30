@@ -1,0 +1,22 @@
+<template>
+  <slot/>
+</template>
+<script lang="rust">
+struct State { root: String }
+impl Default for State {
+    fn default() -> Self {
+        use std::sync::atomic::{AtomicU64, Ordering};
+        static NEXT: AtomicU64 = AtomicU64::new(1);
+        Self { root: format!("pages-{}",NEXT.fetch_add(1,Ordering::Relaxed)) }
+    }
+}
+impl State {
+    fn provide_slide_root(&self) -> String { self.root.clone() }
+}
+struct Props { active_index: i32, count: i32, circular: Option<bool>, playing: Option<bool> }
+fn provide_slide_count(props: &Props) -> i32 { props.count }
+fn provide_slide_loop(props: &Props) -> bool { props.circular.unwrap_or(false) }
+fn provide_slide_index(props: &Props) -> i32 { props.active_index }
+fn provide_visible_slide(props: &Props) -> i32 { props.active_index }
+fn provide_slide_playing(props: &Props) -> bool { props.playing.unwrap_or(false) }
+</script>

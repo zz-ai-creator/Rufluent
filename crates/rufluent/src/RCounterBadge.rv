@@ -1,0 +1,36 @@
+<template>
+  <RBadge :appearance="appearance" :color="color" :shape="shape" :size="size"
+    v-show="!empty || !!$slots.default" :class="{ counterDot: dot }">
+    <slot>{{ caption }}</slot>
+  </RBadge>
+</template>
+<script lang="rust">
+use crate::views::RBadge;
+struct Props {
+    appearance: Option<String>,
+    color: Option<String>,
+    shape: Option<String>,
+    size: Option<String>,
+    count: Option<i32>,
+    overflow_count: Option<i32>,
+    show_zero: Option<bool>,
+    dot: Option<bool>,
+}
+fn empty(props: &Props) -> bool {
+    !props.dot.unwrap_or(false) && props.count.unwrap_or(0) == 0 && !props.show_zero.unwrap_or(false)
+}
+fn caption(props: &Props) -> String {
+    let count = props.count.unwrap_or(0);
+    let limit = props.overflow_count.unwrap_or(99);
+    if props.dot.unwrap_or(false) || empty(props) {
+        String::new()
+    } else if count > limit {
+        format!("{limit}+")
+    } else {
+        count.to_string()
+    }
+}
+</script>
+<style scoped>
+.counterDot { min-width: auto; width: 6px; height: 6px; padding: 0; }
+</style>

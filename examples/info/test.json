@@ -1,0 +1,62 @@
+[
+  {
+    "key": "Tab"
+  },
+  {
+    "key": "Enter"
+  },
+  {
+    "key": "Escape"
+  },
+  {
+    "key": "Tab"
+  },
+  {
+    "key": "Space"
+  },
+  {
+    "key": "Tab"
+  },
+  {
+    "key": "Enter"
+  },
+  {
+    "key": "Tab"
+  },
+  {
+    "key": "Shift+Tab"
+  },
+  {
+    "pointerMove": [
+      82,
+      223
+    ]
+  },
+  {
+    "pointerDown": [
+      82,
+      223
+    ]
+  },
+  {
+    "pointerUp": [
+      82,
+      223
+    ]
+  },
+  {
+    "clickAt": [
+      80,
+      310
+    ]
+  },
+  {
+    "clickAt": [
+      70,
+      140
+    ]
+  },
+  {
+    "key": "Escape"
+  }
+]

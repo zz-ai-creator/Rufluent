@@ -1,0 +1,58 @@
+<template>
+  <window title="Radio groups" width="400px" height="440px">
+    <RFluentProvider class="page">
+      <div class="groups" @change="observe">
+        <RRadioGroup name="format" aria-label="Format" default-value="pdf" :required="true">
+          <RRadio value="pdf" label="PDF"/>
+          <RRadio value="txt" label="Text" :disabled="true"/>
+          <RRadio value="csv" label="CSV"/>
+        </RRadioGroup>
+        <RRadioGroup name="size" aria-label="Size" layout="horizontal" v-model:value="size">
+          <RRadio value="s" label="Small"/>
+          <RRadio value="m" label="Medium"/>
+          <RRadio value="l" label="Large"/>
+        </RRadioGroup>
+        <RRadioGroup name="mode" aria-label="Mode" layout="horizontal-stacked" value="read" @update:value="reject">
+          <RRadio value="read" label="Read"/>
+          <RRadio value="edit" label="Edit"/>
+        </RRadioGroup>
+        <RRadioGroup name="archive" aria-label="Archive" :disabled="true" default-value="all">
+          <RRadio value="all" label="All"/>
+          <RRadio value="recent" label="Recent" :disabled="false"/>
+        </RRadioGroup>
+        <RRadio name="separate" value="other" label="Other"/>
+        <span>{{ status }}</span>
+      </div>
+    </RFluentProvider>
+  </window>
+</template>
+<script lang="rust">
+use rufluent::views::{RFluentProvider, RRadio, RRadioGroup};
+struct State { size: String, events: String, rejected: i32 }
+impl Default for State {
+    fn default() -> Self { Self { size: "m".into(), events: String::new(), rejected: 0 } }
+}
+impl State {
+    fn observe(&mut self, event: Event) {
+        if event.bubbles() && event.target().checked == Some(true) {
+            if let Some(value) = &event.target().value { self.events.push(' '); self.events.push_str(value); }
+        }
+    }
+    fn reject(&mut self, value: String) {
+        if value == "edit" { self.rejected += 1; }
+    }
+    fn status(&self) -> String { format!("{} {}{}|end", self.size, self.rejected, self.events) }
+}
+</script>
+<style scoped>
+.page { height: 100%; }
+.groups {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 16px;
+  padding: 16px;
+  height: 100%;
+  box-sizing: border-box;
+}
+</style>

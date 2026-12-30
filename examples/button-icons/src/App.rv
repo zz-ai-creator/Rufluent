@@ -1,0 +1,93 @@
+<template>
+  <window title="Button icons" width="480px" height="352px">
+    <RFluentProvider class="sample">
+      <div class="row">
+        <RButton size="small" appearance="secondary" aria-label="Add" @click="record(0)">
+          <template #icon><svg class="tile" viewBox="0 0 20 20"><path fill="currentColor" d="M4 4H16V16H4Z"/></svg></template>
+        </RButton>
+        <RButton size="medium" appearance="secondary" aria-label="Remove" icon-position="after" @click="record(1)">
+          <template #icon><svg class="tile" viewBox="0 0 20 20"><path fill="currentColor" d="M4 4H16V16H4Z"/></svg></template>
+        </RButton>
+        <RButton size="large" appearance="secondary" aria-label="Refresh" @click="record(2)">
+          <template #icon><svg class="tile" viewBox="0 0 20 20"><path fill="currentColor" d="M4 4H16V16H4Z"/></svg></template>
+        </RButton>
+      </div>
+      <div class="row">
+        <RButton size="small" appearance="primary" @click="record(3)">
+          <template #icon><svg class="tile" viewBox="0 0 20 20"><path fill="currentColor" d="M4 4H16V16H4Z"/></svg></template>
+          Back
+        </RButton>
+        <RButton size="medium" appearance="primary" icon-position="after" @click="record(4)">
+          <template #icon><svg class="tile" viewBox="0 0 20 20"><path fill="currentColor" d="M4 4H16V16H4Z"/></svg></template>
+          Forward
+        </RButton>
+        <RButton size="large" appearance="primary" @click="record(5)">
+          <template #icon><svg class="tile" viewBox="0 0 20 20"><path fill="currentColor" d="M4 4H16V16H4Z"/></svg></template>
+          Zoom
+        </RButton>
+      </div>
+      <div class="row">
+        <RToggleButton size="small" appearance="subtle" aria-label="Pin" @click="record(6)">
+          <template #icon><svg class="tile" viewBox="0 0 20 20"><path fill="currentColor" d="M4 4H16V16H4Z"/></svg></template>
+        </RToggleButton>
+        <RToggleButton size="medium" appearance="subtle" aria-label="Follow" icon-position="after" @click="record(7)">
+          <template #icon><svg class="tile" viewBox="0 0 20 20"><path fill="currentColor" d="M4 4H16V16H4Z"/></svg></template>
+        </RToggleButton>
+        <RToggleButton size="large" appearance="subtle" aria-label="Star" @click="record(8)">
+          <template #icon><svg class="tile" viewBox="0 0 20 20"><path fill="currentColor" d="M4 4H16V16H4Z"/></svg></template>
+        </RToggleButton>
+      </div>
+      <div class="row">
+        <RCompoundButton size="small" appearance="outline" aria-label="Sort" @click="record(9)">
+          <template #icon><svg class="tile" viewBox="0 0 20 20"><path fill="currentColor" d="M4 4H16V16H4Z"/></svg></template>
+        </RCompoundButton>
+        <RCompoundButton size="medium" appearance="outline" aria-label="Print" icon-position="after" @click="record(10)">
+          <template #icon><svg class="tile" viewBox="0 0 20 20"><path fill="currentColor" d="M4 4H16V16H4Z"/></svg></template>
+        </RCompoundButton>
+        <RCompoundButton size="large" appearance="outline" aria-label="Share" @click="record(11)">
+          <template #icon><svg class="tile" viewBox="0 0 20 20"><path fill="currentColor" d="M4 4H16V16H4Z"/></svg></template>
+        </RCompoundButton>
+      </div>
+      <div class="row">
+        <RButton size="small" appearance="transparent" @click="record(12)">
+          <template #icon><svg class="tile" viewBox="0 0 20 20"><path fill="currentColor" d="M4 4H16V16H4Z"/></svg></template>
+          Edit
+        </RButton>
+        <RToggleButton size="medium" appearance="transparent" icon-position="after" @click="record(13)">
+          <template #icon><svg class="tile" viewBox="0 0 20 20"><path fill="currentColor" d="M4 4H16V16H4Z"/></svg></template>
+          Keep
+        </RToggleButton>
+        <RButton size="large" appearance="transparent" aria-label="Locked" :disabled="true" @click="record(14)">
+          <template #icon><svg class="tile" viewBox="0 0 20 20"><path fill="currentColor" d="M4 4H16V16H4Z"/></svg></template>
+        </RButton>
+      </div>
+      <span>Events {{ history }}.</span>
+    </RFluentProvider>
+  </window>
+</template>
+<script lang="rust">
+use rufluent::views::{RFluentProvider, RButton,RToggleButton,RCompoundButton};
+#[derive(Default)]
+struct State { history: String }
+impl State {
+    fn record(&mut self, index: i32) {
+        if !self.history.is_empty() {
+            self.history.push(',');
+        }
+        self.history.push_str(&index.to_string());
+    }
+}
+</script>
+<style scoped>
+.sample {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 16px;
+  padding: 16px;
+  height: 100%;
+  box-sizing: border-box;
+}
+.row { display: flex; gap: 16px; align-items: center; }
+.tile { width: 1em; height: 1em; }
+</style>

@@ -1,0 +1,34 @@
+<template>
+  <window title="Announcements" width="420px" height="240px">
+    <RFluentProvider>
+      <RAriaLiveAnnouncer v-if="active" batch>
+        <Sender label="First" :messages="first"/>
+        <RAnnounceProvider target="custom">
+          <Sender label="Nested" :messages="private_messages"/>
+        </RAnnounceProvider>
+        <Sender label="Last" :messages="last"/>
+      </RAriaLiveAnnouncer>
+      <RButton @click="toggle()">Toggle scope</RButton>
+      <span id="custom" @announce="intercept">{{ log }}</span>
+    </RFluentProvider>
+  </window>
+</template>
+<script lang="rust">
+use crate::views::Sender;
+use rufluent::views::{RButton,RFluentProvider,RAnnounceProvider,RAriaLiveAnnouncer};
+use rufluent::announcement::Announcement;
+#[derive(Default)]
+struct State { log: String, hidden: bool }
+impl State {
+    fn active(&self) -> bool { !self.hidden }
+    fn toggle(&mut self) { self.hidden = !self.hidden; }
+    fn first(&self) -> Vec<String> {
+        ["Inbox","Expired","Retry","Done","   ","Urgent","Both"].into_iter().map(String::from).collect()
+    }
+    fn private_messages(&self) -> Vec<String> { vec!["Private".into()] }
+    fn last(&self) -> Vec<String> { vec!["Export".into(),"Share".into(),"Done".into()] }
+    fn intercept(&mut self, event: Event) {
+        self.log = Announcement::from_detail(event.detail()).unwrap().message;
+    }
+}
+</script>

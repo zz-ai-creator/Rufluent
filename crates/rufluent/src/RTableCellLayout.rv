@@ -1,0 +1,24 @@
+<template>
+  <div class="layout" :class="{ primary: primary, truncate: truncate }">
+    <TableCellMedia v-if="!!$slots.media" :primary="primary"><slot name="media"/></TableCellMedia>
+    <div class="content">
+      <span class="main"><slot/></span>
+      <span class="description" v-if="!!$slots.description"><slot name="description"/></span>
+    </div>
+  </div>
+</template>
+<script lang="rust">
+use crate::views::TableCellMedia;
+struct Props { appearance: Option<String>, truncate: Option<bool> }
+#[derive(Default)]
+struct State {}
+fn primary(props: &Props) -> bool { props.appearance.as_deref() == Some("primary") }
+</script>
+<style scoped>
+.layout { display: flex; align-items: center; gap: var(--spacingHorizontalS); flex: 1 1 0px; }
+.content { display: flex; flex-direction: column; }
+.primary .main { font-weight: 600; }
+.truncate, .truncate .content, .truncate .main { overflow-x: hidden; }
+.truncate .main { white-space: nowrap; text-overflow: ellipsis; }
+.description { font-size: 12px; line-height: 16px; color: var(--colorNeutralForeground2); }
+</style>

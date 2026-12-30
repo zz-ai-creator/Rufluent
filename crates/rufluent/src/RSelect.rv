@@ -1,0 +1,101 @@
+<template>
+  <div class="selectBox" :class="{ reverse: fluent_dir === 'rtl', small: effective_size === 'small', large: effective_size === 'large', disabled: disabled, underline: appearance === 'underline' }">
+    <select class="field"
+    :class="{ small: effective_size === 'small', large: effective_size === 'large', darker: appearance === 'filled-darker', lighter: appearance === 'filled-lighter', underline: appearance === 'underline', invalid: effective_invalid, disabled: disabled }"
+      :tabindex="select_order" :id="editor_id" :aria-label="label" :aria-labelledby="labelled_by"
+      :aria-describedby="described_by" :aria-invalid="effective_invalid" :required="effective_required"
+      :disabled="disabled" :value="selected" @change="changed"><slot/></select>
+    <div class="arrow" aria-hidden="true">
+      <slot name="icon">
+        <svg class="chevron" viewBox="0 0 20 20"><path fill="currentColor" d="M15.85 7.65c.2.2.2.5 0 .7l-5.46 5.49a.55.55 0 0 1-.78 0L4.15 8.35a.5.5 0 1 1 .7-.7L10 12.8l5.15-5.16c.2-.2.5-.2.7 0"/></svg>
+      </slot>
+    </div>
+    <div class="focus-line" aria-hidden="true"/>
+  </div>
+</template>
+<script lang="rust">
+struct Props {
+    label: Option<String>,
+    required: Option<bool>,
+    input_id: Option<String>,
+    select_tab_index: Option<i32>,
+    value: Option<String>,
+    default_value: Option<String>,
+    size: Option<String>,
+    appearance: Option<String>,
+    disabled: Option<bool>,
+    invalid: Option<bool>,
+}
+struct Inject {
+    fluent_dir: Option<String>,
+    field_id: Option<String>,
+    field_size: Option<String>,
+    field_labelled_by: Option<String>,
+    field_described_by: Option<String>,
+    field_required: Option<bool>,
+    field_invalid: Option<bool>,
+}
+fn select_order(props: &Props) -> Option<i32> { props.select_tab_index }
+fn editor_id(props: &Props, ctx: &Inject) -> String {
+    props.input_id.clone().or_else(|| ctx.field_id.clone()).unwrap_or_default()
+}
+fn effective_size(props: &Props, ctx: &Inject) -> String {
+    props.size.clone().or_else(|| ctx.field_size.clone()).unwrap_or_default()
+}
+fn labelled_by(ctx: &Inject) -> String { ctx.field_labelled_by.clone().unwrap_or_default() }
+fn described_by(ctx: &Inject) -> String { ctx.field_described_by.clone().unwrap_or_default() }
+fn effective_invalid(props: &Props, ctx: &Inject) -> bool {
+    props.invalid.or(ctx.field_invalid).unwrap_or(false)
+}
+fn effective_required(props: &Props, ctx: &Inject) -> bool {
+    props.required.or(ctx.field_required).unwrap_or(false)
+}
+enum Emit { UpdateValue(String) }
+#[derive(Default)]
+struct State { local: Option<String> }
+fn mounted(state: &mut State, props: &Props) { state.local = props.default_value.clone(); }
+impl State {
+    fn selected(&self, props: &Props) -> Option<String> {
+        props.value.clone().or_else(|| self.local.clone()).or_else(|| props.default_value.clone())
+    }
+    fn changed(&mut self, event: Event, props: &Props) -> Vec<Emit> {
+        let Some(value) = event.target().value.clone() else { return vec![]; };
+        if props.value.is_none() { self.local = Some(value.clone()); }
+        vec![Emit::UpdateValue(value)]
+    }
+}
+</script>
+<style scoped src="./editor.css"></style>
+<style scoped>
+.selectBox { display: flex; position: relative; width: 100%; align-items: center; }
+select.field {
+  appearance: none;
+  height: 32px;
+  padding: 0 34px 0 12px;
+  font-family: "Segoe UI";
+  font-size: 14px;
+  line-height: 20px;
+  color: light-dark(#242424,#ffffff);
+}
+select.small { height: 24px; font-size: 12px; line-height: 16px; padding: 0 26px 0 8px; }
+select.large { height: 40px; font-size: 16px; line-height: 22px; padding: 0 48px 0 18px; }
+select.underline { border-color: transparent; border-bottom-color: light-dark(#616161,#adadad); border-radius: 0; background: transparent; }
+select.disabled { color: light-dark(#bdbdbd,#5c5c5c); }
+select.field:focus-within { outline: 2px solid transparent; border-color: light-dark(#d1d1d1,#666666); border-bottom-color: light-dark(#616161,#adadad); }
+select.underline:focus-within { border-color: transparent; border-bottom-color: light-dark(#616161,#adadad); }
+select.invalid:focus-within { border-color: light-dark(#d13438,#e37d80); }
+.selectBox .focus-line { left: 0; right: 0; bottom: 0; pointer-events: none; }
+.selectBox:focus-within .focus-line { border-bottom: 2px solid light-dark(#0f6cbd,#479ef5); }
+.underline .focus-line { border-radius: 0; }
+.arrow { position: absolute; right: 10px; width: 20px; height: 20px; pointer-events: none; color: light-dark(#616161,#adadad); }
+.small .arrow { width: 16px; height: 16px; right: 6px; }
+.large .arrow { width: 24px; height: 24px; right: 12px; }
+.reverse select.field { padding: 0 12px 0 34px; }
+.reverse select.small { padding: 0 8px 0 26px; }
+.reverse select.large { padding: 0 18px 0 48px; }
+.reverse .arrow { left: 10px; right: auto; }
+.reverse.small .arrow { left: 6px; }
+.reverse.large .arrow { left: 12px; }
+.disabled .arrow { color: light-dark(#bdbdbd,#5c5c5c); }
+.chevron { width: 100%; height: 100%; }
+</style>

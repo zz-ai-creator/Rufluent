@@ -1,0 +1,63 @@
+<template>
+  <div class="column">
+    <RButton aria-label="Add action" size="small">
+      <template #icon><svg class="tile" viewBox="0 0 20 20"><path fill="currentColor" d="M4 4H16V16H4Z"/></svg></template>
+      Add {{ suffix }}
+    </RButton>
+    <RButton aria-label="Drop action" size="small" icon-position="after">
+      <template #icon><svg class="tile" viewBox="0 0 20 20"><path fill="currentColor" d="M4 4H16V16H4Z"/></svg></template>
+      Drop {{ suffix }}
+    </RButton>
+    <RButton aria-label="Print action">
+      <template #icon><svg class="tile" viewBox="0 0 20 20"><path fill="currentColor" d="M4 4H16V16H4Z"/></svg></template>
+      Print {{ suffix }}
+    </RButton>
+    <RButton aria-label="Start action" icon-position="after" appearance="primary">
+      <template #icon><svg class="tile" viewBox="0 0 20 20"><path fill="currentColor" d="M4 4H16V16H4Z"/></svg></template>
+      Start {{ suffix }}
+    </RButton>
+    <RButton aria-label="Copy action" size="large" appearance="outline">
+      <template #icon><svg class="tile" viewBox="0 0 20 20"><path fill="currentColor" d="M4 4H16V16H4Z"/></svg></template>
+      Copy {{ suffix }}
+    </RButton>
+    <RButton aria-label="Cut action" size="large" icon-position="after">
+      <template #icon><svg class="tile" viewBox="0 0 20 20"><path fill="currentColor" d="M4 4H16V16H4Z"/></svg></template>
+      Cut {{ suffix }}
+    </RButton>
+    <RButton aria-label="Save action" :disabled="true">
+      <template #icon><svg class="tile" viewBox="0 0 20 20"><path fill="currentColor" d="M4 4H16V16H4Z"/></svg></template>
+      Save {{ suffix }}
+    </RButton>
+    <RButton aria-label="Tools action">
+      <template #icon><svg class="tile" viewBox="0 0 20 20"><path fill="currentColor" d="M4 4H16V16H4Z"/></svg></template>
+    </RButton>
+    <RToolbarButton aria-label="Open action">
+      <template #icon><svg class="tile" viewBox="0 0 20 20"><path fill="currentColor" d="M4 4H16V16H4Z"/></svg></template>
+      Open {{ suffix }}
+    </RToolbarButton>
+    <RToolbarButton aria-label="Find action" icon-position="after">
+      <template #icon><svg class="tile" viewBox="0 0 20 20"><path fill="currentColor" d="M4 4H16V16H4Z"/></svg></template>
+      Find {{ suffix }}
+    </RToolbarButton>
+    <RToolbarButton aria-label="Stack action" :vertical="true">
+      <template #icon><svg class="tile" viewBox="0 0 20 20"><path fill="currentColor" d="M4 4H16V16H4Z"/></svg></template>
+      Stack {{ suffix }}
+    </RToolbarButton>
+    <RToolbarButton aria-label="More action">
+      <template #icon><svg class="tile" viewBox="0 0 20 20"><path fill="currentColor" d="M4 4H16V16H4Z"/></svg></template>
+    </RToolbarButton>
+    <RButton aria-label="Text action">
+      Text {{ suffix }}
+    </RButton>
+  </div>
+</template>
+<script lang="rust">
+use rufluent::views::{RButton, RToolbarButton};
+struct Props { suffix: String }
+#[derive(Default)]
+struct State {}
+</script>
+<style scoped>
+.column { display: flex; flex-direction: column; align-items: flex-start; width: 224px; gap: 12px; }
+.tile { width: 1em; height: 1em; }
+</style>

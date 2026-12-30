@@ -1,0 +1,10 @@
+<template>
+  <slot/>
+</template>
+<script lang="rust">
+#[derive(Default)]
+struct State {}
+struct Props { persist_on_item_click: Option<bool>, request_target: Option<String> }
+fn provide_menu_persist(props: &Props) -> bool { props.persist_on_item_click.unwrap_or(false) }
+fn provide_menu_request(props: &Props) -> Option<String> { props.request_target.clone() }
+</script>

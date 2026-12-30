@@ -1,0 +1,25 @@
+<template>
+  <window title="Editor tab order" width="360px" height="480px">
+    <RFluentProvider class="panel">
+      <RButton aria-label="Toggle" @click="toggle()">Toggle</RButton>
+      <RInput label="Name" :input-tab-index="order" v-model="name"/>
+      <RTextarea label="Memo" :textarea-tab-index="order" v-model="memo"/>
+      <RSpinButton label="Count" :input-tab-index="order" :default-value="2" increment-label="Increase" decrement-label="Decrease"/>
+      <RInput label="Disabled" :input-tab-index="0" :disabled="true"/>
+      <RInput label="After" :read-only="true"/>
+      <span>Model {{ name }}|{{ memo }}.</span>
+    </RFluentProvider>
+  </window>
+</template>
+<script lang="rust">
+use rufluent::views::{RButton, RFluentProvider, RInput, RTextarea, RSpinButton};
+#[derive(Default)]
+struct State { enabled: bool, name: String, memo: String }
+impl State {
+    fn order(&self) -> i32 { if self.enabled { 0 } else { -1 } }
+    fn toggle(&mut self) { self.enabled = !self.enabled; }
+}
+</script>
+<style scoped>
+.panel { display: flex; flex-direction: column; gap: 12px; padding: 16px; }
+</style>

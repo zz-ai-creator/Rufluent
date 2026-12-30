@@ -1,0 +1,57 @@
+<template>
+  <div class="divider" role="separator" :aria-orientation="orientation" :aria-labelledby="!!$slots.default ? label_id : ''"
+    :data-appearance="appearance" :data-align="align_content"
+    :class="{ vertical: vertical, inset: inset, labeled: !!$slots.default }">
+    <span class="rule first"/>
+    <div v-if="!!$slots.default" :id="label_id"><slot/></div>
+    <span class="rule last"/>
+  </div>
+</template>
+<script lang="rust">
+struct Props {
+    align_content: Option<String>,
+    appearance: Option<String>,
+    vertical: Option<bool>,
+    inset: Option<bool>,
+}
+struct State { label_id: String }
+impl Default for State {
+    fn default() -> Self {
+        use std::sync::atomic::{AtomicU64, Ordering};
+        static NEXT: AtomicU64 = AtomicU64::new(1);
+        Self { label_id: format!("divider-{}", NEXT.fetch_add(1, Ordering::Relaxed)) }
+    }
+}
+fn orientation(props: &Props) -> String {
+    if props.vertical.unwrap_or(false) { "vertical" } else { "horizontal" }.into()
+}
+</script>
+<style scoped>
+.divider {
+  display: flex;
+  box-sizing: border-box;
+  align-items: center;
+  flex-grow: 1;
+  position: relative;
+  width: 100%;
+  font-family: "Segoe UI";
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 16px;
+  text-align: center;
+  color: light-dark(#424242,#d6d6d6);
+  --dividerStroke: light-dark(#e0e0e0,#525252);
+}
+[data-appearance="brand"] { color: light-dark(#0f6cbd,#479ef5); --dividerStroke: light-dark(#0f6cbd,#479ef5); }
+[data-appearance="subtle"] { color: light-dark(#616161,#adadad); --dividerStroke: light-dark(#f0f0f0,#3d3d3d); }
+[data-appearance="strong"] { color: light-dark(#242424,#ffffff); --dividerStroke: light-dark(#d1d1d1,#666666); }
+.rule { flex-grow: 1; min-width: 8px; height: 1px; background: var(--dividerStroke); }
+.inset { padding: 0 12px; }
+.labeled { gap: 12px; }
+.vertical { flex-direction: column; width: auto; min-height: 20px; }
+.vertical.inset { padding: 0; margin: 12px 0; }
+.vertical.labeled { min-height: 84px; }
+.vertical .rule { min-width: 0; width: 1px; min-height: 8px; height: auto; }
+[data-align="start"] .first, [data-align="end"] .last { max-width: 8px; }
+.vertical[data-align="start"] .first, .vertical[data-align="end"] .last { max-height: 8px; }
+</style>

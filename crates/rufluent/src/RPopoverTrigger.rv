@@ -1,0 +1,9 @@
+<template>
+  <RButton :aria-expanded="shown" :disabled="disabled"><slot/></RButton>
+</template>
+<script lang="rust">
+use crate::views::RButton;
+struct Props { expanded: Option<bool>, disabled: Option<bool> }
+struct Inject { popover_open: Option<bool> }
+fn shown(props: &Props, ctx: &Inject) -> Option<bool> { props.expanded.or(ctx.popover_open) }
+</script>

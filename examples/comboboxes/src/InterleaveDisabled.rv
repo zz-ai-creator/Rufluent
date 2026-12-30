@@ -1,0 +1,99 @@
+<template>
+  <window width="480px" height="520px" title="Combobox interleaving">
+    <RFluentProvider>
+      <div class="page" @keydown.capture="keyed" @keyup.capture="keyed"
+        @pointerdown.capture="pointed" @pointerup.capture="pointed" @click.capture="clicked"
+        @focusin.capture="focused" @focusout.capture="focused">
+        <RButton>Before</RButton>
+        <RCombobox disabled aria-label="Colors" placeholder="Choose a color" @input.capture="track" @open-change="opened" @option-select="record">
+          <ROption value="A">Amber</ROption>
+          <ROption value="B">Blue</ROption>
+          <ROption value="C" disabled>Coral</ROption>
+          <ROption value="D">Denim</ROption>
+        </RCombobox>
+        <RButton>After</RButton>
+        <span>History {{ history }}.</span>
+        <span class="trace">Inputs {{ inputs }}.</span>
+        <span class="trace">Clicks {{ clicks }}.</span>
+        <span class="trace">Preedit {{ range }}.</span>
+        <span class="trace">Options {{ options }}.</span>
+        <span class="trace">Current {{ current }}.</span>
+      </div>
+    </RFluentProvider>
+  </window>
+</template>
+<script lang="rust">
+use rufluent::views::{RButton,RFluentProvider,RCombobox,ROption};
+#[derive(Default)]
+struct State {
+    history: String,
+    inputs: String,
+    clicks: String,
+    range: String,
+    options: String,
+    current: String,
+}
+fn mounted(state: &mut State, tasks: &mut Tasks<State>) {
+    state.observe(tasks);
+    tasks.listen_document("activate", "keydown", true, "activate").unwrap();
+}
+impl State {
+    // Drive DOM click without a pointer press or an implicit focus change.
+    fn activate(&mut self, event: KeyboardEvent, tasks: &mut Tasks<Self>) {
+        if !event.keyboard().modifiers.ctrl_key { return; }
+        let selector = match event.keyboard().key.as_str() {
+            "j" => "button.arrow",
+            "k" => "input.editor",
+            _ => return,
+        };
+        event.prevent_default();
+        let element = tasks.host().document().query_selector(selector).unwrap().unwrap();
+        element.click();
+    }
+
+    fn observe(&self, tasks: &mut Tasks<Self>) {
+        let document = tasks.host().document();
+        tasks.after_frame("observe", move |state| {
+            let editor = document.query_selector("input.editor").unwrap().unwrap();
+            state.range = editor.selection().map(|[a, b]| format!("{a},{b}")).unwrap_or_else(|| "?".into());
+            state.current = match editor.get_attribute("aria-activedescendant") {
+                None => String::new(),
+                Some(id) => document.get_element_by_id(&id)
+                    .map(|node| node.text_content()).unwrap_or_else(|| "?".into()),
+            };
+            let options = document.query_selector_all("[role=option]").unwrap();
+            state.options = options.iter().map(|node| {
+                let selected = node.get_attribute("aria-selected").unwrap_or_else(|| "?".into());
+                format!("{}={selected}", node.text_content())
+            }).collect::<Vec<_>>().join(",");
+        }).unwrap();
+    }
+    fn keyed(&mut self, _event: KeyboardEvent, tasks: &mut Tasks<Self>) { self.observe(tasks); }
+    fn focused(&mut self, _event: FocusEvent, tasks: &mut Tasks<Self>) { self.observe(tasks); }
+    fn pointed(&mut self, _event: PointerEvent, tasks: &mut Tasks<Self>) { self.observe(tasks); }
+    fn clicked(&mut self, event: PointerEvent, tasks: &mut Tasks<Self>) {
+        for part in event.composed_path() {
+            let Some(node) = part.as_element() else { continue; };
+            let name = if node.matches("button.arrow").unwrap_or(false) { "Open Colors" }
+                else if node.matches("input.editor").unwrap_or(false) { "Colors" }
+                else { continue; };
+            self.clicks.push_str(&format!("{name}:{}|", event.is_trusted()));
+            break;
+        }
+        self.observe(tasks);
+    }
+    fn track(&mut self, event: InputEvent, tasks: &mut Tasks<Self>) {
+        self.history.push_str(&format!("({})", event.target().value.as_deref().unwrap_or_default()));
+        self.inputs.push_str(&format!("{}:{}|", event.input_type(), event.is_composing()));
+        self.observe(tasks);
+    }
+    fn opened(&mut self, open: bool) { self.history.push(if open { '+' } else { '-' }); }
+    fn record(&mut self, _value: String, items: Vec<String>) {
+        self.history.push_str(&format!("[{}]",items.concat()));
+    }
+}
+</script>
+<style scoped>
+.page { display: flex; flex-direction: column; align-items: flex-start; padding: 24px; gap: 16px; }
+.trace { font-size: 10px; line-height: 12px; width: 424px; }
+</style>

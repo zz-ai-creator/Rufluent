@@ -1,0 +1,142 @@
+<template>
+  <button type="button" :id="effective_id" class="menuItem" :name="name" :value="value" :role="kind" :aria-checked="selection" :tabindex="tab_stop" @click="request_close"
+    :data-menu-persist="persist" :aria-disabled="disabled" :class="{ unavailable: disabled, standalone: standalone }" :aria-label="aria_label" @mousemove="follow_pointer" @keydown="search">
+    <span v-if="split" class="splitDivider" :class="{ splitTrigger: split_trigger, splitCaption: !split_trigger && !!$slots.subText }" aria-hidden="true"/>
+    <span v-if="!!$slots.checkmark && !switch_indicator" class="mark customMark" :class="{ unchecked: !marked, reverse: fluent_dir === 'rtl' }" aria-hidden="true"><slot name="checkmark"/></span>
+    <span v-else-if="reserve_check && !switch_indicator" class="mark" aria-hidden="true">
+      <!-- Microsoft Fluent System Icons, MIT. See licenses/fluent-icons.txt. -->
+      <svg v-if="choice" class="check" :class="{ unchecked: !marked }" viewBox="0 0 16 16"><path fill="currentColor" d="M14.05 3.49c.28.3.27.77-.04 1.06l-7.93 7.47A.85.85 0 0 1 4.9 12L2.22 9.28a.75.75 0 1 1 1.06-1.06l2.24 2.27 7.47-7.04a.75.75 0 0 1 1.06.04"/></svg>
+    </span>
+    <span v-if="!!$slots.icon || reserve_icon" class="itemIcon"><slot name="icon"/></span>
+    <span v-if="!!$slots.default || !!$slots.content" class="caption" :class="{ reverse: fluent_dir === 'rtl' }"><span v-if="!!$slots.content" class="headline"><slot name="content"/></span><span v-else class="headline"><slot/></span><span v-if="!!$slots.subText" class="subText"><slot name="subText"/></span></span>
+    <span v-if="!!$slots.secondaryContent" class="detail" :class="{ multiline: !!$slots.subText, reverse: fluent_dir === 'rtl' }"><slot name="secondaryContent"/></span>
+    <span v-if="switch_indicator" class="switchTrack" :class="{ reverse: fluent_dir === 'rtl', on: marked, multiline: !!$slots.subText }" aria-hidden="true">
+      <slot name="switchIndicator">
+        <!-- Microsoft Fluent System Icons, MIT. See licenses/fluent-icons.txt. -->
+        <svg class="switchThumb" viewBox="0 0 20 20"><path fill="currentColor" d="M10 2a8 8 0 1 0 0 16 8 8 0 0 0 0-16"/></svg>
+      </slot>
+    </span>
+    <span v-if="!!$slots.submenuIndicator" class="indicator" :class="{ multiline: !!$slots.subText }">
+      <slot name="submenuIndicator"/>
+    </span>
+    <svg v-else-if="submenu" class="chevron" :class="{ reverse: fluent_dir === 'rtl', multiline: !!$slots.subText }" aria-hidden="true" viewBox="0 0 20 20"><path fill="currentColor" d="M7.65 4.15c.2-.2.5-.2.7 0l5.49 5.46c.21.22.21.57 0 .78l-5.49 5.47a.5.5 0 0 1-.7-.71L12.8 10 7.65 4.85a.5.5 0 0 1 0-.7"/></svg>
+    <span class="focusRing" aria-hidden="true"/>
+  </button>
+</template>
+<script lang="rust">
+struct Props {
+    trigger_id: Option<String>,
+    disabled: Option<bool>,
+    aria_label: Option<String>,
+    name: Option<String>,
+    value: Option<String>,
+    switch_indicator: Option<bool>,
+    has_submenu: Option<bool>,
+    persist_on_click: Option<bool>,
+    choice_role: Option<String>,
+    checked: Option<bool>,
+}
+fn kind(props: &Props) -> String {
+    match props.choice_role.as_deref() {
+        Some("menuitemcheckbox") => "menuitemcheckbox",
+        Some("menuitemradio") => "menuitemradio",
+        _ => "menuitem",
+    }.to_owned()
+}
+fn choice(props: &Props) -> bool { kind(props) != "menuitem" }
+fn split_trigger(props: &Props, ctx: &Inject) -> bool { split(ctx) && submenu(props, ctx) }
+fn reserve_check(props: &Props, ctx: &Inject) -> bool {
+    choice(props) || (!split_trigger(props, ctx) && ctx.list_checks.or(ctx.menu_checks).unwrap_or(false))
+}
+fn reserve_icon(props: &Props, ctx: &Inject) -> bool {
+    !split_trigger(props, ctx) && ctx.list_icons.or(ctx.menu_icons).unwrap_or(false)
+}
+fn split(ctx: &Inject) -> bool { ctx.menu_split.unwrap_or(false) }
+struct Inject {
+    fluent_dir: Option<String>,
+    menu_persist: Option<bool>,
+    menu_request: Option<String>,
+    menu_trigger: Option<bool>,
+    list_standalone: Option<bool>,
+    list_stop: Option<String>,
+    menu_split: Option<bool>,
+    menu_icons: Option<bool>,
+    menu_checks: Option<bool>,
+    list_icons: Option<bool>,
+    list_checks: Option<bool>,
+    menu_values: Option<Vec<(String, String)>>,
+}
+fn standalone(ctx: &Inject) -> bool { ctx.list_standalone.unwrap_or(false) }
+fn submenu(props: &Props, ctx: &Inject) -> bool { props.has_submenu.or(ctx.menu_trigger).unwrap_or(false) }
+fn keep_open(props: &Props, ctx: &Inject) -> bool {
+    // Checkboxes and switches supply their own true default before menu context.
+    submenu(props, ctx) || props.persist_on_click.unwrap_or_else(|| {
+        kind(props) == "menuitemcheckbox" || ctx.menu_persist.unwrap_or(false)
+    })
+}
+fn persist(props: &Props, ctx: &Inject) -> String { keep_open(props, ctx).to_string() }
+fn marked(props: &Props, ctx: &Inject) -> bool {
+    if !choice(props) { return false; }
+    if let Some(checked) = props.checked { return checked; }
+    ctx.menu_values.iter().flatten().any(|(name, value)| {
+        props.name.as_ref() == Some(name) && props.value.as_ref() == Some(value)
+    })
+}
+fn selection(props: &Props, ctx: &Inject) -> Option<bool> {
+    choice(props).then(|| marked(props, ctx))
+}
+struct State { item_id: String }
+impl Default for State {
+    fn default() -> Self {
+        use std::sync::atomic::{AtomicU64, Ordering};
+        static NEXT: AtomicU64 = AtomicU64::new(1);
+        Self { item_id: format!("menu-item-{}", NEXT.fetch_add(1, Ordering::Relaxed)) }
+    }
+}
+impl State {
+    fn tab_stop(&self, props: &Props, ctx: &Inject) -> i32 {
+        match ctx.list_stop.as_deref() {
+            Some(id) if id.is_empty() || id == self.effective_id(props) => 0,
+            None if standalone(ctx) => 0,
+            _ => -1,
+        }
+    }
+    fn effective_id(&self, props: &Props) -> String {
+        props.trigger_id.clone().unwrap_or_else(|| self.item_id.clone())
+    }
+    fn request_close(&mut self, event: PointerEvent, props: &Props, ctx: &Inject, tasks: &mut Tasks<Self>) {
+        if event.default_prevented() || props.disabled == Some(true) || keep_open(props, ctx) { return; }
+        let Some(id) = ctx.menu_request.as_deref() else { return; };
+        if let Some(root) = tasks.host().document().get_element_by_id(id) {
+            let _ = root.dispatch_event(CustomEvent::new("menudismiss", "menuItemClick".to_string(), EventInit::default()));
+        }
+    }
+    fn search(&mut self, event: KeyboardEvent, props: &Props, tasks: &mut Tasks<Self>) {
+        let key = &event.keyboard().key;
+        if event.default_prevented() || key.encode_utf16().count() != 1 { return; }
+        let document = tasks.host().document();
+        let id = self.effective_id(props);
+        let Some(current) = document.get_element_by_id(&id) else { return; };
+        let Ok(Some(list)) = current.closest(".menuList") else { return; };
+        let Ok(items) = list.query_selector_all(".menuItem") else { return; };
+        let Some(index) = items.iter().position(|item| item.id() == id) else { return; };
+        // Fluent cycles by the first character of the slot text, including focusable disabled items.
+        let needle = key.to_lowercase();
+        for item in items[index + 1..].iter().chain(&items[..=index]) {
+            if item.text_content().chars().next().is_some_and(|ch| ch.to_lowercase().eq(needle.chars())) {
+                item.focus();
+                break;
+            }
+        }
+    }
+    fn follow_pointer(&mut self, _event: MouseEvent, props: &Props, tasks: &mut Tasks<Self>) {
+        let document = tasks.host().document();
+        let id = self.effective_id(props);
+        if document.active_element().is_some_and(|node| node.id() == id) { return; }
+        if let Some(item) = document.get_element_by_id(&id) {
+            item.focus();
+        }
+    }
+}
+</script>
+<style scoped src="./menu-item.css"></style>

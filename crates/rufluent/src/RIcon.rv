@@ -1,0 +1,31 @@
+<template>
+  <span class="icon" role="img" :aria-label="name" :aria-hidden="decorative"
+    :style="{ width: extent, height: extent, color: primary_fill }"><slot/></span>
+</template>
+<script lang="rust">
+struct Props {
+    title: Option<String>,
+    aria_label: Option<String>,
+    primary_fill: Option<String>,
+    font_size: Option<f64>,
+}
+fn name(props: &Props) -> String {
+    props.title.as_ref().filter(|value| !value.is_empty())
+        .or(props.aria_label.as_ref()).cloned().unwrap_or_default()
+}
+fn decorative(props: &Props) -> bool { name(props).is_empty() }
+fn extent(props: &Props) -> String {
+    props.font_size.filter(|size| *size > 0.0)
+        .map(|size| format!("{size}px")).unwrap_or_default()
+}
+</script>
+<style scoped>
+.icon {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 1em;
+  height: 1em;
+}
+</style>

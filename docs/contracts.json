@@ -1,0 +1,7297 @@
+{
+  "schemaVersion": 1,
+  "package": "rufluent",
+  "version": "0.2.0-dev",
+  "components": {
+    "RAccordion": {
+      "source": "crates/rufluent/src/RAccordion.rv",
+      "rustImport": "use rufluent::views::RAccordion;",
+      "inputs": {
+        "collapsible": {
+          "type": "bool",
+          "required": false
+        },
+        "defaultOpenItems": {
+          "type": "Vec<String>",
+          "required": false
+        },
+        "multiple": {
+          "type": "bool",
+          "required": false
+        },
+        "openItems": {
+          "type": "Vec<String>",
+          "required": false
+        }
+      },
+      "models": [],
+      "slots": [
+        "default"
+      ],
+      "events": {
+        "itemToggle": {
+          "arguments": [
+            "String",
+            "Vec<String>"
+          ]
+        },
+        "updateOpenItems": {
+          "arguments": [
+            "Vec<String>"
+          ]
+        }
+      }
+    },
+    "RAccordionHeader": {
+      "source": "crates/rufluent/src/RAccordionHeader.rv",
+      "rustImport": "use rufluent::views::RAccordionHeader;",
+      "inputs": {
+        "expandIconPosition": {
+          "type": "String",
+          "required": false
+        },
+        "size": {
+          "type": "String",
+          "required": false
+        }
+      },
+      "models": [],
+      "slots": [
+        "default",
+        "icon"
+      ],
+      "events": {}
+    },
+    "RAccordionItem": {
+      "source": "crates/rufluent/src/RAccordionItem.rv",
+      "rustImport": "use rufluent::views::RAccordionItem;",
+      "inputs": {
+        "disabled": {
+          "type": "bool",
+          "required": false
+        },
+        "value": {
+          "type": "String",
+          "required": true
+        }
+      },
+      "models": [],
+      "slots": [
+        "default"
+      ],
+      "events": {}
+    },
+    "RAccordionItemProvider": {
+      "source": "crates/rufluent/src/RAccordionItemProvider.rv",
+      "rustImport": "use rufluent::views::RAccordionItemProvider;",
+      "inputs": {
+        "disabled": {
+          "type": "bool",
+          "required": false
+        },
+        "open": {
+          "type": "bool",
+          "required": false
+        },
+        "value": {
+          "type": "String",
+          "required": true
+        }
+      },
+      "models": [],
+      "slots": [
+        "default"
+      ],
+      "events": {}
+    },
+    "RAccordionPanel": {
+      "source": "crates/rufluent/src/RAccordionPanel.rv",
+      "rustImport": "use rufluent::views::RAccordionPanel;",
+      "inputs": {},
+      "models": [],
+      "slots": [
+        "default"
+      ],
+      "events": {}
+    },
+    "RAccordionProvider": {
+      "source": "crates/rufluent/src/RAccordionProvider.rv",
+      "rustImport": "use rufluent::views::RAccordionProvider;",
+      "inputs": {
+        "collapsible": {
+          "type": "bool",
+          "required": false
+        },
+        "openItems": {
+          "type": "Vec<String>",
+          "required": false
+        }
+      },
+      "models": [],
+      "slots": [
+        "default"
+      ],
+      "events": {}
+    },
+    "RAlphaSlider": {
+      "source": "crates/rufluent/src/RAlphaSlider.rv",
+      "rustImport": "use rufluent::views::RAlphaSlider;",
+      "inputs": {
+        "alpha": {
+          "type": "f64",
+          "required": false
+        },
+        "ariaLabel": {
+          "type": "String",
+          "required": true
+        },
+        "defaultAlpha": {
+          "type": "f64",
+          "required": false
+        },
+        "disabled": {
+          "type": "bool",
+          "required": false
+        },
+        "hue": {
+          "type": "f64",
+          "required": false
+        },
+        "saturation": {
+          "type": "f64",
+          "required": false
+        },
+        "shape": {
+          "type": "String",
+          "required": false
+        },
+        "transparency": {
+          "type": "bool",
+          "required": false
+        },
+        "value": {
+          "type": "f64",
+          "required": false
+        },
+        "vertical": {
+          "type": "bool",
+          "required": false
+        }
+      },
+      "models": [],
+      "slots": [],
+      "events": {
+        "alphaChange": {
+          "arguments": [
+            "f64"
+          ]
+        }
+      }
+    },
+    "RAnnounceProvider": {
+      "source": "crates/rufluent/src/RAnnounceProvider.rv",
+      "rustImport": "use rufluent::views::RAnnounceProvider;",
+      "inputs": {
+        "target": {
+          "type": "String",
+          "required": true
+        }
+      },
+      "models": [],
+      "slots": [
+        "default"
+      ],
+      "events": {}
+    },
+    "RAppItem": {
+      "source": "crates/rufluent/src/RAppItem.rv",
+      "rustImport": "use rufluent::views::RAppItem;",
+      "inputs": {
+        "ariaLabel": {
+          "type": "String",
+          "required": false
+        },
+        "disabled": {
+          "type": "bool",
+          "required": false
+        },
+        "href": {
+          "type": "String",
+          "required": false
+        }
+      },
+      "models": [],
+      "slots": [
+        "default",
+        "icon"
+      ],
+      "events": {}
+    },
+    "RAppItemStatic": {
+      "source": "crates/rufluent/src/RAppItemStatic.rv",
+      "rustImport": "use rufluent::views::RAppItemStatic;",
+      "inputs": {},
+      "models": [],
+      "slots": [
+        "default",
+        "icon"
+      ],
+      "events": {}
+    },
+    "RAriaLiveAnnouncer": {
+      "source": "crates/rufluent/src/RAriaLiveAnnouncer.rv",
+      "rustImport": "use rufluent::views::RAriaLiveAnnouncer;",
+      "inputs": {
+        "batch": {
+          "type": "bool",
+          "required": false
+        }
+      },
+      "models": [],
+      "slots": [
+        "default"
+      ],
+      "events": {}
+    },
+    "RAvatar": {
+      "source": "crates/rufluent/src/RAvatar.rv",
+      "rustImport": "use rufluent::views::RAvatar;",
+      "inputs": {
+        "ariaLabel": {
+          "type": "String",
+          "required": false
+        },
+        "color": {
+          "type": "String",
+          "required": false
+        },
+        "idForColor": {
+          "type": "String",
+          "required": false
+        },
+        "image": {
+          "type": "String",
+          "required": false
+        },
+        "initials": {
+          "type": "String",
+          "required": false
+        },
+        "name": {
+          "type": "String",
+          "required": false
+        },
+        "shape": {
+          "type": "String",
+          "required": false
+        },
+        "size": {
+          "type": "i32",
+          "required": false
+        },
+        "status": {
+          "type": "String",
+          "required": false
+        }
+      },
+      "models": [],
+      "slots": [
+        "badge",
+        "badgeIcon",
+        "icon"
+      ],
+      "events": {}
+    },
+    "RAvatarGroup": {
+      "source": "crates/rufluent/src/RAvatarGroup.rv",
+      "rustImport": "use rufluent::views::RAvatarGroup;",
+      "inputs": {
+        "ariaLabel": {
+          "type": "String",
+          "required": false
+        },
+        "layout": {
+          "type": "String",
+          "required": false
+        },
+        "size": {
+          "type": "i32",
+          "required": false
+        }
+      },
+      "models": [],
+      "slots": [
+        "default"
+      ],
+      "events": {}
+    },
+    "RAvatarGroupItem": {
+      "source": "crates/rufluent/src/RAvatarGroupItem.rv",
+      "rustImport": "use rufluent::views::RAvatarGroupItem;",
+      "inputs": {
+        "ariaLabel": {
+          "type": "String",
+          "required": false
+        },
+        "color": {
+          "type": "String",
+          "required": false
+        },
+        "idForColor": {
+          "type": "String",
+          "required": false
+        },
+        "image": {
+          "type": "String",
+          "required": false
+        },
+        "initials": {
+          "type": "String",
+          "required": false
+        },
+        "name": {
+          "type": "String",
+          "required": true
+        }
+      },
+      "models": [],
+      "slots": [],
+      "events": {}
+    },
+    "RAvatarGroupPopover": {
+      "source": "crates/rufluent/src/RAvatarGroupPopover.rv",
+      "rustImport": "use rufluent::views::RAvatarGroupPopover;",
+      "inputs": {
+        "count": {
+          "type": "i32",
+          "required": true
+        },
+        "defaultOpen": {
+          "type": "bool",
+          "required": false
+        },
+        "indicator": {
+          "type": "String",
+          "required": false
+        },
+        "open": {
+          "type": "bool",
+          "required": false
+        }
+      },
+      "models": [],
+      "slots": [
+        "default"
+      ],
+      "events": {
+        "openChange": {
+          "arguments": [
+            "bool"
+          ]
+        },
+        "updateOpen": {
+          "arguments": [
+            "bool"
+          ]
+        }
+      }
+    },
+    "RAvatarGroupProvider": {
+      "source": "crates/rufluent/src/RAvatarGroupProvider.rv",
+      "rustImport": "use rufluent::views::RAvatarGroupProvider;",
+      "inputs": {
+        "isOverflow": {
+          "type": "bool",
+          "required": false
+        },
+        "layout": {
+          "type": "String",
+          "required": false
+        },
+        "size": {
+          "type": "i32",
+          "required": false
+        }
+      },
+      "models": [],
+      "slots": [
+        "default"
+      ],
+      "events": {}
+    },
+    "RBadge": {
+      "source": "crates/rufluent/src/RBadge.rv",
+      "rustImport": "use rufluent::views::RBadge;",
+      "inputs": {
+        "appearance": {
+          "type": "String",
+          "required": false
+        },
+        "color": {
+          "type": "String",
+          "required": false
+        },
+        "iconPosition": {
+          "type": "String",
+          "required": false
+        },
+        "shape": {
+          "type": "String",
+          "required": false
+        },
+        "size": {
+          "type": "String",
+          "required": false
+        }
+      },
+      "models": [],
+      "slots": [
+        "default",
+        "icon"
+      ],
+      "events": {}
+    },
+    "RBody1": {
+      "source": "crates/rufluent/src/typography/RBody1.rv",
+      "rustImport": "use rufluent::views::RBody1;",
+      "inputs": {},
+      "models": [],
+      "slots": [
+        "default"
+      ],
+      "events": {}
+    },
+    "RBody1Strong": {
+      "source": "crates/rufluent/src/typography/RBody1Strong.rv",
+      "rustImport": "use rufluent::views::RBody1Strong;",
+      "inputs": {},
+      "models": [],
+      "slots": [
+        "default"
+      ],
+      "events": {}
+    },
+    "RBody1Stronger": {
+      "source": "crates/rufluent/src/typography/RBody1Stronger.rv",
+      "rustImport": "use rufluent::views::RBody1Stronger;",
+      "inputs": {},
+      "models": [],
+      "slots": [
+        "default"
+      ],
+      "events": {}
+    },
+    "RBody2": {
+      "source": "crates/rufluent/src/typography/RBody2.rv",
+      "rustImport": "use rufluent::views::RBody2;",
+      "inputs": {},
+      "models": [],
+      "slots": [
+        "default"
+      ],
+      "events": {}
+    },
+    "RBreadcrumb": {
+      "source": "crates/rufluent/src/RBreadcrumb.rv",
+      "rustImport": "use rufluent::views::RBreadcrumb;",
+      "inputs": {
+        "ariaLabel": {
+          "type": "String",
+          "required": false
+        },
+        "focusMode": {
+          "type": "String",
+          "required": false
+        },
+        "size": {
+          "type": "String",
+          "required": false
+        }
+      },
+      "models": [],
+      "slots": [
+        "default"
+      ],
+      "events": {}
+    },
+    "RBreadcrumbButton": {
+      "source": "crates/rufluent/src/RBreadcrumbButton.rv",
+      "rustImport": "use rufluent::views::RBreadcrumbButton;",
+      "inputs": {
+        "ariaCurrent": {
+          "type": "String",
+          "required": false
+        },
+        "ariaDisabled": {
+          "type": "bool",
+          "required": false
+        },
+        "ariaLabel": {
+          "type": "String",
+          "required": false
+        },
+        "current": {
+          "type": "bool",
+          "required": false
+        },
+        "disabled": {
+          "type": "bool",
+          "required": false
+        },
+        "href": {
+          "type": "String",
+          "required": false
+        }
+      },
+      "models": [],
+      "slots": [
+        "default",
+        "icon"
+      ],
+      "events": {
+        "click": {
+          "arguments": [
+            "PointerEvent"
+          ],
+          "eventObjectIndex": 0
+        }
+      }
+    },
+    "RBreadcrumbDivider": {
+      "source": "crates/rufluent/src/RBreadcrumbDivider.rv",
+      "rustImport": "use rufluent::views::RBreadcrumbDivider;",
+      "inputs": {},
+      "models": [],
+      "slots": [],
+      "events": {}
+    },
+    "RBreadcrumbItem": {
+      "source": "crates/rufluent/src/RBreadcrumbItem.rv",
+      "rustImport": "use rufluent::views::RBreadcrumbItem;",
+      "inputs": {},
+      "models": [],
+      "slots": [
+        "default"
+      ],
+      "events": {}
+    },
+    "RBreadcrumbProvider": {
+      "source": "crates/rufluent/src/RBreadcrumbProvider.rv",
+      "rustImport": "use rufluent::views::RBreadcrumbProvider;",
+      "inputs": {
+        "size": {
+          "type": "String",
+          "required": false
+        }
+      },
+      "models": [],
+      "slots": [
+        "default"
+      ],
+      "events": {}
+    },
+    "RButton": {
+      "source": "crates/rufluent/src/RButton.rv",
+      "rustImport": "use rufluent::views::RButton;",
+      "inputs": {
+        "appearance": {
+          "type": "String",
+          "required": false
+        },
+        "ariaLabel": {
+          "type": "String",
+          "required": false
+        },
+        "disabled": {
+          "type": "bool",
+          "required": false
+        },
+        "iconPosition": {
+          "type": "String",
+          "required": false
+        },
+        "shape": {
+          "type": "String",
+          "required": false
+        },
+        "size": {
+          "type": "String",
+          "required": false
+        }
+      },
+      "models": [],
+      "slots": [
+        "default",
+        "icon"
+      ],
+      "events": {},
+      "usage": {
+        "example": "examples/button-icons/src/Targets.rv",
+        "layout": [
+          "Text buttons have a 96px minimum width by default and at large size. Small text buttons use a 64px minimum. The caption can wrap.",
+          "Small, default and large icon-only buttons use 24px, 32px and 40px width limits respectively. Their icon boxes are 20px, 20px and 24px.",
+          "For a 45px square, set width, max-width and height to 45px with a caller selector such as .page .actions > .target. The medium icon stays at 20px."
+        ],
+        "accessibility": [
+          "Supply visible text or an aria-label. An icon-only button needs an accessible name on the button because the icon wrapper is aria-hidden.",
+          "Use disabled for an unavailable native button."
+        ],
+        "keyboard": [
+          "Tab reaches an enabled button. Enter and Space trigger its native click."
+        ],
+        "focus": "The root button receives focus and draws a keyboard focus treatment. Disabled buttons leave the normal tab order.",
+        "binding": [
+          "Listen to @click for the native PointerEvent. Bind disabled, size, shape and appearance to application state.",
+          "An explicit size overrides the size supplied by the surrounding button context."
+        ],
+        "pitfalls": [
+          "Setting width alone cannot enlarge an icon-only button beyond its max-width. For a larger square target, address the root width limits and height together.",
+          "Primary buttons use the regular brand background family. Checkboxes and switches use compound brand backgrounds."
+        ],
+        "tokens": [
+          "--colorNeutralStroke1",
+          "--colorNeutralStroke1Hover",
+          "--colorNeutralStroke1Pressed",
+          "--colorNeutralBackground1",
+          "--colorNeutralBackground1Hover",
+          "--colorNeutralBackground1Pressed",
+          "--colorNeutralForeground1",
+          "--colorBrandBackground",
+          "--colorBrandBackgroundHover",
+          "--colorBrandBackgroundPressed",
+          "--colorNeutralForegroundOnBrand",
+          "--colorNeutralBackgroundDisabled",
+          "--colorNeutralStrokeDisabled",
+          "--colorNeutralForegroundDisabled",
+          "--colorStrokeFocus2",
+          "--colorTransparentStroke"
+        ],
+        "composition": [
+          "Use the default slot for the caption and #icon for a decorative graphic. Set icon-position=after to place the icon after the text.",
+          "Supply only #icon to select the icon-only layout."
+        ]
+      }
+    },
+    "RCaption1": {
+      "source": "crates/rufluent/src/typography/RCaption1.rv",
+      "rustImport": "use rufluent::views::RCaption1;",
+      "inputs": {},
+      "models": [],
+      "slots": [
+        "default"
+      ],
+      "events": {}
+    },
+    "RCaption1Strong": {
+      "source": "crates/rufluent/src/typography/RCaption1Strong.rv",
+      "rustImport": "use rufluent::views::RCaption1Strong;",
+      "inputs": {},
+      "models": [],
+      "slots": [
+        "default"
+      ],
+      "events": {}
+    },
+    "RCaption1Stronger": {
+      "source": "crates/rufluent/src/typography/RCaption1Stronger.rv",
+      "rustImport": "use rufluent::views::RCaption1Stronger;",
+      "inputs": {},
+      "models": [],
+      "slots": [
+        "default"
+      ],
+      "events": {}
+    },
+    "RCaption2": {
+      "source": "crates/rufluent/src/typography/RCaption2.rv",
+      "rustImport": "use rufluent::views::RCaption2;",
+      "inputs": {},
+      "models": [],
+      "slots": [
+        "default"
+      ],
+      "events": {}
+    },
+    "RCaption2Strong": {
+      "source": "crates/rufluent/src/typography/RCaption2Strong.rv",
+      "rustImport": "use rufluent::views::RCaption2Strong;",
+      "inputs": {},
+      "models": [],
+      "slots": [
+        "default"
+      ],
+      "events": {}
+    },
+    "RCard": {
+      "source": "crates/rufluent/src/RCard.rv",
+      "rustImport": "use rufluent::views::RCard;",
+      "inputs": {
+        "appearance": {
+          "type": "String",
+          "required": false
+        },
+        "ariaLabel": {
+          "type": "String",
+          "required": false
+        },
+        "defaultSelected": {
+          "type": "bool",
+          "required": false
+        },
+        "disabled": {
+          "type": "bool",
+          "required": false
+        },
+        "orientation": {
+          "type": "String",
+          "required": false
+        },
+        "selected": {
+          "type": "bool",
+          "required": false
+        },
+        "size": {
+          "type": "String",
+          "required": false
+        }
+      },
+      "models": [],
+      "slots": [
+        "default",
+        "floatingAction"
+      ],
+      "events": {
+        "selectionChange": {
+          "arguments": [
+            "bool"
+          ]
+        },
+        "updateSelected": {
+          "arguments": [
+            "bool"
+          ]
+        }
+      }
+    },
+    "RCardFooter": {
+      "source": "crates/rufluent/src/RCardFooter.rv",
+      "rustImport": "use rufluent::views::RCardFooter;",
+      "inputs": {},
+      "models": [],
+      "slots": [
+        "action",
+        "default"
+      ],
+      "events": {}
+    },
+    "RCardHeader": {
+      "source": "crates/rufluent/src/RCardHeader.rv",
+      "rustImport": "use rufluent::views::RCardHeader;",
+      "inputs": {},
+      "models": [],
+      "slots": [
+        "action",
+        "default",
+        "description",
+        "header",
+        "image"
+      ],
+      "events": {}
+    },
+    "RCardPreview": {
+      "source": "crates/rufluent/src/RCardPreview.rv",
+      "rustImport": "use rufluent::views::RCardPreview;",
+      "inputs": {},
+      "models": [],
+      "slots": [
+        "default",
+        "logo"
+      ],
+      "events": {}
+    },
+    "RCarousel": {
+      "source": "crates/rufluent/src/RCarousel.rv",
+      "rustImport": "use rufluent::views::RCarousel;",
+      "inputs": {
+        "activeIndex": {
+          "type": "i32",
+          "required": false
+        },
+        "ariaLabel": {
+          "type": "String",
+          "required": true
+        },
+        "autoplayInterval": {
+          "type": "i32",
+          "required": false
+        },
+        "circular": {
+          "type": "bool",
+          "required": false
+        },
+        "count": {
+          "type": "i32",
+          "required": true
+        },
+        "defaultActiveIndex": {
+          "type": "i32",
+          "required": false
+        }
+      },
+      "models": [],
+      "slots": [
+        "default"
+      ],
+      "events": {
+        "activeIndexChange": {
+          "arguments": [
+            "i32"
+          ]
+        },
+        "updateActiveIndex": {
+          "arguments": [
+            "i32"
+          ]
+        }
+      }
+    },
+    "RCarouselAutoplayButton": {
+      "source": "crates/rufluent/src/RCarouselAutoplayButton.rv",
+      "rustImport": "use rufluent::views::RCarouselAutoplayButton;",
+      "inputs": {
+        "ariaLabel": {
+          "type": "String",
+          "required": true
+        }
+      },
+      "models": [],
+      "slots": [],
+      "events": {}
+    },
+    "RCarouselButton": {
+      "source": "crates/rufluent/src/RCarouselButton.rv",
+      "rustImport": "use rufluent::views::RCarouselButton;",
+      "inputs": {
+        "ariaLabel": {
+          "type": "String",
+          "required": true
+        },
+        "previous": {
+          "type": "bool",
+          "required": false
+        }
+      },
+      "models": [],
+      "slots": [],
+      "events": {}
+    },
+    "RCarouselCard": {
+      "source": "crates/rufluent/src/RCarouselCard.rv",
+      "rustImport": "use rufluent::views::RCarouselCard;",
+      "inputs": {
+        "ariaLabel": {
+          "type": "String",
+          "required": true
+        },
+        "index": {
+          "type": "i32",
+          "required": true
+        }
+      },
+      "models": [],
+      "slots": [
+        "default"
+      ],
+      "events": {}
+    },
+    "RCarouselNav": {
+      "source": "crates/rufluent/src/RCarouselNav.rv",
+      "rustImport": "use rufluent::views::RCarouselNav;",
+      "inputs": {
+        "ariaLabel": {
+          "type": "String",
+          "required": true
+        }
+      },
+      "models": [],
+      "slots": [
+        "default"
+      ],
+      "events": {}
+    },
+    "RCarouselNavButton": {
+      "source": "crates/rufluent/src/RCarouselNavButton.rv",
+      "rustImport": "use rufluent::views::RCarouselNavButton;",
+      "inputs": {
+        "ariaLabel": {
+          "type": "String",
+          "required": true
+        },
+        "index": {
+          "type": "i32",
+          "required": true
+        }
+      },
+      "models": [],
+      "slots": [],
+      "events": {}
+    },
+    "RCarouselNavContainer": {
+      "source": "crates/rufluent/src/RCarouselNavContainer.rv",
+      "rustImport": "use rufluent::views::RCarouselNavContainer;",
+      "inputs": {
+        "next": {
+          "type": "String",
+          "required": true
+        },
+        "prev": {
+          "type": "String",
+          "required": true
+        }
+      },
+      "models": [],
+      "slots": [
+        "default"
+      ],
+      "events": {}
+    },
+    "RCarouselNavImageButton": {
+      "source": "crates/rufluent/src/RCarouselNavImageButton.rv",
+      "rustImport": "use rufluent::views::RCarouselNavImageButton;",
+      "inputs": {
+        "ariaLabel": {
+          "type": "String",
+          "required": true
+        },
+        "index": {
+          "type": "i32",
+          "required": true
+        },
+        "src": {
+          "type": "String",
+          "required": true
+        }
+      },
+      "models": [],
+      "slots": [],
+      "events": {}
+    },
+    "RCarouselProvider": {
+      "source": "crates/rufluent/src/RCarouselProvider.rv",
+      "rustImport": "use rufluent::views::RCarouselProvider;",
+      "inputs": {
+        "activeIndex": {
+          "type": "i32",
+          "required": true
+        },
+        "circular": {
+          "type": "bool",
+          "required": false
+        },
+        "count": {
+          "type": "i32",
+          "required": true
+        },
+        "playing": {
+          "type": "bool",
+          "required": false
+        }
+      },
+      "models": [],
+      "slots": [
+        "default"
+      ],
+      "events": {}
+    },
+    "RCarouselSlider": {
+      "source": "crates/rufluent/src/RCarouselSlider.rv",
+      "rustImport": "use rufluent::views::RCarouselSlider;",
+      "inputs": {
+        "ariaLabel": {
+          "type": "String",
+          "required": false
+        }
+      },
+      "models": [],
+      "slots": [
+        "default"
+      ],
+      "events": {}
+    },
+    "RCarouselViewport": {
+      "source": "crates/rufluent/src/RCarouselViewport.rv",
+      "rustImport": "use rufluent::views::RCarouselViewport;",
+      "inputs": {},
+      "models": [],
+      "slots": [
+        "default"
+      ],
+      "events": {}
+    },
+    "RCheckbox": {
+      "source": "crates/rufluent/src/RCheckbox.rv",
+      "rustImport": "use rufluent::views::RCheckbox;",
+      "inputs": {
+        "ariaLabel": {
+          "type": "String",
+          "required": false
+        },
+        "ariaLabelledby": {
+          "type": "String",
+          "required": false
+        },
+        "checked": {
+          "type": "bool",
+          "required": false
+        },
+        "defaultChecked": {
+          "type": "bool",
+          "required": false
+        },
+        "defaultIndeterminate": {
+          "type": "bool",
+          "required": false
+        },
+        "disabled": {
+          "type": "bool",
+          "required": false
+        },
+        "indeterminate": {
+          "type": "bool",
+          "required": false
+        },
+        "inputId": {
+          "type": "String",
+          "required": false
+        },
+        "inputTabIndex": {
+          "type": "i32",
+          "required": false
+        },
+        "label": {
+          "type": "String",
+          "required": false
+        },
+        "labelPosition": {
+          "type": "String",
+          "required": false
+        },
+        "required": {
+          "type": "bool",
+          "required": false
+        },
+        "shape": {
+          "type": "String",
+          "required": false
+        },
+        "size": {
+          "type": "String",
+          "required": false
+        }
+      },
+      "models": [],
+      "slots": [
+        "indicator"
+      ],
+      "events": {
+        "updateChecked": {
+          "arguments": [
+            "bool"
+          ]
+        }
+      },
+      "usage": {
+        "example": "examples/checkboxes/src/App.rv",
+        "layout": [
+          "The root fits its contents up to the available width. The indicator keeps its size and has 8px margins.",
+          "The default indicator is 16px square with a 32px input width. size=large uses 20px and 36px. label-position=before places the label first."
+        ],
+        "accessibility": [
+          "Name the checkbox with label, aria-label, aria-labelledby or a labelled RField. The visible label targets the checkbox input.",
+          "Use required for a mandatory choice and indeterminate for a mixed state. The indicator is decorative."
+        ],
+        "keyboard": [
+          "Tab reaches the enabled input in the normal tab order. Space toggles it. Canceling the click prevents the default toggle."
+        ],
+        "focus": "The native checkbox receives focus. input-id identifies it and input-tab-index defaults to 0. Keyboard focus draws an outline on the wrapper.",
+        "binding": [
+          "Use v-model:checked or bind checked and handle @update:checked with a bool. Leave checked unset and use default-checked for local state.",
+          "Control the mixed state separately with indeterminate or seed it with default-indeterminate. Activation clears the native mixed state and requests a boolean checked value."
+        ],
+        "pitfalls": [
+          "A controlled parent must update checked to accept the request and clear indeterminate to remove a controlled mixed mark.",
+          "Checked fill uses the compound brand background. The mixed border and mark use compound brand stroke and foreground. Set the hover and pressed variants as well."
+        ],
+        "tokens": [
+          "--colorCompoundBrandBackground",
+          "--colorCompoundBrandBackgroundHover",
+          "--colorCompoundBrandBackgroundPressed",
+          "--colorCompoundBrandStroke",
+          "--colorCompoundBrandStrokeHover",
+          "--colorCompoundBrandStrokePressed",
+          "--colorCompoundBrandForeground1",
+          "--colorCompoundBrandForeground1Hover",
+          "--colorCompoundBrandForeground1Pressed",
+          "--colorNeutralForegroundInverted",
+          "--colorNeutralForeground1",
+          "--colorNeutralForeground2",
+          "--colorNeutralForeground3",
+          "--colorNeutralForegroundDisabled",
+          "--colorNeutralStrokeAccessible",
+          "--colorNeutralStrokeAccessibleHover",
+          "--colorNeutralStrokeAccessiblePressed",
+          "--colorNeutralStrokeDisabled",
+          "--colorStrokeFocus2",
+          "--colorPaletteRedForeground3"
+        ],
+        "composition": [
+          "RField can supply the input ID, label association, description, required state and invalid state. Use label for an inline RLabel.",
+          "The optional #indicator slot replaces the default check or mixed glyph. Keep the control name outside this slot."
+        ]
+      }
+    },
+    "RColorArea": {
+      "source": "crates/rufluent/src/RColorArea.rv",
+      "rustImport": "use rufluent::views::RColorArea;",
+      "inputs": {
+        "defaultHue": {
+          "type": "f64",
+          "required": false
+        },
+        "defaultSaturation": {
+          "type": "f64",
+          "required": false
+        },
+        "defaultValue": {
+          "type": "f64",
+          "required": false
+        },
+        "hue": {
+          "type": "f64",
+          "required": false
+        },
+        "saturation": {
+          "type": "f64",
+          "required": false
+        },
+        "saturationLabel": {
+          "type": "String",
+          "required": true
+        },
+        "shape": {
+          "type": "String",
+          "required": false
+        },
+        "value": {
+          "type": "f64",
+          "required": false
+        },
+        "valueLabel": {
+          "type": "String",
+          "required": true
+        }
+      },
+      "models": [],
+      "slots": [],
+      "events": {
+        "colorChange": {
+          "arguments": [
+            "f64",
+            "f64",
+            "f64"
+          ]
+        }
+      }
+    },
+    "RColorPicker": {
+      "source": "crates/rufluent/src/RColorPicker.rv",
+      "rustImport": "use rufluent::views::RColorPicker;",
+      "inputs": {
+        "alpha": {
+          "type": "f64",
+          "required": false
+        },
+        "hue": {
+          "type": "f64",
+          "required": true
+        },
+        "row": {
+          "type": "bool",
+          "required": false
+        },
+        "saturation": {
+          "type": "f64",
+          "required": true
+        },
+        "shape": {
+          "type": "String",
+          "required": false
+        },
+        "value": {
+          "type": "f64",
+          "required": true
+        }
+      },
+      "models": [],
+      "slots": [
+        "default"
+      ],
+      "events": {
+        "colorChange": {
+          "arguments": [
+            "String",
+            "f64"
+          ]
+        }
+      }
+    },
+    "RColorSlider": {
+      "source": "crates/rufluent/src/RColorSlider.rv",
+      "rustImport": "use rufluent::views::RColorSlider;",
+      "inputs": {
+        "ariaLabel": {
+          "type": "String",
+          "required": true
+        },
+        "channel": {
+          "type": "String",
+          "required": false
+        },
+        "defaultHue": {
+          "type": "f64",
+          "required": false
+        },
+        "defaultSaturation": {
+          "type": "f64",
+          "required": false
+        },
+        "defaultValue": {
+          "type": "f64",
+          "required": false
+        },
+        "disabled": {
+          "type": "bool",
+          "required": false
+        },
+        "hue": {
+          "type": "f64",
+          "required": false
+        },
+        "saturation": {
+          "type": "f64",
+          "required": false
+        },
+        "shape": {
+          "type": "String",
+          "required": false
+        },
+        "value": {
+          "type": "f64",
+          "required": false
+        },
+        "vertical": {
+          "type": "bool",
+          "required": false
+        }
+      },
+      "models": [],
+      "slots": [],
+      "events": {
+        "colorChange": {
+          "arguments": [
+            "f64",
+            "f64",
+            "f64"
+          ]
+        }
+      }
+    },
+    "RColorSwatch": {
+      "source": "crates/rufluent/src/RColorSwatch.rv",
+      "rustImport": "use rufluent::views::RColorSwatch;",
+      "inputs": {
+        "ariaLabel": {
+          "type": "String",
+          "required": true
+        },
+        "color": {
+          "type": "String",
+          "required": true
+        },
+        "disabled": {
+          "type": "bool",
+          "required": false
+        },
+        "shape": {
+          "type": "String",
+          "required": false
+        },
+        "size": {
+          "type": "String",
+          "required": false
+        },
+        "value": {
+          "type": "String",
+          "required": true
+        }
+      },
+      "models": [],
+      "slots": [],
+      "events": {}
+    },
+    "RColumnIdContextProvider": {
+      "source": "crates/rufluent/src/RColumnIdContextProvider.rv",
+      "rustImport": "use rufluent::views::RColumnIdContextProvider;",
+      "inputs": {
+        "value": {
+          "type": "String",
+          "required": true
+        }
+      },
+      "models": [],
+      "slots": [
+        "default"
+      ],
+      "events": {}
+    },
+    "RCombobox": {
+      "source": "crates/rufluent/src/RCombobox.rv",
+      "rustImport": "use rufluent::views::RCombobox;",
+      "inputs": {
+        "appearance": {
+          "type": "String",
+          "required": false
+        },
+        "ariaLabel": {
+          "type": "String",
+          "required": true
+        },
+        "defaultSelectedOptions": {
+          "type": "Vec<String>",
+          "required": false
+        },
+        "defaultValue": {
+          "type": "String",
+          "required": false
+        },
+        "disableAutoFocus": {
+          "type": "bool",
+          "required": false
+        },
+        "disabled": {
+          "type": "bool",
+          "required": false
+        },
+        "expandIconTabIndex": {
+          "type": "i32",
+          "required": false
+        },
+        "freeform": {
+          "type": "bool",
+          "required": false
+        },
+        "inputTabIndex": {
+          "type": "i32",
+          "required": false
+        },
+        "multiselect": {
+          "type": "bool",
+          "required": false
+        },
+        "optionsRevision": {
+          "type": "i32",
+          "required": false
+        },
+        "placeholder": {
+          "type": "String",
+          "required": false
+        },
+        "selectedOptions": {
+          "type": "Vec<String>",
+          "required": false
+        },
+        "selectionRevision": {
+          "type": "i32",
+          "required": false
+        },
+        "size": {
+          "type": "String",
+          "required": false
+        },
+        "value": {
+          "type": "String",
+          "required": false
+        }
+      },
+      "models": [],
+      "slots": [
+        "default"
+      ],
+      "events": {
+        "openChange": {
+          "arguments": [
+            "bool"
+          ]
+        },
+        "optionSelect": {
+          "arguments": [
+            "String",
+            "Vec<String>"
+          ]
+        },
+        "updateSelectedOptions": {
+          "arguments": [
+            "Vec<String>"
+          ]
+        }
+      }
+    },
+    "RComboboxProvider": {
+      "source": "crates/rufluent/src/RComboboxProvider.rv",
+      "rustImport": "use rufluent::views::RComboboxProvider;",
+      "inputs": {
+        "appearance": {
+          "type": "String",
+          "required": false
+        },
+        "focusVisible": {
+          "type": "bool",
+          "required": false
+        },
+        "open": {
+          "type": "bool",
+          "required": false
+        },
+        "selectedOptions": {
+          "type": "Vec<String>",
+          "required": false
+        },
+        "size": {
+          "type": "String",
+          "required": false
+        }
+      },
+      "models": [],
+      "slots": [
+        "default"
+      ],
+      "events": {}
+    },
+    "RCompoundButton": {
+      "source": "crates/rufluent/src/RCompoundButton.rv",
+      "rustImport": "use rufluent::views::RCompoundButton;",
+      "inputs": {
+        "appearance": {
+          "type": "String",
+          "required": false
+        },
+        "ariaLabel": {
+          "type": "String",
+          "required": false
+        },
+        "disabled": {
+          "type": "bool",
+          "required": false
+        },
+        "disabledFocusable": {
+          "type": "bool",
+          "required": false
+        },
+        "iconPosition": {
+          "type": "String",
+          "required": false
+        },
+        "label": {
+          "type": "String",
+          "required": false
+        },
+        "secondaryContent": {
+          "type": "String",
+          "required": false
+        },
+        "shape": {
+          "type": "String",
+          "required": false
+        },
+        "size": {
+          "type": "String",
+          "required": false
+        }
+      },
+      "models": [],
+      "slots": [
+        "default",
+        "icon",
+        "secondaryContent"
+      ],
+      "events": {}
+    },
+    "RCounterBadge": {
+      "source": "crates/rufluent/src/RCounterBadge.rv",
+      "rustImport": "use rufluent::views::RCounterBadge;",
+      "inputs": {
+        "appearance": {
+          "type": "String",
+          "required": false
+        },
+        "color": {
+          "type": "String",
+          "required": false
+        },
+        "count": {
+          "type": "i32",
+          "required": false
+        },
+        "dot": {
+          "type": "bool",
+          "required": false
+        },
+        "overflowCount": {
+          "type": "i32",
+          "required": false
+        },
+        "shape": {
+          "type": "String",
+          "required": false
+        },
+        "showZero": {
+          "type": "bool",
+          "required": false
+        },
+        "size": {
+          "type": "String",
+          "required": false
+        }
+      },
+      "models": [],
+      "slots": [
+        "default"
+      ],
+      "events": {}
+    },
+    "RDataGrid": {
+      "source": "crates/rufluent/src/RDataGrid.rv",
+      "rustImport": "use rufluent::views::RDataGrid;",
+      "inputs": {
+        "ariaLabel": {
+          "type": "String",
+          "required": true
+        },
+        "defaultSelectedItems": {
+          "type": "Vec<String>",
+          "required": false
+        },
+        "defaultSortColumn": {
+          "type": "String",
+          "required": false
+        },
+        "defaultSortDirection": {
+          "type": "String",
+          "required": false
+        },
+        "items": {
+          "type": "Vec<String>",
+          "required": false
+        },
+        "selectedItems": {
+          "type": "Vec<String>",
+          "required": false
+        },
+        "selectionMode": {
+          "type": "String",
+          "required": false
+        },
+        "size": {
+          "type": "String",
+          "required": false
+        },
+        "sortColumn": {
+          "type": "String",
+          "required": false
+        },
+        "sortDirection": {
+          "type": "String",
+          "required": false
+        },
+        "sortable": {
+          "type": "bool",
+          "required": false
+        }
+      },
+      "models": [],
+      "slots": [
+        "default"
+      ],
+      "events": {
+        "selectionChange": {
+          "arguments": [
+            "Vec<String>"
+          ]
+        },
+        "sortChange": {
+          "arguments": [
+            "String",
+            "String"
+          ]
+        },
+        "updateSelectedItems": {
+          "arguments": [
+            "Vec<String>"
+          ]
+        },
+        "updateSortColumn": {
+          "arguments": [
+            "String"
+          ]
+        },
+        "updateSortDirection": {
+          "arguments": [
+            "String"
+          ]
+        }
+      }
+    },
+    "RDataGridBody": {
+      "source": "crates/rufluent/src/RDataGridBody.rv",
+      "rustImport": "use rufluent::views::RDataGridBody;",
+      "inputs": {},
+      "models": [],
+      "slots": [
+        "default"
+      ],
+      "events": {}
+    },
+    "RDataGridCell": {
+      "source": "crates/rufluent/src/RDataGridCell.rv",
+      "rustImport": "use rufluent::views::RDataGridCell;",
+      "inputs": {},
+      "models": [],
+      "slots": [
+        "default"
+      ],
+      "events": {}
+    },
+    "RDataGridContextProvider": {
+      "source": "crates/rufluent/src/RDataGridContextProvider.rv",
+      "rustImport": "use rufluent::views::RDataGridContextProvider;",
+      "inputs": {
+        "allSelected": {
+          "type": "bool",
+          "required": false
+        },
+        "focusMode": {
+          "type": "String",
+          "required": false
+        },
+        "selectedItems": {
+          "type": "Vec<String>",
+          "required": false
+        },
+        "selectionMode": {
+          "type": "String",
+          "required": false
+        },
+        "size": {
+          "type": "String",
+          "required": false
+        },
+        "tabStop": {
+          "type": "String",
+          "required": false
+        }
+      },
+      "models": [],
+      "slots": [
+        "default"
+      ],
+      "events": {}
+    },
+    "RDataGridHeader": {
+      "source": "crates/rufluent/src/RDataGridHeader.rv",
+      "rustImport": "use rufluent::views::RDataGridHeader;",
+      "inputs": {},
+      "models": [],
+      "slots": [
+        "default"
+      ],
+      "events": {}
+    },
+    "RDataGridHeaderCell": {
+      "source": "crates/rufluent/src/RDataGridHeaderCell.rv",
+      "rustImport": "use rufluent::views::RDataGridHeaderCell;",
+      "inputs": {
+        "column": {
+          "type": "String",
+          "required": false
+        },
+        "sortable": {
+          "type": "bool",
+          "required": false
+        }
+      },
+      "models": [],
+      "slots": [
+        "default",
+        "sortIcon"
+      ],
+      "events": {}
+    },
+    "RDataGridRow": {
+      "source": "crates/rufluent/src/RDataGridRow.rv",
+      "rustImport": "use rufluent::views::RDataGridRow;",
+      "inputs": {
+        "rowId": {
+          "type": "String",
+          "required": false
+        }
+      },
+      "models": [],
+      "slots": [
+        "default"
+      ],
+      "events": {}
+    },
+    "RDataGridSelectionCell": {
+      "source": "crates/rufluent/src/RDataGridSelectionCell.rv",
+      "rustImport": "use rufluent::views::RDataGridSelectionCell;",
+      "inputs": {
+        "indicatorLabel": {
+          "type": "String",
+          "required": false
+        }
+      },
+      "models": [],
+      "slots": [],
+      "events": {}
+    },
+    "RDialog": {
+      "source": "crates/rufluent/src/RDialog.rv",
+      "rustImport": "use rufluent::views::RDialog;",
+      "inputs": {
+        "defaultOpen": {
+          "type": "bool",
+          "required": false
+        },
+        "disabled": {
+          "type": "bool",
+          "required": false
+        },
+        "modalType": {
+          "type": "String",
+          "required": false
+        },
+        "open": {
+          "type": "bool",
+          "required": false
+        }
+      },
+      "models": [],
+      "slots": [
+        "default",
+        "trigger"
+      ],
+      "events": {
+        "openChange": {
+          "arguments": [
+            "bool",
+            "String"
+          ]
+        },
+        "updateOpen": {
+          "arguments": [
+            "bool"
+          ]
+        }
+      }
+    },
+    "RDialogActions": {
+      "source": "crates/rufluent/src/RDialogActions.rv",
+      "rustImport": "use rufluent::views::RDialogActions;",
+      "inputs": {
+        "fluid": {
+          "type": "bool",
+          "required": false
+        },
+        "position": {
+          "type": "String",
+          "required": false
+        }
+      },
+      "models": [],
+      "slots": [
+        "default"
+      ],
+      "events": {}
+    },
+    "RDialogBody": {
+      "source": "crates/rufluent/src/RDialogBody.rv",
+      "rustImport": "use rufluent::views::RDialogBody;",
+      "inputs": {},
+      "models": [],
+      "slots": [
+        "default"
+      ],
+      "events": {}
+    },
+    "RDialogContent": {
+      "source": "crates/rufluent/src/RDialogContent.rv",
+      "rustImport": "use rufluent::views::RDialogContent;",
+      "inputs": {},
+      "models": [],
+      "slots": [
+        "default"
+      ],
+      "events": {}
+    },
+    "RDialogProvider": {
+      "source": "crates/rufluent/src/RDialogProvider.rv",
+      "rustImport": "use rufluent::views::RDialogProvider;",
+      "inputs": {
+        "dialogTitleId": {
+          "type": "String",
+          "required": true
+        },
+        "modalType": {
+          "type": "String",
+          "required": false
+        }
+      },
+      "models": [],
+      "slots": [
+        "default"
+      ],
+      "events": {}
+    },
+    "RDialogSurface": {
+      "source": "crates/rufluent/src/RDialogSurface.rv",
+      "rustImport": "use rufluent::views::RDialogSurface;",
+      "inputs": {},
+      "models": [],
+      "slots": [
+        "default"
+      ],
+      "events": {}
+    },
+    "RDialogTitle": {
+      "source": "crates/rufluent/src/RDialogTitle.rv",
+      "rustImport": "use rufluent::views::RDialogTitle;",
+      "inputs": {},
+      "models": [],
+      "slots": [
+        "action",
+        "default"
+      ],
+      "events": {}
+    },
+    "RDialogTrigger": {
+      "source": "crates/rufluent/src/RDialogTrigger.rv",
+      "rustImport": "use rufluent::views::RDialogTrigger;",
+      "inputs": {
+        "appearance": {
+          "type": "String",
+          "required": false
+        },
+        "disabled": {
+          "type": "bool",
+          "required": false
+        }
+      },
+      "models": [],
+      "slots": [
+        "default"
+      ],
+      "events": {}
+    },
+    "RDisplay": {
+      "source": "crates/rufluent/src/typography/RDisplay.rv",
+      "rustImport": "use rufluent::views::RDisplay;",
+      "inputs": {},
+      "models": [],
+      "slots": [
+        "default"
+      ],
+      "events": {}
+    },
+    "RDivider": {
+      "source": "crates/rufluent/src/RDivider.rv",
+      "rustImport": "use rufluent::views::RDivider;",
+      "inputs": {
+        "alignContent": {
+          "type": "String",
+          "required": false
+        },
+        "appearance": {
+          "type": "String",
+          "required": false
+        },
+        "inset": {
+          "type": "bool",
+          "required": false
+        },
+        "vertical": {
+          "type": "bool",
+          "required": false
+        }
+      },
+      "models": [],
+      "slots": [
+        "default"
+      ],
+      "events": {}
+    },
+    "RDrawer": {
+      "source": "crates/rufluent/src/RDrawer.rv",
+      "rustImport": "use rufluent::views::RDrawer;",
+      "inputs": {
+        "defaultOpen": {
+          "type": "bool",
+          "required": false
+        },
+        "drawerType": {
+          "type": "String",
+          "required": false
+        },
+        "open": {
+          "type": "bool",
+          "required": false
+        },
+        "position": {
+          "type": "String",
+          "required": false
+        },
+        "separator": {
+          "type": "bool",
+          "required": false
+        },
+        "size": {
+          "type": "String",
+          "required": false
+        },
+        "unmountOnClose": {
+          "type": "bool",
+          "required": false
+        }
+      },
+      "models": [],
+      "slots": [
+        "default"
+      ],
+      "events": {
+        "openChange": {
+          "arguments": [
+            "bool",
+            "String"
+          ]
+        },
+        "updateOpen": {
+          "arguments": [
+            "bool"
+          ]
+        }
+      }
+    },
+    "RDrawerBody": {
+      "source": "crates/rufluent/src/RDrawerBody.rv",
+      "rustImport": "use rufluent::views::RDrawerBody;",
+      "inputs": {},
+      "models": [],
+      "slots": [
+        "default"
+      ],
+      "events": {}
+    },
+    "RDrawerFooter": {
+      "source": "crates/rufluent/src/RDrawerFooter.rv",
+      "rustImport": "use rufluent::views::RDrawerFooter;",
+      "inputs": {},
+      "models": [],
+      "slots": [
+        "default"
+      ],
+      "events": {}
+    },
+    "RDrawerHeader": {
+      "source": "crates/rufluent/src/RDrawerHeader.rv",
+      "rustImport": "use rufluent::views::RDrawerHeader;",
+      "inputs": {},
+      "models": [],
+      "slots": [
+        "default"
+      ],
+      "events": {}
+    },
+    "RDrawerHeaderNavigation": {
+      "source": "crates/rufluent/src/RDrawerHeaderNavigation.rv",
+      "rustImport": "use rufluent::views::RDrawerHeaderNavigation;",
+      "inputs": {
+        "ariaLabel": {
+          "type": "String",
+          "required": false
+        }
+      },
+      "models": [],
+      "slots": [
+        "default"
+      ],
+      "events": {}
+    },
+    "RDrawerHeaderTitle": {
+      "source": "crates/rufluent/src/RDrawerHeaderTitle.rv",
+      "rustImport": "use rufluent::views::RDrawerHeaderTitle;",
+      "inputs": {},
+      "models": [],
+      "slots": [
+        "action",
+        "default"
+      ],
+      "events": {}
+    },
+    "RDrawerProvider": {
+      "source": "crates/rufluent/src/RDrawerProvider.rv",
+      "rustImport": "use rufluent::views::RDrawerProvider;",
+      "inputs": {
+        "scrollState": {
+          "type": "String",
+          "required": false
+        }
+      },
+      "models": [],
+      "slots": [
+        "default"
+      ],
+      "events": {}
+    },
+    "RDropdown": {
+      "source": "crates/rufluent/src/RDropdown.rv",
+      "rustImport": "use rufluent::views::RDropdown;",
+      "inputs": {
+        "appearance": {
+          "type": "String",
+          "required": false
+        },
+        "ariaLabel": {
+          "type": "String",
+          "required": true
+        },
+        "buttonTabIndex": {
+          "type": "i32",
+          "required": false
+        },
+        "defaultSelectedOptions": {
+          "type": "Vec<String>",
+          "required": false
+        },
+        "defaultValue": {
+          "type": "String",
+          "required": false
+        },
+        "disabled": {
+          "type": "bool",
+          "required": false
+        },
+        "placeholder": {
+          "type": "String",
+          "required": false
+        },
+        "selectedOptions": {
+          "type": "Vec<String>",
+          "required": false
+        },
+        "size": {
+          "type": "String",
+          "required": false
+        },
+        "value": {
+          "type": "String",
+          "required": false
+        }
+      },
+      "models": [],
+      "slots": [
+        "default"
+      ],
+      "events": {
+        "openChange": {
+          "arguments": [
+            "bool"
+          ]
+        },
+        "optionSelect": {
+          "arguments": [
+            "String",
+            "Vec<String>"
+          ]
+        },
+        "updateSelectedOptions": {
+          "arguments": [
+            "Vec<String>"
+          ]
+        }
+      },
+      "usage": {
+        "example": "examples/dropdowns/src/Narrow.rv",
+        "layout": [
+          "The root has a 250px minimum width. The popup has its own default width of 250px.",
+          "For a narrow column, pass a class to RDropdown and set its min-width to 0 and width to 100% within that column. The caption can ellipsize while the arrow keeps its width."
+        ],
+        "accessibility": [
+          "Supply the required aria-label on RDropdown. The trigger is a button with role combobox, expanded state and the full caption in aria-valuetext.",
+          "Give each ROption a unique string value and a readable label. The popup exposes a single-select listbox."
+        ],
+        "keyboard": [
+          "Enter, Space, ArrowDown or ArrowUp opens the list. The active option starts at the selected value or the first option.",
+          "ArrowUp and ArrowDown stop at the ends. Home and PageUp go to the first option. End and PageDown go to the last.",
+          "Enter or Space selects an enabled option. A disabled option can be active but cannot be selected. Escape closes without selecting."
+        ],
+        "focus": "Focus stays on the trigger as aria-activedescendant tracks the active option. Blur closes the popup. button-tab-index defaults to 0.",
+        "binding": [
+          "For controlled selection, bind selected-options to a Vec<String> containing at most one option ID and value to the display text. Update both when accepting a selection.",
+          "For local state, use default-selected-options and default-value for the initial ID and caption. Picking an option then uses its text content.",
+          "@option-select receives the option ID as String and the next selection as Vec<String>. The separate UpdateSelectedOptions request carries the list. @open-change carries a bool."
+        ],
+        "pitfalls": [
+          "An option ID alone does not supply the caption. Reconcile the ID and caption when options change. An empty caption shows the placeholder.",
+          "Changing the width of the parent alone leaves the root minimum in place."
+        ],
+        "tokens": [],
+        "composition": [
+          "Put ROption children in the default slot. Use their values as IDs and their default slots for visible text."
+        ]
+      }
+    },
+    "REmptySwatch": {
+      "source": "crates/rufluent/src/REmptySwatch.rv",
+      "rustImport": "use rufluent::views::REmptySwatch;",
+      "inputs": {
+        "ariaLabel": {
+          "type": "String",
+          "required": true
+        },
+        "disabled": {
+          "type": "bool",
+          "required": false
+        },
+        "shape": {
+          "type": "String",
+          "required": false
+        },
+        "size": {
+          "type": "String",
+          "required": false
+        }
+      },
+      "models": [],
+      "slots": [],
+      "events": {}
+    },
+    "RField": {
+      "source": "crates/rufluent/src/RField.rv",
+      "rustImport": "use rufluent::views::RField;",
+      "inputs": {
+        "controlId": {
+          "type": "String",
+          "required": false
+        },
+        "hint": {
+          "type": "String",
+          "required": false
+        },
+        "label": {
+          "type": "String",
+          "required": false
+        },
+        "orientation": {
+          "type": "String",
+          "required": false
+        },
+        "required": {
+          "type": "bool",
+          "required": false
+        },
+        "size": {
+          "type": "String",
+          "required": false
+        },
+        "validationMessage": {
+          "type": "String",
+          "required": false
+        },
+        "validationState": {
+          "type": "String",
+          "required": false
+        }
+      },
+      "models": [],
+      "slots": [
+        "default"
+      ],
+      "events": {}
+    },
+    "RFieldContextProvider": {
+      "source": "crates/rufluent/src/RFieldContextProvider.rv",
+      "rustImport": "use rufluent::views::RFieldContextProvider;",
+      "inputs": {
+        "generatedControlId": {
+          "type": "String",
+          "required": false
+        },
+        "hintId": {
+          "type": "String",
+          "required": false
+        },
+        "labelId": {
+          "type": "String",
+          "required": false
+        },
+        "required": {
+          "type": "bool",
+          "required": false
+        },
+        "size": {
+          "type": "String",
+          "required": false
+        },
+        "validationMessageId": {
+          "type": "String",
+          "required": false
+        },
+        "validationState": {
+          "type": "String",
+          "required": false
+        }
+      },
+      "models": [],
+      "slots": [
+        "default"
+      ],
+      "events": {}
+    },
+    "RFlatTree": {
+      "source": "crates/rufluent/src/RFlatTree.rv",
+      "rustImport": "use rufluent::views::RFlatTree;",
+      "inputs": {
+        "ariaLabel": {
+          "type": "String",
+          "required": true
+        },
+        "checkedItems": {
+          "type": "Vec<String>",
+          "required": false
+        },
+        "openItems": {
+          "type": "Vec<String>",
+          "required": true
+        },
+        "selectionMode": {
+          "type": "String",
+          "required": false
+        },
+        "size": {
+          "type": "String",
+          "required": false
+        }
+      },
+      "models": [],
+      "slots": [
+        "default"
+      ],
+      "events": {
+        "checkedChange": {
+          "arguments": [
+            "String",
+            "bool"
+          ]
+        },
+        "openChange": {
+          "arguments": [
+            "String",
+            "bool"
+          ]
+        },
+        "updateCheckedItems": {
+          "arguments": [
+            "Vec<String>"
+          ]
+        }
+      }
+    },
+    "RFlatTreeItem": {
+      "source": "crates/rufluent/src/RFlatTreeItem.rv",
+      "rustImport": "use rufluent::views::RFlatTreeItem;",
+      "inputs": {
+        "ariaLevel": {
+          "type": "i32",
+          "required": true
+        },
+        "ariaPosinset": {
+          "type": "i32",
+          "required": true
+        },
+        "ariaSetsize": {
+          "type": "i32",
+          "required": true
+        },
+        "itemType": {
+          "type": "String",
+          "required": false
+        },
+        "parentValue": {
+          "type": "String",
+          "required": false
+        },
+        "value": {
+          "type": "String",
+          "required": true
+        }
+      },
+      "models": [],
+      "slots": [
+        "default"
+      ],
+      "events": {}
+    },
+    "RFluentProvider": {
+      "source": "crates/rufluent/src/RFluentProvider.rv",
+      "rustImport": "use rufluent::views::RFluentProvider;",
+      "inputs": {
+        "dir": {
+          "type": "String",
+          "required": false
+        },
+        "theme": {
+          "type": "String",
+          "required": false
+        }
+      },
+      "models": [],
+      "slots": [
+        "default"
+      ],
+      "events": {}
+    },
+    "RHamburger": {
+      "source": "crates/rufluent/src/RHamburger.rv",
+      "rustImport": "use rufluent::views::RHamburger;",
+      "inputs": {
+        "ariaLabel": {
+          "type": "String",
+          "required": true
+        },
+        "disabled": {
+          "type": "bool",
+          "required": false
+        }
+      },
+      "models": [],
+      "slots": [
+        "icon"
+      ],
+      "events": {}
+    },
+    "RHighContrast": {
+      "source": "crates/rufluent/src/RHighContrast.rv",
+      "rustImport": "use rufluent::views::RHighContrast;",
+      "inputs": {},
+      "models": [],
+      "slots": [
+        "default"
+      ],
+      "events": {}
+    },
+    "RIcon": {
+      "source": "crates/rufluent/src/RIcon.rv",
+      "rustImport": "use rufluent::views::RIcon;",
+      "inputs": {
+        "ariaLabel": {
+          "type": "String",
+          "required": false
+        },
+        "fontSize": {
+          "type": "f64",
+          "required": false
+        },
+        "primaryFill": {
+          "type": "String",
+          "required": false
+        },
+        "title": {
+          "type": "String",
+          "required": false
+        }
+      },
+      "models": [],
+      "slots": [
+        "default"
+      ],
+      "events": {},
+      "usage": {
+        "example": "examples/icons/src/App.rv",
+        "layout": [
+          "The inline-flex wrapper reserves a nonshrinking 1em square by default. A positive numeric font-size sets both dimensions in CSS pixels.",
+          "For a 21px icon in 14px text, bind 21 to font-size and size the child SVG to 100% width and height."
+        ],
+        "accessibility": [
+          "For a meaningful image, supply title or aria-label. A nonempty title takes precedence. Without a name the wrapper is aria-hidden.",
+          "For an action, name the containing button or link and leave its decorative icon unnamed."
+        ],
+        "keyboard": [
+          "RIcon has no activation keys. Use an interactive parent for keyboard actions."
+        ],
+        "focus": "The image span has no default tab stop. Focus its interactive parent.",
+        "binding": [
+          "Bind font-size as a number and primary-fill as a color string. The wrapper sets color so SVG paths using currentColor follow it.",
+          "Bind title or aria-label when the image meaning changes."
+        ],
+        "pitfalls": [
+          "Enlarging only the SVG leaves the reserved width at 1em. A fixed SVG fill also prevents primary-fill from changing that path."
+        ],
+        "tokens": [],
+        "composition": [
+          "Put the SVG in the default slot. Use RIcon in a parent's #icon slot when that parent provides one."
+        ]
+      }
+    },
+    "RIdPrefixProvider": {
+      "source": "crates/rufluent/src/RIdPrefixProvider.rv",
+      "rustImport": "use rufluent::views::RIdPrefixProvider;",
+      "inputs": {
+        "value": {
+          "type": "String",
+          "required": true
+        }
+      },
+      "models": [],
+      "slots": [
+        "default"
+      ],
+      "events": {}
+    },
+    "RImage": {
+      "source": "crates/rufluent/src/RImage.rv",
+      "rustImport": "use rufluent::views::RImage;",
+      "inputs": {
+        "alt": {
+          "type": "String",
+          "required": true
+        },
+        "block": {
+          "type": "bool",
+          "required": false
+        },
+        "bordered": {
+          "type": "bool",
+          "required": false
+        },
+        "fit": {
+          "type": "String",
+          "required": false
+        },
+        "height": {
+          "type": "i32",
+          "required": false
+        },
+        "shadow": {
+          "type": "bool",
+          "required": false
+        },
+        "shape": {
+          "type": "String",
+          "required": false
+        },
+        "src": {
+          "type": "String",
+          "required": true
+        },
+        "width": {
+          "type": "i32",
+          "required": false
+        }
+      },
+      "models": [],
+      "slots": [],
+      "events": {}
+    },
+    "RImageSwatch": {
+      "source": "crates/rufluent/src/RImageSwatch.rv",
+      "rustImport": "use rufluent::views::RImageSwatch;",
+      "inputs": {
+        "ariaLabel": {
+          "type": "String",
+          "required": true
+        },
+        "disabled": {
+          "type": "bool",
+          "required": false
+        },
+        "shape": {
+          "type": "String",
+          "required": false
+        },
+        "size": {
+          "type": "String",
+          "required": false
+        },
+        "src": {
+          "type": "String",
+          "required": true
+        },
+        "value": {
+          "type": "String",
+          "required": true
+        }
+      },
+      "models": [],
+      "slots": [],
+      "events": {}
+    },
+    "RInfoButton": {
+      "source": "crates/rufluent/src/RInfoButton.rv",
+      "rustImport": "use rufluent::views::RInfoButton;",
+      "inputs": {
+        "ariaLabel": {
+          "type": "String",
+          "required": false
+        },
+        "defaultOpen": {
+          "type": "bool",
+          "required": false
+        },
+        "disabled": {
+          "type": "bool",
+          "required": false
+        },
+        "info": {
+          "type": "String",
+          "required": true
+        },
+        "labelId": {
+          "type": "String",
+          "required": false
+        },
+        "open": {
+          "type": "bool",
+          "required": false
+        },
+        "size": {
+          "type": "String",
+          "required": false
+        }
+      },
+      "models": [],
+      "slots": [],
+      "events": {
+        "openChange": {
+          "arguments": [
+            "bool"
+          ]
+        },
+        "updateOpen": {
+          "arguments": [
+            "bool"
+          ]
+        }
+      }
+    },
+    "RInfoLabel": {
+      "source": "crates/rufluent/src/RInfoLabel.rv",
+      "rustImport": "use rufluent::views::RInfoLabel;",
+      "inputs": {
+        "disabled": {
+          "type": "bool",
+          "required": false
+        },
+        "htmlFor": {
+          "type": "String",
+          "required": false
+        },
+        "info": {
+          "type": "String",
+          "required": false
+        },
+        "required": {
+          "type": "bool",
+          "required": false
+        },
+        "size": {
+          "type": "String",
+          "required": false
+        },
+        "weight": {
+          "type": "String",
+          "required": false
+        }
+      },
+      "models": [],
+      "slots": [
+        "default"
+      ],
+      "events": {
+        "openChange": {
+          "arguments": [
+            "bool"
+          ]
+        }
+      }
+    },
+    "RInlineDrawer": {
+      "source": "crates/rufluent/src/RInlineDrawer.rv",
+      "rustImport": "use rufluent::views::RInlineDrawer;",
+      "inputs": {
+        "open": {
+          "type": "bool",
+          "required": false
+        },
+        "position": {
+          "type": "String",
+          "required": false
+        },
+        "separator": {
+          "type": "bool",
+          "required": false
+        },
+        "size": {
+          "type": "String",
+          "required": false
+        },
+        "unmountOnClose": {
+          "type": "bool",
+          "required": false
+        }
+      },
+      "models": [],
+      "slots": [
+        "default"
+      ],
+      "events": {}
+    },
+    "RInput": {
+      "source": "crates/rufluent/src/RInput.rv",
+      "rustImport": "use rufluent::views::RInput;",
+      "inputs": {
+        "appearance": {
+          "type": "String",
+          "required": false
+        },
+        "disabled": {
+          "type": "bool",
+          "required": false
+        },
+        "inputId": {
+          "type": "String",
+          "required": false
+        },
+        "inputTabIndex": {
+          "type": "i32",
+          "required": false
+        },
+        "invalid": {
+          "type": "bool",
+          "required": false
+        },
+        "label": {
+          "type": "String",
+          "required": false
+        },
+        "placeholder": {
+          "type": "String",
+          "required": false
+        },
+        "readOnly": {
+          "type": "bool",
+          "required": false
+        },
+        "required": {
+          "type": "bool",
+          "required": false
+        },
+        "size": {
+          "type": "String",
+          "required": false
+        },
+        "modelValue": {
+          "type": "String",
+          "required": false
+        }
+      },
+      "models": [
+        "modelValue"
+      ],
+      "slots": [],
+      "events": {
+        "update:modelValue": {
+          "arguments": [
+            "String"
+          ]
+        }
+      }
+    },
+    "RInteractionTag": {
+      "source": "crates/rufluent/src/RInteractionTag.rv",
+      "rustImport": "use rufluent::views::RInteractionTag;",
+      "inputs": {
+        "appearance": {
+          "type": "String",
+          "required": false
+        },
+        "disabled": {
+          "type": "bool",
+          "required": false
+        },
+        "selected": {
+          "type": "bool",
+          "required": false
+        },
+        "shape": {
+          "type": "String",
+          "required": false
+        },
+        "size": {
+          "type": "String",
+          "required": false
+        },
+        "value": {
+          "type": "String",
+          "required": false
+        }
+      },
+      "models": [],
+      "slots": [
+        "default"
+      ],
+      "events": {}
+    },
+    "RInteractionTagPrimary": {
+      "source": "crates/rufluent/src/RInteractionTagPrimary.rv",
+      "rustImport": "use rufluent::views::RInteractionTagPrimary;",
+      "inputs": {
+        "ariaLabel": {
+          "type": "String",
+          "required": false
+        },
+        "hasSecondaryAction": {
+          "type": "bool",
+          "required": false
+        }
+      },
+      "models": [],
+      "slots": [
+        "default",
+        "icon",
+        "media",
+        "secondaryText"
+      ],
+      "events": {}
+    },
+    "RInteractionTagSecondary": {
+      "source": "crates/rufluent/src/RInteractionTagSecondary.rv",
+      "rustImport": "use rufluent::views::RInteractionTagSecondary;",
+      "inputs": {
+        "ariaLabel": {
+          "type": "String",
+          "required": false
+        }
+      },
+      "models": [],
+      "slots": [
+        "default"
+      ],
+      "events": {}
+    },
+    "RLabel": {
+      "source": "crates/rufluent/src/RLabel.rv",
+      "rustImport": "use rufluent::views::RLabel;",
+      "inputs": {
+        "disabled": {
+          "type": "bool",
+          "required": false
+        },
+        "htmlFor": {
+          "type": "String",
+          "required": false
+        },
+        "required": {
+          "type": "bool",
+          "required": false
+        },
+        "size": {
+          "type": "String",
+          "required": false
+        },
+        "weight": {
+          "type": "String",
+          "required": false
+        }
+      },
+      "models": [],
+      "slots": [
+        "default",
+        "required"
+      ],
+      "events": {}
+    },
+    "RLargeTitle": {
+      "source": "crates/rufluent/src/typography/RLargeTitle.rv",
+      "rustImport": "use rufluent::views::RLargeTitle;",
+      "inputs": {},
+      "models": [],
+      "slots": [
+        "default"
+      ],
+      "events": {}
+    },
+    "RLink": {
+      "source": "crates/rufluent/src/RLink.rv",
+      "rustImport": "use rufluent::views::RLink;",
+      "inputs": {
+        "appearance": {
+          "type": "String",
+          "required": false
+        },
+        "controlId": {
+          "type": "String",
+          "required": false
+        },
+        "disabled": {
+          "type": "bool",
+          "required": false
+        },
+        "disabledFocusable": {
+          "type": "bool",
+          "required": false
+        },
+        "href": {
+          "type": "String",
+          "required": false
+        },
+        "inline": {
+          "type": "bool",
+          "required": false
+        }
+      },
+      "models": [],
+      "slots": [
+        "default"
+      ],
+      "events": {
+        "click": {
+          "arguments": [
+            "PointerEvent"
+          ],
+          "eventObjectIndex": 0
+        }
+      }
+    },
+    "RList": {
+      "source": "crates/rufluent/src/RList.rv",
+      "rustImport": "use rufluent::views::RList;",
+      "inputs": {
+        "ariaLabel": {
+          "type": "String",
+          "required": false
+        },
+        "defaultSelectedItems": {
+          "type": "Vec<String>",
+          "required": false
+        },
+        "navigationMode": {
+          "type": "String",
+          "required": false
+        },
+        "selectedItems": {
+          "type": "Vec<String>",
+          "required": false
+        },
+        "selectionMode": {
+          "type": "String",
+          "required": false
+        }
+      },
+      "models": [],
+      "slots": [
+        "default"
+      ],
+      "events": {
+        "selectionChange": {
+          "arguments": [
+            "Vec<String>"
+          ]
+        },
+        "updateSelectedItems": {
+          "arguments": [
+            "Vec<String>"
+          ]
+        }
+      }
+    },
+    "RListItem": {
+      "source": "crates/rufluent/src/RListItem.rv",
+      "rustImport": "use rufluent::views::RListItem;",
+      "inputs": {
+        "checkmark": {
+          "type": "bool",
+          "required": false
+        },
+        "disabledSelection": {
+          "type": "bool",
+          "required": false
+        },
+        "value": {
+          "type": "String",
+          "required": false
+        }
+      },
+      "models": [],
+      "slots": [
+        "default"
+      ],
+      "events": {
+        "action": {
+          "arguments": [
+            "String"
+          ]
+        }
+      }
+    },
+    "RListbox": {
+      "source": "crates/rufluent/src/RListbox.rv",
+      "rustImport": "use rufluent::views::RListbox;",
+      "inputs": {
+        "ariaLabel": {
+          "type": "String",
+          "required": false
+        },
+        "defaultSelectedOptions": {
+          "type": "Vec<String>",
+          "required": false
+        },
+        "disableAutoFocus": {
+          "type": "bool",
+          "required": false
+        },
+        "multiselect": {
+          "type": "bool",
+          "required": false
+        },
+        "selectedOptions": {
+          "type": "Vec<String>",
+          "required": false
+        }
+      },
+      "models": [],
+      "slots": [
+        "default"
+      ],
+      "events": {
+        "optionSelect": {
+          "arguments": [
+            "String",
+            "Vec<String>"
+          ]
+        },
+        "updateSelectedOptions": {
+          "arguments": [
+            "Vec<String>"
+          ]
+        }
+      }
+    },
+    "RListboxProvider": {
+      "source": "crates/rufluent/src/RListboxProvider.rv",
+      "rustImport": "use rufluent::views::RListboxProvider;",
+      "inputs": {
+        "activeId": {
+          "type": "String",
+          "required": false
+        },
+        "multiselect": {
+          "type": "bool",
+          "required": false
+        },
+        "owner": {
+          "type": "String",
+          "required": true
+        },
+        "selectedOptions": {
+          "type": "Vec<String>",
+          "required": true
+        }
+      },
+      "models": [],
+      "slots": [
+        "default"
+      ],
+      "events": {}
+    },
+    "RMenu": {
+      "source": "crates/rufluent/src/RMenu.rv",
+      "rustImport": "use rufluent::views::RMenu;",
+      "inputs": {
+        "checkedValues": {
+          "type": "Vec<(String, String)>",
+          "required": false
+        },
+        "defaultCheckedValues": {
+          "type": "Vec<(String, String)>",
+          "required": false
+        },
+        "disabled": {
+          "type": "bool",
+          "required": false
+        },
+        "hasCheckmarks": {
+          "type": "bool",
+          "required": false
+        },
+        "hasIcons": {
+          "type": "bool",
+          "required": false
+        },
+        "persistOnItemClick": {
+          "type": "bool",
+          "required": false
+        }
+      },
+      "models": [],
+      "slots": [
+        "checkmark",
+        "default",
+        "icon",
+        "menuIcon",
+        "secondaryContent",
+        "subText",
+        "submenuIndicator",
+        "trigger"
+      ],
+      "events": {
+        "checkedValueChange": {
+          "arguments": [
+            "String",
+            "Vec<String>"
+          ]
+        }
+      }
+    },
+    "RMenuButton": {
+      "source": "crates/rufluent/src/RMenuButton.rv",
+      "rustImport": "use rufluent::views::RMenuButton;",
+      "inputs": {
+        "appearance": {
+          "type": "String",
+          "required": false
+        },
+        "ariaLabel": {
+          "type": "String",
+          "required": false
+        },
+        "disabled": {
+          "type": "bool",
+          "required": false
+        },
+        "disabledFocusable": {
+          "type": "bool",
+          "required": false
+        },
+        "expanded": {
+          "type": "bool",
+          "required": false
+        },
+        "shape": {
+          "type": "String",
+          "required": false
+        },
+        "size": {
+          "type": "String",
+          "required": false
+        }
+      },
+      "models": [],
+      "slots": [
+        "default",
+        "icon",
+        "menuIcon"
+      ],
+      "events": {}
+    },
+    "RMenuDivider": {
+      "source": "crates/rufluent/src/RMenuDivider.rv",
+      "rustImport": "use rufluent::views::RMenuDivider;",
+      "inputs": {},
+      "models": [],
+      "slots": [],
+      "events": {}
+    },
+    "RMenuGroup": {
+      "source": "crates/rufluent/src/RMenuGroup.rv",
+      "rustImport": "use rufluent::views::RMenuGroup;",
+      "inputs": {},
+      "models": [],
+      "slots": [
+        "default"
+      ],
+      "events": {}
+    },
+    "RMenuGroupContextProvider": {
+      "source": "crates/rufluent/src/RMenuGroupContextProvider.rv",
+      "rustImport": "use rufluent::views::RMenuGroupContextProvider;",
+      "inputs": {
+        "headerId": {
+          "type": "String",
+          "required": true
+        }
+      },
+      "models": [],
+      "slots": [
+        "default"
+      ],
+      "events": {}
+    },
+    "RMenuGroupHeader": {
+      "source": "crates/rufluent/src/RMenuGroupHeader.rv",
+      "rustImport": "use rufluent::views::RMenuGroupHeader;",
+      "inputs": {},
+      "models": [],
+      "slots": [
+        "default"
+      ],
+      "events": {}
+    },
+    "RMenuItem": {
+      "source": "crates/rufluent/src/RMenuItem.rv",
+      "rustImport": "use rufluent::views::RMenuItem;",
+      "inputs": {
+        "ariaLabel": {
+          "type": "String",
+          "required": false
+        },
+        "checked": {
+          "type": "bool",
+          "required": false
+        },
+        "choiceRole": {
+          "type": "String",
+          "required": false
+        },
+        "disabled": {
+          "type": "bool",
+          "required": false
+        },
+        "hasSubmenu": {
+          "type": "bool",
+          "required": false
+        },
+        "name": {
+          "type": "String",
+          "required": false
+        },
+        "persistOnClick": {
+          "type": "bool",
+          "required": false
+        },
+        "switchIndicator": {
+          "type": "bool",
+          "required": false
+        },
+        "triggerId": {
+          "type": "String",
+          "required": false
+        },
+        "value": {
+          "type": "String",
+          "required": false
+        }
+      },
+      "models": [],
+      "slots": [
+        "checkmark",
+        "content",
+        "default",
+        "icon",
+        "secondaryContent",
+        "subText",
+        "submenuIndicator",
+        "switchIndicator"
+      ],
+      "events": {}
+    },
+    "RMenuItemCheckbox": {
+      "source": "crates/rufluent/src/RMenuItemCheckbox.rv",
+      "rustImport": "use rufluent::views::RMenuItemCheckbox;",
+      "inputs": {
+        "ariaLabel": {
+          "type": "String",
+          "required": false
+        },
+        "checked": {
+          "type": "bool",
+          "required": false
+        },
+        "disabled": {
+          "type": "bool",
+          "required": false
+        },
+        "name": {
+          "type": "String",
+          "required": true
+        },
+        "persistOnClick": {
+          "type": "bool",
+          "required": false
+        },
+        "value": {
+          "type": "String",
+          "required": true
+        }
+      },
+      "models": [],
+      "slots": [
+        "checkmark",
+        "content",
+        "default",
+        "icon",
+        "secondaryContent",
+        "subText"
+      ],
+      "events": {}
+    },
+    "RMenuItemLink": {
+      "source": "crates/rufluent/src/RMenuItemLink.rv",
+      "rustImport": "use rufluent::views::RMenuItemLink;",
+      "inputs": {
+        "ariaLabel": {
+          "type": "String",
+          "required": false
+        },
+        "disabled": {
+          "type": "bool",
+          "required": false
+        },
+        "href": {
+          "type": "String",
+          "required": true
+        },
+        "persistOnClick": {
+          "type": "bool",
+          "required": false
+        }
+      },
+      "models": [],
+      "slots": [
+        "checkmark",
+        "content",
+        "default",
+        "icon",
+        "secondaryContent",
+        "subText"
+      ],
+      "events": {}
+    },
+    "RMenuItemRadio": {
+      "source": "crates/rufluent/src/RMenuItemRadio.rv",
+      "rustImport": "use rufluent::views::RMenuItemRadio;",
+      "inputs": {
+        "ariaLabel": {
+          "type": "String",
+          "required": false
+        },
+        "checked": {
+          "type": "bool",
+          "required": false
+        },
+        "disabled": {
+          "type": "bool",
+          "required": false
+        },
+        "name": {
+          "type": "String",
+          "required": true
+        },
+        "persistOnClick": {
+          "type": "bool",
+          "required": false
+        },
+        "value": {
+          "type": "String",
+          "required": true
+        }
+      },
+      "models": [],
+      "slots": [
+        "checkmark",
+        "content",
+        "default",
+        "icon",
+        "secondaryContent",
+        "subText"
+      ],
+      "events": {}
+    },
+    "RMenuItemSwitch": {
+      "source": "crates/rufluent/src/RMenuItemSwitch.rv",
+      "rustImport": "use rufluent::views::RMenuItemSwitch;",
+      "inputs": {
+        "ariaLabel": {
+          "type": "String",
+          "required": false
+        },
+        "checked": {
+          "type": "bool",
+          "required": false
+        },
+        "disabled": {
+          "type": "bool",
+          "required": false
+        },
+        "name": {
+          "type": "String",
+          "required": true
+        },
+        "persistOnClick": {
+          "type": "bool",
+          "required": false
+        },
+        "value": {
+          "type": "String",
+          "required": true
+        }
+      },
+      "models": [],
+      "slots": [
+        "content",
+        "default",
+        "icon",
+        "secondaryContent",
+        "subText",
+        "switchIndicator"
+      ],
+      "events": {}
+    },
+    "RMenuList": {
+      "source": "crates/rufluent/src/RMenuList.rv",
+      "rustImport": "use rufluent::views::RMenuList;",
+      "inputs": {
+        "ariaLabel": {
+          "type": "String",
+          "required": true
+        },
+        "hasCheckmarks": {
+          "type": "bool",
+          "required": false
+        },
+        "hasIcons": {
+          "type": "bool",
+          "required": false
+        }
+      },
+      "models": [],
+      "slots": [
+        "default"
+      ],
+      "events": {}
+    },
+    "RMenuListProvider": {
+      "source": "crates/rufluent/src/RMenuListProvider.rv",
+      "rustImport": "use rufluent::views::RMenuListProvider;",
+      "inputs": {
+        "hasCheckmarks": {
+          "type": "bool",
+          "required": false
+        },
+        "hasIcons": {
+          "type": "bool",
+          "required": false
+        }
+      },
+      "models": [],
+      "slots": [
+        "default"
+      ],
+      "events": {}
+    },
+    "RMenuPopover": {
+      "source": "crates/rufluent/src/RMenuPopover.rv",
+      "rustImport": "use rufluent::views::RMenuPopover;",
+      "inputs": {
+        "above": {
+          "type": "bool",
+          "required": false
+        },
+        "flipped": {
+          "type": "bool",
+          "required": false
+        }
+      },
+      "models": [],
+      "slots": [
+        "default"
+      ],
+      "events": {}
+    },
+    "RMenuProvider": {
+      "source": "crates/rufluent/src/RMenuProvider.rv",
+      "rustImport": "use rufluent::views::RMenuProvider;",
+      "inputs": {
+        "persistOnItemClick": {
+          "type": "bool",
+          "required": false
+        },
+        "requestTarget": {
+          "type": "String",
+          "required": false
+        }
+      },
+      "models": [],
+      "slots": [
+        "default"
+      ],
+      "events": {}
+    },
+    "RMenuSplitGroup": {
+      "source": "crates/rufluent/src/RMenuSplitGroup.rv",
+      "rustImport": "use rufluent::views::RMenuSplitGroup;",
+      "inputs": {
+        "ariaLabel": {
+          "type": "String",
+          "required": false
+        }
+      },
+      "models": [],
+      "slots": [
+        "default"
+      ],
+      "events": {}
+    },
+    "RMenuSubTrigger": {
+      "source": "crates/rufluent/src/RMenuSubTrigger.rv",
+      "rustImport": "use rufluent::views::RMenuSubTrigger;",
+      "inputs": {
+        "disabled": {
+          "type": "bool",
+          "required": false
+        },
+        "label": {
+          "type": "String",
+          "required": false
+        },
+        "modelValue": {
+          "type": "bool",
+          "required": false
+        },
+        "triggerId": {
+          "type": "String",
+          "required": false
+        }
+      },
+      "models": [],
+      "slots": [
+        "checkmark",
+        "content",
+        "default",
+        "icon",
+        "secondaryContent",
+        "subText",
+        "submenuIndicator"
+      ],
+      "events": {
+        "click": {
+          "arguments": [
+            "PointerEvent"
+          ],
+          "eventObjectIndex": 0
+        },
+        "updateModelValue": {
+          "arguments": [
+            "bool"
+          ]
+        }
+      }
+    },
+    "RMenuTrigger": {
+      "source": "crates/rufluent/src/RMenuTrigger.rv",
+      "rustImport": "use rufluent::views::RMenuTrigger;",
+      "inputs": {
+        "disabled": {
+          "type": "bool",
+          "required": false
+        },
+        "expanded": {
+          "type": "bool",
+          "required": false
+        }
+      },
+      "models": [],
+      "slots": [
+        "default",
+        "icon",
+        "menuIcon"
+      ],
+      "events": {}
+    },
+    "RMenuTriggerContextProvider": {
+      "source": "crates/rufluent/src/RMenuTriggerContextProvider.rv",
+      "rustImport": "use rufluent::views::RMenuTriggerContextProvider;",
+      "inputs": {
+        "value": {
+          "type": "bool",
+          "required": true
+        }
+      },
+      "models": [],
+      "slots": [
+        "default"
+      ],
+      "events": {}
+    },
+    "RMessageBar": {
+      "source": "crates/rufluent/src/RMessageBar.rv",
+      "rustImport": "use rufluent::views::RMessageBar;",
+      "inputs": {
+        "appearing": {
+          "type": "bool",
+          "required": false
+        },
+        "exiting": {
+          "type": "bool",
+          "required": false
+        },
+        "hideIcon": {
+          "type": "bool",
+          "required": false
+        },
+        "intent": {
+          "type": "String",
+          "required": false
+        },
+        "layout": {
+          "type": "String",
+          "required": false
+        },
+        "politeness": {
+          "type": "String",
+          "required": false
+        },
+        "shape": {
+          "type": "String",
+          "required": false
+        }
+      },
+      "models": [],
+      "slots": [
+        "default",
+        "icon"
+      ],
+      "events": {
+        "exited": {
+          "arguments": []
+        }
+      }
+    },
+    "RMessageBarActions": {
+      "source": "crates/rufluent/src/RMessageBarActions.rv",
+      "rustImport": "use rufluent::views::RMessageBarActions;",
+      "inputs": {},
+      "models": [],
+      "slots": [
+        "default"
+      ],
+      "events": {}
+    },
+    "RMessageBarBody": {
+      "source": "crates/rufluent/src/RMessageBarBody.rv",
+      "rustImport": "use rufluent::views::RMessageBarBody;",
+      "inputs": {},
+      "models": [],
+      "slots": [
+        "default"
+      ],
+      "events": {}
+    },
+    "RMessageBarContextProvider": {
+      "source": "crates/rufluent/src/RMessageBarContextProvider.rv",
+      "rustImport": "use rufluent::views::RMessageBarContextProvider;",
+      "inputs": {
+        "titleId": {
+          "type": "String",
+          "required": true
+        }
+      },
+      "models": [],
+      "slots": [
+        "default"
+      ],
+      "events": {}
+    },
+    "RMessageBarGroup": {
+      "source": "crates/rufluent/src/RMessageBarGroup.rv",
+      "rustImport": "use rufluent::views::RMessageBarGroup;",
+      "inputs": {
+        "animate": {
+          "type": "String",
+          "required": false
+        }
+      },
+      "models": [],
+      "slots": [
+        "default"
+      ],
+      "events": {}
+    },
+    "RMessageBarTitle": {
+      "source": "crates/rufluent/src/RMessageBarTitle.rv",
+      "rustImport": "use rufluent::views::RMessageBarTitle;",
+      "inputs": {},
+      "models": [],
+      "slots": [
+        "default"
+      ],
+      "events": {}
+    },
+    "RNav": {
+      "source": "crates/rufluent/src/RNav.rv",
+      "rustImport": "use rufluent::views::RNav;",
+      "inputs": {
+        "defaultOpenCategories": {
+          "type": "Vec<String>",
+          "required": false
+        },
+        "defaultSelectedCategoryValue": {
+          "type": "String",
+          "required": false
+        },
+        "defaultSelectedValue": {
+          "type": "String",
+          "required": false
+        },
+        "density": {
+          "type": "String",
+          "required": false
+        },
+        "multiple": {
+          "type": "bool",
+          "required": false
+        },
+        "openCategories": {
+          "type": "Vec<String>",
+          "required": false
+        },
+        "selectedCategoryValue": {
+          "type": "String",
+          "required": false
+        },
+        "selectedValue": {
+          "type": "String",
+          "required": false
+        }
+      },
+      "models": [],
+      "slots": [
+        "default"
+      ],
+      "events": {
+        "navCategoryItemToggle": {
+          "arguments": [
+            "String"
+          ]
+        },
+        "navItemSelect": {
+          "arguments": [
+            "String"
+          ]
+        },
+        "updateOpenCategories": {
+          "arguments": [
+            "Vec<String>"
+          ]
+        },
+        "updateSelectedCategoryValue": {
+          "arguments": [
+            "String"
+          ]
+        },
+        "updateSelectedValue": {
+          "arguments": [
+            "String"
+          ]
+        }
+      }
+    },
+    "RNavCategory": {
+      "source": "crates/rufluent/src/RNavCategory.rv",
+      "rustImport": "use rufluent::views::RNavCategory;",
+      "inputs": {
+        "value": {
+          "type": "String",
+          "required": true
+        }
+      },
+      "models": [],
+      "slots": [
+        "default"
+      ],
+      "events": {}
+    },
+    "RNavCategoryItem": {
+      "source": "crates/rufluent/src/RNavCategoryItem.rv",
+      "rustImport": "use rufluent::views::RNavCategoryItem;",
+      "inputs": {
+        "ariaLabel": {
+          "type": "String",
+          "required": false
+        },
+        "disabled": {
+          "type": "bool",
+          "required": false
+        }
+      },
+      "models": [],
+      "slots": [
+        "default",
+        "expandIcon",
+        "icon"
+      ],
+      "events": {}
+    },
+    "RNavCategoryItemProvider": {
+      "source": "crates/rufluent/src/RNavCategoryItemProvider.rv",
+      "rustImport": "use rufluent::views::RNavCategoryItemProvider;",
+      "inputs": {
+        "open": {
+          "type": "bool",
+          "required": false
+        }
+      },
+      "models": [],
+      "slots": [
+        "default"
+      ],
+      "events": {}
+    },
+    "RNavCategoryProvider": {
+      "source": "crates/rufluent/src/RNavCategoryProvider.rv",
+      "rustImport": "use rufluent::views::RNavCategoryProvider;",
+      "inputs": {
+        "open": {
+          "type": "bool",
+          "required": false
+        },
+        "value": {
+          "type": "String",
+          "required": true
+        }
+      },
+      "models": [],
+      "slots": [
+        "default"
+      ],
+      "events": {}
+    },
+    "RNavDivider": {
+      "source": "crates/rufluent/src/RNavDivider.rv",
+      "rustImport": "use rufluent::views::RNavDivider;",
+      "inputs": {},
+      "models": [],
+      "slots": [],
+      "events": {}
+    },
+    "RNavDrawer": {
+      "source": "crates/rufluent/src/RNavDrawer.rv",
+      "rustImport": "use rufluent::views::RNavDrawer;",
+      "inputs": {
+        "ariaLabel": {
+          "type": "String",
+          "required": true
+        },
+        "defaultSelectedValue": {
+          "type": "String",
+          "required": false
+        },
+        "open": {
+          "type": "bool",
+          "required": false
+        },
+        "position": {
+          "type": "String",
+          "required": false
+        },
+        "selectedValue": {
+          "type": "String",
+          "required": false
+        },
+        "size": {
+          "type": "String",
+          "required": false
+        },
+        "tabbable": {
+          "type": "bool",
+          "required": false
+        }
+      },
+      "models": [],
+      "slots": [
+        "default"
+      ],
+      "events": {
+        "navItemSelect": {
+          "arguments": [
+            "String"
+          ]
+        }
+      }
+    },
+    "RNavDrawerBody": {
+      "source": "crates/rufluent/src/RNavDrawerBody.rv",
+      "rustImport": "use rufluent::views::RNavDrawerBody;",
+      "inputs": {},
+      "models": [],
+      "slots": [
+        "default"
+      ],
+      "events": {}
+    },
+    "RNavDrawerFooter": {
+      "source": "crates/rufluent/src/RNavDrawerFooter.rv",
+      "rustImport": "use rufluent::views::RNavDrawerFooter;",
+      "inputs": {},
+      "models": [],
+      "slots": [
+        "default"
+      ],
+      "events": {}
+    },
+    "RNavDrawerHeader": {
+      "source": "crates/rufluent/src/RNavDrawerHeader.rv",
+      "rustImport": "use rufluent::views::RNavDrawerHeader;",
+      "inputs": {},
+      "models": [],
+      "slots": [
+        "default"
+      ],
+      "events": {}
+    },
+    "RNavItem": {
+      "source": "crates/rufluent/src/RNavItem.rv",
+      "rustImport": "use rufluent::views::RNavItem;",
+      "inputs": {
+        "ariaLabel": {
+          "type": "String",
+          "required": false
+        },
+        "disabled": {
+          "type": "bool",
+          "required": false
+        },
+        "href": {
+          "type": "String",
+          "required": false
+        },
+        "value": {
+          "type": "String",
+          "required": true
+        }
+      },
+      "models": [],
+      "slots": [
+        "default",
+        "icon"
+      ],
+      "events": {
+        "click": {
+          "arguments": [
+            "PointerEvent"
+          ],
+          "eventObjectIndex": 0
+        }
+      },
+      "usage": {
+        "example": "examples/nav/src/Controlled.rv",
+        "layout": [
+          "The button or link fills the entry width. A single 20px text line with vertical padding takes 40px by default or 28px with density=small on RNav.",
+          "The optional icon has a minimum box of 20 by 20px and a 16px gap to the label."
+        ],
+        "accessibility": [
+          "Supply the required value as a unique navigation ID. Give the item readable default content or an aria-label. The selected item exposes aria-current=page.",
+          "A nonempty href renders a link. Otherwise the item renders a button. Disabling a link removes its destination and sets aria-disabled."
+        ],
+        "keyboard": [
+          "Enter and Space activate enabled items. In a plain RNav, use Tab to move between items.",
+          "Inside RNavDrawerBody, ArrowUp and ArrowDown wrap across enabled items. Home and End jump to the first and last enabled items."
+        ],
+        "focus": "The inner button or link receives focus. RNavDrawerBody tracks the current item after focus enters unless its nav context sets tabbable to true.",
+        "binding": [
+          "On RNav, seed default-selected-value or control selected-value and update it when accepting a selection. @nav-item-select receives the selected String ID.",
+          "On RNavItem, @click forwards the original PointerEvent. RNav ignores a click whose default was prevented."
+        ],
+        "pitfalls": [
+          "Read the ID from the parent selection event. The item click handler receives an event object.",
+          "Moving focus in the drawer does not select a page. Activate the item to request selection."
+        ],
+        "tokens": [],
+        "composition": [
+          "Place RNavItem in RNav, optionally inside RNavDrawerBody. A labelled nav element can provide the navigation landmark.",
+          "Use the default slot for text and #icon for decorative content."
+        ]
+      }
+    },
+    "RNavProvider": {
+      "source": "crates/rufluent/src/RNavProvider.rv",
+      "rustImport": "use rufluent::views::RNavProvider;",
+      "inputs": {
+        "density": {
+          "type": "String",
+          "required": false
+        },
+        "openCategories": {
+          "type": "Vec<String>",
+          "required": false
+        },
+        "selectedCategoryValue": {
+          "type": "String",
+          "required": false
+        },
+        "selectedValue": {
+          "type": "String",
+          "required": false
+        },
+        "tabbable": {
+          "type": "bool",
+          "required": false
+        }
+      },
+      "models": [],
+      "slots": [
+        "default"
+      ],
+      "events": {}
+    },
+    "RNavSectionHeader": {
+      "source": "crates/rufluent/src/RNavSectionHeader.rv",
+      "rustImport": "use rufluent::views::RNavSectionHeader;",
+      "inputs": {},
+      "models": [],
+      "slots": [
+        "default"
+      ],
+      "events": {}
+    },
+    "RNavSubItem": {
+      "source": "crates/rufluent/src/RNavSubItem.rv",
+      "rustImport": "use rufluent::views::RNavSubItem;",
+      "inputs": {
+        "ariaLabel": {
+          "type": "String",
+          "required": false
+        },
+        "disabled": {
+          "type": "bool",
+          "required": false
+        },
+        "href": {
+          "type": "String",
+          "required": false
+        },
+        "value": {
+          "type": "String",
+          "required": true
+        }
+      },
+      "models": [],
+      "slots": [
+        "default"
+      ],
+      "events": {}
+    },
+    "RNavSubItemGroup": {
+      "source": "crates/rufluent/src/RNavSubItemGroup.rv",
+      "rustImport": "use rufluent::views::RNavSubItemGroup;",
+      "inputs": {},
+      "models": [],
+      "slots": [
+        "default"
+      ],
+      "events": {}
+    },
+    "ROption": {
+      "source": "crates/rufluent/src/ROption.rv",
+      "rustImport": "use rufluent::views::ROption;",
+      "inputs": {
+        "disabled": {
+          "type": "bool",
+          "required": false
+        },
+        "value": {
+          "type": "String",
+          "required": true
+        }
+      },
+      "models": [],
+      "slots": [
+        "default"
+      ],
+      "events": {}
+    },
+    "ROptionGroup": {
+      "source": "crates/rufluent/src/ROptionGroup.rv",
+      "rustImport": "use rufluent::views::ROptionGroup;",
+      "inputs": {
+        "label": {
+          "type": "String",
+          "required": false
+        }
+      },
+      "models": [],
+      "slots": [
+        "default"
+      ],
+      "events": {}
+    },
+    "ROverflow": {
+      "source": "crates/rufluent/src/ROverflow.rv",
+      "rustImport": "use rufluent::views::ROverflow;",
+      "inputs": {
+        "minimumVisible": {
+          "type": "i32",
+          "required": false
+        },
+        "moreLabel": {
+          "type": "String",
+          "required": true
+        },
+        "overflowAxis": {
+          "type": "String",
+          "required": false
+        },
+        "overflowDirection": {
+          "type": "String",
+          "required": false
+        },
+        "padding": {
+          "type": "i32",
+          "required": false
+        }
+      },
+      "models": [],
+      "slots": [
+        "default"
+      ],
+      "events": {
+        "more": {
+          "arguments": [
+            "Vec<String>"
+          ]
+        }
+      }
+    },
+    "ROverflowDivider": {
+      "source": "crates/rufluent/src/ROverflowDivider.rv",
+      "rustImport": "use rufluent::views::ROverflowDivider;",
+      "inputs": {
+        "groupId": {
+          "type": "String",
+          "required": true
+        }
+      },
+      "models": [],
+      "slots": [
+        "default"
+      ],
+      "events": {}
+    },
+    "ROverflowItem": {
+      "source": "crates/rufluent/src/ROverflowItem.rv",
+      "rustImport": "use rufluent::views::ROverflowItem;",
+      "inputs": {
+        "groupId": {
+          "type": "String",
+          "required": false
+        },
+        "itemId": {
+          "type": "String",
+          "required": true
+        },
+        "pinned": {
+          "type": "bool",
+          "required": false
+        },
+        "priority": {
+          "type": "i32",
+          "required": false
+        }
+      },
+      "models": [],
+      "slots": [
+        "default"
+      ],
+      "events": {}
+    },
+    "ROverflowReorderObserver": {
+      "source": "crates/rufluent/src/ROverflowReorderObserver.rv",
+      "rustImport": "use rufluent::views::ROverflowReorderObserver;",
+      "inputs": {},
+      "models": [],
+      "slots": [],
+      "events": {}
+    },
+    "ROverlayDrawer": {
+      "source": "crates/rufluent/src/ROverlayDrawer.rv",
+      "rustImport": "use rufluent::views::ROverlayDrawer;",
+      "inputs": {
+        "defaultOpen": {
+          "type": "bool",
+          "required": false
+        },
+        "open": {
+          "type": "bool",
+          "required": false
+        },
+        "position": {
+          "type": "String",
+          "required": false
+        },
+        "size": {
+          "type": "String",
+          "required": false
+        }
+      },
+      "models": [],
+      "slots": [
+        "default"
+      ],
+      "events": {
+        "openChange": {
+          "arguments": [
+            "bool",
+            "String"
+          ]
+        },
+        "updateOpen": {
+          "arguments": [
+            "bool"
+          ]
+        }
+      }
+    },
+    "RPersona": {
+      "source": "crates/rufluent/src/RPersona.rv",
+      "rustImport": "use rufluent::views::RPersona;",
+      "inputs": {
+        "avatarLabel": {
+          "type": "String",
+          "required": false
+        },
+        "image": {
+          "type": "String",
+          "required": false
+        },
+        "name": {
+          "type": "String",
+          "required": false
+        },
+        "presenceOnly": {
+          "type": "bool",
+          "required": false
+        },
+        "primaryText": {
+          "type": "String",
+          "required": false
+        },
+        "quaternaryText": {
+          "type": "String",
+          "required": false
+        },
+        "secondaryText": {
+          "type": "String",
+          "required": false
+        },
+        "size": {
+          "type": "String",
+          "required": false
+        },
+        "status": {
+          "type": "String",
+          "required": false
+        },
+        "tertiaryText": {
+          "type": "String",
+          "required": false
+        },
+        "textAlignment": {
+          "type": "String",
+          "required": false
+        },
+        "textPosition": {
+          "type": "String",
+          "required": false
+        }
+      },
+      "models": [],
+      "slots": [
+        "badgeIcon",
+        "primaryText",
+        "quaternaryText",
+        "secondaryText",
+        "tertiaryText"
+      ],
+      "events": {}
+    },
+    "RPopover": {
+      "source": "crates/rufluent/src/RPopover.rv",
+      "rustImport": "use rufluent::views::RPopover;",
+      "inputs": {
+        "appearance": {
+          "type": "String",
+          "required": false
+        },
+        "ariaLabel": {
+          "type": "String",
+          "required": false
+        },
+        "defaultOpen": {
+          "type": "bool",
+          "required": false
+        },
+        "disabled": {
+          "type": "bool",
+          "required": false
+        },
+        "open": {
+          "type": "bool",
+          "required": false
+        },
+        "positioning": {
+          "type": "String",
+          "required": false
+        },
+        "size": {
+          "type": "String",
+          "required": false
+        },
+        "withArrow": {
+          "type": "bool",
+          "required": false
+        }
+      },
+      "models": [],
+      "slots": [
+        "default",
+        "trigger"
+      ],
+      "events": {
+        "openChange": {
+          "arguments": [
+            "bool"
+          ]
+        },
+        "updateOpen": {
+          "arguments": [
+            "bool"
+          ]
+        }
+      }
+    },
+    "RPopoverProvider": {
+      "source": "crates/rufluent/src/RPopoverProvider.rv",
+      "rustImport": "use rufluent::views::RPopoverProvider;",
+      "inputs": {
+        "appearance": {
+          "type": "String",
+          "required": false
+        },
+        "open": {
+          "type": "bool",
+          "required": true
+        },
+        "size": {
+          "type": "String",
+          "required": false
+        }
+      },
+      "models": [],
+      "slots": [
+        "default"
+      ],
+      "events": {}
+    },
+    "RPopoverSurface": {
+      "source": "crates/rufluent/src/RPopoverSurface.rv",
+      "rustImport": "use rufluent::views::RPopoverSurface;",
+      "inputs": {
+        "appearance": {
+          "type": "String",
+          "required": false
+        },
+        "ariaLabel": {
+          "type": "String",
+          "required": false
+        },
+        "arrowSide": {
+          "type": "String",
+          "required": false
+        },
+        "arrowX": {
+          "type": "String",
+          "required": false
+        },
+        "arrowY": {
+          "type": "String",
+          "required": false
+        },
+        "positioning": {
+          "type": "String",
+          "required": false
+        },
+        "shift": {
+          "type": "String",
+          "required": false
+        },
+        "size": {
+          "type": "String",
+          "required": false
+        },
+        "withArrow": {
+          "type": "bool",
+          "required": false
+        }
+      },
+      "models": [],
+      "slots": [
+        "default"
+      ],
+      "events": {}
+    },
+    "RPopoverTrigger": {
+      "source": "crates/rufluent/src/RPopoverTrigger.rv",
+      "rustImport": "use rufluent::views::RPopoverTrigger;",
+      "inputs": {
+        "disabled": {
+          "type": "bool",
+          "required": false
+        },
+        "expanded": {
+          "type": "bool",
+          "required": false
+        }
+      },
+      "models": [],
+      "slots": [
+        "default"
+      ],
+      "events": {}
+    },
+    "RPortal": {
+      "source": "crates/rufluent/src/RPortal.rv",
+      "rustImport": "use rufluent::views::RPortal;",
+      "inputs": {
+        "mountNode": {
+          "type": "String",
+          "required": false
+        }
+      },
+      "models": [],
+      "slots": [
+        "default"
+      ],
+      "events": {
+        "click": {
+          "arguments": [
+            "PointerEvent"
+          ],
+          "eventObjectIndex": 0
+        }
+      }
+    },
+    "RPortalMountNodeProvider": {
+      "source": "crates/rufluent/src/RPortalMountNodeProvider.rv",
+      "rustImport": "use rufluent::views::RPortalMountNodeProvider;",
+      "inputs": {
+        "value": {
+          "type": "String",
+          "required": true
+        }
+      },
+      "models": [],
+      "slots": [
+        "default"
+      ],
+      "events": {}
+    },
+    "RPositioningConfigurationProvider": {
+      "source": "crates/rufluent/src/RPositioningConfigurationProvider.rv",
+      "rustImport": "use rufluent::views::RPositioningConfigurationProvider;",
+      "inputs": {
+        "positioning": {
+          "type": "String",
+          "required": false
+        }
+      },
+      "models": [],
+      "slots": [
+        "default"
+      ],
+      "events": {}
+    },
+    "RPresenceBadge": {
+      "source": "crates/rufluent/src/RPresenceBadge.rv",
+      "rustImport": "use rufluent::views::RPresenceBadge;",
+      "inputs": {
+        "ariaLabel": {
+          "type": "String",
+          "required": false
+        },
+        "outOfOffice": {
+          "type": "bool",
+          "required": false
+        },
+        "size": {
+          "type": "String",
+          "required": false
+        },
+        "status": {
+          "type": "String",
+          "required": false
+        }
+      },
+      "models": [],
+      "slots": [
+        "icon"
+      ],
+      "events": {}
+    },
+    "RPresenceGroup": {
+      "source": "crates/rufluent/src/RPresenceGroup.rv",
+      "rustImport": "use rufluent::views::RPresenceGroup;",
+      "inputs": {
+        "appearing": {
+          "type": "Vec<String>",
+          "required": true
+        },
+        "visible": {
+          "type": "Vec<String>",
+          "required": true
+        }
+      },
+      "models": [],
+      "slots": [
+        "default"
+      ],
+      "events": {}
+    },
+    "RProgressBar": {
+      "source": "crates/rufluent/src/RProgressBar.rv",
+      "rustImport": "use rufluent::views::RProgressBar;",
+      "inputs": {
+        "color": {
+          "type": "String",
+          "required": false
+        },
+        "max": {
+          "type": "f64",
+          "required": false
+        },
+        "shape": {
+          "type": "String",
+          "required": false
+        },
+        "thickness": {
+          "type": "String",
+          "required": false
+        },
+        "value": {
+          "type": "f64",
+          "required": false
+        }
+      },
+      "models": [],
+      "slots": [],
+      "events": {}
+    },
+    "RRadio": {
+      "source": "crates/rufluent/src/RRadio.rv",
+      "rustImport": "use rufluent::views::RRadio;",
+      "inputs": {
+        "ariaLabel": {
+          "type": "String",
+          "required": false
+        },
+        "ariaLabelledby": {
+          "type": "String",
+          "required": false
+        },
+        "checked": {
+          "type": "bool",
+          "required": false
+        },
+        "defaultChecked": {
+          "type": "bool",
+          "required": false
+        },
+        "disabled": {
+          "type": "bool",
+          "required": false
+        },
+        "inputId": {
+          "type": "String",
+          "required": false
+        },
+        "inputTabIndex": {
+          "type": "i32",
+          "required": false
+        },
+        "label": {
+          "type": "String",
+          "required": false
+        },
+        "labelPosition": {
+          "type": "String",
+          "required": false
+        },
+        "name": {
+          "type": "String",
+          "required": false
+        },
+        "required": {
+          "type": "bool",
+          "required": false
+        },
+        "value": {
+          "type": "String",
+          "required": true
+        }
+      },
+      "models": [],
+      "slots": [
+        "indicator"
+      ],
+      "events": {}
+    },
+    "RRadioGroup": {
+      "source": "crates/rufluent/src/RRadioGroup.rv",
+      "rustImport": "use rufluent::views::RRadioGroup;",
+      "inputs": {
+        "ariaLabel": {
+          "type": "String",
+          "required": false
+        },
+        "defaultValue": {
+          "type": "String",
+          "required": false
+        },
+        "disabled": {
+          "type": "bool",
+          "required": false
+        },
+        "layout": {
+          "type": "String",
+          "required": false
+        },
+        "name": {
+          "type": "String",
+          "required": false
+        },
+        "required": {
+          "type": "bool",
+          "required": false
+        },
+        "value": {
+          "type": "String",
+          "required": false
+        }
+      },
+      "models": [],
+      "slots": [
+        "default"
+      ],
+      "events": {
+        "updateValue": {
+          "arguments": [
+            "String"
+          ]
+        }
+      }
+    },
+    "RRadioGroupProvider": {
+      "source": "crates/rufluent/src/RRadioGroupProvider.rv",
+      "rustImport": "use rufluent::views::RRadioGroupProvider;",
+      "inputs": {
+        "ariaDescribedby": {
+          "type": "String",
+          "required": false
+        },
+        "defaultValue": {
+          "type": "String",
+          "required": false
+        },
+        "disabled": {
+          "type": "bool",
+          "required": false
+        },
+        "layout": {
+          "type": "String",
+          "required": false
+        },
+        "name": {
+          "type": "String",
+          "required": false
+        },
+        "required": {
+          "type": "bool",
+          "required": false
+        },
+        "value": {
+          "type": "String",
+          "required": false
+        }
+      },
+      "models": [],
+      "slots": [
+        "default"
+      ],
+      "events": {}
+    },
+    "RRating": {
+      "source": "crates/rufluent/src/RRating.rv",
+      "rustImport": "use rufluent::views::RRating;",
+      "inputs": {
+        "ariaLabel": {
+          "type": "String",
+          "required": true
+        },
+        "color": {
+          "type": "String",
+          "required": false
+        },
+        "defaultValue": {
+          "type": "f64",
+          "required": false
+        },
+        "max": {
+          "type": "i32",
+          "required": false
+        },
+        "name": {
+          "type": "String",
+          "required": false
+        },
+        "size": {
+          "type": "String",
+          "required": false
+        },
+        "step": {
+          "type": "f64",
+          "required": false
+        },
+        "value": {
+          "type": "f64",
+          "required": false
+        }
+      },
+      "models": [],
+      "slots": [],
+      "events": {
+        "updateValue": {
+          "arguments": [
+            "f64"
+          ]
+        }
+      }
+    },
+    "RRatingDisplay": {
+      "source": "crates/rufluent/src/RRatingDisplay.rv",
+      "rustImport": "use rufluent::views::RRatingDisplay;",
+      "inputs": {
+        "ariaLabel": {
+          "type": "String",
+          "required": false
+        },
+        "color": {
+          "type": "String",
+          "required": false
+        },
+        "compact": {
+          "type": "bool",
+          "required": false
+        },
+        "count": {
+          "type": "i32",
+          "required": false
+        },
+        "max": {
+          "type": "i32",
+          "required": false
+        },
+        "size": {
+          "type": "String",
+          "required": false
+        },
+        "value": {
+          "type": "f64",
+          "required": true
+        }
+      },
+      "models": [],
+      "slots": [],
+      "events": {}
+    },
+    "RRatingItem": {
+      "source": "crates/rufluent/src/RRatingItem.rv",
+      "rustImport": "use rufluent::views::RRatingItem;",
+      "inputs": {
+        "color": {
+          "type": "String",
+          "required": false
+        },
+        "name": {
+          "type": "String",
+          "required": false
+        },
+        "rating": {
+          "type": "f64",
+          "required": false
+        },
+        "selected": {
+          "type": "f64",
+          "required": false
+        },
+        "size": {
+          "type": "String",
+          "required": false
+        },
+        "step": {
+          "type": "f64",
+          "required": false
+        },
+        "value": {
+          "type": "i32",
+          "required": true
+        }
+      },
+      "models": [],
+      "slots": [],
+      "events": {}
+    },
+    "RRatingItemProvider": {
+      "source": "crates/rufluent/src/RRatingItemProvider.rv",
+      "rustImport": "use rufluent::views::RRatingItemProvider;",
+      "inputs": {
+        "color": {
+          "type": "String",
+          "required": false
+        },
+        "compact": {
+          "type": "bool",
+          "required": false
+        },
+        "hoveredValue": {
+          "type": "f64",
+          "required": false
+        },
+        "interactive": {
+          "type": "bool",
+          "required": false
+        },
+        "name": {
+          "type": "String",
+          "required": false
+        },
+        "size": {
+          "type": "String",
+          "required": false
+        },
+        "step": {
+          "type": "f64",
+          "required": false
+        },
+        "value": {
+          "type": "f64",
+          "required": false
+        }
+      },
+      "models": [],
+      "slots": [
+        "default"
+      ],
+      "events": {}
+    },
+    "RRendererProvider": {
+      "source": "crates/rufluent/src/RRendererProvider.rv",
+      "rustImport": "use rufluent::views::RRendererProvider;",
+      "inputs": {
+        "renderer": {
+          "type": "String",
+          "required": true
+        }
+      },
+      "models": [],
+      "slots": [
+        "default"
+      ],
+      "events": {}
+    },
+    "RSSRProvider": {
+      "source": "crates/rufluent/src/RSSRProvider.rv",
+      "rustImport": "use rufluent::views::RSSRProvider;",
+      "inputs": {},
+      "models": [],
+      "slots": [
+        "default"
+      ],
+      "events": {}
+    },
+    "RSearchBox": {
+      "source": "crates/rufluent/src/RSearchBox.rv",
+      "rustImport": "use rufluent::views::RSearchBox;",
+      "inputs": {
+        "appearance": {
+          "type": "String",
+          "required": false
+        },
+        "disabled": {
+          "type": "bool",
+          "required": false
+        },
+        "inputId": {
+          "type": "String",
+          "required": false
+        },
+        "invalid": {
+          "type": "bool",
+          "required": false
+        },
+        "label": {
+          "type": "String",
+          "required": false
+        },
+        "placeholder": {
+          "type": "String",
+          "required": false
+        },
+        "readOnly": {
+          "type": "bool",
+          "required": false
+        },
+        "required": {
+          "type": "bool",
+          "required": false
+        },
+        "size": {
+          "type": "String",
+          "required": false
+        },
+        "modelValue": {
+          "type": "String",
+          "required": false
+        }
+      },
+      "models": [
+        "modelValue"
+      ],
+      "slots": [],
+      "events": {
+        "update:modelValue": {
+          "arguments": [
+            "String"
+          ]
+        }
+      },
+      "usage": {
+        "example": "examples/search/src/Events.rv",
+        "layout": [
+          "The root uses 100% width up to 468px. Its minimum height is 32px by default, 24px for small and 40px for large.",
+          "The editor can shrink to zero minimum width. Focus reserves space for the clear button."
+        ],
+        "accessibility": [
+          "Use label for the search input's aria-label or supply a labelled RField. Keep the placeholder as a hint.",
+          "Use required and invalid for form state. read-only keeps the value available for focus while preventing edits and clearing."
+        ],
+        "keyboard": [
+          "Tab reaches the enabled search input and skips the clear button. Enter commits an edited query and triggers search.",
+          "Escape clears a nonempty editable query and triggers search. An already empty query stays empty."
+        ],
+        "focus": "Set a unique input-id. After mount, call tasks.host().document().get_element_by_id(id) and call focus() on the returned input when present and enabled. The clear action returns focus to that input.",
+        "binding": [
+          "Use v-model for a String query or bind model-value and handle @update:modelValue. The clear button requests an empty string.",
+          "Listen for native input, change or search events separately. Read the editor text from the event target."
+        ],
+        "pitfalls": [
+          "The root is a wrapper. Use input-id for the actual editor. When RField supplies a control-id, keep any explicit input-id consistent with it.",
+          "The clear button requests a model update directly. Avoid relying on a synthetic input event from the button."
+        ],
+        "tokens": [],
+        "composition": [
+          "RField supplies the label and description associations, size, required and invalid defaults. The search icon, editor and clear button are built in."
+        ]
+      }
+    },
+    "RSelect": {
+      "source": "crates/rufluent/src/RSelect.rv",
+      "rustImport": "use rufluent::views::RSelect;",
+      "inputs": {
+        "appearance": {
+          "type": "String",
+          "required": false
+        },
+        "defaultValue": {
+          "type": "String",
+          "required": false
+        },
+        "disabled": {
+          "type": "bool",
+          "required": false
+        },
+        "inputId": {
+          "type": "String",
+          "required": false
+        },
+        "invalid": {
+          "type": "bool",
+          "required": false
+        },
+        "label": {
+          "type": "String",
+          "required": false
+        },
+        "required": {
+          "type": "bool",
+          "required": false
+        },
+        "selectTabIndex": {
+          "type": "i32",
+          "required": false
+        },
+        "size": {
+          "type": "String",
+          "required": false
+        },
+        "value": {
+          "type": "String",
+          "required": false
+        }
+      },
+      "models": [],
+      "slots": [
+        "default",
+        "icon"
+      ],
+      "events": {
+        "updateValue": {
+          "arguments": [
+            "String"
+          ]
+        }
+      }
+    },
+    "RSkeleton": {
+      "source": "crates/rufluent/src/RSkeleton.rv",
+      "rustImport": "use rufluent::views::RSkeleton;",
+      "inputs": {
+        "animation": {
+          "type": "String",
+          "required": false
+        },
+        "appearance": {
+          "type": "String",
+          "required": false
+        },
+        "ariaLabel": {
+          "type": "String",
+          "required": true
+        },
+        "shape": {
+          "type": "String",
+          "required": false
+        },
+        "size": {
+          "type": "i32",
+          "required": false
+        }
+      },
+      "models": [],
+      "slots": [
+        "default"
+      ],
+      "events": {}
+    },
+    "RSkeletonContextProvider": {
+      "source": "crates/rufluent/src/RSkeletonContextProvider.rv",
+      "rustImport": "use rufluent::views::RSkeletonContextProvider;",
+      "inputs": {
+        "animation": {
+          "type": "String",
+          "required": false
+        },
+        "appearance": {
+          "type": "String",
+          "required": false
+        },
+        "shape": {
+          "type": "String",
+          "required": false
+        },
+        "size": {
+          "type": "i32",
+          "required": false
+        }
+      },
+      "models": [],
+      "slots": [
+        "default"
+      ],
+      "events": {}
+    },
+    "RSkeletonItem": {
+      "source": "crates/rufluent/src/RSkeletonItem.rv",
+      "rustImport": "use rufluent::views::RSkeletonItem;",
+      "inputs": {
+        "animation": {
+          "type": "String",
+          "required": false
+        },
+        "appearance": {
+          "type": "String",
+          "required": false
+        },
+        "shape": {
+          "type": "String",
+          "required": false
+        },
+        "size": {
+          "type": "i32",
+          "required": false
+        }
+      },
+      "models": [],
+      "slots": [],
+      "events": {}
+    },
+    "RSlider": {
+      "source": "crates/rufluent/src/RSlider.rv",
+      "rustImport": "use rufluent::views::RSlider;",
+      "inputs": {
+        "defaultValue": {
+          "type": "f64",
+          "required": false
+        },
+        "disabled": {
+          "type": "bool",
+          "required": false
+        },
+        "inputId": {
+          "type": "String",
+          "required": false
+        },
+        "label": {
+          "type": "String",
+          "required": false
+        },
+        "max": {
+          "type": "f64",
+          "required": false
+        },
+        "min": {
+          "type": "f64",
+          "required": false
+        },
+        "size": {
+          "type": "String",
+          "required": false
+        },
+        "step": {
+          "type": "f64",
+          "required": false
+        },
+        "value": {
+          "type": "f64",
+          "required": false
+        },
+        "vertical": {
+          "type": "bool",
+          "required": false
+        }
+      },
+      "models": [],
+      "slots": [],
+      "events": {
+        "updateValue": {
+          "arguments": [
+            "f64"
+          ]
+        }
+      }
+    },
+    "RSpinButton": {
+      "source": "crates/rufluent/src/RSpinButton.rv",
+      "rustImport": "use rufluent::views::RSpinButton;",
+      "inputs": {
+        "appearance": {
+          "type": "String",
+          "required": false
+        },
+        "decrementLabel": {
+          "type": "String",
+          "required": false
+        },
+        "defaultEmpty": {
+          "type": "bool",
+          "required": false
+        },
+        "defaultValue": {
+          "type": "f64",
+          "required": false
+        },
+        "disabled": {
+          "type": "bool",
+          "required": false
+        },
+        "displayValue": {
+          "type": "String",
+          "required": false
+        },
+        "empty": {
+          "type": "bool",
+          "required": false
+        },
+        "incrementLabel": {
+          "type": "String",
+          "required": false
+        },
+        "inputId": {
+          "type": "String",
+          "required": false
+        },
+        "inputTabIndex": {
+          "type": "i32",
+          "required": false
+        },
+        "invalid": {
+          "type": "bool",
+          "required": false
+        },
+        "label": {
+          "type": "String",
+          "required": false
+        },
+        "max": {
+          "type": "f64",
+          "required": false
+        },
+        "min": {
+          "type": "f64",
+          "required": false
+        },
+        "precision": {
+          "type": "i32",
+          "required": false
+        },
+        "readOnly": {
+          "type": "bool",
+          "required": false
+        },
+        "required": {
+          "type": "bool",
+          "required": false
+        },
+        "size": {
+          "type": "String",
+          "required": false
+        },
+        "step": {
+          "type": "f64",
+          "required": false
+        },
+        "stepPage": {
+          "type": "f64",
+          "required": false
+        },
+        "textCommit": {
+          "type": "bool",
+          "required": false
+        },
+        "value": {
+          "type": "f64",
+          "required": false
+        }
+      },
+      "models": [],
+      "slots": [],
+      "events": {
+        "updateDisplayValue": {
+          "arguments": [
+            "String"
+          ]
+        },
+        "updateValue": {
+          "arguments": [
+            "f64"
+          ]
+        }
+      }
+    },
+    "RSpinner": {
+      "source": "crates/rufluent/src/RSpinner.rv",
+      "rustImport": "use rufluent::views::RSpinner;",
+      "inputs": {
+        "appearance": {
+          "type": "String",
+          "required": false
+        },
+        "delay": {
+          "type": "i32",
+          "required": false
+        },
+        "label": {
+          "type": "String",
+          "required": false
+        },
+        "labelPosition": {
+          "type": "String",
+          "required": false
+        },
+        "size": {
+          "type": "String",
+          "required": false
+        }
+      },
+      "models": [],
+      "slots": [],
+      "events": {}
+    },
+    "RSplitButton": {
+      "source": "crates/rufluent/src/RSplitButton.rv",
+      "rustImport": "use rufluent::views::RSplitButton;",
+      "inputs": {
+        "appearance": {
+          "type": "String",
+          "required": false
+        },
+        "ariaLabel": {
+          "type": "String",
+          "required": false
+        },
+        "disabled": {
+          "type": "bool",
+          "required": false
+        },
+        "expanded": {
+          "type": "bool",
+          "required": false
+        },
+        "iconPosition": {
+          "type": "String",
+          "required": false
+        },
+        "menuLabel": {
+          "type": "String",
+          "required": false
+        },
+        "shape": {
+          "type": "String",
+          "required": false
+        },
+        "size": {
+          "type": "String",
+          "required": false
+        }
+      },
+      "models": [],
+      "slots": [
+        "default",
+        "icon",
+        "menuIcon"
+      ],
+      "events": {
+        "menuClick": {
+          "arguments": [
+            "PointerEvent"
+          ],
+          "eventObjectIndex": 0
+        },
+        "primaryClick": {
+          "arguments": [
+            "PointerEvent"
+          ],
+          "eventObjectIndex": 0
+        }
+      }
+    },
+    "RSplitNavItem": {
+      "source": "crates/rufluent/src/RSplitNavItem.rv",
+      "rustImport": "use rufluent::views::RSplitNavItem;",
+      "inputs": {
+        "actionLabel": {
+          "type": "String",
+          "required": false
+        },
+        "checked": {
+          "type": "bool",
+          "required": false
+        },
+        "defaultChecked": {
+          "type": "bool",
+          "required": false
+        },
+        "disabled": {
+          "type": "bool",
+          "required": false
+        },
+        "href": {
+          "type": "String",
+          "required": false
+        },
+        "toggleLabel": {
+          "type": "String",
+          "required": false
+        },
+        "value": {
+          "type": "String",
+          "required": true
+        }
+      },
+      "models": [],
+      "slots": [
+        "actionIcon",
+        "default",
+        "toggleIcon"
+      ],
+      "events": {
+        "actionClick": {
+          "arguments": [
+            "PointerEvent"
+          ],
+          "eventObjectIndex": 0
+        },
+        "toggleClick": {
+          "arguments": [
+            "PointerEvent"
+          ],
+          "eventObjectIndex": 0
+        },
+        "updateChecked": {
+          "arguments": [
+            "bool"
+          ]
+        }
+      }
+    },
+    "RSubtitle1": {
+      "source": "crates/rufluent/src/typography/RSubtitle1.rv",
+      "rustImport": "use rufluent::views::RSubtitle1;",
+      "inputs": {},
+      "models": [],
+      "slots": [
+        "default"
+      ],
+      "events": {}
+    },
+    "RSubtitle2": {
+      "source": "crates/rufluent/src/typography/RSubtitle2.rv",
+      "rustImport": "use rufluent::views::RSubtitle2;",
+      "inputs": {},
+      "models": [],
+      "slots": [
+        "default"
+      ],
+      "events": {}
+    },
+    "RSubtitle2Stronger": {
+      "source": "crates/rufluent/src/typography/RSubtitle2Stronger.rv",
+      "rustImport": "use rufluent::views::RSubtitle2Stronger;",
+      "inputs": {},
+      "models": [],
+      "slots": [
+        "default"
+      ],
+      "events": {}
+    },
+    "RSwatchPicker": {
+      "source": "crates/rufluent/src/RSwatchPicker.rv",
+      "rustImport": "use rufluent::views::RSwatchPicker;",
+      "inputs": {
+        "ariaLabel": {
+          "type": "String",
+          "required": true
+        },
+        "defaultSelectedValue": {
+          "type": "String",
+          "required": false
+        },
+        "focusMode": {
+          "type": "String",
+          "required": false
+        },
+        "layout": {
+          "type": "String",
+          "required": false
+        },
+        "selectedValue": {
+          "type": "String",
+          "required": false
+        },
+        "shape": {
+          "type": "String",
+          "required": false
+        },
+        "size": {
+          "type": "String",
+          "required": false
+        },
+        "spacing": {
+          "type": "String",
+          "required": false
+        }
+      },
+      "models": [],
+      "slots": [
+        "default"
+      ],
+      "events": {
+        "selectionChange": {
+          "arguments": [
+            "String",
+            "String"
+          ]
+        },
+        "updateSelectedValue": {
+          "arguments": [
+            "String"
+          ]
+        }
+      }
+    },
+    "RSwatchPickerProvider": {
+      "source": "crates/rufluent/src/RSwatchPickerProvider.rv",
+      "rustImport": "use rufluent::views::RSwatchPickerProvider;",
+      "inputs": {
+        "isGrid": {
+          "type": "bool",
+          "required": false
+        },
+        "selectedValue": {
+          "type": "String",
+          "required": false
+        },
+        "shape": {
+          "type": "String",
+          "required": false
+        },
+        "size": {
+          "type": "String",
+          "required": false
+        },
+        "spacing": {
+          "type": "String",
+          "required": false
+        }
+      },
+      "models": [],
+      "slots": [
+        "default"
+      ],
+      "events": {}
+    },
+    "RSwatchPickerRow": {
+      "source": "crates/rufluent/src/RSwatchPickerRow.rv",
+      "rustImport": "use rufluent::views::RSwatchPickerRow;",
+      "inputs": {},
+      "models": [],
+      "slots": [
+        "default"
+      ],
+      "events": {}
+    },
+    "RSwitch": {
+      "source": "crates/rufluent/src/RSwitch.rv",
+      "rustImport": "use rufluent::views::RSwitch;",
+      "inputs": {
+        "ariaLabel": {
+          "type": "String",
+          "required": false
+        },
+        "checked": {
+          "type": "bool",
+          "required": false
+        },
+        "defaultChecked": {
+          "type": "bool",
+          "required": false
+        },
+        "disabled": {
+          "type": "bool",
+          "required": false
+        },
+        "disabledFocusable": {
+          "type": "bool",
+          "required": false
+        },
+        "inputId": {
+          "type": "String",
+          "required": false
+        },
+        "label": {
+          "type": "String",
+          "required": false
+        },
+        "labelPosition": {
+          "type": "String",
+          "required": false
+        },
+        "required": {
+          "type": "bool",
+          "required": false
+        },
+        "size": {
+          "type": "String",
+          "required": false
+        }
+      },
+      "models": [],
+      "slots": [
+        "indicator"
+      ],
+      "events": {
+        "updateChecked": {
+          "arguments": [
+            "bool"
+          ]
+        }
+      },
+      "usage": {
+        "example": "examples/switches/src/App.rv",
+        "layout": [
+          "The track keeps its size. It measures 40 by 20px by default and 32 by 16px with size=small.",
+          "The default label follows the track. Use label-position=before or above to move it. With a side label the input width is 56px by default or 48px for small."
+        ],
+        "accessibility": [
+          "Give the switch a label, aria-label or labelled RField. The native checkbox input exposes role switch and a boolean checked state.",
+          "Use disabled to skip the control in normal keyboard navigation. Use disabled-focusable to expose aria-disabled while preserving keyboard focus."
+        ],
+        "keyboard": [
+          "Space toggles the focused switch. A disabled-focusable switch cancels click activation and the Space and Enter key defaults."
+        ],
+        "focus": "The input receives focus and can be addressed by input-id. The wrapper draws the keyboard focus outline.",
+        "binding": [
+          "For controlled state, bind checked and accept or reject the bool from @update:checked. For local state, leave checked unset and set default-checked.",
+          "A native change event carries the input target. The separate @update:checked request carries the proposed value."
+        ],
+        "pitfalls": [
+          "The on track uses the compound brand background and its hover and pressed variants. The on thumb uses the inverted neutral foreground.",
+          "The off thumb and track border use accessible neutral strokes. Changing only the regular brand background leaves these states unchanged."
+        ],
+        "tokens": [
+          "--colorCompoundBrandBackground",
+          "--colorCompoundBrandBackgroundHover",
+          "--colorCompoundBrandBackgroundPressed",
+          "--colorNeutralForegroundInverted",
+          "--colorNeutralForeground1",
+          "--colorNeutralForegroundDisabled",
+          "--colorNeutralBackgroundDisabled",
+          "--colorNeutralStrokeAccessible",
+          "--colorNeutralStrokeAccessibleHover",
+          "--colorNeutralStrokeAccessiblePressed",
+          "--colorNeutralStrokeDisabled",
+          "--colorTransparentStroke",
+          "--colorTransparentStrokeInteractive",
+          "--colorTransparentStrokeDisabled",
+          "--colorStrokeFocus2",
+          "--colorPaletteRedForeground3"
+        ],
+        "composition": [
+          "RField can supply the input ID, label association, description and required state. The label prop renders an associated RLabel.",
+          "The optional #indicator slot replaces the thumb inside the decorative track."
+        ]
+      }
+    },
+    "RTab": {
+      "source": "crates/rufluent/src/RTab.rv",
+      "rustImport": "use rufluent::views::RTab;",
+      "inputs": {
+        "ariaLabel": {
+          "type": "String",
+          "required": false
+        },
+        "disabled": {
+          "type": "bool",
+          "required": false
+        },
+        "value": {
+          "type": "String",
+          "required": true
+        }
+      },
+      "models": [],
+      "slots": [
+        "default",
+        "icon"
+      ],
+      "events": {}
+    },
+    "RTabList": {
+      "source": "crates/rufluent/src/RTabList.rv",
+      "rustImport": "use rufluent::views::RTabList;",
+      "inputs": {
+        "appearance": {
+          "type": "String",
+          "required": false
+        },
+        "ariaLabel": {
+          "type": "String",
+          "required": true
+        },
+        "defaultSelectedValue": {
+          "type": "String",
+          "required": false
+        },
+        "disabled": {
+          "type": "bool",
+          "required": false
+        },
+        "selectTabOnFocus": {
+          "type": "bool",
+          "required": false
+        },
+        "selectedValue": {
+          "type": "String",
+          "required": false
+        },
+        "size": {
+          "type": "String",
+          "required": false
+        },
+        "vertical": {
+          "type": "bool",
+          "required": false
+        }
+      },
+      "models": [],
+      "slots": [
+        "default"
+      ],
+      "events": {
+        "tabSelect": {
+          "arguments": [
+            "String"
+          ]
+        },
+        "updateSelectedValue": {
+          "arguments": [
+            "String"
+          ]
+        }
+      }
+    },
+    "RTabListProvider": {
+      "source": "crates/rufluent/src/RTabListProvider.rv",
+      "rustImport": "use rufluent::views::RTabListProvider;",
+      "inputs": {
+        "appearance": {
+          "type": "String",
+          "required": false
+        },
+        "disabled": {
+          "type": "bool",
+          "required": false
+        },
+        "selectedValue": {
+          "type": "String",
+          "required": false
+        },
+        "size": {
+          "type": "String",
+          "required": false
+        },
+        "vertical": {
+          "type": "bool",
+          "required": false
+        }
+      },
+      "models": [],
+      "slots": [
+        "default"
+      ],
+      "events": {}
+    },
+    "RTable": {
+      "source": "crates/rufluent/src/RTable.rv",
+      "rustImport": "use rufluent::views::RTable;",
+      "inputs": {
+        "ariaLabel": {
+          "type": "String",
+          "required": false
+        },
+        "size": {
+          "type": "String",
+          "required": false
+        },
+        "sortable": {
+          "type": "bool",
+          "required": false
+        }
+      },
+      "models": [],
+      "slots": [
+        "default"
+      ],
+      "events": {}
+    },
+    "RTableBody": {
+      "source": "crates/rufluent/src/RTableBody.rv",
+      "rustImport": "use rufluent::views::RTableBody;",
+      "inputs": {},
+      "models": [],
+      "slots": [
+        "default"
+      ],
+      "events": {}
+    },
+    "RTableCell": {
+      "source": "crates/rufluent/src/RTableCell.rv",
+      "rustImport": "use rufluent::views::RTableCell;",
+      "inputs": {},
+      "models": [],
+      "slots": [
+        "default"
+      ],
+      "events": {}
+    },
+    "RTableCellActions": {
+      "source": "crates/rufluent/src/RTableCellActions.rv",
+      "rustImport": "use rufluent::views::RTableCellActions;",
+      "inputs": {
+        "visible": {
+          "type": "bool",
+          "required": false
+        }
+      },
+      "models": [],
+      "slots": [
+        "default"
+      ],
+      "events": {}
+    },
+    "RTableCellLayout": {
+      "source": "crates/rufluent/src/RTableCellLayout.rv",
+      "rustImport": "use rufluent::views::RTableCellLayout;",
+      "inputs": {
+        "appearance": {
+          "type": "String",
+          "required": false
+        },
+        "truncate": {
+          "type": "bool",
+          "required": false
+        }
+      },
+      "models": [],
+      "slots": [
+        "default",
+        "description",
+        "media"
+      ],
+      "events": {}
+    },
+    "RTableContextProvider": {
+      "source": "crates/rufluent/src/RTableContextProvider.rv",
+      "rustImport": "use rufluent::views::RTableContextProvider;",
+      "inputs": {
+        "size": {
+          "type": "String",
+          "required": false
+        },
+        "sortable": {
+          "type": "bool",
+          "required": false
+        }
+      },
+      "models": [],
+      "slots": [
+        "default"
+      ],
+      "events": {}
+    },
+    "RTableHeader": {
+      "source": "crates/rufluent/src/RTableHeader.rv",
+      "rustImport": "use rufluent::views::RTableHeader;",
+      "inputs": {},
+      "models": [],
+      "slots": [
+        "default"
+      ],
+      "events": {}
+    },
+    "RTableHeaderCell": {
+      "source": "crates/rufluent/src/RTableHeaderCell.rv",
+      "rustImport": "use rufluent::views::RTableHeaderCell;",
+      "inputs": {
+        "sortDirection": {
+          "type": "String",
+          "required": false
+        },
+        "sortable": {
+          "type": "bool",
+          "required": false
+        },
+        "width": {
+          "type": "i32",
+          "required": false
+        }
+      },
+      "models": [],
+      "slots": [
+        "aside",
+        "default",
+        "sortIcon"
+      ],
+      "events": {},
+      "usage": {
+        "example": "examples/tables/src/Sort.rv",
+        "layout": [
+          "Bind width as an integer number of CSS pixels. Omit it to let the fixed table layout allocate the column.",
+          "The cell has 8px horizontal padding on each side. The content or sort button has a 32px minimum height."
+        ],
+        "accessibility": [
+          "The cell renders a th with scope=col. Supply a readable column name in the default slot.",
+          "Sortable headers expose aria-sort. Use ascending or descending on the sorted column. Unset sort-direction defaults to none on sortable columns."
+        ],
+        "keyboard": [
+          "Tab reaches the sort button when sorting is enabled. Enter and Space activate the button."
+        ],
+        "focus": "The inner sort button receives focus. The header cell draws a keyboard focus outline. A plain header has no built-in tab stop.",
+        "binding": [
+          "Set sortable on RTable or override it per header. Sorting defaults to off.",
+          "Handle @click in the caller, reorder the data and bind sort-direction to the result. Clear the previous column's direction when changing columns."
+        ],
+        "pitfalls": [
+          "A width such as 135px is a CSS string. Bind the integer 135 to the width prop.",
+          "Setting sort-direction alone neither enables sorting nor changes the data order."
+        ],
+        "tokens": [
+          "--colorStrokeFocus2",
+          "--colorSubtleBackgroundHover",
+          "--colorSubtleBackgroundPressed",
+          "--colorNeutralForeground1Hover",
+          "--colorNeutralForeground1Pressed"
+        ],
+        "composition": [
+          "Place RTableHeaderCell inside an RTableRow under RTableHeader. Use #sortIcon to replace the arrow on a sorted column and #aside for a separate control such as RTableResizeHandle."
+        ]
+      }
+    },
+    "RTableHeaderContextProvider": {
+      "source": "crates/rufluent/src/RTableHeaderContextProvider.rv",
+      "rustImport": "use rufluent::views::RTableHeaderContextProvider;",
+      "inputs": {
+        "value": {
+          "type": "String",
+          "required": true
+        }
+      },
+      "models": [],
+      "slots": [
+        "default"
+      ],
+      "events": {}
+    },
+    "RTableResizeHandle": {
+      "source": "crates/rufluent/src/RTableResizeHandle.rv",
+      "rustImport": "use rufluent::views::RTableResizeHandle;",
+      "inputs": {
+        "active": {
+          "type": "bool",
+          "required": true
+        },
+        "ariaLabel": {
+          "type": "String",
+          "required": false
+        },
+        "ariaValuetext": {
+          "type": "String",
+          "required": false
+        },
+        "width": {
+          "type": "i32",
+          "required": true
+        }
+      },
+      "models": [],
+      "slots": [],
+      "events": {
+        "click": {
+          "arguments": [
+            "PointerEvent"
+          ],
+          "eventObjectIndex": 0
+        },
+        "finish": {
+          "arguments": []
+        },
+        "resize": {
+          "arguments": [
+            "i32"
+          ]
+        }
+      }
+    },
+    "RTableRow": {
+      "source": "crates/rufluent/src/RTableRow.rv",
+      "rustImport": "use rufluent::views::RTableRow;",
+      "inputs": {
+        "appearance": {
+          "type": "String",
+          "required": false
+        }
+      },
+      "models": [],
+      "slots": [
+        "default"
+      ],
+      "events": {},
+      "usage": {
+        "example": "examples/tables/src/Sort.rv",
+        "layout": [
+          "RTable uses full width, fixed table layout and collapsed borders. Columns follow the table layout. A row has no independent fixed height.",
+          "RTableCell uses a 44px height by default, 34px for small and 24px for extra-small. The extra-small row uses 12px text and removes its bottom border."
+        ],
+        "accessibility": [
+          "Use a native table structure with an accessible name on RTable. The row renders a tr. Give header cells meaningful column labels."
+        ],
+        "keyboard": [
+          "The row has no built-in selection or arrow-key behavior. Tab reaches focusable controls inside its cells."
+        ],
+        "focus": "Focus a control in a cell. Keyboard focus within the row reveals selection controls and cell actions.",
+        "binding": [
+          "Bind appearance to brand or neutral for a highlighted row. Maintain selection state in the caller and expose it through a selection control when needed.",
+          "RTable provides the size. RTableHeader supplies the header context independently of appearance."
+        ],
+        "pitfalls": [
+          "Keep application selectors scoped. A global .heading rule can add a gap to header rows and shift column starts.",
+          "Appearance changes the visual treatment only. It does not select or sort rows."
+        ],
+        "tokens": [
+          "--colorNeutralForeground1",
+          "--colorNeutralForeground1Hover",
+          "--colorNeutralForeground1Pressed",
+          "--colorNeutralStroke2",
+          "--colorNeutralStrokeOnBrand",
+          "--colorBrandBackground2",
+          "--colorSubtleBackgroundSelected",
+          "--colorSubtleBackgroundHover",
+          "--colorSubtleBackgroundPressed",
+          "--colorTransparentStrokeInteractive"
+        ],
+        "composition": [
+          "Use RTableHeader with RTableRow and RTableHeaderCell for column headings. Use RTableBody with RTableRow and RTableCell for data."
+        ]
+      }
+    },
+    "RTableRowIdContextProvider": {
+      "source": "crates/rufluent/src/RTableRowIdContextProvider.rv",
+      "rustImport": "use rufluent::views::RTableRowIdContextProvider;",
+      "inputs": {
+        "value": {
+          "type": "String",
+          "required": true
+        }
+      },
+      "models": [],
+      "slots": [
+        "default"
+      ],
+      "events": {}
+    },
+    "RTableSelectionCell": {
+      "source": "crates/rufluent/src/RTableSelectionCell.rv",
+      "rustImport": "use rufluent::views::RTableSelectionCell;",
+      "inputs": {
+        "checked": {
+          "type": "bool",
+          "required": false
+        },
+        "indeterminate": {
+          "type": "bool",
+          "required": false
+        },
+        "indicatorLabel": {
+          "type": "String",
+          "required": false
+        },
+        "invisible": {
+          "type": "bool",
+          "required": false
+        },
+        "subtle": {
+          "type": "bool",
+          "required": false
+        },
+        "type": {
+          "type": "String",
+          "required": false
+        }
+      },
+      "models": [],
+      "slots": [],
+      "events": {}
+    },
+    "RTag": {
+      "source": "crates/rufluent/src/RTag.rv",
+      "rustImport": "use rufluent::views::RTag;",
+      "inputs": {
+        "appearance": {
+          "type": "String",
+          "required": false
+        },
+        "ariaLabel": {
+          "type": "String",
+          "required": false
+        },
+        "disabled": {
+          "type": "bool",
+          "required": false
+        },
+        "dismissible": {
+          "type": "bool",
+          "required": false
+        },
+        "selected": {
+          "type": "bool",
+          "required": false
+        },
+        "shape": {
+          "type": "String",
+          "required": false
+        },
+        "size": {
+          "type": "String",
+          "required": false
+        },
+        "value": {
+          "type": "String",
+          "required": false
+        }
+      },
+      "models": [],
+      "slots": [
+        "default",
+        "dismissIcon",
+        "icon",
+        "media",
+        "secondaryText"
+      ],
+      "events": {}
+    },
+    "RTagGroup": {
+      "source": "crates/rufluent/src/RTagGroup.rv",
+      "rustImport": "use rufluent::views::RTagGroup;",
+      "inputs": {
+        "appearance": {
+          "type": "String",
+          "required": false
+        },
+        "ariaLabel": {
+          "type": "String",
+          "required": false
+        },
+        "defaultSelectedValues": {
+          "type": "Vec<String>",
+          "required": false
+        },
+        "disabled": {
+          "type": "bool",
+          "required": false
+        },
+        "dismissible": {
+          "type": "bool",
+          "required": false
+        },
+        "selectable": {
+          "type": "bool",
+          "required": false
+        },
+        "selectedValues": {
+          "type": "Vec<String>",
+          "required": false
+        },
+        "size": {
+          "type": "String",
+          "required": false
+        }
+      },
+      "models": [],
+      "slots": [
+        "default"
+      ],
+      "events": {
+        "dismiss": {
+          "arguments": [
+            "String"
+          ]
+        },
+        "tagSelect": {
+          "arguments": [
+            "String"
+          ]
+        }
+      }
+    },
+    "RTagPicker": {
+      "source": "crates/rufluent/src/RTagPicker.rv",
+      "rustImport": "use rufluent::views::RTagPicker;",
+      "inputs": {
+        "appearance": {
+          "type": "String",
+          "required": false
+        },
+        "defaultSelectedOptions": {
+          "type": "Vec<String>",
+          "required": false
+        },
+        "selectedOptions": {
+          "type": "Vec<String>",
+          "required": false
+        },
+        "size": {
+          "type": "String",
+          "required": false
+        }
+      },
+      "models": [],
+      "slots": [
+        "default",
+        "list"
+      ],
+      "events": {
+        "openChange": {
+          "arguments": [
+            "bool"
+          ]
+        },
+        "optionSelect": {
+          "arguments": [
+            "String",
+            "Vec<String>"
+          ]
+        },
+        "updateSelectedOptions": {
+          "arguments": [
+            "Vec<String>"
+          ]
+        }
+      }
+    },
+    "RTagPickerButton": {
+      "source": "crates/rufluent/src/RTagPickerButton.rv",
+      "rustImport": "use rufluent::views::RTagPickerButton;",
+      "inputs": {
+        "ariaLabel": {
+          "type": "String",
+          "required": true
+        },
+        "placeholder": {
+          "type": "String",
+          "required": true
+        }
+      },
+      "models": [],
+      "slots": [],
+      "events": {}
+    },
+    "RTagPickerControl": {
+      "source": "crates/rufluent/src/RTagPickerControl.rv",
+      "rustImport": "use rufluent::views::RTagPickerControl;",
+      "inputs": {
+        "ariaLabel": {
+          "type": "String",
+          "required": true
+        }
+      },
+      "models": [],
+      "slots": [
+        "default"
+      ],
+      "events": {}
+    },
+    "RTagPickerGroup": {
+      "source": "crates/rufluent/src/RTagPickerGroup.rv",
+      "rustImport": "use rufluent::views::RTagPickerGroup;",
+      "inputs": {
+        "ariaLabel": {
+          "type": "String",
+          "required": true
+        }
+      },
+      "models": [],
+      "slots": [
+        "default"
+      ],
+      "events": {}
+    },
+    "RTagPickerInput": {
+      "source": "crates/rufluent/src/RTagPickerInput.rv",
+      "rustImport": "use rufluent::views::RTagPickerInput;",
+      "inputs": {
+        "ariaLabel": {
+          "type": "String",
+          "required": true
+        },
+        "placeholder": {
+          "type": "String",
+          "required": false
+        }
+      },
+      "models": [],
+      "slots": [],
+      "events": {}
+    },
+    "RTagPickerList": {
+      "source": "crates/rufluent/src/RTagPickerList.rv",
+      "rustImport": "use rufluent::views::RTagPickerList;",
+      "inputs": {},
+      "models": [],
+      "slots": [
+        "default"
+      ],
+      "events": {}
+    },
+    "RTagPickerOption": {
+      "source": "crates/rufluent/src/RTagPickerOption.rv",
+      "rustImport": "use rufluent::views::RTagPickerOption;",
+      "inputs": {
+        "disabled": {
+          "type": "bool",
+          "required": false
+        },
+        "value": {
+          "type": "String",
+          "required": true
+        }
+      },
+      "models": [],
+      "slots": [
+        "default",
+        "media",
+        "secondaryContent"
+      ],
+      "events": {}
+    },
+    "RTagPickerOptionGroup": {
+      "source": "crates/rufluent/src/RTagPickerOptionGroup.rv",
+      "rustImport": "use rufluent::views::RTagPickerOptionGroup;",
+      "inputs": {
+        "label": {
+          "type": "String",
+          "required": false
+        }
+      },
+      "models": [],
+      "slots": [
+        "default"
+      ],
+      "events": {}
+    },
+    "RTeachingPopover": {
+      "source": "crates/rufluent/src/RTeachingPopover.rv",
+      "rustImport": "use rufluent::views::RTeachingPopover;",
+      "inputs": {
+        "appearance": {
+          "type": "String",
+          "required": false
+        },
+        "ariaLabel": {
+          "type": "String",
+          "required": false
+        },
+        "defaultOpen": {
+          "type": "bool",
+          "required": false
+        },
+        "disabled": {
+          "type": "bool",
+          "required": false
+        },
+        "open": {
+          "type": "bool",
+          "required": false
+        }
+      },
+      "models": [],
+      "slots": [
+        "default",
+        "trigger"
+      ],
+      "events": {
+        "openChange": {
+          "arguments": [
+            "bool"
+          ]
+        },
+        "primary": {
+          "arguments": []
+        },
+        "secondary": {
+          "arguments": []
+        },
+        "updateOpen": {
+          "arguments": [
+            "bool"
+          ]
+        }
+      }
+    },
+    "RTeachingPopoverBody": {
+      "source": "crates/rufluent/src/RTeachingPopoverBody.rv",
+      "rustImport": "use rufluent::views::RTeachingPopoverBody;",
+      "inputs": {},
+      "models": [],
+      "slots": [
+        "default"
+      ],
+      "events": {}
+    },
+    "RTeachingPopoverCarousel": {
+      "source": "crates/rufluent/src/RTeachingPopoverCarousel.rv",
+      "rustImport": "use rufluent::views::RTeachingPopoverCarousel;",
+      "inputs": {
+        "defaultValue": {
+          "type": "String",
+          "required": false
+        },
+        "value": {
+          "type": "String",
+          "required": false
+        },
+        "values": {
+          "type": "Vec<String>",
+          "required": true
+        }
+      },
+      "models": [],
+      "slots": [
+        "default"
+      ],
+      "events": {
+        "finish": {
+          "arguments": [
+            "String"
+          ]
+        },
+        "updateValue": {
+          "arguments": [
+            "String"
+          ]
+        },
+        "valueChange": {
+          "arguments": [
+            "String"
+          ]
+        }
+      }
+    },
+    "RTeachingPopoverCarouselCard": {
+      "source": "crates/rufluent/src/RTeachingPopoverCarouselCard.rv",
+      "rustImport": "use rufluent::views::RTeachingPopoverCarouselCard;",
+      "inputs": {
+        "value": {
+          "type": "String",
+          "required": true
+        }
+      },
+      "models": [],
+      "slots": [
+        "default"
+      ],
+      "events": {}
+    },
+    "RTeachingPopoverCarouselFooter": {
+      "source": "crates/rufluent/src/RTeachingPopoverCarouselFooter.rv",
+      "rustImport": "use rufluent::views::RTeachingPopoverCarouselFooter;",
+      "inputs": {
+        "done": {
+          "type": "String",
+          "required": true
+        },
+        "next": {
+          "type": "String",
+          "required": true
+        },
+        "previous": {
+          "type": "String",
+          "required": true
+        },
+        "skip": {
+          "type": "String",
+          "required": true
+        }
+      },
+      "models": [],
+      "slots": [
+        "default"
+      ],
+      "events": {}
+    },
+    "RTeachingPopoverCarouselNav": {
+      "source": "crates/rufluent/src/RTeachingPopoverCarouselNav.rv",
+      "rustImport": "use rufluent::views::RTeachingPopoverCarouselNav;",
+      "inputs": {
+        "ariaLabel": {
+          "type": "String",
+          "required": true
+        }
+      },
+      "models": [],
+      "slots": [
+        "default"
+      ],
+      "events": {}
+    },
+    "RTeachingPopoverCarouselNavButton": {
+      "source": "crates/rufluent/src/RTeachingPopoverCarouselNavButton.rv",
+      "rustImport": "use rufluent::views::RTeachingPopoverCarouselNavButton;",
+      "inputs": {
+        "ariaLabel": {
+          "type": "String",
+          "required": true
+        },
+        "value": {
+          "type": "String",
+          "required": true
+        }
+      },
+      "models": [],
+      "slots": [],
+      "events": {}
+    },
+    "RTeachingPopoverCarouselPageCount": {
+      "source": "crates/rufluent/src/RTeachingPopoverCarouselPageCount.rv",
+      "rustImport": "use rufluent::views::RTeachingPopoverCarouselPageCount;",
+      "inputs": {
+        "separator": {
+          "type": "String",
+          "required": true
+        }
+      },
+      "models": [],
+      "slots": [],
+      "events": {}
+    },
+    "RTeachingPopoverFooter": {
+      "source": "crates/rufluent/src/RTeachingPopoverFooter.rv",
+      "rustImport": "use rufluent::views::RTeachingPopoverFooter;",
+      "inputs": {
+        "primary": {
+          "type": "String",
+          "required": true
+        },
+        "secondary": {
+          "type": "String",
+          "required": true
+        }
+      },
+      "models": [],
+      "slots": [],
+      "events": {}
+    },
+    "RTeachingPopoverHeader": {
+      "source": "crates/rufluent/src/RTeachingPopoverHeader.rv",
+      "rustImport": "use rufluent::views::RTeachingPopoverHeader;",
+      "inputs": {
+        "dismissLabel": {
+          "type": "String",
+          "required": true
+        }
+      },
+      "models": [],
+      "slots": [
+        "default",
+        "icon"
+      ],
+      "events": {}
+    },
+    "RTeachingPopoverSurface": {
+      "source": "crates/rufluent/src/RTeachingPopoverSurface.rv",
+      "rustImport": "use rufluent::views::RTeachingPopoverSurface;",
+      "inputs": {
+        "appearance": {
+          "type": "String",
+          "required": false
+        },
+        "ariaLabel": {
+          "type": "String",
+          "required": true
+        }
+      },
+      "models": [],
+      "slots": [
+        "default"
+      ],
+      "events": {}
+    },
+    "RTeachingPopoverTitle": {
+      "source": "crates/rufluent/src/RTeachingPopoverTitle.rv",
+      "rustImport": "use rufluent::views::RTeachingPopoverTitle;",
+      "inputs": {},
+      "models": [],
+      "slots": [
+        "default"
+      ],
+      "events": {}
+    },
+    "RTeachingPopoverTrigger": {
+      "source": "crates/rufluent/src/RTeachingPopoverTrigger.rv",
+      "rustImport": "use rufluent::views::RTeachingPopoverTrigger;",
+      "inputs": {
+        "disabled": {
+          "type": "bool",
+          "required": false
+        },
+        "expanded": {
+          "type": "bool",
+          "required": false
+        }
+      },
+      "models": [],
+      "slots": [
+        "default"
+      ],
+      "events": {}
+    },
+    "RText": {
+      "source": "crates/rufluent/src/typography/RText.rv",
+      "rustImport": "use rufluent::views::RText;",
+      "inputs": {},
+      "models": [],
+      "slots": [
+        "default"
+      ],
+      "events": {}
+    },
+    "RTextarea": {
+      "source": "crates/rufluent/src/RTextarea.rv",
+      "rustImport": "use rufluent::views::RTextarea;",
+      "inputs": {
+        "appearance": {
+          "type": "String",
+          "required": false
+        },
+        "disabled": {
+          "type": "bool",
+          "required": false
+        },
+        "invalid": {
+          "type": "bool",
+          "required": false
+        },
+        "label": {
+          "type": "String",
+          "required": false
+        },
+        "placeholder": {
+          "type": "String",
+          "required": false
+        },
+        "readOnly": {
+          "type": "bool",
+          "required": false
+        },
+        "required": {
+          "type": "bool",
+          "required": false
+        },
+        "resize": {
+          "type": "String",
+          "required": false
+        },
+        "size": {
+          "type": "String",
+          "required": false
+        },
+        "textareaId": {
+          "type": "String",
+          "required": false
+        },
+        "textareaTabIndex": {
+          "type": "i32",
+          "required": false
+        },
+        "modelValue": {
+          "type": "String",
+          "required": false
+        }
+      },
+      "models": [
+        "modelValue"
+      ],
+      "slots": [],
+      "events": {
+        "update:modelValue": {
+          "arguments": [
+            "String"
+          ]
+        }
+      }
+    },
+    "RTheme": {
+      "source": "crates/rufluent/src/RTheme.rv",
+      "rustImport": "use rufluent::views::RTheme;",
+      "inputs": {
+        "theme": {
+          "type": "String",
+          "required": false
+        }
+      },
+      "models": [],
+      "slots": [
+        "default"
+      ],
+      "events": {}
+    },
+    "RTitle1": {
+      "source": "crates/rufluent/src/typography/RTitle1.rv",
+      "rustImport": "use rufluent::views::RTitle1;",
+      "inputs": {},
+      "models": [],
+      "slots": [
+        "default"
+      ],
+      "events": {}
+    },
+    "RTitle2": {
+      "source": "crates/rufluent/src/typography/RTitle2.rv",
+      "rustImport": "use rufluent::views::RTitle2;",
+      "inputs": {},
+      "models": [],
+      "slots": [
+        "default"
+      ],
+      "events": {}
+    },
+    "RTitle3": {
+      "source": "crates/rufluent/src/typography/RTitle3.rv",
+      "rustImport": "use rufluent::views::RTitle3;",
+      "inputs": {},
+      "models": [],
+      "slots": [
+        "default"
+      ],
+      "events": {}
+    },
+    "RToast": {
+      "source": "crates/rufluent/src/RToast.rv",
+      "rustImport": "use rufluent::views::RToast;",
+      "inputs": {
+        "appearance": {
+          "type": "String",
+          "required": false
+        },
+        "timeout": {
+          "type": "i32",
+          "required": false
+        }
+      },
+      "models": [],
+      "slots": [
+        "action",
+        "default",
+        "media"
+      ],
+      "events": {}
+    },
+    "RToastBody": {
+      "source": "crates/rufluent/src/RToastBody.rv",
+      "rustImport": "use rufluent::views::RToastBody;",
+      "inputs": {
+        "htmlId": {
+          "type": "String",
+          "required": false
+        }
+      },
+      "models": [],
+      "slots": [
+        "default",
+        "subtitle"
+      ],
+      "events": {}
+    },
+    "RToastFooter": {
+      "source": "crates/rufluent/src/RToastFooter.rv",
+      "rustImport": "use rufluent::views::RToastFooter;",
+      "inputs": {},
+      "models": [],
+      "slots": [
+        "default"
+      ],
+      "events": {}
+    },
+    "RToastTitle": {
+      "source": "crates/rufluent/src/RToastTitle.rv",
+      "rustImport": "use rufluent::views::RToastTitle;",
+      "inputs": {
+        "htmlId": {
+          "type": "String",
+          "required": false
+        }
+      },
+      "models": [],
+      "slots": [
+        "default"
+      ],
+      "events": {}
+    },
+    "RToastTrigger": {
+      "source": "crates/rufluent/src/RToastTrigger.rv",
+      "rustImport": "use rufluent::views::RToastTrigger;",
+      "inputs": {},
+      "models": [],
+      "slots": [
+        "default"
+      ],
+      "events": {}
+    },
+    "RToaster": {
+      "source": "crates/rufluent/src/RToaster.rv",
+      "rustImport": "use rufluent::views::RToaster;",
+      "inputs": {
+        "assertiveItems": {
+          "type": "Vec<String>",
+          "required": false
+        },
+        "items": {
+          "type": "Vec<String>",
+          "required": true
+        },
+        "position": {
+          "type": "String",
+          "required": false
+        },
+        "timeout": {
+          "type": "i32",
+          "required": false
+        }
+      },
+      "models": [],
+      "slots": [
+        "default"
+      ],
+      "events": {
+        "dismiss": {
+          "arguments": [
+            "String"
+          ]
+        },
+        "dismissAll": {
+          "arguments": []
+        }
+      }
+    },
+    "RToggleButton": {
+      "source": "crates/rufluent/src/RToggleButton.rv",
+      "rustImport": "use rufluent::views::RToggleButton;",
+      "inputs": {
+        "appearance": {
+          "type": "String",
+          "required": false
+        },
+        "ariaLabel": {
+          "type": "String",
+          "required": false
+        },
+        "checked": {
+          "type": "bool",
+          "required": false
+        },
+        "defaultChecked": {
+          "type": "bool",
+          "required": false
+        },
+        "disabled": {
+          "type": "bool",
+          "required": false
+        },
+        "iconPosition": {
+          "type": "String",
+          "required": false
+        },
+        "shape": {
+          "type": "String",
+          "required": false
+        },
+        "size": {
+          "type": "String",
+          "required": false
+        }
+      },
+      "models": [],
+      "slots": [
+        "default",
+        "icon"
+      ],
+      "events": {
+        "click": {
+          "arguments": [
+            "PointerEvent"
+          ],
+          "eventObjectIndex": 0
+        },
+        "updateChecked": {
+          "arguments": [
+            "bool"
+          ]
+        }
+      }
+    },
+    "RToolbar": {
+      "source": "crates/rufluent/src/RToolbar.rv",
+      "rustImport": "use rufluent::views::RToolbar;",
+      "inputs": {
+        "ariaLabel": {
+          "type": "String",
+          "required": false
+        },
+        "checkedValues": {
+          "type": "Vec<(String, String)>",
+          "required": false
+        },
+        "defaultCheckedValues": {
+          "type": "Vec<(String, String)>",
+          "required": false
+        },
+        "size": {
+          "type": "String",
+          "required": false
+        },
+        "vertical": {
+          "type": "bool",
+          "required": false
+        }
+      },
+      "models": [],
+      "slots": [
+        "default"
+      ],
+      "events": {
+        "checkedValueChange": {
+          "arguments": [
+            "String",
+            "Vec<String>"
+          ]
+        }
+      }
+    },
+    "RToolbarButton": {
+      "source": "crates/rufluent/src/RToolbarButton.rv",
+      "rustImport": "use rufluent::views::RToolbarButton;",
+      "inputs": {
+        "appearance": {
+          "type": "String",
+          "required": false
+        },
+        "ariaLabel": {
+          "type": "String",
+          "required": false
+        },
+        "disabled": {
+          "type": "bool",
+          "required": false
+        },
+        "iconPosition": {
+          "type": "String",
+          "required": false
+        },
+        "name": {
+          "type": "String",
+          "required": false
+        },
+        "shape": {
+          "type": "String",
+          "required": false
+        },
+        "size": {
+          "type": "String",
+          "required": false
+        },
+        "value": {
+          "type": "String",
+          "required": false
+        },
+        "vertical": {
+          "type": "bool",
+          "required": false
+        }
+      },
+      "models": [],
+      "slots": [
+        "default",
+        "icon"
+      ],
+      "events": {}
+    },
+    "RToolbarDivider": {
+      "source": "crates/rufluent/src/RToolbarDivider.rv",
+      "rustImport": "use rufluent::views::RToolbarDivider;",
+      "inputs": {
+        "appearance": {
+          "type": "String",
+          "required": false
+        },
+        "vertical": {
+          "type": "bool",
+          "required": false
+        }
+      },
+      "models": [],
+      "slots": [],
+      "events": {}
+    },
+    "RToolbarGroup": {
+      "source": "crates/rufluent/src/RToolbarGroup.rv",
+      "rustImport": "use rufluent::views::RToolbarGroup;",
+      "inputs": {},
+      "models": [],
+      "slots": [
+        "default"
+      ],
+      "events": {}
+    },
+    "RToolbarRadioButton": {
+      "source": "crates/rufluent/src/RToolbarRadioButton.rv",
+      "rustImport": "use rufluent::views::RToolbarRadioButton;",
+      "inputs": {
+        "appearance": {
+          "type": "String",
+          "required": false
+        },
+        "ariaLabel": {
+          "type": "String",
+          "required": false
+        },
+        "checked": {
+          "type": "bool",
+          "required": false
+        },
+        "disabled": {
+          "type": "bool",
+          "required": false
+        },
+        "name": {
+          "type": "String",
+          "required": true
+        },
+        "size": {
+          "type": "String",
+          "required": false
+        },
+        "value": {
+          "type": "String",
+          "required": true
+        }
+      },
+      "models": [],
+      "slots": [
+        "default",
+        "icon"
+      ],
+      "events": {}
+    },
+    "RToolbarRadioGroup": {
+      "source": "crates/rufluent/src/RToolbarRadioGroup.rv",
+      "rustImport": "use rufluent::views::RToolbarRadioGroup;",
+      "inputs": {
+        "ariaLabel": {
+          "type": "String",
+          "required": false
+        }
+      },
+      "models": [],
+      "slots": [
+        "default"
+      ],
+      "events": {}
+    },
+    "RToolbarToggleButton": {
+      "source": "crates/rufluent/src/RToolbarToggleButton.rv",
+      "rustImport": "use rufluent::views::RToolbarToggleButton;",
+      "inputs": {
+        "appearance": {
+          "type": "String",
+          "required": false
+        },
+        "ariaLabel": {
+          "type": "String",
+          "required": false
+        },
+        "checked": {
+          "type": "bool",
+          "required": false
+        },
+        "disabled": {
+          "type": "bool",
+          "required": false
+        },
+        "name": {
+          "type": "String",
+          "required": true
+        },
+        "size": {
+          "type": "String",
+          "required": false
+        },
+        "value": {
+          "type": "String",
+          "required": true
+        }
+      },
+      "models": [],
+      "slots": [
+        "default",
+        "icon"
+      ],
+      "events": {}
+    },
+    "RTooltip": {
+      "source": "crates/rufluent/src/RTooltip.rv",
+      "rustImport": "use rufluent::views::RTooltip;",
+      "inputs": {
+        "appearance": {
+          "type": "String",
+          "required": false
+        },
+        "content": {
+          "type": "String",
+          "required": true
+        },
+        "hideDelay": {
+          "type": "i32",
+          "required": false
+        },
+        "positioning": {
+          "type": "String",
+          "required": false
+        },
+        "relationship": {
+          "type": "String",
+          "required": true
+        },
+        "showDelay": {
+          "type": "i32",
+          "required": false
+        },
+        "visible": {
+          "type": "bool",
+          "required": false
+        },
+        "withArrow": {
+          "type": "bool",
+          "required": false
+        }
+      },
+      "models": [],
+      "slots": [
+        "content",
+        "default"
+      ],
+      "events": {
+        "updateVisible": {
+          "arguments": [
+            "bool"
+          ]
+        },
+        "visibleChange": {
+          "arguments": [
+            "bool"
+          ]
+        }
+      }
+    },
+    "RTree": {
+      "source": "crates/rufluent/src/RTree.rv",
+      "rustImport": "use rufluent::views::RTree;",
+      "inputs": {
+        "ariaLabel": {
+          "type": "String",
+          "required": false
+        },
+        "checkedItems": {
+          "type": "Vec<String>",
+          "required": false
+        },
+        "defaultOpenItems": {
+          "type": "Vec<String>",
+          "required": false
+        },
+        "openItems": {
+          "type": "Vec<String>",
+          "required": false
+        },
+        "selectionMode": {
+          "type": "String",
+          "required": false
+        },
+        "size": {
+          "type": "String",
+          "required": false
+        }
+      },
+      "models": [],
+      "slots": [
+        "default"
+      ],
+      "events": {
+        "checkedChange": {
+          "arguments": [
+            "String",
+            "bool"
+          ]
+        },
+        "openChange": {
+          "arguments": [
+            "String",
+            "bool"
+          ]
+        },
+        "updateCheckedItems": {
+          "arguments": [
+            "Vec<String>"
+          ]
+        },
+        "updateOpenItems": {
+          "arguments": [
+            "Vec<String>"
+          ]
+        }
+      }
+    },
+    "RTreeItem": {
+      "source": "crates/rufluent/src/RTreeItem.rv",
+      "rustImport": "use rufluent::views::RTreeItem;",
+      "inputs": {
+        "ariaLevel": {
+          "type": "i32",
+          "required": false
+        },
+        "ariaPosinset": {
+          "type": "i32",
+          "required": false
+        },
+        "ariaSetsize": {
+          "type": "i32",
+          "required": false
+        },
+        "itemType": {
+          "type": "String",
+          "required": false
+        },
+        "parentValue": {
+          "type": "String",
+          "required": false
+        },
+        "value": {
+          "type": "String",
+          "required": true
+        }
+      },
+      "models": [],
+      "slots": [
+        "default"
+      ],
+      "events": {}
+    },
+    "RTreeItemLayout": {
+      "source": "crates/rufluent/src/RTreeItemLayout.rv",
+      "rustImport": "use rufluent::views::RTreeItemLayout;",
+      "inputs": {
+        "persona": {
+          "type": "bool",
+          "required": false
+        }
+      },
+      "models": [],
+      "slots": [
+        "default"
+      ],
+      "events": {}
+    },
+    "RTreeItemPersonaLayout": {
+      "source": "crates/rufluent/src/RTreeItemPersonaLayout.rv",
+      "rustImport": "use rufluent::views::RTreeItemPersonaLayout;",
+      "inputs": {},
+      "models": [],
+      "slots": [
+        "default",
+        "description",
+        "media"
+      ],
+      "events": {}
+    },
+    "RTreeItemProvider": {
+      "source": "crates/rufluent/src/RTreeItemProvider.rv",
+      "rustImport": "use rufluent::views::RTreeItemProvider;",
+      "inputs": {
+        "checked": {
+          "type": "bool",
+          "required": false
+        },
+        "itemType": {
+          "type": "String",
+          "required": false
+        },
+        "level": {
+          "type": "i32",
+          "required": false
+        },
+        "open": {
+          "type": "bool",
+          "required": false
+        },
+        "value": {
+          "type": "String",
+          "required": true
+        }
+      },
+      "models": [],
+      "slots": [
+        "default"
+      ],
+      "events": {}
+    },
+    "RTreeProvider": {
+      "source": "crates/rufluent/src/RTreeProvider.rv",
+      "rustImport": "use rufluent::views::RTreeProvider;",
+      "inputs": {
+        "checkedItems": {
+          "type": "Vec<String>",
+          "required": false
+        },
+        "level": {
+          "type": "i32",
+          "required": false
+        },
+        "openItems": {
+          "type": "Vec<String>",
+          "required": false
+        },
+        "selectionMode": {
+          "type": "String",
+          "required": false
+        },
+        "size": {
+          "type": "String",
+          "required": false
+        },
+        "tabStop": {
+          "type": "String",
+          "required": false
+        }
+      },
+      "models": [],
+      "slots": [
+        "default"
+      ],
+      "events": {}
+    },
+    "RTreeRootReset": {
+      "source": "crates/rufluent/src/RTreeRootReset.rv",
+      "rustImport": "use rufluent::views::RTreeRootReset;",
+      "inputs": {},
+      "models": [],
+      "slots": [
+        "default"
+      ],
+      "events": {}
+    }
+  }
+}

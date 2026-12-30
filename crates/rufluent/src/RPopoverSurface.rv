@@ -1,0 +1,68 @@
+<template>
+  <div class="surface" role="group" :aria-label="aria_label" :data-appearance="surface_appearance" :data-size="surface_size" :data-positioning="positioning">
+    <div v-if="with_arrow" aria-hidden="true" class="arrowLayer" :style="{ transform: shift }">
+      <div class="tip" :class="{ centered: centered }" :data-side="side" :style="{ left: arrow_x, top: arrow_y }">
+        <div class="tipEdge"/>
+      </div>
+    </div>
+    <slot/>
+  </div>
+</template>
+<script lang="rust">
+struct Props {
+    aria_label: Option<String>,
+    appearance: Option<String>,
+    size: Option<String>,
+    positioning: Option<String>,
+    with_arrow: Option<bool>,
+    shift: Option<String>,
+    arrow_side: Option<String>,
+    arrow_x: Option<String>,
+    arrow_y: Option<String>,
+}
+fn centered(props: &Props) -> bool {
+    props.arrow_x.as_deref().unwrap_or_default().is_empty()
+}
+fn side(props: &Props) -> String {
+    if let Some(side @ ("above" | "below" | "left" | "right")) = props.arrow_side.as_deref() {
+        return side.into();
+    }
+    match props.positioning.as_deref() {
+        Some("below-start") => "below",
+        Some("left-start") => "left",
+        Some("right-start") => "right",
+        _ => "above",
+    }.into()
+}
+#[derive(Default)]
+struct State {}
+struct Inject { popover_size: Option<String>, popover_appearance: Option<String> }
+fn surface_size(props: &Props, ctx: &Inject) -> Option<String> {
+    props.size.clone().or_else(||ctx.popover_size.clone())
+}
+fn surface_appearance(props: &Props, ctx: &Inject) -> Option<String> {
+    props.appearance.clone().or_else(||ctx.popover_appearance.clone())
+}
+</script>
+<style scoped src="./popover.css"></style>
+<style scoped src="./overlay-arrow.css"></style>
+<style scoped>
+.surface[data-positioning="left-start"] { animation: fromRight 400ms cubic-bezier(0,0,0,1); }
+@keyframes fromRight {
+  from { opacity: 0; translate: 10px 0px; }
+  to { opacity: 1; translate: 0px 0px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .surface[data-positioning="left-start"] { animation: fromRight 1ms cubic-bezier(0,0,0,1); }
+}
+.arrowLayer {
+  position: absolute; top: 0; left: 0; height: 100%; width: 100%;
+  pointer-events: none; z-index: -1;
+}
+.tip.centered { left: 50%; bottom: var(--half); margin-left: var(--half); }
+.tip.centered[data-side="below"] { bottom: auto; top: var(--half); }
+.tip.centered[data-side="right"], .tip.centered[data-side="left"] {
+  bottom: auto; top: 50%; margin-top: var(--half); left: 0;
+}
+.tip.centered[data-side="left"] { left: auto; right: var(--half); margin-left: 0; }
+</style>

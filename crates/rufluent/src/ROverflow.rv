@@ -1,0 +1,122 @@
+<template>
+  <div class="overflowStrip" :id="rail_id" :class="{ vertical: vertical }">
+    <slot/>
+    <div class="overflowMenu" data-overflow-menu="" v-show="more"><RButton @click="request()">{{ menu }}</RButton></div>
+  </div>
+</template>
+<script lang="rust">
+use crate::views::RButton;
+struct Props {
+    more_label: String, overflow_axis: Option<String>, overflow_direction: Option<String>,
+    minimum_visible: Option<i32>, padding: Option<i32>,
+}
+struct State {
+    rail_id: String, hidden: Vec<String>, collapsed: Vec<String>,
+    measured: std::collections::HashMap<String,u32>,
+}
+impl Default for State {
+    fn default() -> Self {
+        use std::sync::atomic::{AtomicU64,Ordering};
+        static NEXT: AtomicU64 = AtomicU64::new(1);
+        Self { rail_id: format!("strip-{}",NEXT.fetch_add(1,Ordering::Relaxed)),
+            hidden:Vec::new(), collapsed:Vec::new(), measured:Default::default() }
+    }
+}
+enum Emit { More(Vec<String>) }
+fn vertical(props: &Props) -> bool { props.overflow_axis.as_deref()==Some("vertical") }
+fn props_changed(state: &mut State, props: &Props, tasks: &mut Tasks<State>) {
+    tasks.cancel("observe");
+    tasks.cancel("fit");
+    state.measured.clear();
+    state.hidden.clear();
+    state.collapsed.clear();
+    mounted(state,props,tasks);
+}
+fn mounted(_state: &mut State, props: &Props, tasks: &mut Tasks<State>) {
+    let doc = tasks.host().document();
+    let column = vertical(props);
+    let minimum = props.minimum_visible.unwrap_or(0).max(0) as usize;
+    let padding = props.padding.unwrap_or(10).max(0) as u32;
+    let start = props.overflow_direction.as_deref()==Some("start");
+    let watches = std::rc::Rc::new(std::cell::RefCell::new(Vec::new()));
+    let observers = watches.clone();
+    let children = std::rc::Rc::new(std::cell::RefCell::new(None));
+    let order = children.clone();
+    tasks.after_frame("observe", move |st| {
+        let Some(root) = doc.get_element_by_id(&st.rail_id) else { return; };
+        if root.children().iter().any(|child|child.matches(".watchOrder").unwrap_or(false)) {
+            if let Some(watch) = root.observe(ruvue_runtime::app::ObservationKind::ChildList) {
+                *order.borrow_mut() = Some(watch);
+            }
+        }
+        if let Some(watch) = root.observe(ruvue_runtime::app::ObservationKind::BorderBox) {
+            observers.borrow_mut().push(watch);
+        }
+    }).unwrap();
+    let document = tasks.host().document();
+    tasks.on_web_ready("fit", &[ruvue_runtime::tasks::WebSource::Layout], move |st| {
+        let reordered = children.borrow().as_ref().is_some_and(|w| w.take_record().is_some());
+        let mut changed = reordered;
+        for w in watches.borrow().iter() { changed |= w.take_record().is_some(); }
+        if !changed { return; }
+        let Some(root) = document.get_element_by_id(&st.rail_id) else { return; };
+        // A keyed insertion may add a new resizable command at a fixed rail width.
+        // Keep the root observer and replace stale child subscriptions on reordering.
+        if reordered || watches.borrow().len() == 1 {
+            let mut active = watches.borrow_mut();
+            active.truncate(1);
+            for child in root.children().iter() {
+                if let Some(watch) = child.observe(ruvue_runtime::app::ObservationKind::BorderBox) {
+                    active.push(watch);
+                }
+            }
+        }
+        let Some(capacity) = (if column { root.client_height() } else { root.client_width() }) else { return; };
+        let mut items = Vec::new();
+        let mut dividers = std::collections::HashMap::new();
+        let mut menu_size = 0;
+        for node in root.children().iter() {
+            let id = node.get_attribute("data-overflow-item");
+            let group = node.get_attribute("data-overflow-divider");
+            let menu = node.matches(".overflowMenu").unwrap_or(false);
+            let key = if let Some(v)=id.as_ref() { format!("item:{v}") }
+                else if let Some(g)=group.as_ref() { format!("rule:{g}") }
+                else if menu { "menu".to_owned() } else { continue };
+            let size = st.measured.entry(key).or_default();
+            let n = if column { node.offset_height() } else { node.offset_width() }.unwrap_or(0);
+            if n>0 { *size=n; }
+            if let Some(id)=id {
+                items.push(crate::OverflowItem { id, size:*size,
+                    group:node.get_attribute("data-group").filter(|s|!s.is_empty()),
+                    pinned:node.get_attribute("data-pinned").as_deref()==Some("true"),
+                    priority:node.get_attribute("data-priority").and_then(|s|s.parse().ok()).unwrap_or_default()
+                });
+            } else if let Some(group)=group { dividers.insert(group,*size); }
+            else { menu_size=*size; }
+        }
+        if reordered {
+            st.measured.retain(|key, _| {
+                key == "menu" || key.strip_prefix("item:").is_some_and(|id| items.iter().any(|item| item.id == id))
+                    || key.strip_prefix("rule:").is_some_and(|id| dividers.contains_key(id))
+            });
+        }
+        let layout=crate::OverflowLayout {capacity,menu_size,padding,minimum_visible:minimum,hide_from_start:start};
+        st.hidden=crate::hidden_items(&items,&dividers,&layout);
+        st.collapsed=dividers.into_keys().filter(|g| !items.iter().any(|x|
+            x.group.as_ref()==Some(g) && !st.hidden.contains(&x.id))).collect();
+        st.collapsed.sort();
+    }).unwrap();
+}
+impl State {
+    fn provide_overflow_hidden(&self) -> Option<Vec<String>> { Some(self.hidden.clone()) }
+    fn provide_overflow_collapsed(&self) -> Option<Vec<String>> { Some(self.collapsed.clone()) }
+    fn more(&self) -> bool { !self.hidden.is_empty() }
+    fn menu(&self, props: &Props) -> String { format!("{} {}",props.more_label,self.hidden.len()) }
+    fn request(&self) -> Emit { Emit::More(self.hidden.clone()) }
+}
+</script>
+<style scoped>
+.overflowStrip { display: flex; align-items: center; width: 100%; }
+.overflowStrip.vertical { flex-direction: column; width: 100%; height: 100%; }
+.overflowMenu { flex: none; display: flex; }
+</style>

@@ -1,0 +1,37 @@
+<template>
+  <div class="toast" :class="{ inverted: appearance === 'inverted', reverse: fluent_dir === 'rtl' }">
+    <div v-if="!!$slots.media" class="toastMedia" aria-hidden="true"><slot name="media"/></div>
+    <div v-if="!!$slots.action" class="toastAction"><slot name="action"/></div>
+    <slot/>
+    <span v-if="timed" class="toastTimer" aria-hidden="true" :style="{ animationDuration: duration }"/>
+  </div>
+</template>
+<script lang="rust">
+struct Props { appearance: Option<String>, timeout: Option<i32> }
+struct Inject { toast_timeout: Option<i32>, fluent_dir: Option<String> }
+fn timed(props: &Props, ctx: &Inject) -> bool {
+    ctx.toast_timeout.is_some() && props.timeout.or(ctx.toast_timeout).unwrap_or(-1) >= 0
+}
+fn duration(props: &Props, ctx: &Inject) -> String {
+    format!("{}ms", props.timeout.or(ctx.toast_timeout).unwrap_or(0).max(0))
+}
+#[derive(Default)]
+struct State {}
+fn provide_toast_inverted(props: &Props) -> bool { props.appearance.as_deref() == Some("inverted") }
+</script>
+<style scoped>
+.toast {
+  box-sizing: border-box; display: grid; grid-template-columns: auto 1fr auto;
+  padding: 12px; border: 1px solid transparent; border-radius: 4px;
+  box-shadow: 0 0 2px light-dark(rgba(0,0,0,.12),rgba(0,0,0,.24)), 0 4px 8px light-dark(rgba(0,0,0,.14),rgba(0,0,0,.28));
+  font-family: "Segoe UI"; font-size: 14px; line-height: 20px; font-weight: 600;
+  color: light-dark(#242424,#ffffff); background-color: light-dark(#ffffff,#292929);
+}
+.inverted { color: light-dark(#ffffff,#242424); background-color: light-dark(#292929,#ffffff); }
+.toastMedia { display: flex; grid-column: 1; grid-row: 1; padding-top: 2px; padding-right: 8px; font-size: 16px; }
+.toastAction { display: flex; align-items: flex-start; grid-column: 3; grid-row: 1; padding-left: 12px; color: light-dark(#0f6cbd,#479ef5); }
+.toast.reverse .toastMedia { padding-right: 0; padding-left: 8px; }
+.toast.reverse .toastAction { padding-left: 0; padding-right: 12px; }
+.toastTimer { position: absolute; width: 1px; height: 1px; pointer-events: none; opacity: 0; animation: lifetime 3s linear; }
+@keyframes lifetime { from { opacity: 0; } to { opacity: 0; } }
+</style>

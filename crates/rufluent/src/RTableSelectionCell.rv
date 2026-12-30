@@ -1,0 +1,32 @@
+<template>
+  <td class="selection" :class="{ faint: faint, hidden: invisible }">
+    <div v-if="!radio" class="check">
+      <RCheckbox :aria-label="indicator_label" :checked="selected" :indeterminate="indeterminate"/>
+    </div>
+    <RRadio v-if="radio && !invisible" :aria-label="indicator_label" :checked="selected" value="on" :name="name"/>
+  </td>
+</template>
+<script lang="rust">
+use crate::views::{RCheckbox, RRadio};
+struct Props {
+    indicator_label: Option<String>, r#type: Option<String>,
+    checked: Option<bool>, indeterminate: Option<bool>, subtle: Option<bool>, invisible: Option<bool>,
+}
+#[derive(Default)]
+struct State { name: String }
+fn mounted(state: &mut State) {
+    use std::sync::atomic::{AtomicU64, Ordering};
+    static NEXT: AtomicU64 = AtomicU64::new(1);
+    state.name = format!("selection-{}", NEXT.fetch_add(1, Ordering::Relaxed));
+}
+fn radio(props: &Props) -> bool { props.r#type.as_deref() == Some("radio") }
+fn selected(props: &Props) -> bool { props.checked.unwrap_or(false) }
+fn faint(props: &Props) -> bool {
+    props.subtle.unwrap_or(false) && !selected(props) && !props.indeterminate.unwrap_or(false)
+}
+</script>
+<style scoped>
+.selection { display: table-cell; vertical-align: middle; width: 44px; padding: 0; white-space: nowrap; }
+.check, .selection > :deep(.choice) { display: flex; justify-content: center; align-items: center; }
+.faint, .hidden { opacity: 0; }
+</style>

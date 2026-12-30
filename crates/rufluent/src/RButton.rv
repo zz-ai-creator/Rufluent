@@ -1,0 +1,24 @@
+<template>
+  <button :disabled="disabled" :aria-label="aria_label" :data-shape="shape"
+    :data-appearance="appearance" :data-size="effective_size" :data-icon-position="icon_position"
+    :class="{ withIcon: !!$slots.icon, iconOnly: !!$slots.icon && !$slots.default }">
+    <span v-if="!!$slots.icon" class="glyph" aria-hidden="true"
+      :class="{ withText: !!$slots.default, reverse: fluent_dir === 'rtl' }"><slot name="icon"/></span>
+    <span v-if="!!$slots.default" class="caption"><slot/></span>
+  </button>
+</template>
+<script lang="rust">
+struct Props {
+    appearance: Option<String>,
+    size: Option<String>,
+    shape: Option<String>,
+    disabled: Option<bool>,
+    icon_position: Option<String>,
+    aria_label: Option<String>,
+}
+struct Inject { button_size: Option<String>, fluent_dir: Option<String> }
+fn effective_size(props: &Props, ctx: &Inject) -> String {
+    props.size.clone().or_else(|| ctx.button_size.clone()).unwrap_or_default()
+}
+</script>
+<style scoped src="./button.css"></style>

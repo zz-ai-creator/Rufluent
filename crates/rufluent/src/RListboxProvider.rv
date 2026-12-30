@@ -1,0 +1,12 @@
+<template>
+  <slot/>
+</template>
+<script lang="rust">
+#[derive(Default)]
+struct State {}
+struct Props { owner: String, multiselect: Option<bool>, selected_options: Vec<String>, active_id: Option<String> }
+fn provide_box_owner(props: &Props) -> String { props.owner.clone() }
+fn provide_box_multiple(props: &Props) -> bool { props.multiselect.unwrap_or(false) }
+fn provide_box_selection(props: &Props) -> Vec<String> { props.selected_options.clone() }
+fn provide_box_active(props: &Props) -> Option<String> { props.active_id.clone() }
+</script>

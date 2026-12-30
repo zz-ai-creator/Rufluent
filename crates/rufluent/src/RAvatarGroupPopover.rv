@@ -1,0 +1,142 @@
+<template>
+  <div class="overflowAnchor groupChild" :class="{ reverse: reverse }" :data-spacing="spacing" :id="anchor_id">
+    <RTooltip content="View more people." relationship="label" :visible="hint" @update:visible="show_hint">
+      <template #default="tip">
+        <button v-bind="tip" type="button" class="trigger" :style="{ width: extent, height: extent }"
+          :data-stroke="stroke" :aria-expanded="shown"
+          :class="{ opened: shown, returned: outside_close }"
+          @click="toggle" @blur="reset_return()" @pointerenter="reset_return()">
+          <!-- Fluent UI System Icons, MIT. See licenses/fluent-icons.txt. -->
+          <svg v-if="use_icon" aria-hidden="true" :style="{ width: icon_size, height: icon_size }" viewBox="0 0 20 20"><path d="M6.25 10a1.25 1.25 0 1 1-2.5 0 1.25 1.25 0 0 1 2.5 0m5 0a1.25 1.25 0 1 1-2.5 0 1.25 1.25 0 0 1 2.5 0M15 11.25a1.25 1.25 0 1 0 0-2.5 1.25 1.25 0 0 0 0 2.5" fill="currentColor"></path></svg>
+          <span v-if="!use_icon" class="count" :data-size="type_size">{{ count_label }}</span>
+        </button>
+      </template>
+    </RTooltip>
+    <dialog tab-origin="end" popover="manual" class="layer" placement="above-center" trap-focus autofocus width="auto" height="auto" gap="0px" v-model="shown">
+      <div class="surface" role="dialog" aria-modal="true" aria-label="Overflow" tabindex="0" autofocus @keydown.escape="escape">
+        <ul role="list" class="members"><slot/></ul>
+        <div aria-hidden="true" class="ring"></div>
+      </div>
+    </dialog>
+  </div>
+</template>
+<script lang="rust">
+use crate::views::RTooltip;
+struct Inject { fluent_dir: Option<String>, avatar_size: Option<i32>, avatar_stack: bool }
+fn extent(ctx: &Inject) -> String { format!("{}px",ctx.avatar_size.unwrap_or(32)) }
+fn use_icon(props: &Props, ctx: &Inject) -> bool {
+    props.indicator.as_deref().map_or(ctx.avatar_size.unwrap_or(32) < 24, |kind| kind == "icon")
+}
+fn icon_size(ctx: &Inject) -> String {
+    match ctx.avatar_size.unwrap_or(32) {
+        ..=16 => "12px", 17..=24 => "16px", 25..=40 => "20px", 41..=48 => "24px",
+        49..=56 => "28px", 57..=72 => "32px", _ => "48px",
+    }.into()
+}
+fn stroke(ctx: &Inject) -> String {
+    match ctx.avatar_size.unwrap_or(32) {
+        ..=35 => "thin", 36..=55 => "medium", 56..=71 => "thick", _ => "heavy",
+    }.into()
+}
+fn type_size(ctx: &Inject) -> String {
+    match ctx.avatar_size.unwrap_or(32) {
+        ..=24 => "caption2", 25..=28 => "caption1", 29..=40 => "body",
+        41..=56 => "subtitle2", 57..=96 => "subtitle1", _ => "title",
+    }.into()
+}
+fn reverse(ctx: &Inject) -> bool { ctx.fluent_dir.as_deref() == Some("rtl") }
+fn spacing(ctx: &Inject) -> String {
+    crate::avatar_group_spacing(ctx.avatar_size.unwrap_or(32),ctx.avatar_stack).into()
+}
+struct Props { count: i32, indicator: Option<String>, open: Option<bool>, default_open: Option<bool> }
+fn count_label(props: &Props) -> String {
+    if props.count > 99 { "99+".into() } else { format!("+{}", props.count) }
+}
+#[derive(Default)]
+struct State { shown: bool, anchor_id: String, pressed_inside: bool, hint: bool, outside_close: bool }
+enum Emit { UpdateOpen(bool), OpenChange(bool) }
+fn mounted(state: &mut State, props: &Props, tasks: &mut Tasks<State>) {
+    use std::sync::atomic::{AtomicU64, Ordering};
+    static NEXT: AtomicU64 = AtomicU64::new(1);
+    state.anchor_id = format!("avatar-overflow-anchor-{}", NEXT.fetch_add(1, Ordering::Relaxed));
+    state.shown = props.open.or(props.default_open).unwrap_or(false);
+    tasks.listen_document("press", "mousedown", true, "press").unwrap();
+    tasks.listen_document("outside", "click", true, "outside").unwrap();
+}
+fn props_changed(state: &mut State, props: &Props) {
+    if let Some(value) = props.open {
+        state.shown = value;
+        if value { state.hint = false; }
+    }
+}
+fn request(state: &mut State, props: &Props, next: bool) -> Vec<Emit> {
+    if props.open.is_none() { state.shown = next; }
+    vec![Emit::UpdateOpen(next), Emit::OpenChange(next)]
+}
+impl State {
+    fn provide_avatar_size(&self) -> Option<i32> { Some(24) }
+    fn provide_avatar_stack(&self) -> bool { false }
+    fn provide_avatar_overflow(&self) -> bool { true }
+    fn reset_return(&mut self) { self.outside_close = false; }
+    fn show_hint(&mut self, value: bool) {
+        self.hint = value && !self.shown && !self.outside_close;
+    }
+    fn press(&mut self, event: MouseEvent) {
+        self.pressed_inside = self.shown && event.composed_path().iter().any(|node| node.id == self.anchor_id);
+    }
+    fn outside(&mut self, event: PointerEvent, props: &Props) -> Vec<Emit> {
+        let started_inside = std::mem::take(&mut self.pressed_inside);
+        if !self.shown || started_inside || event.composed_path().iter().any(|node| node.id == self.anchor_id) {
+            return vec![];
+        }
+        self.outside_close = true;
+        request(self, props, false)
+    }
+    fn toggle(&mut self, event: PointerEvent, props: &Props) -> Vec<Emit> {
+        if event.default_prevented() { return vec![]; }
+        if props.open.is_none() { self.hint = false; }
+        self.outside_close = false;
+        let next = !self.shown;
+        request(self, props, next)
+    }
+    fn escape(&mut self, event: KeyboardEvent, props: &Props) -> Vec<Emit> {
+        if !self.shown || event.default_prevented() { return vec![]; }
+        event.prevent_default();
+        event.stop_propagation();
+        request(self, props, false)
+    }
+}
+</script>
+<style scoped src="./avatar-group.css"></style>
+<style scoped src="./popover.css"></style>
+<style scoped>
+.layer { overflow: visible; }
+.overflowAnchor { display: flex; border-radius: 10000px; }
+.trigger { display: flex; justify-content: center; align-items: center;
+  box-shadow: var(--groupRing, none);
+  padding: 0; border: 1px solid light-dark(#d1d1d1,#666666); box-sizing: border-box;
+  color: light-dark(#242424,#ffffff); background: light-dark(#ffffff,#292929);
+  font-family: "Segoe UI"; font-size: 14px; line-height: 20px; font-weight: 600; border-radius: 10000px;
+}
+.trigger[data-stroke="medium"] { border-width: 2px; }
+.trigger[data-stroke="thick"] { border-width: 3px; }
+.trigger[data-stroke="heavy"] { border-width: 4px; }
+.count[data-size="caption2"] { font-size: 10px; line-height: 14px; }
+.count[data-size="caption1"] { font-size: 12px; line-height: 16px; }
+.count[data-size="subtitle2"] { font-size: 16px; line-height: 22px; }
+.count[data-size="subtitle1"] { font-size: 20px; line-height: 28px; }
+.count[data-size="title"] { font-size: 24px; line-height: 32px; }
+.opened { background: light-dark(#ebebeb,#383838); border-color: light-dark(#bdbdbd,#707070); }
+.trigger:hover { background: light-dark(#f5f5f5,#3d3d3d); border-color: light-dark(#c7c7c7,#757575); }
+.trigger:focus-visible { outline: none; border: 2px solid light-dark(#000000,#ffffff); }
+.returned:focus { outline: none; border: 2px solid #101010; box-shadow: 0 0 0 1px #ffffff, var(--groupRing); }
+.surface { box-sizing: content-box; width: 220px; min-height: 80px; max-height: 220px;
+  overflow: visible; padding: 8px; }
+.members { max-height: 220px; overflow-x: hidden; overflow-y: scroll; display: flex; flex-direction: column; margin: 0; padding: 0; list-style: none; }
+.surface:focus { outline: none; }
+.ring { position: absolute; top: -1px; left: -1px; right: -1px; bottom: -1px;
+  pointer-events: none; display: none; border-radius: 4px;
+  border: 2px solid #101010; box-shadow: 0 0 0 1px #ffffff;
+}
+.surface:focus .ring { display: block; }
+</style>

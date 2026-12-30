@@ -1,0 +1,179 @@
+[
+  {
+    "advanceMs": 32
+  },
+  {
+    "assertVisible": "."
+  },
+  {
+    "key": "Tab"
+  },
+  {
+    "advanceMs": 32
+  },
+  {
+    "assertVisible": "."
+  },
+  {
+    "assertFocused": "Learn more"
+  },
+  {
+    "key": "Enter"
+  },
+  {
+    "advanceMs": 32
+  },
+  {
+    "assertVisible": "+"
+  },
+  {
+    "assertFocused": "Dismiss"
+  },
+  {
+    "assertVisible": "Share a draft"
+  },
+  {
+    "key": "Shift+Tab"
+  },
+  {
+    "advanceMs": 32
+  },
+  {
+    "assertVisible": "+"
+  },
+  {
+    "assertVisible": "Share a draft"
+  },
+  {
+    "assertFocused": "Next"
+  },
+  {
+    "key": "Enter"
+  },
+  {
+    "advanceMs": 32
+  },
+  {
+    "assertVisible": "+B"
+  },
+  {
+    "assertVisible": "Review suggestions"
+  },
+  {
+    "assertFocused": "Next"
+  },
+  {
+    "key": "Tab"
+  },
+  {
+    "advanceMs": 32
+  },
+  {
+    "assertVisible": "+B"
+  },
+  {
+    "assertFocused": "Dismiss"
+  },
+  {
+    "assertVisible": "Review suggestions"
+  },
+  {
+    "key": "Tab"
+  },
+  {
+    "advanceMs": 32
+  },
+  {
+    "assertVisible": "+B"
+  },
+  {
+    "assertVisible": "Review suggestions"
+  },
+  {
+    "assertFocused": "Back"
+  },
+  {
+    "key": "Space"
+  },
+  {
+    "advanceMs": 32
+  },
+  {
+    "assertVisible": "+BA"
+  },
+  {
+    "assertVisible": "Share a draft"
+  },
+  {
+    "assertFocused": "Skip"
+  },
+  {
+    "key": "Tab"
+  },
+  {
+    "advanceMs": 32
+  },
+  {
+    "assertVisible": "+BA"
+  },
+  {
+    "assertVisible": "Share a draft"
+  },
+  {
+    "assertFocused": "Next"
+  },
+  {
+    "key": "Enter"
+  },
+  {
+    "advanceMs": 32
+  },
+  {
+    "assertVisible": "+BAB"
+  },
+  {
+    "assertVisible": "Review suggestions"
+  },
+  {
+    "assertFocused": "Next"
+  },
+  {
+    "key": "Enter"
+  },
+  {
+    "advanceMs": 32
+  },
+  {
+    "assertVisible": "+BABC"
+  },
+  {
+    "assertVisible": "Publish changes"
+  },
+  {
+    "assertFocused": "Done"
+  },
+  {
+    "key": "Enter"
+  },
+  {
+    "advanceMs": 32
+  },
+  {
+    "assertVisible": "+BABC!C-"
+  },
+  {
+    "assertFocused": "Learn more"
+  },
+  {
+    "key": "Tab"
+  },
+  {
+    "advanceMs": 32
+  },
+  {
+    "assertVisible": "+BABC!C-"
+  },
+  {
+    "assertFocused": "After"
+  }
+]

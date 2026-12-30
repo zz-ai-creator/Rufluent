@@ -1,0 +1,24 @@
+<template>
+  <div class="dataCell" role="gridcell" :data-size="density" :id="item_id" :tabindex="order"><span><slot/></span></div>
+</template>
+<script lang="rust">
+struct Inject { grid_focus_mode: Option<String>, grid_size: Option<String>, grid_stop: Option<String> }
+fn density(ctx: &Inject) -> String { ctx.grid_size.clone().unwrap_or_default() }
+struct State { item_id: String }
+impl Default for State {
+    fn default() -> Self {
+        use std::sync::atomic::{AtomicU64, Ordering};
+        static NEXT: AtomicU64 = AtomicU64::new(1);
+        Self { item_id: format!("gridcell-{}", NEXT.fetch_add(1, Ordering::Relaxed)) }
+    }
+}
+impl State {
+    fn order(&self, ctx: &Inject) -> Option<i32> {
+        if !matches!(ctx.grid_focus_mode.as_deref(), None | Some("cell" | "composite")) {
+            return None;
+        }
+        if ctx.grid_stop.as_ref().is_some_and(|id| id != &self.item_id) { Some(-1) } else { Some(0) }
+    }
+}
+</script>
+<style scoped src="./data-cell.css"></style>

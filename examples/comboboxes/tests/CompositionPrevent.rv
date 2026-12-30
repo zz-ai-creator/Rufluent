@@ -1,0 +1,65 @@
+<template>
+  <window title="Editing colors" width="780px" height="640px">
+    <RFluentProvider>
+      <div class="page" @compositionstart.capture="compose" @compositionupdate.capture="compose"
+        @compositionend.capture="compose" @beforeinput.capture="input" @input.capture="input">
+        <div class="actions">
+          <button @click="none()">none</button>
+          <button @click="start()">compositionstart</button>
+          <button @click="update()">compositionupdate</button>
+          <button @click="end()">compositionend</button>
+          <button @click="before()">beforeinput</button>
+          <button @click="after()">input</button>
+        </div>
+        <RInput label="Line" v-model="line"/>
+        <RTextarea label="Area" v-model="area"/>
+        <RCombobox aria-label="Colors" placeholder="Choose a color">
+          <ROption value="A">Amber</ROption>
+          <ROption value="B">Blue</ROption>
+          <ROption value="C" disabled>Coral</ROption>
+          <ROption value="D">Denim</ROption>
+        </RCombobox>
+        <text>Mode {{ mode }}.</text>
+        <text>Trace {{ trace }}.</text>
+      </div>
+    </RFluentProvider>
+  </window>
+</template>
+<script lang="rust">
+use rufluent::views::{RInput, RTextarea, RCombobox, RFluentProvider, ROption};
+#[derive(Default)]
+struct State { mode: String, line: String, area: String, trace: String }
+impl State {
+    fn none(&mut self) { self.mode = "none".into(); }
+    fn start(&mut self) { self.mode = "compositionstart".into(); }
+    fn update(&mut self) { self.mode = "compositionupdate".into(); }
+    fn end(&mut self) { self.mode = "compositionend".into(); }
+    fn before(&mut self) { self.mode = "beforeinput".into(); }
+    fn after(&mut self) { self.mode = "input".into(); }
+    fn compose(&mut self, event: CompositionEvent) {
+        let target = event.target();
+        let prior = event.default_prevented();
+        if event.event_type() == self.mode { event.prevent_default(); }
+        let selection = target.as_element().and_then(|node| node.selection())
+            .map(|[a,b]| format!("{a}:{b}")).unwrap_or_else(|| "~:~".into());
+        self.trace.push_str(&format!("{}:~:{}:~:{}:{}:{}:{}:{}|", event.event_type(), event.data(),
+            event.cancelable(), target.value.as_deref().unwrap_or("~"), selection, prior, event.default_prevented()));
+    }
+    fn input(&mut self, event: InputEvent) {
+        // Skip the two setup keystrokes. Keep all input events once composition starts.
+        if self.trace.is_empty() && !event.is_composing() { return; }
+        let target = event.target();
+        let prior = event.default_prevented();
+        if event.event_type() == self.mode { event.prevent_default(); }
+        let selection = target.as_element().and_then(|node| node.selection())
+            .map(|[a,b]| format!("{a}:{b}")).unwrap_or_else(|| "~:~".into());
+        self.trace.push_str(&format!("{}:{}:{}:{}:{}:{}:{}:{}:{}|", event.event_type(),
+            event.input_type(), event.data().unwrap_or("~"), event.is_composing(),
+            event.cancelable(), target.value.as_deref().unwrap_or("~"), selection, prior, event.default_prevented()));
+    }
+}
+</script>
+<style scoped>
+.actions { display: flex; }
+.page { display: flex; flex-direction: column; align-items: flex-start; gap: 16px; padding: 24px; }
+</style>

@@ -1,0 +1,20 @@
+<template>
+  <div class="tourFooter">
+    <RButton class="tourPrev tourCommand" :class="{ tourExit: first }">{{ previous_text }}</RButton>
+    <slot/>
+    <RButton appearance="primary" class="tourNext tourCommand" :class="{ tourExit: last }">{{ next_text }}</RButton>
+  </div>
+</template>
+<script lang="rust">
+use crate::views::RButton;
+struct Props { previous: String, next: String, skip: String, done: String }
+struct Inject { tour_index: i32, tour_count: i32 }
+fn first(ctx: &Inject) -> bool { ctx.tour_index == 0 }
+fn last(ctx: &Inject) -> bool { ctx.tour_index + 1 == ctx.tour_count }
+fn previous_text(props: &Props, ctx: &Inject) -> String { if first(ctx) { &props.skip } else { &props.previous }.clone() }
+fn next_text(props: &Props, ctx: &Inject) -> String { if last(ctx) { &props.done } else { &props.next }.clone() }
+</script>
+<style scoped>
+.tourExit { cursor: pointer; }
+.tourFooter { display: flex; justify-content: space-between; }
+</style>

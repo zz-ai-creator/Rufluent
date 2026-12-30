@@ -1,0 +1,105 @@
+<template>
+  <div class="picker" :role="picker_role" :aria-label="aria_label" :data-spacing="spacing" :class="{ grid: provide_swatch_grid }"
+    @focusin="entered" @keydown="navigate" @click="pick"><slot/></div>
+</template>
+<script lang="rust">
+struct Props {
+    aria_label: String, layout: Option<String>, size: Option<String>, shape: Option<String>, spacing: Option<String>,
+    focus_mode: Option<String>,
+    selected_value: Option<String>, default_selected_value: Option<String>,
+}
+#[derive(Default)]
+struct State { current: Option<String>, local: Option<String> }
+enum Emit { UpdateSelectedValue(String), SelectionChange(String, String) }
+fn mounted(state: &mut State, props: &Props) { state.local = props.default_selected_value.clone(); }
+fn props_changed(state: &mut State, props: &Props) {
+    if props.focus_mode.as_deref() == Some("tab") { state.current = None; }
+}
+fn provide_swatch_grid(props: &Props) -> bool { props.layout.as_deref() == Some("grid") }
+fn picker_role(props: &Props) -> String {
+    if provide_swatch_grid(props) { "grid" } else { "radiogroup" }.into()
+}
+fn provide_swatch_spacing(props: &Props) -> Option<String> { props.spacing.clone() }
+fn provide_swatch_size(props: &Props) -> Option<String> { props.size.clone() }
+fn provide_swatch_shape(props: &Props) -> Option<String> { props.shape.clone() }
+impl State {
+    fn provide_swatch_stop(&self, props: &Props) -> Option<String> {
+        if props.focus_mode.as_deref() == Some("tab") { None } else { self.current.clone() }
+    }
+    fn provide_swatch_value(&self, props: &Props) -> Option<String> {
+        props.selected_value.clone().or_else(||self.local.clone())
+    }
+    fn pick(&mut self, event: PointerEvent, props: &Props) -> Vec<Emit> {
+        if event.default_prevented() { return vec![]; }
+        for part in event.composed_path() {
+            let Some(node) = part.as_element() else { continue; };
+            if node.matches(".picker").unwrap_or(false) { break; }
+            if node.disabled() || !node.matches(".swatch").unwrap_or(false) { continue; }
+            let (Some(value),Some(color)) = (node.get_attribute("value"),node.get_attribute("data-color")) else { break; };
+            if props.selected_value.is_none() { self.local = Some(value.clone()); }
+            return vec![Emit::UpdateSelectedValue(value.clone()), Emit::SelectionChange(value,color)];
+        }
+        vec![]
+    }
+    fn entered(&mut self, _event: FocusEvent, props: &Props, tasks: &mut Tasks<Self>) {
+        if props.focus_mode.as_deref() == Some("tab") { return; }
+        self.current = tasks.host().document().active_element()
+            .filter(|node| node.matches(".swatch").unwrap_or(false))
+            .map(|node| node.id().to_string());
+    }
+    fn navigate(&mut self, event: KeyboardEvent, props: &Props, tasks: &mut Tasks<Self>) {
+        if props.focus_mode.as_deref() == Some("tab") || event.default_prevented() { return; }
+        let key = event.keyboard().key.as_str();
+        let Some(active) = tasks.host().document().active_element() else { return; };
+        let Ok(Some(bar)) = active.closest(".picker") else { return; };
+        let Ok(items) = bar.query_selector_all(".swatch") else { return; };
+        let items: Vec<_> = items.iter().filter(|item| !item.disabled()).collect();
+        let Some(i) = items.iter().position(|item| item.id() == active.id()) else { return; };
+        let n = items.len();
+        if matches!(key,"ArrowUp" | "ArrowDown" | "Home" | "End") {
+            let Ok(rows) = bar.query_selector_all(".swatchRow") else { return; };
+            for (r,row) in rows.iter().enumerate() {
+                let Ok(cells) = row.query_selector_all(".swatch") else { continue; };
+                let Some(col) = cells.iter().position(|item| item.id() == active.id()) else { continue; };
+                event.prevent_default();
+                if matches!(key,"Home" | "End") {
+                    let mut enabled = cells.iter().filter(|item| !item.disabled());
+                    if let Some(cell) = if key == "Home" { enabled.next() } else { enabled.next_back() } { cell.focus(); }
+                    return;
+                }
+                let step = if key == "ArrowUp" { -1 } else { 1 };
+                let mut index = r as i32 + step;
+                while let Some(target) = rows.get(index as usize) {
+                    if let Ok(cells) = target.query_selector_all(".swatch") {
+                        if let Some(cell) = cells.iter().enumerate().filter(|(_,item)| !item.disabled()).min_by_key(|(c,_)| c.abs_diff(col)) {
+                            cell.1.focus();
+                            return;
+                        }
+                    }
+                    index += step;
+                }
+                return;
+            }
+        }
+        let next = match key {
+            "Home" => 0,
+            "End" => n - 1,
+            "ArrowUp" => (i + n - 1) % n,
+            "ArrowDown" => (i + 1) % n,
+            "ArrowLeft" | "ArrowRight" => {
+                if (key == "ArrowLeft") != bar.matches(":dir(rtl)").unwrap_or(false) {
+                    (i + n - 1) % n
+                } else { (i + 1) % n }
+            }
+            _ => return,
+        };
+        event.prevent_default();
+        items[next].focus();
+    }
+}
+</script>
+<style scoped>
+.picker { display: flex; gap: 4px; }
+.grid { flex-direction: column; }
+[data-spacing="small"] { gap: 2px; }
+</style>

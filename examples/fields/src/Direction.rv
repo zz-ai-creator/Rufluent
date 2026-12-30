@@ -1,0 +1,27 @@
+<template>
+  <window title="Editor direction" width="988px" height="854px">
+    <RFluentProvider class="page">
+      <div class="toolbar"><RButton @click="reverse()">Reverse</RButton></div>
+      <RFluentProvider class="samples" :dir="rtl ? 'rtl' : 'ltr'">
+        <EditorColumn/>
+        <div dir="ltr"><EditorColumn/></div>
+        <div dir="rtl"><EditorColumn/></div>
+      </RFluentProvider>
+    </RFluentProvider>
+  </window>
+</template>
+<script lang="rust">
+use rufluent::views::{RButton, RFluentProvider};
+use crate::views::EditorColumn;
+#[derive(Default)]
+struct State { rtl: bool }
+impl State {
+    fn reverse(&mut self) { self.rtl = !self.rtl; }
+}
+</script>
+<style scoped>
+.page { display: flex; flex-direction: column; gap: 16px; }
+.page { box-sizing: border-box; height: 100%; padding: 20px; }
+.toolbar, .samples { display: flex; gap: 24px; align-items: center; }
+.samples { align-items: flex-start; }
+</style>

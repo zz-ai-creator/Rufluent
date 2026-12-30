@@ -1,0 +1,49 @@
+<template>
+  <window title="Icon targets" width="448px" height="192px">
+    <RFluentProvider class="page">
+      <div class="actions">
+        <RButton aria-label="Small" size="small" @click="activate()">
+          <template #icon><svg class="tile" viewBox="0 0 20 20"><path fill="currentColor" d="M4 4H16V16H4Z"/></svg></template>
+        </RButton>
+        <RButton aria-label="Medium" @click="activate()">
+          <template #icon><svg class="tile" viewBox="0 0 20 20"><path fill="currentColor" d="M4 4H16V16H4Z"/></svg></template>
+        </RButton>
+        <RButton aria-label="Large" size="large" @click="activate()">
+          <template #icon><svg class="tile" viewBox="0 0 20 20"><path fill="currentColor" d="M4 4H16V16H4Z"/></svg></template>
+        </RButton>
+        <RButton aria-label="Wide" class="target" @click="activate()">
+          <template #icon><svg class="tile" viewBox="0 0 20 20"><path fill="currentColor" d="M4 4H16V16H4Z"/></svg></template>
+        </RButton>
+        <RButton @click="activate()">Text</RButton>
+      </div>
+      <div class="samples">
+        <div class="pair">
+          <RIcon><svg class="tile" viewBox="0 0 20 20"><path fill="currentColor" d="M4 4H16V16H4Z"/></svg></RIcon>
+          <span>Default icon</span>
+        </div>
+        <div class="pair">
+          <RIcon :font-size="21"><svg class="tile" viewBox="0 0 20 20"><path fill="currentColor" d="M4 4H16V16H4Z"/></svg></RIcon>
+          <span>Sized icon</span>
+        </div>
+      </div>
+      <span>Hits {{ hits }}</span>
+    </RFluentProvider>
+  </window>
+</template>
+<script lang="rust">
+use rufluent::views::{RButton, RFluentProvider, RIcon};
+#[derive(Default)]
+struct State { hits: i32 }
+impl State {
+    fn activate(&mut self) { self.hits += 1; }
+}
+</script>
+<style scoped>
+.page { display: flex; flex-direction: column; gap: 24px; box-sizing: border-box; height: 100%; padding: 24px; }
+.actions, .samples, .pair { display: flex; align-items: center; }
+.actions { gap: 16px; }
+.page .actions > .target { width: 45px; max-width: 45px; height: 45px; }
+.samples { gap: 24px; }
+.pair { gap: 8px; }
+.tile { width: 100%; height: 100%; }
+</style>

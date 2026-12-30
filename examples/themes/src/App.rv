@@ -1,0 +1,29 @@
+<template>
+  <window title="Themes" width="560px" height="480px">
+    <RTheme>
+      <ThemeRow label="Auto"/>
+      <RFluentProvider theme="webLight"><ThemeRow label="T1"/></RFluentProvider>
+      <RFluentProvider theme="webDark"><ThemeRow label="T2"/></RFluentProvider>
+      <RFluentProvider theme="teamsLight"><ThemeRow label="T3"/></RFluentProvider>
+      <RFluentProvider theme="teamsDark"><ThemeRow label="T4"/></RFluentProvider>
+      <RFluentProvider theme="teamsLightV21"><ThemeRow label="T5"/></RFluentProvider>
+      <RFluentProvider theme="teamsDarkV21"><ThemeRow label="T6"/></RFluentProvider>
+      <RHighContrast><ThemeRow label="T7"/></RHighContrast>
+      <RFluentProvider :theme="active"><ThemeRow label="Active"/></RFluentProvider>
+      <div class="controls"><RButton @click="change()">Change</RButton><span>Outer</span></div>
+    </RTheme>
+  </window>
+</template>
+<script lang="rust">
+use rufluent::views::{RFluentProvider, RTheme, RHighContrast, RButton};
+use crate::views::ThemeRow;
+#[derive(Default)]
+struct State { dark: bool }
+impl State {
+    fn active(&self) -> String { if self.dark { "teamsDark" } else { "teamsLight" }.into() }
+    fn change(&mut self) { self.dark = !self.dark; }
+}
+</script>
+<style scoped>
+.controls { display: flex; flex-direction: row; align-items: center; height: 48px; padding: 0 16px; gap: 12px; }
+</style>

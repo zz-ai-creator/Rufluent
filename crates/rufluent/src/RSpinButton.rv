@@ -1,0 +1,334 @@
+<template>
+  <div class="spin" :class="{ reverse: fluent_dir === 'rtl', small: effective_size === 'small', disabled: disabled, underline: appearance === 'underline', darker: appearance === 'filled-darker', lighter: appearance === 'filled-lighter', invalid: effective_invalid }">
+    <input class="editor" type="text" role="spinbutton" :tabindex="editor_order" :id="editor_id" :aria-label="label"
+      :aria-labelledby="labelled_by" :aria-describedby="described_by" :aria-invalid="effective_invalid"
+      :aria-valuemin="minimum" :aria-valuemax="maximum" :aria-valuenow="now" :aria-valuetext="value_text"
+      :disabled="disabled" :readonly="read_only" :required="effective_required"
+      :value="display" @input="edit" @keydown="key" @keyup="key_released" @blur="finish"/>
+    <div class="buttons" @pointerup="release" @pointercancel="release">
+      <button type="button" class="up" :class="{ pressed: stepping_up }" tabindex="-1" :aria-label="up_name" :disabled="upper" @mousedown="increase" @mouseup="stop" @mouseleave="stop">
+        <svg viewBox="0 0 16 16"><path fill="currentColor" d="M3.15 10.35c.2.2.5.2.7 0L8 6.21l4.15 4.14a.5.5 0 0 0 .7-.7l-4.5-4.5a.5.5 0 0 0-.7 0l-4.5 4.5a.5.5 0 0 0 0 .7"/></svg>
+      </button>
+      <button type="button" class="down" :class="{ pressed: stepping_down }" tabindex="-1" :aria-label="down_name" :disabled="lower" @mousedown="decrease" @mouseup="stop" @mouseleave="stop">
+        <svg viewBox="0 0 16 16"><path fill="currentColor" d="M3.15 5.65c.2-.2.5-.2.7 0L8 9.79l4.15-4.14a.5.5 0 0 1 .7.7l-4.5 4.5a.5.5 0 0 1-.7 0l-4.5-4.5a.5.5 0 0 1 0-.7"/></svg>
+      </button>
+    </div>
+    <div class="frame" aria-hidden="true"/>
+    <div class="focus-line" aria-hidden="true"/>
+  </div>
+</template>
+<script lang="rust">
+struct Props {
+    label: Option<String>,
+    required: Option<bool>,
+    input_id: Option<String>,
+    input_tab_index: Option<i32>,
+    step: Option<f64>,
+    step_page: Option<f64>,
+    min: Option<f64>,
+    max: Option<f64>,
+    precision: Option<i32>,
+    value: Option<f64>,
+    default_value: Option<f64>,
+    empty: Option<bool>,
+    default_empty: Option<bool>,
+    display_value: Option<String>,
+    text_commit: Option<bool>,
+    increment_label: Option<String>,
+    decrement_label: Option<String>,
+    size: Option<String>,
+    appearance: Option<String>,
+    disabled: Option<bool>,
+    read_only: Option<bool>,
+    invalid: Option<bool>,
+}
+struct Inject {
+    fluent_dir: Option<String>,
+    field_id: Option<String>,
+    field_size: Option<String>,
+    field_labelled_by: Option<String>,
+    field_described_by: Option<String>,
+    field_required: Option<bool>,
+    field_invalid: Option<bool>,
+}
+fn editor_order(props: &Props) -> Option<i32> { props.input_tab_index }
+fn editor_id(props: &Props, ctx: &Inject) -> String {
+    props.input_id.clone().or_else(|| ctx.field_id.clone()).unwrap_or_default()
+}
+fn effective_size(props: &Props, ctx: &Inject) -> String {
+    props.size.clone().or_else(|| ctx.field_size.clone()).unwrap_or_default()
+}
+fn labelled_by(ctx: &Inject) -> String { ctx.field_labelled_by.clone().unwrap_or_default() }
+fn described_by(ctx: &Inject) -> String { ctx.field_described_by.clone().unwrap_or_default() }
+fn effective_invalid(props: &Props, ctx: &Inject) -> bool {
+    props.invalid.or(ctx.field_invalid).unwrap_or(false)
+}
+fn effective_required(props: &Props, ctx: &Inject) -> bool {
+    props.required.or(ctx.field_required).unwrap_or(false)
+}
+#[derive(Default)]
+struct State {
+    local: Option<f64>,
+    draft: Option<String>,
+    key_direction: i32,
+    before_edit: Option<String>,
+    hold: Option<Hold>,
+    pointer_value: Option<f64>,
+}
+struct Hold {
+    pointer_id: i32,
+    initial: Option<f64>,
+    increment: f64,
+    requested: Option<f64>,
+    elapsed: f64,
+    delay: f64,
+}
+enum Emit { UpdateValue(f64), UpdateDisplayValue(String) }
+fn props_changed(state: &mut State, props: &Props) {
+    state.pointer_value = None;
+    // A parent update replaces the repeat cursor without restarting the clock.
+    let current = state.current(props);
+    if let Some(hold) = &mut state.hold { hold.requested = current; }
+}
+fn minimum(props: &Props) -> String { props.min.map(|n| n.to_string()).unwrap_or_default() }
+fn maximum(props: &Props) -> String { props.max.map(|n| n.to_string()).unwrap_or_default() }
+fn formatted(props: &Props) -> Option<String> {
+    if props.empty.unwrap_or(false) || props.value.is_some() { props.display_value.clone() } else { None }
+}
+fn value_text(props: &Props) -> String { formatted(props).unwrap_or_default() }
+fn up_name(props: &Props) -> String { props.increment_label.clone().unwrap_or_else(|| "Increment value".into()) }
+fn down_name(props: &Props) -> String { props.decrement_label.clone().unwrap_or_else(|| "Decrement value".into()) }
+fn rounded(n: f64, props: &Props) -> f64 {
+    let places = props.precision.unwrap_or_else(|| crate::spin::step_precision(props.step.unwrap_or(1.0)));
+    let factor = 10.0_f64.powi(places);
+    let scaled = n * factor;
+    if !scaled.is_finite() || factor == 0.0 { return n; }
+    let result = (scaled.floor() + f64::from(scaled - scaled.floor() >= 0.5)) / factor;
+    if result == 0.0 { 0.0 } else { result }
+}
+impl State {
+    // Compare requests to the model before rounding the displayed stepping value.
+    fn bound_value(&self, props: &Props) -> Option<f64> {
+        if props.empty.unwrap_or(false) { return None; }
+        let default = if props.default_empty.unwrap_or(false) { None } else { Some(props.default_value.unwrap_or(0.0)) };
+        props.value.or(self.local).or(default)
+    }
+    fn current(&self, props: &Props) -> Option<f64> {
+        self.bound_value(props).map(|value| rounded(value, props))
+    }
+    fn now(&self, props: &Props) -> String {
+        self.current(props).map(crate::spin::number_text).unwrap_or_default()
+    }
+    fn display(&self, props: &Props) -> String {
+        if let Some(draft) = &self.draft { return draft.clone(); }
+        if self.current(props).is_none() { return props.display_value.clone().unwrap_or_default(); }
+        formatted(props).unwrap_or_else(|| self.now(props))
+    }
+    fn upper(&self, props: &Props) -> bool {
+        props.disabled.unwrap_or(false) || props.read_only.unwrap_or(false)
+            || self.current(props).zip(props.max).is_some_and(|(v, bound)| v == bound)
+    }
+    fn lower(&self, props: &Props) -> bool {
+        props.disabled.unwrap_or(false) || props.read_only.unwrap_or(false)
+            || self.current(props).zip(props.min).is_some_and(|(v, bound)| v == bound)
+    }
+    fn edit(&mut self, event: InputEvent, props: &Props) {
+        if self.draft.is_none() { self.before_edit = Some(self.bound_value(props).map_or_else(|| "null".into(), crate::spin::number_text)); }
+        self.pointer_value = None;
+        self.draft = event.target().value.clone();
+        if let Some(input) = event.target().as_element() {
+            input.set_aria_value_now(self.draft.as_deref());
+        }
+    }
+    fn apply(&mut self, n: f64, props: &Props) -> Vec<Emit> {
+        self.draft = None;
+        if !n.is_finite() || Some(n) == self.bound_value(props) { return vec![]; }
+        let value = rounded(n, props);
+        if props.value.is_none() && !props.empty.unwrap_or(false) { self.local = Some(value); }
+        vec![Emit::UpdateValue(value)]
+    }
+    fn commit(&mut self, props: &Props) -> Vec<Emit> {
+        let Some(text) = self.draft.take() else { return vec![]; };
+        if self.before_edit.take().as_ref() == Some(&text) { return vec![]; }
+        let mut events = vec![];
+        // A text commit carries the unmodified draft. Only a local editor
+        // parses it for its own next display. Numeric steps stay independent.
+        if props.text_commit.unwrap_or(false) {
+            if props.value.is_none() && !props.empty.unwrap_or(false)
+                && let Some(value) = crate::spin::parse_draft(&text)
+            {
+                self.local = Some(rounded(value, props));
+            }
+        } else if !props.empty.unwrap_or(false) && (props.value.is_none() || props.display_value.is_none())
+            && let Some(value) = crate::spin::parse_draft(&text)
+        {
+            events.extend(self.apply(value, props));
+        }
+        events.push(Emit::UpdateDisplayValue(text));
+        events
+    }
+    fn advance(&mut self, amount: f64, props: &Props) -> Vec<Emit> {
+        let previous = self.pointer_value.take();
+        let start = self.draft.as_deref().and_then(crate::spin::parse_draft)
+            .or(previous).or_else(|| self.current(props)).or(props.min).unwrap_or(0.0);
+        self.apply(Self::bounded(start + amount, props), props)
+    }
+    fn bounded(mut next: f64, props: &Props) -> f64 {
+        if let Some(min) = props.min { next = next.max(min); }
+        if let Some(max) = props.max { next = next.min(max); }
+        next
+    }
+    fn begin(&mut self, direction: f64, pointer_id: i32, props: &Props, tasks: &mut Tasks<Self>) -> Vec<Emit> {
+        let initial = self.bound_value(props);
+        let mut events = self.commit(props);
+        self.hold = Some(Hold {
+            pointer_id, initial, increment: direction * props.step.unwrap_or(1.0),
+            requested: self.pointer_value.or_else(|| self.current(props)),
+            elapsed: 0.0, delay: 300.0,
+        });
+        events.extend(self.repeat(props, tasks));
+        events
+    }
+    fn repeat(&mut self, props: &Props, tasks: &mut Tasks<Self>) -> Vec<Emit> {
+        let Some(mut hold) = self.hold.take() else { return vec![]; };
+        if props.disabled.unwrap_or(false) || props.read_only.unwrap_or(false) { return vec![]; }
+        // Keep the step from pointer down, but respect current bounds on every request.
+        let start = hold.requested.or(props.min).unwrap_or(0.0);
+        let next = Self::bounded(start + hold.increment, props);
+        if !next.is_finite() { return vec![]; }
+        let from_empty = hold.requested.is_none();
+        // Returning to the original value suppresses this tick only. A later
+        // parent update can still change the starting point for the next tick.
+        let mut events = vec![];
+        if Some(next) != hold.initial {
+            let value = rounded(next, props);
+            hold.requested = Some(value);
+            if props.value.is_some() || props.empty.unwrap_or(false) {
+                self.pointer_value = Some(value);
+            } else {
+                self.local = Some(value);
+            }
+            events.push(Emit::UpdateValue(value));
+        }
+        // A step from empty is a single request, including a mid-hold clear.
+        if from_empty { return events; }
+        let delay = hold.delay as u64;
+        hold.elapsed += hold.delay;
+        // Fluent interpolates from 300 to 80 ms over the first second.
+        // Nested browser timers have a 4 ms minimum.
+        hold.delay = (300.0 - 220.0 * hold.elapsed / 1000.0).max(4.0);
+        self.hold = Some(hold);
+        tasks.after_action("spin", delay, "repeat").expect("valid spin timer");
+        events
+    }
+    fn increase(&mut self, event: MouseEvent, props: &Props, tasks: &mut Tasks<Self>) -> Vec<Emit> {
+        if event.default_prevented() || self.upper(props) { return vec![]; }
+        self.begin(1.0, event.mouse().pointer_id, props, tasks)
+    }
+    fn decrease(&mut self, event: MouseEvent, props: &Props, tasks: &mut Tasks<Self>) -> Vec<Emit> {
+        if event.default_prevented() || self.lower(props) { return vec![]; }
+        self.begin(-1.0, event.mouse().pointer_id, props, tasks)
+    }
+    fn release(&mut self, event: PointerEvent, tasks: &mut Tasks<Self>) {
+        // A step can disable the button before its compatibility mouseup.
+        if self.hold.as_ref().is_some_and(|hold| hold.pointer_id == event.pointer().pointer_id) {
+            self.cancel_repeat(tasks);
+        }
+    }
+    fn stop(&mut self, _event: MouseEvent, tasks: &mut Tasks<Self>) {
+        self.cancel_repeat(tasks);
+    }
+    fn cancel_repeat(&mut self, tasks: &mut Tasks<Self>) {
+        tasks.cancel("spin");
+        self.hold = None;
+    }
+    fn stepping_up(&self) -> bool { self.key_direction > 0 }
+    fn stepping_down(&self) -> bool { self.key_direction < 0 }
+    fn key_released(&mut self, _event: KeyboardEvent) { self.key_direction = 0; }
+    fn finish(&mut self, _event: FocusEvent, props: &Props) -> Vec<Emit> {
+        self.key_direction = 0;
+        self.commit(props)
+    }
+    fn key(&mut self, event: KeyboardEvent, props: &Props) -> Vec<Emit> {
+        if event.default_prevented() || props.read_only.unwrap_or(false) { return vec![]; }
+        let keyboard = event.keyboard();
+        self.key_direction = 0;
+        let previous = self.current(props);
+        let submitting_text = keyboard.key == "Enter" && self.draft.is_some()
+            && props.text_commit.unwrap_or(false);
+        let updates = match keyboard.key.as_str() {
+            "ArrowUp" | "ArrowDown" | "PageUp" | "PageDown" => {
+                let page = matches!(keyboard.key.as_str(), "PageUp" | "PageDown");
+                if page { event.prevent_default(); }
+                self.key_direction = if matches!(keyboard.key.as_str(), "ArrowUp" | "PageUp") { 1 } else { -1 };
+                let amount = if page { props.step_page } else { props.step }.unwrap_or(1.0);
+                self.advance(f64::from(self.key_direction) * amount, props)
+            }
+            "Home" | "End" if !keyboard.modifiers.shift_key => {
+                let (direction, bound) = if keyboard.key == "Home" { (-1, props.min) } else { (1, props.max) };
+                let Some(bound) = bound else { return vec![]; };
+                self.key_direction = direction;
+                self.apply(bound, props)
+            }
+            "Enter" => self.commit(props),
+            "Escape" => { self.draft = None; vec![] }
+            _ => return vec![],
+        };
+        // Expose a local step to bubbling listeners before the editor moves the caret.
+        let local = props.value.is_none() && !props.empty.unwrap_or(false);
+        if (local || submitting_text) && !keyboard.is_composing
+            && let Some(editor) = event.target().as_element()
+        {
+            editor.set_value(&self.display(props));
+            if self.key_direction != 0 && self.current(props) != previous {
+                editor.set_aria_value_now(Some(&self.now(props)));
+            }
+        }
+        updates
+    }
+}
+</script>
+<style scoped src="./editor.css"></style>
+<style scoped>
+.spin { display: flex; position: relative; align-items: stretch; box-sizing: border-box; width: 100%; min-height: 32px; padding-left: 10px; gap: 4px; border-radius: 4px; background: light-dark(#ffffff,#292929); }
+.small { min-height: 24px; padding-left: 8px; }
+.editor { height: auto; align-self: stretch; border-radius: 0; padding: 0; }
+.spin.reverse { padding-left: 0; padding-right: 10px; }
+.small.reverse { padding-right: 8px; }
+.small input { font-size: 12px; line-height: 16px; }
+.buttons { width: 24px; display: flex; flex-direction: column; }
+button { display: flex; align-items: center; justify-content: center; width: 24px; height: 16px; box-sizing: border-box; background: transparent; border: none; color: light-dark(#616161,#adadad); }
+button:hover, button.pressed { color: light-dark(#424242,#d6d6d6); }
+button:hover { background: light-dark(#f5f5f5,#383838); }
+.lighter button:hover { background: light-dark(#f5f5f5,#3d3d3d); }
+.darker button:hover { background: light-dark(#ebebeb,#292929); }
+button:active, button.pressed { background: light-dark(#e0e0e0,#2e2e2e); }
+.lighter button:active, .lighter button.pressed { background: light-dark(#e0e0e0,#1f1f1f); }
+.darker button:active, .darker button.pressed { background: light-dark(#d6d6d6,#0a0a0a); }
+button:disabled, .lighter button:disabled, .darker button:disabled { background: transparent; color: light-dark(#bdbdbd,#5c5c5c); }
+.up { padding: 4px 5px 1px; border-radius: 0 4px 0 0; }
+.down { padding: 1px 5px 4px; border-radius: 0 0 4px 0; }
+.small button { height: 12px; }
+.small .up { padding: 3px 6px 0 4px; }
+.small .down { padding: 0 6px 3px 4px; }
+.reverse .up { border-radius: 4px 0 0 0; }
+.reverse .down { border-radius: 0 0 0 4px; }
+.small.reverse .up, .small.reverse .down { padding-left: 6px; padding-right: 4px; }
+svg { width: 16px; min-width: 0; flex-shrink: 1; height: 16px; }
+.frame { position: absolute; inset: 0; border: 1px solid light-dark(#d1d1d1,#666666); border-bottom-color: light-dark(#616161,#adadad); border-radius: 4px; pointer-events: none; }
+.spin:hover .frame { border-color: light-dark(#c7c7c7,#757575); border-bottom-color: light-dark(#575757,#bdbdbd); }
+.spin:focus-within { outline: 2px solid transparent; }
+.spin:focus-within .frame { border-color: light-dark(#b3b3b3,#6b6b6b); border-bottom-color: light-dark(#424242,#d6d6d6); }
+.spin .focus-line { left: 0; right: 0; bottom: 0; pointer-events: none; }
+.spin:focus-within .focus-line { border-bottom: 2px solid light-dark(#0f6cbd,#479ef5); }
+.spin:active .frame { border-color: light-dark(#b3b3b3,#6b6b6b); border-bottom-color: light-dark(#4d4d4d,#b3b3b3); }
+.spin:active:focus-within .focus-line { border-bottom-color: light-dark(#0f548c,#2886de); }
+.darker { background: light-dark(#f5f5f5,#141414); }
+.spin.darker .frame, .spin.lighter .frame { border-color: transparent; }
+.underline { background: transparent; border-radius: 0; }
+.underline .frame { border-width: 0 0 1px; border-radius: 0; }
+.underline .focus-line { border-radius: 0; }
+.spin.invalid .frame { border-color: light-dark(#d13438,#e37d80); }
+.disabled { background: transparent; }
+.spin.disabled .frame { border-color: light-dark(#e0e0e0,#424242); }
+</style>

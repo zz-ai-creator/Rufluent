@@ -1,0 +1,25 @@
+<template>
+  <window title="Reentry" width="480px" height="360px">
+    <RFluentProvider>
+      <RButton @click="change()">Before</RButton>
+      <RToolbar aria-label="Edit">
+        <RToolbarGroup>
+          <RToolbarButton>Copy</RToolbarButton>
+          <RToolbarButton v-if="present" :disabled="disabled">Paste</RToolbarButton>
+        </RToolbarGroup>
+        <RToolbarButton>Undo</RToolbarButton>
+      </RToolbar>
+      <RButton @click="change()">After</RButton>
+    </RFluentProvider>
+  </window>
+</template>
+<script lang="rust">
+use rufluent::views::{RButton, RFluentProvider, RToolbar, RToolbarButton, RToolbarGroup};
+#[derive(Default)]
+struct State { stage: i32 }
+impl State {
+    fn change(&mut self) { self.stage = (self.stage + 1) % 4; }
+    fn present(&self) -> bool { self.stage != 3 }
+    fn disabled(&self) -> bool { self.stage == 1 }
+}
+</script>

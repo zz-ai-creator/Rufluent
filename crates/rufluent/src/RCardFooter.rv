@@ -1,0 +1,16 @@
+<template>
+  <div class="cardFooter">
+    <slot/>
+    <div class="action" :class="{ reverse: fluent_dir === 'rtl' }" v-if="!!$slots.action"><slot name="action"/></div>
+  </div>
+</template>
+<script lang="rust">
+struct Inject { fluent_dir: Option<String> }
+#[derive(Default)]
+struct State {}
+</script>
+<style scoped>
+.cardFooter { display: flex; flex-direction: row; flex-shrink: 0; gap: 12px; }
+.action { display: flex; margin-left: auto; }
+.action.reverse { margin-left: 0; margin-right: auto; }
+</style>

@@ -1,0 +1,466 @@
+[
+  {
+    "click": "Cards"
+  },
+  {
+    "click": "Report details"
+  },
+  {
+    "advanceMs": 300
+  },
+  {
+    "click": "View notifications"
+  },
+  {
+    "assertVisible": "Notifications"
+  },
+  {
+    "advanceMs": 300
+  },
+  {
+    "assertBounds": {
+      "label": "Owner",
+      "role": "ColumnHeader",
+      "width": 160
+    }
+  },
+  {
+    "inspect": {
+      "label": "Owner",
+      "role": "ColumnHeader"
+    }
+  },
+  {
+    "click": "Resize owner"
+  },
+  {
+    "advanceMs": 300
+  },
+  {
+    "assertBounds": {
+      "label": "Owner 160 pixels",
+      "role": "ColumnHeader",
+      "width": 160
+    }
+  },
+  {
+    "inspect": {
+      "label": "Owner 160 pixels",
+      "role": "ColumnHeader"
+    }
+  },
+  {
+    "assertFocused": "Resize column"
+  },
+  {
+    "key": "ArrowRight"
+  },
+  {
+    "assertBounds": {
+      "label": "Owner 180 pixels",
+      "role": "ColumnHeader",
+      "width": 180
+    }
+  },
+  {
+    "inspect": {
+      "label": "Owner 180 pixels",
+      "role": "ColumnHeader"
+    }
+  },
+  {
+    "assertFocused": "Resize column"
+  },
+  {
+    "key": "Shift+ArrowLeft"
+  },
+  {
+    "assertBounds": {
+      "label": "Owner 175 pixels",
+      "role": "ColumnHeader",
+      "width": 175
+    }
+  },
+  {
+    "inspect": {
+      "label": "Owner 175 pixels",
+      "role": "ColumnHeader"
+    }
+  },
+  {
+    "assertFocused": "Resize column"
+  },
+  {
+    "key": "Space"
+  },
+  {
+    "assertFocused": "Resize owner"
+  },
+  {
+    "assertBounds": {
+      "label": "Owner",
+      "role": "ColumnHeader",
+      "width": 175
+    }
+  },
+  {
+    "inspect": {
+      "label": "Owner",
+      "role": "ColumnHeader"
+    }
+  },
+  {
+    "click": "Resize owner"
+  },
+  {
+    "advanceMs": 300
+  },
+  {
+    "assertBounds": {
+      "label": "Owner 175 pixels",
+      "role": "ColumnHeader",
+      "width": 175
+    }
+  },
+  {
+    "inspect": {
+      "label": "Owner 175 pixels",
+      "role": "ColumnHeader"
+    }
+  },
+  {
+    "assertFocused": "Resize column"
+  },
+  {
+    "key": "ArrowLeft"
+  },
+  {
+    "assertBounds": {
+      "label": "Owner 155 pixels",
+      "role": "ColumnHeader",
+      "width": 155
+    }
+  },
+  {
+    "inspect": {
+      "label": "Owner 155 pixels",
+      "role": "ColumnHeader"
+    }
+  },
+  {
+    "assertFocused": "Resize column"
+  },
+  {
+    "key": "Shift+ArrowRight"
+  },
+  {
+    "assertBounds": {
+      "label": "Owner 160 pixels",
+      "role": "ColumnHeader",
+      "width": 160
+    }
+  },
+  {
+    "inspect": {
+      "label": "Owner 160 pixels",
+      "role": "ColumnHeader"
+    }
+  },
+  {
+    "assertFocused": "Resize column"
+  },
+  {
+    "key": "Escape"
+  },
+  {
+    "assertFocused": "Resize owner"
+  },
+  {
+    "assertBounds": {
+      "label": "Owner",
+      "role": "ColumnHeader",
+      "width": 160
+    }
+  },
+  {
+    "inspect": {
+      "label": "Owner",
+      "role": "ColumnHeader"
+    }
+  },
+  {
+    "click": "Resize owner"
+  },
+  {
+    "advanceMs": 300
+  },
+  {
+    "assertBounds": {
+      "label": "Owner 160 pixels",
+      "role": "ColumnHeader",
+      "width": 160
+    }
+  },
+  {
+    "inspect": {
+      "label": "Owner 160 pixels",
+      "role": "ColumnHeader"
+    }
+  },
+  {
+    "assertFocused": "Resize column"
+  },
+  {
+    "key": "ArrowLeft"
+  },
+  {
+    "assertBounds": {
+      "label": "Owner 140 pixels",
+      "role": "ColumnHeader",
+      "width": 140
+    }
+  },
+  {
+    "inspect": {
+      "label": "Owner 140 pixels",
+      "role": "ColumnHeader"
+    }
+  },
+  {
+    "assertFocused": "Resize column"
+  },
+  {
+    "key": "ArrowLeft"
+  },
+  {
+    "assertBounds": {
+      "label": "Owner 120 pixels",
+      "role": "ColumnHeader",
+      "width": 120
+    }
+  },
+  {
+    "inspect": {
+      "label": "Owner 120 pixels",
+      "role": "ColumnHeader"
+    }
+  },
+  {
+    "assertFocused": "Resize column"
+  },
+  {
+    "key": "ArrowLeft"
+  },
+  {
+    "assertBounds": {
+      "label": "Owner 100 pixels",
+      "role": "ColumnHeader",
+      "width": 100
+    }
+  },
+  {
+    "inspect": {
+      "label": "Owner 100 pixels",
+      "role": "ColumnHeader"
+    }
+  },
+  {
+    "assertFocused": "Resize column"
+  },
+  {
+    "key": "ArrowLeft"
+  },
+  {
+    "assertBounds": {
+      "label": "Owner 100 pixels",
+      "role": "ColumnHeader",
+      "width": 100
+    }
+  },
+  {
+    "inspect": {
+      "label": "Owner 100 pixels",
+      "role": "ColumnHeader"
+    }
+  },
+  {
+    "assertFocused": "Resize column"
+  },
+  {
+    "key": "ArrowRight"
+  },
+  {
+    "assertBounds": {
+      "label": "Owner 120 pixels",
+      "role": "ColumnHeader",
+      "width": 120
+    }
+  },
+  {
+    "inspect": {
+      "label": "Owner 120 pixels",
+      "role": "ColumnHeader"
+    }
+  },
+  {
+    "assertFocused": "Resize column"
+  },
+  {
+    "key": "ArrowRight"
+  },
+  {
+    "assertBounds": {
+      "label": "Owner 140 pixels",
+      "role": "ColumnHeader",
+      "width": 140
+    }
+  },
+  {
+    "inspect": {
+      "label": "Owner 140 pixels",
+      "role": "ColumnHeader"
+    }
+  },
+  {
+    "assertFocused": "Resize column"
+  },
+  {
+    "key": "ArrowRight"
+  },
+  {
+    "assertBounds": {
+      "label": "Owner 160 pixels",
+      "role": "ColumnHeader",
+      "width": 160
+    }
+  },
+  {
+    "inspect": {
+      "label": "Owner 160 pixels",
+      "role": "ColumnHeader"
+    }
+  },
+  {
+    "assertFocused": "Resize column"
+  },
+  {
+    "key": "ArrowRight"
+  },
+  {
+    "assertBounds": {
+      "label": "Owner 180 pixels",
+      "role": "ColumnHeader",
+      "width": 180
+    }
+  },
+  {
+    "inspect": {
+      "label": "Owner 180 pixels",
+      "role": "ColumnHeader"
+    }
+  },
+  {
+    "assertFocused": "Resize column"
+  },
+  {
+    "key": "ArrowRight"
+  },
+  {
+    "assertBounds": {
+      "label": "Owner 200 pixels",
+      "role": "ColumnHeader",
+      "width": 200
+    }
+  },
+  {
+    "inspect": {
+      "label": "Owner 200 pixels",
+      "role": "ColumnHeader"
+    }
+  },
+  {
+    "assertFocused": "Resize column"
+  },
+  {
+    "key": "ArrowRight"
+  },
+  {
+    "assertBounds": {
+      "label": "Owner 220 pixels",
+      "role": "ColumnHeader",
+      "width": 220
+    }
+  },
+  {
+    "inspect": {
+      "label": "Owner 220 pixels",
+      "role": "ColumnHeader"
+    }
+  },
+  {
+    "assertFocused": "Resize column"
+  },
+  {
+    "key": "ArrowRight"
+  },
+  {
+    "assertBounds": {
+      "label": "Owner 240 pixels",
+      "role": "ColumnHeader",
+      "width": 240
+    }
+  },
+  {
+    "inspect": {
+      "label": "Owner 240 pixels",
+      "role": "ColumnHeader"
+    }
+  },
+  {
+    "assertFocused": "Resize column"
+  },
+  {
+    "key": "ArrowRight"
+  },
+  {
+    "assertBounds": {
+      "label": "Owner 240 pixels",
+      "role": "ColumnHeader",
+      "width": 240
+    }
+  },
+  {
+    "inspect": {
+      "label": "Owner 240 pixels",
+      "role": "ColumnHeader"
+    }
+  },
+  {
+    "assertFocused": "Resize column"
+  },
+  {
+    "key": "Enter"
+  },
+  {
+    "assertFocused": "Resize owner"
+  },
+  {
+    "assertBounds": {
+      "label": "Owner",
+      "role": "ColumnHeader",
+      "width": 240
+    }
+  },
+  {
+    "inspect": {
+      "label": "Owner",
+      "role": "ColumnHeader"
+    }
+  },
+  {
+    "click": "Return to projects"
+  },
+  {
+    "assertVisible": "Project cards"
+  }
+]

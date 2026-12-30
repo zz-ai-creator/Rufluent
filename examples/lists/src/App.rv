@@ -1,0 +1,43 @@
+<template>
+  <window width="480px" height="440px" title="Lists">
+    <RFluentProvider>
+      <div class="page">
+        <RButton class="bookend">Before</RButton>
+        <RList aria-label="Notes">
+          <RListItem>Draft</RListItem>
+          <RListItem>Review</RListItem>
+        </RList>
+        <RList aria-label="Folders" navigation-mode="items">
+          <RListItem value="inbox" @action="record">Inbox</RListItem>
+          <RListItem value="sent" @action="record">Sent</RListItem>
+          <RListItem value="trash" @action="record">Trash</RListItem>
+        </RList>
+        <RList aria-label="Colors" selection-mode="multiselect" :default-selected-items="initial" @selection-change="changed">
+          <RListItem value="A">Amber</RListItem>
+          <RListItem value="B" disabled-selection>Blue</RListItem>
+          <RListItem value="C">Coral</RListItem>
+        </RList>
+        <RButton class="bookend">After</RButton>
+        <span>History {{ history }}.</span>
+      </div>
+    </RFluentProvider>
+  </window>
+</template>
+<script lang="rust">
+use rufluent::views::{RButton,RFluentProvider,RList,RListItem};
+#[derive(Default)]
+struct State { history: String }
+impl State {
+    fn initial(&self) -> Vec<String> { vec!["A".into()] }
+    fn record(&mut self, item: String) {
+        if let Some(ch) = item.chars().next() { self.history.push(ch.to_ascii_uppercase()); }
+    }
+    fn changed(&mut self, items: Vec<String>) {
+        self.history.push_str(&format!("[{}]",items.concat()));
+    }
+}
+</script>
+<style scoped>
+.page { display: flex; flex-direction: column; align-items: stretch; padding: 24px; gap: 16px; }
+.bookend { align-self: flex-start; }
+</style>

@@ -1,0 +1,39 @@
+<template>
+  <window title="Composition feedback" width="640px" height="480px">
+    <div class="form" @input="input" @change="change">
+      <RInput label="Name" input-id="name" v-model="name"/>
+      <RButton>Save</RButton>
+      <RButton :disabled="true">Locked</RButton>
+      <RInput label="Rejected" input-id="rejected" :model-value="fixed" @update:modelValue="request"/>
+      <RTextarea label="Memo" textarea-id="memo" v-model="memo"/>
+      <RButton>After</RButton>
+      <text>Events {{ events }}.</text>
+      <text>Models {{ name }}|{{ fixed }}|{{ memo }}.</text>
+      <text>Requests {{ attempts }}.</text>
+    </div>
+  </window>
+</template>
+<script lang="rust">
+use rufluent::views::{RInput, RTextarea, RButton};
+#[derive(Default)]
+struct State { name: String, memo: String, fixed: String, events: String, attempts: String }
+fn init() -> State { State { fixed: "Base".into(), ..Default::default() } }
+impl State {
+    fn request(&mut self, value: String) {
+        self.attempts.push_str(&format!("{value}|"));
+    }
+    fn input(&mut self, event: InputEvent) {
+        self.events.push_str(&format!("input:{}:{}|", event.target().value.as_deref().unwrap_or("~"), event.is_composing()));
+        if event.target().id == "rejected" {
+            let editor = event.target().as_element().expect("input");
+            assert!(editor.set_value(&self.fixed));
+        }
+    }
+    fn change(&mut self, event: Event) {
+        self.events.push_str(&format!("change:{}:~|", event.target().value.as_deref().unwrap_or("~")));
+    }
+}
+</script>
+<style scoped>
+.form { display: flex; flex-direction: column; gap: 12px; padding: 24px; }
+</style>

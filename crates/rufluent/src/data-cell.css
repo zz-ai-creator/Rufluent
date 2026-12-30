@@ -1,0 +1,7 @@
+.dataCell { position: relative; display: flex; align-items: center; flex: 1 1 0px; min-width: 0; padding: 0 8px; min-height: 44px; }
+[data-size="extra-small"] { min-height: 24px; }
+[data-size="small"] { min-height: 34px; }
+[role="columnheader"] { min-height: 32px; }
+[role="columnheader"] span { line-height: normal; }
+.dataCell:focus-visible { outline: 2px solid var(--colorStrokeFocus2); border-radius: 4px; }
+.dataCell span { white-space: normal; }

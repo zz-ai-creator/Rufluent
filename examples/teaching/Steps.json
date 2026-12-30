@@ -1,0 +1,194 @@
+[
+  {
+    "advanceMs": 32
+  },
+  {
+    "assertVisible": "."
+  },
+  {
+    "key": "Tab"
+  },
+  {
+    "advanceMs": 32
+  },
+  {
+    "assertVisible": "."
+  },
+  {
+    "assertFocused": "Learn more"
+  },
+  {
+    "key": "Enter"
+  },
+  {
+    "advanceMs": 32
+  },
+  {
+    "assertVisible": "+"
+  },
+  {
+    "assertFocused": "Dismiss"
+  },
+  {
+    "assertVisible": "Share a draft"
+  },
+  {
+    "key": "Tab"
+  },
+  {
+    "advanceMs": 32
+  },
+  {
+    "assertVisible": "+"
+  },
+  {
+    "assertVisible": "Share a draft"
+  },
+  {
+    "assertFocused": "Skip"
+  },
+  {
+    "key": "Tab"
+  },
+  {
+    "advanceMs": 32
+  },
+  {
+    "assertVisible": "+"
+  },
+  {
+    "assertVisible": "Share a draft"
+  },
+  {
+    "assertFocused": "Step A"
+  },
+  {
+    "key": "ArrowRight"
+  },
+  {
+    "advanceMs": 32
+  },
+  {
+    "assertVisible": "+"
+  },
+  {
+    "assertVisible": "Share a draft"
+  },
+  {
+    "assertFocused": "Step B"
+  },
+  {
+    "key": "Enter"
+  },
+  {
+    "advanceMs": 32
+  },
+  {
+    "assertVisible": "+B"
+  },
+  {
+    "assertVisible": "Review suggestions"
+  },
+  {
+    "assertFocused": "Step B"
+  },
+  {
+    "key": "End"
+  },
+  {
+    "advanceMs": 32
+  },
+  {
+    "assertVisible": "+B"
+  },
+  {
+    "assertVisible": "Review suggestions"
+  },
+  {
+    "assertFocused": "Step C"
+  },
+  {
+    "key": "Space"
+  },
+  {
+    "advanceMs": 32
+  },
+  {
+    "assertVisible": "+BC"
+  },
+  {
+    "assertVisible": "Publish changes"
+  },
+  {
+    "assertFocused": "Step C"
+  },
+  {
+    "key": "Shift+Tab"
+  },
+  {
+    "advanceMs": 32
+  },
+  {
+    "assertVisible": "+BC"
+  },
+  {
+    "assertVisible": "Publish changes"
+  },
+  {
+    "assertFocused": "Back"
+  },
+  {
+    "key": "Escape"
+  },
+  {
+    "advanceMs": 32
+  },
+  {
+    "assertVisible": "+BC-"
+  },
+  {
+    "assertFocused": "Learn more"
+  },
+  {
+    "key": "Enter"
+  },
+  {
+    "advanceMs": 32
+  },
+  {
+    "assertVisible": "+BC-+"
+  },
+  {
+    "assertFocused": "Dismiss"
+  },
+  {
+    "assertVisible": "Share a draft"
+  },
+  {
+    "key": "Tab"
+  },
+  {
+    "advanceMs": 32
+  },
+  {
+    "assertVisible": "+BC-+"
+  },
+  {
+    "assertVisible": "Share a draft"
+  },
+  {
+    "assertFocused": "Skip"
+  },
+  {
+    "key": "Enter"
+  },
+  {
+    "advanceMs": 32
+  },
+  {
+    "assertVisible": "+BC-+!A-"
+  },
+  {
+    "assertFocused": "Learn more"
+  }
+]

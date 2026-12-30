@@ -1,0 +1,23 @@
+<template>
+  <div class="column">
+    <RToolbarButton class="long">إعدادات مساحة العمل المشتركة للفريق</RToolbarButton>
+    <RToolbarButton class="long" :vertical="true" appearance="primary"><template #icon><svg class="tile" viewBox="0 0 20 20"><path fill="currentColor" d="M4 4H16V16H4Z"/></svg></template>שיתוף מסמכי הפרויקט עם הצוות שלי</RToolbarButton>
+    <RToolbarButton class="long"><template #icon><svg class="tile" viewBox="0 0 20 20"><path fill="currentColor" d="M4 4H16V16H4Z"/></svg></template>Manage project notifications</RToolbarButton>
+    <RToolbarButton class="long" :vertical="true"><template #icon><svg class="tile" viewBox="0 0 20 20"><path fill="currentColor" d="M4 4H16V16H4Z"/></svg></template>גישה לקבצים ולתיקיות משותפים</RToolbarButton>
+    <RToolbarButton class="long" appearance="subtle" icon-position="after"><template #icon><svg class="tile" viewBox="0 0 20 20"><path fill="currentColor" d="M4 4H16V16H4Z"/></svg></template>تصدير التقارير الشهرية بصيغة PDF</RToolbarButton>
+    <RToolbarButton class="long" :disabled="true">מסמכים שנערכו לאחרונה (2026)</RToolbarButton>
+    <RToolbarButton>ملفات</RToolbarButton>
+    <RToolbarButton class="long" :vertical="true" icon-position="after"><template #icon><svg class="tile" viewBox="0 0 20 20"><path fill="currentColor" d="M4 4H16V16H4Z"/></svg></template>عرض خيارات المستند المشترك</RToolbarButton>
+    <RToolbarButton :vertical="true"><template #icon><svg class="tile" viewBox="0 0 20 20"><path fill="currentColor" d="M4 4H16V16H4Z"/></svg></template>Stack</RToolbarButton>
+  </div>
+</template>
+<script lang="rust">
+use rufluent::views::RToolbarButton;
+#[derive(Default)]
+struct State {}
+</script>
+<style scoped>
+.column { display: flex; flex-direction: column; align-items: flex-start; width: 224px; gap: 12px; }
+.long { width: 200px; }
+.tile { width: 1em; height: 1em; }
+</style>

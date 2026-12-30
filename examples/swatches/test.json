@@ -1,0 +1,62 @@
+[
+  {
+    "key": "Tab"
+  },
+  {
+    "key": "Tab"
+  },
+  {
+    "key": "ArrowRight"
+  },
+  {
+    "key": "ArrowRight"
+  },
+  {
+    "key": "Space"
+  },
+  {
+    "tree": true
+  },
+  {
+    "assertVisible": "History [Gold]."
+  },
+  {
+    "assertFocused": "Gold"
+  },
+  {
+    "key": "ArrowLeft"
+  },
+  {
+    "assertFocused": "Blue"
+  },
+  {
+    "key": "Enter"
+  },
+  {
+    "assertVisible": "History [Gold][Blue]."
+  },
+  {
+    "key": "Tab"
+  },
+  {
+    "assertFocused": "Red accent"
+  },
+  {
+    "key": "ArrowDown"
+  },
+  {
+    "key": "Space"
+  },
+  {
+    "key": "Tab"
+  },
+  {
+    "assertFocused": "After"
+  },
+  {
+    "key": "Shift+Tab"
+  },
+  {
+    "assertFocused": "Blue accent"
+  }
+]

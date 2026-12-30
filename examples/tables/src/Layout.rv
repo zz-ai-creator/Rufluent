@@ -1,0 +1,146 @@
+<template>
+  <window title="Tables" width="640px" height="480px">
+    <RFluentProvider>
+      <div class="files">
+        <RTable size="medium" aria-label="medium files">
+          <RTableHeader>
+            <RTableRow>
+              <RTableHeaderCell>File</RTableHeaderCell>
+              <RTableHeaderCell>Owner</RTableHeaderCell>
+              <RTableHeaderCell>Modified</RTableHeaderCell>
+            </RTableRow>
+          </RTableHeader>
+          <RTableBody>
+            <RTableRow>
+              <RTableCell>
+                <RTableCellLayout appearance="primary" truncate>
+                  <template #media><svg aria-hidden="true" class="fileIcon" viewBox="0 0 24 24"><path fill="currentColor" d="M4 3H14L20 9V21H4Z"/></svg></template>
+                  <template #default>Draft</template>
+                  <template #description>Document</template>
+                </RTableCellLayout>
+              </RTableCell>
+              <RTableCell>
+                <RTableCellLayout>
+                  <template #media><svg aria-hidden="true" class="fileIcon" viewBox="0 0 20 20"><path fill="currentColor" d="M6 2H14V10H6ZM2 12H18V18H2Z"/></svg></template>
+                  <template #default>Ada</template>
+                </RTableCellLayout>
+              </RTableCell>
+              <RTableCell><RTableCellLayout>Today</RTableCellLayout></RTableCell>
+            </RTableRow>
+            <RTableRow>
+              <RTableCell>
+                <RTableCellLayout appearance="primary" truncate>
+                  <template #media><svg aria-hidden="true" class="fileIcon" viewBox="0 0 24 24"><path fill="currentColor" d="M4 3H14L20 9V21H4Z"/></svg></template>
+                  <template #default>Research notes</template>
+                  <template #description>Document</template>
+                </RTableCellLayout>
+              </RTableCell>
+              <RTableCell>
+                <RTableCellLayout>
+                  <template #media><svg aria-hidden="true" class="fileIcon" viewBox="0 0 20 20"><path fill="currentColor" d="M6 2H14V10H6ZM2 12H18V18H2Z"/></svg></template>
+                  <template #default>Grace</template>
+                </RTableCellLayout>
+              </RTableCell>
+              <RTableCell><RTableCellLayout>Monday</RTableCellLayout></RTableCell>
+            </RTableRow>
+          </RTableBody>
+        </RTable>
+        <RTable size="small" aria-label="small files">
+          <RTableHeader>
+            <RTableRow>
+              <RTableHeaderCell>File</RTableHeaderCell>
+              <RTableHeaderCell>Owner</RTableHeaderCell>
+              <RTableHeaderCell>Modified</RTableHeaderCell>
+            </RTableRow>
+          </RTableHeader>
+          <RTableBody>
+            <RTableRow>
+              <RTableCell>
+                <RTableCellLayout appearance="primary" truncate>
+                  <template #media><svg aria-hidden="true" class="fileIcon" viewBox="0 0 24 24"><path fill="currentColor" d="M4 3H14L20 9V21H4Z"/></svg></template>
+                  <template #default>Draft</template>
+                  <template #description>Document</template>
+                </RTableCellLayout>
+              </RTableCell>
+              <RTableCell>
+                <RTableCellLayout>
+                  <template #media><svg aria-hidden="true" class="fileIcon" viewBox="0 0 20 20"><path fill="currentColor" d="M6 2H14V10H6ZM2 12H18V18H2Z"/></svg></template>
+                  <template #default>Ada</template>
+                </RTableCellLayout>
+              </RTableCell>
+              <RTableCell><RTableCellLayout>Today</RTableCellLayout></RTableCell>
+            </RTableRow>
+            <RTableRow>
+              <RTableCell>
+                <RTableCellLayout appearance="primary" truncate>
+                  <template #media><svg aria-hidden="true" class="fileIcon" viewBox="0 0 24 24"><path fill="currentColor" d="M4 3H14L20 9V21H4Z"/></svg></template>
+                  <template #default>Research notes</template>
+                  <template #description>Document</template>
+                </RTableCellLayout>
+              </RTableCell>
+              <RTableCell>
+                <RTableCellLayout>
+                  <template #media><svg aria-hidden="true" class="fileIcon" viewBox="0 0 20 20"><path fill="currentColor" d="M6 2H14V10H6ZM2 12H18V18H2Z"/></svg></template>
+                  <template #default>Grace</template>
+                </RTableCellLayout>
+              </RTableCell>
+              <RTableCell><RTableCellLayout>Monday</RTableCellLayout></RTableCell>
+            </RTableRow>
+          </RTableBody>
+        </RTable>
+        <RTable size="extra-small" aria-label="extra-small files">
+          <RTableHeader>
+            <RTableRow>
+              <RTableHeaderCell>File</RTableHeaderCell>
+              <RTableHeaderCell>Owner</RTableHeaderCell>
+              <RTableHeaderCell>Modified</RTableHeaderCell>
+            </RTableRow>
+          </RTableHeader>
+          <RTableBody>
+            <RTableRow>
+              <RTableCell>
+                <RTableCellLayout appearance="primary" truncate>
+                  <template #media><svg aria-hidden="true" class="fileIcon" viewBox="0 0 24 24"><path fill="currentColor" d="M4 3H14L20 9V21H4Z"/></svg></template>
+                  <template #default>Draft</template>
+                  <template #description>Document</template>
+                </RTableCellLayout>
+              </RTableCell>
+              <RTableCell>
+                <RTableCellLayout>
+                  <template #media><svg aria-hidden="true" class="fileIcon" viewBox="0 0 20 20"><path fill="currentColor" d="M6 2H14V10H6ZM2 12H18V18H2Z"/></svg></template>
+                  <template #default>Ada</template>
+                </RTableCellLayout>
+              </RTableCell>
+              <RTableCell><RTableCellLayout>Today</RTableCellLayout></RTableCell>
+            </RTableRow>
+            <RTableRow>
+              <RTableCell>
+                <RTableCellLayout appearance="primary" truncate>
+                  <template #media><svg aria-hidden="true" class="fileIcon" viewBox="0 0 24 24"><path fill="currentColor" d="M4 3H14L20 9V21H4Z"/></svg></template>
+                  <template #default>Research notes</template>
+                  <template #description>Document</template>
+                </RTableCellLayout>
+              </RTableCell>
+              <RTableCell>
+                <RTableCellLayout>
+                  <template #media><svg aria-hidden="true" class="fileIcon" viewBox="0 0 20 20"><path fill="currentColor" d="M6 2H14V10H6ZM2 12H18V18H2Z"/></svg></template>
+                  <template #default>Grace</template>
+                </RTableCellLayout>
+              </RTableCell>
+              <RTableCell><RTableCellLayout>Monday</RTableCellLayout></RTableCell>
+            </RTableRow>
+          </RTableBody>
+        </RTable>
+      </div>
+    </RFluentProvider>
+  </window>
+</template>
+<script lang="rust">
+use rufluent::views::{RFluentProvider, RTable, RTableHeader, RTableBody, RTableRow, RTableCell, RTableCellLayout, RTableHeaderCell};
+#[derive(Default)]
+struct State {}
+</script>
+<style scoped>
+.fileIcon { width: 1em; height: 1em; }
+.files { box-sizing: border-box; display: flex; flex-direction: column; gap: 16px; padding: 16px; height: 480px; }
+</style>

@@ -1,0 +1,9 @@
+<template>
+  <slot/>
+</template>
+<script lang="rust">
+#[derive(Default)]
+struct State {}
+struct Props { open: Option<bool> }
+fn provide_nav_category_item_open(props: &Props) -> bool { props.open.unwrap_or(false) }
+</script>

@@ -1,0 +1,54 @@
+<template>
+  <window title="Sliders" width="272px" height="464px">
+    <RFluentProvider class="sliders">
+      <RSlider class="horizontal" label="Volume" :min="0" :max="10" :step="volume_step" :default-value="3.5" @update:value="request" @input="observe" @change="commit"/>
+      <RSlider class="horizontal" label="Muted" :disabled="true" :default-value="65"/>
+      <RSlider class="horizontal" label="Small" size="small" :default-value="25"/>
+      <RSlider class="horizontal" label="Default"/>
+      <RSlider class="horizontal" label="Rejected" :value="30" @update:value="request" @input="observe" @change="commit"/>
+      <div class="pair">
+        <RSlider class="tall" label="Gain" :step="gain_step" :vertical="true" :min="-5" :max="5" :default-value="0" @update:value="request" @input="observe" @change="commit"/>
+        <RSlider class="tall" label="Narrow" size="small" :vertical="true" :default-value="80"/>
+        <RButton class="change" @click="toggle()">Change step</RButton>
+      </div>
+      <span>Events {{ count }} {{ last }}|end</span>
+    </RFluentProvider>
+  </window>
+</template>
+<script lang="rust">
+use rufluent::views::{RButton, RFluentProvider, RSlider};
+#[derive(Default)]
+struct State { coarse: bool, count: i32, last: String }
+impl State {
+    fn volume_step(&self) -> f64 { if self.coarse { 2.5 } else { 0.5 } }
+    fn gain_step(&self) -> f64 { if self.coarse { 2.0 } else { 1.0 } }
+    fn toggle(&mut self) { self.coarse = !self.coarse; }
+    fn request(&mut self, value: f64) {
+        self.count += 1;
+        self.last = format!("U{value}");
+    }
+    fn observe(&mut self, e: Event) {
+        self.count += 1;
+        self.last.push_str(&format!("I{}", e.target().value.as_deref().unwrap_or_default()));
+    }
+    fn commit(&mut self, e: Event) {
+        self.count += 1;
+        self.last.push_str(&format!("C{}", e.target().value.as_deref().unwrap_or_default()));
+    }
+}
+</script>
+<style scoped>
+.sliders {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 16px;
+  height: 100%;
+  box-sizing: border-box;
+}
+.horizontal { width: 240px; }
+.pair { display: flex; flex-direction: row; gap: 24px; }
+.change { align-self: flex-start; }
+.tall { height: 200px; }
+</style>

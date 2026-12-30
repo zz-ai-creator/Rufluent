@@ -1,0 +1,61 @@
+<template>
+  <div class="crumbHost">
+    <a v-if="anchor" role="link" :href="destination" @click="forward" class="crumb" :id="item_id" :tabindex="order" data-appearance="subtle" :data-size="dimension" @keydown="guard"
+      @keyup.space="!$event.defaultPrevented && $event.currentTarget.click()"
+      :aria-current="page" :aria-disabled="inactive" :aria-label="aria_label" :class="{ here: current, trailStop: !inactive, locked: disabled }">
+      <span v-if="!!$slots.icon" class="glyph" :dir="fluent_dir" aria-hidden="true"><slot name="icon"/></span>
+      <span v-if="!!$slots.default"><slot/></span>
+    </a>
+    <button v-if="!anchor" type="button" @click="forward" class="crumb" :id="item_id" :tabindex="order" data-appearance="subtle" :data-size="dimension" :disabled="disabled"
+      :aria-current="page" :aria-disabled="inactive" :aria-label="aria_label" :class="{ here: current, trailStop: !disabled }">
+      <span v-if="!!$slots.icon" class="glyph" :dir="fluent_dir" aria-hidden="true"><slot name="icon"/></span>
+      <span v-if="!!$slots.default"><slot/></span>
+    </button>
+  </div>
+</template>
+<script lang="rust">
+struct Props {
+    href: Option<String>,
+    current: Option<bool>,
+    disabled: Option<bool>,
+    aria_label: Option<String>,
+    aria_current: Option<String>,
+    aria_disabled: Option<bool>,
+}
+struct Inject { fluent_dir: Option<String>, breadcrumb_size: Option<String>, breadcrumb_stop: Option<String> }
+struct State { item_id: String }
+impl Default for State {
+    fn default() -> Self {
+        use std::sync::atomic::{AtomicU64, Ordering};
+        static NEXT: AtomicU64 = AtomicU64::new(1);
+        Self { item_id: format!("crumb-{}", NEXT.fetch_add(1, Ordering::Relaxed)) }
+    }
+}
+impl State {
+    fn order(&self, props: &Props, ctx: &Inject) -> Option<i32> {
+        if anchor(props) && inactive(props) { return None; }
+        ctx.breadcrumb_stop.as_ref().map(|last| if last.is_empty() || *last == self.item_id { 0 } else { -1 })
+    }
+}
+fn dimension(ctx: &Inject) -> String { ctx.breadcrumb_size.clone().unwrap_or_else(|| "medium".into()) }
+fn page(props: &Props) -> Option<String> {
+    props.aria_current.clone().or_else(|| props.current.unwrap_or(false).then(|| "page".into()))
+}
+fn inactive(props: &Props) -> bool { props.disabled.unwrap_or(false) || props.aria_disabled.or(props.current).unwrap_or(false) }
+fn anchor(props: &Props) -> bool { props.href.as_deref().is_some_and(|href| !href.is_empty()) }
+fn destination(props: &Props) -> Option<String> {
+    if inactive(props) { None } else { props.href.clone() }
+}
+enum Emit { Click(PointerEvent) }
+fn forward(event: PointerEvent, props: &Props) -> Vec<Emit> {
+    if inactive(props) {
+        event.prevent_default();
+        return vec![];
+    }
+    vec![Emit::Click(event)]
+}
+fn guard(event: KeyboardEvent) {
+    if event.keyboard().key == " " { event.prevent_default(); }
+}
+</script>
+<style scoped src="./button.css"></style>

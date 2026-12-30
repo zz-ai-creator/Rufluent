@@ -1,0 +1,16 @@
+<template>
+  <div class="cardPreview">
+    <slot/>
+    <div class="logo" :class="{ reverse: fluent_dir === 'rtl' }" v-if="!!$slots.logo"><slot name="logo"/></div>
+  </div>
+</template>
+<script lang="rust">
+struct Inject { fluent_dir: Option<String> }
+#[derive(Default)]
+struct State {}
+</script>
+<style scoped>
+.cardPreview { display: flex; flex-direction: column; position: relative; }
+.logo { display: flex; position: absolute; bottom: 12px; left: 12px; width: 32px; height: 32px; }
+.logo.reverse { left: auto; right: 12px; }
+</style>

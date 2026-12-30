@@ -1,0 +1,37 @@
+<template>
+  <div class="navBody" @focusin="entered" @keydown="navigate"><slot/></div>
+</template>
+<script lang="rust">
+struct Inject { nav_tabbable: Option<bool> }
+#[derive(Default)]
+struct State { current: Option<String> }
+impl State {
+    fn provide_nav_stop(&self, ctx: &Inject) -> Option<String> {
+        if ctx.nav_tabbable == Some(true) { None } else { self.current.clone() }
+    }
+    fn entered(&mut self, _event: FocusEvent, tasks: &mut Tasks<Self>) {
+        self.current = tasks.host().document().active_element().and_then(|node| node.get_attribute("data-value"));
+    }
+    fn navigate(&mut self, event: KeyboardEvent, tasks: &mut Tasks<Self>) {
+        if event.default_prevented() { return; }
+        let Some(active) = tasks.host().document().active_element() else { return; };
+        let Ok(Some(body)) = active.closest(".navBody") else { return; };
+        let Ok(items) = body.query_selector_all(".navItem") else { return; };
+        let items: Vec<_> = items.iter().filter(|item| !item.disabled() && item.get_attribute("aria-disabled").as_deref() != Some("true")).collect();
+        let Some(i) = items.iter().position(|item| item.get_attribute("data-value") == active.get_attribute("data-value")) else { return; };
+        let n = items.len();
+        let next = match event.keyboard().key.as_str() {
+            "Home" => 0,
+            "End" => n - 1,
+            "ArrowUp" => (i + n - 1) % n,
+            "ArrowDown" => (i + 1) % n,
+            _ => return,
+        };
+        event.prevent_default();
+        items[next].focus();
+    }
+}
+</script>
+<style scoped>
+.navBody { display: flex; flex-direction: column; row-gap: 2px; padding-inline: 10px 4px; overflow: auto; }
+</style>

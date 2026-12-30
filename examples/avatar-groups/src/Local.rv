@@ -1,0 +1,54 @@
+<template>
+  <window width="360px" height="520px" title="Groups">
+    <RFluentProvider>
+      <div class="page">
+        <RButton @click="resize()">Resize</RButton>
+        <RAvatarGroup aria-label="Readers" :size="large ? 64 : 20">
+          <RAvatarGroupItem name="Ada Lovelace"/>
+          <RAvatarGroupItem name="Grace Hopper"/>
+          <RAvatarGroupItem name="Alan Turing"/>
+        </RAvatarGroup>
+        <RAvatarGroup aria-label="Authors">
+          <RAvatarGroupItem name="Ada Lovelace"/>
+          <RAvatarGroupItem name="Grace Hopper"/>
+          <RAvatarGroupItem name="Alan Turing"/>
+        </RAvatarGroup>
+        <RAvatarGroup aria-label="Editors" :size="large ? 20 : 64">
+          <RAvatarGroupItem name="Ada Lovelace"/>
+          <RAvatarGroupItem name="Grace Hopper"/>
+          <RAvatarGroupItem name="Alan Turing"/>
+        </RAvatarGroup>
+        <RAvatarGroup aria-label="Review" layout="stack" :size="large ? 56 : 20">
+          <RAvatarGroupItem name="Ada Lovelace"/>
+          <RAvatarGroupItem name="Grace Hopper"/>
+          <RAvatarGroupItem name="Alan Turing"/>
+        </RAvatarGroup>
+        <RAvatarGroup aria-label="Owners" layout="stack">
+          <RAvatarGroupItem name="Ada Lovelace"/>
+          <RAvatarGroupItem name="Grace Hopper"/>
+          <RAvatarGroupItem name="Alan Turing"/>
+        </RAvatarGroup>
+        <RAvatarGroup aria-label="Design" layout="stack" :size="large ? 20 : 56">
+          <RAvatarGroupItem name="Ada Lovelace"/>
+          <RAvatarGroupItem name="Grace Hopper"/>
+          <RAvatarGroupItem name="Alan Turing"/>
+        </RAvatarGroup>
+        <RAvatarGroup aria-label="Right to left" layout="stack" dir="rtl">
+          <RAvatarGroupItem name="Ada Lovelace"/>
+          <RAvatarGroupItem name="Grace Hopper"/>
+          <RAvatarGroupItem name="Alan Turing"/>
+        </RAvatarGroup>
+        <RButton>Done</RButton>
+      </div>
+    </RFluentProvider>
+  </window>
+</template>
+<script lang="rust">
+use rufluent::views::{RFluentProvider,RAvatarGroup,RAvatarGroupItem,RButton};
+#[derive(Default)]
+struct State { large: bool }
+impl State { fn resize(&mut self) { self.large = !self.large; } }
+</script>
+<style scoped>
+.page { display: flex; flex-direction: column; align-items: flex-start; gap: 16px; padding: 24px; }
+</style>

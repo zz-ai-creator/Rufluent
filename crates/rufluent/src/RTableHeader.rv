@@ -1,0 +1,11 @@
+<template><thead><slot/></thead></template>
+<script lang="rust">
+#[derive(Default)]
+struct State {}
+impl State {
+    fn provide_table_heading(&self) -> Option<bool> { Some(true) }
+}
+</script>
+<style scoped>
+thead { display: table-row-group; }
+</style>

@@ -1,0 +1,103 @@
+<template>
+  <span class="choice" :class="{ reverse: fluent_dir === 'rtl', large: large, before: before, on: selected, partial: mixed, locked: disabled }">
+    <input class="hit" type="checkbox" :tabindex="input_order" :id="control_id" :aria-label="accessible_name"
+      :aria-labelledby="labelled_by" :aria-describedby="described_by"
+      :disabled="disabled" :required="effective_required" :aria-invalid="invalid"
+      :checked="selected" :indeterminate="native_mixed" @change="changed"/>
+    <div class="indicator" :class="{ circular: circular }" aria-hidden="true">
+      <slot name="indicator">
+        <svg v-if="check_small" viewBox="0 0 12 12"><path fill="currentColor" d="M9.76 3.2c.3.29.32.76.04 1.06l-4.25 4.5a.75.75 0 0 1-1.08.02L2.22 6.53a.75.75 0 0 1 1.06-1.06l1.7 1.7L8.7 3.24a.75.75 0 0 1 1.06-.04"/></svg>
+        <svg v-if="check_large" viewBox="0 0 16 16"><path fill="currentColor" d="M14.05 3.49c.28.3.27.77-.04 1.06l-7.93 7.47A.85.85 0 0 1 4.9 12L2.22 9.28a.75.75 0 1 1 1.06-1.06l2.24 2.27 7.47-7.04a.75.75 0 0 1 1.06.04"/></svg>
+        <svg v-if="square_small" viewBox="0 0 12 12"><path fill="currentColor" d="M2 4c0-1.1.9-2 2-2h4a2 2 0 0 1 2 2v4a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2z"/></svg>
+        <svg v-if="square_large" viewBox="0 0 16 16"><path fill="currentColor" d="M2 4.5A2.5 2.5 0 0 1 4.5 2h7A2.5 2.5 0 0 1 14 4.5v7a2.5 2.5 0 0 1-2.5 2.5h-7A2.5 2.5 0 0 1 2 11.5z"/></svg>
+        <svg v-if="dot" viewBox="0 0 20 20"><path fill="currentColor" d="M10 2a8 8 0 1 0 0 16 8 8 0 0 0 0-16"/></svg>
+      </slot>
+    </div>
+    <RLabel v-if="has_label" :html-for="control_id" :disabled="disabled" :required="effective_required">{{ label }}</RLabel>
+  </span>
+</template>
+<script lang="rust">
+use crate::views::RLabel;
+struct Props {
+    label: Option<String>,
+    aria_label: Option<String>,
+    aria_labelledby: Option<String>,
+    input_id: Option<String>,
+    input_tab_index: Option<i32>,
+    size: Option<String>,
+    label_position: Option<String>,
+    shape: Option<String>,
+    disabled: Option<bool>,
+    required: Option<bool>,
+    checked: Option<bool>,
+    default_checked: Option<bool>,
+    indeterminate: Option<bool>,
+    default_indeterminate: Option<bool>,
+}
+struct Inject {
+    fluent_dir: Option<String>,
+    field_id: Option<String>,
+    field_required: Option<bool>,
+    field_invalid: Option<bool>,
+    field_labelled_by: Option<String>,
+    field_described_by: Option<String>,
+}
+enum Emit { UpdateChecked(bool) }
+#[derive(Default)]
+struct State { id: String, local: bool, partial: bool, cleared: bool }
+fn mounted(state: &mut State, props: &Props) {
+    use std::sync::atomic::{AtomicU64, Ordering};
+    static NEXT: AtomicU64 = AtomicU64::new(1);
+    state.id = format!("checkbox-{}", NEXT.fetch_add(1, Ordering::Relaxed));
+    state.local = props.default_checked.unwrap_or(false);
+    state.partial = props.default_indeterminate.unwrap_or(false);
+}
+fn input_order(props: &Props) -> i32 { props.input_tab_index.unwrap_or(0) }
+fn control_id(state: &State, props: &Props, ctx: &Inject) -> String {
+    props.input_id.clone().or_else(|| ctx.field_id.clone()).unwrap_or_else(|| state.id.clone())
+}
+fn effective_required(props: &Props, ctx: &Inject) -> bool { props.required.or(ctx.field_required).unwrap_or(false) }
+fn invalid(ctx: &Inject) -> bool { ctx.field_invalid.unwrap_or(false) }
+fn labelled_by(props: &Props, ctx: &Inject) -> String { props.aria_labelledby.clone().or_else(||ctx.field_labelled_by.clone()).unwrap_or_default() }
+fn described_by(ctx: &Inject) -> String { ctx.field_described_by.clone().unwrap_or_default() }
+fn accessible_name(props: &Props) -> String { props.aria_label.clone().or_else(|| props.label.clone()).unwrap_or_default() }
+fn has_label(props: &Props) -> bool { props.label.as_deref().is_some_and(|s| !s.is_empty()) }
+fn large(props: &Props) -> bool { props.size.as_deref() == Some("large") }
+fn circular(props: &Props) -> bool { props.shape.as_deref() == Some("circular") }
+fn before(props: &Props) -> bool { props.label_position.as_deref() == Some("before") }
+// Fluent writes indeterminate only when mixed changes. Activation clears
+// the DOM property even when a controlled parent keeps the mixed icon.
+fn props_changed(state: &mut State, props: &Props) {
+    if !mixed(state, props) { state.cleared = false; }
+}
+fn native_mixed(state: &State, props: &Props) -> bool { mixed(state, props) && !state.cleared }
+fn mixed(state: &State, props: &Props) -> bool { props.indeterminate.unwrap_or(state.partial) }
+fn selected(state: &State, props: &Props) -> bool { props.checked.unwrap_or(state.local) }
+fn check_small(state: &State, props: &Props) -> bool { selected(state, props) && !mixed(state, props) && !large(props) }
+fn check_large(state: &State, props: &Props) -> bool { selected(state, props) && !mixed(state, props) && large(props) }
+fn square_small(state: &State, props: &Props) -> bool { mixed(state, props) && !circular(props) && !large(props) }
+fn square_large(state: &State, props: &Props) -> bool { mixed(state, props) && !circular(props) && large(props) }
+fn dot(state: &State, props: &Props) -> bool { mixed(state, props) && circular(props) }
+impl State {
+    fn changed(&mut self, event: Event, props: &Props) -> Emit {
+        let next = event.target().checked.unwrap_or(false);
+        if props.checked.is_none() { self.local = next; }
+        self.cleared = mixed(self, props);
+        self.partial = false;
+        Emit::UpdateChecked(next)
+    }
+}
+</script>
+<style scoped src="./choice.css"></style>
+<style scoped>
+.choice { width: fit-content; max-width: 100%; }
+.before { flex-direction: row-reverse; }
+.large .hit { width: 36px; }
+.large .indicator { width: 20px; height: 20px; }
+.on .indicator { background: var(--accent); border-color: var(--accent); color: var(--colorNeutralForegroundInverted, light-dark(#ffffff,#242424)); }
+.partial .indicator { background: transparent; border-color: var(--choiceBorder); color: var(--choiceMark); }
+.locked .indicator { background: transparent; border-color: var(--colorNeutralStrokeDisabled, light-dark(#e0e0e0,#424242)); color: var(--colorNeutralForegroundDisabled, light-dark(#bdbdbd,#5c5c5c)); }
+.indicator svg { width: 12px; height: 12px; }
+.large svg { width: 16px; height: 16px; }
+.large > :deep(label) { margin: 0; }
+</style>

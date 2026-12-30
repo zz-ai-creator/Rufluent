@@ -1,0 +1,29 @@
+<template>
+  <window title="Activation" width="460px" height="160px">
+    <RBreadcrumb>
+      <RBreadcrumbItem><RBreadcrumbButton href="#home" @click="record">Home</RBreadcrumbButton></RBreadcrumbItem>
+      <RBreadcrumbItem><RBreadcrumbButton href="#one" :current="true" @click="record">First</RBreadcrumbButton></RBreadcrumbItem>
+      <RBreadcrumbItem><RBreadcrumbButton href="#two" :current="true" @click="visit(2)">Second</RBreadcrumbButton></RBreadcrumbItem>
+      <RBreadcrumbItem><RBreadcrumbButton href="#three" :current="true" @click.prevent="visit(3)">Third</RBreadcrumbButton></RBreadcrumbItem>
+    </RBreadcrumb>
+    <div @keyup.capture.prevent="block()">
+      <RBreadcrumb aria-label="Cancelled">
+        <RBreadcrumbItem><RBreadcrumbButton href="#blocked" @click="record">Blocked</RBreadcrumbButton></RBreadcrumbItem>
+      </RBreadcrumb>
+    </div>
+    <span>History {{ history }}.</span>
+  </window>
+</template>
+<script lang="rust">
+use rufluent::views::{RBreadcrumb, RBreadcrumbButton, RBreadcrumbItem};
+#[derive(Default)]
+struct State { history: String }
+impl State {
+    fn record(&mut self, event: PointerEvent) {
+        event.prevent_default();
+        self.history.push('A');
+    }
+    fn visit(&mut self, i: i32) { self.history.push_str(&i.to_string()); }
+    fn block(&mut self) {}
+}
+</script>

@@ -1,0 +1,59 @@
+<template>
+  <div :id="root_id" class="accordion" @click="request"><slot/></div>
+</template>
+<script lang="rust">
+struct Props {
+    multiple: Option<bool>,
+    collapsible: Option<bool>,
+    open_items: Option<Vec<String>>,
+    default_open_items: Option<Vec<String>>,
+}
+enum Emit { UpdateOpenItems(Vec<String>), ItemToggle(String, Vec<String>) }
+#[derive(Default)]
+struct State { root_id: String, local: Option<Vec<String>> }
+fn mounted(state: &mut State, props: &Props) {
+    use std::sync::atomic::{AtomicU64, Ordering};
+    static NEXT: AtomicU64 = AtomicU64::new(1);
+    state.root_id = format!("accordion-{}", NEXT.fetch_add(1, Ordering::Relaxed));
+    state.local = Some(default_items(props));
+}
+fn default_items(props: &Props) -> Vec<String> {
+    let mut initial = props.default_open_items.clone().unwrap_or_default();
+    if props.multiple != Some(true) { initial.truncate(1); }
+    initial
+}
+impl State {
+    fn provide_accordion_open(&self, props: &Props) -> Option<Vec<String>> {
+        props.open_items.clone().or_else(|| self.local.clone()).or_else(|| Some(default_items(props)))
+    }
+    fn provide_accordion_collapsible(&self, props: &Props) -> bool { props.collapsible.unwrap_or(false) }
+    fn request(&mut self, event: PointerEvent, props: &Props, tasks: &mut Tasks<Self>) -> Vec<Emit> {
+        if event.default_prevented() { return vec![]; }
+        let document = tasks.host().document();
+        for target in event.composed_path() {
+            if target.id == self.root_id { break; }
+            if target.id.is_empty() { continue; }
+            let Some(node) = document.get_element_by_id(&target.id) else { continue; };
+            if !node.matches(".accordionTrigger").unwrap_or(false) { continue; }
+            let Ok(Some(owner)) = node.closest(".accordion") else { break; };
+            if owner.id() != self.root_id { break; }
+            let Some(value) = node.get_attribute("value") else { break; };
+            let mut next = self.provide_accordion_open(props).unwrap_or_default();
+            if let Some(index) = next.iter().position(|v| v == &value) {
+                if next.len() == 1 && props.collapsible != Some(true) { break; }
+                next.remove(index);
+            } else {
+                if props.multiple != Some(true) { next.clear(); }
+                next.push(value.clone());
+                next.sort_by(|a,b| a.encode_utf16().cmp(b.encode_utf16()));
+            }
+            if props.open_items.is_none() { self.local = Some(next.clone()); }
+            return vec![Emit::UpdateOpenItems(next.clone()), Emit::ItemToggle(value, next)];
+        }
+        vec![]
+    }
+}
+</script>
+<style scoped>
+.accordion { display: flex; flex-direction: column; }
+</style>

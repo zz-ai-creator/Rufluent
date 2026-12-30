@@ -1,0 +1,14 @@
+<template>
+  <slot/>
+</template>
+<script lang="rust">
+#[derive(Default)]
+struct State {}
+struct Props { value: String, open: Option<bool> }
+struct Inject { nav_category: Option<String> }
+fn provide_category_id(props: &Props) -> String { props.value.clone() }
+fn provide_category_open(props: &Props) -> bool { props.open.unwrap_or(false) }
+fn provide_category_selected(props: &Props, ctx: &Inject) -> bool {
+    !provide_category_open(props) && ctx.nav_category.as_ref() == Some(&props.value)
+}
+</script>

@@ -1,0 +1,1512 @@
+<template>
+  <window title="Rufluent" width="880px" height="640px">
+    <div class="page">
+      <div class="rail">
+        <RTitle2>Rufluent</RTitle2>
+        <RCaption1>COMPONENTS</RCaption1>
+        <RButton @click="forms()">Input events</RButton>
+        <RButton @click="type_page()">Typography</RButton>
+        <RButton @click="notes_page()">Textarea</RButton>
+        <RButton @click="radio_page()">Radio groups</RButton>
+        <RButton @click="field_page()">Fields</RButton>
+        <RButton @click="numbers_page()">Numbers</RButton>
+        <RButton @click="cards_page()">Cards</RButton>
+        <RButton @click="accordion_page()">Accordion</RButton>
+        <RButton @click="tabs_page()">Tabs</RButton>
+        <RButton @click="trail_page()">Breadcrumbs</RButton>
+        <RButton @click="button_page()">Buttons</RButton>
+      </div>
+      <div class="content">
+        <div v-show="show_forms" class="panel">
+          <RTitle1>Editing a value</RTitle1>
+          <RBody1>Type a name, then move focus to commit. Digits are blocked before editing.</RBody1>
+          <div class="card">
+            <RLabel html-for="display-name" weight="semibold">Display name</RLabel>
+            <RInput input-id="display-name" label="Name" placeholder="Enter a name" v-model="name"
+              @beforeinput="guard" @input="edit_name" @change="commit"/>
+            <div class="actions">
+              <RButton appearance="primary" @click="save">Save</RButton>
+              <RButton @click="reset()">Reset</RButton>
+            </div>
+            <RBody1Strong>Event details</RBody1Strong>
+            <span>Model: {{ name }}</span>
+            <span>Last input: {{ attempted }}</span>
+            <span>Committed: {{ committed }}</span>
+            <span>Saved: {{ saved }}</span>
+            <span>Blocked edits: {{ blocked }}</span>
+            <RSearchBox label="Find saved name" placeholder="Find saved name" v-model="query"/>
+            <span>{{ match_summary }}</span>
+          </div>
+        </div>
+        <div v-show="show_type" id="typography" class="panel">
+          <RTitle1>Type scale</RTitle1>
+          <RBody1>Compare heading, body and caption styles.</RBody1>
+          <div class="card">
+            <div class="typeScale">
+              <div class="typeSamples">
+                <RDisplay>Display</RDisplay>
+                <RLargeTitle>Large title</RLargeTitle>
+                <RTitle1>Title 1</RTitle1>
+                <RTitle2>Title 2</RTitle2>
+                <RTitle3>Title 3</RTitle3>
+                <RSubtitle1>Subtitle 1</RSubtitle1>
+                <RSubtitle2>Subtitle 2</RSubtitle2>
+                <RSubtitle2Stronger>Subtitle 2 stronger</RSubtitle2Stronger>
+              </div>
+              <div class="typeSamples">
+                <RBody2>Body 2</RBody2>
+                <RBody1>Body 1</RBody1>
+                <RBody1Strong>Body 1 strong</RBody1Strong>
+                <RBody1Stronger>Body 1 stronger</RBody1Stronger>
+                <RCaption1>Caption 1</RCaption1>
+                <RCaption1Strong>Caption 1 strong</RCaption1Strong>
+                <RCaption1Stronger>Caption 1 stronger</RCaption1Stronger>
+                <RCaption2>Caption 2</RCaption2>
+                <RCaption2Strong>Caption 2 strong</RCaption2Strong>
+                <RText>Default text</RText>
+              </div>
+            </div>
+            <div class="actions">
+              <RImage src="./bands.svg" alt="Palette" :width="64" :height="32" fit="contain"/>
+              <RAvatar name="Ada Lovelace" :image="portrait" :size="32" color="colorful"/>
+              <RAvatar name="Sam Rivera" shape="square" color="brand"/>
+              <RButton @click="toggle_portrait()">{{ portrait_action }}</RButton>
+              <RPresenceBadge :status="presence"/>
+              <!-- Microsoft Fluent System Icons, MIT. See crates/rufluent/licenses/fluent-icons.txt. -->
+              <RIcon title="More options" :font-size="20"><svg class="glyph" viewBox="0 0 20 20"><path fill="currentColor" d="M15.85 7.65c.2.2.2.5 0 .7l-5.46 5.49a.55.55 0 0 1-.78 0L4.15 8.35a.5.5 0 1 1 .7-.7L10 12.8l5.15-5.16c.2-.2.5-.2.7 0"/></svg></RIcon>
+              <RButton @click="toggle_status()">Change status</RButton>
+            </div>
+            <div class="actions">
+              <RPersona name="Grace Hopper" :status="presence">
+                <template #secondaryText>Engineering</template>
+              </RPersona>
+              <RAvatarGroup aria-label="Reviewers" layout="stack">
+                <RAvatarGroupItem name="Mary Jackson"/>
+                <RAvatarGroupItem name="Dorothy Vaughan"/>
+                <RAvatarGroupItem name="Katherine Johnson"/>
+                <RAvatarGroupPopover :count="2">
+                  <li><RAvatarGroupItem name="Annie Easley"/></li>
+                  <li><RAvatarGroupItem name="Evelyn Boyd"/></li>
+                </RAvatarGroupPopover>
+              </RAvatarGroup>
+              <RRatingDisplay compact color="marigold" :value="4.5" :count="120"/>
+              <RRating aria-label="Your rating" name="review" :default-value="3.5" :step="0.5" color="brand"/>
+            </div>
+          </div>
+        </div>
+        <div v-show="show_notes" class="panel">
+          <RTitle1>Multiline editing</RTitle1>
+          <RBody1>Press Enter to start a new line. Tab moves to the next control.</RBody1>
+          <div class="card">
+            <RInfoLabel html-for="notes" weight="semibold" info="Use Enter to add a line.">Meeting notes</RInfoLabel>
+            <RTextarea textarea-id="notes" label="Notes" placeholder="Add a summary"
+              v-model="notes" @input="edit_notes"/>
+            <div class="actions">
+              <span>Lines: {{ lines }}</span>
+              <RSpinner v-if="waiting" label="Waiting for notes" size="tiny"/>
+              <RSkeleton v-if="waiting" class="summaryPlaceholder" aria-label="Loading note summary">
+                <RSkeletonItem :size="12"/>
+              </RSkeleton>
+            </div>
+            <RProgressBar aria-label="Line goal" :max="4.0" :value="progress" thickness="large"/>
+            <RLabel html-for="preview">Read-only preview</RLabel>
+            <RTextarea textarea-id="preview" label="Preview" appearance="filled-darker"
+              :read-only="true" :model-value="notes"/>
+            <RButton @click="clear_notes()">Clear notes</RButton>
+          </div>
+        </div>
+        <div v-show="show_radios" class="panel">
+          <RTitle1>Choose a format</RTitle1>
+          <RBody1>Tab moves between groups. Use the arrow keys to change the selection.</RBody1>
+          <div class="card">
+            <RBody1Strong>Export format</RBody1Strong>
+            <RRadioGroup aria-label="Export format">
+              <RRadio value="" label="Automatic"/>
+              <RRadio value="text" label="Plain text" :disabled="true"/>
+              <RRadio value="csv" label="CSV"/>
+            </RRadioGroup>
+            <RBody1Strong>Delivery</RBody1Strong>
+            <RRadioGroup aria-label="Delivery" layout="horizontal" v-model:value="delivery">
+              <RRadio value="link" label="Share link"/>
+              <RRadio value="file" label="Download"/>
+            </RRadioGroup>
+            <span>Delivery mode: {{ delivery }}</span>
+            <RSelect label="Encoding" v-model:value="encoding">
+              <option value="">Use default encoding</option>
+              <option value="legacy" disabled>Legacy</option>
+              <option value="utf8">UTF-8</option>
+              <option value="utf16">UTF-16</option>
+            </RSelect>
+            <span>Encoding choice: {{ encoding }}.</span>
+          </div>
+        </div>
+        <div v-show="show_fields" class="panel">
+          <RTitle1>Field validation</RTitle1>
+          <RBody1>Enter a project name to clear the error. The hint stays linked to the input.</RBody1>
+          <div class="card">
+            <RField label="Project" :required="true" :validation-message="project_error" hint="Use a short name">
+              <RInput v-model="project" placeholder="Project name"/>
+            </RField>
+            <RField label="Summary" orientation="horizontal" hint="Optional">
+              <RTextarea v-model="summary" placeholder="Describe the project"/>
+            </RField>
+            <div class="actions">
+              <RCheckbox label="Notify team" v-model:checked="notify"/>
+              <RCheckbox label="Keep history" :disabled="true" :default-checked="true"/>
+              <RSwitch label="Auto sync" v-model:checked="sync"/>
+            </div>
+            <RButton @click="clear_fields()">Clear fields</RButton>
+          </div>
+          <div v-if="show_fields" class="card contact">
+            <div class="contactLine">
+              <RLabel id="contact-label" html-for="review-contact" :required="needs_contact">Review contact</RLabel>
+              <div role="radiogroup" aria-label="Contact policy" class="policy" @change="change_policy">
+                <RRadioGroupProvider name="contact-policy" :value="contact_policy" layout="horizontal">
+                  <RRadio value="optional" label="Optional"/>
+                  <RRadio value="required" label="Required"/>
+                </RRadioGroupProvider>
+              </div>
+            </div>
+            <RFieldContextProvider generated-control-id="review-contact" label-id="contact-label" :hint-id="contact_description"
+                :validation-state="contact_validation" :required="needs_contact">
+              <RInput v-model="contact" placeholder="Name or email"/>
+            </RFieldContextProvider>
+            <div v-if="contact_missing" id="contact-error" role="alert" class="contactHint contactError">Enter a review contact</div>
+            <span v-if="!contact_missing" id="contact-hint" class="contactHint">Who can answer questions about this project?</span>
+          </div>
+        </div>
+        <div v-show="show_numbers" class="panel">
+          <RTitle1>Numeric input</RTitle1>
+          <RBody1>Use the arrow keys for 15-minute steps or Page Up and Page Down for whole hours.</RBody1>
+          <div class="card">
+            <RField label="Hours" hint="Enter a number from 0 to 8">
+              <RSpinButton :min="0" :max="8" :step="0.25" v-model:value="hours"/>
+            </RField>
+            <RField label="Adjust hours">
+              <RSlider :min="0" :max="8" :step="0.25" v-model:value="hours"/>
+            </RField>
+            <span>Planned hours: {{ hours }}</span>
+            <RBody1Strong>Hours limit (read only)</RBody1Strong>
+            <RSpinButton label="Limit" :default-value="8" :read-only="true" increment-label="Raise limit" decrement-label="Lower limit"/>
+            <RField label="Review team size" hint="Choose 3 to 7 people, or leave this pending.">
+              <RSpinButton default-empty display-value="Pending" :min="3" :max="7"
+                increment-label="Add reviewer" decrement-label="Remove reviewer"/>
+            </RField>
+          </div>
+        </div>
+        <div v-show="show_cards" class="panel">
+          <RTitle1>Project cards</RTitle1>
+          <RBody1>Use Tab to move between the actions in each card.</RBody1>
+          <RCard aria-label="Launch brief">
+            <RCardPreview>
+              <template #logo><div class="reportLogo"><RBody1Strong>Q4</RBody1Strong></div></template>
+              <div class="reportCover"/>
+            </RCardPreview>
+            <RCardHeader>
+              <template #header><RBody1Strong>Quarterly report</RBody1Strong></template>
+              <template #description><RBody1>Finance team</RBody1></template>
+              <template #action><RButton @click="open_report()">View report</RButton></template>
+            </RCardHeader>
+            <RCardFooter>
+              <RTooltip relationship="description" content="Save a local copy">
+                <template #default="trigger">
+                  <RButton v-bind="trigger" appearance="primary" @click="save_report()">Save report</RButton>
+                </template>
+              </RTooltip>
+              <template #action><RButton @click="share_report()">Share report</RButton></template>
+            </RCardFooter>
+          </RCard>
+          <RCard appearance="outline" orientation="horizontal" size="small" aria-label="Activity">
+            <RCardPreview class="reportSide"><div class="reportStrip"/></RCardPreview>
+            <RCardHeader>
+              <template #header><RBody1Strong>Recent activity</RBody1Strong></template>
+              <template #description><RBody1>{{ report_summary }}</RBody1></template>
+            </RCardHeader>
+          </RCard>
+          <div class="reportTools">
+            <RPopover aria-label="Report actions">
+              <template #trigger>Report tools</template>
+              <div class="reportChoices">
+                <RButton @click="archive_report()">Archive report</RButton>
+                <RButton @click="export_report()">Export report</RButton>
+              </div>
+            </RPopover>
+            <RDialog>
+              <template #trigger>Review changes</template>
+              <RDialogSurface>
+                <RDialogBody>
+                  <RDialogTitle>Save changes?</RDialogTitle>
+                  <RDialogContent>The report has unsaved changes.</RDialogContent>
+                  <RDialogActions>
+                    <RDialogTrigger>Cancel</RDialogTrigger>
+                    <RDialogTrigger appearance="primary" @click="save_report()">Confirm save</RDialogTrigger>
+                  </RDialogActions>
+                </RDialogBody>
+              </RDialogSurface>
+            </RDialog>
+            <RButton @click="drawer_page()">Report details</RButton>
+          </div>
+        </div>
+        <div v-if="show_messages" class="panel notices">
+          <RTitle1>Notifications</RTitle1>
+          <RMessageBarGroup class="notifications">
+            <RMessageBar v-if="!uploaded">
+              <RMessageBarBody><RMessageBarTitle>Report</RMessageBarTitle><span>Ready to upload.</span></RMessageBarBody>
+              <RMessageBarActions><RButton @click="upload()">Upload</RButton></RMessageBarActions>
+            </RMessageBar>
+            <RMessageBar v-if="uploaded" intent="success">
+              <RMessageBarBody><RMessageBarTitle>Uploaded</RMessageBarTitle><span>Your report is online.</span></RMessageBarBody>
+            </RMessageBar>
+            <RMessageBar intent="warning" layout="multiline">
+              <RMessageBarBody><RMessageBarTitle>Storage</RMessageBarTitle><span>Review files before the next backup.</span></RMessageBarBody>
+              <RMessageBarActions><RButton :disabled="true">Manage storage</RButton></RMessageBarActions>
+            </RMessageBar>
+            <RMessageBar v-if="!dismissed_notice" intent="error" :exiting="closing_notice" @exited="finish_notice()">
+              <RMessageBarBody><RMessageBarTitle>Offline</RMessageBarTitle><span>Preview is unavailable.</span></RMessageBarBody>
+              <RMessageBarActions><RButton appearance="subtle" @click="hide_notice()">Hide notice</RButton></RMessageBarActions>
+            </RMessageBar>
+          </RMessageBarGroup>
+          <RFluentProvider :theme="preview_theme">
+            <div class="previewTheme">
+              <span>{{ preview_name }}</span>
+              <RButton appearance="primary" @click="switch_theme()">Switch theme</RButton>
+            </div>
+          </RFluentProvider>
+          <RFluentProvider>
+            <RTable aria-label="Recent files">
+              <RTableContextProvider :size="file_size">
+                <RTableHeader>
+                  <RTableRow>
+                    <RTableSelectionCell indicator-label="Mark all files" :checked="marked_all" :indeterminate="marked_some" @click="mark_all()"/>
+                    <RTableHeaderCell :sortable="true" :sort-direction="file_direction" @click="reverse_files()">File</RTableHeaderCell>
+                    <RTableHeaderCell :width="owner_width">
+                      <span>Owner</span>
+                      <template #aside>
+                        <RTableResizeHandle :active="owner_edit" :width="owner_width" @resize="size_owner" @finish="finish_owner"/>
+                      </template>
+                    </RTableHeaderCell>
+                    <RTableHeaderCell>Modified</RTableHeaderCell>
+                  </RTableRow>
+                </RTableHeader>
+                <RTableBody>
+                  <RTableRowIdContextProvider :value="first_file">
+                    <RTableRow>
+                      <RTableSelectionCell :indicator-label="first_mark" :checked="first_marked" @click="mark_first()"/>
+                      <RTableCell><RTableCellLayout appearance="primary" truncate>{{ first_file }}</RTableCellLayout></RTableCell>
+                      <RTableCell><RColumnIdContextProvider value="owner"><FileDetail/></RColumnIdContextProvider></RTableCell>
+                      <RTableCell>
+                        <RColumnIdContextProvider value="modified"><FileDetail/></RColumnIdContextProvider>
+                        <RTableCellActions>
+                          <RButton appearance="subtle" size="small" :aria-label="first_action" @click="choose_first()">Choose</RButton>
+                        </RTableCellActions>
+                      </RTableCell>
+                    </RTableRow>
+                  </RTableRowIdContextProvider>
+                  <RTableRowIdContextProvider :value="last_file">
+                    <RTableRow>
+                      <RTableSelectionCell :indicator-label="last_mark" :checked="last_marked" @click="mark_last()"/>
+                      <RTableCell><RTableCellLayout appearance="primary" truncate>{{ last_file }}</RTableCellLayout></RTableCell>
+                      <RTableCell><RColumnIdContextProvider value="owner"><FileDetail/></RColumnIdContextProvider></RTableCell>
+                      <RTableCell>
+                        <RColumnIdContextProvider value="modified"><FileDetail/></RColumnIdContextProvider>
+                        <RTableCellActions>
+                          <RButton appearance="subtle" size="small" :aria-label="last_action" @click="choose_last()">Choose</RButton>
+                        </RTableCellActions>
+                      </RTableCell>
+                    </RTableRow>
+                  </RTableRowIdContextProvider>
+                </RTableBody>
+              </RTableContextProvider>
+            </RTable>
+            <RBody1>{{ file_status }}</RBody1>
+          </RFluentProvider>
+          <RToolbar aria-label="File commands">
+            <RToolbarGroup>
+              <RToolbarButton @click="select_files()">Select files</RToolbarButton>
+              <RToolbarButton @click="clear_files()">Clear marks</RToolbarButton>
+            </RToolbarGroup>
+            <RToolbarDivider/>
+            <RToolbarButton @click="edit_owner">Resize owner</RToolbarButton>
+            <RToolbarButton @click="cards_page()">Return to projects</RToolbarButton>
+          </RToolbar>
+          <div class="fileView">
+            <div>
+              <div v-show="!labels_hidden">
+                <RTagGroup aria-label="File labels" selectable @dismiss="remove_label">
+                  <RInteractionTag v-if="!review_removed" value="review">
+                    <RInteractionTagPrimary has-secondary-action>In review</RInteractionTagPrimary>
+                    <RInteractionTagSecondary aria-label="Remove"/>
+                  </RInteractionTag>
+                  <RTag v-if="!internal_removed" value="internal" dismissible appearance="outline">Internal</RTag>
+                </RTagGroup>
+              </div>
+            </div>
+            <RToolbar aria-label="File view" size="small" :checked-values="file_options" @checked-value-change="change_file_options">
+              <RToolbarRadioGroup aria-label="Row density">
+                <RToolbarRadioButton name="density" value="small">Compact</RToolbarRadioButton>
+                <RToolbarRadioButton name="density" value="medium">Comfortable</RToolbarRadioButton>
+              </RToolbarRadioGroup>
+              <RToolbarDivider/>
+              <RToolbarToggleButton name="visibility" value="labels" :disabled="no_labels">Show labels</RToolbarToggleButton>
+            </RToolbar>
+          </div>
+        </div>
+        <div v-show="show_drawers" class="panel">
+          <RTitle1>Inline drawer</RTitle1>
+          <RBody1>Keep the report in view while you check its status.</RBody1>
+          <div class="drawerSpace">
+            <div class="drawerTools">
+              <RTitle2>Weekly report</RTitle2>
+              <RBody1>{{ report_summary }}</RBody1>
+              <RButton @click="open_details()">Show details</RButton>
+              <RButton @click="show_review()">Review report</RButton>
+              <ROverlayDrawer position="end" :open="review_open" @update:open="set_review">
+                <RDrawerHeader>
+                  <RDrawerHeaderTitle>
+                    Report preview
+                    <template #action><RButton appearance="subtle" @click="close_review()">Close preview</RButton></template>
+                  </RDrawerHeaderTitle>
+                </RDrawerHeader>
+                <RDrawerBody><RBody1>{{ report_summary }}</RBody1></RDrawerBody>
+                <RDrawerFooter><RButton appearance="primary" @click="close_review()">Finish review</RButton></RDrawerFooter>
+              </ROverlayDrawer>
+              <RButton v-if="can_edit_feedback" @click="edit_feedback()">Edit feedback</RButton>
+              <RDrawer position="end" :open="feedback_open" @update:open="request_feedback">
+                <RDrawerHeader>
+                  <RDrawerHeaderTitle>
+                    Report feedback
+                    <template #action><RButton appearance="subtle" @click="close_feedback()">Close editor</RButton></template>
+                  </RDrawerHeaderTitle>
+                </RDrawerHeader>
+                <RDrawerBody>
+                  <RField label="Reviewer note" validation-state="warning" :validation-message="feedback_warning">
+                    <RTextarea v-model="feedback_draft" placeholder="What needs another look?"/>
+                  </RField>
+                </RDrawerBody>
+                <RDrawerFooter>
+                  <RButton appearance="primary" @click="save_feedback()">Save feedback</RButton>
+                  <RButton @click="discard_feedback()">Discard</RButton>
+                </RDrawerFooter>
+              </RDrawer>
+              <RButton @click="cards_page()">Back to cards</RButton>
+              <RButton @click="messages_page()">View notifications</RButton>
+            </div>
+            <RInlineDrawer position="end" :separator="true" :open="details_open">
+              <RDrawerHeader>
+                <RDrawerHeaderNavigation aria-label="Report navigation">
+                  <RButton appearance="subtle" @click="cards_page()">All reports</RButton>
+                </RDrawerHeaderNavigation>
+                <RDrawerHeaderTitle>
+                  Report status
+                  <template #action><RButton appearance="subtle" @click="close_details()">Dismiss</RButton></template>
+                </RDrawerHeaderTitle>
+              </RDrawerHeader>
+              <RDrawerBody><div>{{ report_summary }}</div></RDrawerBody>
+              <RDrawerFooter>
+                <RButton appearance="primary" @click="export_report()">Export copy</RButton>
+                <RButton @click="close_details()">Done</RButton>
+              </RDrawerFooter>
+            </RInlineDrawer>
+          </div>
+        </div>
+        <div v-show="show_accordion" class="panel">
+          <RTitle1>Project checklist</RTitle1>
+          <RBody1>Open multiple sections, or close them all. Use Tab to move between headings.</RBody1>
+          <div class="card">
+            <RAccordion :multiple="true" :collapsible="true" :default-open-items="checklist">
+              <RAccordionItem value="scope">
+                <RAccordionHeader>Scope</RAccordionHeader>
+                <RAccordionPanel><RBody1>Confirm the milestone with the project owner.</RBody1></RAccordionPanel>
+              </RAccordionItem>
+              <RAccordionItem value="review" :disabled="true">
+                <RAccordionHeader>Review pending</RAccordionHeader>
+                <RAccordionPanel><RBody1>Waiting for approval.</RBody1></RAccordionPanel>
+              </RAccordionItem>
+              <RAccordionItem value="release">
+                <RAccordionHeader expand-icon-position="end">Release notes</RAccordionHeader>
+                <RAccordionPanel><RBody1>Include the version number and a summary of changes.</RBody1></RAccordionPanel>
+              </RAccordionItem>
+            </RAccordion>
+          </div>
+        </div>
+        <div v-show="show_tabs" class="panel">
+          <RTitle1>Workspace tabs</RTitle1>
+          <RBody1>Move with Left and Right. Press Enter or Space to select a view.</RBody1>
+          <div class="card">
+            <RTabList appearance="filled-circular" aria-label="Project views" default-selected-value="Overview" @tab-select="select_view">
+              <RTab value="Overview">
+                <template #icon><svg class="viewIcon" viewBox="0 0 20 20"><path fill="currentColor" d="M3 3H9V9H3ZM11 3H17V9H11ZM3 11H9V17H3ZM11 11H17V17H11Z"/></svg></template>
+                Overview
+              </RTab>
+              <RTab value="Private" :disabled="true">Private</RTab>
+              <RTab value="Timeline">
+                <template #icon><svg class="viewIcon" viewBox="0 0 20 20"><path fill="currentColor" d="M3 3H10V6H3ZM6 8H14V11H6ZM10 13H17V16H10Z"/></svg></template>
+                Timeline
+              </RTab>
+            </RTabList>
+            <RBody1>{{ view_summary }}</RBody1>
+          </div>
+          <div class="card">
+            <RBody1Strong>Select on focus</RBody1Strong>
+            <RBody1>Use Up and Down to switch the reporting period.</RBody1>
+            <RTabList appearance="subtle" aria-label="Reporting period" default-selected-value="Week" :vertical="true"
+              :select-tab-on-focus="true" @tab-select="select_period">
+              <RTab value="Week">Week</RTab>
+              <RTab value="Month">Month</RTab>
+            </RTabList>
+            <RBody1>{{ period_summary }}</RBody1>
+          </div>
+          <RButton @click="lists_page()">Lists and options</RButton>
+        </div>
+        <div v-show="show_lists" class="panel">
+          <RTitle1>Project routing</RTitle1>
+          <RBody1>Choose what to send and where to send it.</RBody1>
+          <div class="card">
+            <RBody1Strong>Attachments</RBody1Strong>
+            <RList selection-mode="multiselect" aria-label="Attachments" @selection-change="attach">
+              <RListItem value="brief">Design brief</RListItem>
+              <RListItem value="budget" disabled-selection>Budget (restricted)</RListItem>
+              <RListItem value="timeline">Timeline export</RListItem>
+            </RList>
+            <RBody1>{{ attachment_count }}</RBody1>
+          </div>
+          <div class="card">
+            <RListbox aria-label="Destination" @option-select="route">
+              <ROptionGroup label="Destination">
+                <ROption value="Research">Research</ROption>
+                <ROption value="Operations">Operations</ROption>
+              </ROptionGroup>
+            </RListbox>
+            <RBody1>{{ destination_label }}</RBody1>
+          </div>
+          <div class="actions">
+            <RButton @click="colors_page()">Color choices</RButton>
+            <RButton @click="grid_page()">Data grid</RButton>
+            <RButton @click="nav_page()">Navigation</RButton>
+            <RButton @click="tabs_page()">Back to tabs</RButton>
+          </div>
+        </div>
+        <div v-show="show_tree" class="panel">
+          <RTitle1>Workspace files</RTitle1>
+          <RBody1>Use the arrow keys to expand folders and move between files.</RBody1>
+          <div class="card">
+            <RTree aria-label="Workspace files">
+              <RTreeItem item-type="branch" value="team">
+                <RTreeItemLayout>Team folder</RTreeItemLayout>
+                <RTree>
+                  <RTreeItem value="owner">
+                    <RTreeItemPersonaLayout>
+                      <template #media><RAvatar name="Maya Chen"/></template>
+                      Maya Chen
+                      <template #description>Folder owner</template>
+                    </RTreeItemPersonaLayout>
+                  </RTreeItem>
+                  <RTreeItem value="notes"><RTreeItemLayout>Meeting notes</RTreeItemLayout></RTreeItem>
+                </RTree>
+              </RTreeItem>
+              <RTreeItem value="archive"><RTreeItemLayout>Shared archive</RTreeItemLayout></RTreeItem>
+            </RTree>
+          </div>
+          <div class="card treeColumns">
+            <div class="treeList">
+              <RSubtitle2>Bookmarks</RSubtitle2>
+              <RTree aria-label="Bookmarks" size="small">
+                <RTreeItem value="shared">
+                  <RTreeItemLayout>Saved on this device</RTreeItemLayout>
+                  <RTreeRootReset>
+                    <RTree aria-label="Local bookmarks">
+                      <RTreeItem item-type="branch" value="shared">
+                        <RTreeItemLayout>Offline folder</RTreeItemLayout>
+                        <RTree>
+                          <RTreeItem value="plan"><RTreeItemLayout>Travel plan</RTreeItemLayout></RTreeItem>
+                        </RTree>
+                      </RTreeItem>
+                      <RTreeItem value="tickets"><RTreeItemLayout>Tickets</RTreeItemLayout></RTreeItem>
+                    </RTree>
+                  </RTreeRootReset>
+                </RTreeItem>
+              </RTree>
+            </div>
+            <div class="treeList">
+              <RSubtitle2>Project index</RSubtitle2>
+              <RFlatTree aria-label="Project index" size="small" :open-items="index_folders" @open-change="toggle_index">
+                <RFlatTreeItem value="team" item-type="branch" :aria-level="1" :aria-posinset="1" :aria-setsize="2">
+                  <RTreeItemLayout>Design files</RTreeItemLayout>
+                </RFlatTreeItem>
+                <RFlatTreeItem v-if="index_open" value="palette" parent-value="team" :aria-level="2" :aria-posinset="1" :aria-setsize="2">
+                  <RTreeItemLayout>Color palette</RTreeItemLayout>
+                </RFlatTreeItem>
+                <RFlatTreeItem v-if="index_open" value="type" parent-value="team" :aria-level="2" :aria-posinset="2" :aria-setsize="2">
+                  <RTreeItemLayout>Font samples</RTreeItemLayout>
+                </RFlatTreeItem>
+                <RFlatTreeItem value="archive" :aria-level="1" :aria-posinset="2" :aria-setsize="2">
+                  <RTreeItemLayout>Release notes</RTreeItemLayout>
+                </RFlatTreeItem>
+              </RFlatTree>
+            </div>
+          </div>
+          <RButton @click="nav_page()">Return to navigation</RButton>
+        </div>
+        <div v-show="show_tools" class="panel">
+          <RTitle1>Workspace tools</RTitle1>
+          <nav class="appPanel" aria-label="Team tools">
+            <RNav default-selected-value="Plan" @nav-item-select="tool">
+              <RHamburger aria-label="Return to project pages" @click="nav_page()"/>
+              <RAppItemStatic>Finance</RAppItemStatic>
+              <RAppItem @click="calendar_tool()">Team calendar</RAppItem>
+              <RNavItem value="Plan">Quarterly plan</RNavItem>
+              <RSplitNavItem value="Budget" toggle-label="Pin budget" v-model:checked="budget_pinned">Budget</RSplitNavItem>
+            </RNav>
+          </nav>
+          <RBody1>Tool {{ tool_name }}</RBody1>
+          <div v-if="budget_pinned" class="toastPanel">
+            <RToast>
+              <RToastTitle>Budget pinned</RToastTitle>
+              <RToastBody>Find it in Finance.<template #subtitle>Current session</template></RToastBody>
+              <RToastFooter><RButton size="small" @click="unpin_budget()">Undo pin</RButton></RToastFooter>
+            </RToast>
+          </div>
+          <RButton @click="refresh_calendar()">Refresh calendar</RButton>
+          <div v-if="calendar_ready" class="calendarNotices">
+            <RToaster :items="calendar_ids" :timeout="-1" @dismiss="dismiss_calendar" @dismiss-all="clear_calendar()">
+              <li id="calendar-notice" tabindex="0" aria-labelledby="calendar-title" aria-describedby="calendar-body">
+                <RToast>
+                  <template #action>
+                    <RToastTrigger><RButton size="small">Dismiss update</RButton></RToastTrigger>
+                  </template>
+                  <RToastTitle html-id="calendar-title">Calendar updated</RToastTitle>
+                  <RToastBody html-id="calendar-body">Team events synced.</RToastBody>
+                </RToast>
+              </li>
+            </RToaster>
+          </div>
+          <RButton @click="nav_page()">Back to navigation</RButton>
+        </div>
+        <div v-show="show_rail" class="panel">
+          <RTitle1>Workspace navigation</RTitle1>
+          <RBody1>Use the arrow keys to move between folders. Press Enter to open one.</RBody1>
+          <RNavDrawer :open="true" aria-label="Workspace folders" default-selected-value="Inbox" @nav-item-select="open_folder">
+            <RNavDrawerHeader>Folders</RNavDrawerHeader>
+            <RNavDrawerBody>
+              <RNavItem value="Inbox">Project inbox</RNavItem>
+              <RNavItem value="Archive" disabled>Archived files</RNavItem>
+              <RNavItem value="Shared">Shared files</RNavItem>
+            </RNavDrawerBody>
+            <RNavDrawerFooter><RNavItem value="Storage">Storage usage</RNavItem></RNavDrawerFooter>
+          </RNavDrawer>
+          <RBody1>Folder {{ folder_name }}</RBody1>
+          <RButton @click="nav_page()">Back to project pages</RButton>
+        </div>
+        <div v-show="show_nav" class="panel">
+          <RTitle1>Project navigation</RTitle1>
+          <RBody1>Open a section, then use Tab to move through its pages.</RBody1>
+          <div class="card">
+            <nav aria-label="Project pages">
+              <RNav default-selected-value="Overview" @nav-item-select="open_project">
+                <RNavSectionHeader>Workspace</RNavSectionHeader>
+                <RNavItem value="Overview">Overview</RNavItem>
+                <RNavCategory value="Documents">
+                  <RNavCategoryItem>Documents</RNavCategoryItem>
+                  <RNavSubItemGroup>
+                    <RNavSubItem value="Draft reports">Draft reports</RNavSubItem>
+                    <RNavSubItem value="Published reports">Published reports</RNavSubItem>
+                  </RNavSubItemGroup>
+                </RNavCategory>
+                <RNavDivider/>
+                <RNavItem value="Preferences">Preferences</RNavItem>
+              </RNav>
+            </nav>
+            <RBody1>Viewing {{ project_page }}</RBody1>
+          </div>
+          <RButton @click="tools_page()">Open workspace tools</RButton>
+          <RButton @click="rail_page()">Open workspace navigation</RButton>
+          <RButton @click="tree_page()">Open workspace tree</RButton>
+          <RButton @click="lists_page()">Back to project routing</RButton>
+        </div>
+        <div v-show="show_grid" class="panel">
+          <RTitle1>Delivery schedule</RTitle1>
+          <RBody1>Use the arrow keys to move. Press Enter on Team to sort.</RBody1>
+          <div class="card">
+            <RFluentProvider>
+              <RDataGrid aria-label="Deliveries" selection-mode="multiselect" sortable @sort-change="sort_milestones" :items="milestones" @selection-change="choose_milestones">
+                <RDataGridHeader>
+                  <RDataGridRow>
+                    <RDataGridSelectionCell indicator-label="All milestones"/>
+                    <RDataGridHeaderCell>Milestone</RDataGridHeaderCell>
+                    <RDataGridHeaderCell column="team">Team</RDataGridHeaderCell>
+                    <RDataGridHeaderCell>Due date</RDataGridHeaderCell>
+                  </RDataGridRow>
+                </RDataGridHeader>
+                <RDataGridBody>
+                  <DeliveryRow v-for="team in milestones" :key="team" :team="team"/>
+                </RDataGridBody>
+              </RDataGrid>
+              <RBody1>Selected milestones {{ milestone_count }}</RBody1>
+            </RFluentProvider>
+          </div>
+          <RButton @click="lists_page()">Back to lists</RButton>
+        </div>
+        <div v-show="show_colors" class="panel">
+          <RTitle1>Pick a color</RTitle1>
+          <RBody1>Choose a category, then type the first letters of a color.</RBody1>
+          <div class="card">
+            <RBody1Strong>Label category</RBody1Strong>
+            <RDropdown aria-label="Category" placeholder="Choose a category" @option-select="category_changed">
+              <ROption value="Personal">Personal</ROption>
+              <ROption value="Work">Work</ROption>
+            </RDropdown>
+            <RBody1Strong>Label color</RBody1Strong>
+            <RCombobox aria-label="Label color" placeholder="Choose a color" @option-select="color_changed">
+              <ROption value="Amber">Amber</ROption>
+              <ROption value="Blue">Blue</ROption>
+              <ROption value="Denim">Denim</ROption>
+            </RCombobox>
+            <RBody1>{{ color_summary }}</RBody1>
+            <RBody1Strong>Accent</RBody1Strong>
+            <RSwatchPicker aria-label="Accent palette" shape="rounded" @selection-change="accent_changed">
+              <RColorSwatch aria-label="Berry" color="#c4314b" value="Berry"/>
+              <RColorSwatch aria-label="Ocean" color="#0078d4" value="Ocean"/>
+              <RColorSwatch aria-label="Forest" color="#107c10" value="Forest"/>
+              <RImageSwatch aria-label="Bands" value="Bands" src="./bands.svg"/>
+              <REmptySwatch aria-label="Add gold" :disabled="extra_accent" @click="add_gold"/>
+              <RColorSwatch v-if="extra_accent" aria-label="Gold" color="#eaa300" value="Gold"/>
+            </RSwatchPicker>
+            <RBody1>{{ accent_summary }}</RBody1>
+          </div>
+          <div class="actions">
+            <RMenu>
+              <template #trigger>Related examples</template>
+              <RMenuList aria-label="Example links">
+                <RMenuItemLink href="#routing" @click="open_routing">Back to routing</RMenuItemLink>
+              </RMenuList>
+            </RMenu>
+            <RButton @click="mix_page()">Mix a color</RButton>
+            <RButton @click="reviewers_page()">Choose reviewers</RButton>
+          </div>
+        </div>
+        <div v-if="show_schedule" class="panel">
+          <RTitle1>Review schedule</RTitle1>
+          <RBody1>Choose a session with Enter, or press Play to advance every four seconds.</RBody1>
+          <RFluentProvider>
+            <div class="reviewSchedule">
+              <RCarousel aria-label="Design review" :count="3" @active-index-change="session_changed">
+                <RCarouselViewport>
+                  <RCarouselSlider aria-label="Sessions">
+                    <RCarouselCard :index="0" aria-label="Walkthrough"><div class="session draft"><RTitle1>Walkthrough</RTitle1></div></RCarouselCard>
+                    <RCarouselCard :index="1" aria-label="Accessibility"><div class="session access"><RTitle1>Accessibility</RTitle1></div></RCarouselCard>
+                    <RCarouselCard :index="2" aria-label="Decisions"><div class="session decisions"><RTitle1>Decisions</RTitle1></div></RCarouselCard>
+                  </RCarouselSlider>
+                </RCarouselViewport>
+                <RCarouselNavContainer prev="Previous session" next="Next session">
+                  <RCarouselNav aria-label="Choose a session">
+                    <RCarouselNavButton :index="0" aria-label="Show walkthrough"/>
+                    <RCarouselNavButton :index="1" aria-label="Show accessibility"/>
+                    <RCarouselNavButton :index="2" aria-label="Show decisions"/>
+                  </RCarouselNav>
+                  <RCarouselAutoplayButton aria-label="Play sessions"/>
+                </RCarouselNavContainer>
+              </RCarousel>
+              <RBody1Strong>{{ session_details }}</RBody1Strong>
+              <RTeachingPopover aria-label="Review guide">
+                <template #trigger>How to prepare</template>
+                <RTeachingPopoverHeader dismiss-label="Dismiss review guide">
+                  <template #icon><span aria-hidden="true">i</span></template>
+                  Before the meeting
+                </RTeachingPopoverHeader>
+                <RTeachingPopoverCarousel :values="guide_steps">
+                  <RTeachingPopoverCarouselCard value="invite">
+                    <RTeachingPopoverBody>
+                      <RTeachingPopoverTitle>Invite a reviewer</RTeachingPopoverTitle>
+                      <span>Choose a teammate on the review page.</span>
+                    </RTeachingPopoverBody>
+                  </RTeachingPopoverCarouselCard>
+                  <RTeachingPopoverCarouselCard value="notes">
+                    <RTeachingPopoverBody>
+                      <RTeachingPopoverTitle>Share the agenda</RTeachingPopoverTitle>
+                      <span>Send the draft and note any open questions.</span>
+                    </RTeachingPopoverBody>
+                  </RTeachingPopoverCarouselCard>
+                  <RTeachingPopoverCarouselFooter previous="Back" skip="Skip" next="Next step" done="Done">
+                    <RTeachingPopoverCarouselNav aria-label="Preparation steps">
+                      <RTeachingPopoverCarouselNavButton aria-label="Invitation step" value="invite"/>
+                      <RTeachingPopoverCarouselNavButton aria-label="Agenda step" value="notes"/>
+                    </RTeachingPopoverCarouselNav>
+                    <RTeachingPopoverCarouselPageCount separator="of"/>
+                  </RTeachingPopoverCarouselFooter>
+                </RTeachingPopoverCarousel>
+              </RTeachingPopover>
+              <ROverflow more-label="More" @more="more_actions">
+                <ROverflowItem item-id="Review" pinned><RButton @click="demo_review_started()">Review</RButton></ROverflowItem>
+                <ROverflowItem item-id="Save"><RButton @click="demo_schedule_saved()">Save</RButton></ROverflowItem>
+                <ROverflowItem item-id="Copy"><RButton @click="demo_schedule_copied()">Copy</RButton></ROverflowItem>
+                <ROverflowItem item-id="Print"><RButton @click="demo_print()">Print</RButton></ROverflowItem>
+                <ROverflowItem item-id="Export"><RButton @click="demo_export()">Export</RButton></ROverflowItem>
+              </ROverflow>
+              <RBody1>{{ session_action }}</RBody1>
+            </div>
+          </RFluentProvider>
+          <div class="noteActions">
+            <RButton @click="reviewers_page()">Back to reviewers</RButton>
+            <RButton @click="review_notes_page()">Review notes</RButton>
+          </div>
+        </div>
+        <div v-if="show_review_notes" class="panel">
+          <RTitle1>Review notes</RTitle1>
+          <RBody1>Blank notes trigger an alert. Saved notes get a polite confirmation.</RBody1>
+          <RFluentProvider>
+            <RIdPrefixProvider value="review-">
+              <RAriaLiveAnnouncer><ReviewNote/></RAriaLiveAnnouncer>
+            </RIdPrefixProvider>
+          </RFluentProvider>
+          <RButton @click="schedule_page()">Back to schedule</RButton>
+        </div>
+        <div v-if="show_reviewers" class="panel">
+          <RTitle1>Review team</RTitle1>
+          <RBody1>Choose reviewers from the list. Use Left to reach a tag and Backspace to remove it.</RBody1>
+          <RFluentProvider>
+            <div class="reviewPicker">
+              <RBody1Strong>Reviewers</RBody1Strong>
+              <RTagPicker :selected-options="reviewers" @option-select="set_reviewers">
+                <RTagPickerControl aria-label="Reviewers">
+                  <RTagPickerGroup aria-label="Selected reviewers">
+                    <RTag v-for="reviewer in reviewers" :key="reviewer" :value="reviewer" dismissible>{{ reviewer }}</RTag>
+                  </RTagPickerGroup>
+                  <RTagPickerInput aria-label="Reviewers" placeholder="Add a reviewer"/>
+                </RTagPickerControl>
+                <template #list>
+                  <RTagPickerList>
+                    <RTagPickerOptionGroup label="Design team">
+                      <RTagPickerOption v-if="offer_ada" value="Ada">Ada</RTagPickerOption>
+                      <RTagPickerOption v-if="offer_ben" value="Ben">Ben</RTagPickerOption>
+                      <RTagPickerOption v-if="offer_drew" value="Drew">Drew</RTagPickerOption>
+                    </RTagPickerOptionGroup>
+                  </RTagPickerList>
+                </template>
+              </RTagPicker>
+              <RBody1>{{ review_summary }}</RBody1>
+            </div>
+          </RFluentProvider>
+          <RButton @click="schedule_page()">Review schedule</RButton>
+          <RButton @click="colors_page()">Return to colors</RButton>
+        </div>
+        <div v-show="show_mix" class="panel">
+          <RTitle1>Mix a color</RTitle1>
+          <RBody1>Adjust hue, saturation and brightness with the arrow keys or drag each handle.</RBody1>
+          <div class="card">
+            <RButton @click="reset_color()">Reset color</RButton>
+            <RFluentProvider>
+              <RColorPicker :hue="mix_h" :saturation="mix_s" :value="mix_v" :alpha="mix_a" @color-change="mix_changed">
+                <div class="mixer">
+                  <div class="channels">
+                    <RBody1Strong>Hue</RBody1Strong>
+                    <RColorSlider aria-label="Color hue"/>
+                    <RBody1Strong>Saturation</RBody1Strong>
+                    <RColorSlider channel="saturation" aria-label="Color saturation"/>
+                    <RBody1Strong>Brightness</RBody1Strong>
+                    <RColorSlider channel="value" aria-label="Color brightness"/>
+                    <RBody1Strong>Opacity</RBody1Strong>
+                    <RAlphaSlider aria-label="Color opacity"/>
+                  </div>
+                  <RColorArea saturation-label="Area saturation" value-label="Area brightness" @color-change="adjust_area"/>
+                </div>
+              </RColorPicker>
+            </RFluentProvider>
+            <RBody1>{{ mixed_color }}</RBody1>
+          </div>
+          <RButton @click="colors_page()">Back to colors</RButton>
+        </div>
+        <div v-show="show_trail" class="panel">
+          <RTitle1>Document path</RTitle1>
+          <RBody1>Use Left and Right to move through the path. Enter opens a parent folder.</RBody1>
+          <div class="card">
+            <RBreadcrumb aria-label="Document location" focus-mode="arrow">
+              <RBreadcrumbItem><RBreadcrumbButton href="#library" @click.prevent="library()">Library</RBreadcrumbButton></RBreadcrumbItem>
+              <RBreadcrumbDivider/>
+              <RBreadcrumbItem><RBreadcrumbButton @click="folder()">Research</RBreadcrumbButton></RBreadcrumbItem>
+              <RBreadcrumbDivider/>
+              <RBreadcrumbItem><RBreadcrumbButton :current="true">Report</RBreadcrumbButton></RBreadcrumbItem>
+            </RBreadcrumb>
+            <RBody1>Selected destination: {{ destination }}</RBody1>
+          </div>
+          <div class="card">
+            <RBody1Strong>Right-to-left navigation</RBody1Strong>
+            <div dir="rtl">
+              <RBreadcrumb aria-label="Archive location" focus-mode="arrow">
+                <RBreadcrumbItem><RBreadcrumbButton href="#library" @click.prevent="library()">Collections</RBreadcrumbButton></RBreadcrumbItem>
+                <RBreadcrumbDivider/>
+                <RBreadcrumbItem><RBreadcrumbButton @click="folder()">Papers</RBreadcrumbButton></RBreadcrumbItem>
+                <RBreadcrumbDivider/>
+                <RBreadcrumbItem><RBreadcrumbButton :current="true">Archive</RBreadcrumbButton></RBreadcrumbItem>
+              </RBreadcrumb>
+            </div>
+          </div>
+          <SizePreview v-if="show_trail"/>
+        </div>
+        <div v-show="show_buttons" class="panel">
+          <RTitle1>Button appearances</RTitle1>
+          <RBody1>Activate a button with a pointer, Enter or Space.</RBody1>
+          <div class="card">
+            <div class="actions">
+              <RButton appearance="primary" @click="count"><template #icon><svg class="button-mark" viewBox="0 0 20 20"><path fill="currentColor" d="M9 3H11V9H17V11H11V17H9V11H3V9H9Z"/></svg></template>Primary</RButton>
+              <RButton @click="count">Secondary</RButton>
+              <RButton appearance="outline" @click="count">Outline</RButton>
+              <RSplitButton menu-label="Count options" :expanded="count_options"
+                @primary-click="count" @menu-click="toggle_count_options">Count</RSplitButton>
+              <RButton v-if="count_options" @click="add_two">Add two</RButton>
+            </div>
+            <div class="actions">
+              <RButton appearance="subtle" @click="count">Subtle</RButton>
+              <RButton appearance="transparent" @click="count">Transparent</RButton>
+              <RButton :disabled="true" @click="count">Disabled</RButton>
+              <RMenu>
+                <template #trigger>Commands</template>
+                <RMenuList aria-label="Counter commands">
+                  <RMenuItem aria-label="Add one more" @click="count">
+                    <template #icon><svg class="addSymbol" viewBox="0 0 20 20"><path fill="currentColor" d="M3 8H8V3H12V8H17V12H12V17H8V12H3Z"/></svg></template>
+                    Add one more
+                    <template #subText>Use current step</template>
+                  </RMenuItem>
+                  <RMenuItem :disabled="true" @click="count">Not available</RMenuItem>
+                  <RMenu>
+                    <template #trigger>More commands</template>
+                    <RMenuList aria-label="More counter actions">
+                      <RMenuSplitGroup aria-label="Counter operations">
+                        <RMenuItem @click="count">Increment</RMenuItem>
+                        <RMenuItem @click="clear_count">Clear total</RMenuItem>
+                      </RMenuSplitGroup>
+                    </RMenuList>
+                  </RMenu>
+                  <RMenuDivider/>
+                  <RMenuItemCheckbox name="display" value="pin" :checked="pinned" @click="toggle_pin">Pin counter</RMenuItemCheckbox>
+                  <RMenuItemSwitch name="display" value="hide" :checked="hide_total" @click="toggle_total">Hide total</RMenuItemSwitch>
+                  <RMenuGroup>
+                    <RMenuGroupHeader>Step size</RMenuGroupHeader>
+                    <RMenuItemRadio name="step" value="one" :checked="!double_step" @click="single">Single step</RMenuItemRadio>
+                    <RMenuItemRadio name="step" value="two" :checked="double_step" @click="double">Double step</RMenuItemRadio>
+                  </RMenuGroup>
+                  <RMenuDivider/>
+                  <RMenuItem @click="clear_count">Reset counter</RMenuItem>
+                </RMenuList>
+              </RMenu>
+            </div>
+            <div class="actions">
+              <span v-show="!hide_total">Activations: {{ clicks }}</span>
+              <RLink @click="clear_count">Clear count</RLink>
+              <RLink href="#typography" :inline="true" @click="open_type">View type scale</RLink>
+            </div>
+            <div class="actions">
+              <RToggleButton v-model:checked="pinned">Pin</RToggleButton>
+              <RToggleButton appearance="primary" :default-checked="true">Follow</RToggleButton>
+              <RToggleButton :disabled="true">Unavailable</RToggleButton>
+              <RButton @click="unpin()">Unpin</RButton>
+              <RToggleButton aria-label="Bookmark"><template #icon><svg class="button-mark" viewBox="0 0 20 20"><path fill="currentColor" d="M4 2H16V18L10 14L4 18Z"/></svg></template></RToggleButton>
+            </div>
+            <div class="actions">
+              <RCompoundButton appearance="primary" secondary-content="Add one" @click="count"><template #icon><svg class="button-mark" viewBox="0 0 20 20"><path fill="currentColor" d="M9 3H11V9H17V11H11V17H9V11H3V9H9Z"/></svg></template>Increment</RCompoundButton>
+              <RCompoundButton :disabled-focusable="true" secondary-content="Read only" @click="count">Restricted</RCompoundButton>
+              <RMenuButton :expanded="more_actions" @click="toggle_actions">More actions</RMenuButton>
+              <RButton v-if="more_actions" @click="count">Add another</RButton>
+            </div>
+            <RDivider align-content="start">Status badges</RDivider>
+            <div class="actions">
+              <RBadge>New</RBadge>
+              <RBadge appearance="tint" color="success">Ready</RBadge>
+              <RBadge appearance="outline" shape="rounded" color="danger">Overdue</RBadge>
+              <RBadge appearance="ghost" color="informative">Draft</RBadge>
+              <RBadge :color="pin_color">{{ pin_label }}</RBadge>
+              <RCounterBadge :count="pin_count" color="success"/>
+            </div>
+          </div>
+          <RButton v-if="more_actions" @click="shortcuts_page()">Place a report shortcut</RButton>
+          <RButton v-if="more_actions" @click="recipients_page()">Choose recipients</RButton>
+        </div>
+        <div v-if="show_shortcuts" class="panel">
+          <RTitle1>Report shortcuts</RTitle1>
+          <RBody1>Move the shortcut between Summary and Activity. Use Tab to follow it.</RBody1>
+          <RFluentProvider>
+            <div class="card">
+              <div class="actions">
+                <RButton @click="toggle_shortcut()">{{ shortcut_toggle }}</RButton>
+                <RButton @click="move_shortcut()">{{ shortcut_move }}</RButton>
+                <RBreadcrumbProvider size="large">
+                  <RPortalMountNodeProvider value="#summary-shortcuts">
+                    <RPortal :mount-node="shortcut_target">
+                      <RBreadcrumbButton v-if="shortcut_visible" @click="open_shortcut()">Open report</RBreadcrumbButton>
+                    </RPortal>
+                  </RPortalMountNodeProvider>
+                </RBreadcrumbProvider>
+              </div>
+              <RBody1>{{ shortcut_placement }}</RBody1>
+              <div class="actions">
+                <RButton @click="shortcut_summary()">Summary</RButton>
+                <div id="summary-shortcuts" class="shortcutSlot" @click="record_shortcut"/>
+              </div>
+              <div class="actions">
+                <RButton @click="shortcut_activity()">Activity</RButton>
+                <div id="activity-shortcuts" class="shortcutSlot" @click="record_shortcut"/>
+              </div>
+              <RDivider/>
+              <RBody1Strong>{{ shortcut_title }}</RBody1Strong>
+              <RBody1>{{ shortcut_text }}</RBody1>
+            </div>
+          </RFluentProvider>
+          <RButton @click="button_page()">Back to buttons</RButton>
+        </div>
+        <div v-if="show_recipients" class="panel">
+          <RTitle1>Report recipients</RTitle1>
+          <RBody1>Choose who gets the report. Select a name again to remove it.</RBody1>
+          <RFluentProvider>
+            <div class="card">
+              <RBody1Strong>Recipients</RBody1Strong>
+              <RBody1>{{ recipient_summary }}</RBody1>
+              <RCombobox multiselect aria-label="Recipients" placeholder="Find a teammate"
+                :selected-options="recipients" @option-select="set_recipients">
+                <ROption value="Ada">Ada</ROption>
+                <ROption value="Ben">Ben</ROption>
+                <ROption value="Coral" disabled>Coral</ROption>
+                <ROption value="Drew">Drew</ROption>
+              </RCombobox>
+            </div>
+          </RFluentProvider>
+          <RButton @click="button_page()">Back to buttons</RButton>
+        </div>
+      </div>
+    </div>
+  </window>
+</template>
+<script lang="rust">
+use crate::views::{DeliveryRow, FileDetail, ReviewNote, SizePreview};
+use rufluent::views::{RRadioGroupProvider, RFieldContextProvider, RTableContextProvider, RTableRowIdContextProvider, RColumnIdContextProvider, RAriaLiveAnnouncer, RIdPrefixProvider, ROverflow, ROverflowItem, RTeachingPopover, RTeachingPopoverHeader, RTeachingPopoverTitle, RTeachingPopoverBody, RTeachingPopoverCarousel, RTeachingPopoverCarouselCard, RTeachingPopoverCarouselFooter, RTeachingPopoverCarouselNav, RTeachingPopoverCarouselNavButton, RTeachingPopoverCarouselPageCount, RCarousel, RCarouselViewport, RCarouselCard, RCarouselSlider, RCarouselNav, RCarouselNavContainer, RCarouselNavButton, RCarouselAutoplayButton, RColorPicker, RColorSlider, RColorArea, RAlphaSlider, RFlatTree, RFlatTreeItem, RTree, RTreeRootReset, RTreeItem, RTreeItemLayout, RTreeItemPersonaLayout, RAppItemStatic, RAppItem, RHamburger, RSplitNavItem, RToaster, RToastTrigger, RToast, RToastTitle, RToastBody, RToastFooter, RNavDrawer, RNavDrawerHeader, RNavDrawerBody, RNavDrawerFooter, RNav, RNavItem, RNavSectionHeader, RNavDivider, RNavCategory, RNavCategoryItem, RNavSubItemGroup, RNavSubItem, RDataGrid, RDataGridHeader, RDataGridBody, RDataGridRow, RDataGridHeaderCell, RDataGridCell, RDataGridSelectionCell, RSwatchPicker, RColorSwatch, RImageSwatch, REmptySwatch, RMenuItemLink, RCombobox, RDropdown, RList, RListItem, RListbox, ROption, ROptionGroup, RAvatarGroup, RAvatarGroupItem, RAvatarGroupPopover, RRating, RRatingDisplay, RTagGroup, RTag, RInteractionTag, RInteractionTagPrimary, RInteractionTagSecondary, RToolbar, RToolbarButton, RToolbarGroup, RToolbarDivider, RToolbarRadioGroup, RToolbarRadioButton, RToolbarToggleButton, RTagPicker, RTagPickerControl, RTagPickerGroup, RTagPickerInput, RTagPickerList, RTagPickerOption, RTagPickerOptionGroup, RTable, RTableResizeHandle, RTableHeader, RTableHeaderCell, RTableRow, RTableBody, RTableCell, RTableCellLayout, RTableCellActions, RTableSelectionCell, RFluentProvider, RMessageBar, RMessageBarBody, RMessageBarTitle, RMessageBarActions, RMessageBarGroup, RDrawer, ROverlayDrawer, RInlineDrawer, RDrawerHeader, RDrawerHeaderNavigation, RDrawerHeaderTitle, RDrawerBody, RDrawerFooter, RDialog, RDialogActions, RDialogBody, RDialogContent, RDialogSurface, RDialogTitle, RDialogTrigger, RTooltip, RPopover, RCard, RCardHeader, RCardPreview, RCardFooter, RAccordion, RAccordionItem, RAccordionHeader, RAccordionPanel, RTab, RTabList, RMenu, RMenuList, RMenuSplitGroup, RMenuGroup, RMenuGroupHeader, RMenuItem, RMenuItemCheckbox, RMenuItemSwitch, RMenuItemRadio, RMenuDivider, RSplitButton, RMenuButton, RCompoundButton, RIcon, RPresenceBadge, RLink, RSlider, RSpinButton, RSelect, RSwitch, RRadio, RRadioGroup, RCheckbox, RField, RImage, RAvatar, RPersona, RPortal, RPortalMountNodeProvider, RBreadcrumbProvider, RBreadcrumb, RBreadcrumbItem, RBreadcrumbButton, RBreadcrumbDivider, RSkeleton, RSkeletonItem, RSpinner, RProgressBar, RDivider, RBadge, RCounterBadge, RBody1, RBody1Strong, RBody2, RButton, RCaption1, RDisplay, RInput, RSearchBox, RInfoLabel, RLabel, RLargeTitle, RSubtitle1, RTitle1, RTitle2, RTextarea, RToggleButton, RTitle3, RSubtitle2, RSubtitle2Stronger, RBody1Stronger, RCaption1Strong, RCaption1Stronger, RCaption2, RCaption2Strong, RText};
+#[derive(Default)]
+struct State {
+    index_folders: Vec<String>,
+    session_action: String,
+    reviewers: Vec<String>,
+    recipients: Vec<String>,
+    session: i32,
+    owner_delta: i32, owner_edit: bool, owner_trigger: String,
+    review_removed: bool, internal_removed: bool,
+    labels_hidden: bool, comfortable_rows: bool,
+    feedback_open: bool, feedback_blocked: bool,
+    feedback_saved: String, feedback_draft: String,
+    report_action: String, details_open: bool, review_open: bool, uploaded: bool, contrast: bool, reverse_files_order: bool, selected_file: String, draft_marked: bool, notes_marked: bool, dismissed_notice: bool, closing_notice: bool,
+    hours: f64,
+    delivery: String,
+    milestone_count: i32,
+    milestones: Vec<String>,
+    nav_project: String,
+    nav_folder: String,
+    nav_tool: String,
+    budget_pinned: bool,
+    calendar_ready: bool,
+    encoding: String,
+    contact: String, needs_contact: bool,
+    project: String, summary: String, notify: bool, sync: bool,
+    notes: String, lines: i32,
+    double_step: bool,
+    count_options: bool, more_actions: bool, pinned: bool, hide_total: bool, show_photo: bool, away: bool,
+    destination: String, timeline: bool, monthly: bool,
+    attached: i32, routing_target: String, category: String, label_color: String, accent: String, extra_accent: bool,
+    mix_a: f64, mix_h: f64, mix_s: f64, mix_v: f64,
+    page: i32, clicks: i32, blocked: i32,
+    shortcut_hidden: bool, shortcut_moved: bool,
+    shortcut_section: i32, shortcut_opens: i32, shortcut_last: String,
+    query: String,
+    name: String, attempted: String, committed: String, saved: String,
+}
+impl State {
+    fn sort_milestones(&mut self, column: String, direction: String) {
+        if column != "team" { return; }
+        if direction == "descending" { self.milestones.sort_by(|a, b| b.cmp(a)); }
+        else { self.milestones.sort(); }
+    }
+    fn choose_milestones(&mut self, items: Vec<String>) { self.milestone_count = items.len() as i32; }
+    fn show_radios(&self) -> bool { self.page == 5 }
+    fn radio_page(&mut self) { self.page = 5; }
+    fn field_page(&mut self) { self.page = 4; }
+    fn show_fields(&self) -> bool { self.page == 4 }
+    fn project_error(&self) -> String {
+        if self.project.trim().is_empty() { "Enter a project name" } else { "" }.into()
+    }
+    fn change_policy(&mut self, event: Event) {
+        let target = event.target();
+        if target.r#type == Some("radio") && target.checked == Some(true) {
+            self.needs_contact = target.value.as_deref() == Some("required");
+        }
+    }
+    fn contact_policy(&self) -> String {
+        if self.needs_contact { "required" } else { "optional" }.into()
+    }
+    fn contact_missing(&self) -> bool { self.needs_contact && self.contact.trim().is_empty() }
+    fn contact_validation(&self) -> String {
+        if self.contact_missing() { "error" } else { "none" }.into()
+    }
+    fn contact_description(&self) -> String {
+        if self.contact_missing() { "contact-error" } else { "contact-hint" }.into()
+    }
+    fn clear_fields(&mut self) {
+        self.contact.clear();
+        self.needs_contact = false;
+        self.project.clear();
+        self.summary.clear();
+        self.notify = false;
+        self.sync = false;
+    }
+    fn presence(&self) -> String { if self.away { "away" } else { "available" }.into() }
+    fn toggle_status(&mut self) { self.away = !self.away; }
+    fn portrait(&self) -> String {
+        if self.show_photo { "./bands.svg" } else { "" }.into()
+    }
+    fn portrait_action(&self) -> String {
+        if self.show_photo { "Show initials" } else { "Show photo" }.into()
+    }
+    fn toggle_portrait(&mut self) { self.show_photo = !self.show_photo; }
+    fn pin_color(&self) -> String { if self.pinned { "brand" } else { "informative" }.into() }
+    fn progress(&self) -> f64 { f64::from(self.lines) }
+    fn pin_count(&self) -> i32 { i32::from(self.pinned) }
+    fn pin_label(&self) -> String { if self.pinned { "Pinned" } else { "Not pinned" }.into() }
+    fn unpin(&mut self) { self.pinned = false; }
+    fn show_forms(&self) -> bool { self.page == 0 }
+    fn show_notes(&self) -> bool { self.page == 3 }
+    fn waiting(&self) -> bool { self.show_notes() && self.notes.is_empty() }
+    fn notes_page(&mut self) { self.page = 3; }
+    fn edit_notes(&mut self, event: InputEvent) {
+        if event.event_type() == "input" {
+            let value = event.target().value.clone().unwrap_or_default();
+            self.lines = if value.is_empty() { 0 } else { value.split('\n').count() as i32 };
+        }
+    }
+    fn clear_notes(&mut self) {
+        self.notes.clear();
+        self.lines = 0;
+    }
+    fn show_type(&self) -> bool { self.page == 1 }
+    fn show_buttons(&self) -> bool { self.page == 2 }
+    fn show_numbers(&self) -> bool { self.page == 6 }
+    fn numbers_page(&mut self) { self.page = 6; }
+    fn forms(&mut self) { self.page = 0; }
+    fn type_page(&mut self) { self.page = 1; }
+    fn messages_page(&mut self) {
+        if !self.show_messages() { self.finish_notice(); }
+        self.page = 12;
+    }
+    fn show_messages(&self) -> bool { self.page == 12 }
+    fn owner_width(&self) -> i32 { 160 + self.owner_delta }
+    fn edit_owner(&mut self, event: PointerEvent) {
+        if let Some(button) = event.current_target().and_then(|t| t.as_element()) {
+            self.owner_trigger = button.id();
+            self.owner_edit = true;
+        }
+    }
+    fn size_owner(&mut self, width: i32) { self.owner_delta = width.clamp(100, 240) - 160; }
+    fn finish_owner(&mut self, tasks: &mut Tasks<Self>) {
+        self.owner_edit = false;
+        if let Some(button) = tasks.host().document().get_element_by_id(&self.owner_trigger) {
+            button.focus();
+        }
+    }
+    fn marked_all(&self) -> bool { self.draft_marked && self.notes_marked }
+    fn marked_some(&self) -> bool { self.draft_marked != self.notes_marked }
+    fn file_size(&self) -> String {
+        if self.comfortable_rows { "medium" } else { "small" }.into()
+    }
+    fn no_labels(&self) -> bool { self.review_removed && self.internal_removed }
+    fn file_options(&self) -> Vec<(String, String)> {
+        let mut options = vec![("density".into(), self.file_size())];
+        if !self.labels_hidden { options.push(("visibility".into(), "labels".into())); }
+        options
+    }
+    fn change_file_options(&mut self, name: String, values: Vec<String>) {
+        match name.as_str() {
+            "density" => self.comfortable_rows = values.iter().any(|v| v == "medium"),
+            "visibility" => self.labels_hidden = !values.iter().any(|v| v == "labels"),
+            _ => {}
+        }
+    }
+    fn remove_label(&mut self, value: String) {
+        match value.as_str() {
+            "review" => self.review_removed = true,
+            "internal" => self.internal_removed = true,
+            _ => {}
+        }
+    }
+    fn select_files(&mut self) { self.draft_marked = true; self.notes_marked = true; }
+    fn clear_files(&mut self) { self.draft_marked = false; self.notes_marked = false; }
+    fn mark_all(&mut self) { self.draft_marked = !self.marked_all(); self.notes_marked = self.draft_marked; }
+    fn first_mark(&self) -> String { format!("Mark {}", self.first_file()) }
+    fn last_mark(&self) -> String { format!("Mark {}", self.last_file()) }
+    fn first_marked(&self) -> bool { if self.reverse_files_order { self.notes_marked } else { self.draft_marked } }
+    fn last_marked(&self) -> bool { if self.reverse_files_order { self.draft_marked } else { self.notes_marked } }
+    fn mark_first(&mut self) {
+        if self.reverse_files_order { self.notes_marked = !self.notes_marked; }
+        else { self.draft_marked = !self.draft_marked; }
+    }
+    fn mark_last(&mut self) {
+        if self.reverse_files_order { self.draft_marked = !self.draft_marked; }
+        else { self.notes_marked = !self.notes_marked; }
+    }
+    fn choose_first(&mut self) { self.selected_file = self.first_file(); }
+    fn choose_last(&mut self) { self.selected_file = self.last_file(); }
+    fn first_action(&self) -> String { format!("Choose {}", self.first_file()) }
+    fn last_action(&self) -> String { format!("Choose {}", self.last_file()) }
+    fn file_status(&self) -> String {
+        if self.selected_file.is_empty() { "Choose a recent file".into() }
+        else { format!("Selected file {}", self.selected_file) }
+    }
+    fn reverse_files(&mut self) { self.reverse_files_order = !self.reverse_files_order; }
+    fn file_direction(&self) -> String {
+        if self.reverse_files_order { "descending" } else { "ascending" }.into()
+    }
+    fn first_file(&self) -> String { if self.reverse_files_order { "Research notes" } else { "Draft" }.into() }
+    fn last_file(&self) -> String { if self.reverse_files_order { "Draft" } else { "Research notes" }.into() }
+    fn preview_name(&self) -> String {
+        if self.contrast { "High contrast preview" } else { "Teams preview" }.into()
+    }
+    fn preview_theme(&self) -> String {
+        if self.contrast { "teamsHighContrast" } else { "teamsLight" }.into()
+    }
+    fn switch_theme(&mut self) { self.contrast = !self.contrast; }
+    fn upload(&mut self) { self.uploaded = true; }
+    fn hide_notice(&mut self) { self.closing_notice = true; }
+    fn finish_notice(&mut self) {
+        if self.closing_notice {
+            self.dismissed_notice = true;
+            self.closing_notice = false;
+        }
+    }
+    fn show_cards(&self) -> bool { self.page == 10 }
+    fn cards_page(&mut self) { self.page = 10; self.details_open = false; }
+    fn drawer_page(&mut self) { self.page = 11; self.details_open = true; }
+    fn show_drawers(&self) -> bool { self.page == 11 }
+    fn show_review(&mut self) { self.review_open = true; }
+    fn set_review(&mut self, open: bool) { self.review_open = open; }
+    fn close_review(&mut self) { self.review_open = false; }
+    fn can_edit_feedback(&self) -> bool { self.show_drawers() && !self.details_open && !self.review_open }
+    fn edit_feedback(&mut self) {
+        self.feedback_draft = self.feedback_saved.clone();
+        self.feedback_blocked = false;
+        self.feedback_open = true;
+    }
+    fn feedback_warning(&self) -> String {
+        if self.feedback_blocked && self.feedback_draft != self.feedback_saved {
+            "Save or discard your changes first.".into()
+        } else {
+            String::new()
+        }
+    }
+    fn request_feedback(&mut self, open: bool) {
+        if !open { self.close_feedback(); }
+    }
+    fn close_feedback(&mut self) {
+        self.feedback_blocked = self.feedback_draft != self.feedback_saved;
+        if !self.feedback_blocked { self.feedback_open = false; }
+    }
+    fn save_feedback(&mut self) {
+        self.feedback_saved = self.feedback_draft.clone();
+        self.report_action = "Saved feedback".into();
+        self.close_feedback();
+    }
+    fn discard_feedback(&mut self) {
+        self.feedback_draft = self.feedback_saved.clone();
+        self.close_feedback();
+    }
+    fn open_details(&mut self) { self.details_open = true; }
+    fn close_details(&mut self) { self.details_open = false; }
+    fn report_summary(&self) -> String {
+        if self.report_action.is_empty() { "No actions yet".into() }
+        else { format!("Last action: {}", self.report_action) }
+    }
+    fn archive_report(&mut self) { self.report_action = "Archive".into(); }
+    fn export_report(&mut self) { self.report_action = "Export".into(); }
+    fn open_report(&mut self) { self.report_action = "View".into(); }
+    fn save_report(&mut self) { self.report_action = "Save".into(); }
+    fn share_report(&mut self) { self.report_action = "Share".into(); }
+    fn show_accordion(&self) -> bool { self.page == 9 }
+    fn accordion_page(&mut self) { self.page = 9; }
+    fn checklist(&self) -> Option<Vec<String>> { Some(vec!["scope".into()]) }
+    fn lists_page(&mut self) { self.page = 13; }
+    fn tools_page(&mut self) { self.page = 18; }
+    fn index_open(&self) -> bool { self.index_folders.iter().any(|item| item == "team") }
+    fn toggle_index(&mut self, value: String, open: bool) {
+        self.index_folders.retain(|item| item != &value);
+        if open { self.index_folders.push(value); }
+    }
+    fn tree_page(&mut self) { self.page = 19; }
+    fn show_tree(&self) -> bool { self.page == 19 }
+    fn show_tools(&self) -> bool { self.page == 18 }
+    fn tool(&mut self, value: String) { self.nav_tool = value; }
+    fn refresh_calendar(&mut self) { self.calendar_ready = true; }
+    fn calendar_ids(&self) -> Vec<String> { vec!["calendar-notice".into()] }
+    fn dismiss_calendar(&mut self, id: String) {
+        if id == "calendar-notice" { self.clear_calendar(); }
+    }
+    fn clear_calendar(&mut self) { self.calendar_ready = false; }
+    fn calendar_tool(&mut self) { self.nav_tool = "Calendar".into(); }
+    fn tool_name(&self) -> String {
+        if self.nav_tool.is_empty() { "Plan".into() } else { self.nav_tool.clone() }
+    }
+    fn unpin_budget(&mut self) { self.budget_pinned = false; }
+    fn rail_page(&mut self) { self.page = 17; }
+    fn show_rail(&self) -> bool { self.page == 17 }
+    fn open_folder(&mut self, folder: String) { self.nav_folder = folder; }
+    fn folder_name(&self) -> String {
+        if self.nav_folder.is_empty() { "Inbox".into() } else { self.nav_folder.clone() }
+    }
+    fn nav_page(&mut self) { self.clear_calendar(); self.page = 16; }
+    fn show_nav(&self) -> bool { self.page == 16 }
+    fn open_project(&mut self, page: String) { self.nav_project = page; }
+    fn project_page(&self) -> String {
+        if self.nav_project.is_empty() { "Overview".into() } else { self.nav_project.clone() }
+    }
+    fn grid_page(&mut self) {
+        if self.milestones.is_empty() { self.milestones = vec!["Product".into(), "Development".into()]; }
+        self.page = 15;
+    }
+    fn show_grid(&self) -> bool { self.page == 15 }
+    fn more_actions(&mut self, hidden: Vec<String>) { self.session_action = format!("More actions: {}",hidden.join(", ")); }
+    fn demo_review_started(&mut self) { self.session_action = "Review started".into(); }
+    fn demo_schedule_saved(&mut self) { self.session_action = "Schedule saved".into(); }
+    fn demo_schedule_copied(&mut self) { self.session_action = "Schedule copied".into(); }
+    fn demo_print(&mut self) { self.session_action = "Print".into(); }
+    fn demo_export(&mut self) { self.session_action = "Export".into(); }
+    fn guide_steps(&self) -> Vec<String> { vec!["invite".into(),"notes".into()] }
+    fn show_review_notes(&self) -> bool { self.page == 23 }
+    fn review_notes_page(&mut self) { self.page = 23; }
+    fn show_schedule(&self) -> bool { self.page == 22 }
+    fn schedule_page(&mut self) { self.page = 22; self.session = 0; }
+    fn session_changed(&mut self, index: i32) { self.session = index; }
+    fn session_details(&self) -> String {
+        match self.session {
+            0 => "09:00 Walk through the latest draft",
+            1 => "13:00 Review the accessibility findings",
+            _ => "16:00 Agree on the changes to ship",
+        }.into()
+    }
+    fn reviewers_page(&mut self) { self.page = 21; }
+    fn show_reviewers(&self) -> bool { self.page == 21 }
+    fn offer_ada(&self) -> bool { !self.reviewers.iter().any(|v| v=="Ada") }
+    fn offer_ben(&self) -> bool { !self.reviewers.iter().any(|v| v=="Ben") }
+    fn offer_drew(&self) -> bool { !self.reviewers.iter().any(|v| v=="Drew") }
+    fn set_reviewers(&mut self, _value: String, next: Vec<String>) { self.reviewers = next; }
+    fn review_summary(&self) -> String {
+        if self.reviewers.is_empty() { "No reviewers".into() }
+        else { format!("Review by {}", self.reviewers.join(" and ")) }
+    }
+    fn mix_page(&mut self) { self.reset_color(); self.page = 20; }
+    fn show_mix(&self) -> bool { self.page == 20 }
+    fn reset_color(&mut self) { self.mix_h = 210.0; self.mix_s = 0.6; self.mix_v = 0.8; self.mix_a = 1.0; }
+    fn adjust_area(&mut self, hue: f64, saturation: f64, value: f64) {
+        self.mix_h = hue;
+        self.mix_s = saturation;
+        self.mix_v = value;
+    }
+    fn mix_changed(&mut self, channel: String, n: f64) {
+        match channel.as_str() {
+            "alpha" => self.mix_a = n,
+            "hue" => self.mix_h = n,
+            "saturation" => self.mix_s = n,
+            "value" => self.mix_v = n,
+            _ => {}
+        }
+    }
+    fn mixed_color(&self) -> String {
+        format!("Hue {:.0} / Saturation {:.0}% / Brightness {:.0}% / Opacity {:.0}%",
+            self.mix_h, self.mix_s*100.0, self.mix_v*100.0, self.mix_a*100.0)
+    }
+    fn colors_page(&mut self) { self.page = 14; }
+    fn show_colors(&self) -> bool { self.page == 14 }
+    fn category_changed(&mut self, value: String, _items: Vec<String>) { self.category = value; }
+    fn color_changed(&mut self, value: String, _items: Vec<String>) { self.label_color = value; }
+    fn add_gold(&mut self, _event: PointerEvent) { self.extra_accent = true; }
+    fn open_routing(&mut self, event: PointerEvent) {
+        event.prevent_default();
+        self.lists_page();
+    }
+    fn accent_changed(&mut self, value: String, color: String) { self.accent = format!("{value} {color}"); }
+    fn accent_summary(&self) -> String {
+        if self.accent.is_empty() { "Choose an accent".into() } else { self.accent.clone() }
+    }
+    fn color_summary(&self) -> String {
+        if self.category.is_empty() || self.label_color.is_empty() { "No label assigned".into() }
+        else { format!("{} label for {}",self.label_color,self.category) }
+    }
+    fn show_lists(&self) -> bool { self.page == 13 }
+    fn attach(&mut self, items: Vec<String>) { self.attached = items.len() as i32; }
+    fn attachment_count(&self) -> String { format!("Files attached: {}",self.attached) }
+    fn route(&mut self, value: String, _options: Vec<String>) { self.routing_target = value; }
+    fn destination_label(&self) -> String {
+        if self.routing_target.is_empty() { "Choose a destination".into() }
+        else { format!("Send to {}",self.routing_target) }
+    }
+    fn show_tabs(&self) -> bool { self.page == 8 }
+    fn tabs_page(&mut self) { self.page = 8; }
+    fn select_view(&mut self, value: String) { self.timeline = value == "Timeline"; }
+    fn select_period(&mut self, value: String) { self.monthly = value == "Month"; }
+    fn view_summary(&self) -> String {
+        if self.timeline { "Next milestone: Design review" } else { "Three milestones remain" }.into()
+    }
+    fn period_summary(&self) -> String {
+        if self.monthly { "Completed this month: 18" } else { "Completed this week: 4" }.into()
+    }
+    fn show_trail(&self) -> bool { self.page == 7 }
+    fn trail_page(&mut self) { self.page = 7; }
+    fn library(&mut self) { self.destination = "Library".into(); }
+    fn folder(&mut self) { self.destination = "Research".into(); }
+    fn button_page(&mut self) { self.page = 2; }
+    fn shortcuts_page(&mut self) { self.page = 24; self.shortcut_summary(); }
+    fn show_shortcuts(&self) -> bool { self.page == 24 }
+    fn recipients_page(&mut self) { self.page = 25; }
+    fn show_recipients(&self) -> bool { self.page == 25 }
+    fn set_recipients(&mut self, _value: String, next: Vec<String>) { self.recipients = next; }
+    fn recipient_summary(&self) -> String {
+        if self.recipients.is_empty() { "No recipients selected".into() }
+        else { format!("Send to {}", self.recipients.join(", ")) }
+    }
+    fn shortcut_visible(&self) -> bool { !self.shortcut_hidden }
+    fn toggle_shortcut(&mut self) { self.shortcut_hidden = !self.shortcut_hidden; }
+    fn move_shortcut(&mut self) { self.shortcut_moved = !self.shortcut_moved; }
+    fn shortcut_toggle(&self) -> String {
+        if self.shortcut_hidden { "Show shortcut" } else { "Hide shortcut" }.into()
+    }
+    fn shortcut_move(&self) -> String {
+        if self.shortcut_moved { "Move to summary" } else { "Move to activity" }.into()
+    }
+    fn shortcut_target(&self) -> Option<String> {
+        self.shortcut_moved.then(|| "#activity-shortcuts".into())
+    }
+    fn shortcut_placement(&self) -> String {
+        if self.shortcut_hidden { "The shortcut is hidden." }
+        else if self.shortcut_moved { "Open report is in Activity." }
+        else { "Open report is in Summary." }.into()
+    }
+    fn shortcut_summary(&mut self) { self.shortcut_section = 0; }
+    fn shortcut_activity(&mut self) { self.shortcut_section = 1; }
+    fn open_shortcut(&mut self) { self.shortcut_section = 2; }
+    fn record_shortcut(&mut self, event: PointerEvent) {
+        // Count only button activations that reached the physical outlet.
+        if event.target().as_element().and_then(|n| n.closest("button").ok().flatten()).is_none() { return; }
+        let Some(outlet) = event.current_target().and_then(|t| t.as_element()) else { return; };
+        self.shortcut_last = match outlet.id().as_str() {
+            "summary-shortcuts" => "Summary",
+            "activity-shortcuts" => "Activity",
+            _ => return,
+        }.into();
+        self.shortcut_opens += 1;
+    }
+    fn shortcut_title(&self) -> String {
+        match self.shortcut_section {
+            0 => "Report summary",
+            1 => "Report activity",
+            _ => "Quarterly report details",
+        }.into()
+    }
+    fn shortcut_text(&self) -> String {
+        match self.shortcut_section {
+            0 => "The finance team is reviewing the draft and research notes.".into(),
+            1 if self.shortcut_opens == 0 => "No report opens yet.".into(),
+            1 => format!("{} {} in this session. Last opened from {}.", self.shortcut_opens,
+                         if self.shortcut_opens == 1 { "open" } else { "opens" }, self.shortcut_last),
+            _ => "Ada owns the draft. Grace will check the research notes before review.".into(),
+        }
+    }
+    fn match_summary(&self) -> String {
+        if self.query.is_empty() { return "Search saved names".into(); }
+        if self.saved.to_lowercase().contains(&self.query.to_lowercase()) {
+            format!("Found {}", self.saved)
+        } else {
+            "No matching name".into()
+        }
+    }
+    fn guard(&mut self, event: InputEvent) {
+        if event.data().is_some_and(|s| s.chars().any(|c| c.is_ascii_digit())) {
+            event.prevent_default();
+            if event.default_prevented() { self.blocked += 1; }
+        }
+    }
+    fn edit_name(&mut self, event: InputEvent) {
+        if event.event_type() == "input" { self.attempted = event.target().value.clone().unwrap_or_default(); }
+    }
+    fn commit(&mut self, event: Event) {
+        self.committed = event.target().value.clone().unwrap_or_default();
+    }
+    fn save(&mut self, _event: PointerEvent) { self.saved = self.name.clone(); }
+    fn clear_count(&mut self, _event: PointerEvent) { self.clicks = 0; }
+    fn open_type(&mut self, event: PointerEvent) {
+        event.prevent_default();
+        self.type_page();
+    }
+    fn toggle_actions(&mut self, _event: PointerEvent) { self.more_actions = !self.more_actions; }
+    fn toggle_count_options(&mut self, _event: PointerEvent) { self.count_options = !self.count_options; }
+    fn add_two(&mut self, _event: PointerEvent) { self.clicks += 2; }
+    fn toggle_total(&mut self, _event: PointerEvent) { self.hide_total = !self.hide_total; }
+    fn toggle_pin(&mut self, _event: PointerEvent) { self.pinned = !self.pinned; }
+    fn single(&mut self, _event: PointerEvent) { self.double_step = false; }
+    fn double(&mut self, _event: PointerEvent) { self.double_step = true; }
+    fn count(&mut self, _event: PointerEvent) { self.clicks += if self.double_step { 2 } else { 1 }; }
+    fn reset(&mut self) {
+        self.name.clear();
+        self.attempted.clear();
+        self.committed.clear();
+        self.saved.clear();
+        self.blocked = 0;
+    }
+}
+</script>
+<style scoped>
+.noteActions { display:flex; gap:8px; }
+.reviewSchedule { display: flex; flex-direction: column; width: 420px; gap: 16px; margin: 24px; }
+.session { display: flex; align-items: center; justify-content: center; height: 144px; color: #ffffff; }
+.session.draft { background: #005a9e; }
+.session.access { background: #006b5f; }
+.session.decisions { background: #5c2e91; }
+.reviewPicker { margin: 16px; display: flex; flex-direction: column; gap: 8px; width: 360px; }
+.notices :deep(table) { user-select: none; }
+.fileView { display: flex; min-height: 32px; align-items: center; justify-content: space-between; gap: 16px; }
+.viewIcon { width: 1em; height: 1em; }
+.addSymbol { width: 20px; height: 20px; }
+.page {
+  display: flex;
+  height: 100%;
+  color-scheme: light dark;
+  background: light-dark(#f5f5f5,#1f1f1f);
+  color: light-dark(#242424,#ffffff);
+  font-family: "Segoe UI";
+  font-size: 14px;
+  line-height: 20px;
+}
+.drawerSpace { display: flex; flex-direction: row; height: 360px; background: light-dark(#fafafa,#242424); }
+.previewTheme { display: flex; flex-direction: row; align-items: center; padding: 16px; gap: 16px; }
+.notifications { display: flex; flex-direction: column; gap: 16px; }
+.drawerTools { display: flex; flex-direction: column; flex: 1; padding: 20px; gap: 16px; }
+.reportTools { display: flex; flex-direction: row; gap: 12px; }
+.reportChoices { display: flex; flex-direction: column; gap: 8px; }
+.reportCover { height: 112px; background: #005a9e; }
+.reportLogo { display: flex; align-items: center; justify-content: center; width: 32px; height: 32px; background: #ffffff; color: #005a9e; }
+.reportSide { width: 12px; }
+.reportStrip { height: 64px; background: #038387; }
+.rail, .panel, .card { display: flex; flex-direction: column; gap: 16px; }
+.rail, .card { padding: 24px; background: light-dark(#ffffff,#292929); }
+.rail { width: 220px; box-sizing: border-box; }
+.rail button { flex-shrink: 0; }
+.content { flex-grow: 1; padding: 32px; }
+.card { border: 1px solid light-dark(#e0e0e0,#424242); border-radius: 8px; }
+.contactHint.contactError { color: light-dark(#bc2f32,#e37d80); }
+.card.contact { border-color: light-dark(#e0e0e0,#525252); gap: 6px; padding: 14px 24px; }
+.contactLine, .policy { display: flex; align-items: center; }
+.contactLine { justify-content: space-between; }
+.contactHint { font-size: 12px; line-height: 16px; color: light-dark(#616161,#adadad); }
+.button-mark { width: 1em; height: 1em; }
+.treeColumns { flex-direction: row; align-items: flex-start; gap: 24px; }
+.treeList { display: flex; flex-direction: column; flex: 1 1 0px; gap: 8px; }
+.typeScale { display: flex; gap: 24px; }
+.typeSamples { display: flex; flex-direction: column; justify-content: space-between; flex: 1 1 0px; gap: 4px; }
+.glyph { width: 100%; height: 100%; }
+.summaryPlaceholder { width: 112px; }
+.actions { display: flex; gap: 12px; align-items: center; }
+.shortcutSlot { position: relative; display: flex; flex: 1; height: 40px; }
+.appPanel { display: flex; flex-direction: column; width: 240px; }
+.mixer { display: flex; gap: 24px; align-items: center; }
+.channels { display: flex; flex-direction: column; gap: 6px; flex: 1 1 0px; }
+.calendarNotices { position: relative; width: 332px; height: 100px; }
+.toastPanel { display: flex; flex-direction: column; width: 292px; }
+</style>

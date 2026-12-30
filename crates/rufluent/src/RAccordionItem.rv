@@ -1,0 +1,20 @@
+<template>
+  <div class="item"><slot/></div>
+</template>
+<script lang="rust">
+struct Props { value: String, disabled: Option<bool> }
+struct Inject { accordion_open: Option<Vec<String>>, accordion_collapsible: bool }
+#[derive(Default)]
+struct State {}
+fn provide_item_value(props: &Props) -> String { props.value.clone() }
+fn provide_item_disabled(props: &Props) -> bool { props.disabled.unwrap_or(false) }
+fn provide_item_open(props: &Props, ctx: &Inject) -> bool {
+    ctx.accordion_open.as_ref().is_some_and(|items| items.contains(&props.value))
+}
+fn provide_item_locked(props: &Props, ctx: &Inject) -> bool {
+    !ctx.accordion_collapsible && ctx.accordion_open.as_ref().is_some_and(|items| items.len() == 1 && items[0] == props.value)
+}
+</script>
+<style scoped>
+.item { display: flex; flex-direction: column; }
+</style>

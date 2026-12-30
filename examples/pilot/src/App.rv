@@ -1,0 +1,37 @@
+<template>
+  <window title="Rufluent" width="320px" height="200px">
+    <div class="page">
+      <RBody1>Account</RBody1>
+      <RButton @click="save()">Save</RButton>
+      <div class="entry"><RInput label="Name" placeholder="Name" v-model="name"/></div>
+      <span v-if="confirmed">Saved {{ name }}</span>
+    </div>
+  </window>
+</template>
+<script lang="rust">
+use rufluent::views::{RBody1, RButton, RInput};
+#[derive(Default)]
+struct State { name: String, saves: i32 }
+impl State {
+    fn confirmed(&self) -> bool { self.saves == 2 }
+    fn save(&mut self) { self.saves += 1; }
+}
+</script>
+<style scoped>
+.entry { width: 240px; }
+.page {
+  box-sizing: border-box;
+  height: 100%;
+  color-scheme: light dark;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 16px;
+  padding: 24px;
+  background: light-dark(#ffffff, #292929);
+  font-family: "Segoe UI";
+  font-size: 14px;
+  line-height: 20px;
+  color: light-dark(#242424, #ffffff);
+}
+</style>

@@ -1,0 +1,41 @@
+<template>
+  <window title="Inline navigation drawers" width="644px" height="324px">
+    <RFluentProvider class="page">
+      <div class="toolbar"><RButton @click="reverse()">Reverse</RButton></div>
+      <RFluentProvider class="samples" :dir="rtl ? 'rtl' : 'ltr'">
+        <RNavDrawer :open="true" aria-label="Workspace" default-selected-value="home">
+          <RNavDrawerHeader>Projects</RNavDrawerHeader>
+          <RNavDrawerBody>
+            <RNavItem value="home">Home</RNavItem>
+            <RNavItem value="disabled" disabled>Disabled</RNavItem>
+            <RNavItem value="reports">Reports</RNavItem>
+            <RNavItem value="files">Files</RNavItem>
+          </RNavDrawerBody>
+          <RNavDrawerFooter><RNavItem value="profile">Profile</RNavItem></RNavDrawerFooter>
+        </RNavDrawer>
+        <RNavDrawer :open="true" size="small" position="end" aria-label="Team" default-selected-value="people">
+          <RNavDrawerHeader>Members</RNavDrawerHeader>
+          <RNavDrawerBody>
+            <RNavItem value="inbox">Inbox</RNavItem>
+            <RNavItem value="people">People</RNavItem>
+            <RNavItem value="tasks">Tasks</RNavItem>
+          </RNavDrawerBody>
+          <RNavDrawerFooter><RNavItem value="settings">Settings</RNavItem></RNavDrawerFooter>
+        </RNavDrawer>
+      </RFluentProvider>
+    </RFluentProvider>
+  </window>
+</template>
+<script lang="rust">
+use rufluent::views::{RButton, RFluentProvider, RNavDrawer, RNavDrawerBody, RNavDrawerFooter, RNavDrawerHeader, RNavItem};
+#[derive(Default)]
+struct State { rtl: bool }
+impl State {
+    fn reverse(&mut self) { self.rtl = !self.rtl; }
+}
+</script>
+<style scoped>
+.page { display: flex; flex-direction: column; gap: 16px; padding: 20px; box-sizing: border-box; height: 100%; }
+.toolbar, .samples { display: flex; }
+.samples { align-items: flex-start; gap: 24px; }
+</style>

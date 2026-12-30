@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'">
+<title>Rufluent · SpinButton 无障碍数值对照</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f5f7f9;color:#192a36;font:15px/1.5 "Segoe UI",system-ui,sans-serif}
+main{max-width:1280px;margin:0 auto;padding:28px 4%}h1{font-size:clamp(22px,3vw,31px);margin:7px 0}p{color:#526675;margin:7px 0 15px}
+header{font-weight:600;color:#07558b;letter-spacing:.06em}.tiles,.filters,footer{display:flex;gap:12px;flex-wrap:wrap}
+.tiles button{flex:1 1 130px;text-align:left;padding:12px 16px}button,select,input{font:inherit;color:inherit;border:1px solid #c4ced5;background:white;border-radius:6px;padding:6px 10px}button{cursor:pointer}button:hover{background:#eaf3fa}
+button[aria-pressed=true]{border-color:#07558b;background:#07558b;color:white}button:disabled{opacity:.5;cursor:auto}
+strong{display:block;font-size:26px;font-weight:600;font-variant-numeric:tabular-nums}
+.filters{margin:18px 0 12px;align-items:end}.filters label{font-size:13px}.filters input,.filters select{display:block;font-size:15px;max-width:100%;margin-top:3px}
+.grid{overflow:auto;max-height:57vh;background:white;border:1px solid #d7dfe4;border-radius:6px}
+table{border-spacing:0;min-width:100%;white-space:nowrap;text-align:left}td,th{padding:9px 12px;border-bottom:1px solid #e2e8ec}th{position:sticky;top:0;background:#e8eef3;font-weight:600}
+td{font-family:Consolas,monospace;font-size:14px}td:first-child{font-family:inherit}td.diff{background:#fff2d6;color:#743800}
+tr:hover{background:#f4f9fd}footer{justify-content:flex-end;align-items:center;margin-top:12px}output{margin-right:auto}
+details{margin-top:18px;overflow-wrap:anywhere}pre{white-space:pre-wrap}summary{cursor:pointer}
+</style>
+<main>
+<header>RUFLUENT　/　SpinButton</header>
+<h1>无障碍数值对照</h1>
+<p>每行对应一次浏览器和原生读数。浅黄色标出与 Chrome 参考值不同的数值。选择下方统计项可查看对应记录。</p>
+<div class="tiles" id="tiles"></div>
+<div class="filters">
+<label>用例<select id="suite"><option value="">全部用例</option></select></label>
+<label>主题和倍率<select id="profile"><option value="">全部档位</option></select></label>
+<label>属性<select id="presence"><option value="">全部值</option><option value="absent">未声明</option><option value="zero">显式零</option><option value="declared">已声明</option></select></label>
+<label>搜索<input type="search" id="search" placeholder="控件名、原值或状态序号"></label>
+<button id="clear">重置</button>
+</div>
+<div class="grid" id="grid"><table><thead><tr><th>用例</th><th>档位</th><th>状态</th><th>控件</th><th>aria-valuenow</th><th>原生 AX</th><th>or_zero()</th><th>chrome()</th><th>Chrome 参考</th></tr></thead><tbody id="body"></tbody></table></div>
+<footer><output id="total" aria-live="polite"></output><button id="prev">上一页</button><button id="next">下一页</button></footer>
+<p>状态从 0 开始。None 表示缺省，带引号的内容是原始属性。or_zero() 只补缺省值，chrome() 另按单精度浮点数转换。两种读法均保留原始断言，不改写控件、模型或平台无障碍树。</p>
+<details><summary>构建与证据</summary><pre id="meta"></pre></details>
+</main>
+<script type="application/json" id="report">__REPORT_JSON__</script>
+<script>
+'use strict'
+const el = id => document.getElementById(id)
+const report = JSON.parse(el('report').textContent)
+const rows = report.readings
+const groups = {spin_edit:'编辑',spin_edit_formatted:'带单位编辑',spin_edit_decimals:'小数',spin_empty:'空值键盘',spin_empty_pointer:'空值指针',spin_empty_editing:'空值编辑'}
+const columns = ['accessibleValueNow','or_zero','chrome','chromeReference']
+const modes = [['全部读数',()=>true],['原生差异',r=>r.accessibleValueNow!==r.chromeReference],
+  ['缺省补零后差异',r=>r.or_zero!==r.chromeReference],['Chrome 转换后差异',r=>r.chrome!==r.chromeReference]]
+let mode=0, page=0
+const size=50
+for (const [key,id] of [['group','suite'],['where','profile']]) {
+  const values=new Set(rows.map(r=>id==='suite'?r[key]:r.where[0]))
+  for (const v of values) el(id).add(new Option(groups[v]||v,v))
+}
+const tiles=modes.map(([label],i)=>{
+  const button=document.createElement('button')
+  button.textContent=label
+  button.append(document.createElement('strong'))
+  button.onclick=()=>{mode=i;refresh()}
+  el('tiles').append(button)
+  return button
+})
+function refresh(move=0){
+  const search=el('search').value.trim().toLowerCase(), presence=el('presence').value
+  const items=rows.filter(r=>{
+    if(el('suite').value && r.group!==el('suite').value)return false
+    if(el('profile').value && r.where[0]!==el('profile').value)return false
+    if(presence==='absent' && r.ariaValueNow!==null)return false
+    if(presence==='declared' && r.ariaValueNow===null)return false
+    if(presence==='zero' && (r.ariaValueNow===null || !r.ariaValueNow.trim() || Number(r.ariaValueNow)!==0))return false
+    return [r.group,groups[r.group],r.where[1],r.where[3]?r.where[2]:'Quantity',JSON.stringify(r.ariaValueNow),...columns.map(k=>r[k]??'None')].join(' ').toLowerCase().includes(search)
+  })
+  tiles.forEach((btn,i)=>{
+    btn.setAttribute('aria-pressed',String(i===mode))
+    btn.lastChild.textContent=items.filter(modes[i][1]).length
+  })
+  const data=items.filter(modes[mode][1])
+  page=move?page+move:0
+  el('body').replaceChildren()
+  for (const r of data.slice(page*size,(page+1)*size)) {
+    const tr=el('body').insertRow()
+    for(const field of [groups[r.group]||r.group,r.where[0],r.where[1],r.where[3]?r.where[2]:'Quantity',
+      r.ariaValueNow===null?'None':JSON.stringify(r.ariaValueNow)]) tr.insertCell().textContent=field
+    for(const k of columns){
+      const cell=tr.insertCell()
+      cell.textContent=r[k]??'None'
+      if(r[k]!==r.chromeReference)cell.className='diff'
+    }
+  }
+  el('grid').scrollTop=0
+  el('total').textContent=data.length?('第 '+(page*size+1)+'–'+Math.min((page+1)*size,data.length)+' 条，共 '+data.length+' 条'):'没有匹配的读数'
+  el('next').disabled=(page+1)*size>=data.length
+  el('prev').disabled=page===0
+}
+for(const id of ['suite','profile','presence','search'])el(id).oninput=()=>refresh()
+el('prev').onclick=()=>refresh(-1)
+el('next').onclick=()=>refresh(1)
+el('clear').onclick=()=>{
+  for(const id of ['suite','profile','presence','search']) el(id).value=''
+  mode=0;refresh()
+}
+const {readings,...meta}=report
+el('meta').textContent=JSON.stringify(meta,null,2)
+refresh()
+</script>
+</html>

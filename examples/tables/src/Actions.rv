@@ -1,0 +1,50 @@
+<template>
+  <window title="Tables" width="640px" height="480px">
+    <RFluentProvider>
+      <div class="files">
+        <RTable aria-label="File actions">
+          <RTableHeader>
+            <RTableRow>
+              <RTableHeaderCell>File</RTableHeaderCell>
+              <RTableHeaderCell>Owner</RTableHeaderCell>
+              <RTableHeaderCell>Modified</RTableHeaderCell>
+            </RTableRow>
+          </RTableHeader>
+          <RTableBody>
+            <RTableRow>
+              <RTableCell>Draft</RTableCell>
+              <RTableCell>Ada</RTableCell>
+              <RTableCell><span>Today</span>
+                <RTableCellActions>
+                  <RButton appearance="subtle" size="small" @click="pin()">Pin</RButton>
+                </RTableCellActions>
+              </RTableCell>
+            </RTableRow>
+            <RTableRow>
+              <RTableCell>Research notes</RTableCell>
+              <RTableCell>Grace</RTableCell>
+              <RTableCell><span>Monday</span>
+                <RTableCellActions visible>
+                  <RButton appearance="subtle" size="small" @click="share()">Share</RButton>
+                </RTableCellActions>
+              </RTableCell>
+            </RTableRow>
+          </RTableBody>
+        </RTable>
+        <div>History {{ log }}.</div>
+      </div>
+    </RFluentProvider>
+  </window>
+</template>
+<script lang="rust">
+use rufluent::views::{RFluentProvider, RTable, RTableHeader, RTableBody, RTableRow, RTableCell, RTableHeaderCell, RTableCellActions, RButton};
+#[derive(Default)]
+struct State { log: String }
+impl State {
+    fn pin(&mut self) { self.log.push('P'); }
+    fn share(&mut self) { self.log.push('S'); }
+}
+</script>
+<style scoped>
+.files { box-sizing: border-box; display: flex; flex-direction: column; gap: 16px; padding: 16px; height: 480px; }
+</style>

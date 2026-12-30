@@ -1,0 +1,83 @@
+<template>
+  <div class="treeLayout" :class="{ small: small, persona: persona }">
+    <span class="indent" :class="{ inLtr: fluent_dir !== 'rtl' }" aria-hidden="true" :style="{ width: indent }"/>
+    <span class="disclosure" v-if="branch" aria-hidden="true">
+      <!-- Microsoft Fluent System Icons, MIT. See licenses/fluent-icons.txt. -->
+      <svg class="arrow" :class="{ open: open, reverse: fluent_dir === 'rtl' }" viewBox="0 0 12 12"><path fill="currentColor" d="M4.65 2.15a.5.5 0 0 0 0 .7L7.79 6 4.65 9.15a.5.5 0 1 0 .7.7l3.5-3.5a.5.5 0 0 0 0-.7l-3.5-3.5a.5.5 0 0 0-.7 0"/></svg>
+    </span>
+    <div class="selector" v-if="multiple || single">
+      <RCheckbox v-if="multiple" :checked="row_checked" :aria-labelledby="label_id" :input-tab-index="-1"/>
+      <RRadio v-if="single" :checked="row_checked" :value="row_value" :aria-labelledby="label_id" :input-tab-index="-1"/>
+    </div>
+    <div class="main" :class="{ reverse: fluent_dir === 'rtl' }" :id="label_id"><slot/></div>
+    <span class="indent" :class="{ inLtr: fluent_dir === 'rtl' }" aria-hidden="true" :style="{ width: indent }"/>
+  </div>
+</template>
+<script lang="rust">
+use crate::views::{RCheckbox, RRadio};
+struct Props {
+    persona: Option<bool>,
+}
+struct Inject {
+    fluent_dir: Option<String>,
+    parent_mode: Option<String>,
+    row_checked: bool,
+    row_value: String,
+    parent_level: Option<i32>,
+    parent_open: Option<bool>,
+    parent_size: Option<String>,
+}
+struct State {
+    label_id: String,
+}
+impl Default for State {
+    fn default() -> Self {
+        use std::sync::atomic::{AtomicU64, Ordering};
+        static NEXT: AtomicU64 = AtomicU64::new(1);
+        Self {
+            label_id: format!("tree-label-{}", NEXT.fetch_add(1, Ordering::Relaxed)),
+        }
+    }
+}
+fn multiple(ctx: &Inject) -> bool {
+    ctx.parent_mode.as_deref() == Some("multiselect")
+}
+fn single(ctx: &Inject) -> bool {
+    ctx.parent_mode.as_deref() == Some("single")
+}
+fn small(ctx: &Inject) -> bool {
+    ctx.parent_size.as_deref() == Some("small")
+}
+fn branch(ctx: &Inject) -> bool {
+    ctx.parent_open.is_some()
+}
+fn open(ctx: &Inject) -> bool {
+    ctx.parent_open == Some(true)
+}
+fn indent(ctx: &Inject) -> String {
+    format!(
+        "{}px",
+        (ctx.parent_level.unwrap_or(1) - i32::from(branch(ctx))) * 24
+    )
+}
+</script>
+<style scoped>
+.treeLayout { display: flex; align-items: center; min-height: 32px; box-sizing: border-box; font-size: 14px; line-height: 20px; }
+.small { min-height: 24px; font-size: 12px; line-height: 16px; }
+.selector { display: flex; text-align: center; font-size: 14px; line-height: 20px; color: light-dark(#616161,#adadad); }
+/* The item owns the keyboard ring. Pointer-focused selectors stay outside the Tab order. */
+.treeLayout .selector :deep(.choice:focus-within:input-modality(keyboard)) { outline: none; border-radius: 0; }
+/* Indentation follows the provider even when the row has a local direction. */
+.indent { flex-shrink: 0; }
+.indent.inLtr:dir(rtl), .indent:not(.inLtr):dir(ltr) { display: none; }
+.disclosure { display: flex; align-items: center; justify-content: center; min-width: 24px; flex: 0 0 auto; padding: 4px 0; color: light-dark(#616161,#adadad); }
+.main { padding: 0 2px; text-align: left; }
+.main.reverse { text-align: right; }
+.persona .main { display: flex; flex: 1 1 0px; padding: 0; }
+.arrow { width: 12px; height: 12px; }
+.arrow.reverse { transform: rotate(180deg); }
+.arrow.open { transform: rotate(90deg); }
+.treeLayout:hover, .treeLayout.persona:hover { background-color: light-dark(#f5f5f5,#383838); color: light-dark(#242424,#ffffff); }
+.treeLayout:active { background-color: light-dark(#e0e0e0,#2e2e2e); color: light-dark(#242424,#ffffff); }
+.treeLayout:hover .disclosure, .treeLayout:active .disclosure { color: light-dark(#424242,#d6d6d6); }
+</style>

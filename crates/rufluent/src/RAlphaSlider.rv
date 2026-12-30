@@ -1,0 +1,150 @@
+<template>
+  <div class="slider" :class="{ vertical: vertical }" role="group">
+    <input type="range" class="range" min="0" max="100" step="1" :value="current"
+      :aria-label="aria_label" :data-channel="channel_name" :disabled="disabled" @input="slide"/>
+    <div class="rail" :class="{ square: square }" :style="{ backgroundImage: gradient }" aria-hidden="true"/>
+    <div class="thumb" :style="{ left: horizontal_position, top: vertical_position }" aria-hidden="true">
+      <div class="rim" :style="{ backgroundColor: fill }"/>
+    </div>
+  </div>
+</template>
+<script lang="rust">
+struct Props {
+    aria_label: String,
+    shape: Option<String>,
+    vertical: Option<bool>,
+    disabled: Option<bool>,
+    transparency: Option<bool>,
+    hue: Option<f64>,
+    saturation: Option<f64>,
+    value: Option<f64>,
+    alpha: Option<f64>,
+    default_alpha: Option<f64>,
+}
+struct Inject {
+    picker_hue: Option<f64>,
+    picker_saturation: Option<f64>,
+    picker_value: Option<f64>,
+    picker_alpha: Option<f64>,
+    picker_shape: Option<String>,
+}
+#[derive(Default)]
+struct State {
+    local: f64,
+}
+enum Emit {
+    AlphaChange(f64),
+}
+fn mounted(state: &mut State, props: &Props) {
+    state.local = props.default_alpha.unwrap_or(1.0);
+}
+fn channel_name(props: &Props) -> String {
+    if props.transparency.unwrap_or(false) {
+        "transparency".into()
+    } else {
+        "alpha".into()
+    }
+}
+fn convert(props: &Props, n: f64) -> f64 {
+    if props.transparency.unwrap_or(false) {
+        100.0 - n
+    } else {
+        n
+    }
+}
+impl State {
+    fn slide(&mut self, event: Event, props: &Props, ctx: &Inject) -> Vec<Emit> {
+        let Some(n) = event
+            .target()
+            .value
+            .as_deref()
+            .and_then(|v| v.parse::<f64>().ok())
+        else {
+            return vec![];
+        };
+        let a = convert(props, n) / 100.0;
+        if props.alpha.or(ctx.picker_alpha).is_none() {
+            self.local = a;
+        }
+        vec![Emit::AlphaChange(a)]
+    }
+}
+fn opacity(state: &State, props: &Props, ctx: &Inject) -> f64 {
+    props
+        .alpha
+        .or(ctx.picker_alpha)
+        .unwrap_or(state.local)
+        .clamp(0.0, 1.0)
+}
+fn current(state: &State, props: &Props, ctx: &Inject) -> f64 {
+    convert(props, opacity(state, props, ctx) * 100.0)
+}
+fn horizontal_position(state: &State, props: &Props, ctx: &Inject) -> String {
+    if props.vertical.unwrap_or(false) {
+        "50%".into()
+    } else {
+        format!("{}%", current(state, props, ctx))
+    }
+}
+fn vertical_position(state: &State, props: &Props, ctx: &Inject) -> String {
+    if props.vertical.unwrap_or(false) {
+        format!("{}%", 100.0 - current(state, props, ctx))
+    } else {
+        "50%".into()
+    }
+}
+fn square(props: &Props, ctx: &Inject) -> bool {
+    props
+        .shape
+        .as_ref()
+        .or(ctx.picker_shape.as_ref())
+        .is_some_and(|v| v == "square")
+}
+fn color(props: &Props, ctx: &Inject) -> String {
+    crate::hsv_rgb(
+        props
+            .hue
+            .or(ctx.picker_hue)
+            .unwrap_or(0.0)
+            .clamp(0.0, 360.0),
+        props
+            .saturation
+            .or(ctx.picker_saturation)
+            .unwrap_or(0.0)
+            .clamp(0.0, 1.0),
+        props
+            .value
+            .or(ctx.picker_value)
+            .unwrap_or(1.0)
+            .clamp(0.0, 1.0),
+    )
+}
+fn fill(state: &State, props: &Props, ctx: &Inject) -> String {
+    format!(
+        "{}{:02x}",
+        color(props, ctx),
+        (opacity(state, props, ctx) * 255.0).round() as u8
+    )
+}
+fn gradient(props: &Props, ctx: &Inject) -> String {
+    let angle = if props.vertical.unwrap_or(false) {
+        0
+    } else {
+        90
+    };
+    let color = color(props, ctx);
+    let stops = if props.transparency.unwrap_or(false) {
+        format!("{color}, transparent")
+    } else {
+        format!("transparent, {color}")
+    };
+    format!("linear-gradient({angle}deg, {stops})")
+}
+</script>
+<style scoped src="./color-slider.css"></style>
+<style scoped>
+.rail { box-sizing: content-box; left: -1px; border: 1px solid light-dark(#d1d1d1,#666666); }
+.vertical .rail { top: -1px; }
+.thumb { background-color: var(--colorNeutralBackground1); }
+.rim { position: absolute; inset: 0; box-sizing: border-box; border: 2px solid var(--colorNeutralBackground1); border-radius: 10000px; }
+</style>

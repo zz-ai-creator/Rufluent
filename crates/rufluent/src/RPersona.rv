@@ -1,0 +1,103 @@
+<template>
+  <div class="persona" :data-size="size" :data-position="text_position" :class="{ centered: centered, compact: compact }">
+    <RAvatar v-if="!presence_only" :size="diameter" :name="name" :image="image" :status="status" :aria-label="avatar_label">
+      <template v-if="!!$slots.badgeIcon" #badgeIcon><slot name="badgeIcon"/></template>
+    </RAvatar>
+    <div v-if="show_badge" class="indicator" :class="{ first: first }">
+      <RPresenceBadge :size="badge_size" :status="status" :aria-label="avatar_label">
+        <template v-if="!!$slots.badgeIcon" #icon><slot name="badgeIcon"/></template>
+      </RPresenceBadge>
+    </div>
+    <div class="lines" :data-position="text_position">
+      <span class="primary" :class="{ prominent: prominent, caption: caption }"><slot name="primaryText">{{ title }}</slot></span>
+      <div v-if="show_details || !!$slots.secondaryText || !!$slots.tertiaryText || !!$slots.quaternaryText" class="details" :data-position="text_position" :class="{ body: body }">
+        <span v-if="show_secondary_text || !!$slots.secondaryText"><slot name="secondaryText">{{ secondary_text }}</slot></span>
+        <span v-if="show_tertiary_text || !!$slots.tertiaryText"><slot name="tertiaryText">{{ tertiary_text }}</slot></span>
+        <span v-if="show_quaternary_text || !!$slots.quaternaryText"><slot name="quaternaryText">{{ quaternary_text }}</slot></span>
+      </div>
+    </div>
+  </div>
+</template>
+<script lang="rust">
+use crate::views::{RAvatar, RPresenceBadge};
+
+struct Props {
+    name: Option<String>,
+    primary_text: Option<String>,
+    secondary_text: Option<String>,
+    tertiary_text: Option<String>,
+    quaternary_text: Option<String>,
+    image: Option<String>,
+    avatar_label: Option<String>,
+    size: Option<String>,
+    text_alignment: Option<String>,
+    text_position: Option<String>,
+    presence_only: Option<bool>,
+    status: Option<String>,
+}
+#[derive(Default)]
+struct State {}
+impl State {
+    fn show_badge(&self, props: &Props) -> bool { props.presence_only.unwrap_or(false) && props.status.is_some() }
+    fn show_details(&self, props: &Props) -> bool {
+        props.secondary_text.is_some() || props.tertiary_text.is_some() || props.quaternary_text.is_some()
+    }
+    fn show_quaternary_text(&self, props: &Props) -> bool { props.quaternary_text.is_some() }
+    fn show_tertiary_text(&self, props: &Props) -> bool { props.tertiary_text.is_some() }
+    fn show_secondary_text(&self, props: &Props) -> bool { props.secondary_text.is_some() }
+    fn title(&self, props: &Props) -> String {
+        props.primary_text.as_ref().or(props.name.as_ref()).cloned().unwrap_or_default()
+    }
+    fn diameter(&self, props: &Props) -> i32 {
+        match props.size.as_deref() {
+            Some("extra-small") => 20,
+            Some("small") => 28,
+            Some("large") => 36,
+            Some("extra-large") => 40,
+            Some("huge") => 56,
+            _ => 32,
+        }
+    }
+    fn badge_size(&self, props: &Props) -> String {
+        match self.diameter(props) {
+            20 => "tiny",
+            28 => "extra-small",
+            32 => "small",
+            36 => "medium",
+            _ => "large",
+        }.to_owned()
+    }
+    fn centered(&self, props: &Props) -> bool { props.text_alignment.as_deref() == Some("center") }
+    fn prominent(&self, props: &Props) -> bool { self.diameter(props) >= 40 }
+    fn compact(&self, props: &Props) -> bool {
+        props.presence_only.unwrap_or(false) && self.diameter(props) == 28
+    }
+    fn first(&self, props: &Props) -> bool {
+        !self.centered(props) && !self.prominent(props) && props.text_position.as_deref() != Some("below")
+    }
+    fn caption(&self, props: &Props) -> bool {
+        props.presence_only.unwrap_or(false) && self.diameter(props) == 20
+            && props.secondary_text.is_none() && props.tertiary_text.is_none() && props.quaternary_text.is_none()
+    }
+    fn body(&self, props: &Props) -> bool { !props.presence_only.unwrap_or(false) && self.diameter(props) == 56 }
+}
+</script>
+<style scoped>
+.persona { display: inline-flex; align-items: flex-start; gap: 8px; }
+.persona[data-size="extra-small"], .persona.compact { gap: 6px; }
+.persona[data-size="large"], .persona[data-size="extra-large"] { gap: 10px; }
+.persona[data-size="huge"] { gap: 12px; }
+.persona.centered { align-items: center; }
+.persona[data-position="before"] { flex-direction: row-reverse; }
+.persona[data-position="below"] { flex-direction: column; align-items: center; }
+.indicator { display: flex; align-items: center; }
+.indicator.first { height: 20px; }
+.lines, .details { font-family: "Segoe UI"; display: flex; flex-direction: column; align-items: flex-start; }
+.lines[data-position="before"], .details[data-position="before"] { align-items: flex-end; }
+.lines[data-position="below"], .details[data-position="below"] { align-items: center; }
+.primary { font-size: 14px; line-height: 20px; color: light-dark(#242424,#ffffff); }
+.primary.prominent { font-size: 16px; line-height: 22px; font-weight: 600; }
+.primary.caption, .details { font-size: 12px; line-height: 16px; }
+.details { margin-top: -2px; color: light-dark(#424242,#d6d6d6); }
+.details.body { font-size: 14px; line-height: 20px; }
+</style>

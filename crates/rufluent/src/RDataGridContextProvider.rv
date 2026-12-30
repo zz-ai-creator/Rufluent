@@ -1,0 +1,17 @@
+<template>
+  <slot/>
+</template>
+<script lang="rust">
+#[derive(Default)]
+struct State {}
+struct Props {
+    focus_mode: Option<String>, size: Option<String>, selection_mode: Option<String>,
+    selected_items: Option<Vec<String>>, all_selected: Option<bool>, tab_stop: Option<String>,
+}
+fn provide_grid_mode(props: &Props) -> Option<String> { props.selection_mode.clone() }
+fn provide_grid_focus_mode(props: &Props) -> Option<String> { props.focus_mode.clone() }
+fn provide_grid_size(props: &Props) -> Option<String> { props.size.clone() }
+fn provide_grid_selected(props: &Props) -> Option<Vec<String>> { props.selected_items.clone() }
+fn provide_grid_all(props: &Props) -> bool { props.all_selected.unwrap_or(false) }
+fn provide_grid_stop(props: &Props) -> Option<String> { props.tab_stop.clone() }
+</script>

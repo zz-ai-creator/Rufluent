@@ -1,0 +1,15 @@
+<template>
+  <div class="appEntry">
+    <div class="appItem staticItem" :class="{ reverse: fluent_dir === 'rtl', withIcon: !!$slots.icon, small: small }">
+      <span v-if="!!$slots.icon" class="appIcon" aria-hidden="true"><slot name="icon"/></span>
+      <span><slot/></span>
+    </div>
+  </div>
+</template>
+<script lang="rust">
+struct Inject { fluent_dir: Option<String>, nav_density: Option<String> }
+#[derive(Default)]
+struct State {}
+fn small(ctx: &Inject) -> bool { ctx.nav_density.as_deref() == Some("small") }
+</script>
+<style scoped src="./app-item.css"></style>

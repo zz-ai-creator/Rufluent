@@ -1,0 +1,56 @@
+[
+  {
+    "assertVisible": "Morning"
+  },
+  {
+    "key": "Tab"
+  },
+  {
+    "assertFocused": "Before"
+  },
+  {
+    "key": "Tab"
+  },
+  {
+    "assertFocused": "Show Morning"
+  },
+  {
+    "key": "ArrowRight"
+  },
+  {
+    "assertFocused": "Show Noon"
+  },
+  {
+    "assertVisible": "Morning"
+  },
+  {
+    "key": "Space"
+  },
+  {
+    "assertVisible": "Noon"
+  },
+  {
+    "assertVisible": "History 1."
+  },
+  {
+    "key": "Tab"
+  },
+  {
+    "assertFocused": "Next"
+  },
+  {
+    "key": "Enter"
+  },
+  {
+    "advanceMs": 64
+  },
+  {
+    "assertFocused": "Previous"
+  },
+  {
+    "assertVisible": "Evening"
+  },
+  {
+    "assertVisible": "History 12."
+  }
+]

@@ -1,0 +1,147 @@
+<template>
+  <div :id="bar_id" class="message" @animationend.self="finished($event.animationName)" role="group" :aria-labelledby="title_id" :data-intent="intent"
+    :class="{ reverse: fluent_dir === 'rtl', local: fluent_dir !== 'ltr', square: shape === 'square', multiline: multiline, exiting: exiting, entering: entering, animated: animated }">
+    <div v-if="!hide_icon" class="symbol" aria-hidden="true">
+      <slot name="icon">
+        <svg viewBox="0 0 20 20"><path fill="currentColor" :d="glyph"/></svg>
+      </slot>
+    </div>
+    <slot/>
+    <div v-if="multiline" class="reflowSpacer" aria-hidden="true"/>
+  </div>
+</template>
+<script lang="rust">
+struct Inject { message_animate: Option<String>, fluent_dir: Option<String> }
+enum Emit { Exited }
+struct Props {
+    exiting: Option<bool>, appearing: Option<bool>,
+    politeness: Option<String>, intent: Option<String>, shape: Option<String>, layout: Option<String>, hide_icon: Option<bool>,
+}
+struct State { title_id: String, urgent: Option<bool>, stacked: bool, observing: bool }
+impl Default for State {
+    fn default() -> Self {
+        use std::sync::atomic::{AtomicU64, Ordering};
+        static NEXT: AtomicU64 = AtomicU64::new(1);
+        Self { urgent: None, stacked: false, observing: false, title_id: format!("message-title-{}", NEXT.fetch_add(1, Ordering::Relaxed)) }
+    }
+}
+fn mounted(state: &mut State, props: &Props, tasks: &mut Tasks<State>) {
+    state.schedule_announcement(props, tasks);
+    state.configure_layout(props, tasks);
+}
+fn props_changed(state: &mut State, props: &Props, tasks: &mut Tasks<State>) {
+    state.schedule_announcement(props, tasks);
+    state.configure_layout(props, tasks);
+}
+// In a translated group, rounded bars with a leading icon use grayscale text.
+fn animated(props: &Props, ctx: &Inject) -> bool {
+    ctx.message_animate.as_deref() == Some("both")
+        && props.shape.as_deref() != Some("square") && !props.hide_icon.unwrap_or(false)
+}
+fn entering(props: &Props, ctx: &Inject) -> bool {
+    ctx.message_animate.as_deref() == Some("both") && props.appearing.unwrap_or(false) && !props.exiting.unwrap_or(false)
+}
+impl State {
+    fn finished(&mut self, props: &Props, name: String) -> Vec<Emit> {
+        if props.exiting.unwrap_or(false) && name == "messageExit" { vec![Emit::Exited] } else { vec![] }
+    }
+    fn configure_layout(&mut self, props: &Props, tasks: &mut Tasks<Self>) {
+        let auto = props.layout.as_deref().unwrap_or("auto") == "auto";
+        if self.observing == auto { return; }
+        self.observing = auto;
+        self.stacked = false;
+        tasks.cancel("observe");
+        tasks.cancel("sizes");
+        if !auto { return; }
+
+        // Observe only after the projected root has entered the document.
+        let doc = tasks.host().document();
+        let target = std::rc::Rc::new(std::cell::RefCell::new(None));
+        let mounted = target.clone();
+        tasks.after_frame("observe", move |state| {
+            let Some(node) = doc.get_element_by_id(&state.bar_id()) else { return };
+            let Some(observer) = node.observe(ruvue_runtime::app::ObservationKind::BorderBox) else { return };
+            *mounted.borrow_mut() = Some((node, observer));
+        }).unwrap();
+        let mut minimum = 0;
+        tasks.on_web_ready("sizes", &[ruvue_runtime::tasks::WebSource::Layout], move |state| {
+            let binding = target.borrow();
+            let Some((node, observer)) = binding.as_ref() else { return };
+            let Some(rect) = observer.take_record().and_then(|r| r.rect) else { return };
+            if !state.stacked {
+                let Some(width) = node.scroll_width() else { return };
+                minimum = width;
+            }
+            state.stacked = rect.width < f64::from(minimum);
+        }).unwrap();
+    }
+    fn bar_id(&self) -> String { format!("{}-bar", self.title_id) }
+    fn schedule_announcement(&mut self, props: &Props, tasks: &mut Tasks<Self>) {
+        let urgent = match props.politeness.as_deref() {
+            Some(value) => value == "assertive",
+            None => props.intent.as_deref().unwrap_or("info") != "info",
+        };
+        if self.urgent == Some(urgent) { return; }
+        self.urgent = Some(urgent);
+        let doc = tasks.host().document();
+        tasks.after_frame("announce", move |state| {
+            let Some(node) = doc.get_element_by_id(&state.bar_id()) else { return };
+            let message = [".messageBody", ".messageActions"].iter()
+                .filter_map(|selector| node.query_selector(selector).ok().flatten())
+                .map(|element| element.text_content())
+                .filter(|text| !text.is_empty()).collect::<Vec<_>>().join(",");
+            if !message.is_empty() { let _ = node.announce(message, urgent); }
+        }).unwrap();
+    }
+
+    fn provide_message_title_id(&self) -> String { self.title_id.clone() }
+}
+fn multiline(state: &State, props: &Props) -> bool { state.stacked || props.layout.as_deref() == Some("multiline") }
+// Microsoft Fluent System Icons, @fluentui/react-icons 2.0.344. See licenses/fluent-icons.txt.
+fn glyph(props: &Props) -> String {
+    match props.intent.as_deref() {
+        Some("success") => "M10 2a8 8 0 1 1 0 16 8 8 0 0 1 0-16m3.36 5.65a.5.5 0 0 0-.64-.06l-.07.06L9 11.3 7.35 9.65l-.07-.06a.5.5 0 0 0-.7.7l.07.07 2 2 .07.06c.17.11.4.11.56 0l.07-.06 4-4 .07-.08a.5.5 0 0 0-.06-.63",
+        Some("warning") => "M7.37 3.56a3 3 0 0 1 5.26 0l5.5 10A3 3 0 0 1 15.5 18h-11a3 3 0 0 1-2.63-4.44zM10 12.75a.75.75 0 1 0 0 1.5.75.75 0 0 0 0-1.5m0-6.25a.5.5 0 0 0-.5.5v4a.5.5 0 0 0 1 0V7a.5.5 0 0 0-.5-.5",
+        Some("error") => "M7.88 1.88a3 3 0 0 1 4.24 0l6 6a3 3 0 0 1 0 4.24l-6 6a3 3 0 0 1-4.24 0l-6-6a3 3 0 0 1 0-4.24zM13.1 6.9a.5.5 0 0 0-.7 0L10 9.3 7.6 6.9a.5.5 0 0 0-.7.7L9.3 10l-2.4 2.4a.5.5 0 0 0 .7.7l2.4-2.4 2.4 2.4a.5.5 0 0 0 .7-.7L10.7 10l2.4-2.4a.5.5 0 0 0 0-.7",
+        _ => "M18 10a8 8 0 1 0-16 0 8 8 0 0 0 16 0M9.5 8.91a.5.5 0 0 1 1 0v4.69a.5.5 0 0 1-1 0V8.9m-.25-2.16a.75.75 0 1 1 1.5 0 .75.75 0 0 1-1.5 0",
+    }.into()
+}
+</script>
+<style scoped>
+.message {
+  display: grid; grid-template-columns: auto 1fr auto auto; grid-template-rows: 1fr;
+  align-items: center; box-sizing: border-box; min-height: 36px; padding-left: 12px;
+  white-space: nowrap; border: 1px solid light-dark(#d1d1d1,#666666); border-radius: 4px;
+  background: light-dark(#f5f5f5,#141414); color: light-dark(#242424,#ffffff);
+  font-family: "Segoe UI"; font-size: 14px; line-height: 20px;
+}
+.square { border-radius: 0; }
+.symbol { grid-column: 1; grid-row: 1; display: flex; align-items: center; margin-right: 8px; color: light-dark(#616161,#adadad); }
+svg { width: 20px; height: 20px; }
+.message[data-intent="success"] { background: light-dark(#f1faf1,#052505); border-color: light-dark(#9fd89f,#107c10); }
+.message[data-intent="success"] .symbol { color: light-dark(#0e700e,#54b054); }
+.message[data-intent="warning"] { background: light-dark(#fff9f5,#4a1e04); border-color: light-dark(#fdcfb4,#f7630c); }
+.message[data-intent="warning"] .symbol { color: light-dark(#bc4b09,#f98845); }
+.message[data-intent="error"] { background: light-dark(#fdf3f4,#3b0509); border-color: light-dark(#eeacb2,#c50f1f); }
+.message[data-intent="error"] .symbol { color: light-dark(#b10e1c,#dc626d); }
+.multiline { grid-template-columns: auto 1fr auto; align-items: start; padding-top: 10px; white-space: normal; }
+.reflowSpacer { grid-column: 1 / 4; grid-row: 2; margin-bottom: 8px; }
+.multiline :deep(.messageActions) { grid-row: 2; grid-column: 1 / 4; justify-content: flex-end; margin-top: 10px; margin-bottom: 8px; }
+.message.reverse, .message.local:dir(rtl) { padding-left: 0; padding-right: 12px; }
+.message.reverse .symbol, .message.local:dir(rtl) .symbol { margin-right: 0; margin-left: 8px; }
+@keyframes messageExit {
+  from { opacity: 1; }
+  to { opacity: 0; }
+}
+@keyframes messageEnter {
+  from { opacity: 0; transform: translateY(-100%); }
+  to { opacity: 1; transform: translateY(0px); }
+}
+.message.animated { will-change: transform; }
+.message.exiting { will-change: opacity; animation: messageExit 250ms linear both; }
+.message.entering { animation: messageEnter 250ms linear both; }
+@media (prefers-reduced-motion: reduce) {
+  .message.exiting { animation: messageExit 1ms linear both; }
+  .message.entering { animation: messageEnter 1ms linear both; }
+}
+</style>

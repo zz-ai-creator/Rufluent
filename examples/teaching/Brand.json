@@ -1,0 +1,218 @@
+[
+  {
+    "advanceMs": 32
+  },
+  {
+    "assertVisible": "."
+  },
+  {
+    "key": "Tab"
+  },
+  {
+    "advanceMs": 32
+  },
+  {
+    "assertVisible": "."
+  },
+  {
+    "assertFocused": "Learn more"
+  },
+  {
+    "key": "Enter"
+  },
+  {
+    "advanceMs": 32
+  },
+  {
+    "assertVisible": "+"
+  },
+  {
+    "assertFocused": "Dismiss"
+  },
+  {
+    "assertVisible": "Share a draft"
+  },
+  {
+    "key": "Shift+Tab"
+  },
+  {
+    "advanceMs": 32
+  },
+  {
+    "assertVisible": "+"
+  },
+  {
+    "assertVisible": "Share a draft"
+  },
+  {
+    "assertFocused": "Later"
+  },
+  {
+    "key": "Tab"
+  },
+  {
+    "advanceMs": 32
+  },
+  {
+    "assertVisible": "+"
+  },
+  {
+    "assertFocused": "Dismiss"
+  },
+  {
+    "assertVisible": "Share a draft"
+  },
+  {
+    "key": "Tab"
+  },
+  {
+    "advanceMs": 32
+  },
+  {
+    "assertVisible": "+"
+  },
+  {
+    "assertVisible": "Share a draft"
+  },
+  {
+    "assertFocused": "Try it"
+  },
+  {
+    "key": "Tab"
+  },
+  {
+    "advanceMs": 32
+  },
+  {
+    "assertVisible": "+"
+  },
+  {
+    "assertVisible": "Share a draft"
+  },
+  {
+    "assertFocused": "Later"
+  },
+  {
+    "key": "Enter"
+  },
+  {
+    "advanceMs": 32
+  },
+  {
+    "assertVisible": "+-L"
+  },
+  {
+    "assertFocused": "Learn more"
+  },
+  {
+    "key": "Space"
+  },
+  {
+    "advanceMs": 32
+  },
+  {
+    "assertVisible": "+-L+"
+  },
+  {
+    "assertFocused": "Dismiss"
+  },
+  {
+    "assertVisible": "Share a draft"
+  },
+  {
+    "key": "Tab"
+  },
+  {
+    "advanceMs": 32
+  },
+  {
+    "assertVisible": "+-L+"
+  },
+  {
+    "assertVisible": "Share a draft"
+  },
+  {
+    "assertFocused": "Try it"
+  },
+  {
+    "key": "Space"
+  },
+  {
+    "advanceMs": 32
+  },
+  {
+    "assertVisible": "+-L+T"
+  },
+  {
+    "assertVisible": "Share a draft"
+  },
+  {
+    "assertFocused": "Try it"
+  },
+  {
+    "key": "Enter"
+  },
+  {
+    "advanceMs": 32
+  },
+  {
+    "assertVisible": "+-L+TT"
+  },
+  {
+    "assertVisible": "Share a draft"
+  },
+  {
+    "assertFocused": "Try it"
+  },
+  {
+    "key": "Escape"
+  },
+  {
+    "advanceMs": 32
+  },
+  {
+    "assertVisible": "+-L+TT-"
+  },
+  {
+    "assertFocused": "Learn more"
+  },
+  {
+    "key": "Enter"
+  },
+  {
+    "advanceMs": 32
+  },
+  {
+    "assertVisible": "+-L+TT-+"
+  },
+  {
+    "assertFocused": "Dismiss"
+  },
+  {
+    "assertVisible": "Share a draft"
+  },
+  {
+    "key": "Enter"
+  },
+  {
+    "advanceMs": 32
+  },
+  {
+    "assertVisible": "+-L+TT-+-"
+  },
+  {
+    "assertFocused": "Learn more"
+  },
+  {
+    "key": "Tab"
+  },
+  {
+    "advanceMs": 32
+  },
+  {
+    "assertVisible": "+-L+TT-+-"
+  },
+  {
+    "assertFocused": "After"
+  }
+]

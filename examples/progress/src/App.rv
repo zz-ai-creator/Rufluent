@@ -1,0 +1,32 @@
+<template>
+  <window title="Progress" width="272px" height="196px">
+    <div class="stack">
+      <RProgressBar aria-label="Task 0" :value="0.0"/>
+      <RProgressBar aria-label="Task 1" :value="0.25" color="success" thickness="large"/>
+      <RProgressBar aria-label="Task 2" :value="64.0" :max="100.0" color="warning" shape="square"/>
+      <RProgressBar aria-label="Task 3" :value="3.0" :max="2.0" color="error" thickness="large"/>
+      <RProgressBar aria-label="Task 4" :value="-1.0"/>
+      <RProgressBar aria-label="Task 5" :value="0.5" :max="0.0" shape="square" thickness="large"/>
+      <RProgressBar aria-label="Task 6" :value="0.01"/>
+      <RProgressBar aria-label="Task 7" :value="1.0"/>
+      <RProgressBar aria-label="Task 8" thickness="large" color="error"/>
+    </div>
+  </window>
+</template>
+<script lang="rust">
+use rufluent::views::RProgressBar;
+#[derive(Default)]
+struct State {}
+</script>
+<style scoped>
+.stack {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  box-sizing: border-box;
+  padding: 16px;
+  height: 100%;
+  color-scheme: light dark;
+  background: light-dark(#ffffff,#292929);
+}
+</style>

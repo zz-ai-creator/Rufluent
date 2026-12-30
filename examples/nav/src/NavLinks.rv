@@ -1,0 +1,28 @@
+<template>
+  <div class="links">
+    <RAppItemStatic>Workspace</RAppItemStatic>
+    <RAppItem>Calendar</RAppItem>
+    <RAppItem href="#apps"><template #icon><span class="tile"/></template>Apps</RAppItem>
+    <RNavSectionHeader>Projects</RNavSectionHeader>
+    <RNavItem value="home">Home</RNavItem>
+    <RNavItem value="favorites"><template #icon><span class="tile"/></template>Favorites</RNavItem>
+    <RNavCategoryProvider value="files" :open="true">
+      <RNavCategoryItem>Files</RNavCategoryItem>
+      <RNavSubItemGroup>
+        <RNavSubItem value="notes">Notes</RNavSubItem>
+        <RNavSubItem value="drafts">Drafts</RNavSubItem>
+      </RNavSubItemGroup>
+    </RNavCategoryProvider>
+    <RNavItem href="#settings" value="settings">Settings</RNavItem>
+  </div>
+</template>
+<script lang="rust">
+use rufluent::views::{RAppItem, RAppItemStatic, RNavItem, RNavSectionHeader,
+    RNavCategoryProvider, RNavCategoryItem, RNavSubItemGroup, RNavSubItem};
+#[derive(Default)]
+struct State {}
+</script>
+<style scoped>
+.links { display: flex; flex-direction: column; background: light-dark(#f0f0f0,#0a0a0a); }
+.tile { display: block; width: 14px; height: 14px; background: #4984c7; }
+</style>

@@ -1,0 +1,35 @@
+<template>
+  <window width="480px" height="520px" title="Freeform colors">
+    <RFluentProvider>
+      <div class="page">
+        <RButton @click="toggle">Auto-focus {{ mode }}</RButton>
+        <RCombobox freeform :disable-auto-focus="!auto" aria-label="Colors" placeholder="Choose a color" @input.capture="track" @open-change="opened" @option-select="record">
+          <ROption value="A">Amber</ROption>
+          <ROption value="B">Blue</ROption>
+          <ROption value="C" disabled>Coral</ROption>
+          <ROption value="D">Denim</ROption>
+        </RCombobox>
+        <RButton>After</RButton>
+        <span class="history">History {{ history }}.</span>
+      </div>
+    </RFluentProvider>
+  </window>
+</template>
+<script lang="rust">
+use rufluent::views::{RButton,RFluentProvider,RCombobox,ROption};
+#[derive(Default)]
+struct State { auto: bool, history: String }
+impl State {
+    fn mode(&self) -> String { if self.auto { "on" } else { "off" }.into() }
+    fn toggle(&mut self, _event: PointerEvent) { self.auto = !self.auto; }
+    fn track(&mut self, event: InputEvent) { self.history.push_str(&format!("({})",event.target().value.as_deref().unwrap_or_default())); }
+    fn opened(&mut self, open: bool) { self.history.push(if open { '+' } else { '-' }); }
+    fn record(&mut self, _value: String, items: Vec<String>) {
+        self.history.push_str(&format!("[{}]",items.concat()));
+    }
+}
+</script>
+<style scoped>
+.page { display: flex; flex-direction: column; align-items: flex-start; padding: 24px; gap: 16px; }
+.history { white-space: normal; max-width: 100%; }
+</style>

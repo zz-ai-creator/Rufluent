@@ -1,0 +1,147 @@
+<template>
+  <div class="anchor">
+    <span v-show="false" :id="description_id">{{ content }}</span>
+    <slot :aria-label="label" :aria-describedby="description" @focus="enter()" @blur="hide()"
+      @pointerenter="enter()" @pointerleave="leave()"/>
+    <dialog class="layer" :dir="fluent_dir" popover="hint" pixel-snap width="auto" height="auto" :gap="gap" :placement="placement" v-model="shown" @toggle="toggled($event.newState)">
+      <div :id="surface_id" role="tooltip" class="rfTooltip" :aria-label="content" :class="{ reverse: fluent_dir === 'rtl' }" :data-appearance="appearance" @pointerenter="cancel()" @pointerleave="leave()">
+        <div v-if="with_arrow" aria-hidden="true" class="tip" :data-side="side" :style="{ left: arrow_x, top: arrow_y }">
+          <div class="tipEdge"/>
+        </div>
+        <slot name="content"><text>{{ content }}</text></slot>
+      </div>
+    </dialog>
+  </div>
+</template>
+<script lang="rust">
+struct Inject { fluent_dir: Option<String> }
+struct Props {
+    content: String,
+    relationship: String,
+    appearance: Option<String>,
+    positioning: Option<String>,
+    visible: Option<bool>,
+    with_arrow: Option<bool>,
+    show_delay: Option<i32>,
+    hide_delay: Option<i32>,
+}
+#[derive(Default)]
+struct State { shown: bool, requested: bool, description_id: String, surface_id: String, side: String, arrow_x: String, arrow_y: String }
+enum Emit { UpdateVisible(bool), VisibleChange(bool) }
+fn props_changed(state: &mut State, props: &Props, ctx: &Inject, tasks: &mut Tasks<State>) {
+    if let Some(value) = props.visible { state.shown = value; state.requested = value; }
+    if state.shown { state.align(props, ctx, tasks); }
+}
+fn mounted(state: &mut State, props: &Props, ctx: &Inject, tasks: &mut Tasks<State>) {
+    tasks.listen_document("escape", "keydown", true, "escape").unwrap();
+    use std::sync::atomic::{AtomicU64, Ordering};
+    static NEXT: AtomicU64 = AtomicU64::new(1);
+    state.description_id = format!("tooltip-{}", NEXT.fetch_add(1, Ordering::Relaxed));
+    state.surface_id = format!("{}-surface", state.description_id);
+    props_changed(state, props, ctx, tasks);
+}
+fn label(props: &Props) -> Option<String> {
+    (props.relationship == "label").then(|| props.content.clone())
+}
+fn gap(props: &Props) -> String {
+    if props.with_arrow == Some(true) { "10px" } else { "4px" }.into()
+}
+fn placement(props: &Props) -> String {
+    props.positioning.clone().unwrap_or_else(|| "above-center".into())
+}
+impl State {
+    fn description(&self, props: &Props) -> String {
+        if props.relationship == "description" { self.description_id.clone() } else { String::new() }
+    }
+    fn request(&mut self, props: &Props, next: bool) -> Vec<Emit> {
+        if props.visible.unwrap_or(self.shown) == next { return vec![]; }
+        if props.visible.is_none() { self.shown = next; self.requested = next; }
+        vec![Emit::UpdateVisible(next), Emit::VisibleChange(next)]
+    }
+    fn align(&mut self, props: &Props, ctx: &Inject, tasks: &mut Tasks<Self>) {
+        if props.with_arrow != Some(true) {
+            crate::arrow::stop(tasks);
+            return;
+        }
+        let align = placement(props);
+        let rtl = ctx.fluent_dir.as_deref() == Some("rtl");
+        crate::arrow::watch(tasks, |s| s.shown.then_some(s.surface_id.as_str()), true, move |s, a, b| {
+            let Some((side, x, y)) = crate::arrow::position(a, b, &align, rtl, true) else { return; };
+            s.side = side.into();
+            s.arrow_x = format!("{x}px");
+            s.arrow_y = format!("{y}px");
+        });
+    }
+    fn toggled(&mut self, phase: String, props: &Props, ctx: &Inject, tasks: &mut Tasks<Self>) -> Vec<Emit> {
+        if phase == "open" { self.align(props, ctx, tasks); }
+        if phase == "closed" { crate::arrow::stop(tasks); }
+        // Another trigger can replace this hint before its leave timer runs.
+        if phase != "closed" || !self.requested { return vec![]; }
+        self.cancel(tasks);
+        self.requested = false;
+        vec![Emit::UpdateVisible(false), Emit::VisibleChange(false)]
+    }
+    fn enter(&mut self, props: &Props, tasks: &mut Tasks<Self>) -> Vec<Emit> {
+        self.cancel(tasks);
+        if self.shown { return vec![]; }
+        let delay = props.show_delay.unwrap_or(250);
+        if delay <= 0 || tasks.host().document().query_selector(".rfTooltip").ok().flatten().is_some() {
+            return self.show(props);
+        }
+        tasks.after_action("delay", delay as _, "show").unwrap();
+        vec![]
+    }
+    fn show(&mut self, props: &Props) -> Vec<Emit> {
+        self.request(props, true)
+    }
+    fn leave(&mut self, props: &Props, tasks: &mut Tasks<Self>) -> Vec<Emit> {
+        self.cancel(tasks);
+        if !self.shown { return vec![]; }
+        let delay = props.hide_delay.unwrap_or(250);
+        if delay <= 0 { return self.hide(props, tasks); }
+        tasks.after_action("delay", delay as _, "hide").unwrap();
+        vec![]
+    }
+    fn cancel(&mut self, tasks: &mut Tasks<Self>) { tasks.cancel("delay"); }
+    fn hide(&mut self, props: &Props, tasks: &mut Tasks<Self>) -> Vec<Emit> {
+        self.cancel(tasks);
+        self.request(props, false)
+    }
+    fn escape(&mut self, event: KeyboardEvent, props: &Props, tasks: &mut Tasks<Self>) -> Vec<Emit> {
+        if !self.shown || event.keyboard().key != "Escape" || event.default_prevented() { return vec![]; }
+        event.prevent_default();
+        self.hide(props, tasks)
+    }
+}
+</script>
+<style scoped>
+.anchor { display: flex; flex-direction: column; position: relative; }
+.layer { overflow: visible; }
+.rfTooltip.reverse { text-align: right; }
+.rfTooltip {
+  position: relative;
+  --edge: 8.46875px;
+  text-align: left;
+  white-space: normal;
+  overflow-wrap: break-word;
+  width: max-content;
+  box-sizing: border-box;
+  max-width: 240px;
+  cursor: default;
+  font-family: "Segoe UI";
+  font-size: 12px;
+  line-height: 16px;
+  border-radius: 4px;
+  border: 1px solid transparent;
+  padding: 4px 11px 6px 11px;
+  --fill: light-dark(#ffffff,#292929);
+  background-color: var(--fill);
+  color: light-dark(#242424,#ffffff);
+  filter: drop-shadow(0 0 2px #0000001f) drop-shadow(0 4px 8px #00000024);
+}
+@media (prefers-color-scheme: dark) {
+  .rfTooltip { filter: drop-shadow(0 0 2px #0000003d) drop-shadow(0 4px 8px #00000047); }
+}
+.rfTooltip[data-appearance="inverted"] { --fill: light-dark(#333333,#3d3d3d); color: #ffffff; }
+</style>
+<style scoped src="./overlay-arrow.css"></style>

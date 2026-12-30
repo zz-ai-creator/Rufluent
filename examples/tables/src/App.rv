@@ -1,0 +1,79 @@
+<template>
+  <window title="Tables" width="640px" height="480px">
+    <RFluentProvider>
+      <div class="files">
+        <RTable size="medium" aria-label="medium files">
+          <RTableHeader>
+            <RTableRow>
+              <RTableHeaderCell>File</RTableHeaderCell>
+              <RTableHeaderCell>Owner</RTableHeaderCell>
+              <RTableHeaderCell>Modified</RTableHeaderCell>
+            </RTableRow>
+          </RTableHeader>
+          <RTableBody>
+            <RTableRow>
+              <RTableCell>Draft</RTableCell>
+              <RTableCell>Ada</RTableCell>
+              <RTableCell>Today</RTableCell>
+            </RTableRow>
+            <RTableRow>
+              <RTableCell>Research notes</RTableCell>
+              <RTableCell>Grace</RTableCell>
+              <RTableCell>Monday</RTableCell>
+            </RTableRow>
+          </RTableBody>
+        </RTable>
+        <RTable size="small" aria-label="small files">
+          <RTableHeader>
+            <RTableRow>
+              <RTableHeaderCell>File</RTableHeaderCell>
+              <RTableHeaderCell>Owner</RTableHeaderCell>
+              <RTableHeaderCell>Modified</RTableHeaderCell>
+            </RTableRow>
+          </RTableHeader>
+          <RTableBody>
+            <RTableRow>
+              <RTableCell>Draft</RTableCell>
+              <RTableCell>Ada</RTableCell>
+              <RTableCell>Today</RTableCell>
+            </RTableRow>
+            <RTableRow>
+              <RTableCell>Research notes</RTableCell>
+              <RTableCell>Grace</RTableCell>
+              <RTableCell>Monday</RTableCell>
+            </RTableRow>
+          </RTableBody>
+        </RTable>
+        <RTable size="extra-small" aria-label="extra-small files">
+          <RTableHeader>
+            <RTableRow>
+              <RTableHeaderCell>File</RTableHeaderCell>
+              <RTableHeaderCell>Owner</RTableHeaderCell>
+              <RTableHeaderCell>Modified</RTableHeaderCell>
+            </RTableRow>
+          </RTableHeader>
+          <RTableBody>
+            <RTableRow>
+              <RTableCell>Draft</RTableCell>
+              <RTableCell>Ada</RTableCell>
+              <RTableCell>Today</RTableCell>
+            </RTableRow>
+            <RTableRow>
+              <RTableCell>Research notes</RTableCell>
+              <RTableCell>Grace</RTableCell>
+              <RTableCell>Monday</RTableCell>
+            </RTableRow>
+          </RTableBody>
+        </RTable>
+      </div>
+    </RFluentProvider>
+  </window>
+</template>
+<script lang="rust">
+use rufluent::views::{RFluentProvider, RTable, RTableHeader, RTableBody, RTableRow, RTableCell, RTableHeaderCell};
+#[derive(Default)]
+struct State {}
+</script>
+<style scoped>
+.files { box-sizing: border-box; display: flex; flex-direction: column; gap: 16px; padding: 16px; height: 480px; }
+</style>

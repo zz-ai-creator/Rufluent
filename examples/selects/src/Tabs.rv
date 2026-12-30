@@ -1,0 +1,32 @@
+<template>
+  <window title="Select tab order" width="360px" height="380px">
+    <RFluentProvider class="panel">
+      <RButton aria-label="Toggle" @click="toggle()">Toggle</RButton>
+      <RSelect label="Target" :select-tab-index="order" @update:value="record">
+        <option value="x" disabled>Unavailable</option>
+        <option value="a">Alpha</option>
+        <option value="b" disabled>Beta</option>
+        <option value="c">Charlie</option>
+        <option value="">Automatic</option>
+      </RSelect>
+      <RSelect label="Disabled" :disabled="true" :select-tab-index="0">
+        <option value="d">Delta</option>
+      </RSelect>
+      <RSelect label="After"><option value="e">Echo</option></RSelect>
+      <span>History {{ history }}.</span>
+    </RFluentProvider>
+  </window>
+</template>
+<script lang="rust">
+use rufluent::views::{RButton, RFluentProvider, RSelect};
+#[derive(Default)]
+struct State { enabled: bool, history: String }
+impl State {
+    fn order(&self) -> i32 { if self.enabled { 0 } else { -1 } }
+    fn toggle(&mut self) { self.enabled = !self.enabled; }
+    fn record(&mut self, value: String) { self.history.push_str(&format!("[{value}]")); }
+}
+</script>
+<style scoped>
+.panel { display: flex; flex-direction: column; gap: 12px; padding: 16px; }
+</style>

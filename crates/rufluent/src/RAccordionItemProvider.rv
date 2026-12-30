@@ -1,0 +1,16 @@
+<template>
+  <slot/>
+</template>
+<script lang="rust">
+#[derive(Default)]
+struct State {}
+struct Props { value: String, open: Option<bool>, disabled: Option<bool> }
+struct Inject { accordion_open: Option<Vec<String>>, accordion_collapsible: Option<bool> }
+fn provide_item_value(props: &Props) -> String { props.value.clone() }
+fn provide_item_disabled(props: &Props) -> bool { props.disabled.unwrap_or(false) }
+fn provide_item_open(props: &Props) -> bool { props.open.unwrap_or(false) }
+fn provide_item_locked(props: &Props, ctx: &Inject) -> bool {
+    provide_item_open(props) && !ctx.accordion_collapsible.unwrap_or(false)
+        && ctx.accordion_open.as_ref().is_some_and(|items| items.len()==1)
+}
+</script>

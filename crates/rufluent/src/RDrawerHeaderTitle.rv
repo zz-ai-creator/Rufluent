@@ -1,0 +1,18 @@
+<template>
+  <div class="title">
+    <h2 :id="title_id"><slot/></h2>
+    <div v-if="!!$slots.action" class="action"><slot name="action"/></div>
+  </div>
+</template>
+<script lang="rust">
+#[derive(Default)]
+struct State {}
+struct Inject { drawer_title_id: Option<String>, dialog_title_id: Option<String> }
+fn title_id(ctx: &Inject) -> String { ctx.drawer_title_id.clone().or_else(||ctx.dialog_title_id.clone()).unwrap_or_default() }
+</script>
+<style scoped>
+.title { display: flex; flex-direction: row; align-items: center; justify-content: space-between; column-gap: 8px; }
+h2 { font-size: 20px; font-weight: 600; line-height: 28px; margin: 0; }
+.action { margin-right: -8px; }
+.action:dir(rtl) { margin-right: 0; margin-left: -8px; }
+</style>

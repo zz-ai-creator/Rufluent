@@ -1,0 +1,45 @@
+<template>
+  <window title="Measurements" width="272px" height="240px">
+    <div class="values">
+      <RSpinButton label="Weight" :value="weight" :display-value="caption"
+        @update:value="step" @update:display-value="accept"/>
+      <RSpinButton label="Fixed" :value="8" display-value="8 px" @update:display-value="reject"/>
+      <RSpinButton label="Local" :default-value="6" display-value="ignored" @update:display-value="local"/>
+      <button type="button">Done</button>
+      <text>History {{ history }}.</text>
+    </div>
+  </window>
+</template>
+<script lang="rust">
+use rufluent::views::RSpinButton;
+struct State {
+    weight: f64,
+    caption: String,
+    history: String,
+}
+impl Default for State {
+    fn default() -> Self {
+        Self { weight: 3.0, caption: "3 kg".into(), history: String::new() }
+    }
+}
+impl State {
+    fn accept(&mut self, text: String) {
+        self.history.push_str(&format!("T[{text}]"));
+        self.caption = text;
+    }
+    fn step(&mut self, weight: f64) {
+        self.history.push_str(&format!("N[{weight}]"));
+        self.weight = weight;
+        self.caption = format!("{weight} kg");
+    }
+    fn local(&mut self, text: String) {
+        self.history.push_str(&format!("L[{text}]"));
+    }
+    fn reject(&mut self, text: String) {
+        self.history.push_str(&format!("F[{text}]"));
+    }
+}
+</script>
+<style scoped>
+.values { display: flex; flex-direction: column; gap: 12px; padding: 16px; }
+</style>

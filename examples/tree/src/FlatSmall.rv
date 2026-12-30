@@ -1,0 +1,61 @@
+<template>
+  <window title="Files" width="440px" height="420px">
+    <RFluentProvider>
+      <div class="page">
+        <RButton>Before</RButton>
+        <div class="files">
+          <RFlatTree size="small" aria-label="Workspace" :open-items="open_items" @open-change="record">
+            <RFlatTreeItem value="P" item-type="branch" :aria-level="1" :aria-posinset="1" :aria-setsize="2">
+              <RTreeItemLayout>Projects</RTreeItemLayout>
+            </RFlatTreeItem>
+            <RFlatTreeItem v-if="projects" value="F" parent-value="P" :aria-level="2" :aria-posinset="1" :aria-setsize="2">
+              <RTreeItemLayout>Finance</RTreeItemLayout>
+            </RFlatTreeItem>
+            <RFlatTreeItem v-if="projects" value="D" parent-value="P" item-type="branch" :aria-level="2" :aria-posinset="2" :aria-setsize="2">
+              <RTreeItemLayout>Design</RTreeItemLayout>
+            </RFlatTreeItem>
+            <RFlatTreeItem v-if="design" value="I" parent-value="D" :aria-level="3" :aria-posinset="1" :aria-setsize="2">
+              <RTreeItemLayout>Icons</RTreeItemLayout>
+            </RFlatTreeItem>
+            <RFlatTreeItem v-if="design" value="T" parent-value="D" :aria-level="3" :aria-posinset="2" :aria-setsize="2">
+              <RTreeItemLayout>Tokens</RTreeItemLayout>
+            </RFlatTreeItem>
+            <RFlatTreeItem value="A" :aria-level="1" :aria-posinset="2" :aria-setsize="2">
+              <RTreeItemLayout>Archive</RTreeItemLayout>
+            </RFlatTreeItem>
+          </RFlatTree>
+        </div>
+        <RButton>After</RButton>
+        <span>Requests {{ history }}.</span>
+      </div>
+    </RFluentProvider>
+  </window>
+</template>
+<script lang="rust">
+use rufluent::views::{RButton, RFlatTree, RFlatTreeItem, RFluentProvider, RTreeItemLayout};
+#[derive(Default)]
+struct State {
+    open_items: Vec<String>,
+    history: String,
+}
+impl State {
+    fn projects(&self) -> bool {
+        self.open_items.iter().any(|s| s == "P")
+    }
+    fn design(&self) -> bool {
+        self.projects() && self.open_items.iter().any(|s| s == "D")
+    }
+    fn record(&mut self, value: String, open: bool) {
+        self.open_items.retain(|v| v != &value);
+        if open {
+            self.open_items.push(value.clone());
+        }
+        self.history.push_str(&value);
+        self.history.push(if open { '+' } else { '-' });
+    }
+}
+</script>
+<style scoped>
+.page { box-sizing: border-box; height: 100vh; display: flex; flex-direction: column; align-items: flex-start; padding: 20px; gap: 16px; }
+.files { display: flex; flex-direction: column; width: 292px; }
+</style>

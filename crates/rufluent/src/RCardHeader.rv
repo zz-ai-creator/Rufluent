@@ -1,0 +1,20 @@
+<template>
+  <div class="cardHeader">
+    <div class="image" v-if="!!$slots.image"><slot name="image"/></div>
+    <div class="text">
+      <div class="title"><slot name="header"><slot/></slot></div>
+      <div class="description" v-if="!!$slots.description"><slot name="description"/></div>
+    </div>
+    <div class="action" v-if="!!$slots.action"><slot name="action"/></div>
+  </div>
+</template>
+<script lang="rust">
+#[derive(Default)]
+struct State {}
+</script>
+<style scoped>
+.cardHeader { display: flex; flex-direction: row; align-items: center; gap: 12px; flex-shrink: 0; }
+.text { display: flex; flex-direction: column; flex-grow: 1; min-width: 0; }
+.title, .description, .image, .action { display: flex; }
+.image, .action { flex-shrink: 0; }
+</style>

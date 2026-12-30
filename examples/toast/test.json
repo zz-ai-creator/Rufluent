@@ -1,0 +1,6 @@
+[
+  {"tree":true},{"key":"Tab"},{"assertFocused":"Open"},{"key":"Enter"},
+  {"key":"Tab"},{"assertFocused":"Save"},{"key":"Space"},
+  {"key":"Tab"},{"assertFocused":"Undo"},{"key":"Enter"},
+  {"assertVisible":"Requests OSU."},{"key":"Tab"},{"assertFocused":"After"}
+]

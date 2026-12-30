@@ -1,0 +1,35 @@
+<template>
+  <window title="Tabs" width="400px" height="320px">
+    <div class="page">
+      <RTabList aria-label="Workspace" size="small" default-selected-value="Home" @tab-select="record">
+        <RTab value="Home">Home</RTab>
+        <RTab value="Locked" :disabled="true">Locked</RTab>
+        <RTab value="Files">Files</RTab>
+      </RTabList>
+      <RTabList aria-label="Sections" default-selected-value="News" :select-tab-on-focus="true" @tab-select="record">
+        <RTab value="News">News</RTab>
+        <RTab value="Tasks">Tasks</RTab>
+        <RTab value="Plans">Plans</RTab>
+      </RTabList>
+      <RTabList aria-label="Interval" size="large" selected-value="Daily" :vertical="true" @tab-select="record">
+        <RTab value="Daily">Daily</RTab>
+        <RTab value="Weekly">Weekly</RTab>
+        <RTab value="Monthly">Monthly</RTab>
+      </RTabList>
+      <span>History {{ history }}.</span>
+    </div>
+  </window>
+</template>
+<script lang="rust">
+use rufluent::views::{RTabList, RTab};
+#[derive(Default)]
+struct State { history: String }
+impl State {
+    fn record(&mut self, value: String) {
+        if let Some(c) = value.chars().next() { self.history.push(c); }
+    }
+}
+</script>
+<style scoped>
+.page { display: flex; flex-direction: column; gap: 12px; padding: 16px; height: 100%; color-scheme: light dark; background: light-dark(#ffffff,#292929); color: light-dark(#242424,#ffffff); font-family: "Segoe UI"; font-size: 14px; line-height: 20px; }
+</style>

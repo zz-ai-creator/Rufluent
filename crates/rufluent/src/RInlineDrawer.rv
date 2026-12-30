@@ -1,0 +1,113 @@
+<template>
+  <div class="drawer" :class="{ separator: separator, closed: closed, hidden: !mounted_panel }"
+    :data-size="size" :data-position="position" :data-motion="motion" :aria-hidden="closed"
+    @animationend.self="finish()">
+    <template v-if="mounted_panel"><slot/></template>
+  </div>
+</template>
+<script lang="rust">
+struct Props {
+    open: Option<bool>,
+    unmount_on_close: Option<bool>,
+    position: Option<String>,
+    size: Option<String>,
+    separator: Option<bool>,
+}
+#[derive(Default)]
+struct State { visible: bool, motion: String }
+fn mounted(state: &mut State, props: &Props) {
+    state.visible = props.open.unwrap_or(false);
+    if state.visible && props.unmount_on_close.unwrap_or(true) {
+        state.motion = "enter".into();
+    }
+}
+fn closed(state: &State) -> bool { !state.visible && state.motion.is_empty() }
+fn mounted_panel(state: &State, props: &Props) -> bool {
+    !closed(state) || !props.unmount_on_close.unwrap_or(true)
+}
+impl State {
+    fn finish(&mut self) {
+        // Only exit completion changes layout and slot lifetime.
+        if !self.visible { self.motion.clear(); }
+    }
+}
+fn props_changed(state: &mut State, props: &Props) {
+    let visible = props.open.unwrap_or(false);
+    if visible != state.visible {
+        state.motion = if visible { "enter" } else { "exit" }.into();
+        state.visible = visible;
+    }
+}
+</script>
+<style scoped>
+.drawer {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: flex-start;
+  overflow: hidden;
+  box-sizing: border-box;
+  width: 320px;
+  max-width: 100vw;
+  max-height: 100vh;
+  background-color: light-dark(#ffffff,#292929);
+  color: light-dark(#242424,#ffffff);
+  border-right: 1px solid transparent;
+}
+.drawer[data-size="medium"] { width: 592px; }
+.drawer[data-size="large"] { width: 940px; }
+.drawer[data-size="full"] { width: 100vw; }
+.drawer[data-position="end"] { border-right: none; border-left: 1px solid transparent; }
+.drawer:dir(rtl) { border-right: none; border-left: 1px solid transparent; }
+.drawer[data-position="end"]:dir(rtl) { border-left: none; border-right: 1px solid transparent; }
+.drawer[data-position="bottom"] { width: 100%; height: 320px; border-left: none; border-right: none; }
+.drawer[data-position="bottom"][data-size="medium"] { height: 592px; }
+.drawer[data-position="bottom"][data-size="large"] { height: 940px; }
+.drawer[data-position="bottom"][data-size="full"] { height: 100%; }
+.drawer.separator[data-position="bottom"] { border-top: 1px solid light-dark(#f5f5f5,#141414); }
+.drawer.separator { border-color: light-dark(#f5f5f5,#141414); }
+.drawer.closed { width: 0; border: none; }
+.drawer.closed[data-position="bottom"] { width: 100%; height: 0; }
+.drawer.hidden { display: none; }
+.drawer { --distance: 320px; --duration: 250ms; }
+.drawer[data-size="medium"] { --distance: 592px; --duration: 300ms; }
+.drawer[data-size="large"] { --distance: 940px; --duration: 400ms; }
+.drawer[data-size="full"] { --distance: 100vw; --duration: 500ms; }
+.drawer[data-size="full"][data-position="bottom"] { --distance: 100%; }
+@media (prefers-reduced-motion: reduce) {
+  .drawer[data-motion="enter"], .drawer[data-motion="exit"] { --duration: 1ms; }
+}
+.drawer[data-motion="enter"] { animation: fromLeft var(--duration) cubic-bezier(0,0,0,1) forwards; }
+.drawer[data-motion="enter"][data-position="end"], .drawer[data-motion="enter"]:dir(rtl) { animation: fromRight var(--duration) cubic-bezier(0,0,0,1) forwards; }
+.drawer[data-motion="enter"][data-position="end"]:dir(rtl) { animation: fromLeft var(--duration) cubic-bezier(0,0,0,1) forwards; }
+.drawer[data-motion="enter"][data-position="bottom"] { animation: fromBottom var(--duration) cubic-bezier(0,0,0,1) forwards; }
+.drawer[data-motion="exit"] { animation: toLeft var(--duration) cubic-bezier(0.8,0,0.78,1) forwards; }
+.drawer[data-motion="exit"][data-position="end"], .drawer[data-motion="exit"]:dir(rtl) { animation: toRight var(--duration) cubic-bezier(0.8,0,0.78,1) forwards; }
+.drawer[data-motion="exit"][data-position="end"]:dir(rtl) { animation: toLeft var(--duration) cubic-bezier(0.8,0,0.78,1) forwards; }
+.drawer[data-motion="exit"][data-position="bottom"] { animation: toBottom var(--duration) cubic-bezier(0.8,0,0.78,1) forwards; }
+@keyframes fromLeft {
+  from { transform: translateX(calc(0px - var(--distance))); opacity: 0; }
+  to { transform: translateX(0px); opacity: 1; }
+}
+@keyframes fromRight {
+  from { transform: translateX(var(--distance)); opacity: 0; }
+  to { transform: translateX(0px); opacity: 1; }
+}
+@keyframes fromBottom {
+  from { transform: translateY(var(--distance)); opacity: 0; }
+  to { transform: translateY(0px); opacity: 1; }
+}
+@keyframes toLeft {
+  from { transform: translateX(0px); opacity: 1; }
+  to { transform: translateX(calc(0px - var(--distance))); opacity: 0; }
+}
+@keyframes toRight {
+  from { transform: translateX(0px); opacity: 1; }
+  to { transform: translateX(var(--distance)); opacity: 0; }
+}
+@keyframes toBottom {
+  from { transform: translateY(0px); opacity: 1; }
+  to { transform: translateY(var(--distance)); opacity: 0; }
+}
+</style>

@@ -1,0 +1,18 @@
+<template>
+  <li class="separator" :dir="fluent_dir" aria-hidden="true" :data-size="dimension">
+    <!-- Microsoft Fluent System Icons, MIT. See licenses/fluent-icons.txt. -->
+    <svg class="arrow left" viewBox="0 0 20 20"><path fill="currentColor" d="M12.35 15.85a.5.5 0 0 1-.7 0L6.16 10.4a.55.55 0 0 1 0-.78l5.49-5.46a.5.5 0 1 1 .7.7L7.2 10l5.16 5.15c.2.2.2.5 0 .7"/></svg>
+    <svg class="arrow right" viewBox="0 0 20 20"><path fill="currentColor" d="M7.65 4.15c.2-.2.5-.2.7 0l5.49 5.46c.21.22.21.57 0 .78l-5.49 5.47a.5.5 0 0 1-.7-.71L12.8 10 7.65 4.85a.5.5 0 0 1 0-.7"/></svg>
+  </li>
+</template>
+<script lang="rust">
+struct Inject { fluent_dir: Option<String>, breadcrumb_size: Option<String> }
+fn dimension(ctx: &Inject) -> String { ctx.breadcrumb_size.clone().unwrap_or_else(|| "medium".into()) }
+</script>
+<style scoped>
+.separator { display: flex; font-size: 16px; }
+[data-size="small"] { font-size: 12px; }
+[data-size="large"] { font-size: 20px; }
+.left:dir(ltr), .right:dir(rtl) { display: none; }
+.arrow { width: 1em; height: 1em; }
+</style>

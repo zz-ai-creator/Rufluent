@@ -1,0 +1,82 @@
+<template>
+  <div class="boxOption" :id="option_id" :role="option_role" :aria-selected="selection"
+    :aria-checked="check" :aria-disabled="disabled"
+    :class="{ enabledOption: !disabled, currentOption: current, unavailable: disabled }">
+    <span class="mark" :class="{ reverse: fluent_dir === 'rtl', multiple: multiple, filled: filled }" aria-hidden="true">
+      <!-- Microsoft Fluent System Icons, MIT. See licenses/fluent-icons.txt. -->
+      <svg v-if="!multiple && chosen" class="singleMark" viewBox="0 0 20 20"><path fill="currentColor" d="M7.03 13.9 3.56 10a.75.75 0 0 0-1.12 1l4 4.5c.29.32.79.34 1.09.03l10.5-10.5a.75.75 0 0 0-1.06-1.06z"/></svg>
+      <svg v-if="filled" class="multiMark" viewBox="0 0 12 12"><path fill="currentColor" d="M9.76 3.2c.3.29.32.76.04 1.06l-4.25 4.5a.75.75 0 0 1-1.08.02L2.22 6.53a.75.75 0 0 1 1.06-1.06l1.7 1.7L8.7 3.24a.75.75 0 0 1 1.06-.04"/></svg>
+    </span>
+    <span class="caption" :class="{ reverse: fluent_dir === 'rtl' }"><slot/></span>
+    <span v-if="current" class="optionRing" aria-hidden="true"/>
+  </div>
+</template>
+<script lang="rust">
+struct Props { value: String, disabled: Option<bool> }
+struct Inject {
+    fluent_dir: Option<String>,
+    box_owner: String, box_multiple: bool, box_active: Option<String>, box_selection: Vec<String>,
+}
+fn option_id(props: &Props, ctx: &Inject) -> String { format!("{}-{}",ctx.box_owner,props.value) }
+fn option_role(ctx: &Inject) -> String { if ctx.box_multiple { "menuitemcheckbox" } else { "option" }.into() }
+fn multiple(ctx: &Inject) -> bool { ctx.box_multiple }
+fn current(props: &Props, ctx: &Inject) -> bool { ctx.box_active.as_ref()==Some(&option_id(props,ctx)) }
+fn chosen(props: &Props, ctx: &Inject) -> bool { ctx.box_selection.contains(&props.value) }
+fn selection(props: &Props, ctx: &Inject) -> Option<bool> { (!ctx.box_multiple).then(|| chosen(props,ctx)) }
+fn check(props: &Props, ctx: &Inject) -> Option<bool> { ctx.box_multiple.then(|| chosen(props,ctx)) }
+fn filled(props: &Props, ctx: &Inject) -> bool { ctx.box_multiple && chosen(props,ctx) }
+</script>
+<style scoped>
+.boxOption {
+  display: flex;
+  align-items: center;
+  position: relative;
+  column-gap: 4px;
+  padding: 6px 8px;
+  border-radius: 4px;
+  font-size: 14px;
+  line-height: 20px;
+  color: light-dark(#242424,#ffffff);
+  cursor: pointer;
+}
+.enabledOption:hover { background-color: light-dark(#f5f5f5,#3d3d3d); }
+.enabledOption:active { background-color: light-dark(#e0e0e0,#1f1f1f); }
+.unavailable { color: light-dark(#bdbdbd,#5c5c5c); cursor: default; }
+.caption { min-width: 0; white-space: normal; text-align: left; }
+.caption.reverse { text-align: right; }
+.unavailable .mark { color: light-dark(#bdbdbd,#5c5c5c); }
+.mark {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  flex-shrink: 0;
+  width: 16px;
+  height: 16px;
+  margin-left: -2px;
+  margin-right: 2px;
+}
+.mark.reverse { margin-left: 2px; margin-right: -2px; }
+.singleMark { width: 16px; height: 16px; }
+.multiMark { width: 12px; height: 12px; }
+.multiple { border: 1px solid light-dark(#616161,#adadad); border-radius: 2px; }
+.enabledOption:hover .multiple { border-color: light-dark(#242424,#ffffff); }
+.filled {
+  background-color: light-dark(#0f6cbd,#479ef5);
+  border-color: light-dark(#0f6cbd,#479ef5);
+  color: light-dark(#ffffff,#242424);
+}
+.unavailable .multiple { border-color: light-dark(#bdbdbd,#5c5c5c); }
+.currentOption { outline-offset: 0; }
+.optionRing {
+  position: absolute;
+  pointer-events: none;
+  z-index: 1;
+  top: -2px;
+  bottom: -2px;
+  left: -2px;
+  right: -2px;
+  border: 2px solid transparent;
+  border-radius: 4px;
+}
+</style>

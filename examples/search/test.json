@@ -1,0 +1,47 @@
+[
+  {
+    "key": "Tab"
+  },
+  {
+    "type": "a"
+  },
+  {
+    "key": "Enter"
+  },
+  {
+    "key": "Escape"
+  },
+  {
+    "key": "Escape"
+  },
+  {
+    "type": "b"
+  },
+  {
+    "clickAt": [
+      237,
+      32
+    ]
+  },
+  {
+    "key": "Tab"
+  },
+  {
+    "key": "Escape"
+  },
+  {
+    "key": "Tab"
+  },
+  {
+    "type": "c"
+  },
+  {
+    "key": "Tab"
+  },
+  {
+    "key": "Tab"
+  },
+  {
+    "inspect": "Files"
+  }
+]

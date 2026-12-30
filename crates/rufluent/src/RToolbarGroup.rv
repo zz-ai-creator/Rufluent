@@ -1,0 +1,11 @@
+<template>
+  <div class="commands" :class="{ column: column }"><slot/></div>
+</template>
+<script lang="rust">
+struct Inject { toolbar_vertical: bool }
+fn column(ctx: &Inject) -> bool { ctx.toolbar_vertical }
+</script>
+<style scoped>
+.commands { display: flex; align-items: center; }
+.column { flex-direction: column; }
+</style>

@@ -1,0 +1,116 @@
+<template>
+  <div class="card" role="group" :aria-label="aria_label" :data-size="size" :data-appearance="appearance"
+    :class="{ reverse: fluent_dir === 'rtl', horizontal: row, vertical: !row, selectable: can_choose, chosen: chosen, locked: disabled }"
+    :disabled="disabled" @click="clicked" @keydown.enter="entered">
+    <input v-if="can_choose && !$slots.floatingAction" class="cardSelector" type="checkbox" :aria-label="aria_label"
+      :checked="chosen" :disabled="disabled" @change="changed" @focus="gain()" @blur="lose()"/>
+    <span class="floating" v-if="!!$slots.floatingAction"><slot name="floatingAction"/></span>
+    <slot/>
+    <span class="rim" :class="{ focused: focused }" aria-hidden="true"/>
+  </div>
+</template>
+<script lang="rust">
+struct Inject { fluent_dir: Option<String> }
+struct Props {
+    aria_label: Option<String>,
+    appearance: Option<String>,
+    orientation: Option<String>,
+    size: Option<String>,
+    selected: Option<bool>,
+    default_selected: Option<bool>,
+    disabled: Option<bool>,
+}
+#[derive(Default)]
+struct State { local: bool, focused: bool }
+enum Emit { UpdateSelected(bool), SelectionChange(bool) }
+fn can_choose(props: &Props) -> bool {
+    props.selected.is_some() || props.default_selected.is_some()
+}
+fn chosen(state: &State, props: &Props) -> bool {
+    props.selected.unwrap_or(state.local)
+}
+fn mounted(state: &mut State, props: &Props) {
+    state.local = props.default_selected.unwrap_or(false);
+}
+fn request_selection(state: &mut State, props: &Props, next: bool) -> Vec<Emit> {
+    if props.selected.is_none() { state.local = next; }
+    vec![Emit::UpdateSelected(next), Emit::SelectionChange(next)]
+}
+impl State {
+    fn gain(&mut self) { self.focused = true; }
+    fn lose(&mut self) { self.focused = false; }
+    fn clicked(&mut self, event: PointerEvent, props: &Props) -> Vec<Emit> {
+        if !can_choose(props) || props.disabled.unwrap_or(false) || event.default_prevented() { return vec![]; }
+        for target in event.composed_path() {
+            if Some(target.element) == event.current_target().map(|t| t.element) { break; }
+            if let Some(node) = target.as_element() {
+                if node.matches("input").unwrap_or(false) && node.matches(".cardSelector").unwrap_or(false) { break; }
+                // Fluent excludes only descendants in the sequential focus order.
+                if node.disabled() { continue; }
+                let tab_index = node.get_attribute("tabindex").and_then(|v| v.parse::<i32>().ok());
+                if tab_index.map(|index| index >= 0).unwrap_or_else(|| {
+                    ["button","a","input","textarea","select"].iter().any(|tag| node.matches(tag).unwrap_or(false))
+                }) {
+                    return vec![];
+                }
+            }
+        }
+        // Checkbox preactivation and change both expose the same requested state.
+        let next = event.target().checked.unwrap_or_else(|| !chosen(self, props));
+        request_selection(self, props, next)
+    }
+    fn entered(&mut self, event: KeyboardEvent, props: &Props) -> Vec<Emit> {
+        if !can_choose(props) || props.disabled.unwrap_or(false) || event.default_prevented() { return vec![]; }
+        // Fluent consumes Enter on the group even when a child button owns focus.
+        event.prevent_default();
+        if !self.focused { return vec![]; }
+        let next = !chosen(self, props);
+        request_selection(self, props, next)
+    }
+    fn changed(&mut self, event: Event, props: &Props) -> Vec<Emit> {
+        let next = event.target().checked.unwrap_or(false);
+        request_selection(self, props, next)
+    }
+}
+fn row(props: &Props) -> bool { props.orientation.as_deref() == Some("horizontal") }
+</script>
+<style scoped>
+.card {
+  --cardSpace: 12px; --cardInset: -12px; --cardRadius: 4px;
+  display: flex; position: relative; box-sizing: border-box; overflow: hidden;
+  gap: var(--cardSpace); padding: var(--cardSpace); border-radius: var(--cardRadius);
+  color: light-dark(#242424,#ffffff); background: light-dark(#ffffff,#292929);
+  box-shadow: 0 0 2px light-dark(rgba(0,0,0,.12),rgba(0,0,0,.24)), 0 2px 4px light-dark(rgba(0,0,0,.14),rgba(0,0,0,.28));
+}
+.card[data-size="small"] { --cardSpace: 8px; --cardInset: -8px; --cardRadius: 2px; }
+.card[data-size="large"] { --cardSpace: 16px; --cardInset: -16px; --cardRadius: 6px; }
+.card[data-appearance="filled-alternative"] { background: light-dark(#fafafa,#1f1f1f); }
+.card[data-appearance="outline"], .card[data-appearance="subtle"] { background: transparent; box-shadow: none; }
+.floating { display: flex; position: absolute; top: 4px; right: 4px; z-index: 1; }
+.card.reverse > .floating { right: auto; left: 4px; }
+.rim { display: flex; position: absolute; inset: 0; border-radius: var(--cardRadius); pointer-events: none; }
+.card[data-appearance="outline"] .rim { border: 1px solid light-dark(#d1d1d1,#666666); }
+.vertical { flex-direction: column; }
+.horizontal { flex-direction: row; align-items: center; }
+.vertical > :deep(.cardPreview) { margin-left: var(--cardInset); margin-right: var(--cardInset); }
+.vertical > :deep(.cardPreview:first-of-type) { margin-top: var(--cardInset); }
+.vertical > :deep(.cardPreview:last-of-type) { margin-bottom: var(--cardInset); }
+.horizontal > :deep(.cardPreview) { margin-top: var(--cardInset); margin-bottom: var(--cardInset); }
+.horizontal:not(.reverse) > :deep(.cardPreview:first-of-type),
+.horizontal.reverse > :deep(.cardPreview:last-of-type) { margin-left: var(--cardInset); }
+.horizontal:not(.reverse) > :deep(.cardPreview:last-of-type),
+.horizontal.reverse > :deep(.cardPreview:first-of-type) { margin-right: var(--cardInset); }
+.horizontal > :deep(.cardFooter:last-of-type) { flex-grow: 1; }
+.selectable { cursor: pointer; }
+.cardSelector { position: absolute; left: 0; top: 0; width: 1px; height: 1px; opacity: 0; appearance: none; }
+.chosen { background: light-dark(#ebebeb,#383838); }
+.card.locked { color: light-dark(#bdbdbd,#5c5c5c); background: light-dark(#f0f0f0,#141414); }
+.selectable:hover { box-shadow: 0 0 2px light-dark(rgba(0,0,0,.12),rgba(0,0,0,.24)), 0 4px 8px light-dark(rgba(0,0,0,.14),rgba(0,0,0,.28)); }
+.card.selectable[data-appearance="outline"]:hover { box-shadow: none; }
+.card.selectable[data-appearance="filled-alternative"]:hover { background: light-dark(#f0f0f0,#333333); }
+.card.chosen .rim { border: 1px solid light-dark(#bdbdbd,#707070); }
+.card.selectable[data-appearance="outline"]:hover .rim { border: 1px solid light-dark(#c7c7c7,#757575); }
+.card.locked { cursor: default; box-shadow: 0 0 2px light-dark(rgba(0,0,0,.12),rgba(0,0,0,.24)), 0 1px 2px light-dark(rgba(0,0,0,.14),rgba(0,0,0,.28)); }
+.card.locked .rim { border: 1px solid light-dark(#e0e0e0,#424242); }
+.card.selectable .rim.focused { border: 2px solid light-dark(#000000,#ffffff); }
+</style>

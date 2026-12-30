@@ -1,0 +1,5 @@
+[data-size="extra-small"] { width: 20px; height: 20px; }
+[data-size="small"] { width: 24px; height: 24px; }
+[data-size="large"] { width: 32px; height: 32px; }
+[data-shape="rounded"] { border-radius: 4px; }
+[data-shape="circular"] { border-radius: 10000px; }

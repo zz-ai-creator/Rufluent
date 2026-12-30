@@ -1,0 +1,14 @@
+<template>
+  <li :id="item" tabindex="0" :aria-labelledby="heading" :aria-describedby="message">
+    <RToast>
+      <RToastTitle :html-id="heading">{{ title }}</RToastTitle>
+      <RToastBody :html-id="message">{{ body }}</RToastBody>
+    </RToast>
+  </li>
+</template>
+<script lang="rust">
+use rufluent::views::{RToast, RToastBody, RToastTitle};
+struct Props { item: String, title: String, body: String }
+fn heading(props: &Props) -> String { format!("{}-title", props.item) }
+fn message(props: &Props) -> String { format!("{}-body", props.item) }
+</script>

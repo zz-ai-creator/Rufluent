@@ -1,0 +1,27 @@
+<template>
+  <div class="chosenTags" :data-size="picker_size" :class="{ emptyGroup: empty }" role="listbox" :aria-label="aria_label"><slot/></div>
+</template>
+<script lang="rust">
+struct Props { aria_label: String }
+struct Inject { picker_size: String, picker_appearance: String, box_selection: Vec<String> }
+fn empty(ctx: &Inject) -> bool { ctx.box_selection.is_empty() }
+#[derive(Default)]
+struct State {}
+impl State {
+    fn provide_tag_size(&self, ctx: &Inject) -> String {
+        match ctx.picker_size.as_str() {
+            "large" => "small", "extra-large" => "medium", _ => "extra-small",
+        }.into()
+    }
+    fn provide_tag_appearance(&self, ctx: &Inject) -> String {
+        if ctx.picker_appearance == "filled-darker" { "outline".into() } else { "filled".into() }
+    }
+    fn provide_tag_picker(&self) -> bool { true }
+}
+</script>
+<style scoped>
+.chosenTags { display: flex; align-items: center; flex-wrap: wrap; gap: 4px; padding: 6px 0; }
+.chosenTags[data-size="large"] { gap: 6px; padding: 8px 0; }
+.chosenTags[data-size="extra-large"] { gap: 8px; padding: 8px 0; }
+.emptyGroup { display: none; }
+</style>

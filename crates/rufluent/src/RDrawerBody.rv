@@ -1,0 +1,12 @@
+<template>
+  <div class="body"><slot/></div>
+</template>
+<script lang="rust">
+#[derive(Default)]
+struct State {}
+</script>
+<style scoped>
+.body { flex: 1; align-self: stretch; position: relative; z-index: 1; overflow: auto; padding: 0 24px; }
+.body:first-child { padding-top: 25px; }
+.body:last-child { padding-bottom: 25px; }
+</style>

@@ -1,0 +1,160 @@
+<template>
+  <window title="Presence" width="352px" height="552px">
+    <div class="statuses">
+      <div class="row">
+        <div class="cell"><RPresenceBadge size="tiny" status="available"/></div>
+        <div class="cell"><RPresenceBadge size="tiny" status="away"/></div>
+        <div class="cell"><RPresenceBadge size="tiny" status="blocked"/></div>
+        <div class="cell"><RPresenceBadge size="tiny" status="busy"/></div>
+        <div class="cell"><RPresenceBadge size="tiny" status="do-not-disturb"/></div>
+        <div class="cell"><RPresenceBadge size="tiny" status="offline"/></div>
+        <div class="cell"><RPresenceBadge size="tiny" status="out-of-office"/></div>
+        <div class="cell"><RPresenceBadge size="tiny" status="unknown"/></div>
+      </div>
+      <div class="row">
+        <div class="cell"><RPresenceBadge size="extra-small" status="available"/></div>
+        <div class="cell"><RPresenceBadge size="extra-small" status="away"/></div>
+        <div class="cell"><RPresenceBadge size="extra-small" status="blocked"/></div>
+        <div class="cell"><RPresenceBadge size="extra-small" status="busy"/></div>
+        <div class="cell"><RPresenceBadge size="extra-small" status="do-not-disturb"/></div>
+        <div class="cell"><RPresenceBadge size="extra-small" status="offline"/></div>
+        <div class="cell"><RPresenceBadge size="extra-small" status="out-of-office"/></div>
+        <div class="cell"><RPresenceBadge size="extra-small" status="unknown"/></div>
+      </div>
+      <div class="row">
+        <div class="cell"><RPresenceBadge size="small" status="available"/></div>
+        <div class="cell"><RPresenceBadge size="small" status="away"/></div>
+        <div class="cell"><RPresenceBadge size="small" status="blocked"/></div>
+        <div class="cell"><RPresenceBadge size="small" status="busy"/></div>
+        <div class="cell"><RPresenceBadge size="small" status="do-not-disturb"/></div>
+        <div class="cell"><RPresenceBadge size="small" status="offline"/></div>
+        <div class="cell"><RPresenceBadge size="small" status="out-of-office"/></div>
+        <div class="cell"><RPresenceBadge size="small" status="unknown"/></div>
+      </div>
+      <div class="row">
+        <div class="cell"><RPresenceBadge size="medium" status="available"/></div>
+        <div class="cell"><RPresenceBadge size="medium" status="away"/></div>
+        <div class="cell"><RPresenceBadge size="medium" status="blocked"/></div>
+        <div class="cell"><RPresenceBadge size="medium" status="busy"/></div>
+        <div class="cell"><RPresenceBadge size="medium" status="do-not-disturb"/></div>
+        <div class="cell"><RPresenceBadge size="medium" status="offline"/></div>
+        <div class="cell"><RPresenceBadge size="medium" status="out-of-office"/></div>
+        <div class="cell"><RPresenceBadge size="medium" status="unknown"/></div>
+      </div>
+      <div class="row">
+        <div class="cell"><RPresenceBadge size="large" status="available"/></div>
+        <div class="cell"><RPresenceBadge size="large" status="away"/></div>
+        <div class="cell"><RPresenceBadge size="large" status="blocked"/></div>
+        <div class="cell"><RPresenceBadge size="large" status="busy"/></div>
+        <div class="cell"><RPresenceBadge size="large" status="do-not-disturb"/></div>
+        <div class="cell"><RPresenceBadge size="large" status="offline"/></div>
+        <div class="cell"><RPresenceBadge size="large" status="out-of-office"/></div>
+        <div class="cell"><RPresenceBadge size="large" status="unknown"/></div>
+      </div>
+      <div class="row">
+        <div class="cell"><RPresenceBadge size="extra-large" status="available"/></div>
+        <div class="cell"><RPresenceBadge size="extra-large" status="away"/></div>
+        <div class="cell"><RPresenceBadge size="extra-large" status="blocked"/></div>
+        <div class="cell"><RPresenceBadge size="extra-large" status="busy"/></div>
+        <div class="cell"><RPresenceBadge size="extra-large" status="do-not-disturb"/></div>
+        <div class="cell"><RPresenceBadge size="extra-large" status="offline"/></div>
+        <div class="cell"><RPresenceBadge size="extra-large" status="out-of-office"/></div>
+        <div class="cell"><RPresenceBadge size="extra-large" status="unknown"/></div>
+      </div>
+      <div class="row">
+        <div class="cell"><RPresenceBadge size="tiny" status="available" :out-of-office="true"/></div>
+        <div class="cell"><RPresenceBadge size="tiny" status="away" :out-of-office="true"/></div>
+        <div class="cell"><RPresenceBadge size="tiny" status="blocked" :out-of-office="true"/></div>
+        <div class="cell"><RPresenceBadge size="tiny" status="busy" :out-of-office="true"/></div>
+        <div class="cell"><RPresenceBadge size="tiny" status="do-not-disturb" :out-of-office="true"/></div>
+        <div class="cell"><RPresenceBadge size="tiny" status="offline" :out-of-office="true"/></div>
+        <div class="cell"><RPresenceBadge size="tiny" status="out-of-office" :out-of-office="true"/></div>
+        <div class="cell"><RPresenceBadge size="tiny" status="unknown" :out-of-office="true"/></div>
+      </div>
+      <div class="row">
+        <div class="cell"><RPresenceBadge size="extra-small" status="available" :out-of-office="true"/></div>
+        <div class="cell"><RPresenceBadge size="extra-small" status="away" :out-of-office="true"/></div>
+        <div class="cell"><RPresenceBadge size="extra-small" status="blocked" :out-of-office="true"/></div>
+        <div class="cell"><RPresenceBadge size="extra-small" status="busy" :out-of-office="true"/></div>
+        <div class="cell"><RPresenceBadge size="extra-small" status="do-not-disturb" :out-of-office="true"/></div>
+        <div class="cell"><RPresenceBadge size="extra-small" status="offline" :out-of-office="true"/></div>
+        <div class="cell"><RPresenceBadge size="extra-small" status="out-of-office" :out-of-office="true"/></div>
+        <div class="cell"><RPresenceBadge size="extra-small" status="unknown" :out-of-office="true"/></div>
+      </div>
+      <div class="row">
+        <div class="cell"><RPresenceBadge size="small" status="available" :out-of-office="true"/></div>
+        <div class="cell"><RPresenceBadge size="small" status="away" :out-of-office="true"/></div>
+        <div class="cell"><RPresenceBadge size="small" status="blocked" :out-of-office="true"/></div>
+        <div class="cell"><RPresenceBadge size="small" status="busy" :out-of-office="true"/></div>
+        <div class="cell"><RPresenceBadge size="small" status="do-not-disturb" :out-of-office="true"/></div>
+        <div class="cell"><RPresenceBadge size="small" status="offline" :out-of-office="true"/></div>
+        <div class="cell"><RPresenceBadge size="small" status="out-of-office" :out-of-office="true"/></div>
+        <div class="cell"><RPresenceBadge size="small" status="unknown" :out-of-office="true"/></div>
+      </div>
+      <div class="row">
+        <div class="cell"><RPresenceBadge size="medium" status="available" :out-of-office="true"/></div>
+        <div class="cell"><RPresenceBadge size="medium" status="away" :out-of-office="true"/></div>
+        <div class="cell"><RPresenceBadge size="medium" status="blocked" :out-of-office="true"/></div>
+        <div class="cell"><RPresenceBadge size="medium" status="busy" :out-of-office="true"/></div>
+        <div class="cell"><RPresenceBadge size="medium" status="do-not-disturb" :out-of-office="true"/></div>
+        <div class="cell"><RPresenceBadge size="medium" status="offline" :out-of-office="true"/></div>
+        <div class="cell"><RPresenceBadge size="medium" status="out-of-office" :out-of-office="true"/></div>
+        <div class="cell"><RPresenceBadge size="medium" status="unknown" :out-of-office="true"/></div>
+      </div>
+      <div class="row">
+        <div class="cell"><RPresenceBadge size="large" status="available" :out-of-office="true"/></div>
+        <div class="cell"><RPresenceBadge size="large" status="away" :out-of-office="true"/></div>
+        <div class="cell"><RPresenceBadge size="large" status="blocked" :out-of-office="true"/></div>
+        <div class="cell"><RPresenceBadge size="large" status="busy" :out-of-office="true"/></div>
+        <div class="cell"><RPresenceBadge size="large" status="do-not-disturb" :out-of-office="true"/></div>
+        <div class="cell"><RPresenceBadge size="large" status="offline" :out-of-office="true"/></div>
+        <div class="cell"><RPresenceBadge size="large" status="out-of-office" :out-of-office="true"/></div>
+        <div class="cell"><RPresenceBadge size="large" status="unknown" :out-of-office="true"/></div>
+      </div>
+      <div class="row">
+        <div class="cell"><RPresenceBadge size="extra-large" status="available" :out-of-office="true"/></div>
+        <div class="cell"><RPresenceBadge size="extra-large" status="away" :out-of-office="true"/></div>
+        <div class="cell"><RPresenceBadge size="extra-large" status="blocked" :out-of-office="true"/></div>
+        <div class="cell"><RPresenceBadge size="extra-large" status="busy" :out-of-office="true"/></div>
+        <div class="cell"><RPresenceBadge size="extra-large" status="do-not-disturb" :out-of-office="true"/></div>
+        <div class="cell"><RPresenceBadge size="extra-large" status="offline" :out-of-office="true"/></div>
+        <div class="cell"><RPresenceBadge size="extra-large" status="out-of-office" :out-of-office="true"/></div>
+        <div class="cell"><RPresenceBadge size="extra-large" status="unknown" :out-of-office="true"/></div>
+      </div>
+      <div class="row">
+        <div class="cell"><RPresenceBadge/></div>
+        <div class="cell"><RPresenceBadge aria-label="Morgan" :status="status" :size="scale" :out-of-office="away"/></div>
+        <div class="cell">
+          <RPresenceBadge status="busy" aria-label="Custom">
+            <template #icon><svg class="custom" viewBox="0 0 16 16"><path fill="currentColor" d="M2 2H14V14H2Z"/></svg></template>
+          </RPresenceBadge>
+        </div>
+        <button @click="change()">Change status</button>
+      </div>
+    </div>
+  </window>
+</template>
+<script lang="rust">
+use rufluent::views::RPresenceBadge;
+#[derive(Default)]
+struct State { away: bool }
+impl State {
+    fn change(&mut self) { self.away = !self.away; }
+    fn status(&self) -> String { if self.away { "away" } else { "available" }.into() }
+    fn scale(&self) -> String { if self.away { "extra-large" } else { "small" }.into() }
+}
+</script>
+<style scoped>
+.statuses {
+  display: flex;
+  flex-direction: column;
+  padding: 16px;
+  box-sizing: border-box;
+  height: 100%;
+  color-scheme: light dark;
+  background: light-dark(#ffffff,#292929);
+}
+.row, .cell { display: flex; height: 40px; align-items: center; }
+.cell { width: 40px; justify-content: center; }
+.custom { width: 16px; height: 16px; }
+</style>

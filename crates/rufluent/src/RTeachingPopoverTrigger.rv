@@ -1,0 +1,7 @@
+<template>
+  <RButton :aria-expanded="expanded" :disabled="disabled"><slot/></RButton>
+</template>
+<script lang="rust">
+use crate::views::RButton;
+struct Props { expanded: Option<bool>, disabled: Option<bool> }
+</script>

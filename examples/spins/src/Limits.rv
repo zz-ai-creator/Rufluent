@@ -1,0 +1,53 @@
+<template>
+  <window title="Holding a step button" width="320px" height="260px">
+    <div class="stack">
+      <RSpinButton label="Upper" input-id="Upper" increment-label="Upper up" decrement-label="Upper down"
+        :min="3" :max="5" :default-value="3" @update:value="upper"/>
+      <RSpinButton label="Lower" input-id="Lower" increment-label="Lower up" decrement-label="Lower down"
+        :min="3" :max="5" :default-value="5" @update:value="lower"/>
+      <text>Requests {{ history }}.</text>
+      <text>Capture {{ trace }}.</text>
+    </div>
+  </window>
+</template>
+<script lang="rust">
+use rufluent::views::RSpinButton;
+#[derive(Default)]
+struct State { history: String, trace: String }
+fn mounted(_state: &mut State, tasks: &mut Tasks<State>) {
+    for name in ["pointerdown", "pointerup"] {
+        tasks.listen_document(name, name, true, "pointer").unwrap();
+    }
+    for name in ["mousedown", "mouseup", "mouseleave"] {
+        tasks.listen_document(name, name, true, "mouse").unwrap();
+    }
+}
+impl State {
+    fn upper(&mut self, value: f64) { self.history.push_str(&format!("Upper:{value}|")); }
+    fn lower(&mut self, value: f64) { self.history.push_str(&format!("Lower:{value}|")); }
+    fn pointer(&mut self, event: PointerEvent) {
+        self.record(&event, event.pointer().client_x, event.pointer().client_y);
+    }
+    fn mouse(&mut self, event: MouseEvent) {
+        self.record(&event, event.mouse().client_x, event.mouse().client_y);
+    }
+    fn record(&mut self, event: &ruvue_runtime::events::dom::Event, x: f64, y: f64) {
+        let Some(target) = event.target().as_element() else { return; };
+        let direct = target.matches("button").unwrap_or(false);
+        if event.event_type() == "mouseleave" && !direct { return; }
+        let (label, disabled, hit) = if let Some(button) = target.closest("button").ok().flatten() {
+            let id = button.closest(".spin").ok().flatten()
+                .and_then(|root| root.query_selector("input").ok().flatten())
+                .map(|input| input.id()).unwrap_or_default();
+            let direction = if button.matches(".up").unwrap_or(false) { "up" } else { "down" };
+            (format!("{id}-{direction}"), button.has_attribute("disabled"), if direct { "button" } else { "child" })
+        } else {
+            ("outside".into(), false, "outside")
+        };
+        self.trace.push_str(&format!("{}:{x}:{y}:{label}:{disabled}:{hit}|", event.event_type()));
+    }
+}
+</script>
+<style scoped>
+.stack { display: flex; flex-direction: column; width: 100%; box-sizing: border-box; padding: 16px; gap: 12px; }
+</style>

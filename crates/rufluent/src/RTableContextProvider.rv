@@ -1,0 +1,10 @@
+<template>
+  <slot/>
+</template>
+<script lang="rust">
+#[derive(Default)]
+struct State {}
+struct Props { size: Option<String>, sortable: Option<bool> }
+fn provide_table_size(props: &Props) -> Option<String> { props.size.clone() }
+fn provide_table_sortable(props: &Props) -> Option<bool> { props.sortable }
+</script>

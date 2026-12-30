@@ -1,0 +1,63 @@
+<template>
+  <div class="picker" :class="{ row: row }" @input="changed"><slot/></div>
+</template>
+<script lang="rust">
+struct Props {
+    alpha: Option<f64>,
+    hue: f64,
+    saturation: f64,
+    value: f64,
+    shape: Option<String>,
+    row: Option<bool>,
+}
+#[derive(Default)]
+struct State {}
+fn provide_picker_alpha(props: &Props) -> f64 {
+    props.alpha.unwrap_or(1.0).clamp(0.0, 1.0)
+}
+fn provide_picker_hue(props: &Props) -> f64 {
+    props.hue.clamp(0.0, 360.0)
+}
+fn provide_picker_saturation(props: &Props) -> f64 {
+    props.saturation.clamp(0.0, 1.0)
+}
+fn provide_picker_value(props: &Props) -> f64 {
+    props.value.clamp(0.0, 1.0)
+}
+fn provide_picker_shape(props: &Props) -> Option<String> {
+    props.shape.clone()
+}
+enum Emit {
+    ColorChange(String, f64),
+}
+impl State {
+    fn changed(&mut self, event: Event) -> Vec<Emit> {
+        let Some(input) = event.target().as_element() else {
+            return vec![];
+        };
+        let Some(channel) = input.get_attribute("data-channel") else {
+            return vec![];
+        };
+        let Some(n) = event
+            .target()
+            .value
+            .as_ref()
+            .and_then(|s| s.parse::<f64>().ok())
+        else {
+            return vec![];
+        };
+        let value = match channel.as_str() {
+            "transparency" => return vec![Emit::ColorChange("alpha".into(), (100.0 - n) / 100.0)],
+            "alpha" => n / 100.0,
+            "hue" => n,
+            "saturation" | "value" => n / 100.0,
+            _ => return vec![],
+        };
+        vec![Emit::ColorChange(channel, value)]
+    }
+}
+</script>
+<style scoped>
+.picker { display: flex; flex-direction: column; gap: 4px; }
+.row { flex-direction: row; gap: 16px; height: 100%; }
+</style>

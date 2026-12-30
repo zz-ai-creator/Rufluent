@@ -1,0 +1,133 @@
+<template>
+  <button type="button" role="tab" class="tab" :id="item_id" :value="value" :disabled="inactive"
+    :aria-label="aria_label" :aria-selected="selection" :tabindex="order" :data-size="dimension" :data-appearance="appearance"
+    :class="{ chosen: selected, vertical: column }">
+    <span v-if="!!$slots.icon" class="glyph" :class="{ accent: !circular }" aria-hidden="true"><slot name="icon"/></span>
+    <span v-if="!!$slots.default" class="caption">
+      <span class="reserve" aria-hidden="true"><slot/></span>
+      <span class="visible"><slot/></span>
+    </span>
+    <span v-if="!circular" aria-hidden="true" :dir="fluent_dir" class="indicator pending"/>
+    <span v-if="!circular" aria-hidden="true" :dir="fluent_dir" class="indicator marker" :class="{ moving: moving }"
+      :style="{ transform: placement }"/>
+  </button>
+</template>
+<script lang="rust">
+struct Props { value: String, disabled: Option<bool>, aria_label: Option<String> }
+struct Inject {
+    fluent_dir: Option<String>,
+    tab_value: Option<String>,
+    tab_stop: String,
+    tab_managed: Option<bool>,
+    tab_start: String,
+    tab_vertical: bool,
+    tab_disabled: bool,
+    tab_size: String,
+    tab_appearance: String,
+}
+struct State { item_id: String }
+impl Default for State {
+    fn default() -> Self {
+        use std::sync::atomic::{AtomicU64, Ordering};
+        static NEXT: AtomicU64 = AtomicU64::new(1);
+        Self { item_id: format!("tab-{}", NEXT.fetch_add(1, Ordering::Relaxed)) }
+    }
+}
+impl State {
+    fn order(&self, props: &Props, ctx: &Inject) -> i32 {
+        let stop = if ctx.tab_managed == Some(false) { true }
+                   else if ctx.tab_stop.is_empty() { ctx.tab_value.is_none() || selected(props,ctx) }
+                   else { ctx.tab_stop == self.item_id };
+        if stop && !inactive(props,ctx) { 0 } else { -1 }
+    }
+}
+fn selected(props: &Props, ctx: &Inject) -> bool { ctx.tab_value.as_ref() == Some(&props.value) }
+fn inactive(props: &Props, ctx: &Inject) -> bool { ctx.tab_disabled || props.disabled.unwrap_or(false) }
+fn selection(props: &Props, ctx: &Inject) -> Option<bool> {
+    (!inactive(props,ctx)).then(|| selected(props,ctx))
+}
+fn moving(props: &Props, ctx: &Inject) -> bool {
+    selected(props, ctx) && ctx.tab_start.is_empty() && !inactive(props, ctx)
+}
+fn placement(props: &Props, ctx: &Inject) -> String {
+    if selected(props, ctx) && !ctx.tab_start.is_empty() { return ctx.tab_start.clone(); }
+    if ctx.tab_vertical { "translateY(0px) scaleY(1)" } else { "translateX(0px) scaleX(1)" }.into()
+}
+fn appearance(ctx: &Inject) -> String { ctx.tab_appearance.clone() }
+fn circular(ctx: &Inject) -> bool {
+    matches!(ctx.tab_appearance.as_str(), "filled-circular" | "subtle-circular")
+}
+fn dimension(ctx: &Inject) -> String { ctx.tab_size.clone() }
+fn column(ctx: &Inject) -> bool { ctx.tab_vertical }
+</script>
+<style scoped>
+.tab {
+  display: flex; position: relative; flex-shrink: 0; align-items: center; justify-content: center;
+  gap: 6px; padding: 12px 10px; background: transparent; border: none; border-radius: 4px;
+  font-family: "Segoe UI"; font-size: 14px; line-height: 20px; font-weight: 400;
+  color: light-dark(#424242,#d6d6d6); cursor: default;
+}
+.tab[data-size="small"] { gap: 2px; padding: 6px; }
+.tab[data-size="large"] { padding: 16px 10px; font-size: 16px; line-height: 22px; }
+.tab.vertical { justify-content: flex-start; padding: 6px 10px; }
+.tab.vertical[data-size="small"] { padding: 2px 6px; }
+.tab.vertical[data-size="large"] { padding: 8px 10px; }
+.glyph { display: flex; width: 20px; height: 20px; font-size: 20px; flex: none; }
+.tab[data-size="large"] .glyph { width: 24px; height: 24px; font-size: 24px; }
+.tab:not(:disabled).chosen .accent { color: light-dark(#0f6cbd,#479ef5); }
+.tab:not(:disabled).chosen:hover .accent { color: light-dark(#115ea3,#62abf5); }
+.tab:not(:disabled).chosen:active .accent { color: light-dark(#0f548c,#2886de); }
+.caption { padding: 0 2px; display: flex; position: relative; justify-content: center; }
+.reserve { font-weight: 600; opacity: 0; }
+.visible { position: absolute; }
+.tab.chosen { font-weight: 600; color: light-dark(#242424,#ffffff); }
+.tab:not(:disabled) { cursor: pointer; }
+.tab:hover { color: light-dark(#242424,#ffffff); }
+.tab:disabled { color: light-dark(#bdbdbd,#5c5c5c); cursor: default; }
+.tab:focus:input-modality(keyboard) { outline: 2px solid transparent; z-index: 1;
+  box-shadow: 0 0 2px light-dark(rgba(0,0,0,0.12),rgba(0,0,0,0.24)), 0 2px 4px light-dark(rgba(0,0,0,0.14),rgba(0,0,0,0.28)), 0 0 0 2px light-dark(#000000,#ffffff); }
+.indicator { transform-origin: 0% 50%; position: absolute; bottom: 0; left: 12px; right: 12px; height: 3px; border-radius: 10000px; background: transparent; }
+.tab[data-size="small"] .indicator { left: 6px; right: 6px; height: 2px; }
+.tab.vertical .indicator { transform-origin: 50% 0%; left: 0; right: auto; width: 3px; height: auto; top: 10px; bottom: 10px; }
+.tab.vertical[data-size="small"] .indicator { left: 0; right: auto; height: auto; top: 4px; bottom: 4px; }
+.tab.vertical .indicator:dir(rtl) { right: 0; left: auto; }
+.tab.vertical[data-size="medium"] .indicator { top: 8px; bottom: 8px; }
+.tab:not(:disabled):hover .pending { background: light-dark(#c7c7c7,#757575); }
+.tab:not(:disabled):active .pending { background: light-dark(#b3b3b3,#6b6b6b); }
+.tab.chosen .marker { background: light-dark(#0f6cbd,#479ef5); }
+.tab:not(:disabled).chosen:hover .marker { background: light-dark(#115ea3,#62abf5); }
+.tab:not(:disabled).chosen:active .marker { background: light-dark(#0f548c,#2886de); }
+.moving { transition: transform 300ms cubic-bezier(0.1,0.9,0.2,1); }
+@media (prefers-reduced-motion: reduce) {
+  .moving { transition: none; }
+}
+.tab:not(:disabled)[data-appearance="subtle"]:hover { background: light-dark(#f5f5f5,#383838); }
+.tab:not(:disabled)[data-appearance="subtle"]:active { background: light-dark(#e0e0e0,#2e2e2e); }
+.tab[data-appearance="filled-circular"], .tab[data-appearance="subtle-circular"] { border: 1px solid transparent; border-radius: 10000px; }
+.tab[data-appearance="filled-circular"][data-size="small"], .tab[data-appearance="subtle-circular"][data-size="small"] { padding: 1px 6px; }
+.tab[data-appearance="filled-circular"][data-size="medium"], .tab[data-appearance="subtle-circular"][data-size="medium"] { padding: 5px 10px; }
+.tab[data-appearance="filled-circular"][data-size="large"], .tab[data-appearance="subtle-circular"][data-size="large"] { padding: 7px 10px; }
+.tab:not(:disabled)[data-appearance="subtle-circular"]:hover { background: light-dark(#f5f5f5,#383838); border-color: light-dark(#c7c7c7,#757575); }
+.tab:not(:disabled)[data-appearance="subtle-circular"]:active { background: light-dark(#e0e0e0,#2e2e2e); border-color: light-dark(#b3b3b3,#6b6b6b); }
+.tab:not(:disabled)[data-appearance="subtle-circular"].chosen {
+  background: light-dark(#ebf3fc,#082338); border-color: light-dark(#0f6cbd,#479ef5); color: light-dark(#115ea3,#62abf5);
+}
+.tab:not(:disabled)[data-appearance="subtle-circular"].chosen:hover {
+  background: light-dark(#cfe4fa,#0c3b5e); border-color: light-dark(#115ea3,#62abf5); color: light-dark(#0f548c,#96c6fa);
+}
+.tab:not(:disabled)[data-appearance="subtle-circular"].chosen:active {
+  background: light-dark(#96c6fa,#061724); border-color: light-dark(#0f548c,#2886de); color: light-dark(#0a2e4a,#ebf3fc);
+}
+.tab:not(:disabled)[data-appearance="filled-circular"] { background: light-dark(#f5f5f5,#141414); }
+.tab:not(:disabled)[data-appearance="filled-circular"]:hover { background: light-dark(#ebebeb,#292929); }
+.tab:not(:disabled)[data-appearance="filled-circular"]:active { background: light-dark(#d6d6d6,#0a0a0a); }
+.tab:not(:disabled)[data-appearance="filled-circular"].chosen { background: light-dark(#0f6cbd,#115ea3); color: #ffffff; }
+.tab:not(:disabled)[data-appearance="filled-circular"].chosen:hover { background: light-dark(#115ea3,#0f6cbd); }
+.tab:not(:disabled)[data-appearance="filled-circular"].chosen:active { background: #0c3b5e; }
+.tab[data-appearance="filled-circular"]:disabled { background: light-dark(#f0f0f0,#141414); }
+.tab[data-appearance="filled-circular"].chosen:disabled, .tab[data-appearance="subtle-circular"].chosen:disabled { background: light-dark(#f0f0f0,#141414); border-color: light-dark(#e0e0e0,#424242); }
+.tab[data-appearance="filled-circular"]:focus:input-modality(keyboard), .tab[data-appearance="subtle-circular"]:focus:input-modality(keyboard) {
+  border-color: transparent;
+  box-shadow: 0 0 2px light-dark(rgba(0,0,0,0.12),rgba(0,0,0,0.24)), 0 2px 4px light-dark(rgba(0,0,0,0.14),rgba(0,0,0,0.28)), 0 0 0 2px light-dark(#000000,#ffffff), 0 0 0 1px light-dark(#ffffff,#292929) inset;
+}
+</style>

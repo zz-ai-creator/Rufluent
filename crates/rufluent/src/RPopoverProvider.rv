@@ -1,0 +1,11 @@
+<template>
+  <slot/>
+</template>
+<script lang="rust">
+#[derive(Default)]
+struct State {}
+struct Props { open: bool, size: Option<String>, appearance: Option<String> }
+fn provide_popover_open(props: &Props) -> bool { props.open }
+fn provide_popover_size(props: &Props) -> Option<String> { props.size.clone() }
+fn provide_popover_appearance(props: &Props) -> Option<String> { props.appearance.clone() }
+</script>

@@ -1,0 +1,42 @@
+<template>
+  <window title="Links" width="240px" height="400px">
+    <RFluentProvider class="examples">
+      <RLink control-id="G" href="https://example.org/guide" @click="record">Guide</RLink>
+      <RLink control-id="E" @click="record">Expand</RLink>
+      <RLink control-id="M" href="https://example.org/guide" :inline="true" @click="record">More</RLink>
+      <RLink control-id="T" href="https://example.org/guide" appearance="subtle" @click="record">Terms</RLink>
+      <RLink control-id="D" :inline="true" appearance="subtle" @click="record">Details</RLink>
+      <RLink control-id="L" href="https://example.org/guide" :disabled="true" @click="record">Locked</RLink>
+      <RLink control-id="R" href="https://example.org/guide" :disabled="true" :disabled-focusable="true" @click="record">Read only</RLink>
+      <RLink control-id="B" :disabled="true" @click="record">Blocked</RLink>
+      <RLink control-id="U" :disabled-focusable="true" @click="record">Unavailable</RLink>
+      <RLink control-id="F" @click="record">Finish</RLink>
+      <span>Clicks {{ history }}|end</span>
+    </RFluentProvider>
+  </window>
+</template>
+<script lang="rust">
+use rufluent::views::{RFluentProvider, RLink};
+#[derive(Default)]
+struct State { history: String }
+impl State {
+    fn record(&mut self, event: PointerEvent) {
+        event.prevent_default();
+        if event.event_type() != "click" || !event.default_prevented() || !event.bubbles() {
+            self.history.push('!');
+        }
+        self.history.push_str(&event.current_target().unwrap().id);
+    }
+}
+</script>
+<style scoped>
+.examples {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 16px;
+  padding: 16px;
+  box-sizing: border-box;
+  height: 100%;
+}
+</style>

@@ -1,0 +1,47 @@
+[
+  {
+    "key": "Tab"
+  },
+  {
+    "key": "Tab"
+  },
+  {
+    "assertFocused": "Colors"
+  },
+  {
+    "key": "Enter"
+  },
+  {
+    "advanceMs": 32
+  },
+  {
+    "tree": true
+  },
+  {
+    "key": "ArrowDown"
+  },
+  {
+    "key": "ArrowDown"
+  },
+  {
+    "key": "Enter"
+  },
+  {
+    "assertVisible": "History +."
+  },
+  {
+    "key": "ArrowDown"
+  },
+  {
+    "key": "Enter"
+  },
+  {
+    "assertVisible": "History +-[D]."
+  },
+  {
+    "assertFocused": "Colors"
+  },
+  {
+    "tree": true
+  }
+]

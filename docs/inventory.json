@@ -1,0 +1,464 @@
+{
+  "source": "b9db0f75e47a43b7e42034592857922267fe8ff1",
+  "exports": {
+    "RAccordion": {
+      "component": "RAccordion",
+      "react": "Accordion",
+      "source": "src/RAccordion.rv"
+    },
+    "RAccordionHeader": {
+      "component": "RAccordionHeader",
+      "react": "AccordionHeader",
+      "source": "src/RAccordionHeader.rv"
+    },
+    "RAccordionItem": {
+      "component": "RAccordionItem",
+      "react": "AccordionItem",
+      "source": "src/RAccordionItem.rv"
+    },
+    "RAccordionPanel": {
+      "component": "RAccordionPanel",
+      "react": "AccordionPanel",
+      "source": "src/RAccordionPanel.rv"
+    },
+    "RAvatar": {
+      "component": "RAvatar",
+      "react": "Avatar",
+      "source": "src/RAvatar.rv"
+    },
+    "RBadge": {
+      "component": "RBadge",
+      "react": "Badge",
+      "source": "src/RBadge.rv"
+    },
+    "RBody1": {
+      "component": "RBody1",
+      "react": "Body1",
+      "source": "src/typography/RBody1.rv",
+      "shared": "RText"
+    },
+    "RBody1Strong": {
+      "component": "RBody1Strong",
+      "react": "Body1Strong",
+      "source": "src/typography/RBody1Strong.rv",
+      "shared": "RText"
+    },
+    "RBody1Stronger": {
+      "component": "RBody1Stronger",
+      "react": "Body1Stronger",
+      "source": "src/typography/RBody1Stronger.rv",
+      "shared": "RText"
+    },
+    "RBody2": {
+      "component": "RBody2",
+      "react": "Body2",
+      "source": "src/typography/RBody2.rv",
+      "shared": "RText"
+    },
+    "RBreadcrumb": {
+      "component": "RBreadcrumb",
+      "react": "Breadcrumb",
+      "source": "src/RBreadcrumb.rv"
+    },
+    "RBreadcrumbButton": {
+      "component": "RBreadcrumbButton",
+      "react": "BreadcrumbButton",
+      "source": "src/RBreadcrumbButton.rv"
+    },
+    "RBreadcrumbDivider": {
+      "component": "RBreadcrumbDivider",
+      "react": "BreadcrumbDivider",
+      "source": "src/RBreadcrumbDivider.rv"
+    },
+    "RBreadcrumbItem": {
+      "component": "RBreadcrumbItem",
+      "react": "BreadcrumbItem",
+      "source": "src/RBreadcrumbItem.rv"
+    },
+    "RButton": {
+      "component": "RButton",
+      "react": "Button",
+      "source": "src/RButton.rv"
+    },
+    "RCaption1": {
+      "component": "RCaption1",
+      "react": "Caption1",
+      "source": "src/typography/RCaption1.rv",
+      "shared": "RText"
+    },
+    "RCaption1Strong": {
+      "component": "RCaption1Strong",
+      "react": "Caption1Strong",
+      "source": "src/typography/RCaption1Strong.rv",
+      "shared": "RText"
+    },
+    "RCaption1Stronger": {
+      "component": "RCaption1Stronger",
+      "react": "Caption1Stronger",
+      "source": "src/typography/RCaption1Stronger.rv",
+      "shared": "RText"
+    },
+    "RCaption2": {
+      "component": "RCaption2",
+      "react": "Caption2",
+      "source": "src/typography/RCaption2.rv",
+      "shared": "RText"
+    },
+    "RCaption2Strong": {
+      "component": "RCaption2Strong",
+      "react": "Caption2Strong",
+      "source": "src/typography/RCaption2Strong.rv",
+      "shared": "RText"
+    },
+    "RCard": {
+      "component": "RCard",
+      "react": "Card",
+      "source": "src/RCard.rv"
+    },
+    "RCardFooter": {
+      "component": "RCardFooter",
+      "react": "CardFooter",
+      "source": "src/RCardFooter.rv"
+    },
+    "RCardHeader": {
+      "component": "RCardHeader",
+      "react": "CardHeader",
+      "source": "src/RCardHeader.rv"
+    },
+    "RCardPreview": {
+      "component": "RCardPreview",
+      "react": "CardPreview",
+      "source": "src/RCardPreview.rv"
+    },
+    "RCheckbox": {
+      "component": "RCheckbox",
+      "react": "Checkbox",
+      "source": "src/RCheckbox.rv"
+    },
+    "RCompoundButton": {
+      "component": "RCompoundButton",
+      "react": "CompoundButton",
+      "source": "src/RCompoundButton.rv"
+    },
+    "RCounterBadge": {
+      "component": "RCounterBadge",
+      "react": "CounterBadge",
+      "source": "src/RCounterBadge.rv"
+    },
+    "RDialog": {
+      "component": "RDialog",
+      "react": "Dialog",
+      "source": "src/RDialog.rv"
+    },
+    "RDialogActions": {
+      "component": "RDialogActions",
+      "react": "DialogActions",
+      "source": "src/RDialogActions.rv"
+    },
+    "RDialogBody": {
+      "component": "RDialogBody",
+      "react": "DialogBody",
+      "source": "src/RDialogBody.rv"
+    },
+    "RDialogContent": {
+      "component": "RDialogContent",
+      "react": "DialogContent",
+      "source": "src/RDialogContent.rv"
+    },
+    "RDialogSurface": {
+      "component": "RDialogSurface",
+      "react": "DialogSurface",
+      "source": "src/RDialogSurface.rv"
+    },
+    "RDialogTitle": {
+      "component": "RDialogTitle",
+      "react": "DialogTitle",
+      "source": "src/RDialogTitle.rv"
+    },
+    "RDialogTrigger": {
+      "component": "RDialogTrigger",
+      "react": "DialogTrigger",
+      "source": "src/RDialogTrigger.rv"
+    },
+    "RDisplay": {
+      "component": "RDisplay",
+      "react": "Display",
+      "source": "src/typography/RDisplay.rv",
+      "shared": "RText"
+    },
+    "RDivider": {
+      "component": "RDivider",
+      "react": "Divider",
+      "source": "src/RDivider.rv"
+    },
+    "RDrawer": {
+      "component": "RDrawer",
+      "react": "Drawer",
+      "source": "src/RDrawer.rv"
+    },
+    "RDrawerBody": {
+      "component": "RDrawerBody",
+      "react": "DrawerBody",
+      "source": "src/RDrawerBody.rv"
+    },
+    "RDrawerFooter": {
+      "component": "RDrawerFooter",
+      "react": "DrawerFooter",
+      "source": "src/RDrawerFooter.rv"
+    },
+    "RDrawerHeader": {
+      "component": "RDrawerHeader",
+      "react": "DrawerHeader",
+      "source": "src/RDrawerHeader.rv"
+    },
+    "RDrawerHeaderTitle": {
+      "component": "RDrawerHeaderTitle",
+      "react": "DrawerHeaderTitle",
+      "source": "src/RDrawerHeaderTitle.rv"
+    },
+    "RField": {
+      "component": "RField",
+      "react": "Field",
+      "source": "src/RField.rv"
+    },
+    "RHighContrast": {
+      "component": "RHighContrast",
+      "react": null,
+      "source": "src/RHighContrast.rv",
+      "reference": "FluentProvider",
+      "shared": "RFluentProvider"
+    },
+    "RIcon": {
+      "component": "RIcon",
+      "react": null,
+      "source": "src/RIcon.rv",
+      "reference": "@fluentui/react-icons"
+    },
+    "RImage": {
+      "component": "RImage",
+      "react": "Image",
+      "source": "src/RImage.rv"
+    },
+    "RInlineDrawer": {
+      "component": "RInlineDrawer",
+      "react": "InlineDrawer",
+      "source": "src/RInlineDrawer.rv"
+    },
+    "RInput": {
+      "component": "RInput",
+      "react": "Input",
+      "source": "src/RInput.rv"
+    },
+    "RLabel": {
+      "component": "RLabel",
+      "react": "Label",
+      "source": "src/RLabel.rv"
+    },
+    "RLargeTitle": {
+      "component": "RLargeTitle",
+      "react": "LargeTitle",
+      "source": "src/typography/RLargeTitle.rv",
+      "shared": "RText"
+    },
+    "RMenu": {
+      "component": "RMenu",
+      "react": "Menu",
+      "source": "src/RMenu.rv"
+    },
+    "RMenuButton": {
+      "component": "RMenuButton",
+      "react": "MenuButton",
+      "source": "src/RMenuButton.rv"
+    },
+    "RMenuDivider": {
+      "component": "RMenuDivider",
+      "react": "MenuDivider",
+      "source": "src/RMenuDivider.rv"
+    },
+    "RMenuGroup": {
+      "component": "RMenuGroup",
+      "react": "MenuGroup",
+      "source": "src/RMenuGroup.rv"
+    },
+    "RMenuGroupHeader": {
+      "component": "RMenuGroupHeader",
+      "react": "MenuGroupHeader",
+      "source": "src/RMenuGroupHeader.rv"
+    },
+    "RMenuItem": {
+      "component": "RMenuItem",
+      "react": "MenuItem",
+      "source": "src/RMenuItem.rv"
+    },
+    "RMenuItemCheckbox": {
+      "component": "RMenuItemCheckbox",
+      "react": "MenuItemCheckbox",
+      "source": "src/RMenuItemCheckbox.rv"
+    },
+    "RMenuItemRadio": {
+      "component": "RMenuItemRadio",
+      "react": "MenuItemRadio",
+      "source": "src/RMenuItemRadio.rv"
+    },
+    "RMenuItemSwitch": {
+      "component": "RMenuItemSwitch",
+      "react": "MenuItemSwitch",
+      "source": "src/RMenuItemSwitch.rv"
+    },
+    "RMenuList": {
+      "component": "RMenuList",
+      "react": "MenuList",
+      "source": "src/RMenuList.rv"
+    },
+    "RMenuPopover": {
+      "component": "RMenuPopover",
+      "react": "MenuPopover",
+      "source": "src/RMenuPopover.rv"
+    },
+    "RMenuSubTrigger": {
+      "component": "RMenuSubTrigger",
+      "react": null,
+      "source": "src/RMenuSubTrigger.rv",
+      "reference": "MenuTrigger + MenuItem",
+      "shared": "RMenuItem"
+    },
+    "RMenuTrigger": {
+      "component": "RMenuTrigger",
+      "react": "MenuTrigger",
+      "source": "src/RMenuTrigger.rv"
+    },
+    "ROverlayDrawer": {
+      "component": "ROverlayDrawer",
+      "react": "OverlayDrawer",
+      "source": "src/ROverlayDrawer.rv"
+    },
+    "RPopover": {
+      "component": "RPopover",
+      "react": "Popover",
+      "source": "src/RPopover.rv"
+    },
+    "RPopoverSurface": {
+      "component": "RPopoverSurface",
+      "react": "PopoverSurface",
+      "source": "src/RPopoverSurface.rv"
+    },
+    "RPopoverTrigger": {
+      "component": "RPopoverTrigger",
+      "react": "PopoverTrigger",
+      "source": "src/RPopoverTrigger.rv"
+    },
+    "RPresenceBadge": {
+      "component": "RPresenceBadge",
+      "react": "PresenceBadge",
+      "source": "src/RPresenceBadge.rv"
+    },
+    "RProgressBar": {
+      "component": "RProgressBar",
+      "react": "ProgressBar",
+      "source": "src/RProgressBar.rv"
+    },
+    "RRadio": {
+      "component": "RRadio",
+      "react": "Radio",
+      "source": "src/RRadio.rv"
+    },
+    "RRadioGroup": {
+      "component": "RRadioGroup",
+      "react": "RadioGroup",
+      "source": "src/RRadioGroup.rv"
+    },
+    "RSelect": {
+      "component": "RSelect",
+      "react": "Select",
+      "source": "src/RSelect.rv"
+    },
+    "RSpinButton": {
+      "component": "RSpinButton",
+      "react": "SpinButton",
+      "source": "src/RSpinButton.rv"
+    },
+    "RSplitButton": {
+      "component": "RSplitButton",
+      "react": "SplitButton",
+      "source": "src/RSplitButton.rv"
+    },
+    "RSubtitle1": {
+      "component": "RSubtitle1",
+      "react": "Subtitle1",
+      "source": "src/typography/RSubtitle1.rv",
+      "shared": "RText"
+    },
+    "RSubtitle2": {
+      "component": "RSubtitle2",
+      "react": "Subtitle2",
+      "source": "src/typography/RSubtitle2.rv",
+      "shared": "RText"
+    },
+    "RSubtitle2Stronger": {
+      "component": "RSubtitle2Stronger",
+      "react": "Subtitle2Stronger",
+      "source": "src/typography/RSubtitle2Stronger.rv",
+      "shared": "RText"
+    },
+    "RSwitch": {
+      "component": "RSwitch",
+      "react": "Switch",
+      "source": "src/RSwitch.rv"
+    },
+    "RTab": {
+      "component": "RTab",
+      "react": "Tab",
+      "source": "src/RTab.rv"
+    },
+    "RTabList": {
+      "component": "RTabList",
+      "react": "TabList",
+      "source": "src/RTabList.rv"
+    },
+    "RText": {
+      "component": "RText",
+      "react": "Text",
+      "source": "src/typography/RText.rv"
+    },
+    "RTextarea": {
+      "component": "RTextarea",
+      "react": "Textarea",
+      "source": "src/RTextarea.rv"
+    },
+    "RTheme": {
+      "component": "RTheme",
+      "react": null,
+      "source": "src/RTheme.rv",
+      "reference": "FluentProvider",
+      "shared": "RFluentProvider"
+    },
+    "RTitle1": {
+      "component": "RTitle1",
+      "react": "Title1",
+      "source": "src/typography/RTitle1.rv",
+      "shared": "RText"
+    },
+    "RTitle2": {
+      "component": "RTitle2",
+      "react": "Title2",
+      "source": "src/typography/RTitle2.rv",
+      "shared": "RText"
+    },
+    "RTitle3": {
+      "component": "RTitle3",
+      "react": "Title3",
+      "source": "src/typography/RTitle3.rv",
+      "shared": "RText"
+    },
+    "RToggleButton": {
+      "component": "RToggleButton",
+      "react": "ToggleButton",
+      "source": "src/RToggleButton.rv"
+    },
+    "RTooltip": {
+      "component": "RTooltip",
+      "react": "Tooltip",
+      "source": "src/RTooltip.rv"
+    }
+  }
+}

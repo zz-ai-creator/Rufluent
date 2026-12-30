@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rufluent · Pixel comparison</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f6f7fa;color:#17203a;font:14px/1.5 "Segoe UI",sans-serif}
+main{max-width:1560px;margin:auto;padding:22px 3vw}
+header,nav,.columns,.actions{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+h1{margin:0;font-size:23px}h2{font-size:17px;margin:4px 0;overflow-wrap:anywhere}
+a{color:#4343b9;text-underline-offset:3px}
+button,input,select{font:inherit;color:inherit;border:1px solid #c5cbd8;background:white;border-radius:6px;padding:6px 10px;max-width:100%}
+button{cursor:pointer}button:disabled{opacity:.5;cursor:default}
+:focus-visible{outline:3px solid #6467eb;outline-offset:1px}
+#summary{font-size:16px;font-weight:600;margin:20px 0 4px}p{color:#526079;margin:4px 0 14px}
+section{background:#fff;border:1px solid #dfe3ed;padding:16px;border-radius:12px;margin-top:16px;min-width:0}
+nav input{flex:1;min-width:130px}
+#picker{flex:3;min-width:0;text-overflow:ellipsis}
+#metrics{font-variant-numeric:tabular-nums;line-height:1.9}
+.columns{align-items:stretch;display:grid;grid-template-columns:1fr 1fr}
+figure{margin:0;background:#f0f2f8;min-width:0;border-radius:8px;overflow:auto}
+figcaption{padding:9px 12px;background:#f9faff;font-weight:600}
+.layer{position:relative;width:max-content;max-width:100%;margin:auto}
+.layer img{display:block;max-width:100%;height:auto}
+.layer .overlay{position:absolute;inset:0;width:100%}
+.full .layer,.full .layer img{max-width:none}
+#mask[hidden],[hidden]{display:none}
+label{display:inline-flex;align-items:center;gap:5px}
+#errors{white-space:pre-wrap;overflow-wrap:anywhere}
+@media(max-width:720px){.columns{grid-template-columns:1fr}#picker{flex-basis:100%}}
+.zoom{position:relative;overflow:hidden;margin:auto;max-width:100%;width:100%}
+.zoom img{display:block;position:absolute;max-width:none;height:auto}
+.full .zoom{width:var(--raw);max-width:none}
+#region{min-width:0;flex:1 1 220px}
+#filters{justify-content:flex-start;margin:10px 0}
+#matches{color:#526079}
+.pickable .layer{cursor:zoom-in}
+.pickable .zoom{cursor:zoom-out}
+#view .actions{flex-wrap:wrap}
+</style>
+<main>
+<header><h1>Rufluent · Pixel comparison</h1><div><a hidden id="localized" href="regions.csv">Regions CSV</a> <a id="csv" href="frames.csv">CSV</a> · <a href="report.json">JSON</a></div></header>
+<div id="summary"></div><p id="policy"></p>
+<nav><input id="search" type="search" aria-label="Filter names" placeholder="Find a frame">
+<select id="scope" aria-label="Filter results">
+<option value="all">All frames</option><option value="flagged">Flagged</option>
+<option value="different">Any difference</option><option value="same">Identical</option></select>
+<select id="picker" aria-label="Select frame"></select>
+<button id="prev">Previous</button><button id="next">Next</button></nav>
+<section id="view">
+<div class="actions"><h2 id="name"></h2>
+<label><input id="highlight" type="checkbox">Show differences</label>
+<label><input id="full" type="checkbox">Actual size</label></div>
+<div id="filters" class="actions" hidden>
+<input id="findRegion" type="search" aria-label="Filter regions" placeholder="Find a region">
+<label><input id="flaggedOnly" type="checkbox">Flagged regions only</label>
+<select id="region" aria-label="Inspect region"></select>
+<button id="priorZone" disabled>Previous frame with this region</button>
+<button id="nextZone" disabled>Next frame with this region</button>
+<span id="matches" role="status"></span>
+</div>
+<p id="metrics"></p>
+<div class="columns" id="columns">
+<figure><figcaption><a id="web" target="_blank" rel="noopener">Chrome</a></figcaption>
+<div class="layer"><img id="reference" alt="Reference"></div></figure>
+<figure><figcaption><a id="native" target="_blank" rel="noopener">Rufluent</a></figcaption>
+<div class="layer"><img id="actual" alt="Native"><img id="mask" hidden class="overlay" alt="Difference mask"></div></figure>
+</div>
+</section>
+<p id="empty" hidden>No comparable frames match this filter.</p>
+<details id="invalid" hidden><summary>Missing or invalid inputs</summary><pre id="errors"></pre></details>
+</main>
+<script>
+'use strict'
+const {summary:s,frames,errors} = __REPORT__
+const el = id => document.getElementById(id)
+const fmt = n => n.toLocaleString('en-US')
+const pct = n => (n*100).toFixed(4)+'%'
+const desktop = s.mode === 'desktop'
+el('summary').textContent = fmt(s.compared)+' / '+fmt(s.inputs)+' compared · '+fmt(s.flagged)+' flagged · '+fmt(s.invalid)+' invalid · '+fmt(s.identical)+' identical'
+if(s.regions) {
+  el('localized').hidden=false
+  el('summary').textContent+=' · '+fmt(s.flaggedRegions)+' / '+fmt(s.regions)+' regions flagged'
+}
+el('policy').textContent = desktop ?
+  'Previous and current Gallery. Every changed RGB pixel is flagged and shown in red.' :
+  'Whole-frame diagnostic. Red marks pixels with a channel difference above 8. A frame is flagged above 1%. Component, focus and accessibility checks run separately.'
+if (desktop) el('web').textContent='Previous Gallery'
+if (errors.length) {
+  el('invalid').hidden=false
+  el('errors').textContent=JSON.stringify(errors,null,2)
+}
+if(s.regions) el('policy').textContent+=' Regions include a 4 CSS px margin. Click either image to inspect the smallest matching region. Click again to return.'+
+  (desktop?'':' Flat color samples allow a difference of 1.')
+el('csv').hidden=!frames.length
+let selected=[]
+// Region indexes and pixel coordinates can change with scale and layout.
+function adjacentZone(direction) {
+  const current=el('picker').selectedIndex
+  const active=selected[current]?.regions[el('region').value]
+  if (!active) return null
+  for(let i=current+direction;i>=0&&i<selected.length;i+=direction) {
+    const index=selected[i].regions.findIndex(zone=>zone.name===active.name&&
+      (!el('flaggedOnly').checked||zone.flagged))
+    if(index>=0) return {frame:i,region:index}
+  }
+  return null
+}
+function followZone(direction) {
+  const hit=adjacentZone(direction)
+  if(!hit) return
+  el('picker').selectedIndex=hit.frame
+  paint(hit.region)
+}
+el('priorZone').onclick=()=>followZone(-1)
+el('nextZone').onclick=()=>followZone(1)
+function inspectRegion() {
+  el('priorZone').disabled=!adjacentZone(-1)
+  el('nextZone').disabled=!adjacentZone(1)
+  const row=selected[el('picker').selectedIndex]
+  if (!row) return
+  const zone=row.regions[el('region').value]
+  const [l,t,r,b]=zone?zone.bounds:[0,0,row.width,row.height]
+  const info=zone||row
+  const area=zone?' · crop ['+zone.bounds.join(', ')+']':row.bbox?' · bounds ['+row.bbox.join(', ')+']':''
+  const flat=zone&&zone.flatPeak!=null?' · flat peak '+zone.flatPeak:''
+  el('metrics').textContent=(r-l)+' × '+(b-t)+' · '+fmt(info.different)+' changed · '+fmt(info.over8)+' above 8 ('+pct(info.ratio)+') · peak '+info.peak+flat+area
+  for(const holder of document.querySelectorAll('#columns figure div')) {
+    holder.className=zone?'zoom':'layer'
+    holder.style.cssText=zone?'aspect-ratio:'+(r-l)+'/'+(b-t)+';--raw:'+(r-l)+'px':''
+    for(const img of holder.children) {
+      img.style.cssText=zone?'width:'+(100*row.width/(r-l))+'%;left:'+(-100*l/(r-l))+'%;top:'+(-100*t/(b-t))+'%':''
+    }
+  }
+  el('mask').hidden=!row.mask||!el('highlight').checked
+  if (!el('mask').hidden) el('mask').src=row.mask
+}
+function paint(region='') {
+  const i=el('picker').selectedIndex
+  const row=selected[i]
+  el('prev').disabled=i<=0
+  el('next').disabled=i<0||i===selected.length-1
+  el('view').hidden=!row
+  el('empty').hidden=Boolean(row)
+  if (!row) return
+  el('name').textContent=row.id
+  el('filters').hidden=!row.regions.length
+  el('columns').classList.toggle('pickable',Boolean(row.regions.length))
+  el('reference').src=el('web').href=row.reference
+  el('actual').src=el('native').href=row.native
+  el('highlight').disabled=!row.mask
+  filterRegions(String(region))
+}
+function filterRegions(preferred) {
+  const row=selected[el('picker').selectedIndex]
+  const select=el('region')
+  const query=el('findRegion').value.trim().toLowerCase()
+  const active=typeof preferred==='string'?preferred:select.value
+  const options=[new Option('Full frame','')]
+  if(row) row.regions.forEach((zone,index)=>{
+    if(el('flaggedOnly').checked&&!zone.flagged) return
+    if(!zone.name.toLowerCase().includes(query)) return
+    const metric=desktop?fmt(zone.different)+' px':pct(zone.ratio)
+    options.push(new Option((zone.flagged?'! ':'')+zone.name+' · '+metric,String(index)))
+  })
+  select.replaceChildren(...options)
+  select.value=options.some(option=>option.value===active)?active:''
+  el('matches').textContent=fmt(options.length-1)+' matching regions'
+  inspectRegion()
+}
+function pickRegion(event) {
+  const holder=event.target.closest('figure div')
+  const row=selected[el('picker').selectedIndex]
+  if(!holder||!row||!row.regions.length) return
+  const select=el('region')
+  if(select.value!=='') {
+    select.value=''
+    inspectRegion()
+    return
+  }
+  const rect=holder.querySelector('img').getBoundingClientRect()
+  const x=(event.clientX-rect.left)*row.width/rect.width
+  const y=(event.clientY-rect.top)*row.height/rect.height
+  let area=Infinity, hit=''
+  for(const option of select.options) {
+    if(option.value==='') continue
+    const zone=row.regions[option.value]
+    const [l,t,r,b]=zone.bounds
+    if(l<=x&&x<r&&t<=y&&y<b&&zone.pixels<area) {
+      area=zone.pixels
+      hit=option.value
+    }
+  }
+  select.value=hit
+  inspectRegion()
+}
+el('columns').onclick=pickRegion
+el('findRegion').oninput=el('flaggedOnly').onchange=filterRegions
+function refresh() {
+  const query=el('search').value.toLowerCase()
+  const type=el('scope').value
+  selected=frames.filter(f=>f.id.toLowerCase().includes(query)&&
+    (type==='all'||(type==='flagged'&&f.flagged)||(type==='different'&&f.different)||(type==='same'&&!f.different)))
+  el('picker').replaceChildren(...selected.map((f,i)=>new Option(
+    (f.flagged?'! ':'')+(desktop?fmt(f.different)+' px':pct(f.ratio))+' · '+f.id,i)))
+  paint()
+}
+function move(n){el('picker').selectedIndex+=n;paint()}
+el('prev').onclick=()=>move(-1)
+el('next').onclick=()=>move(1)
+el('scope').onchange=el('search').oninput=refresh
+el('picker').onchange=()=>paint()
+el('region').onchange=el('highlight').onchange=inspectRegion
+el('full').onchange=()=>el('columns').classList.toggle('full',el('full').checked)
+refresh()
+</script>
+</html>

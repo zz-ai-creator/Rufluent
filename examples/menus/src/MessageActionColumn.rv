@@ -1,0 +1,35 @@
+<template>
+  <div class="column">
+    <RMessageBarActions>
+      <RMenuButton class="action">إعدادات مساحة العمل المشتركة للفريق</RMenuButton>
+    </RMessageBarActions>
+    <RMessageBarActions>
+      <RMenuButton class="action" appearance="primary"><template #icon><svg class="tile" viewBox="0 0 20 20"><path fill="currentColor" d="M4 4H16V16H4Z"/></svg></template>שיתוף מסמכי הפרויקט עם הצוות שלי</RMenuButton>
+    </RMessageBarActions>
+    <RMessageBarActions>
+      <RMenuButton class="action" size="medium"><template #icon><svg class="tile" viewBox="0 0 20 20"><path fill="currentColor" d="M4 4H16V16H4Z"/></svg></template>Manage project notifications</RMenuButton>
+    </RMessageBarActions>
+    <RMessageBarActions>
+      <RMenuButton class="action" size="large"><template #icon><svg class="tile" viewBox="0 0 20 20"><path fill="currentColor" d="M4 4H16V16H4Z"/></svg></template>גישה לקבצים ולתיקיות משותפים</RMenuButton>
+    </RMessageBarActions>
+    <RMessageBarActions>
+      <RMenuButton class="action" appearance="subtle">تصدير التقارير الشهرية بصيغة PDF</RMenuButton>
+    </RMessageBarActions>
+    <RMessageBarActions>
+      <RMenuButton class="action" :disabled="true">מסמכים שנערכו לאחרונה (2026)</RMenuButton>
+    </RMessageBarActions>
+    <RMessageBarActions>
+      <RMenuButton class="action">ملفات</RMenuButton>
+    </RMessageBarActions>
+  </div>
+</template>
+<script lang="rust">
+use rufluent::views::{RMenuButton, RMessageBarActions};
+#[derive(Default)]
+struct State {}
+</script>
+<style scoped>
+.column { display: flex; flex-direction: column; gap: 8px; width: 226px; }
+.action { width: 100%; }
+.tile { width: 1em; height: 1em; }
+</style>

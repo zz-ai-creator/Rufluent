@@ -1,0 +1,99 @@
+<template>
+  <div class="box" :id="box_id" :role="box_role" tabindex="0" :aria-label="aria_label"
+    :aria-activedescendant="provide_box_active" @click="clicked" @keydown="navigate"><slot/></div>
+</template>
+<script lang="rust">
+struct Props {
+    aria_label: Option<String>, multiselect: Option<bool>, disable_auto_focus: Option<bool>,
+    selected_options: Option<Vec<String>>, default_selected_options: Option<Vec<String>>,
+}
+struct State { box_id: String, active: Option<String>, local: Vec<String> }
+impl Default for State {
+    fn default() -> Self {
+        use std::sync::atomic::{AtomicU64, Ordering};
+        static NEXT: AtomicU64 = AtomicU64::new(1);
+        Self { box_id: format!("listbox-{}", NEXT.fetch_add(1,Ordering::Relaxed)), active: None, local: vec![] }
+    }
+}
+enum Emit { UpdateSelectedOptions(Vec<String>), OptionSelect(String, Vec<String>) }
+fn provide_box_multiple(props: &Props) -> bool { props.multiselect.unwrap_or(false) }
+fn box_role(props: &Props) -> String {
+    if provide_box_multiple(props) { "menu" } else { "listbox" }.into()
+}
+fn mounted(state: &mut State, props: &Props, tasks: &mut Tasks<State>) {
+    state.local = props.default_selected_options.clone().unwrap_or_default();
+    if props.disable_auto_focus.unwrap_or(false) { return; }
+    let doc = tasks.host().document();
+    let selected = state.provide_box_selection(props);
+    let single = !provide_box_multiple(props);
+    tasks.after_frame("options", move |state| {
+        if state.active.is_some() { return; }
+        let Some(root) = doc.get_element_by_id(&state.box_id) else { return; };
+        let Ok(rows) = root.query_selector_all(".boxOption") else { return; };
+        state.active = if single && !selected.is_empty() {
+            let target = format!("{}-{}",state.box_id,selected[0]);
+            rows.iter().find(|el| el.id() == target).map(|el| el.id().to_string())
+        } else {
+            rows.first().map(|el| el.id().to_string())
+        };
+    }).unwrap();
+}
+impl State {
+    fn provide_box_owner(&self) -> String { self.box_id.clone() }
+    fn provide_box_active(&self) -> Option<String> { self.active.clone() }
+    fn provide_box_selection(&self, props: &Props) -> Vec<String> {
+        props.selected_options.as_ref().unwrap_or(&self.local).clone()
+    }
+    fn select(&mut self, id: String, props: &Props) -> Vec<Emit> {
+        let Some(value) = id.strip_prefix(&format!("{}-",self.box_id)).map(str::to_owned) else { return vec![]; };
+        self.active = Some(id);
+        let next = if provide_box_multiple(props) {
+            crate::picker::toggle_option(self.provide_box_selection(props), &value)
+        } else { vec![value.clone()] };
+        if props.selected_options.is_none() { self.local = next.clone(); }
+        vec![Emit::UpdateSelectedOptions(next.clone()), Emit::OptionSelect(value,next)]
+    }
+    fn clicked(&mut self, event: PointerEvent, props: &Props) -> Vec<Emit> {
+        if event.default_prevented() { return vec![]; }
+        for part in event.composed_path() {
+            let Some(node) = part.as_element() else { continue; };
+            if node.id() == self.box_id { break; }
+            if !node.matches(".boxOption").unwrap_or(false) { continue; }
+            if node.get_attribute("aria-disabled").as_deref() == Some("true") {
+                event.prevent_default();
+                break;
+            }
+            return self.select(node.id().to_string(),props);
+        }
+        vec![]
+    }
+    fn navigate(&mut self, event: KeyboardEvent, props: &Props, tasks: &mut Tasks<Self>) -> Vec<Emit> {
+        if event.default_prevented() { return vec![]; }
+        let Some(root) = tasks.host().document().get_element_by_id(&self.box_id) else { return vec![]; };
+        let Ok(rows) = root.query_selector_all(".boxOption") else { return vec![]; };
+        if rows.is_empty() { return vec![]; }
+        let index = rows.iter().position(|el| Some(el.id()) == self.active);
+        let last = rows.len()-1;
+        let next = match event.keyboard().key.as_str() {
+            "Home" | "PageUp" => 0,
+            "End" | "PageDown" => last,
+            "ArrowUp" => index.unwrap_or(0).saturating_sub(1),
+            "ArrowDown" => index.map_or(0,|n| (n+1).min(last)),
+            "Enter" | " " => {
+                event.prevent_default();
+                let Some(i) = index else { return vec![]; };
+                if rows[i].get_attribute("aria-disabled").as_deref() == Some("true") { return vec![]; }
+                return self.select(rows[i].id().to_string(),props);
+            }
+            _ => return vec![],
+        };
+        event.prevent_default();
+        self.active = Some(rows[next].id().to_string());
+        vec![]
+    }
+}
+</script>
+<style scoped src="./listbox.css"></style>
+<style scoped>
+.box:focus-visible :deep(.optionRing) { border-color: light-dark(#000000,#ffffff); }
+</style>

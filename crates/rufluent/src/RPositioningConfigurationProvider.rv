@@ -1,0 +1,9 @@
+<template>
+  <slot/>
+</template>
+<script lang="rust">
+#[derive(Default)]
+struct State {}
+struct Props { positioning: Option<String> }
+fn provide_positioning_override(props: &Props) -> Option<String> { props.positioning.clone() }
+</script>

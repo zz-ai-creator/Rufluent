@@ -1,0 +1,62 @@
+<template>
+  <div class="preview">
+    <div class="line">
+      <RBody1Strong>{{ caption }}</RBody1Strong>
+      <RInfoButton aria-label="About shared sizes" info="Quarter stays medium and the square stays 32 pixels wide."/>
+      <RButton @click="toggle()">Change size</RButton>
+    </div>
+    <div class="line">
+      <RBreadcrumbProvider :size="scale">
+        <RBreadcrumbButton :current="at_reports" @click="reports()">Reports</RBreadcrumbButton>
+        <RBreadcrumbProvider size="medium">
+          <RBreadcrumbButton :current="at_quarter" @click="quarter()">Quarter</RBreadcrumbButton>
+        </RBreadcrumbProvider>
+        <RBreadcrumbButton :current="at_summary" @click="summary()">Summary</RBreadcrumbButton>
+      </RBreadcrumbProvider>
+      <RBody1>Viewing {{ section }}</RBody1>
+    </div>
+    <div class="line">
+      <div class="people">
+        <RAvatarGroupProvider :size="avatar" layout="spread">
+          <RAvatarGroupItem name="Ada Lovelace"/>
+          <RAvatarGroupItem name="Grace Hopper"/>
+        </RAvatarGroupProvider>
+      </div>
+      <RSkeletonContextProvider :size="extent" shape="circle" animation="pulse">
+        <RSkeletonItem/>
+        <RSkeletonContextProvider :size="32" shape="square"><RSkeletonItem/></RSkeletonContextProvider>
+        <RSkeletonItem/>
+      </RSkeletonContextProvider>
+    </div>
+  </div>
+</template>
+<script lang="rust">
+use rufluent::views::{RBody1, RBody1Strong, RInfoButton, RButton, RBreadcrumbButton,
+    RBreadcrumbProvider, RAvatarGroupProvider, RAvatarGroupItem, RSkeletonContextProvider, RSkeletonItem};
+
+#[derive(Default)]
+struct State { compact: bool, selected: String }
+impl State {
+    fn toggle(&mut self) { self.compact = !self.compact; }
+    fn reports(&mut self) { self.selected = "Reports".into(); }
+    fn quarter(&mut self) { self.selected = "Quarter".into(); }
+    fn summary(&mut self) { self.selected = "Summary".into(); }
+    fn at_reports(&self) -> bool { self.selected == "Reports" }
+    fn at_quarter(&self) -> bool { self.selected == "Quarter" }
+    fn at_summary(&self) -> bool { self.selected.is_empty() || self.selected == "Summary" }
+    fn section(&self) -> String {
+        if self.selected.is_empty() { "Summary".into() } else { self.selected.clone() }
+    }
+    fn caption(&self) -> String {
+        if self.compact { "Shared sizes · Small" } else { "Shared sizes · Large" }.into()
+    }
+    fn scale(&self) -> String { if self.compact { "small" } else { "large" }.into() }
+    fn avatar(&self) -> i32 { if self.compact { 24 } else { 40 } }
+    fn extent(&self) -> i32 { if self.compact { 24 } else { 48 } }
+}
+</script>
+<style scoped>
+.preview { display: flex; flex-direction: column; gap: 12px; padding: 20px 24px; background: light-dark(#ffffff,#292929); }
+.line { display: flex; align-items: center; gap: 12px; }
+.people { display: flex; align-items: center; margin-right: 12px; }
+</style>

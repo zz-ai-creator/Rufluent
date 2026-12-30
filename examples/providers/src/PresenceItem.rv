@@ -1,0 +1,19 @@
+<template>
+  <div class="item" :id="identity"><span>{{ label }}</span></div>
+</template>
+<script lang="rust">
+struct Props { name: String }
+struct Inject { presence_visible: Vec<String>, presence_appearing: Vec<String> }
+#[derive(Default)]
+struct State {}
+fn identity(props: &Props) -> String { format!("item-{}",props.name) }
+fn label(props: &Props, ctx: &Inject) -> String {
+    let phase=if !ctx.presence_visible.contains(&props.name) { "exit" }
+        else if ctx.presence_appearing.contains(&props.name) { "enter" }
+        else { "stay" };
+    format!("{} {}",props.name,phase)
+}
+</script>
+<style scoped>
+.item { display:flex; align-items:center; width:160px; height:28px; }
+</style>

@@ -1,0 +1,101 @@
+<template>
+  <window title="Avatars" width="896px" height="584px">
+    <div class="stack">
+      <div class="row">
+        <RAvatar name="Alex A0" :size="16" shape="circular" color="neutral"/>
+        <RAvatar name="Alex B0" :size="20" shape="circular" color="neutral"/>
+        <RAvatar name="Alex C0" :size="24" shape="circular" color="neutral"/>
+        <RAvatar name="Alex D0" :size="28" shape="circular" color="neutral"/>
+        <RAvatar name="Alex E0" :size="32" shape="circular" color="neutral"/>
+        <RAvatar name="Alex F0" :size="40" shape="circular" color="neutral"/>
+        <RAvatar name="Alex G0" :size="48" shape="circular" color="neutral"/>
+        <RAvatar name="Alex H0" :size="56" shape="circular" color="neutral"/>
+        <RAvatar name="Alex I0" :size="64" shape="circular" color="neutral"/>
+        <RAvatar name="Alex J0" :size="72" shape="circular" color="neutral"/>
+        <RAvatar name="Alex K0" :size="96" shape="circular" color="neutral"/>
+        <RAvatar name="Alex L0" :size="128" shape="circular" color="neutral"/>
+      </div>
+      <div class="row">
+        <RAvatar name="Alex A1" :size="16" shape="square" color="brand"/>
+        <RAvatar name="Alex B1" :size="20" shape="square" color="brand"/>
+        <RAvatar name="Alex C1" :size="24" shape="square" color="brand"/>
+        <RAvatar name="Alex D1" :size="28" shape="square" color="brand"/>
+        <RAvatar name="Alex E1" :size="32" shape="square" color="brand"/>
+        <RAvatar name="Alex F1" :size="40" shape="square" color="brand"/>
+        <RAvatar name="Alex G1" :size="48" shape="square" color="brand"/>
+        <RAvatar name="Alex H1" :size="56" shape="square" color="brand"/>
+        <RAvatar name="Alex I1" :size="64" shape="square" color="brand"/>
+        <RAvatar name="Alex J1" :size="72" shape="square" color="brand"/>
+        <RAvatar name="Alex K1" :size="96" shape="square" color="brand"/>
+        <RAvatar name="Alex L1" :size="128" shape="square" color="brand"/>
+      </div>
+      <div class="row">
+        <RAvatar name="Color dark-red" color="dark-red" :size="40"/>
+        <RAvatar name="Color cranberry" color="cranberry" :size="40"/>
+        <RAvatar name="Color red" color="red" :size="40"/>
+        <RAvatar name="Color pumpkin" color="pumpkin" :size="40"/>
+        <RAvatar name="Color peach" color="peach" :size="40"/>
+        <RAvatar name="Color marigold" color="marigold" :size="40"/>
+        <RAvatar name="Color gold" color="gold" :size="40"/>
+        <RAvatar name="Color brass" color="brass" :size="40"/>
+        <RAvatar name="Color brown" color="brown" :size="40"/>
+        <RAvatar name="Color forest" color="forest" :size="40"/>
+      </div>
+      <div class="row">
+        <RAvatar name="Color seafoam" color="seafoam" :size="40"/>
+        <RAvatar name="Color dark-green" color="dark-green" :size="40"/>
+        <RAvatar name="Color light-teal" color="light-teal" :size="40"/>
+        <RAvatar name="Color teal" color="teal" :size="40"/>
+        <RAvatar name="Color steel" color="steel" :size="40"/>
+        <RAvatar name="Color blue" color="blue" :size="40"/>
+        <RAvatar name="Color royal-blue" color="royal-blue" :size="40"/>
+        <RAvatar name="Color cornflower" color="cornflower" :size="40"/>
+        <RAvatar name="Color navy" color="navy" :size="40"/>
+        <RAvatar name="Color lavender" color="lavender" :size="40"/>
+      </div>
+      <div class="row">
+        <RAvatar name="Color purple" color="purple" :size="40"/>
+        <RAvatar name="Color grape" color="grape" :size="40"/>
+        <RAvatar name="Color lilac" color="lilac" :size="40"/>
+        <RAvatar name="Color pink" color="pink" :size="40"/>
+        <RAvatar name="Color magenta" color="magenta" :size="40"/>
+        <RAvatar name="Color plum" color="plum" :size="40"/>
+        <RAvatar name="Color beige" color="beige" :size="40"/>
+        <RAvatar name="Color mink" color="mink" :size="40"/>
+        <RAvatar name="Color platinum" color="platinum" :size="40"/>
+        <RAvatar name="Color anchor" color="anchor" :size="40"/>
+      </div>
+      <div class="row">
+        <RAvatar name="Ada Lovelace"/>
+        <RAvatar name="Andrew West" color="colorful"/>
+        <RAvatar name="Maya Lin" color="colorful" id-for-color="sample"/>
+        <RAvatar name="Rae Grey" initials="RGX" :size="48"/>
+        <RAvatar name="Photo" image="./bands.svg" :size="48"/>
+        <RAvatar name="Broken image" image="./missing.png" :size="48"/>
+        <RAvatar name="张伟" :size="16"/>
+        <RAvatar name="山田太郎" :size="24"/>
+        <RAvatar name="نور" :size="40"/>
+        <RAvatar name="123456" :size="56"/>
+        <RAvatar name="홍길동" :size="72"/>
+      </div>
+    </div>
+  </window>
+</template>
+<script lang="rust">
+use rufluent::views::RAvatar;
+#[derive(Default)]
+struct State {}
+</script>
+<style scoped>
+.stack {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 16px;
+  box-sizing: border-box;
+  color-scheme: light dark;
+  height: 100%;
+  background: light-dark(#ffffff,#292929);
+}
+.row { display: flex; align-items: center; gap: 16px; }
+</style>

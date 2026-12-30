@@ -1,0 +1,59 @@
+<template>
+  <window title="Accordion" width="360px" height="480px">
+    <div class="page">
+      <RAccordion :default-open-items="initial" @item-toggle="record">
+        <RAccordionItem value="Account">
+          <RAccordionHeader size="small">Account</RAccordionHeader>
+          <RAccordionPanel><span>Account details</span></RAccordionPanel>
+        </RAccordionItem>
+        <RAccordionItem value="Blocked" :disabled="true">
+          <RAccordionHeader size="small">Blocked</RAccordionHeader>
+          <RAccordionPanel><span>Blocked details</span></RAccordionPanel>
+        </RAccordionItem>
+        <RAccordionItem value="Files">
+          <RAccordionHeader size="small">Files</RAccordionHeader>
+          <RAccordionPanel><span>Files details</span></RAccordionPanel>
+        </RAccordionItem>
+      </RAccordion>
+      <RAccordion :multiple="true" :collapsible="true" @item-toggle="record">
+        <RAccordionItem value="News">
+          <RAccordionHeader expand-icon-position="end">News</RAccordionHeader>
+          <RAccordionPanel><span>News details</span></RAccordionPanel>
+        </RAccordionItem>
+        <RAccordionItem value="Tasks">
+          <RAccordionHeader expand-icon-position="end">Tasks</RAccordionHeader>
+          <RAccordionPanel><span>Tasks details</span></RAccordionPanel>
+        </RAccordionItem>
+      </RAccordion>
+      <RAccordion :open-items="fixed" :collapsible="true" @item-toggle="record">
+        <RAccordionItem value="Daily">
+          <RAccordionHeader size="large">Daily</RAccordionHeader>
+          <RAccordionPanel><span>Daily details</span></RAccordionPanel>
+        </RAccordionItem>
+        <RAccordionItem value="Weekly">
+          <RAccordionHeader size="extra-large">Weekly</RAccordionHeader>
+          <RAccordionPanel><span>Weekly details</span></RAccordionPanel>
+        </RAccordionItem>
+      </RAccordion>
+      <span>History {{ history }}.</span>
+    </div>
+  </window>
+</template>
+<script lang="rust">
+use rufluent::views::{RAccordion, RAccordionItem, RAccordionHeader, RAccordionPanel};
+#[derive(Default)]
+struct State { history: String }
+impl State {
+    fn initial(&self) -> Option<Vec<String>> { Some(vec!["Account".into(), "Files".into()]) }
+    fn fixed(&self) -> Option<Vec<String>> { Some(vec!["Daily".into()]) }
+    fn record(&mut self, value: String, items: Vec<String>) {
+        for v in std::iter::once(value).chain(items) {
+            if let Some(c) = v.chars().next() { self.history.push(c); }
+        }
+        self.history.push('|');
+    }
+}
+</script>
+<style scoped>
+.page { display: flex; flex-direction: column; gap: 12px; padding: 16px; height: 100%; color-scheme: light dark; background: light-dark(#ffffff,#292929); color: light-dark(#242424,#ffffff); font-family: "Segoe UI"; font-size: 14px; line-height: 20px; }
+</style>

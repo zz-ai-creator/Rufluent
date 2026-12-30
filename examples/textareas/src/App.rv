@@ -1,0 +1,109 @@
+<template>
+  <window title="Textareas" width="720px" height="660px">
+    <div class="stack">
+      <div class="row">
+        <div class="item"><RTextarea @input="track" label="Normal1" placeholder="Normal1" size="small" appearance="outline" v-model="normal1"/></div>
+        <div class="item"><RTextarea @input="track" label="Disabled1" placeholder="Disabled1" size="small" appearance="outline" :disabled="true"/></div>
+        <div class="item"><RTextarea @input="track" label="Locked1" placeholder="Locked1" size="small" appearance="outline" :read-only="true" :model-value="locked"/></div>
+        <div class="item"><RTextarea @input="track" label="Invalid1" placeholder="Invalid1" size="small" appearance="outline" :invalid="true"/></div>
+      </div>
+      <div class="row">
+        <div class="item"><RTextarea @input="track" label="Normal2" placeholder="Normal2" size="medium" appearance="outline" v-model="normal2"/></div>
+        <div class="item"><RTextarea @input="track" label="Disabled2" placeholder="Disabled2" size="medium" appearance="outline" :disabled="true"/></div>
+        <div class="item"><RTextarea @input="track" label="Locked2" placeholder="Locked2" size="medium" appearance="outline" :read-only="true" :model-value="locked"/></div>
+        <div class="item"><RTextarea @input="track" label="Invalid2" placeholder="Invalid2" size="medium" appearance="outline" :invalid="true"/></div>
+      </div>
+      <div class="row">
+        <div class="item"><RTextarea @input="track" label="Normal3" placeholder="Normal3" size="large" appearance="outline" v-model="normal3"/></div>
+        <div class="item"><RTextarea @input="track" label="Disabled3" placeholder="Disabled3" size="large" appearance="outline" :disabled="true"/></div>
+        <div class="item"><RTextarea @input="track" label="Locked3" placeholder="Locked3" size="large" appearance="outline" :read-only="true" :model-value="locked"/></div>
+        <div class="item"><RTextarea @input="track" label="Invalid3" placeholder="Invalid3" size="large" appearance="outline" :invalid="true"/></div>
+      </div>
+      <div class="row">
+        <div class="item"><RTextarea @input="track" label="Normal4" placeholder="Normal4" size="small" appearance="filled-darker" v-model="normal4"/></div>
+        <div class="item"><RTextarea @input="track" label="Disabled4" placeholder="Disabled4" size="small" appearance="filled-darker" :disabled="true"/></div>
+        <div class="item"><RTextarea @input="track" label="Locked4" placeholder="Locked4" size="small" appearance="filled-darker" :read-only="true" :model-value="locked"/></div>
+        <div class="item"><RTextarea @input="track" label="Invalid4" placeholder="Invalid4" size="small" appearance="filled-darker" :invalid="true"/></div>
+      </div>
+      <div class="row">
+        <div class="item"><RTextarea @input="track" label="Normal5" placeholder="Normal5" size="medium" appearance="filled-darker" v-model="normal5"/></div>
+        <div class="item"><RTextarea @input="track" label="Disabled5" placeholder="Disabled5" size="medium" appearance="filled-darker" :disabled="true"/></div>
+        <div class="item"><RTextarea @input="track" label="Locked5" placeholder="Locked5" size="medium" appearance="filled-darker" :read-only="true" :model-value="locked"/></div>
+        <div class="item"><RTextarea @input="track" label="Invalid5" placeholder="Invalid5" size="medium" appearance="filled-darker" :invalid="true"/></div>
+      </div>
+      <div class="row">
+        <div class="item"><RTextarea @input="track" label="Normal6" placeholder="Normal6" size="large" appearance="filled-darker" v-model="normal6"/></div>
+        <div class="item"><RTextarea @input="track" label="Disabled6" placeholder="Disabled6" size="large" appearance="filled-darker" :disabled="true"/></div>
+        <div class="item"><RTextarea @input="track" label="Locked6" placeholder="Locked6" size="large" appearance="filled-darker" :read-only="true" :model-value="locked"/></div>
+        <div class="item"><RTextarea @input="track" label="Invalid6" placeholder="Invalid6" size="large" appearance="filled-darker" :invalid="true"/></div>
+      </div>
+      <div class="row">
+        <div class="item"><RTextarea @input="track" label="Normal7" placeholder="Normal7" size="small" appearance="filled-lighter" v-model="normal7"/></div>
+        <div class="item"><RTextarea @input="track" label="Disabled7" placeholder="Disabled7" size="small" appearance="filled-lighter" :disabled="true"/></div>
+        <div class="item"><RTextarea @input="track" label="Locked7" placeholder="Locked7" size="small" appearance="filled-lighter" :read-only="true" :model-value="locked"/></div>
+        <div class="item"><RTextarea @input="track" label="Invalid7" placeholder="Invalid7" size="small" appearance="filled-lighter" :invalid="true"/></div>
+      </div>
+      <div class="row">
+        <div class="item"><RTextarea @input="track" label="Normal8" placeholder="Normal8" size="medium" appearance="filled-lighter" v-model="normal8"/></div>
+        <div class="item"><RTextarea @input="track" label="Disabled8" placeholder="Disabled8" size="medium" appearance="filled-lighter" :disabled="true"/></div>
+        <div class="item"><RTextarea @input="track" label="Locked8" placeholder="Locked8" size="medium" appearance="filled-lighter" :read-only="true" :model-value="locked"/></div>
+        <div class="item"><RTextarea @input="track" label="Invalid8" placeholder="Invalid8" size="medium" appearance="filled-lighter" :invalid="true"/></div>
+      </div>
+      <div class="row">
+        <div class="item"><RTextarea @input="track" label="Normal9" placeholder="Normal9" size="large" appearance="filled-lighter" v-model="normal9"/></div>
+        <div class="item"><RTextarea @input="track" label="Disabled9" placeholder="Disabled9" size="large" appearance="filled-lighter" :disabled="true"/></div>
+        <div class="item"><RTextarea @input="track" label="Locked9" placeholder="Locked9" size="large" appearance="filled-lighter" :read-only="true" :model-value="locked"/></div>
+        <div class="item"><RTextarea @input="track" label="Invalid9" placeholder="Invalid9" size="large" appearance="filled-lighter" :invalid="true"/></div>
+      </div>
+      <text class="history">{{ history }}</text>
+    </div>
+  </window>
+</template>
+<script lang="rust">
+use rufluent::views::RTextarea;
+#[derive(Default)]
+struct State {
+    history: String,
+    locked: String,
+    normal1: String,
+    normal2: String,
+    normal3: String,
+    normal4: String,
+    normal5: String,
+    normal6: String,
+    normal7: String,
+    normal8: String,
+    normal9: String,
+}
+fn init() -> State { State { locked: "Read only".into(), ..Default::default() } }
+impl State {
+    fn track(&mut self, event: InputEvent) {
+        let value = event.target().value.clone().expect("editor value");
+        if event.event_type() != "input" || !event.bubbles() || event.cancelable() {
+            self.history.push_str("invalid");
+        }
+        self.history.push_str(&value.replace('\n', "/"));
+        self.history.push('|');
+    }
+}
+</script>
+<style scoped>
+.history { position: absolute; left: 16px; bottom: 0; font-size: 10px; line-height: 12px; }
+.stack {
+  position: relative;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 16px;
+  height: 100%;
+  color-scheme: light dark;
+  background: light-dark(#ffffff,#292929);
+  color: light-dark(#242424,#ffffff);
+  font-family: "Segoe UI";
+  font-size: 14px;
+  line-height: 20px;
+}
+.row { display: flex; gap: 16px; }
+.item { width: 160px; }
+</style>

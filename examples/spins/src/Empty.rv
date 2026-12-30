@@ -1,0 +1,52 @@
+<template>
+  <window title="Empty spin editors" width="272px" height="280px">
+    <div class="stack" @focusin="entered" @focusout="departed">
+      <RSpinButton label="Amount" input-id="Amount" :empty="is_empty" :value="amount" :min="3" :max="7" @update:value="accept" @update:display-value="typed"/>
+      <RSpinButton label="Pending" input-id="Pending" empty display-value="Pending" :min="3" :max="7" @update:value="decline" @update:display-value="edited"/>
+      <RSpinButton label="Local" input-id="Local" default-empty :min="3" :max="7" @update:value="local"/>
+      <RSpinButton label="Free" input-id="Free" default-empty :step="0.25" @update:value="free"/>
+      <button type="button" @click="reset()">Reset</button>
+      <text>Focus {{ focus }}.</text>
+      <text>History {{ history }}.</text>
+    </div>
+  </window>
+</template>
+<script lang="rust">
+use rufluent::views::RSpinButton;
+#[derive(Default)]
+struct State {
+    value: Option<f64>,
+    history: String,
+    focus: String,
+}
+impl State {
+    fn entered(&mut self, event: FocusEvent) { self.record("+", event); }
+    fn departed(&mut self, event: FocusEvent) { self.record("-", event); }
+    fn record(&mut self, edge: &str, event: FocusEvent) {
+        self.focus.push_str(edge);
+        if let Some(node) = event.target().as_element() {
+            if node.matches("input").unwrap_or(false) { self.focus.push('I'); }
+            else if node.matches("button").unwrap_or(false) { self.focus.push('B'); }
+            let field = node.closest(".spin").ok().flatten()
+                .and_then(|root| root.query_selector("input").ok().flatten());
+            self.focus.push_str(&field.map(|input| input.id()).unwrap_or_else(|| "_".into()));
+            if node.has_attribute("disabled") { self.focus.push('!'); }
+        }
+    }
+    fn amount(&self) -> Option<f64> { self.value }
+    fn is_empty(&self) -> bool { self.value.is_none() }
+    fn reset(&mut self) { self.value = None; }
+    fn accept(&mut self, value: f64) {
+        self.value = Some(value);
+        self.history.push_str(&format!("A[{value}]"));
+    }
+    fn decline(&mut self, value: f64) { self.history.push_str(&format!("P[{value}]")); }
+    fn typed(&mut self, text: String) { self.history.push_str(&format!("AT[{text}]")); }
+    fn edited(&mut self, text: String) { self.history.push_str(&format!("T[{text}]")); }
+    fn local(&mut self, value: f64) { self.history.push_str(&format!("L[{value}]")); }
+    fn free(&mut self, value: f64) { self.history.push_str(&format!("F[{value}]")); }
+}
+</script>
+<style scoped>
+.stack { display: flex; flex-direction: column; gap: 12px; padding: 16px; }
+</style>

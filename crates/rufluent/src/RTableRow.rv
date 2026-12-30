@@ -1,0 +1,26 @@
+<template>
+  <tr :data-appearance="appearance" :data-size="density" :class="{ heading: heading }"><slot/></tr>
+</template>
+<script lang="rust">
+struct Props { appearance: Option<String> }
+struct Inject { table_size: Option<String>, table_heading: Option<bool> }
+#[derive(Default)]
+struct State {}
+fn density(ctx: &Inject) -> String { ctx.table_size.clone().unwrap_or_default() }
+fn heading(ctx: &Inject) -> bool { ctx.table_heading.unwrap_or(false) }
+</script>
+<style scoped>
+tr { display: table-row; color: var(--colorNeutralForeground1); border-bottom: 1px solid var(--colorNeutralStroke2); }
+[data-size="extra-small"] { font-size: 12px; border-bottom: 0; }
+[data-appearance="brand"] { background-color: var(--colorBrandBackground2); border-bottom-color: var(--colorTransparentStrokeInteractive); }
+[data-appearance="neutral"] { background-color: var(--colorSubtleBackgroundSelected); color: var(--colorNeutralForeground1Hover); border-bottom-color: var(--colorNeutralStrokeOnBrand); }
+tr:hover { background-color: var(--colorSubtleBackgroundHover); color: var(--colorNeutralForeground1Hover); }
+tr:active { background-color: var(--colorSubtleBackgroundPressed); color: var(--colorNeutralForeground1Pressed); }
+[data-appearance="brand"]:active { background-color: var(--colorBrandBackground2); color: var(--colorNeutralForeground1); }
+[data-appearance="neutral"]:active { background-color: var(--colorSubtleBackgroundSelected); }
+.heading:hover { background-color: transparent; }
+tr:hover :deep(.selection),
+tr:focus-within:input-modality(keyboard) :deep(.selection),
+tr:hover :deep(.cellActions),
+tr:focus-within:input-modality(keyboard) :deep(.cellActions) { opacity: 1; }
+</style>

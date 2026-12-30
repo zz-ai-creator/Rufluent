@@ -1,0 +1,51 @@
+<template>
+  <div class="column">
+    <RMenuList aria-label="Document actions" :has-icons="true" :has-checkmarks="true">
+      <RMenuSplitGroup aria-label="Open actions">
+        <RMenuItem>Open</RMenuItem>
+        <RMenuSubTrigger label="More"/>
+      </RMenuSplitGroup>
+      <RMenuSplitGroup aria-label="Save actions">
+        <RMenuItem>Save<template #subText>On this device</template></RMenuItem>
+        <RMenuSubTrigger :disabled="true" label="Save options">
+          Options
+          <template #submenuIndicator>
+            <svg class="markIcon" viewBox="0 0 12 12"><path fill="currentColor" d="M2 2H6V8H10V10H2Z"/></svg>
+          </template>
+        </RMenuSubTrigger>
+      </RMenuSplitGroup>
+      <RMenuSplitGroup aria-label="Send actions">
+        <RMenuItem>Send a copy to another folder</RMenuItem>
+        <RMenu>
+          <template #trigger>Share</template>
+          <RMenuList aria-label="Share with"><RMenuItem>View</RMenuItem></RMenuList>
+        </RMenu>
+      </RMenuSplitGroup>
+      <RMenuSplitGroup aria-label="Publish actions">
+        <RMenuItem>
+          Publish
+          <template #subText>To workspace</template>
+          <template #secondaryContent>F5</template>
+        </RMenuItem>
+        <RMenu>
+          <template #trigger>Options</template>
+          <RMenuList aria-label="Publish to"><RMenuItem>View</RMenuItem></RMenuList>
+        </RMenu>
+      </RMenuSplitGroup>
+      <RMenuSubTrigger label="Workspaces"/>
+      <RMenu>
+        <template #trigger>Invite collaborators to this workspace</template>
+        <RMenuList aria-label="Invite"><RMenuItem>View</RMenuItem></RMenuList>
+      </RMenu>
+    </RMenuList>
+  </div>
+</template>
+<script lang="rust">
+use rufluent::views::{RMenu, RMenuList, RMenuSplitGroup, RMenuItem, RMenuSubTrigger};
+#[derive(Default)]
+struct State {}
+</script>
+<style scoped>
+.column { display: flex; flex-direction: column; width: 260px; }
+.markIcon { width: 12px; height: 12px; }
+</style>

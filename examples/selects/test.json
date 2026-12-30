@@ -1,0 +1,56 @@
+[
+  {
+    "key": "Tab"
+  },
+  {
+    "assertFocused": "Local"
+  },
+  {
+    "key": "ArrowDown"
+  },
+  {
+    "assertFocused": "Local"
+  },
+  {
+    "key": "End"
+  },
+  {
+    "assertFocused": "Local"
+  },
+  {
+    "key": "Home"
+  },
+  {
+    "assertFocused": "Local"
+  },
+  {
+    "key": "Tab"
+  },
+  {
+    "assertFocused": "Bound"
+  },
+  {
+    "key": "ArrowDown"
+  },
+  {
+    "assertFocused": "Bound"
+  },
+  {
+    "key": "Tab"
+  },
+  {
+    "assertFocused": "Rejected"
+  },
+  {
+    "key": "ArrowDown"
+  },
+  {
+    "assertFocused": "Rejected"
+  },
+  {
+    "key": "ArrowDown"
+  },
+  {
+    "assertFocused": "Rejected"
+  }
+]

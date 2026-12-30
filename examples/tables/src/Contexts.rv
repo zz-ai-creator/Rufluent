@@ -1,0 +1,105 @@
+<template>
+  <window title="Tables" width="640px" height="480px">
+    <RFluentProvider>
+      <div class="files">
+        <RTable aria-label="medium files">
+          <RTableContextProvider size="medium">
+            <thead>
+              <RTableHeaderContextProvider value="">
+                <RTableRow>
+                  <RTableHeaderCell>File</RTableHeaderCell>
+                  <RTableHeaderCell>Owner</RTableHeaderCell>
+                  <RTableHeaderCell>Modified</RTableHeaderCell>
+                </RTableRow>
+              </RTableHeaderContextProvider>
+            </thead>
+            <RTableBody>
+              <RTableRowIdContextProvider value="Draft">
+                <RTableRow>
+                  <RColumnIdContextProvider value="file"><RecordValue/></RColumnIdContextProvider>
+                  <RColumnIdContextProvider value="owner"><RecordValue/></RColumnIdContextProvider>
+                  <RColumnIdContextProvider value="modified"><RecordValue/></RColumnIdContextProvider>
+                </RTableRow>
+              </RTableRowIdContextProvider>
+              <RTableRowIdContextProvider value="Research notes">
+                <RTableRow>
+                  <RColumnIdContextProvider value="file"><RecordValue/></RColumnIdContextProvider>
+                  <RColumnIdContextProvider value="owner"><RecordValue/></RColumnIdContextProvider>
+                  <RColumnIdContextProvider value="modified"><RecordValue/></RColumnIdContextProvider>
+                </RTableRow>
+              </RTableRowIdContextProvider>
+            </RTableBody>
+          </RTableContextProvider>
+        </RTable>
+        <RTable aria-label="small files">
+          <RTableContextProvider size="small">
+            <thead>
+              <RTableHeaderContextProvider value="">
+                <RTableRow>
+                  <RTableHeaderCell>File</RTableHeaderCell>
+                  <RTableHeaderCell>Owner</RTableHeaderCell>
+                  <RTableHeaderCell>Modified</RTableHeaderCell>
+                </RTableRow>
+              </RTableHeaderContextProvider>
+            </thead>
+            <RTableBody>
+              <RTableRowIdContextProvider value="Draft">
+                <RTableRow>
+                  <RColumnIdContextProvider value="file"><RecordValue/></RColumnIdContextProvider>
+                  <RColumnIdContextProvider value="owner"><RecordValue/></RColumnIdContextProvider>
+                  <RColumnIdContextProvider value="modified"><RecordValue/></RColumnIdContextProvider>
+                </RTableRow>
+              </RTableRowIdContextProvider>
+              <RTableRowIdContextProvider value="Research notes">
+                <RTableRow>
+                  <RColumnIdContextProvider value="file"><RecordValue/></RColumnIdContextProvider>
+                  <RColumnIdContextProvider value="owner"><RecordValue/></RColumnIdContextProvider>
+                  <RColumnIdContextProvider value="modified"><RecordValue/></RColumnIdContextProvider>
+                </RTableRow>
+              </RTableRowIdContextProvider>
+            </RTableBody>
+          </RTableContextProvider>
+        </RTable>
+        <RTable aria-label="extra-small files">
+          <RTableContextProvider size="extra-small">
+            <thead>
+              <RTableHeaderContextProvider value="">
+                <RTableRow>
+                  <RTableHeaderCell>File</RTableHeaderCell>
+                  <RTableHeaderCell>Owner</RTableHeaderCell>
+                  <RTableHeaderCell>Modified</RTableHeaderCell>
+                </RTableRow>
+              </RTableHeaderContextProvider>
+            </thead>
+            <RTableBody>
+              <RTableRowIdContextProvider value="Draft">
+                <RTableRow>
+                  <RColumnIdContextProvider value="file"><RecordValue/></RColumnIdContextProvider>
+                  <RColumnIdContextProvider value="owner"><RecordValue/></RColumnIdContextProvider>
+                  <RColumnIdContextProvider value="modified"><RecordValue/></RColumnIdContextProvider>
+                </RTableRow>
+              </RTableRowIdContextProvider>
+              <RTableRowIdContextProvider value="Research notes">
+                <RTableRow>
+                  <RColumnIdContextProvider value="file"><RecordValue/></RColumnIdContextProvider>
+                  <RColumnIdContextProvider value="owner"><RecordValue/></RColumnIdContextProvider>
+                  <RColumnIdContextProvider value="modified"><RecordValue/></RColumnIdContextProvider>
+                </RTableRow>
+              </RTableRowIdContextProvider>
+            </RTableBody>
+          </RTableContextProvider>
+        </RTable>
+      </div>
+    </RFluentProvider>
+  </window>
+</template>
+<script lang="rust">
+use rufluent::views::{RFluentProvider, RTable, RTableHeaderContextProvider, RTableContextProvider, RColumnIdContextProvider, RTableRowIdContextProvider, RTableBody, RTableRow, RTableHeaderCell};
+use crate::views::RecordValue;
+#[derive(Default)]
+struct State {}
+</script>
+<style scoped>
+thead { display: table-row-group; }
+.files { box-sizing: border-box; display: flex; flex-direction: column; gap: 16px; padding: 16px; height: 480px; }
+</style>

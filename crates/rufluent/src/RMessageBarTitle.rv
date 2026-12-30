@@ -1,0 +1,13 @@
+<template><span class="messageTitle" :id="title_id"><slot/>{{ suffix }}</span></template>
+<script lang="rust">
+struct Inject { message_title_id: Option<String>, message_inline: Option<bool> }
+#[derive(Default)]
+struct State {}
+fn suffix(ctx: &Inject) -> String {
+    if ctx.message_inline.unwrap_or(false) { "\u{a0}".into() } else { String::new() }
+}
+fn title_id(ctx: &Inject) -> String { ctx.message_title_id.clone().unwrap_or_default() }
+</script>
+<style scoped>
+.messageTitle { font-weight: 600; }
+</style>

@@ -1,0 +1,18 @@
+<template>
+  <span class="item" aria-hidden="true" :data-size="size" :data-color="color">
+    <!-- Fluent UI System Icons, MIT. See licenses/fluent-icons.txt. -->
+    <div v-if="empty" class="off"><svg viewBox="0 0 20 20"><path d="M9.1 2.9a1 1 0 0 1 1.8 0l1.93 3.91 4.31.63a1 1 0 0 1 .56 1.7l-3.12 3.05.73 4.3a1 1 0 0 1-1.45 1.05L10 15.51l-3.86 2.03a1 1 0 0 1-1.45-1.05l.74-4.3L2.3 9.14a1 1 0 0 1 .56-1.7l4.31-.63z" fill="currentColor"></path></svg></div>
+    <div v-if="filled" class="on" :class="{ half: half, reverse: fluent_dir === 'rtl' }"><svg viewBox="0 0 20 20"><path d="M9.1 2.9a1 1 0 0 1 1.8 0l1.93 3.91 4.31.63a1 1 0 0 1 .56 1.7l-3.12 3.05.73 4.3a1 1 0 0 1-1.45 1.05L10 15.51l-3.86 2.03a1 1 0 0 1-1.45-1.05l.74-4.3L2.3 9.14a1 1 0 0 1 .56-1.7l4.31-.63z" fill="currentColor"></path></svg></div>
+  </span>
+</template>
+<script lang="rust">
+struct Inject { fluent_dir: Option<String> }
+struct Props { value: i32, rating: f64, size: Option<String>, color: Option<String>, compact: Option<bool> }
+fn remaining(props: &Props) -> f64 {
+    if props.compact.unwrap_or(false) { 0.0 } else { f64::from(props.value)*2.0 - (props.rating*2.0).round() }
+}
+fn half(props: &Props) -> bool { remaining(props) == 1.0 }
+fn empty(props: &Props) -> bool { remaining(props) > 0.0 }
+fn filled(props: &Props) -> bool { remaining(props) <= 1.0 }
+</script>
+<style scoped src="./rating-star.css"></style>

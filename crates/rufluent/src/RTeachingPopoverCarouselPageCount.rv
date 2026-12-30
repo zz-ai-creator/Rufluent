@@ -1,0 +1,11 @@
+<template>
+  <div class="tourPageCount">{{ pages }}</div>
+</template>
+<script lang="rust">
+struct Props { separator: String }
+struct Inject { tour_index: i32, tour_count: i32 }
+fn pages(props: &Props, ctx: &Inject) -> String { format!("{} {} {}", ctx.tour_index+1, props.separator, ctx.tour_count) }
+</script>
+<style scoped>
+.tourPageCount { display: flex; align-items: center; }
+</style>

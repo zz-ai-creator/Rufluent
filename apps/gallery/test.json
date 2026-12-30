@@ -1,0 +1,3841 @@
+[
+  {
+    "assertVisible": "Editing a value"
+  },
+  {
+    "click": "Display name"
+  },
+  {
+    "assertFocused": "Name"
+  },
+  {
+    "type": "A"
+  },
+  {
+    "type": "1"
+  },
+  {
+    "type": "B"
+  },
+  {
+    "assertVisible": "Model: AB"
+  },
+  {
+    "assertVisible": "Blocked edits: 1"
+  },
+  {
+    "assertVisible": "Last input: AB"
+  },
+  {
+    "key": "Tab"
+  },
+  {
+    "assertFocused": "Save"
+  },
+  {
+    "assertVisible": "Committed: AB"
+  },
+  {
+    "key": "Space"
+  },
+  {
+    "assertVisible": "Saved: AB"
+  },
+  {
+    "click": "Find saved name"
+  },
+  {
+    "type": "a"
+  },
+  {
+    "assertVisible": "Found AB"
+  },
+  {
+    "inspect": {
+      "role": "SearchBox",
+      "label": "Find saved name"
+    }
+  },
+  {
+    "type": "x"
+  },
+  {
+    "assertVisible": "No matching name"
+  },
+  {
+    "key": "Escape"
+  },
+  {
+    "assertFocused": "Find saved name"
+  },
+  {
+    "assertVisible": "Search saved names"
+  },
+  {
+    "type": "b"
+  },
+  {
+    "click": "clear"
+  },
+  {
+    "assertFocused": "Find saved name"
+  },
+  {
+    "inspect": {
+      "role": "SearchBox",
+      "label": "Find saved name"
+    }
+  },
+  {
+    "assertVisible": "Search saved names"
+  },
+  {
+    "click": "Typography"
+  },
+  {
+    "assertVisible": "Type scale"
+  },
+  {
+    "assertVisible": "Display"
+  },
+  {
+    "assertVisible": "Large title"
+  },
+  {
+    "assertVisible": "Title 1"
+  },
+  {
+    "assertVisible": "Title 2"
+  },
+  {
+    "assertVisible": "Title 3"
+  },
+  {
+    "assertVisible": "Subtitle 1"
+  },
+  {
+    "assertVisible": "Subtitle 2"
+  },
+  {
+    "assertVisible": "Subtitle 2 stronger"
+  },
+  {
+    "assertVisible": "Body 2"
+  },
+  {
+    "assertVisible": "Body 1"
+  },
+  {
+    "assertVisible": "Body 1 strong"
+  },
+  {
+    "assertVisible": "Body 1 stronger"
+  },
+  {
+    "assertVisible": "Caption 1"
+  },
+  {
+    "assertVisible": "Caption 1 strong"
+  },
+  {
+    "assertVisible": "Caption 1 stronger"
+  },
+  {
+    "assertVisible": "Caption 2"
+  },
+  {
+    "assertVisible": "Caption 2 strong"
+  },
+  {
+    "assertVisible": "Default text"
+  },
+  {
+    "assertSemantics": {
+      "label": "More options",
+      "role": "Image"
+    }
+  },
+  {
+    "assertSemantics": {
+      "label": "Palette",
+      "role": "Image"
+    }
+  },
+  {
+    "assertSemantics": {
+      "label": "Ada Lovelace",
+      "role": "Image"
+    }
+  },
+  {
+    "assertSemantics": {
+      "label": "Reviewers",
+      "role": "Group"
+    }
+  },
+  {
+    "assertSemantics": {
+      "label": "Mary Jackson",
+      "role": "Image"
+    }
+  },
+  {
+    "assertSemantics": {
+      "label": "Sam Rivera",
+      "role": "Image"
+    }
+  },
+  {
+    "click": "Show photo"
+  },
+  {
+    "assertVisible": "Show initials"
+  },
+  {
+    "assertSemantics": {
+      "label": "Ada Lovelace",
+      "role": "Image"
+    }
+  },
+  {
+    "click": "Show initials"
+  },
+  {
+    "assertVisible": "Show photo"
+  },
+  {
+    "assertSemantics": {
+      "label": "Ada Lovelace",
+      "role": "Image"
+    }
+  },
+  {
+    "assertSemantics": {
+      "label": "available",
+      "role": "Image"
+    }
+  },
+  {
+    "assertSemantics": {
+      "label": "Grace Hopper available",
+      "role": "Image"
+    }
+  },
+  {
+    "key": "Tab"
+  },
+  {
+    "assertFocused": "Change status"
+  },
+  {
+    "key": "Space"
+  },
+  {
+    "assertSemantics": {
+      "label": "away",
+      "role": "Image"
+    }
+  },
+  {
+    "assertSemantics": {
+      "label": "Grace Hopper away",
+      "role": "Image"
+    }
+  },
+  {
+    "key": "Enter"
+  },
+  {
+    "assertSemantics": {
+      "label": "available",
+      "role": "Image"
+    }
+  },
+  {
+    "assertSemantics": {
+      "label": "Grace Hopper available",
+      "role": "Image"
+    }
+  },
+  {
+    "key": "Tab"
+  },
+  {
+    "assertFocused": {
+      "label": "View more people.",
+      "role": "Button"
+    }
+  },
+  {
+    "key": "Enter"
+  },
+  {
+    "assertFocused": {
+      "label": "Overflow",
+      "role": "Dialog"
+    }
+  },
+  {
+    "assertSemantics": {
+      "label": "Annie Easley",
+      "role": "Image"
+    }
+  },
+  {
+    "key": "Tab"
+  },
+  {
+    "assertFocused": {
+      "label": "Overflow",
+      "role": "Dialog"
+    }
+  },
+  {
+    "key": "Escape"
+  },
+  {
+    "assertFocused": {
+      "label": "View more people.",
+      "role": "Button"
+    }
+  },
+  {
+    "assertSemantics": {
+      "label": "4.5 120",
+      "role": "Image"
+    }
+  },
+  {
+    "assertSemantics": {
+      "label": "Your rating",
+      "role": "RadioGroup"
+    }
+  },
+  {
+    "key": "Tab"
+  },
+  {
+    "assertFocused": {
+      "label": "3.5",
+      "role": "Radio"
+    }
+  },
+  {
+    "key": "ArrowRight"
+  },
+  {
+    "assertFocused": {
+      "label": "4",
+      "role": "Radio"
+    }
+  },
+  {
+    "assertSemantics": {
+      "label": "4",
+      "role": "Radio",
+      "checked": true
+    }
+  },
+  {
+    "key": "ArrowLeft"
+  },
+  {
+    "assertFocused": {
+      "label": "3.5",
+      "role": "Radio"
+    }
+  },
+  {
+    "assertSemantics": {
+      "label": "3.5",
+      "role": "Radio",
+      "checked": true
+    }
+  },
+  {
+    "assertHidden": "Name"
+  },
+  {
+    "click": "Buttons"
+  },
+  {
+    "assertVisible": "Button appearances"
+  },
+  {
+    "key": "Tab"
+  },
+  {
+    "assertFocused": "Primary"
+  },
+  {
+    "key": "Enter"
+  },
+  {
+    "click": "Outline"
+  },
+  {
+    "assertVisible": "Activations: 2"
+  },
+  {
+    "assertSemantics": {
+      "label": "Bookmark",
+      "role": "Button",
+      "ariaPressed": false
+    }
+  },
+  {
+    "click": "Bookmark"
+  },
+  {
+    "assertSemantics": {
+      "label": "Bookmark",
+      "role": "Button",
+      "ariaPressed": true
+    }
+  },
+  {
+    "key": "Space"
+  },
+  {
+    "assertSemantics": {
+      "label": "Bookmark",
+      "role": "Button",
+      "ariaPressed": false
+    }
+  },
+  {
+    "focus": "Increment Add one"
+  },
+  {
+    "key": "Space"
+  },
+  {
+    "assertVisible": "Activations: 3"
+  },
+  {
+    "key": "Tab"
+  },
+  {
+    "assertFocused": "Restricted Read only"
+  },
+  {
+    "key": "Enter"
+  },
+  {
+    "key": "Space"
+  },
+  {
+    "assertVisible": "Activations: 3"
+  },
+  {
+    "key": "Tab"
+  },
+  {
+    "assertFocused": "More actions"
+  },
+  {
+    "assertSemantics": {
+      "label": "More actions",
+      "role": "Button",
+      "expanded": false
+    }
+  },
+  {
+    "key": "Space"
+  },
+  {
+    "assertSemantics": {
+      "label": "More actions",
+      "role": "Button",
+      "expanded": true
+    }
+  },
+  {
+    "assertVisible": "Add another"
+  },
+  {
+    "key": "Tab"
+  },
+  {
+    "assertFocused": "Add another"
+  },
+  {
+    "key": "Enter"
+  },
+  {
+    "assertVisible": "Activations: 4"
+  },
+  {
+    "click": "More actions"
+  },
+  {
+    "assertSemantics": {
+      "label": "More actions",
+      "role": "Button",
+      "expanded": false
+    }
+  },
+  {
+    "assertHidden": "Add another"
+  },
+  {
+    "focus": "Count"
+  },
+  {
+    "key": "Enter"
+  },
+  {
+    "assertVisible": "Activations: 5"
+  },
+  {
+    "key": "Tab"
+  },
+  {
+    "assertFocused": "Count options"
+  },
+  {
+    "assertSemantics": {
+      "label": "Count options",
+      "role": "Button",
+      "expanded": false
+    }
+  },
+  {
+    "key": "Space"
+  },
+  {
+    "assertSemantics": {
+      "label": "Count options",
+      "role": "Button",
+      "expanded": true
+    }
+  },
+  {
+    "assertVisible": "Activations: 5"
+  },
+  {
+    "key": "Tab"
+  },
+  {
+    "assertFocused": "Add two"
+  },
+  {
+    "key": "Enter"
+  },
+  {
+    "assertVisible": "Activations: 7"
+  },
+  {
+    "click": "Count options"
+  },
+  {
+    "assertSemantics": {
+      "label": "Count options",
+      "role": "Button",
+      "expanded": false
+    }
+  },
+  {
+    "assertHidden": "Add two"
+  },
+  {
+    "focus": "Commands"
+  },
+  {
+    "assertSemantics": {
+      "label": "Commands",
+      "role": "Button",
+      "expanded": false,
+      "hasPopup": true
+    }
+  },
+  {
+    "key": "ArrowDown"
+  },
+  {
+    "assertSemantics": {
+      "label": "Commands",
+      "role": "Button",
+      "expanded": true,
+      "hasPopup": true
+    }
+  },
+  {
+    "assertFocused": "Add one more"
+  },
+  {
+    "assertVisible": {"label": "Commands", "role": "Menu"}
+  },
+  {
+    "assertSemantics": {
+      "label": "Step size",
+      "role": "Group"
+    }
+  },
+  {
+    "key": "m"
+  },
+  {
+    "assertFocused": "More commands"
+  },
+  {
+    "key": "ArrowRight"
+  },
+  {
+    "assertVisible": {"label": "More commands", "role": "Menu"}
+  },
+  {
+    "assertFocused": "Increment"
+  },
+  {
+    "key": "ArrowDown"
+  },
+  {
+    "assertFocused": "Clear total"
+  },
+  {
+    "key": "ArrowLeft"
+  },
+  {
+    "assertFocused": "Increment"
+  },
+  {
+    "key": "ArrowRight"
+  },
+  {
+    "assertFocused": "Clear total"
+  },
+  {
+    "key": "ArrowLeft"
+  },
+  {
+    "assertFocused": "Increment"
+  },
+  {
+    "key": "ArrowLeft"
+  },
+  {
+    "assertHidden": {"label": "More commands", "role": "Menu"}
+  },
+  {
+    "assertFocused": "More commands"
+  },
+  {
+    "key": "Enter"
+  },
+  {
+    "assertFocused": "Increment"
+  },
+  {
+    "key": "Escape"
+  },
+  {
+    "assertFocused": "More commands"
+  },
+  {
+    "key": "r"
+  },
+  {
+    "assertFocused": "Reset counter"
+  },
+  {
+    "key": "n"
+  },
+  {
+    "assertFocused": "Not available"
+  },
+  {
+    "key": "a"
+  },
+  {
+    "assertFocused": "Add one more"
+  },
+  {
+    "key": "ArrowDown"
+  },
+  {
+    "assertFocused": "Not available"
+  },
+  {
+    "key": "Enter"
+  },
+  {
+    "assertVisible": "Activations: 7"
+  },
+  {
+    "assertSemantics": {
+      "label": "Commands",
+      "role": "Button",
+      "expanded": true,
+      "hasPopup": true
+    }
+  },
+  {
+    "key": "End"
+  },
+  {
+    "assertFocused": "Reset counter"
+  },
+  {
+    "key": "Escape"
+  },
+  {
+    "assertFocused": "Commands"
+  },
+  {
+    "assertHidden": {"label": "Commands", "role": "Menu"}
+  },
+  {
+    "key": "Space"
+  },
+  {
+    "assertFocused": "Add one more"
+  },
+  {
+    "key": "Enter"
+  },
+  {
+    "assertFocused": "Commands"
+  },
+  {
+    "assertHidden": {"label": "Commands", "role": "Menu"}
+  },
+  {
+    "assertVisible": "Activations: 8"
+  },
+  {
+    "key": "Enter"
+  },
+  {
+    "key": "p"
+  },
+  {
+    "assertFocused": "Pin counter"
+  },
+  {
+    "assertSemantics": {
+      "label": "Pin counter",
+      "role": "MenuItemCheckbox",
+      "checked": false
+    }
+  },
+  {
+    "key": "Space"
+  },
+  {
+    "assertSemantics": {
+      "label": "Pin counter",
+      "role": "MenuItemCheckbox",
+      "checked": true
+    }
+  },
+  {
+    "key": "Space"
+  },
+  {
+    "assertSemantics": {
+      "label": "Pin counter",
+      "role": "MenuItemCheckbox",
+      "checked": false
+    }
+  },
+  {
+    "key": "ArrowDown"
+  },
+  {
+    "assertFocused": "Hide total"
+  },
+  {
+    "assertSemantics": {
+      "label": "Hide total",
+      "role": "MenuItemCheckbox",
+      "checked": false
+    }
+  },
+  {
+    "key": "Space"
+  },
+  {
+    "assertSemantics": {
+      "label": "Hide total",
+      "role": "MenuItemCheckbox",
+      "checked": true
+    }
+  },
+  {
+    "assertHidden": "Activations: 8"
+  },
+  {
+    "key": "Enter"
+  },
+  {
+    "assertSemantics": {
+      "label": "Hide total",
+      "role": "MenuItemCheckbox",
+      "checked": false
+    }
+  },
+  {
+    "assertVisible": "Activations: 8"
+  },
+  {
+    "assertFocused": "Hide total"
+  },
+  {
+    "key": "d"
+  },
+  {
+    "assertFocused": "Double step"
+  },
+  {
+    "assertSemantics": {
+      "label": "Single step",
+      "role": "MenuItemRadio",
+      "checked": true
+    }
+  },
+  {
+    "assertSemantics": {
+      "label": "Double step",
+      "role": "MenuItemRadio",
+      "checked": false
+    }
+  },
+  {
+    "key": "Enter"
+  },
+  {
+    "assertFocused": "Commands"
+  },
+  {
+    "assertHidden": {"label": "Commands", "role": "Menu"}
+  },
+  {
+    "key": "Enter"
+  },
+  {
+    "assertSemantics": {
+      "label": "Single step",
+      "role": "MenuItemRadio",
+      "checked": false
+    }
+  },
+  {
+    "assertSemantics": {
+      "label": "Double step",
+      "role": "MenuItemRadio",
+      "checked": true
+    }
+  },
+  {
+    "key": "Enter"
+  },
+  {
+    "assertVisible": "Activations: 10"
+  },
+  {
+    "key": "Enter"
+  },
+  {
+    "key": "s"
+  },
+  {
+    "assertFocused": "Single step"
+  },
+  {
+    "key": "Enter"
+  },
+  {
+    "assertFocused": "Commands"
+  },
+  {
+    "focus": "Clear count"
+  },
+  {
+    "key": "Space"
+  },
+  {
+    "assertVisible": "Activations: 0"
+  },
+  {
+    "key": "Tab"
+  },
+  {
+    "assertFocused": "View type scale"
+  },
+  {
+    "key": "Space"
+  },
+  {
+    "assertVisible": "Button appearances"
+  },
+  {
+    "key": "Enter"
+  },
+  {
+    "assertVisible": "Type scale"
+  },
+  {
+    "assertSemantics": {
+      "label": "More options",
+      "role": "Image"
+    }
+  },
+  {
+    "click": "Input events"
+  },
+  {
+    "assertVisible": "Saved: AB"
+  },
+  {
+    "click": "Reset"
+  },
+  {
+    "assertVisible": "Blocked edits: 0"
+  },
+  {
+    "assertHidden": "Model: AB"
+  },
+  {
+    "click": "Textarea"
+  },
+  {
+    "inspect": "Loading note summary"
+  },
+  {
+    "inspect": "Waiting for notes"
+  },
+  {
+    "click": "Meeting notes"
+  },
+  {
+    "assertFocused": "Notes"
+  },
+  {
+    "type": "A"
+  },
+  {
+    "key": "Enter"
+  },
+  {
+    "type": "B"
+  },
+  {
+    "assertSelection": {
+      "label": "Notes",
+      "display": "A\nB",
+      "caret": 3
+    }
+  },
+  {
+    "advanceMs": 300
+  },
+  {
+    "inspect": "Line goal"
+  },
+  {
+    "assertHidden": "Loading note summary"
+  },
+  {
+    "assertHidden": "Waiting for notes"
+  },
+  {
+    "assertVisible": "Lines: 2"
+  },
+  {
+    "key": "Tab"
+  },
+  {
+    "assertFocused": "Preview"
+  },
+  {
+    "type": "x"
+  },
+  {
+    "inspect": "Preview"
+  },
+  {
+    "click": "Typography"
+  },
+  {
+    "assertHidden": "Notes"
+  },
+  {
+    "click": "Textarea"
+  },
+  {
+    "inspect": "Notes"
+  },
+  {
+    "click": "Clear notes"
+  },
+  {
+    "advanceMs": 300
+  },
+  {
+    "inspect": "Line goal"
+  },
+  {
+    "inspect": "Loading note summary"
+  },
+  {
+    "inspect": "Waiting for notes"
+  },
+  {
+    "assertVisible": "Lines: 0"
+  },
+  {
+    "inspect": "Notes"
+  },
+  {
+    "inspect": "Preview"
+  },
+  {
+    "click": "Meeting notes information"
+  },
+  {
+    "advanceMs": 450
+  },
+  {
+    "assertFocused": "Use Enter to add a line."
+  },
+  {
+    "assertVisible": "Use Enter to add a line."
+  },
+  {
+    "key": "Escape"
+  },
+  {
+    "assertFocused": "Meeting notes information"
+  },
+  {
+    "assertHidden": "Use Enter to add a line."
+  },
+  {
+    "click": "Buttons"
+  },
+  {
+    "assertSemantics": {
+      "label": "Pin",
+      "role": "Button",
+      "ariaPressed": false
+    }
+  },
+  {
+    "assertSemantics": {
+      "label": "Follow",
+      "role": "Button",
+      "ariaPressed": true
+    }
+  },
+  {
+    "assertSemantics": {
+      "label": "Status badges",
+      "role": "Separator",
+      "orientation": "horizontal"
+    }
+  },
+  {
+    "assertVisible": "Ready"
+  },
+  {
+    "assertVisible": "Overdue"
+  },
+  {
+    "assertVisible": "Draft"
+  },
+  {
+    "assertVisible": "Not pinned"
+  },
+  {
+    "assertHidden": "1"
+  },
+  {
+    "click": "Pin"
+  },
+  {
+    "assertVisible": "Pinned"
+  },
+  {
+    "assertVisible": "1"
+  },
+  {
+    "assertSemantics": {
+      "label": "Pin",
+      "role": "Button",
+      "ariaPressed": true
+    }
+  },
+  {
+    "key": "Tab"
+  },
+  {
+    "assertFocused": "Follow"
+  },
+  {
+    "key": "Space"
+  },
+  {
+    "assertSemantics": {
+      "label": "Follow",
+      "role": "Button",
+      "ariaPressed": false
+    }
+  },
+  {
+    "click": "Typography"
+  },
+  {
+    "click": "Buttons"
+  },
+  {
+    "assertSemantics": {
+      "label": "Pin",
+      "role": "Button",
+      "ariaPressed": true
+    }
+  },
+  {
+    "assertSemantics": {
+      "label": "Follow",
+      "role": "Button",
+      "ariaPressed": false
+    }
+  },
+  {
+    "click": "Unpin"
+  },
+  {
+    "assertSemantics": {
+      "label": "Pin",
+      "ariaPressed": false,
+      "role": "Button"
+    }
+  },
+  {
+    "assertVisible": "Not pinned"
+  },
+  {
+    "assertHidden": "1"
+  },
+  {
+    "key": "Shift+Tab"
+  },
+  {
+    "assertFocused": "Follow"
+  },
+  {
+    "click": "Fields"
+  },
+  {
+    "assertVisible": "Field validation"
+  },
+  {
+    "assertVisible": {
+      "label": "Enter a project name",
+      "role": "Alert"
+    }
+  },
+  {
+    "inspect": {
+      "label": "Project",
+      "role": "TextInput"
+    }
+  },
+  {
+    "click": "Project"
+  },
+  {
+    "assertFocused": {
+      "label": "Project",
+      "role": "TextInput"
+    }
+  },
+  {
+    "type": "Atlas"
+  },
+  {
+    "assertHidden": {
+      "label": "Enter a project name",
+      "role": "Alert"
+    }
+  },
+  {
+    "inspect": {
+      "label": "Project",
+      "role": "TextInput"
+    }
+  },
+  {
+    "key": "Tab"
+  },
+  {
+    "assertFocused": {
+      "label": "Summary",
+      "role": "TextInput"
+    }
+  },
+  {
+    "type": "Plan"
+  },
+  {
+    "inspect": {
+      "label": "Summary",
+      "role": "TextInput"
+    }
+  },
+  {
+    "key": "Tab"
+  },
+  {
+    "assertFocused": "Notify team"
+  },
+  {
+    "assertSemantics": {
+      "label": "Notify team",
+      "role": "Checkbox",
+      "checked": false
+    }
+  },
+  {
+    "key": "Space"
+  },
+  {
+    "assertSemantics": {
+      "label": "Notify team",
+      "role": "Checkbox",
+      "checked": true
+    }
+  },
+  {
+    "key": "Tab"
+  },
+  {
+    "assertFocused": "Auto sync"
+  },
+  {
+    "assertSemantics": {
+      "label": "Auto sync",
+      "role": "Switch",
+      "checked": false
+    }
+  },
+  {
+    "key": "Space"
+  },
+  {
+    "assertSemantics": {
+      "label": "Auto sync",
+      "role": "Switch",
+      "checked": true
+    }
+  },
+  {
+    "advanceMs": 200
+  },
+  {
+    "key": "Tab"
+  },
+  {
+    "assertFocused": "Clear fields"
+  },
+  {
+    "click": "Typography"
+  },
+  {
+    "assertHidden": {
+      "label": "Project",
+      "role": "TextInput"
+    }
+  },
+  {
+    "click": "Fields"
+  },
+  {
+    "inspect": {
+      "label": "Project",
+      "role": "TextInput"
+    }
+  },
+  {
+    "inspect": {
+      "label": "Summary",
+      "role": "TextInput"
+    }
+  },
+  {
+    "assertSemantics": {
+      "label": "Notify team",
+      "role": "Checkbox",
+      "checked": true
+    }
+  },
+  {
+    "assertSemantics": {
+      "label": "Auto sync",
+      "role": "Switch",
+      "checked": true
+    }
+  },
+  {
+    "click": "Clear fields"
+  },
+  {
+    "assertVisible": {
+      "label": "Enter a project name",
+      "role": "Alert"
+    }
+  },
+  {
+    "inspect": {
+      "label": "Project",
+      "role": "TextInput"
+    }
+  },
+  {
+    "inspect": {
+      "label": "Summary",
+      "role": "TextInput"
+    }
+  },
+  {
+    "assertSemantics": {
+      "label": "Notify team",
+      "role": "Checkbox",
+      "checked": false
+    }
+  },
+  {
+    "assertSemantics": {
+      "label": "Auto sync",
+      "role": "Switch",
+      "checked": false
+    }
+  },
+  {
+    "click": "Radio groups"
+  },
+  {
+    "assertVisible": "Choose a format"
+  },
+  {
+    "assertSemantics": {
+      "label": "Automatic",
+      "role": "Radio",
+      "checked": false
+    }
+  },
+  {
+    "assertSemantics": {
+      "label": "CSV",
+      "role": "Radio",
+      "checked": false
+    }
+  },
+  {
+    "click": "Automatic"
+  },
+  {
+    "assertSemantics": {
+      "label": "Automatic",
+      "role": "Radio",
+      "checked": true
+    }
+  },
+  {
+    "key": "ArrowDown"
+  },
+  {
+    "assertFocused": "CSV"
+  },
+  {
+    "assertSemantics": {
+      "label": "CSV",
+      "role": "Radio",
+      "checked": true
+    }
+  },
+  {
+    "assertSemantics": {
+      "label": "Automatic",
+      "role": "Radio",
+      "checked": false
+    }
+  },
+  {
+    "key": "ArrowUp"
+  },
+  {
+    "assertSemantics": {
+      "label": "Automatic",
+      "role": "Radio",
+      "checked": true
+    }
+  },
+  {
+    "key": "Tab"
+  },
+  {
+    "assertFocused": "Share link"
+  },
+  {
+    "key": "Space"
+  },
+  {
+    "assertVisible": "Delivery mode: link"
+  },
+  {
+    "key": "ArrowRight"
+  },
+  {
+    "assertSemantics": {
+      "label": "Download",
+      "role": "Radio",
+      "checked": true
+    }
+  },
+  {
+    "assertVisible": "Delivery mode: file"
+  },
+  {
+    "key": "Tab"
+  },
+  {
+    "assertFocused": "Encoding"
+  },
+  {
+    "assertVisible": "Encoding choice: ."
+  },
+  {
+    "key": "ArrowDown"
+  },
+  {
+    "assertVisible": "Encoding choice: utf8."
+  },
+  {
+    "key": "End"
+  },
+  {
+    "assertVisible": "Encoding choice: utf16."
+  },
+  {
+    "click": "Fields"
+  },
+  {
+    "click": "Radio groups"
+  },
+  {
+    "assertSemantics": {
+      "label": "Automatic",
+      "role": "Radio",
+      "checked": true
+    }
+  },
+  {
+    "assertSemantics": {
+      "label": "Download",
+      "role": "Radio",
+      "checked": true
+    }
+  },
+  {
+    "assertVisible": "Encoding choice: utf16."
+  },
+  {
+    "click": "Numbers"
+  },
+  {
+    "assertVisible": "Numeric input"
+  },
+  {
+    "focus": "Hours"
+  },
+  {
+    "key": "ArrowUp"
+  },
+  {
+    "assertVisible": "Planned hours: 0.25"
+  },
+  {
+    "key": "PageUp"
+  },
+  {
+    "assertVisible": "Planned hours: 1.25"
+  },
+  {
+    "key": "End"
+  },
+  {
+    "assertVisible": "Planned hours: 8"
+  },
+  {
+    "key": "Tab"
+  },
+  {
+    "assertFocused": "Adjust hours"
+  },
+  {
+    "key": "ArrowLeft"
+  },
+  {
+    "assertVisible": "Planned hours: 7.75"
+  },
+  {
+    "key": "Tab"
+  },
+  {
+    "assertFocused": "Limit"
+  },
+  {
+    "key": "Tab"
+  },
+  {
+    "assertFocused": "Review team size"
+  },
+  {
+    "inspect": "Review team size"
+  },
+  {
+    "key": "Control+a"
+  },
+  {
+    "type": "6"
+  },
+  {
+    "inspect": "Review team size"
+  },
+  {
+    "key": "Escape"
+  },
+  {
+    "inspect": "Review team size"
+  },
+  {
+    "key": "ArrowUp"
+  },
+  {
+    "inspect": "Review team size"
+  },
+  {
+    "key": "End"
+  },
+  {
+    "inspect": "Review team size"
+  },
+  {
+    "key": "Home"
+  },
+  {
+    "inspect": "Review team size"
+  },
+  {
+    "click": "Fields"
+  },
+  {
+    "click": "Numbers"
+  },
+  {
+    "assertVisible": "Planned hours: 7.75"
+  },
+  {
+    "inspect": "Review team size"
+  },
+  {
+    "click": "Breadcrumbs"
+  },
+  {
+    "inspect": "Document location"
+  },
+  {
+    "click": "Library"
+  },
+  {
+    "assertVisible": "Selected destination: Library"
+  },
+  {
+    "key": "ArrowRight"
+  },
+  {
+    "assertFocused": "Research"
+  },
+  {
+    "key": "Enter"
+  },
+  {
+    "assertVisible": "Selected destination: Research"
+  },
+  {
+    "key": "End"
+  },
+  {
+    "assertFocused": "Report"
+  },
+  {
+    "inspect": "Report"
+  },
+  {
+    "key": "Space"
+  },
+  {
+    "assertVisible": "Document path"
+  },
+  {
+    "assertVisible": "Selected destination: Research"
+  },
+  {
+    "key": "ArrowRight"
+  },
+  {
+    "assertFocused": "Library"
+  },
+  {
+    "click": "Fields"
+  },
+  {
+    "click": "Breadcrumbs"
+  },
+  {
+    "assertVisible": "Selected destination: Research"
+  },
+  {
+    "click": "Collections"
+  },
+  {
+    "inspect": "Collections"
+  },
+  {
+    "assertVisible": "Selected destination: Library"
+  },
+  {
+    "key": "ArrowLeft"
+  },
+  {
+    "assertFocused": "Papers"
+  },
+  {
+    "key": "ArrowLeft"
+  },
+  {
+    "assertFocused": "Archive"
+  },
+  {
+    "key": "ArrowRight"
+  },
+  {
+    "assertFocused": "Papers"
+  },
+  {
+    "key": "Enter"
+  },
+  {
+    "assertVisible": "Selected destination: Research"
+  },
+  {
+    "key": "Home"
+  },
+  {
+    "assertFocused": "Collections"
+  },
+  {
+    "key": "ArrowRight"
+  },
+  {
+    "assertFocused": "Archive"
+  },
+  {
+    "assertVisible": "Right-to-left navigation"
+  },
+  {
+    "click": "Tabs"
+  },
+  {
+    "assertVisible": "Workspace tabs"
+  },
+  {
+    "focus": "Overview"
+  },
+  {
+    "key": "ArrowRight"
+  },
+  {
+    "assertFocused": "Timeline"
+  },
+  {
+    "assertVisible": "Three milestones remain"
+  },
+  {
+    "inspect": "Timeline"
+  },
+  {
+    "key": "Space"
+  },
+  {
+    "assertVisible": "Next milestone: Design review"
+  },
+  {
+    "inspect": "Timeline"
+  },
+  {
+    "key": "Tab"
+  },
+  {
+    "assertFocused": "Week"
+  },
+  {
+    "key": "ArrowDown"
+  },
+  {
+    "assertFocused": "Month"
+  },
+  {
+    "assertVisible": "Completed this month: 18"
+  },
+  {
+    "click": "Breadcrumbs"
+  },
+  {
+    "assertHidden": "Timeline"
+  },
+  {
+    "click": "Tabs"
+  },
+  {
+    "assertVisible": "Next milestone: Design review"
+  },
+  {
+    "assertVisible": "Completed this month: 18"
+  },
+  {
+    "inspect": "Month"
+  },
+  {
+    "focus": "Month"
+  },
+  {
+    "key": "Shift+Tab"
+  },
+  {
+    "assertFocused": "Timeline"
+  },
+  {
+    "click": "Accordion"
+  },
+  {
+    "assertVisible": "Project checklist"
+  },
+  {
+    "assertVisible": "Confirm the milestone with the project owner."
+  },
+  {
+    "assertHidden": "Waiting for approval."
+  },
+  {
+    "focus": "Scope"
+  },
+  {
+    "key": "Tab"
+  },
+  {
+    "assertFocused": "Release notes"
+  },
+  {
+    "key": "Space"
+  },
+  {
+    "advanceMs": 300
+  },
+  {
+    "inspect": "Release notes"
+  },
+  {
+    "assertVisible": "Include the version number and a summary of changes."
+  },
+  {
+    "assertVisible": "Confirm the milestone with the project owner."
+  },
+  {
+    "key": "Shift+Tab"
+  },
+  {
+    "assertFocused": "Scope"
+  },
+  {
+    "key": "Enter"
+  },
+  {
+    "advanceMs": 300
+  },
+  {
+    "assertHidden": "Confirm the milestone with the project owner."
+  },
+  {
+    "click": "Tabs"
+  },
+  {
+    "assertHidden": "Release notes"
+  },
+  {
+    "click": "Accordion"
+  },
+  {
+    "assertVisible": "Include the version number and a summary of changes."
+  },
+  {
+    "assertHidden": "Confirm the milestone with the project owner."
+  },
+  {
+    "click": "Cards"
+  },
+  {
+    "assertVisible": "Project cards"
+  },
+  {
+    "assertVisible": "Quarterly report"
+  },
+  {
+    "assertVisible": "No actions yet"
+  },
+  {
+    "inspect": "Launch brief"
+  },
+  {
+    "focus": "View report"
+  },
+  {
+    "key": "Enter"
+  },
+  {
+    "assertVisible": "Last action: View"
+  },
+  {
+    "key": "Tab"
+  },
+  {
+    "assertFocused": "Save report"
+  },
+  {
+    "advanceMs": 249
+  },
+  {
+    "assertHidden": "Save a local copy"
+  },
+  {
+    "advanceMs": 1
+  },
+  {
+    "assertVisible": "Save a local copy"
+  },
+  {
+    "key": "Escape"
+  },
+  {
+    "assertHidden": "Save a local copy"
+  },
+  {
+    "assertFocused": "Save report"
+  },
+  {
+    "key": "Space"
+  },
+  {
+    "assertVisible": "Last action: Save"
+  },
+  {
+    "key": "Tab"
+  },
+  {
+    "assertFocused": "Share report"
+  },
+  {
+    "key": "Enter"
+  },
+  {
+    "assertVisible": "Last action: Share"
+  },
+  {
+    "key": "Shift+Tab"
+  },
+  {
+    "assertFocused": "Save report"
+  },
+  {
+    "click": "Tabs"
+  },
+  {
+    "assertHidden": "Quarterly report"
+  },
+  {
+    "click": "Cards"
+  },
+  {
+    "assertVisible": "Last action: Share"
+  },
+  {
+    "click": "Report tools"
+  },
+  {
+    "advanceMs": 500
+  },
+  {
+    "assertFocused": "Archive report"
+  },
+  {
+    "assertVisible": "Report actions"
+  },
+  {
+    "key": "Tab"
+  },
+  {
+    "assertFocused": "Export report"
+  },
+  {
+    "key": "Space"
+  },
+  {
+    "assertVisible": "Last action: Export"
+  },
+  {
+    "key": "Escape"
+  },
+  {
+    "assertHidden": "Export report"
+  },
+  {
+    "assertFocused": "Report tools"
+  },
+  {
+    "click": "Tabs"
+  },
+  {
+    "click": "Cards"
+  },
+  {
+    "assertVisible": "Last action: Export"
+  },
+  {
+    "click": "Review changes"
+  },
+  {
+    "assertFocused": "Cancel"
+  },
+  {
+    "advanceMs": 250
+  },
+  {
+    "assertVisible": "The report has unsaved changes."
+  },
+  {
+    "key": "Shift+Tab"
+  },
+  {
+    "assertFocused": "Confirm save"
+  },
+  {
+    "key": "Escape"
+  },
+  {
+    "advanceMs": 249
+  },
+  {
+    "assertVisible": "Confirm save"
+  },
+  {
+    "advanceMs": 1
+  },
+  {
+    "assertHidden": "Confirm save"
+  },
+  {
+    "assertFocused": "Review changes"
+  },
+  {
+    "assertVisible": "Last action: Export"
+  },
+  {
+    "key": "Enter"
+  },
+  {
+    "advanceMs": 250
+  },
+  {
+    "key": "Tab"
+  },
+  {
+    "assertFocused": "Confirm save"
+  },
+  {
+    "key": "Space"
+  },
+  {
+    "advanceMs": 249
+  },
+  {
+    "assertVisible": "Confirm save"
+  },
+  {
+    "advanceMs": 1
+  },
+  {
+    "assertHidden": "Confirm save"
+  },
+  {
+    "assertFocused": "Review changes"
+  },
+  {
+    "assertVisible": "Last action: Save"
+  },
+  {
+    "click": "Report details"
+  },
+  {
+    "advanceMs": 300
+  },
+  {
+    "assertVisible": "Report status"
+  },
+  {
+    "inspect": "Report navigation"
+  },
+  {
+    "click": "Export copy"
+  },
+  {
+    "click": "Done"
+  },
+  {
+    "advanceMs": 300
+  },
+  {
+    "assertHidden": "Report status"
+  },
+  {
+    "assertVisible": "Last action: Export"
+  },
+  {
+    "click": "Show details"
+  },
+  {
+    "advanceMs": 300
+  },
+  {
+    "assertVisible": "Report status"
+  },
+  {
+    "click": "Dismiss"
+  },
+  {
+    "advanceMs": 300
+  },
+  {
+    "assertHidden": "Report status"
+  },
+  {
+    "click": "Review report"
+  },
+  {
+    "advanceMs": 400
+  },
+  {
+    "assertVisible": "Report preview"
+  },
+  {
+    "assertFocused": "Close preview"
+  },
+  {
+    "key": "Tab"
+  },
+  {
+    "assertFocused": "Finish review"
+  },
+  {
+    "key": "Escape"
+  },
+  {
+    "advanceMs": 400
+  },
+  {
+    "assertHidden": "Report preview"
+  },
+  {
+    "assertFocused": null
+  },
+  {
+    "key": "Tab"
+  },
+  {
+    "assertFocused": "View notifications"
+  },
+  {
+    "key": "Shift+Tab"
+  },
+  {
+    "assertFocused": "Back to cards"
+  },
+  {
+    "click": "Back to cards"
+  },
+  {
+    "assertVisible": "Project cards"
+  },
+  {
+    "click": "Report details"
+  },
+  {
+    "advanceMs": 300
+  },
+  {
+    "click": "View notifications"
+  },
+  {
+    "assertVisible": "Notifications"
+  },
+  {
+    "assertVisible": "Teams preview"
+  },
+  {
+    "click": "Switch theme"
+  },
+  {
+    "assertVisible": "High contrast preview"
+  },
+  {
+    "click": "Switch theme"
+  },
+  {
+    "assertVisible": "Teams preview"
+  },
+  {
+    "key": "Tab"
+  },
+  {
+    "assertFocused": {
+      "role": "Checkbox",
+      "label": "Mark all files"
+    }
+  },
+  {
+    "key": "Space"
+  },
+  {
+    "inspect": {
+      "role": "Checkbox",
+      "label": "Mark all files"
+    }
+  },
+  {
+    "key": "Tab"
+  },
+  {
+    "assertFocused": {
+      "role": "Button",
+      "label": "File"
+    }
+  },
+  {
+    "inspect": {
+      "role": "ColumnHeader",
+      "label": "File"
+    }
+  },
+  {
+    "inspect": {
+      "role": "Cell",
+      "label": "Draft"
+    }
+  },
+  {
+    "inspect": {
+      "role": "Cell",
+      "label": "Research notes"
+    }
+  },
+  {
+    "key": "Enter"
+  },
+  {
+    "inspect": {
+      "role": "ColumnHeader",
+      "label": "File"
+    }
+  },
+  {
+    "inspect": {
+      "role": "Cell",
+      "label": "Draft"
+    }
+  },
+  {
+    "inspect": {
+      "role": "Cell",
+      "label": "Research notes"
+    }
+  },
+  {
+    "key": "Space"
+  },
+  {
+    "inspect": {
+      "role": "ColumnHeader",
+      "label": "File"
+    }
+  },
+  {
+    "inspect": {
+      "role": "Cell",
+      "label": "Draft"
+    }
+  },
+  {
+    "inspect": {
+      "role": "Cell",
+      "label": "Research notes"
+    }
+  },
+  {
+    "key": "Tab"
+  },
+  {
+    "assertFocused": {
+      "role": "Checkbox",
+      "label": "Mark Draft"
+    }
+  },
+  {
+    "key": "Space"
+  },
+  {
+    "inspect": {
+      "role": "Checkbox",
+      "label": "Mark all files"
+    }
+  },
+  {
+    "key": "Tab"
+  },
+  {
+    "assertFocused": {
+      "role": "Button",
+      "label": "Choose Draft"
+    }
+  },
+  {
+    "key": "Enter"
+  },
+  {
+    "assertVisible": "Selected file Draft"
+  },
+  {
+    "key": "Tab"
+  },
+  {
+    "assertFocused": {
+      "role": "Checkbox",
+      "label": "Mark Research notes"
+    }
+  },
+  {
+    "key": "Space"
+  },
+  {
+    "inspect": {
+      "role": "Checkbox",
+      "label": "Mark all files"
+    }
+  },
+  {
+    "key": "Tab"
+  },
+  {
+    "assertFocused": {
+      "role": "Button",
+      "label": "Choose Research notes"
+    }
+  },
+  {
+    "key": "Space"
+  },
+  {
+    "assertVisible": "Selected file Research notes"
+  },
+  {
+    "key": "Tab"
+  },
+  {
+    "assertFocused": "Select files"
+  },
+  {
+    "inspect": {
+      "role": "Toolbar",
+      "label": "File commands"
+    }
+  },
+  {
+    "key": "Enter"
+  },
+  {
+    "inspect": {
+      "role": "Checkbox",
+      "label": "Mark all files"
+    }
+  },
+  {
+    "key": "ArrowRight"
+  },
+  {
+    "assertFocused": "Clear marks"
+  },
+  {
+    "key": "Space"
+  },
+  {
+    "inspect": {
+      "role": "Checkbox",
+      "label": "Mark all files"
+    }
+  },
+  {
+    "key": "End"
+  },
+  {
+    "assertFocused": "Return to projects"
+  },
+  {
+    "key": "Tab"
+  },
+  {
+    "assertFocused": "In review"
+  },
+  {
+    "inspect": {
+      "role": "Button",
+      "label": "In review"
+    }
+  },
+  {
+    "key": "Space"
+  },
+  {
+    "inspect": {
+      "role": "Button",
+      "label": "In review"
+    }
+  },
+  {
+    "key": "ArrowRight"
+  },
+  {
+    "assertFocused": "In review Remove"
+  },
+  {
+    "key": "Delete"
+  },
+  {
+    "assertFocused": "Internal"
+  },
+  {
+    "inspect": {
+      "role": "Button",
+      "label": "Internal"
+    }
+  },
+  {
+    "inspect": {
+      "role": "Table",
+      "label": "Recent files"
+    }
+  },
+  {
+    "key": "Tab"
+  },
+  {
+    "assertFocused": {
+      "role": "Radio",
+      "label": "Compact"
+    }
+  },
+  {
+    "inspect": {
+      "role": "Toolbar",
+      "label": "File view"
+    }
+  },
+  {
+    "inspect": {
+      "role": "RadioGroup",
+      "label": "Row density"
+    }
+  },
+  {
+    "inspect": {
+      "role": "Radio",
+      "label": "Compact"
+    }
+  },
+  {
+    "key": "ArrowRight"
+  },
+  {
+    "assertFocused": {
+      "role": "Radio",
+      "label": "Comfortable"
+    }
+  },
+  {
+    "inspect": {
+      "role": "Radio",
+      "label": "Comfortable"
+    }
+  },
+  {
+    "key": "Space"
+  },
+  {
+    "inspect": {
+      "role": "Radio",
+      "label": "Comfortable"
+    }
+  },
+  {
+    "inspect": {
+      "role": "Radio",
+      "label": "Compact"
+    }
+  },
+  {
+    "inspect": {
+      "role": "Table",
+      "label": "Recent files"
+    }
+  },
+  {
+    "key": "ArrowRight"
+  },
+  {
+    "assertFocused": {
+      "role": "Button",
+      "label": "Show labels"
+    }
+  },
+  {
+    "inspect": {
+      "role": "Button",
+      "label": "Show labels"
+    }
+  },
+  {
+    "key": "Space"
+  },
+  {
+    "inspect": {
+      "role": "Button",
+      "label": "Show labels"
+    }
+  },
+  {
+    "assertHidden": {
+      "role": "Button",
+      "label": "Internal"
+    }
+  },
+  {
+    "key": "Space"
+  },
+  {
+    "inspect": {
+      "role": "Button",
+      "label": "Show labels"
+    }
+  },
+  {
+    "assertVisible": {
+      "role": "Button",
+      "label": "Internal"
+    }
+  },
+  {
+    "assertHidden": {
+      "role": "Button",
+      "label": "In review"
+    }
+  },
+  {
+    "key": "Home"
+  },
+  {
+    "assertFocused": {
+      "role": "Radio",
+      "label": "Compact"
+    }
+  },
+  {
+    "key": "Enter"
+  },
+  {
+    "inspect": {
+      "role": "Radio",
+      "label": "Compact"
+    }
+  },
+  {
+    "inspect": {
+      "role": "Radio",
+      "label": "Comfortable"
+    }
+  },
+  {
+    "inspect": {
+      "role": "Table",
+      "label": "Recent files"
+    }
+  },
+  {
+    "click": "Upload"
+  },
+  {
+    "assertVisible": "Uploaded Your report is online."
+  },
+  {
+    "inspect": {
+      "label": "Uploaded",
+      "role": "Group"
+    }
+  },
+  {
+    "inspect": {
+      "label": "Recent files",
+      "role": "Table"
+    }
+  },
+  {
+    "assertHidden": "Upload"
+  },
+  {
+    "click": "Hide notice"
+  },
+  {
+    "assertVisible": "Hide notice"
+  },
+  {
+    "advanceMs": 250
+  },
+  {
+    "assertHidden": "Hide notice"
+  },
+  {
+    "click": "Resize owner"
+  },
+  {
+    "advanceMs": 300
+  },
+  {
+    "assertFocused": "Resize column"
+  },
+  {
+    "key": "ArrowRight"
+  },
+  {
+    "inspect": {
+      "role": "ColumnHeader",
+      "label": "Owner 180 pixels"
+    }
+  },
+  {
+    "key": "Escape"
+  },
+  {
+    "assertFocused": "Resize owner"
+  },
+  {
+    "click": "Return to projects"
+  },
+  {
+    "assertVisible": "Project cards"
+  },
+  {
+    "click": "Tabs"
+  },
+  {
+    "click": "Lists and options"
+  },
+  {
+    "assertVisible": "Project routing"
+  },
+  {
+    "click": "Design brief"
+  },
+  {
+    "assertFocused": {
+      "role": "Option",
+      "label": "Design brief"
+    }
+  },
+  {
+    "assertVisible": "Files attached: 1"
+  },
+  {
+    "key": "ArrowDown"
+  },
+  {
+    "assertFocused": {
+      "role": "Option",
+      "label": "Budget (restricted)"
+    }
+  },
+  {
+    "key": "Space"
+  },
+  {
+    "assertVisible": "Files attached: 1"
+  },
+  {
+    "key": "ArrowDown"
+  },
+  {
+    "key": "Space"
+  },
+  {
+    "assertVisible": "Files attached: 2"
+  },
+  {
+    "key": "Tab"
+  },
+  {
+    "assertFocused": {
+      "role": "ListBox",
+      "label": "Destination"
+    }
+  },
+  {
+    "key": "ArrowDown"
+  },
+  {
+    "key": "Enter"
+  },
+  {
+    "assertVisible": "Send to Operations"
+  },
+  {
+    "key": "Shift+Tab"
+  },
+  {
+    "assertFocused": {
+      "role": "Option",
+      "label": "Timeline export"
+    }
+  },
+  {
+    "click": "Color choices"
+  },
+  {
+    "assertVisible": "Pick a color"
+  },
+  {
+    "click": "Category"
+  },
+  {
+    "advanceMs": 32
+  },
+  {
+    "key": "ArrowDown"
+  },
+  {
+    "key": "Enter"
+  },
+  {
+    "key": "Tab"
+  },
+  {
+    "assertFocused": {
+      "role": "EditableComboBox",
+      "label": "Label color"
+    }
+  },
+  {
+    "key": "d"
+  },
+  {
+    "advanceMs": 32
+  },
+  {
+    "key": "Enter"
+  },
+  {
+    "assertVisible": "Denim label for Work"
+  },
+  {
+    "key": "Tab"
+  },
+  {
+    "assertFocused": "Open Label color"
+  },
+  {
+    "key": "Tab"
+  },
+  {
+    "assertFocused": "Berry"
+  },
+  {
+    "key": "ArrowRight"
+  },
+  {
+    "assertFocused": "Ocean"
+  },
+  {
+    "key": "Space"
+  },
+  {
+    "assertVisible": "Ocean #0078d4"
+  },
+  {
+    "key": "ArrowRight"
+  },
+  {
+    "assertFocused": "Forest"
+  },
+  {
+    "key": "ArrowRight"
+  },
+  {
+    "assertFocused": "Bands"
+  },
+  {
+    "key": "Enter"
+  },
+  {
+    "assertVisible": "Bands ./bands.svg"
+  },
+  {
+    "key": "ArrowRight"
+  },
+  {
+    "assertFocused": "Add gold"
+  },
+  {
+    "key": "Space"
+  },
+  {
+    "assertVisible": "Gold"
+  },
+  {
+    "assertVisible": "Bands ./bands.svg"
+  },
+  {
+    "click": "Gold"
+  },
+  {
+    "assertVisible": "Gold #eaa300"
+  },
+  {
+    "click": "Choose reviewers"
+  },
+  {
+    "assertVisible": "Review team"
+  },
+  {
+    "focus": "Reviewers"
+  },
+  {
+    "assertFocused": {
+      "role": "EditableComboBox",
+      "label": "Reviewers"
+    }
+  },
+  {
+    "key": "ArrowDown"
+  },
+  {
+    "key": "ArrowDown"
+  },
+  {
+    "key": "Enter"
+  },
+  {
+    "assertVisible": "Review by Ben"
+  },
+  {
+    "key": "ArrowDown"
+  },
+  {
+    "key": "Enter"
+  },
+  {
+    "assertVisible": "Review by Ben and Ada"
+  },
+  {
+    "key": "ArrowLeft"
+  },
+  {
+    "assertFocused": {
+      "role": "Option",
+      "label": "Ada"
+    }
+  },
+  {
+    "key": "Backspace"
+  },
+  {
+    "assertVisible": "Review by Ben"
+  },
+  {
+    "assertFocused": {
+      "role": "Option",
+      "label": "Ben"
+    }
+  },
+  {
+    "click": "Review schedule"
+  },
+  {
+    "assertVisible": "Design review"
+  },
+  {
+    "click": "Next session"
+  },
+  {
+    "assertVisible": "13:00 Review the accessibility findings"
+  },
+  {
+    "focus": "Show accessibility"
+  },
+  {
+    "key": "ArrowRight"
+  },
+  {
+    "assertFocused": "Show decisions"
+  },
+  {
+    "key": "Enter"
+  },
+  {
+    "assertVisible": "16:00 Agree on the changes to ship"
+  },
+  {
+    "key": "Tab"
+  },
+  {
+    "assertFocused": "Play sessions"
+  },
+  {
+    "inspect": "Play sessions"
+  },
+  {
+    "inspect": "Show decisions"
+  },
+  {
+    "key": "Space"
+  },
+  {
+    "inspect": "Play sessions"
+  },
+  {
+    "advanceMs": 3999
+  },
+  {
+    "assertVisible": "16:00 Agree on the changes to ship"
+  },
+  {
+    "advanceMs": 1
+  },
+  {
+    "assertVisible": "09:00 Walk through the latest draft"
+  },
+  {
+    "inspect": "Show decisions"
+  },
+  {
+    "inspect": "Show walkthrough"
+  },
+  {
+    "assertFocused": "Play sessions"
+  },
+  {
+    "pointerMove": [
+      330,
+      205
+    ]
+  },
+  {
+    "advanceMs": 4500
+  },
+  {
+    "assertVisible": "09:00 Walk through the latest draft"
+  },
+  {
+    "pointerMove": [
+      835,
+      360
+    ]
+  },
+  {
+    "advanceMs": 3999
+  },
+  {
+    "assertVisible": "09:00 Walk through the latest draft"
+  },
+  {
+    "advanceMs": 1
+  },
+  {
+    "assertVisible": "13:00 Review the accessibility findings"
+  },
+  {
+    "inspect": "Show accessibility"
+  },
+  {
+    "inspect": "Play sessions"
+  },
+  {
+    "key": "Enter"
+  },
+  {
+    "inspect": "Play sessions"
+  },
+  {
+    "advanceMs": 4100
+  },
+  {
+    "assertVisible": "13:00 Review the accessibility findings"
+  },
+  {
+    "key": "Shift+Tab"
+  },
+  {
+    "assertFocused": "Show accessibility"
+  },
+  {
+    "key": "ArrowRight"
+  },
+  {
+    "key": "Enter"
+  },
+  {
+    "assertVisible": "16:00 Agree on the changes to ship"
+  },
+  {
+    "focus": "How to prepare"
+  },
+  {
+    "key": "Enter"
+  },
+  {
+    "advanceMs": 500
+  },
+  {
+    "assertVisible": "Invite a reviewer"
+  },
+  {
+    "assertFocused": "Dismiss review guide"
+  },
+  {
+    "key": "Shift+Tab"
+  },
+  {
+    "assertFocused": "Next step"
+  },
+  {
+    "key": "Enter"
+  },
+  {
+    "assertVisible": "Share the agenda"
+  },
+  {
+    "assertFocused": "Done"
+  },
+  {
+    "key": "Enter"
+  },
+  {
+    "assertFocused": "How to prepare"
+  },
+  {
+    "click": "More 2"
+  },
+  {
+    "assertVisible": "More actions: Print, Export"
+  },
+  {
+    "focus": "Play sessions"
+  },
+  {
+    "key": "Space"
+  },
+  {
+    "inspect": "Play sessions"
+  },
+  {
+    "click": "Review notes"
+  },
+  {
+    "click": "Save note"
+  },
+  {
+    "assertVisible": "Enter a review note"
+  },
+  {
+    "announcement": true
+  },
+  {
+    "click": "Review note"
+  },
+  {
+    "type": "Check contrast"
+  },
+  {
+    "click": "Save note"
+  },
+  {
+    "assertVisible": "Note saved: Check contrast"
+  },
+  {
+    "announcement": true
+  },
+  {
+    "click": "Back to schedule"
+  },
+  {
+    "advanceMs": 4100
+  },
+  {
+    "assertVisible": "09:00 Walk through the latest draft"
+  },
+  {
+    "inspect": "Play sessions"
+  },
+  {
+    "inspect": "Show walkthrough"
+  },
+  {
+    "click": "Back to reviewers"
+  },
+  {
+    "assertVisible": "Review by Ben"
+  },
+  {
+    "click": "Return to colors"
+  },
+  {
+    "click": "Mix a color"
+  },
+  {
+    "click": "Reset color"
+  },
+  {
+    "key": "Tab"
+  },
+  {
+    "assertFocused": "Color hue"
+  },
+  {
+    "key": "ArrowRight"
+  },
+  {
+    "key": "Tab"
+  },
+  {
+    "assertFocused": "Color saturation"
+  },
+  {
+    "key": "ArrowLeft"
+  },
+  {
+    "key": "Tab"
+  },
+  {
+    "assertFocused": "Color brightness"
+  },
+  {
+    "key": "End"
+  },
+  {
+    "key": "Tab"
+  },
+  {
+    "assertFocused": "Color opacity"
+  },
+  {
+    "key": "ArrowLeft"
+  },
+  {
+    "assertVisible": "Hue 211 / Saturation 59% / Brightness 100% / Opacity 99%"
+  },
+  {
+    "key": "Tab"
+  },
+  {
+    "assertFocused": "Area saturation"
+  },
+  {
+    "key": "ArrowUp"
+  },
+  {
+    "key": "ArrowRight"
+  },
+  {
+    "assertVisible": "Hue 211 / Saturation 60% / Brightness 100% / Opacity 99%"
+  },
+  {
+    "click": "Reset color"
+  },
+  {
+    "assertVisible": "Hue 210 / Saturation 60% / Brightness 80% / Opacity 100%"
+  },
+  {
+    "click": "Back to colors"
+  },
+  {
+    "click": "Related examples"
+  },
+  {
+    "advanceMs": 1
+  },
+  {
+    "assertVisible": {"label": "Related examples", "role": "Menu"}
+  },
+  {
+    "assertFocused": "Back to routing"
+  },
+  {
+    "key": "Enter"
+  },
+  {
+    "assertVisible": "Project routing"
+  },
+  {
+    "click": "Data grid"
+  },
+  {
+    "assertVisible": "Delivery schedule"
+  },
+  {
+    "focus": "Milestone"
+  },
+  {
+    "assertFocused": "Milestone"
+  },
+  {
+    "key": "ArrowDown"
+  },
+  {
+    "assertFocused": "Design review"
+  },
+  {
+    "key": "ArrowRight"
+  },
+  {
+    "assertFocused": "Product"
+  },
+  {
+    "key": "Control+End"
+  },
+  {
+    "assertFocused": "March 18"
+  },
+  {
+    "assertVisible": "Selected milestones 0"
+  },
+  {
+    "key": "Space"
+  },
+  {
+    "assertVisible": "Selected milestones 1"
+  },
+  {
+    "assertVisible": "Development"
+  },
+  {
+    "key": "Tab"
+  },
+  {
+    "assertFocused": "Back to lists"
+  },
+  {
+    "key": "Shift+Tab"
+  },
+  {
+    "assertFocused": "March 18"
+  },
+  {
+    "key": "Control+Home"
+  },
+  {
+    "key": "ArrowRight"
+  },
+  {
+    "assertFocused": "Milestone"
+  },
+  {
+    "key": "ArrowRight"
+  },
+  {
+    "assertFocused": {
+      "role": "Button",
+      "label": "Team"
+    }
+  },
+  {
+    "inspect": {
+      "label": "Team",
+      "role": "ColumnHeader"
+    }
+  },
+  {
+    "key": "Enter"
+  },
+  {
+    "assertFocused": {
+      "role": "Button",
+      "label": "Team"
+    }
+  },
+  {
+    "inspect": {
+      "label": "Team",
+      "role": "ColumnHeader"
+    }
+  },
+  {
+    "key": "ArrowDown"
+  },
+  {
+    "assertFocused": "Development"
+  },
+  {
+    "assertVisible": "Selected milestones 1"
+  },
+  {
+    "key": "Space"
+  },
+  {
+    "assertVisible": "Selected milestones 0"
+  },
+  {
+    "key": "Space"
+  },
+  {
+    "assertVisible": "Selected milestones 1"
+  },
+  {
+    "key": "ArrowUp"
+  },
+  {
+    "assertFocused": {
+      "role": "Button",
+      "label": "Team"
+    }
+  },
+  {
+    "key": "Space"
+  },
+  {
+    "inspect": {
+      "label": "Team",
+      "role": "ColumnHeader"
+    }
+  },
+  {
+    "key": "ArrowDown"
+  },
+  {
+    "assertFocused": "Product"
+  },
+  {
+    "key": "Control+End"
+  },
+  {
+    "assertFocused": "March 18"
+  },
+  {
+    "assertVisible": "Selected milestones 1"
+  },
+  {
+    "key": "Tab"
+  },
+  {
+    "key": "Enter"
+  },
+  {
+    "assertVisible": "Project routing"
+  },
+  {
+    "click": "Navigation"
+  },
+  {
+    "assertVisible": "Viewing Overview"
+  },
+  {
+    "focus": "Documents"
+  },
+  {
+    "key": "Enter"
+  },
+  {
+    "assertVisible": "Published reports"
+  },
+  {
+    "key": "Tab"
+  },
+  {
+    "assertFocused": "Draft reports"
+  },
+  {
+    "key": "Space"
+  },
+  {
+    "assertVisible": "Viewing Draft reports"
+  },
+  {
+    "key": "Shift+Tab"
+  },
+  {
+    "assertFocused": "Documents"
+  },
+  {
+    "key": "Enter"
+  },
+  {
+    "assertHidden": "Published reports"
+  },
+  {
+    "click": "Open workspace tools"
+  },
+  {
+    "assertVisible": "Workspace tools"
+  },
+  {
+    "click": "Team calendar"
+  },
+  {
+    "assertVisible": "Tool Calendar"
+  },
+  {
+    "click": "Budget"
+  },
+  {
+    "assertVisible": "Tool Budget"
+  },
+  {
+    "key": "Tab"
+  },
+  {
+    "assertFocused": "Pin budget"
+  },
+  {
+    "inspect": "Pin budget"
+  },
+  {
+    "key": "Space"
+  },
+  {
+    "assertVisible": "Budget pinned"
+  },
+  {
+    "assertVisible": "Tool Budget"
+  },
+  {
+    "inspect": "Pin budget"
+  },
+  {
+    "key": "Enter"
+  },
+  {
+    "assertHidden": "Budget pinned"
+  },
+  {
+    "inspect": "Pin budget"
+  },
+  {
+    "key": "Space"
+  },
+  {
+    "assertVisible": "Budget pinned"
+  },
+  {
+    "inspect": "Pin budget"
+  },
+  {
+    "click": "Undo pin"
+  },
+  {
+    "assertHidden": "Budget pinned"
+  },
+  {
+    "inspect": "Pin budget"
+  },
+  {
+    "click": "Refresh calendar"
+  },
+  {
+    "assertVisible": "Calendar updated"
+  },
+  {
+    "key": "Tab"
+  },
+  {
+    "assertFocused": "Calendar updated"
+  },
+  {
+    "key": "Tab"
+  },
+  {
+    "assertFocused": "Dismiss update"
+  },
+  {
+    "key": "Enter"
+  },
+  {
+    "assertHidden": "Calendar updated"
+  },
+  {
+    "click": "Refresh calendar"
+  },
+  {
+    "key": "Tab"
+  },
+  {
+    "assertFocused": "Calendar updated"
+  },
+  {
+    "key": "Delete"
+  },
+  {
+    "assertHidden": "Calendar updated"
+  },
+  {
+    "click": "Return to project pages"
+  },
+  {
+    "click": "Open workspace tree"
+  },
+  {
+    "assertHidden": "Meeting notes"
+  },
+  {
+    "clickAt": [
+      325,
+      175
+    ]
+  },
+  {
+    "assertVisible": "Meeting notes"
+  },
+  {
+    "key": "ArrowRight"
+  },
+  {
+    "key": "ArrowDown"
+  },
+  {
+    "assertFocused": {
+      "label": "Meeting notes",
+      "role": "TreeItem"
+    }
+  },
+  {
+    "key": "ArrowLeft"
+  },
+  {
+    "key": "ArrowLeft"
+  },
+  {
+    "assertHidden": "Meeting notes"
+  },
+  {
+    "key": "Tab"
+  },
+  {
+    "assertFocused": {
+      "role": "TreeItem",
+      "label": "Offline folder"
+    }
+  },
+  {
+    "key": "ArrowRight"
+  },
+  {
+    "assertVisible": "Travel plan"
+  },
+  {
+    "key": "ArrowRight"
+  },
+  {
+    "assertFocused": {
+      "role": "TreeItem",
+      "label": "Travel plan"
+    }
+  },
+  {
+    "key": "ArrowDown"
+  },
+  {
+    "assertFocused": {
+      "role": "TreeItem",
+      "label": "Tickets"
+    }
+  },
+  {
+    "key": "Tab"
+  },
+  {
+    "assertFocused": {
+      "role": "TreeItem",
+      "label": "Design files"
+    }
+  },
+  {
+    "assertHidden": "Color palette"
+  },
+  {
+    "key": "ArrowRight"
+  },
+  {
+    "assertVisible": "Color palette"
+  },
+  {
+    "assertHidden": "Meeting notes"
+  },
+  {
+    "assertVisible": "Travel plan"
+  },
+  {
+    "key": "ArrowRight"
+  },
+  {
+    "assertFocused": {
+      "role": "TreeItem",
+      "label": "Color palette"
+    }
+  },
+  {
+    "key": "ArrowDown"
+  },
+  {
+    "assertFocused": {
+      "role": "TreeItem",
+      "label": "Font samples"
+    }
+  },
+  {
+    "key": "ArrowLeft"
+  },
+  {
+    "assertFocused": {
+      "role": "TreeItem",
+      "label": "Design files"
+    }
+  },
+  {
+    "key": "ArrowLeft"
+  },
+  {
+    "assertHidden": "Font samples"
+  },
+  {
+    "key": "ArrowDown"
+  },
+  {
+    "assertFocused": {
+      "role": "TreeItem",
+      "label": "Release notes"
+    }
+  },
+  {
+    "key": "Tab"
+  },
+  {
+    "assertFocused": "Return to navigation"
+  },
+  {
+    "key": "Shift+Tab"
+  },
+  {
+    "assertFocused": {
+      "role": "TreeItem",
+      "label": "Release notes"
+    }
+  },
+  {
+    "key": "Shift+Tab"
+  },
+  {
+    "assertFocused": {
+      "role": "TreeItem",
+      "label": "Tickets"
+    }
+  },
+  {
+    "click": "Return to navigation"
+  },
+  {
+    "click": "Open workspace navigation"
+  },
+  {
+    "assertVisible": "Workspace navigation"
+  },
+  {
+    "click": "Project inbox"
+  },
+  {
+    "key": "ArrowDown"
+  },
+  {
+    "assertFocused": "Shared files"
+  },
+  {
+    "key": "Enter"
+  },
+  {
+    "assertVisible": "Folder Shared"
+  },
+  {
+    "key": "Tab"
+  },
+  {
+    "assertFocused": "Storage usage"
+  },
+  {
+    "click": "Back to project pages"
+  },
+  {
+    "click": "Back to project routing"
+  },
+  {
+    "assertVisible": "Project routing"
+  },
+  {
+    "click": "Back to tabs"
+  },
+  {
+    "assertVisible": "Workspace tabs"
+  },
+  {
+    "click": "Buttons"
+  },
+  {
+    "assertHidden": "Place a report shortcut"
+  },
+  {
+    "assertHidden": "Choose recipients"
+  },
+  {
+    "focus": "More actions"
+  },
+  {
+    "key": "Space"
+  },
+  {
+    "key": "Tab"
+  },
+  {
+    "assertFocused": {
+      "role": "Button",
+      "label": "Add another"
+    }
+  },
+  {
+    "key": "Tab"
+  },
+  {
+    "assertFocused": {
+      "role": "Button",
+      "label": "Place a report shortcut"
+    }
+  },
+  {
+    "key": "Tab"
+  },
+  {
+    "assertFocused": {
+      "label": "Choose recipients",
+      "role": "Button"
+    }
+  },
+  {
+    "key": "Enter"
+  },
+  {
+    "assertVisible": "Report recipients"
+  },
+  {
+    "focus": "Recipients"
+  },
+  {
+    "assertFocused": {
+      "label": "Recipients",
+      "role": "EditableComboBox"
+    }
+  },
+  {
+    "advanceMs": 32
+  },
+  {
+    "assertVisible": "No recipients selected"
+  },
+  {
+    "key": "ArrowDown"
+  },
+  {
+    "advanceMs": 32
+  },
+  {
+    "assertVisible": "No recipients selected"
+  },
+  {
+    "key": "Enter"
+  },
+  {
+    "advanceMs": 32
+  },
+  {
+    "assertVisible": "Send to Ada"
+  },
+  {
+    "key": "ArrowDown"
+  },
+  {
+    "key": "Space"
+  },
+  {
+    "advanceMs": 32
+  },
+  {
+    "assertVisible": "Send to Ada, Ben"
+  },
+  {
+    "key": "ArrowDown"
+  },
+  {
+    "key": "Enter"
+  },
+  {
+    "advanceMs": 32
+  },
+  {
+    "assertVisible": "Send to Ada, Ben"
+  },
+  {
+    "key": "End"
+  },
+  {
+    "key": "Enter"
+  },
+  {
+    "advanceMs": 32
+  },
+  {
+    "assertVisible": "Send to Ada, Ben, Drew"
+  },
+  {
+    "key": "Home"
+  },
+  {
+    "key": "Space"
+  },
+  {
+    "advanceMs": 32
+  },
+  {
+    "assertVisible": "Send to Ben, Drew"
+  },
+  {
+    "key": "Escape"
+  },
+  {
+    "advanceMs": 32
+  },
+  {
+    "assertVisible": "Send to Ben, Drew"
+  },
+  {
+    "key": "Tab"
+  },
+  {
+    "assertFocused": "Open Recipients"
+  },
+  {
+    "key": "Tab"
+  },
+  {
+    "assertFocused": "Back to buttons"
+  },
+  {
+    "key": "Enter"
+  },
+  {
+    "assertVisible": "Button appearances"
+  },
+  {
+    "assertHidden": "Report recipients"
+  },
+  {
+    "assertVisible": "Choose recipients"
+  },
+  {
+    "click": "Choose recipients"
+  },
+  {
+    "assertVisible": "Report recipients"
+  },
+  {
+    "focus": "Recipients"
+  },
+  {
+    "key": "ArrowDown"
+  },
+  {
+    "advanceMs": 32
+  },
+  {
+    "assertVisible": "Send to Ben, Drew"
+  },
+  {
+    "key": "d"
+  },
+  {
+    "advanceMs": 32
+  },
+  {
+    "assertVisible": "Send to Ben, Drew"
+  },
+  {
+    "key": "Enter"
+  },
+  {
+    "advanceMs": 32
+  },
+  {
+    "assertVisible": "Send to Ben"
+  },
+  {
+    "click": "Ben"
+  },
+  {
+    "advanceMs": 32
+  },
+  {
+    "assertVisible": "No recipients selected"
+  },
+  {
+    "key": "Escape"
+  },
+  {
+    "advanceMs": 32
+  },
+  {
+    "assertVisible": "No recipients selected"
+  },
+  {
+    "click": "Back to buttons"
+  },
+  {
+    "click": "More actions"
+  },
+  {
+    "assertHidden": "Choose recipients"
+  },
+  {
+    "assertHidden": "Place a report shortcut"
+  },
+  {
+    "click": "Tabs"
+  }
+]

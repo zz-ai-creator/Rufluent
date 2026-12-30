@@ -1,0 +1,10 @@
+<template>
+  <slot/>
+</template>
+<script lang="rust">
+#[derive(Default)]
+struct State {}
+struct Props { visible: Vec<String>, appearing: Vec<String> }
+fn provide_presence_visible(props: &Props) -> Vec<String> { props.visible.clone() }
+fn provide_presence_appearing(props: &Props) -> Vec<String> { props.appearing.clone() }
+</script>

@@ -1,0 +1,47 @@
+<template>
+  <window title="Form providers" width="580px" height="360px">
+    <RFluentProvider>
+      <div class="demo">
+        <RButton @click="toggle()">Change mode</RButton>
+        <span id="title">Project name</span>
+        <div id="field" class="line">
+          <RFieldContextProvider generated-control-id="name" label-id="title" hint-id="hint"
+              :validation-state="validation" :required="locked" :size="size">
+            <RInput v-model="project"/>
+          </RFieldContextProvider>
+        </div>
+        <span id="hint">Use a short title</span>
+        <div id="choices" class="line">
+          <RRadioGroupProvider name="format" :value="format" required :layout="layout" :disabled="locked">
+            <RRadio value="html" label="HTML"/>
+            <RRadio value="pdf" label="PDF"/>
+          </RRadioGroupProvider>
+        </div>
+        <RButton>After</RButton>
+      </div>
+    </RFluentProvider>
+  </window>
+</template>
+<script lang="rust">
+use rufluent::views::{RFluentProvider, RButton, RInput, RRadio, RFieldContextProvider, RRadioGroupProvider};
+struct State { locked: bool, project: String }
+fn init() -> State { State { locked:false, project:"Draft".into() } }
+impl State {
+    fn toggle(&mut self, tasks: &mut Tasks<Self>) {
+        let doc = tasks.host().document();
+        for (name, count) in [("field", 1), ("choices", 2)] {
+            let row = doc.get_element_by_id(name).expect("example row");
+            assert_eq!(row.children().iter().count(), count);
+        }
+        self.locked = !self.locked;
+    }
+    fn format(&self) -> String { if self.locked {"pdf"} else {"html"}.into() }
+    fn validation(&self) -> String { if self.locked {"error"} else {"none"}.into() }
+    fn layout(&self) -> String { if self.locked {"horizontal-stacked"} else {"horizontal"}.into() }
+    fn size(&self) -> String { if self.locked {"large"} else {"small"}.into() }
+}
+</script>
+<style scoped>
+.demo { padding:20px; display:flex; flex-direction:column; align-items:flex-start; gap:12px; }
+.line { display:flex; }
+</style>

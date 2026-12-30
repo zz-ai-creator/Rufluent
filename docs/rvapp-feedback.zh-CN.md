@@ -1,0 +1,72 @@
+# RvApp 集成反馈与验收清单
+
+适用于 Rufluent `0.2.0-dev`。初次反馈来自 Windows x64、1040 × 680 窗口下的本地工作树，Rufluent 基点为 `3a156e0`。三个仓库当时均可能含本地修改，提交号不足以单独复现画面。原始记录见 RvApp 仓库的 `docs/qa/frameworks.zh-CN.md`，下文证据文件名相对于该仓库的 `docs/qa/evidence/`。
+
+| 编号 | 现状 | 后续责任 |
+| --- | --- | --- |
+| RF-01 | 窄栏的布局与键盘操作通过，文字和弹层阴影仍有差异 | Rufluent 保留基线，Ruvue 核查字体及阴影 |
+| RF-02 | 图标占位、45px 按钮布局和命中已验证，像素仍有差异，导航分隔线归因待验 | Rufluent 核对插槽、尺寸和父子布局 |
+| RF-03 | 已生成 260 个组件的接口索引，九个常用组件附接入说明 | Rufluent 核对实际示例，Ruvue 负责 inspect 的字段与诊断 |
+| RF-04 | 表头错位已在应用侧关闭 | RvApp 保持业务选择器隔离 |
+| RF-05 | 已接入复合品牌色，切换主题后开关滑块仍有色差 | Rufluent 保留对照，Ruvue 接收动态颜色问题 |
+
+## RF-01　窄容器中的下拉框
+
+在 96px 和 108px 宽的滚动设置栏里，当前值存在，但文字和展开箭头落在可见区域外，见 `open17.png`。[共享样式](../crates/rufluent/src/combobox.css)给根元素设置了 250px 最小宽度，弹层另有 250px 默认宽度。只缩小父容器不能解除根元素的最小宽度。RvApp 在设置页局部调整了触发器所在根元素的最小宽度和宽度，保留弹层独立布局。
+
+[受控示例](../examples/dropdowns/src/Controlled.rv)将 `selected-options` 绑定到选项标识列表，另用 `value` 提供显示文字。示例故意保持原值以演示拒绝选择。应用接受选择时需同步更新这两项。`@option-select` 的第一项是标识，不能假设它等于可见文案。
+
+[窄栏示例](../examples/dropdowns/src/Narrow.rv)使用调用方的类调整根元素宽度。Ruvue `0af3d63`、Ruvis `6182287` 下，浅深两种主题和三档缩放共 438 步、108 帧。1800 个布局框在原误差范围内，432 个触发器的箭头都在按钮内，完整名称、值、焦点和选项状态与参考一致。原生弹层均在视口内。Chrome 在 125% 下另有 8 帧右边缘超出约 0.4 CSS px，保留原值。
+
+像素验收仍有 1126 条重叠区域记录。日文 180px 和韩文 108px 在部分倍率下，省略号前可见的字符数与参考相差一个。24 个弹层打开状态均缺少参考图中的下方阴影。已向 Ruvue 转交文字和阴影问题。
+
+**验收条件**　保留无约束默认尺寸，提供仅依赖公开接口的窄栏示例。用 96、108、180、250px，覆盖应用五种语言和 100%、125%、150% 缩放。滚动和靠近窗口边缘时，检查触发器、箭头、长文本省略、完整可访问名称、弹层独立测宽与定位。逐步核对方向键、Enter、Esc、焦点返回及选中状态。仅绑定标识派生文案属于建议能力，需另定义选项移除、重命名和自定义显示的优先级。
+
+## RF-02　图标、按钮和导航占位
+
+| 现象 | 可用入口和限制 | 验收条件 |
+| --- | --- | --- |
+| 子 SVG 放大后文字起点偏左 7px | [RIcon](../examples/icons/src/App.rv) 默认占位 1em。在 14px 字号下给外层 RIcon 传 `:font-size="21"`，再匹配 SVG 尺寸。RvApp 文字起点由 462 回到 469 | 分别检查图标盒、图形和相邻文字。装饰图标不重复报读，有意义的独立图标提供名称 |
+| 纯图标按钮只设置宽度仍达不到 45px | [按钮图标插槽](../examples/button-icons/src/IconColumn.rv)使用 `#icon` 和 `aria-label`。[默认样式](../crates/rufluent/src/button.css)对小、标准、大号纯图标按钮分别设 24、32、40px 最大宽度 | 保持各档默认尺寸，另验显式 45px 目标的可见边界、实际命中区及键盘焦点环，普通按钮不受影响 |
+| 导航底部区域上移约 110px | [RDivider](../crates/rufluent/src/RDivider.rv) 默认 `flex-grow: 1`，[RNavDivider](../crates/rufluent/src/RNavDivider.rv) 已声明 `flex-grow: 0`。应用限定分隔线不扩张后恢复 | Ruvue 独立最小样例中，240px 高的列含弹性占位和 32px 底部按钮，导航分隔线高 1px，普通分隔线高 104.5px。调用方的类能透传，宽度可能被同名组件样式覆盖。仍需核对原应用组合的最终样式 |
+
+[纯图标按钮示例](../examples/button-icons/src/Targets.rv)使用调用方的 `.page .actions > .target` 同时指定宽、高和最大宽度，默认图标尺寸不变。原选择器优先级不足，按钮实测为 32 × 45px，右侧内点漏掉一次点击。Ruvue `63b12b80`、Ruvis `883392b8` 下，浅深主题、四档缩放共 8 组 104 帧，2,288 个布局框的最大误差为 0.667 CSS px，目标始终为 45 × 45px，焦点和点击计数与 React 一致。1,560 个比较区域中仍有 915 条像素超限，区域包含整窗及局部，存在重叠，保留原门槛。
+
+## RF-03　按公开契约接入
+
+[组件目录](catalog.json)可查入口与模板引用。[接口索引](contracts.json)保留编译器导出的输入、事件参数和插槽。RDropdown、RButton、RIcon、RCheckbox、RSwitch、RSearchBox、RNavItem、RTableRow 和 RTableHeaderCell 另有 `usage` 及直接消费示例。以下按当前模板和 Rust 定义列出容易混淆的用法，沿用[组件事件规范](design.zh-CN.md)。
+
+| 组件 | 绑定与参数 |
+| --- | --- |
+| [RDropdown](../crates/rufluent/src/RDropdown.rv) | 必填 `aria-label`。`@option-select` 接收 `String` 和 `Vec<String>`，与 `@open-change` 的 `bool` 分开 |
+| [RCheckbox](../examples/checkboxes/src/ChoiceColumn.rv)、[RSwitch](../examples/switches/src/App.rv) | 受控用 `:checked` 与 `@update:checked`，处理器接收 `bool`。非受控初值用 `default-checked`。复选框半选另用 `indeterminate` |
+| [RSearchBox](../crates/rufluent/src/RSearchBox.rv) | `v-model` 更新字符串。指定唯一 `input-id`，在已挂载且允许搜索时用 `tasks.host().document().get_element_by_id(...)` 找到真实输入框，再对返回的元素调用 `focus()` |
+| [RNavItem](../crates/rufluent/src/RNavItem.rv) | `value` 是导航标识，`@click` 转发 `PointerEvent`。读取 `rustAbi.eventObjects`，避免把通用事件字段当作路由参数 |
+| [RText](../crates/rufluent/src/typography/RText.rv) | 正文放在默认插槽中。需要特定字阶时参考[排版示例](../examples/typography/src/App.rv) |
+| [RTableHeaderCell、RTableRow](../examples/tables/src/Sort.rv) | 表头列宽 `width` 为整数，`sort-direction` 表示排序状态，点击后的排序由调用方处理。行的 `appearance` 与表头上下文独立 |
+
+**验收条件**　目录和可编译示例应共享默认尺寸、收缩限制、公开令牌、父子组合、无障碍必填项、键盘行为、焦点目标、绑定模式及 Rust 事件签名。用上述八项和 RIcon 逐一核对，记录常见错误及最小修正。仅能导出接口仍不足以证明布局和交互正确。
+
+紧凑尺寸、导航底部固定区、DataGrid 排序与多选及虚拟化、Toolbar 溢出、Dialog 和 Drawer 焦点管理、长文案提示另列为组合示例建议。先查现有组件能否组合实现，再评估是否缺少通用能力。业务扫描、清理、窗口控制和具体品牌色板留在应用层。
+
+## RF-04　表头偏移的更正记录
+
+初报为 125% 缩放下四列表头逐列偏移，见 `files-021.png`。复查发现应用的全局 `.heading` 同时命中 [RTableRow](../crates/rufluent/src/RTableRow.rv) 的表头行，带入标题高度和 12px 间距，每列累积 15 个物理像素。应用改用 `.pageHeading` 后，四列和五列均对齐，见 `aligned.png`。此项按应用样式冲突关闭。遇到同类问题先核对动态类与全局选择器，避免在表头单元格添加补偿。
+
+## RF-05　复合控件的品牌色
+
+原图 `cancel021.png` 中两个选中框仍呈蓝色。初报版本的 [choice.css](../crates/rufluent/src/choice.css) 在普通、悬停和按下时分别定义局部 `--accent`。RvApp 在表格内局部映射三态后，两个选中框均呈品牌色。该实测仅覆盖复选框，开关依据共享样式纳入待验范围。
+
+[公开主题示例](../examples/themes/src/Choices.rv)通过 Provider 内的容器设置复合控件的背景、边框和前景色，并保留嵌套主题与无 Provider 对照。具体变量见[开发指南](development.zh-CN.md)。
+
+在 Ruvue `889b2cc`、Ruvis `c0e9f9b` 的独立宿主中，四种配置的 64 帧共 8192 个布局框与 React 对齐。4096 个平色采样中有 28 个超出原门槛，全部位于切换或恢复主题后的开关滑块。浅色 1× 切换后，首行滑块中心坐标 (353, 28) 的参考色为白色，实际为黑色。已向 Ruvue 转交动态颜色问题。原始评分另保留 2254 条超限区域记录，包含视口、控件和指示器的重叠区域，视觉验收仍未通过。
+
+[主题定义](../crates/rufluent/src/provider.css)区分普通品牌背景 `--colorBrandBackground` 和复合控件背景 `--colorCompoundBrandBackground`、`--colorCompoundBrandBackgroundHover`、`--colorCompoundBrandBackgroundPressed`。自定义色板需区分这两组语义，不能据普通按钮的颜色推断复合控件已继承。
+
+**验收条件**　以[嵌套与动态主题示例](../examples/themes/src/App.rv)为起点，只改变公开主题，避免覆盖 `.choice` 和 `.indicator`。核对标准浅色、深色、高对比度、无 Provider 回退和自定义色板，验证内外 Provider 隔离、动态切换、悬停、按下、禁用、键盘焦点、文字与标记对比度。复选框覆盖未选、选中及半选，开关覆盖开和关。两者分别记录颜色、焦点和受控值结果，保留标准主题基线。
+
+Ruvue 在独立样例中确认，颜色过渡终点的数值正确，但 Skia SVG DOM 将八位 `#RRGGBBAA` 填色显示为黑色。同节点改用不透明的六位色即可复原。等待底层修复后，按原样例复验动态切换，保留原始采样结果。
+
+## 复验与转交
+
+以上条件补充场景，继续采用[原验收规则](parity.md)和[依赖核对流程](development.zh-CN.md)。优先复用同源小型示例宿主。Rufluent 验证组件样式、布局和逻辑调用。若通用样式计算、事件、排版或绘制能力存在差异，保留最小输入、原始差异、参考图及版本，由 Ruvue 接收并协调 Ruvis。收到明确修复点后仅成组复验受影响入口。应用适配、建议能力和未测场景分别记录，不计作组件验收通过。

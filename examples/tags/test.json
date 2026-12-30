@@ -1,0 +1,200 @@
+[
+  {
+    "key": "Tab"
+  },
+  {
+    "assertFocused": "Alpha"
+  },
+  {
+    "assertVisible": "History ."
+  },
+  {
+    "key": "ArrowRight"
+  },
+  {
+    "assertFocused": "City"
+  },
+  {
+    "assertVisible": "History ."
+  },
+  {
+    "key": "Backspace"
+  },
+  {
+    "assertFocused": "Done"
+  },
+  {
+    "assertVisible": "History -C."
+  },
+  {
+    "key": "Enter"
+  },
+  {
+    "assertFocused": "City"
+  },
+  {
+    "assertVisible": "History -C-D."
+  },
+  {
+    "key": "Home"
+  },
+  {
+    "assertFocused": "Alpha"
+  },
+  {
+    "assertVisible": "History -C-D."
+  },
+  {
+    "key": "Delete"
+  },
+  {
+    "assertFocused": "City"
+  },
+  {
+    "assertVisible": "History -C-D-A."
+  },
+  {
+    "key": "Tab"
+  },
+  {
+    "assertFocused": "Emma"
+  },
+  {
+    "assertVisible": "History -C-D-A."
+  },
+  {
+    "key": "Space"
+  },
+  {
+    "assertFocused": "Emma"
+  },
+  {
+    "assertVisible": "History -C-D-A+E."
+  },
+  {
+    "key": "ArrowRight"
+  },
+  {
+    "assertFocused": "Emma Remove"
+  },
+  {
+    "assertVisible": "History -C-D-A+E."
+  },
+  {
+    "key": "Delete"
+  },
+  {
+    "assertFocused": "Finn"
+  },
+  {
+    "assertVisible": "History -C-D-A+E-E."
+  },
+  {
+    "key": "Enter"
+  },
+  {
+    "assertFocused": "Finn"
+  },
+  {
+    "assertVisible": "History -C-D-A+E-E+F."
+  },
+  {
+    "key": "ArrowRight"
+  },
+  {
+    "assertFocused": "Finn Remove"
+  },
+  {
+    "assertVisible": "History -C-D-A+E-E+F."
+  },
+  {
+    "key": "Backspace"
+  },
+  {
+    "assertFocused": "Emma Remove"
+  },
+  {
+    "assertVisible": "History -C-D-A+E-E+F-F."
+  },
+  {
+    "key": "Tab"
+  },
+  {
+    "assertFocused": "High"
+  },
+  {
+    "assertVisible": "History -C-D-A+E-E+F-F."
+  },
+  {
+    "key": "ArrowRight"
+  },
+  {
+    "assertFocused": "Inbox"
+  },
+  {
+    "assertVisible": "History -C-D-A+E-E+F-F."
+  },
+  {
+    "key": "Tab"
+  },
+  {
+    "assertFocused": "June"
+  },
+  {
+    "assertVisible": "History -C-D-A+E-E+F-F."
+  },
+  {
+    "key": "End"
+  },
+  {
+    "assertFocused": "July"
+  },
+  {
+    "assertVisible": "History -C-D-A+E-E+F-F."
+  },
+  {
+    "key": "Shift+Tab"
+  },
+  {
+    "assertFocused": "Inbox"
+  },
+  {
+    "assertVisible": "History -C-D-A+E-E+F-F."
+  },
+  {
+    "pointerMove": [
+      56,
+      80
+    ]
+  },
+  {
+    "assertFocused": "Inbox"
+  },
+  {
+    "assertVisible": "History -C-D-A+E-E+F-F."
+  },
+  {
+    "pointerDown": [
+      56,
+      80
+    ]
+  },
+  {
+    "assertFocused": "Alpha"
+  },
+  {
+    "assertVisible": "History -C-D-A+E-E+F-F."
+  },
+  {
+    "pointerUp": [
+      56,
+      80
+    ]
+  },
+  {
+    "assertFocused": "City"
+  },
+  {
+    "assertVisible": "History -C-D-A+E-E+F-F-A."
+  }
+]

@@ -1,0 +1,7 @@
+<template>
+  <RButton class="rfDialogTrigger" :appearance="appearance" :disabled="disabled"><slot/></RButton>
+</template>
+<script lang="rust">
+use crate::views::RButton;
+struct Props { appearance: Option<String>, disabled: Option<bool> }
+</script>

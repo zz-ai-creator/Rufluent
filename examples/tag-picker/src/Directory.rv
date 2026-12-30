@@ -1,0 +1,55 @@
+<template>
+  <RFluentProvider class="directory" :dir="flow">
+    <RTagPicker :selected-options="selected" @option-select="record">
+      <RTagPickerControl :aria-label="name">
+        <RTagPickerGroup :aria-label="tags"/>
+        <RTagPickerButton :aria-label="name" placeholder="Choose people"/>
+      </RTagPickerControl>
+      <template #list>
+        <RTagPickerList>
+          <RTagPickerOption value="Ada">
+            <template #media><RAvatar name="Ada Lovelace" :size="32" aria-hidden="true"/></template>
+            Ada Lovelace
+            <template #secondaryContent>Research</template>
+          </RTagPickerOption>
+          <RTagPickerOption value="Ben">
+            <template #media><RAvatar name="Ben Stone" :size="24" aria-hidden="true"/></template>
+            Ben Stone
+          </RTagPickerOption>
+          <RTagPickerOption value="Studio">
+            Studio
+            <template #secondaryContent>Design team</template>
+          </RTagPickerOption>
+          <RTagPickerOption value="Cleo" disabled>
+            <template #media><RAvatar name="Cleo Yang" :size="40" aria-hidden="true"/></template>
+            Cleo Yang
+            <template #secondaryContent>Away</template>
+          </RTagPickerOption>
+          <RTagPickerOption value="Alex">
+            <template #media><RAvatar name="Alex Morgan" :size="32" aria-hidden="true"/></template>
+            Alex Morgan, international project coordinator
+            <template #secondaryContent>Product design and research across North America and Europe</template>
+          </RTagPickerOption>
+          <RTagPickerOption value="Guest">Guest</RTagPickerOption>
+        </RTagPickerList>
+      </template>
+    </RTagPicker>
+    <div class="log" :class="{ reverse: flow === 'rtl' }">Requested {{ request }}</div>
+  </RFluentProvider>
+</template>
+<script lang="rust">
+use rufluent::views::{RAvatar, RFluentProvider, RTagPicker, RTagPickerButton, RTagPickerControl, RTagPickerGroup, RTagPickerList, RTagPickerOption};
+struct Props { name: String, flow: String, tags: String }
+struct State { selected: Vec<String>, request: String }
+impl Default for State {
+    fn default() -> Self { Self { selected: vec![], request: "None".into() } }
+}
+impl State {
+    fn record(&mut self, value: String, _next: Vec<String>) { self.request = value; }
+}
+</script>
+<style scoped>
+.directory { width: 320px; }
+.log { margin-top: 360px; text-align: left; }
+.log.reverse { text-align: right; }
+</style>

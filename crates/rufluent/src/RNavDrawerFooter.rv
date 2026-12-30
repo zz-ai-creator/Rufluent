@@ -1,0 +1,11 @@
+<template>
+  <RDrawerFooter class="navFooter"><slot/></RDrawerFooter>
+</template>
+<script lang="rust">
+use crate::views::RDrawerFooter;
+#[derive(Default)]
+struct State {}
+</script>
+<style scoped>
+div.navFooter { padding: 0; flex-direction: column; row-gap: 2px; align-items: stretch; }
+</style>

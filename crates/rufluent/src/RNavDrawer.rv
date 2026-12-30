@@ -1,0 +1,31 @@
+<template>
+  <RInlineDrawer :open="open" :size="size" :position="position" class="navigation" :class="{ defaultWidth: default_width }"
+    role="navigation" :aria-label="aria_label">
+    <RNav class="content" :default-selected-value="default_selected_value" :selected-value="selected_value"
+      @nav-item-select="select"><slot/></RNav>
+  </RInlineDrawer>
+</template>
+<script lang="rust">
+use crate::views::{RInlineDrawer, RNav};
+struct Props {
+    open: Option<bool>,
+    aria_label: String,
+    size: Option<String>,
+    position: Option<String>,
+    tabbable: Option<bool>,
+    default_selected_value: Option<String>,
+    selected_value: Option<String>,
+}
+enum Emit { NavItemSelect(String) }
+#[derive(Default)]
+struct State {}
+fn provide_nav_tabbable(props: &Props) -> bool { props.tabbable.unwrap_or(false) }
+fn default_width(props: &Props) -> bool { props.size.as_deref().unwrap_or_default().is_empty() }
+impl State {
+    fn select(&mut self, value: String) -> Vec<Emit> { vec![Emit::NavItemSelect(value)] }
+}
+</script>
+<style scoped>
+div.navigation { align-items: stretch; background-color: light-dark(#f0f0f0,#0a0a0a); }
+.navigation.defaultWidth { width: 260px; }
+</style>

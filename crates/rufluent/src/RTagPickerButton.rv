@@ -1,0 +1,25 @@
+<template>
+  <button class="pickerButton" :data-size="picker_size" type="button" role="combobox" :aria-label="aria_label" :aria-valuetext="placeholder"
+    :id="picker_editor" :aria-expanded="picker_open" :aria-controls="picker_list" :aria-activedescendant="box_active"
+    :class="{ reverse: fluent_dir === 'rtl', minimized: minimized }"><span>{{ placeholder }}</span></button>
+</template>
+<script lang="rust">
+struct Props { aria_label: String, placeholder: String }
+struct Inject { fluent_dir: Option<String>, picker_size: String, picker_editor: String, picker_list: Option<String>, picker_open: bool, box_active: Option<String>, box_selection: Vec<String> }
+fn minimized(ctx: &Inject) -> bool { !ctx.box_selection.is_empty() }
+</script>
+<style scoped>
+.pickerButton {
+  display: flex; justify-content: flex-start; text-align: left; flex-grow: 1; min-width: 0; max-width: 100%; align-items: center; min-height: 32px; box-sizing: border-box;
+  background: transparent; border: none; color: var(--colorNeutralForeground1);
+  font-family: "Segoe UI"; font-size: 12px; line-height: 16px;
+  padding: 3px 6px 3px 8px; cursor: pointer; outline: none;
+}
+.pickerButton span { flex-grow: 1; min-width: 0; white-space: normal; }
+.pickerButton[data-size="large"] { font-size: 14px; line-height: 20px; padding: 5px 10px 5px 12px; }
+.pickerButton[data-size="extra-large"] { font-size: 16px; line-height: 22px; padding: 7px 12px 7px 18px; }
+.pickerButton.reverse { text-align: right; padding: 3px 8px 3px 6px; }
+.pickerButton.reverse[data-size="large"] { padding: 5px 12px 5px 10px; }
+.pickerButton.reverse[data-size="extra-large"] { padding: 7px 18px 7px 12px; }
+.pickerButton.minimized, .pickerButton.reverse.minimized { position: absolute; height: 32px; left: 11px; width: 1px; min-width: 0; flex-grow: 0; padding: 0; overflow: hidden; opacity: 0; }
+</style>

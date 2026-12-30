@@ -1,0 +1,48 @@
+<template>
+  <div class="boxOption" role="option" :id="option_id" aria-selected="false" :aria-disabled="disabled"
+       :class="{ enabledOption: !disabled, currentOption: current, detailed: !!$slots.secondaryContent, reverse: fluent_dir === 'rtl'  }">
+    <div v-if="!!$slots.media" class="media"><slot name="media"/></div>
+    <span class="pickerCaption"><slot/></span>
+    <span v-if="!!$slots.secondaryContent" class="detail"><slot name="secondaryContent"/></span>
+    <span v-if="current" class="optionRing" aria-hidden="true"/>
+  </div>
+</template>
+<script lang="rust">
+struct Props { value: String, disabled: Option<bool> }
+struct Inject { fluent_dir: Option<String>, box_owner: String, box_active: Option<String> }
+fn option_id(props: &Props, ctx: &Inject) -> String { format!("{}-{}",ctx.box_owner,props.value) }
+fn current(props: &Props, ctx: &Inject) -> bool { ctx.box_active.as_ref()==Some(&option_id(props,ctx)) }
+</script>
+<style scoped>
+.boxOption {
+  display: flex;
+  align-items: center;
+  position: relative;
+  column-gap: 4px;
+  padding: 6px 8px;
+  border-radius: 4px;
+  font-size: 14px;
+  line-height: 20px;
+  color: light-dark(#242424,#ffffff);
+  cursor: pointer;
+}
+.boxOption.detailed { display: grid; grid-template-columns: auto 1fr; }
+.media { display: flex; align-items: center; grid-row: 1 / 3; grid-column: 1; }
+.pickerCaption, .detail { min-width: 0; white-space: normal; text-align: left; }
+.reverse .pickerCaption, .reverse .detail { text-align: right; }
+.detail { grid-column: 2; grid-row: 2; font-size: 12px; line-height: 16px; font-weight: 400; }
+.boxOption:hover { background-color: light-dark(#f5f5f5,#3d3d3d); }
+.enabledOption:active { background-color: light-dark(#e0e0e0,#1f1f1f); }
+.currentOption { outline-offset: 0; }
+.optionRing {
+  position: absolute;
+  pointer-events: none;
+  z-index: 1;
+  top: -2px;
+  bottom: -2px;
+  left: -2px;
+  right: -2px;
+  border: 2px solid transparent;
+  border-radius: 4px;
+}
+</style>

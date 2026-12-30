@@ -1,0 +1,71 @@
+[
+  {
+    "inspect": {
+      "role": "Toolbar",
+      "label": "Archived"
+    }
+  },
+  {
+    "inspect": {
+      "role": "Button",
+      "label": "Closed"
+    }
+  },
+  {
+    "key": "Tab"
+  },
+  {
+    "assertFocused": "In review"
+  },
+  {
+    "inspect": {
+      "role": "Button",
+      "label": "In review"
+    }
+  },
+  {
+    "key": "Space"
+  },
+  {
+    "inspect": {
+      "role": "Button",
+      "label": "In review"
+    }
+  },
+  {
+    "key": "ArrowRight"
+  },
+  {
+    "assertFocused": "In review Remove"
+  },
+  {
+    "key": "Delete"
+  },
+  {
+    "assertFocused": "Internal"
+  },
+  {
+    "inspect": {
+      "role": "Button",
+      "label": "Internal"
+    }
+  },
+  {
+    "assertHidden": "In review"
+  },
+  {
+    "key": "Backspace"
+  },
+  {
+    "assertHidden": "Internal"
+  },
+  {
+    "assertFocused": null
+  },
+  {
+    "key": "Tab"
+  },
+  {
+    "assertFocused": "Done"
+  }
+]

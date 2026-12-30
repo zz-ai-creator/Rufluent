@@ -1,0 +1,28 @@
+<template>
+  <window title="Spin button release" width="320px" height="240px">
+    <div class="stack" @mouseup.capture="intercept" @pointerup.capture="released">
+      <RSpinButton label="Upper" :min="3" :max="5" :default-value="3" @update:value="upper"/>
+      <RSpinButton label="Lower" :min="3" :max="5" :default-value="5" @update:value="lower"/>
+      <text>Steps {{ steps }}.</text>
+      <text>Pointer releases {{ releases }}.</text>
+      <text>Intercepted {{ intercepted }}.</text>
+    </div>
+  </window>
+</template>
+<script lang="rust">
+use rufluent::views::RSpinButton;
+#[derive(Default)]
+struct State { steps: String, releases: i32, intercepted: i32 }
+impl State {
+    fn upper(&mut self, value: f64) { self.steps.push_str(&format!("+{value}")); }
+    fn lower(&mut self, value: f64) { self.steps.push_str(&format!("-{value}")); }
+    fn released(&mut self, _event: PointerEvent) { self.releases += 1; }
+    fn intercept(&mut self, event: MouseEvent) {
+        self.intercepted += 1;
+        event.stop_propagation();
+    }
+}
+</script>
+<style scoped>
+.stack { display: flex; flex-direction: column; width: 100%; box-sizing: border-box; padding: 16px; gap: 12px; }
+</style>

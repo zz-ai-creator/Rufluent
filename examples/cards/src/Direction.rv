@@ -1,0 +1,64 @@
+<template>
+  <window title="Direction and spacing" width="988px" height="660px">
+    <RFluentProvider class="page">
+      <div class="toolbar"><RButton @click="reverse()">Reverse</RButton></div>
+      <RFluentProvider class="samples" :dir="rtl ? 'rtl' : 'ltr'">
+        <div class="group">
+          <RCardFooter><RButton>Review</RButton><template #action><RButton>Save</RButton></template></RCardFooter>
+          <RCardFooter><template #action><RButton>Open</RButton></template></RCardFooter>
+          <RTeachingPopoverHeader dismiss-label="Dismiss"><template #icon><span class="mark" aria-hidden="true"/></template>Sharing</RTeachingPopoverHeader>
+          <RField label="Alias" validation-message="Enter an alias"><RInput/></RField>
+          <RField label="Code" size="small" orientation="horizontal" validation-state="warning" validation-message="Check code"><RInput/></RField>
+          <RField label="Address" size="large" orientation="horizontal" validation-state="success" validation-message="Verified"><RInput/></RField>
+          <RRatingDisplay size="small" :value="1.5" :count="37"/>
+          <RRatingDisplay :value="2.0" :count="1" color="brand"/>
+          <RRatingDisplay size="large" :value="3.5" :count="1256" color="marigold"/>
+          <RRatingDisplay size="extra-large" :value="4.5"/>
+          <RRatingDisplay compact :value="4.5" :count="120"/>
+        </div>
+        <div class="group" dir="ltr">
+          <RCardFooter><RButton>Review</RButton><template #action><RButton>Save</RButton></template></RCardFooter>
+          <RCardFooter><template #action><RButton>Open</RButton></template></RCardFooter>
+          <RTeachingPopoverHeader dismiss-label="Dismiss"><template #icon><span class="mark" aria-hidden="true"/></template>Sharing</RTeachingPopoverHeader>
+          <RField label="Alias" validation-message="Enter an alias"><RInput/></RField>
+          <RField label="Code" size="small" orientation="horizontal" validation-state="warning" validation-message="Check code"><RInput/></RField>
+          <RField label="Address" size="large" orientation="horizontal" validation-state="success" validation-message="Verified"><RInput/></RField>
+          <RRatingDisplay size="small" :value="1.5" :count="37"/>
+          <RRatingDisplay :value="2.0" :count="1" color="brand"/>
+          <RRatingDisplay size="large" :value="3.5" :count="1256" color="marigold"/>
+          <RRatingDisplay size="extra-large" :value="4.5"/>
+          <RRatingDisplay compact :value="4.5" :count="120"/>
+        </div>
+        <div class="group" dir="rtl">
+          <RCardFooter><RButton>Review</RButton><template #action><RButton>Save</RButton></template></RCardFooter>
+          <RCardFooter><template #action><RButton>Open</RButton></template></RCardFooter>
+          <RTeachingPopoverHeader dismiss-label="Dismiss"><template #icon><span class="mark" aria-hidden="true"/></template>Sharing</RTeachingPopoverHeader>
+          <RField label="Alias" validation-message="Enter an alias"><RInput/></RField>
+          <RField label="Code" size="small" orientation="horizontal" validation-state="warning" validation-message="Check code"><RInput/></RField>
+          <RField label="Address" size="large" orientation="horizontal" validation-state="success" validation-message="Verified"><RInput/></RField>
+          <RRatingDisplay size="small" :value="1.5" :count="37"/>
+          <RRatingDisplay :value="2.0" :count="1" color="brand"/>
+          <RRatingDisplay size="large" :value="3.5" :count="1256" color="marigold"/>
+          <RRatingDisplay size="extra-large" :value="4.5"/>
+          <RRatingDisplay compact :value="4.5" :count="120"/>
+        </div>
+      </RFluentProvider>
+    </RFluentProvider>
+  </window>
+</template>
+<script lang="rust">
+use rufluent::views::{RButton, RCardFooter, RField, RFluentProvider, RInput, RRatingDisplay, RTeachingPopoverHeader};
+#[derive(Default)]
+struct State { rtl: bool }
+impl State {
+    fn reverse(&mut self) { self.rtl = !self.rtl; }
+}
+</script>
+<style scoped>
+.page, .group { display: flex; flex-direction: column; gap: 16px; }
+.page { box-sizing: border-box; height: 100%; padding: 20px; }
+.toolbar, .samples { display: flex; gap: 24px; align-items: center; }
+.samples { align-items: flex-start; }
+.group { width: 300px; --caption: light-dark(#616161,#adadad); --symbol: light-dark(#424242,#d6d6d6); }
+.mark { width: 8px; height: 8px; background: currentColor; }
+</style>

@@ -1,0 +1,37 @@
+<template>
+  <label :for="html_for" class="caption" :data-size="size"
+    :class="{ reverse: fluent_dir === 'rtl', strong: weight === 'semibold', disabled: disabled }">
+    <span><slot/></span>
+    <span v-if="required && !$slots.required" class="required" aria-hidden="true">*</span>
+    <span v-if="!!$slots.required" class="required" aria-hidden="true"><slot name="required"/></span>
+  </label>
+</template>
+<script lang="rust">
+struct Inject { fluent_dir: Option<String> }
+struct Props {
+    html_for: Option<String>,
+    size: Option<String>,
+    weight: Option<String>,
+    disabled: Option<bool>,
+    required: Option<bool>,
+}
+</script>
+<style scoped>
+.caption {
+  display: flex;
+  font-family: "Segoe UI";
+  font-size: 14px;
+  line-height: 20px;
+  color: light-dark(#242424,#ffffff);
+}
+.caption[data-size="small"] { font-size: 12px; line-height: 16px; }
+.caption[data-size="large"] { font-size: 16px; line-height: 22px; }
+.caption[data-size="large"], .strong { font-weight: 600; }
+.required { padding-left: 4px; color: var(--colorPaletteRedForeground3, light-dark(#d13438,#e37d80)); }
+.reverse .required { padding-left: 0; padding-right: 4px; }
+.disabled, .disabled .required { color: var(--colorNeutralForegroundDisabled, light-dark(#bdbdbd,#5c5c5c)); }
+
+/* The provider selects the physical alignment. Local dir orders the two spans. */
+.caption:dir(rtl), .caption.reverse { justify-content: flex-end; }
+.caption.reverse:dir(rtl) { justify-content: flex-start; }
+</style>

@@ -1,0 +1,18 @@
+<template><div class="dialogActions" :data-position="position" :class="{ fluid: fluid }"><slot/></div></template>
+<script lang="rust">
+struct Props { position: Option<String>, fluid: Option<bool> }
+#[derive(Default)]
+struct State {}
+</script>
+<style scoped>
+.dialogActions {
+  display: flex; flex-direction: row; gap: 8px;
+  grid-row: 3; grid-column: 2 / 4; justify-self: end; align-self: start;
+}
+.dialogActions[data-position="start"] { grid-column: 1 / 2; justify-self: start; }
+.dialogActions.fluid { grid-column: 1 / 4; }
+@media (max-width: 480px) {
+  .dialogActions { flex-direction: column; grid-row: 4; grid-column: 1 / 4; justify-self: stretch; }
+  .dialogActions[data-position="start"] { grid-row: 3; grid-column: 1 / 4; justify-self: stretch; }
+}
+</style>

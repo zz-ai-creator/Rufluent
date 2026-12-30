@@ -1,0 +1,88 @@
+<template>
+  <window title="Writing during composition" width="760px" height="480px">
+    <div class="form" @input="observe" @beforeinput="observe" @change="changed"
+      @compositionstart="composition" @compositionupdate="composition" @compositionend="composition">
+      <div class="modes">
+        <RButton @click="reject()">Reject</RButton>
+        <RButton @click="echo()">Echo</RButton>
+        <RButton @click="preedit()">Preedit only</RButton>
+        <RButton @click="replace()">Replace first</RButton>
+      </div>
+      <RInput label="Name" input-id="name" :model-value="value" @update:modelValue="request"/>
+      <RTextarea label="Memo" textarea-id="memo" :model-value="value" @update:modelValue="request"/>
+      <RButton>After</RButton>
+      <text>Range {{ range }}.</text>
+      <text>Events {{ trace }}.</text>
+      <text>Model {{ value }}.</text>
+      <text>Requests {{ requests }}.</text>
+    </div>
+  </window>
+</template>
+<script lang="rust">
+use rufluent::views::{RButton, RInput, RTextarea};
+#[derive(Default)]
+struct State { range: String, value: String, mode: String, first: bool, trace: String, requests: String }
+fn init() -> State { State { value: "Base".into(), first: true, ..Default::default() } }
+impl State {
+    fn reject(&mut self) { self.mode = "reject".into(); }
+    fn echo(&mut self) { self.mode = "echo".into(); }
+    fn preedit(&mut self) { self.mode = "preeditOnly".into(); }
+    fn replace(&mut self) { self.mode = "replaceOnce".into(); self.first = true; }
+    fn request(&mut self, value: String) {
+        self.requests.push_str(&format!("{value}|"));
+        if self.mode != "reject" { self.value = value; }
+    }
+    fn composition(&mut self, event: CompositionEvent) {
+        let node = event.target().as_element().unwrap();
+        let [a,b] = node.selection().unwrap();
+        self.trace.push_str(&format!("{}:~:~:{}:{}:{a}:{b}|", event.event_type(),
+            event.data(), node.value().unwrap()));
+    }
+    fn changed(&mut self, event: Event) {
+        let node = event.target().as_element().unwrap();
+        let [a,b] = node.selection().unwrap();
+        self.trace.push_str(&format!("change:~:~:~:{}:{a}:{b}|", node.value().unwrap()));
+    }
+    fn observe(&mut self, event: InputEvent, tasks: &mut Tasks<Self>) {
+        let node = event.target().as_element().unwrap();
+        let [a,b] = node.selection().unwrap();
+        let value = node.value().unwrap();
+        self.trace.push_str(&format!("{}:{}:{}:{}:{value}:{a}:{b}|", event.event_type(),
+            event.is_composing(), event.input_type(), event.data().unwrap_or("~")));
+        if event.event_type() != "input" { return; }
+        let write = match self.mode.as_str() {
+            "reject" => Some(self.value.clone()),
+            "preeditOnly" if event.is_composing() => Some(self.value.clone()),
+            "echo" => Some(value.clone()),
+            "replaceOnce" if self.first => {
+                self.value = "Q\u{1f600}".into();
+                Some(self.value.clone())
+            }
+            _ => None,
+        };
+        if self.mode == "replaceOnce" { self.first = false; }
+        if let Some(text) = write {
+            assert!(node.set_value(&text));
+            // A single-line field cannot display line breaks from the shared model.
+            let expected = if event.target().id == "name" {
+                text.replace(['\r', '\n', '\u{2028}', '\u{2029}'], "")
+            } else { text };
+            assert_eq!(node.value().as_deref(), Some(expected.as_str()));
+            if expected != value {
+                let end = expected.encode_utf16().count();
+                assert_eq!(node.selection(), Some([end, end]));
+            } else {
+                assert_eq!(node.selection(), Some([a, b]));
+            }
+        }
+        tasks.after_frame("selection", move |state| {
+            let [start,end] = node.selection().unwrap();
+            state.range = format!("{start}:{end}");
+        }).unwrap();
+    }
+}
+</script>
+<style scoped>
+.form { display: flex; flex-direction: column; gap: 8px; padding: 16px; }
+.modes { display: flex; gap: 8px; }
+</style>

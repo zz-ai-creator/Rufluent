@@ -1,0 +1,118 @@
+[
+  {
+    "key": "Tab"
+  },
+  {
+    "key": "Enter"
+  },
+  {
+    "assertSemantics": {
+      "label": "Tags",
+      "role": "MenuItemCheckbox",
+      "checked": true
+    }
+  },
+  {
+    "key": "Space"
+  },
+  {
+    "assertSemantics": {
+      "label": "Tags",
+      "role": "MenuItemCheckbox",
+      "checked": true
+    }
+  },
+  {
+    "assertVisible": "Log extras=;."
+  },
+  {
+    "key": "Space"
+  },
+  {
+    "assertSemantics": {
+      "label": "Tags",
+      "role": "MenuItemCheckbox",
+      "checked": true
+    }
+  },
+  {
+    "assertVisible": "Log extras=;extras=;."
+  },
+  {
+    "key": "ArrowDown"
+  },
+  {
+    "assertFocused": "More"
+  },
+  {
+    "key": "ArrowRight"
+  },
+  {
+    "assertSemantics": {
+      "label": "Local",
+      "role": "MenuItemCheckbox",
+      "checked": false
+    }
+  },
+  {
+    "key": "Space"
+  },
+  {
+    "assertSemantics": {
+      "label": "Local",
+      "role": "MenuItemCheckbox",
+      "checked": true
+    }
+  },
+  {
+    "assertVisible": "Log extras=;extras=;inner=tags;."
+  },
+  {
+    "key": "Escape"
+  },
+  {
+    "assertFocused": "More"
+  },
+  {
+    "assertSemantics": {
+      "label": "Tags",
+      "role": "MenuItemCheckbox",
+      "checked": true
+    }
+  },
+  {
+    "key": "End"
+  },
+  {
+    "assertFocused": "List"
+  },
+  {
+    "key": "Enter"
+  },
+  {
+    "assertFocused": {"label": "View", "role": "Button"}
+  },
+  {
+    "assertVisible": "Log extras=;extras=;inner=tags;layout=list;."
+  },
+  {
+    "key": "Enter"
+  },
+  {
+    "assertSemantics": {
+      "label": "List",
+      "role": "MenuItemRadio",
+      "checked": false
+    }
+  },
+  {
+    "assertSemantics": {
+      "label": "Grid",
+      "role": "MenuItemRadio",
+      "checked": true
+    }
+  },
+  {
+    "key": "Escape"
+  }
+]

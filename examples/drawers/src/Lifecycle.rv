@@ -1,0 +1,24 @@
+<template>
+  <window title="Drawer state" width="800px" height="360px">
+    <div class="row">
+      <RButton @click="toggle()">Toggle</RButton>
+      <RInlineDrawer :open="visible">
+        <RDrawerBody><RToggleButton>Fresh</RToggleButton></RDrawerBody>
+      </RInlineDrawer>
+      <RInlineDrawer :open="visible" :unmount-on-close="false">
+        <RDrawerBody><RToggleButton>Kept</RToggleButton></RDrawerBody>
+      </RInlineDrawer>
+    </div>
+  </window>
+</template>
+<script lang="rust">
+use rufluent::views::{RButton, RInlineDrawer, RDrawerBody, RToggleButton};
+#[derive(Default)]
+struct State { visible: bool }
+impl State {
+    fn toggle(&mut self) { self.visible = !self.visible; }
+}
+</script>
+<style scoped>
+.row { display: flex; flex-direction: row; height: 100%; align-items: flex-start; }
+</style>

@@ -1,0 +1,72 @@
+<template>
+  <window title="Narrow dropdowns" width="736px" height="336px">
+    <RFluentProvider>
+      <div class="toolbar"><RButton @click="next_language()">Next language</RButton></div>
+      <div class="pane">
+        <div class="rows">
+          <div class="cell standard">
+            <RDropdown aria-label="Language 250" :value="caption" :selected-options="selection" @option-select="select">
+              <ROption value="system">{{ language }}</ROption>
+              <ROption value="auto">Auto</ROption>
+            </RDropdown>
+          </div>
+          <div class="cell medium">
+            <RDropdown class="fit" aria-label="Language 180" :value="caption" :selected-options="selection" @option-select="select">
+              <ROption value="system">{{ language }}</ROption>
+              <ROption value="auto">Auto</ROption>
+            </RDropdown>
+          </div>
+          <div class="cell compact">
+            <RDropdown class="fit" aria-label="Language 108" :value="caption" :selected-options="selection" @option-select="select">
+              <ROption value="system">{{ language }}</ROption>
+              <ROption value="auto">Auto</ROption>
+            </RDropdown>
+          </div>
+          <div class="cell narrow">
+            <RDropdown class="fit" aria-label="Language 96" :value="caption" :selected-options="selection" @option-select="select">
+              <ROption value="system">{{ language }}</ROption>
+              <ROption value="auto">Auto</ROption>
+            </RDropdown>
+          </div>
+        </div>
+      </div>
+    </RFluentProvider>
+  </window>
+</template>
+<script lang="rust">
+use rufluent::views::{RButton, RDropdown, RFluentProvider, ROption};
+#[derive(Default)]
+struct State { locale: usize, automatic: bool }
+impl State {
+    fn language(&self) -> String {
+        match self.locale {
+            1 => "简体中文（使用系统语言）",
+            2 => "繁體中文（使用系統語言）",
+            3 => "日本語（システムの言語）",
+            4 => "한국어 (시스템 언어 사용)",
+            _ => "English (system language)",
+        }.into()
+    }
+    fn next_language(&mut self) { self.locale = (self.locale + 1) % 5; }
+    fn caption(&self) -> String {
+        if self.automatic { "Auto".into() } else { self.language() }
+    }
+    fn selection(&self) -> Vec<String> {
+        vec![if self.automatic { "auto" } else { "system" }.into()]
+    }
+    fn select(&mut self, value: String, _selection: Vec<String>) {
+        self.automatic = value == "auto";
+    }
+}
+</script>
+<style scoped>
+.toolbar { display: flex; align-items: center; height: 64px; padding: 0 16px; }
+.pane { height: 144px; overflow-y: auto; scrollbar-width: none; }
+.rows { display: flex; align-items: flex-start; gap: 20px; padding: 52px 16px 100px; }
+.cell { display: flex; flex-direction: column; flex-shrink: 0; }
+.standard { width: 250px; }
+.medium { width: 180px; }
+.compact { width: 108px; }
+.narrow { width: 96px; }
+.cell > .fit { min-width: 0; width: 100%; }
+</style>

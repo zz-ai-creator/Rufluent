@@ -1,0 +1,21 @@
+<template>
+  <div class="row">
+    <span class="name">{{ name }}</span>
+    <RCheckbox label="Mail" :checked="true" :required="true"/>
+    <RCheckbox label="Some" :indeterminate="true"/>
+    <RSwitch label="Sync" :checked="true"/>
+    <RRadio label="Daily" value="daily" :checked="true"/>
+    <RCheckbox label="Off"/>
+    <RSwitch label="Idle"/>
+    <RCheckbox label="Locked" :disabled="true" :checked="true"/>
+    <RSwitch label="Fixed" :disabled="true" :checked="true"/>
+  </div>
+</template>
+<script lang="rust">
+use rufluent::views::{RCheckbox, RSwitch, RRadio};
+struct Props { name: String }
+</script>
+<style scoped>
+.row { display: flex; align-items: center; gap: 12px; padding: 0 16px; height: 56px; }
+.name { width: 104px; }
+</style>

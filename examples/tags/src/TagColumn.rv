@@ -1,0 +1,50 @@
+<template>
+  <div class="items">
+    <RTag>Plain</RTag>
+    <RTag appearance="outline" shape="circular">Design</RTag>
+    <RTag>People<template #secondaryText>Review</template></RTag>
+    <RTag dismissible>Delete</RTag>
+    <RTag dismissible>Details<template #secondaryText>Notes</template></RTag>
+    <RTag dismissible appearance="outline" shape="circular">Outline</RTag>
+    <RTag dismissible disabled>Locked</RTag>
+    <RTag dismissible selected>Marked</RTag>
+    <RTag dismissible appearance="brand">Brand</RTag>
+    <RTag dismissible size="small" appearance="outline">Small</RTag>
+    <RTag dismissible size="extra-small" shape="circular">Compact</RTag>
+    <RInteractionTag>
+      <RInteractionTagPrimary>Open</RInteractionTagPrimary>
+    </RInteractionTag>
+    <RInteractionTag>
+      <RInteractionTagPrimary has-secondary-action>Print</RInteractionTagPrimary>
+      <RInteractionTagSecondary aria-label="Remove"/>
+    </RInteractionTag>
+    <RInteractionTag appearance="outline" shape="circular">
+      <RInteractionTagPrimary has-secondary-action>Rename</RInteractionTagPrimary>
+      <RInteractionTagSecondary aria-label="Remove"/>
+    </RInteractionTag>
+    <RInteractionTag selected>
+      <RInteractionTagPrimary has-secondary-action>Share</RInteractionTagPrimary>
+      <RInteractionTagSecondary aria-label="Remove"/>
+    </RInteractionTag>
+    <RInteractionTag disabled>
+      <RInteractionTagPrimary has-secondary-action>Block</RInteractionTagPrimary>
+      <RInteractionTagSecondary aria-label="Remove"/>
+    </RInteractionTag>
+    <RInteractionTag size="small">
+      <RInteractionTagPrimary has-secondary-action>Filter</RInteractionTagPrimary>
+      <RInteractionTagSecondary aria-label="Remove"/>
+    </RInteractionTag>
+    <RInteractionTag size="extra-small">
+      <RInteractionTagPrimary has-secondary-action>Clear</RInteractionTagPrimary>
+      <RInteractionTagSecondary aria-label="Remove"/>
+    </RInteractionTag>
+  </div>
+</template>
+<script lang="rust">
+use rufluent::views::{RTag, RInteractionTag, RInteractionTagPrimary, RInteractionTagSecondary};
+#[derive(Default)]
+struct State {}
+</script>
+<style scoped>
+.items { display: flex; flex-direction: column; align-items: flex-start; width: 300px; gap: 12px; }
+</style>

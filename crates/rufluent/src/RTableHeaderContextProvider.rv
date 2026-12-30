@@ -1,0 +1,9 @@
+<template>
+  <slot/>
+</template>
+<script lang="rust">
+#[derive(Default)]
+struct State {}
+struct Props { value: String }
+fn provide_table_heading(props: &Props) -> Option<bool> { Some(props.value.is_empty()) }
+</script>

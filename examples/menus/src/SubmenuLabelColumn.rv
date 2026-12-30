@@ -1,0 +1,54 @@
+<template>
+  <div class="column">
+    <RMenuList aria-label="Submenus">
+      <RMenuSubTrigger label="Workspaces"/>
+      <RMenuSubTrigger>
+        Unused
+        <template #content>שיתוף</template>
+        <template #subText>Send a link</template>
+      </RMenuSubTrigger>
+      <RMenuSubTrigger>
+        <template #icon><svg class="glyph" viewBox="0 0 20 20"><path fill="currentColor" d="M4 4H16V16H4Z"/></svg></template>
+        دليل
+        <template #secondaryContent>F1</template>
+      </RMenuSubTrigger>
+      <RMenuSubTrigger>
+        <template #icon><svg class="glyph" viewBox="0 0 20 20"><path fill="currentColor" d="M4 4H16V16H4Z"/></svg></template>
+        Publish
+        <template #subText>To workspace</template>
+        <template #secondaryContent>F5</template>
+      </RMenuSubTrigger>
+      <RMenuSubTrigger>
+        Send a copy to another project folder
+        <template #subText>Choose a folder in another workspace or team</template>
+      </RMenuSubTrigger>
+      <RMenuSubTrigger label="Save options" disabled>
+        Save
+        <template #subText>On this device</template>
+        <template #submenuIndicator><svg class="markIcon" viewBox="0 0 12 12"><path fill="currentColor" d="M2 2H6V8H10V10H2Z"/></svg></template>
+      </RMenuSubTrigger>
+      <RMenuSubTrigger>
+        <template #checkmark><svg class="markIcon" viewBox="0 0 12 12"><path fill="currentColor" d="M2 2H6V8H10V10H2Z"/></svg></template>
+        <template #content>Options</template>
+        <template #secondaryContent>Ctrl+P</template>
+      </RMenuSubTrigger>
+      <RMenuSubTrigger>
+        <template #icon><svg class="glyph" viewBox="0 0 20 20"><path fill="currentColor" d="M4 4H16V16H4Z"/></svg></template>
+        <template #content>שליחה</template>
+        <template #subText>Send a copy</template>
+        <template #secondaryContent>F2</template>
+        <template #submenuIndicator><svg class="markIcon" viewBox="0 0 12 12"><path fill="currentColor" d="M2 2H6V8H10V10H2Z"/></svg></template>
+      </RMenuSubTrigger>
+    </RMenuList>
+  </div>
+</template>
+<script lang="rust">
+use rufluent::views::{RMenuList, RMenuSubTrigger};
+#[derive(Default)]
+struct State {}
+</script>
+<style scoped>
+.column { display: flex; flex-direction: column; width: 260px; }
+.glyph { width: 1em; height: 1em; }
+.markIcon { width: 12px; height: 12px; }
+</style>

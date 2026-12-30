@@ -1,0 +1,45 @@
+[
+  {
+    "inspect": "Account"
+  },
+  {
+    "inspect": "Small"
+  },
+  {
+    "inspect": "Large"
+  },
+  {
+    "inspect": "Strong"
+  },
+  {
+    "inspect": "Required"
+  },
+  {
+    "inspect": "Disabled"
+  },
+  {
+    "inspect": "Compact"
+  },
+  {
+    "inspect": "Custom"
+  },
+  {
+    "inspect": "Override"
+  },
+  {
+    "click": "Account"
+  },
+  {
+    "assertFocused": "Editor"
+  },
+  {
+    "type": "AB"
+  },
+  {
+    "assertSelection": {
+      "label": "Editor",
+      "display": "AB",
+      "caret": 2
+    }
+  }
+]

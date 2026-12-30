@@ -1,0 +1,40 @@
+<template>
+  <window title="Navigation contexts" width="580px" height="360px">
+    <RFluentProvider>
+      <div class="demo">
+        <RButton @click="toggle()">Change view</RButton>
+        <div class="links">
+          <RNavProvider :density="density" :selected-value="selected" selected-category-value="files">
+            <RNavItem value="home">Home</RNavItem>
+            <RNavCategoryProvider value="files" :open="expanded">
+              <RNavCategoryItem>Files</RNavCategoryItem>
+              <RNavSubItemGroup>
+                <RNavSubItem value="notes">Notes</RNavSubItem>
+                <RNavSubItem value="draft">Drafts</RNavSubItem>
+              </RNavSubItemGroup>
+            </RNavCategoryProvider>
+            <RNavItem value="settings">Settings</RNavItem>
+          </RNavProvider>
+        </div>
+        <RNavCategoryItemProvider :open="expanded"><CategoryStatus/></RNavCategoryItemProvider>
+        <RButton>After</RButton>
+      </div>
+    </RFluentProvider>
+  </window>
+</template>
+<script lang="rust">
+use rufluent::views::{RFluentProvider, RButton, RNavProvider, RNavCategoryProvider, RNavCategoryItemProvider,
+    RNavItem, RNavCategoryItem, RNavSubItemGroup, RNavSubItem};
+use crate::views::CategoryStatus;
+#[derive(Default)]
+struct State { expanded: bool }
+impl State {
+    fn toggle(&mut self) { self.expanded = !self.expanded; }
+    fn density(&self) -> String { if self.expanded {"small"} else {"medium"}.into() }
+    fn selected(&self) -> String { if self.expanded {"notes"} else {"none"}.into() }
+}
+</script>
+<style scoped>
+.demo { padding: 20px; display: flex; flex-direction: column; align-items: flex-start; gap: 16px; }
+.links { display: flex; flex-direction: column; width: 240px; }
+</style>

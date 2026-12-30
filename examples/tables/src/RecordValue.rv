@@ -1,0 +1,19 @@
+<template>
+  <RTableCell>{{ content }}</RTableCell>
+</template>
+<script lang="rust">
+use rufluent::views::RTableCell;
+struct Inject { table_row_id: String, column_id: String }
+#[derive(Default)]
+struct State {}
+fn content(ctx: &Inject) -> String {
+    match (ctx.table_row_id.as_str(),ctx.column_id.as_str()) {
+        (file,"file") => file,
+        ("Draft","owner") => "Ada",
+        ("Draft","modified") => "Today",
+        ("Research notes","owner") => "Grace",
+        ("Research notes","modified") => "Monday",
+        _ => "",
+    }.into()
+}
+</script>

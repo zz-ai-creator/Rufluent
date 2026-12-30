@@ -1,0 +1,40 @@
+<template>
+  <window title="Split buttons" width="320px" height="520px">
+    <RFluentProvider class="sample">
+      <RSplitButton menu-label="Save options" :expanded="open" @primary-click="main_action(0)" @menu-click="menu_action(0)">Save</RSplitButton>
+      <RSplitButton menu-label="Export options" appearance="primary" @primary-click="main_action(1)" @menu-click="menu_action(1)">Export</RSplitButton>
+      <RSplitButton menu-label="Small options" size="small" @primary-click="main_action(2)" @menu-click="menu_action(2)">Small</RSplitButton>
+      <RSplitButton menu-label="Large options" size="large" @primary-click="main_action(3)" @menu-click="menu_action(3)">Large</RSplitButton>
+      <RSplitButton menu-label="Round options" shape="circular" @primary-click="main_action(4)" @menu-click="menu_action(4)">Round</RSplitButton>
+      <RSplitButton menu-label="Square options" shape="square" @primary-click="main_action(5)" @menu-click="menu_action(5)">Square</RSplitButton>
+      <RSplitButton menu-label="Outline options" appearance="outline" @primary-click="main_action(6)" @menu-click="menu_action(6)">Outline</RSplitButton>
+      <RSplitButton menu-label="Subtle options" appearance="subtle" @primary-click="main_action(7)" @menu-click="menu_action(7)">Subtle</RSplitButton>
+      <RSplitButton menu-label="Clear options" appearance="transparent" @primary-click="main_action(8)" @menu-click="menu_action(8)">Clear</RSplitButton>
+      <RSplitButton menu-label="Locked options" :disabled="true" @primary-click="main_action(9)" @menu-click="menu_action(9)">Locked</RSplitButton>
+      <span>Events {{ history }}.</span>
+    </RFluentProvider>
+  </window>
+</template>
+<script lang="rust">
+use rufluent::views::{RFluentProvider, RSplitButton};
+#[derive(Default)]
+struct State { open: bool, history: String }
+impl State {
+    fn main_action(&mut self, index: i32) { self.history.push_str(&format!("P{index}")); }
+    fn menu_action(&mut self, index: i32) {
+        if index == 0 { self.open = !self.open; }
+        self.history.push_str(&format!("M{index}"));
+    }
+}
+</script>
+<style scoped>
+.sample {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 16px;
+  padding: 16px;
+  box-sizing: border-box;
+  height: 100%;
+}
+</style>

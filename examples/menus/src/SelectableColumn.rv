@@ -1,0 +1,57 @@
+<template>
+  <div class="column">
+    <RMenuList aria-label="View options" :has-icons="true" :has-checkmarks="true">
+      <RMenuItemCheckbox name="extras" value="timeline" :checked="true">
+        <template #icon><svg class="glyph" viewBox="0 0 20 20"><path fill="currentColor" d="M4 4H16V16H4Z"/></svg></template>
+        Project timeline
+        <template #subText>By date</template>
+        <template #secondaryContent>Ctrl+K Ctrl+T</template>
+      </RMenuItemCheckbox>
+      <RMenuItemCheckbox name="extras" value="archive" :checked="false">
+        Archived documents
+        <template #secondaryContent>Ctrl+Shift+A F1</template>
+      </RMenuItemCheckbox>
+      <RMenuItemRadio name="layout" value="list" :checked="false">
+        <template #icon><svg class="glyph" viewBox="0 0 20 20"><path fill="currentColor" d="M4 4H16V16H4Z"/></svg></template>
+        List view
+        <template #secondaryContent>Ctrl+1</template>
+      </RMenuItemRadio>
+      <RMenuItemRadio name="layout" value="grid" :checked="true">
+        Detailed project grid
+        <template #subText>Show status</template>
+        <template #secondaryContent>Ctrl+Alt+D Enter</template>
+      </RMenuItemRadio>
+      <RMenuItemSwitch name="tools" value="sync" :checked="true">
+        <template #icon><svg class="glyph" viewBox="0 0 20 20"><path fill="currentColor" d="M4 4H16V16H4Z"/></svg></template>
+        Sync documents
+        <template #subText>On this device</template>
+        <template #secondaryContent>Ctrl+K Ctrl+S</template>
+      </RMenuItemSwitch>
+      <RMenuItemSwitch name="tools" value="calendar" :checked="false" :disabled="true">
+        Shared calendar
+        <template #secondaryContent>Ctrl+Shift+C F2</template>
+      </RMenuItemSwitch>
+      <RMenuItemSwitch name="tools" value="offline" :checked="false">
+        Offline mode
+        <template #secondaryContent>O</template>
+        <template #switchIndicator><svg class="glyph" viewBox="0 0 20 20"><path fill="currentColor" d="M3 3H17L12 10L17 17H3Z"/></svg></template>
+      </RMenuItemSwitch>
+      <RMenuItemSwitch name="tools" value="notes" :checked="true">
+        <template #icon><svg class="glyph" viewBox="0 0 20 20"><path fill="currentColor" d="M4 4H16V16H4Z"/></svg></template>
+        Quick notes
+        <template #subText>Keep open</template>
+        <template #secondaryContent>N</template>
+        <template #switchIndicator><svg class="glyph" viewBox="0 0 20 20"><path fill="currentColor" d="M3 3H17L12 10L17 17H3Z"/></svg></template>
+      </RMenuItemSwitch>
+    </RMenuList>
+  </div>
+</template>
+<script lang="rust">
+use rufluent::views::{RMenuList, RMenuItemCheckbox, RMenuItemRadio, RMenuItemSwitch};
+#[derive(Default)]
+struct State {}
+</script>
+<style scoped>
+.column { display: flex; flex-direction: column; width: 260px; }
+.glyph { width: 1em; height: 1em; }
+</style>

@@ -1,0 +1,30 @@
+<template>
+  <window title="Controlled tags" width="480px" height="320px">
+    <RFluentProvider>
+      <div class="page">
+        <RTagGroup aria-label="Local" selectable :default-selected-values="defaults" @tag-select="select">
+          <RInteractionTag value="A"><RInteractionTagPrimary>Apple</RInteractionTagPrimary></RInteractionTag>
+          <RInteractionTag value="B"><RInteractionTagPrimary>Berry</RInteractionTagPrimary></RInteractionTag>
+        </RTagGroup>
+        <RTagGroup aria-label="Controlled" selectable :selected-values="fixed" @tag-select="select">
+          <RInteractionTag value="C"><RInteractionTagPrimary>Cherry</RInteractionTagPrimary></RInteractionTag>
+          <RInteractionTag value="D"><RInteractionTagPrimary>Date</RInteractionTagPrimary></RInteractionTag>
+        </RTagGroup>
+        <div>History {{ history }}.</div>
+      </div>
+    </RFluentProvider>
+  </window>
+</template>
+<script lang="rust">
+use rufluent::views::{RFluentProvider, RTagGroup, RInteractionTag, RInteractionTagPrimary};
+#[derive(Default)]
+struct State { history: String }
+impl State {
+    fn defaults(&self) -> Vec<String> { vec!["A".into()] }
+    fn fixed(&self) -> Vec<String> { vec!["C".into()] }
+    fn select(&mut self, value: String) { self.history.push_str(&value); }
+}
+</script>
+<style scoped>
+.page { display: flex; flex-direction: column; align-items: flex-start; gap: 16px; padding: 16px; }
+</style>

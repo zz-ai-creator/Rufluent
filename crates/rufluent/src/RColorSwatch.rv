@@ -1,0 +1,68 @@
+<template>
+  <button class="swatch" type="button" :role="swatch_role" :id="item_id" :value="value" :data-color="color"
+    :aria-label="aria_label" :disabled="disabled" :tabindex="order" :aria-selected="cell_selected" :aria-checked="radio_checked"
+    :class="{ chosen: selected }" :data-size="extent" :data-shape="form" :style="{ backgroundColor: color }">
+    <!-- Microsoft Fluent System Icons, MIT. See licenses/fluent-icons.txt. -->
+    <svg v-if="disabled" class="blocked" aria-hidden="true" viewBox="0 0 20 20"><path fill="currentColor" d="M18 10a8 8 0 1 1-16 0 8 8 0 0 1 16 0m-1.5 0c0-1.52-.53-2.93-1.4-4.04L5.96 15.1A6.5 6.5 0 0 0 16.5 10M4.9 14.04l9.14-9.14a6.5 6.5 0 0 0-9.13 9.13"/></svg>
+  </button>
+</template>
+<script lang="rust">
+struct Props {
+    aria_label: String, value: String, color: String, disabled: Option<bool>,
+    size: Option<String>, shape: Option<String>,
+}
+struct Inject {
+    swatch_grid: Option<bool>,
+    swatch_stop: Option<String>, swatch_size: Option<String>,
+    swatch_shape: Option<String>, swatch_value: Option<String>,
+}
+fn swatch_role(ctx: &Inject) -> String {
+    if ctx.swatch_grid.unwrap_or(false) { "gridcell" } else { "radio" }.into()
+}
+fn cell_selected(props: &Props, ctx: &Inject) -> Option<bool> {
+    ctx.swatch_grid.unwrap_or(false).then(||selected(props,ctx))
+}
+fn radio_checked(props: &Props, ctx: &Inject) -> Option<bool> {
+    (!ctx.swatch_grid.unwrap_or(false)).then(||selected(props,ctx))
+}
+fn selected(props: &Props, ctx: &Inject) -> bool { ctx.swatch_value.as_ref() == Some(&props.value) }
+fn extent(props: &Props, ctx: &Inject) -> String {
+    props.size.clone().or_else(||ctx.swatch_size.clone()).unwrap_or_else(||"medium".into())
+}
+fn form(props: &Props, ctx: &Inject) -> String {
+    props.shape.clone().or_else(||ctx.swatch_shape.clone()).unwrap_or_else(||"square".into())
+}
+struct State { item_id: String }
+impl Default for State {
+    fn default() -> Self {
+        use std::sync::atomic::{AtomicU64, Ordering};
+        static NEXT: AtomicU64 = AtomicU64::new(1);
+        Self { item_id: format!("color-swatch-{}", NEXT.fetch_add(1, Ordering::Relaxed)) }
+    }
+}
+impl State {
+    fn order(&self, ctx: &Inject) -> i32 {
+        if ctx.swatch_stop.as_ref().is_some_and(|id| id != &self.item_id) { -1 } else { 0 }
+    }
+}
+</script>
+<style scoped src="./swatch.css"></style>
+<style scoped src="./swatch-size.css"></style>
+<style scoped>
+.chosen[data-size="small"], .chosen[data-size="extra-small"] {
+  box-shadow: inset 0 0 0 2px var(--primary), inset 0 0 0 3px var(--gap);
+}
+[data-size="extra-small"]:hover { box-shadow: inset 0 0 0 1px var(--primary), inset 0 0 0 2px var(--gap); }
+[data-size="small"]:hover:active, [data-size="extra-small"]:hover:active {
+  box-shadow: inset 0 0 0 2px var(--press), inset 0 0 0 3px var(--gap);
+}
+.chosen[data-size="small"]:hover, .chosen[data-size="extra-small"]:hover {
+  box-shadow: inset 0 0 0 2px var(--hover), inset 0 0 0 3px var(--gap);
+}
+.chosen[data-size="small"]:hover:active, .chosen[data-size="extra-small"]:hover:active {
+  box-shadow: inset 0 0 0 3px var(--press), inset 0 0 0 4px var(--gap);
+}
+[data-size="small"] .blocked, [data-size="extra-small"] .blocked { width: 16px; height: 16px; }
+[data-size="large"] .blocked { width: 24px; height: 24px; }
+.blocked { width: 20px; height: 20px; color: light-dark(#ffffff,#242424); filter: drop-shadow(0 1px 1px #000000); }
+</style>

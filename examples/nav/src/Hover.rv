@@ -1,0 +1,30 @@
+<template>
+  <window title="Navigation hover" width="320px" height="228px">
+    <RFluentProvider class="page">
+      <RNavProvider density="medium" selected-value="home">
+        <div class="rows">
+          <RAppItem>Calendar</RAppItem>
+          <RNavItem value="home">Home</RNavItem>
+        </div>
+      </RNavProvider>
+      <RFluentProvider dir="rtl">
+        <RNavProvider density="small" selected-value="home">
+          <div class="rows">
+            <RAppItem href="#apps">Apps</RAppItem>
+            <RNavItem href="#settings" value="settings">Settings</RNavItem>
+          </div>
+        </RNavProvider>
+      </RFluentProvider>
+    </RFluentProvider>
+  </window>
+</template>
+<script lang="rust">
+use rufluent::views::{RAppItem, RFluentProvider, RNavItem, RNavProvider};
+#[derive(Default)]
+struct State {}
+</script>
+<style scoped>
+.page, .rows { display: flex; flex-direction: column; }
+.page { box-sizing: border-box; height: 100%; padding: 20px; gap: 12px; }
+.rows { background: light-dark(#f0f0f0,#0a0a0a); }
+</style>

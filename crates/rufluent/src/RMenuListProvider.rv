@@ -1,0 +1,11 @@
+<template>
+  <slot/>
+</template>
+<script lang="rust">
+#[derive(Default)]
+struct State {}
+struct Props { has_icons: Option<bool>, has_checkmarks: Option<bool> }
+fn provide_list_icons(props: &Props) -> Option<bool> { props.has_icons }
+fn provide_list_checks(props: &Props) -> Option<bool> { props.has_checkmarks }
+fn provide_list_standalone() -> bool { true }
+</script>

@@ -1,0 +1,71 @@
+[
+  {
+    "click": "Open"
+  },
+  {
+    "assertFocused": "Close"
+  },
+  {
+    "key": "Escape"
+  },
+  {
+    "assertFocused": "Close"
+  },
+  {
+    "assertVisible": "History -E."
+  },
+  {
+    "key": "Escape"
+  },
+  {
+    "assertFocused": "Close"
+  },
+  {
+    "assertVisible": "History -E-E."
+  },
+  {
+    "pointerMove": [
+      760,
+      320
+    ]
+  },
+  {
+    "pointerDown": [
+      760,
+      320
+    ]
+  },
+  {
+    "pointerUp": [
+      760,
+      320
+    ]
+  },
+  {
+    "assertVisible": "History -E-E-B."
+  },
+  {
+    "click": "Allow"
+  },
+  {
+    "key": "Escape"
+  },
+  {
+    "assertHidden": "Allow"
+  },
+  {
+    "assertFocused": null
+  },
+  {
+    "key": "Tab"
+  },
+  {
+    "assertFocused": "After"
+  },
+  {
+    "click": "Open"
+  },
+  {
+    "assertVisible": "History -E-E-B-E."
+  }
+]

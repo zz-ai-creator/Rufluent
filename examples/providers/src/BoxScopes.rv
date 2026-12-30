@@ -1,0 +1,46 @@
+<template>
+  <window title="Option contexts" width="580px" height="360px">
+    <RFluentProvider>
+      <div class="demo">
+        <RButton @click="toggle()">Toggle selection</RButton>
+        <RComboboxProvider :open="multi" :size="size">
+          <div id="colors" class="choices" aria-label="Colors" :role="box_role" @click="choose">
+            <RListboxProvider owner="colors" :multiselect="multi" :selected-options="selected">
+              <ROption value="A">Amber</ROption>
+              <ROption value="B">Blue</ROption>
+              <ROption value="C" disabled>Coral</ROption>
+            </RListboxProvider>
+          </div>
+          <LegacyStatus/>
+        </RComboboxProvider>
+      </div>
+    </RFluentProvider>
+  </window>
+</template>
+<script lang="rust">
+use crate::views::LegacyStatus;
+use rufluent::views::{RFluentProvider,RButton,RListboxProvider,RComboboxProvider,ROption};
+struct State { multi: bool, selected: Vec<String> }
+impl Default for State {
+    fn default() -> Self { Self { multi:false, selected:vec!["A".into()] } }
+}
+impl State {
+    fn toggle(&mut self) { self.multi = !self.multi; }
+    fn size(&self) -> String { if self.multi { "small" } else { "medium" }.into() }
+    fn box_role(&self) -> String { if self.multi { "menu" } else { "listbox" }.into() }
+    fn choose(&mut self, event: PointerEvent) {
+        let Some(target) = event.target().as_element() else { return; };
+        let Ok(Some(node)) = target.closest(".boxOption") else { return; };
+        if node.get_attribute("aria-disabled").as_deref()==Some("true") { return; }
+        let id=node.id();
+        let Some(value)=id.strip_prefix("colors-") else { return; };
+        if !self.multi { self.selected=vec![value.into()]; }
+        else if self.selected.iter().any(|v| v==value) { self.selected.retain(|v| v!=value); }
+        else { self.selected.push(value.into()); }
+    }
+}
+</script>
+<style scoped>
+.demo { padding:20px; display:flex; flex-direction:column; align-items:flex-start; gap:12px; }
+.choices { width:240px; }
+</style>

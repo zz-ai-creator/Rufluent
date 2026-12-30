@@ -1,0 +1,11 @@
+<template>
+  <div class="slider" role="group" :aria-label="aria_label" :style="{ transform: offset }"><slot/></div>
+</template>
+<script lang="rust">
+struct Props { aria_label: Option<String> }
+struct Inject { visible_slide: i32 }
+fn offset(ctx: &Inject) -> String { format!("translateX({}%)", -100 * ctx.visible_slide) }
+</script>
+<style scoped>
+.slider { display: flex; width: 100%; }
+</style>

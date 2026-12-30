@@ -1,0 +1,132 @@
+<template>
+  <window title="Toggles" width="480px" height="728px">
+    <div class="stack">
+      <div class="row">
+        <RToggleButton size="small" @click="record($event, 1)">A1</RToggleButton>
+        <RToggleButton size="small" shape="square" :default-checked="true" @click="record($event, 2)">B1</RToggleButton>
+        <RToggleButton size="small" shape="circular" :default-checked="true" @click="record($event, 3)">C1</RToggleButton>
+        <RToggleButton size="small" :disabled="true" :default-checked="true" @click="record($event, 4)">D1</RToggleButton>
+      </div>
+      <div class="row">
+        <RToggleButton @click="record($event, 5)">A2</RToggleButton>
+        <RToggleButton shape="square" :default-checked="true" @click="record($event, 6)">B2</RToggleButton>
+        <RToggleButton shape="circular" :default-checked="true" @click="record($event, 7)">C2</RToggleButton>
+        <RToggleButton :disabled="true" :default-checked="true" @click="record($event, 8)">D2</RToggleButton>
+      </div>
+      <div class="row">
+        <RToggleButton size="large" @click="record($event, 9)">A3</RToggleButton>
+        <RToggleButton size="large" shape="square" :default-checked="true" @click="record($event, 10)">B3</RToggleButton>
+        <RToggleButton size="large" shape="circular" :default-checked="true" @click="record($event, 11)">C3</RToggleButton>
+        <RToggleButton size="large" :disabled="true" :default-checked="true" @click="record($event, 12)">D3</RToggleButton>
+      </div>
+      <div class="row">
+        <RToggleButton appearance="primary" size="small" @click="record($event, 13)">A4</RToggleButton>
+        <RToggleButton appearance="primary" size="small" shape="square" :default-checked="true" @click="record($event, 14)">B4</RToggleButton>
+        <RToggleButton appearance="primary" size="small" shape="circular" :default-checked="true" @click="record($event, 15)">C4</RToggleButton>
+        <RToggleButton appearance="primary" size="small" :disabled="true" :default-checked="true" @click="record($event, 16)">D4</RToggleButton>
+      </div>
+      <div class="row">
+        <RToggleButton appearance="primary" @click="record($event, 17)">A5</RToggleButton>
+        <RToggleButton appearance="primary" shape="square" :default-checked="true" @click="record($event, 18)">B5</RToggleButton>
+        <RToggleButton appearance="primary" shape="circular" :default-checked="true" @click="record($event, 19)">C5</RToggleButton>
+        <RToggleButton appearance="primary" :disabled="true" :default-checked="true" @click="record($event, 20)">D5</RToggleButton>
+      </div>
+      <div class="row">
+        <RToggleButton appearance="primary" size="large" @click="record($event, 21)">A6</RToggleButton>
+        <RToggleButton appearance="primary" size="large" shape="square" :default-checked="true" @click="record($event, 22)">B6</RToggleButton>
+        <RToggleButton appearance="primary" size="large" shape="circular" :default-checked="true" @click="record($event, 23)">C6</RToggleButton>
+        <RToggleButton appearance="primary" size="large" :disabled="true" :default-checked="true" @click="record($event, 24)">D6</RToggleButton>
+      </div>
+      <div class="row">
+        <RToggleButton appearance="outline" size="small" @click="record($event, 25)">A7</RToggleButton>
+        <RToggleButton appearance="outline" size="small" shape="square" :default-checked="true" @click="record($event, 26)">B7</RToggleButton>
+        <RToggleButton appearance="outline" size="small" shape="circular" :default-checked="true" @click="record($event, 27)">C7</RToggleButton>
+        <RToggleButton appearance="outline" size="small" :disabled="true" :default-checked="true" @click="record($event, 28)">D7</RToggleButton>
+      </div>
+      <div class="row">
+        <RToggleButton appearance="outline" @click="record($event, 29)">A8</RToggleButton>
+        <RToggleButton appearance="outline" shape="square" :default-checked="true" @click="record($event, 30)">B8</RToggleButton>
+        <RToggleButton appearance="outline" shape="circular" :default-checked="true" @click="record($event, 31)">C8</RToggleButton>
+        <RToggleButton appearance="outline" :disabled="true" :default-checked="true" @click="record($event, 32)">D8</RToggleButton>
+      </div>
+      <div class="row">
+        <RToggleButton appearance="outline" size="large" @click="record($event, 33)">A9</RToggleButton>
+        <RToggleButton appearance="outline" size="large" shape="square" :default-checked="true" @click="record($event, 34)">B9</RToggleButton>
+        <RToggleButton appearance="outline" size="large" shape="circular" :default-checked="true" @click="record($event, 35)">C9</RToggleButton>
+        <RToggleButton appearance="outline" size="large" :disabled="true" :default-checked="true" @click="record($event, 36)">D9</RToggleButton>
+      </div>
+      <div class="row">
+        <RToggleButton appearance="subtle" size="small" @click="record($event, 37)">A10</RToggleButton>
+        <RToggleButton appearance="subtle" size="small" shape="square" :default-checked="true" @click="record($event, 38)">B10</RToggleButton>
+        <RToggleButton appearance="subtle" size="small" shape="circular" :default-checked="true" @click="record($event, 39)">C10</RToggleButton>
+        <RToggleButton appearance="subtle" size="small" :disabled="true" :default-checked="true" @click="record($event, 40)">D10</RToggleButton>
+      </div>
+      <div class="row">
+        <RToggleButton appearance="subtle" :default-checked="true" :checked="false" @click="record($event, 41)">A11</RToggleButton>
+        <RToggleButton appearance="subtle" shape="square" :default-checked="true" @click="record($event, 42)">B11</RToggleButton>
+        <RToggleButton appearance="subtle" shape="circular" :default-checked="true" @click="record($event, 43)">C11</RToggleButton>
+        <RToggleButton appearance="subtle" :disabled="true" :default-checked="true" @click="record($event, 44)">D11</RToggleButton>
+      </div>
+      <div class="row">
+        <RToggleButton appearance="subtle" size="large" :default-checked="true" :checked="false" @update:checked="decline" @click="record($event, 45)">A12</RToggleButton>
+        <RToggleButton appearance="subtle" size="large" shape="square" :default-checked="true" @click="record($event, 46)">B12</RToggleButton>
+        <RToggleButton appearance="subtle" size="large" shape="circular" :default-checked="true" @click="record($event, 47)">C12</RToggleButton>
+        <RToggleButton appearance="subtle" size="large" :disabled="true" :default-checked="true" @click="record($event, 48)">D12</RToggleButton>
+      </div>
+      <div class="row">
+        <RToggleButton appearance="transparent" size="small" @click="record($event, 49)">A13</RToggleButton>
+        <RToggleButton appearance="transparent" size="small" shape="square" :default-checked="true" @click="record($event, 50)">B13</RToggleButton>
+        <RToggleButton appearance="transparent" size="small" shape="circular" :default-checked="true" @click="record($event, 51)">C13</RToggleButton>
+        <RToggleButton appearance="transparent" size="small" :disabled="true" :default-checked="true" @click="record($event, 52)">D13</RToggleButton>
+      </div>
+      <div class="row">
+        <RToggleButton appearance="transparent" @click="record($event, 53)">A14</RToggleButton>
+        <RToggleButton appearance="transparent" shape="square" :default-checked="true" @click="record($event, 54)">B14</RToggleButton>
+        <RToggleButton appearance="transparent" shape="circular" :default-checked="true" @click="record($event, 55)">C14</RToggleButton>
+        <RToggleButton appearance="transparent" :disabled="true" :default-checked="true" @click="record($event, 56)">D14</RToggleButton>
+      </div>
+      <div class="row">
+        <RToggleButton appearance="transparent" size="large" @click="record($event, 57)">A15</RToggleButton>
+        <RToggleButton appearance="transparent" size="large" shape="square" :default-checked="true" @click="record($event, 58)">B15</RToggleButton>
+        <RToggleButton appearance="transparent" size="large" shape="circular" :default-checked="true" @click="record($event, 59)">C15</RToggleButton>
+        <RToggleButton appearance="transparent" size="large" :disabled="true" :default-checked="true" @click="record($event, 60)">D15</RToggleButton>
+      </div>
+      <text>{{ history }}</text>
+    </div>
+  </window>
+</template>
+<script lang="rust">
+use rufluent::views::RToggleButton;
+#[derive(Default)]
+struct State { history: String, refused: i32 }
+impl State {
+    fn decline(&mut self, value: bool) {
+        if value {
+            self.refused += 1;
+            self.history = format!("Rejected {}", self.refused);
+        }
+    }
+    fn record(&mut self, event: PointerEvent, index: i32) {
+        if index == 54 { event.prevent_default(); }
+        let letter = ['A', 'B', 'C', 'D'][((index - 1) % 4) as usize];
+        self.history.push_str(&format!("{letter}{}", (index + 3) / 4));
+    }
+}
+</script>
+<style scoped>
+.stack {
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 16px;
+  height: 100%;
+  color-scheme: light dark;
+  background: light-dark(#ffffff,#292929);
+  color: light-dark(#242424,#ffffff);
+  font-family: "Segoe UI";
+  font-size: 14px;
+  line-height: 20px;
+}
+.row { display: flex; gap: 16px; }
+</style>

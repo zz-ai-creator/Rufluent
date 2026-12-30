@@ -1,0 +1,29 @@
+[
+  {
+    "advanceMs": 64
+  },
+  {
+    "tree": true
+  },
+  {
+    "key": "Tab"
+  },
+  {
+    "key": "Enter"
+  },
+  {
+    "tree": true
+  },
+  {
+    "key": "Tab"
+  },
+  {
+    "assertFocused": "Project name"
+  },
+  {
+    "key": "Tab"
+  },
+  {
+    "assertFocused": "After"
+  }
+]

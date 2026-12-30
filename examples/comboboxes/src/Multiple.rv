@@ -1,0 +1,61 @@
+<template>
+  <window width="848px" height="312px" title="Choose several colors">
+    <RFluentProvider>
+      <div class="page">
+        <div class="row">
+          <RCombobox multiselect aria-label="Local" placeholder="Colors" :default-selected-options="blue"
+            @input.capture="track" @open-change="opened" @option-select="record">
+            <ROption value="A">Amber</ROption>
+            <ROption value="B">Blue</ROption>
+            <ROption value="C" disabled>Coral</ROption>
+            <ROption value="D">Denim</ROption>
+          </RCombobox>
+          <RCombobox multiselect aria-label="Accept" placeholder="Colors" :selected-options="choices"
+            @input.capture="track" @open-change="opened" @option-select="accept">
+            <ROption value="A">Amber</ROption>
+            <ROption value="B">Blue</ROption>
+            <ROption value="C" disabled>Coral</ROption>
+            <ROption value="D">Denim</ROption>
+          </RCombobox>
+          <RCombobox multiselect freeform disable-auto-focus aria-label="Refuse" placeholder="Colors"
+            :selected-options="blue" @input.capture="track" @open-change="opened" @option-select="record">
+            <ROption value="A">Amber</ROption>
+            <ROption value="B">Blue</ROption>
+            <ROption value="C" disabled>Coral</ROption>
+            <ROption value="D">Denim</ROption>
+          </RCombobox>
+        </div>
+        <RButton>After</RButton>
+        <span class="log">History <span>{{ history }}</span>. Model <span>{{ model }}</span>.</span>
+      </div>
+    </RFluentProvider>
+  </window>
+</template>
+<script lang="rust">
+use rufluent::views::{RButton,RCombobox,RFluentProvider,ROption};
+struct State { history: String, picked: Vec<String> }
+impl Default for State {
+    fn default() -> Self { Self { history: String::new(), picked: vec!["D".into()] } }
+}
+impl State {
+    fn blue(&self) -> Vec<String> { vec!["B".into()] }
+    fn choices(&self) -> Vec<String> { self.picked.clone() }
+    fn accept(&mut self, value: String, items: Vec<String>) {
+        self.picked = items.clone();
+        self.record(value, items);
+    }
+    fn model(&self) -> String { self.picked.concat() }
+    fn track(&mut self, event: InputEvent) {
+        self.history.push_str(&format!("({})",event.target().value.as_deref().unwrap_or_default()));
+    }
+    fn opened(&mut self, open: bool) { self.history.push(if open { '+' } else { '-' }); }
+    fn record(&mut self, value: String, items: Vec<String>) {
+        self.history.push_str(&format!("{value}[{}]",items.concat()));
+    }
+}
+</script>
+<style scoped>
+.page { display: flex; flex-direction: column; align-items: flex-start; padding: 24px; gap: 8px; }
+.row { display: flex; align-items: flex-start; height: 200px; column-gap: 24px; }
+.log { max-width: 100%; white-space: normal; }
+</style>

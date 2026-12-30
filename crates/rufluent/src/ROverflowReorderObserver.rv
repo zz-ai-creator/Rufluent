@@ -1,0 +1,10 @@
+<template>
+  <span class="watchOrder" aria-hidden="true"/>
+</template>
+<script lang="rust">
+#[derive(Default)]
+struct State {}
+</script>
+<style scoped>
+.watchOrder { display: none; }
+</style>

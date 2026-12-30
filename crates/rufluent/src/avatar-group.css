@@ -1,0 +1,13 @@
+.groupChild { --groupRing: 0 0 0 0px transparent; --ring: light-dark(#fafafa,#1f1f1f); margin-left: var(--spacing, 0px); }
+.reverse { margin-left: 0; margin-right: var(--spacing, 0px); }
+.groupChild:first-child { margin-left: 0; margin-right: 0; }
+[data-spacing="small"] { --spacing: 8px; }
+[data-spacing="nudge"] { --spacing: 10px; }
+[data-spacing="large"] { --spacing: 16px; }
+[data-spacing="xl"] { --spacing: 20px; }
+[data-spacing="tight"] { --spacing: -2px; --groupRing: 0 0 0 2px var(--ring); }
+[data-spacing="close"] { --spacing: -4px; --groupRing: 0 0 0 2px var(--ring); }
+[data-spacing="wide"] { --spacing: -8px; --groupRing: 0 0 0 2px var(--ring); }
+[data-spacing="wider"] { --spacing: -8px; --groupRing: 0 0 0 3px var(--ring); }
+[data-spacing="widest"] { --spacing: -8px; --groupRing: 0 0 0 4px var(--ring); }
+[data-spacing="full"] { --spacing: -16px; --groupRing: 0 0 0 4px var(--ring); }

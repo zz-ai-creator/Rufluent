@@ -1,0 +1,86 @@
+[
+  {
+    "assertVisible": "Events ."
+  },
+  {
+    "key": "Tab"
+  },
+  {
+    "assertVisible": "Events ."
+  },
+  {
+    "type": "a"
+  },
+  {
+    "assertVisible": "Events Ia|."
+  },
+  {
+    "key": "Enter"
+  },
+  {
+    "assertVisible": "Events Ia|Ca|Sa|."
+  },
+  {
+    "key": "Escape"
+  },
+  {
+    "assertVisible": "Events Ia|Ca|Sa|I|S|."
+  },
+  {
+    "key": "Escape"
+  },
+  {
+    "assertVisible": "Events Ia|Ca|Sa|I|S|."
+  },
+  {
+    "type": "b"
+  },
+  {
+    "assertVisible": "Events Ia|Ca|Sa|I|S|Ib|."
+  },
+  {
+    "clickAt": [
+      237,
+      32
+    ]
+  },
+  {
+    "assertVisible": "Events Ia|Ca|Sa|I|S|Ib|Cb|."
+  },
+  {
+    "key": "Tab"
+  },
+  {
+    "assertVisible": "Events Ia|Ca|Sa|I|S|Ib|Cb|."
+  },
+  {
+    "key": "Escape"
+  },
+  {
+    "assertVisible": "Events Ia|Ca|Sa|I|S|Ib|Cb|."
+  },
+  {
+    "key": "Tab"
+  },
+  {
+    "assertVisible": "Events Ia|Ca|Sa|I|S|Ib|Cb|."
+  },
+  {
+    "type": "c"
+  },
+  {
+    "assertVisible": "Events Ia|Ca|Sa|I|S|Ib|Cb|Ic|."
+  },
+  {
+    "key": "Tab"
+  },
+  {
+    "assertVisible": "Events Ia|Ca|Sa|I|S|Ib|Cb|Ic|Cc|."
+  },
+  {
+    "key": "Tab"
+  },
+  {
+    "assertVisible": "Events Ia|Ca|Sa|I|S|Ib|Cb|Ic|Cc|."
+  }
+]

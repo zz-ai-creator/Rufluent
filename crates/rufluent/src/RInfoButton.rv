@@ -1,0 +1,133 @@
+<template>
+  <div :id="anchor_id" class="anchor" :class="{ attached: attached }" :data-size="size">
+    <button type="button" :disabled="disabled" class="info" :id="trigger" :aria-label="label" :aria-labelledby="ids" :aria-expanded="shown" @click="toggle()">
+      <svg v-if="size === 'small'" class="symbol regular" aria-hidden="true" viewBox="0 0 12 12"><path d="M5.5 6.5a.5.5 0 0 1 1 0V8a.5.5 0 0 1-1 0zM6 3.75a.75.75 0 1 0 0 1.5.75.75 0 0 0 0-1.5M1 6a5 5 0 1 1 10 0A5 5 0 0 1 1 6m5-4a4 4 0 1 0 0 8 4 4 0 0 0 0-8" fill="currentColor"></path></svg>
+      <svg v-if="size === 'small'" class="symbol filled" aria-hidden="true" viewBox="0 0 12 12"><path d="M11 6A5 5 0 1 1 1 6a5 5 0 0 1 10 0m-5.5.5V8a.5.5 0 0 0 1 0V6.5a.5.5 0 0 0-1 0M6 3.75a.75.75 0 1 0 0 1.5.75.75 0 0 0 0-1.5" fill="currentColor"></path></svg>
+      <svg v-if="size !== 'small' && size !== 'large'" class="symbol regular" aria-hidden="true" viewBox="0 0 16 16"><path d="M8.5 7.5a.5.5 0 1 0-1 0v3a.5.5 0 0 0 1 0zm.25-2a.75.75 0 1 1-1.5 0 .75.75 0 0 1 1.5 0M8 1a7 7 0 1 0 0 14A7 7 0 0 0 8 1M2 8a6 6 0 1 1 12 0A6 6 0 0 1 2 8" fill="currentColor"></path></svg>
+      <svg v-if="size !== 'small' && size !== 'large'" class="symbol filled" aria-hidden="true" viewBox="0 0 16 16"><path d="M8 1a7 7 0 1 1 0 14A7 7 0 0 1 8 1m0 5.25a.75.75 0 1 0 0-1.5.75.75 0 0 0 0 1.5m.5 1.25a.5.5 0 0 0-1 0v3a.5.5 0 0 0 1 0z" fill="currentColor"></path></svg>
+      <svg v-if="size === 'large'" class="symbol regular" aria-hidden="true" viewBox="0 0 20 20"><path d="M10.5 8.91a.5.5 0 0 0-1 .09v4.6a.5.5 0 0 0 1-.1V8.91m.3-2.16a.75.75 0 1 0-1.5 0 .75.75 0 0 0 1.5 0M18 10a8 8 0 1 0-16 0 8 8 0 0 0 16 0M3 10a7 7 0 1 1 14 0 7 7 0 0 1-14 0" fill="currentColor"></path></svg>
+      <svg v-if="size === 'large'" class="symbol filled" aria-hidden="true" viewBox="0 0 20 20"><path d="M18 10a8 8 0 1 0-16 0 8 8 0 0 0 16 0M9.5 8.91a.5.5 0 0 1 1 0v4.69a.5.5 0 0 1-1 0V8.9m-.25-2.16a.75.75 0 1 1 1.5 0 .75.75 0 0 1-1.5 0" fill="currentColor"></path></svg>
+    </button>
+    <dialog class="layer" popover="manual" placement="above-start" tab-order="anchor" :cross-offset="offset" pixel-snap :gap="gap" width="auto" height="auto" v-model="shown" autofocus>
+      <div role="note" autofocus tabindex="-1" :aria-label="note_name" class="surface" :data-size="surface_size" @focusout="left" @keydown.escape="escape()">
+        <div class="diamond" aria-hidden="true"><div class="edge"/></div>
+        <span>{{ info }}</span>
+        <div class="ring" aria-hidden="true"/>
+      </div>
+    </dialog>
+  </div>
+</template>
+<script lang="rust">
+struct Props {
+    info: String,
+    label_id: Option<String>,
+    aria_label: Option<String>,
+    size: Option<String>,
+    open: Option<bool>,
+    default_open: Option<bool>,
+    disabled: Option<bool>,
+}
+#[derive(Default)]
+struct State { anchor_id: String, pressed_inside: bool, trigger: String, shown: bool }
+enum Emit { UpdateOpen(bool), OpenChange(bool) }
+fn mounted(state: &mut State, props: &Props, tasks: &mut Tasks<State>) {
+    use std::sync::atomic::{AtomicU64, Ordering};
+    static NEXT: AtomicU64 = AtomicU64::new(1);
+    state.trigger = format!("info-trigger-{}", NEXT.fetch_add(1, Ordering::Relaxed));
+    state.anchor_id = format!("{}-anchor", state.trigger);
+    state.shown = props.open.or(props.default_open).unwrap_or(false);
+    tasks.listen_document("press", "mousedown", true, "press").unwrap();
+    tasks.listen_document("outside", "click", true, "outside").unwrap();
+}
+fn props_changed(state: &mut State, props: &Props) {
+    if let Some(value) = props.open { state.shown = value; }
+}
+fn request(state: &mut State, props: &Props, next: bool) -> Vec<Emit> {
+    if props.open.is_none() { state.shown = next; }
+    vec![Emit::UpdateOpen(next), Emit::OpenChange(next)]
+}
+fn attached(props: &Props) -> bool { props.label_id.is_some() }
+fn label(props: &Props) -> String { props.aria_label.clone().unwrap_or_else(|| "information".into()) }
+fn ids(state: &State, props: &Props) -> Option<String> {
+    props.label_id.as_ref().map(|id| format!("{id} {}", state.trigger))
+}
+fn note_name(props: &Props) -> Option<String> { props.label_id.as_ref().map(|_| props.info.clone()) }
+fn surface_size(props: &Props) -> String { if props.size.as_deref() == Some("large") { "medium" } else { "small" }.into() }
+fn gap(props: &Props) -> String { if props.size.as_deref() == Some("large") { "8px" } else { "6px" }.into() }
+fn offset(props: &Props) -> String {
+    let (width, edge): (f64, f64) = match props.size.as_deref() {
+        Some("large") => (24.0, 11.312),
+        Some("small") => (20.0, 8.484),
+        _ => (24.0, 8.484),
+    };
+    // The anchor uses the CSS layout width before device-pixel snapping.
+    let arrow = (edge * 64.0).floor() / 64.0;
+    format!("{}px", (width - arrow) / 2.0 - 9.0)
+}
+fn toggle(state: &mut State, props: &Props) -> Vec<Emit> {
+    if props.disabled == Some(true) { return vec![]; }
+    let next = !state.shown;
+    request(state, props, next)
+}
+fn escape(state: &mut State, props: &Props) -> Vec<Emit> {
+    request(state, props, false)
+}
+impl State {
+    fn press(&mut self, event: MouseEvent) {
+        self.pressed_inside = self.shown && event.composed_path().iter().any(|node| node.id == self.anchor_id);
+    }
+    fn outside(&mut self, event: PointerEvent, props: &Props) -> Vec<Emit> {
+        let started_inside = std::mem::take(&mut self.pressed_inside);
+        if !self.shown || started_inside || event.composed_path().iter().any(|node| node.id == self.anchor_id) {
+            return vec![];
+        }
+        request(self, props, false)
+    }
+    fn left(&mut self, event: FocusEvent, props: &Props) {
+        if props.open.is_some() { return; }
+        let Some(target) = event.related_target() else { return };
+        if target.id == self.trigger { return; }
+        if let Some(root) = event.current_target().and_then(|t| t.as_element()) {
+            if target.as_element().is_some_and(|node| root.contains(&node)) { return; }
+        }
+        self.shown = false;
+    }
+}
+</script>
+<style scoped src="./popover.css"></style>
+<style scoped>
+.anchor { display: flex; position: relative; }
+.attached { margin-top: -2px; margin-bottom: -2px; }
+.attached[data-size="large"] { margin-top: -1px; margin-bottom: -1px; }
+.layer { overflow: visible; }
+.info {
+  display: flex; align-items: center; justify-content: center;
+  width: 24px; height: 24px; box-sizing: border-box;
+  background-color: transparent; padding: 4px; border: 0; border-radius: 4px;
+  color: light-dark(#424242,#d6d6d6);
+}
+.anchor[data-size="small"] .info { width: 20px; height: 20px; }
+.anchor[data-size="large"] .info { padding: 2px; }
+.info:hover, .info[aria-expanded="true"] { color: light-dark(#0f6cbd,#479ef5); }
+.info:active { color: light-dark(#115ea3,#2886de); }
+.surface:focus-visible { outline: none; }
+.ring { position: absolute; top: -1px; left: -1px; right: -1px; bottom: -1px;
+  pointer-events: none; display: none; border-radius: 4px;
+  border: 2px solid #101010; box-shadow: 0 0 0 1px #ffffff;
+}
+.surface:focus-visible .ring { display: block; }
+.info:focus-visible { border-radius: 2px; outline: 2px solid light-dark(#000000,#ffffff); outline-offset: 0px; }
+.symbol { width: 16px; height: 16px; }
+.anchor[data-size="small"] .symbol { width: 12px; height: 12px; }
+.anchor[data-size="large"] .symbol { width: 20px; height: 20px; }
+.filled, .info:hover .regular, .info[aria-expanded="true"] .regular { display: none; }
+.info:hover .filled, .info[aria-expanded="true"] .filled { display: flex; }
+
+
+.surface[data-size="small"] { font-size: 12px; line-height: 16px; }
+.diamond {
+  position: absolute; left: 8px; bottom: var(--half);
+  width: var(--edge); height: var(--edge); background-color: var(--fill);
+  border-bottom-left-radius: 2px; transform: rotate(-45deg);
+}
+</style>

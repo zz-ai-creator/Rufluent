@@ -1,0 +1,86 @@
+<template>
+  <div class="splitEntry" :class="{ compact: compact, nested: nested }">
+    <RNavItem class="primary" :value="value" :href="href" :disabled="disabled"><slot/></RNavItem>
+    <RButton v-if="has_action" class="secondary" :aria-label="action_label" size="small" appearance="transparent" @click="action">
+      <template #icon>
+        <slot name="actionIcon">
+          <svg class="pin" viewBox="0 0 20 20"><path fill="currentColor" :d="pin"/></svg>
+        </slot>
+      </template>
+    </RButton>
+    <RButton v-if="has_toggle" class="secondary" :aria-label="toggle_label" size="small" appearance="transparent"
+      :aria-pressed="selected" :class="{ checked: selected }" @click="toggle_click($event); toggle($event)">
+      <template #icon>
+        <slot name="toggleIcon">
+          <svg class="pin" viewBox="0 0 20 20"><path fill="currentColor" :d="pin"/></svg>
+        </slot>
+      </template>
+    </RButton>
+  </div>
+</template>
+<script lang="rust">
+use crate::views::{RButton, RNavItem};
+struct Props {
+    value: String,
+    href: Option<String>,
+    disabled: Option<bool>,
+    action_label: Option<String>,
+    toggle_label: Option<String>,
+    checked: Option<bool>,
+    default_checked: Option<bool>,
+}
+struct Inject { nav_density: Option<String>, category_id: Option<String> }
+fn compact(ctx: &Inject) -> bool { ctx.nav_density.as_deref() == Some("small") }
+fn nested(ctx: &Inject) -> bool { ctx.category_id.as_deref().is_some_and(|id| !id.is_empty()) }
+enum Emit { ActionClick(PointerEvent), ToggleClick(PointerEvent), UpdateChecked(bool) }
+#[derive(Default)]
+struct State { button: crate::toggle::Toggle, toggle_present: bool }
+fn mounted(state: &mut State, props: &Props) {
+    props_changed(state, props);
+}
+fn props_changed(state: &mut State, props: &Props) {
+    // Each newly mounted toggle takes the default once.
+    let present = has_toggle(props);
+    if present && !state.toggle_present {
+        state.button.initialize(props.default_checked);
+    }
+    state.toggle_present = present;
+}
+fn selected(state: &State, props: &Props) -> bool {
+    state.button.selected(props.checked)
+}
+fn has_action(props: &Props) -> bool { props.action_label.is_some() }
+fn has_toggle(props: &Props) -> bool { props.toggle_label.is_some() }
+fn action(event: PointerEvent) -> Emit { Emit::ActionClick(event) }
+fn toggle_click(event: PointerEvent) -> Emit { Emit::ToggleClick(event) }
+fn toggle(state: &mut State, props: &Props, event: PointerEvent) -> Vec<Emit> {
+    if event.default_prevented() { return vec![]; }
+    vec![Emit::UpdateChecked(state.button.request(props.checked))]
+}
+// Microsoft Fluent System Icons, Pin20Regular, MIT.
+fn pin() -> String {
+    "M10.12 3.14a2 2 0 0 1 3.2-.52l4.06 4.05a2 2 0 0 1-.52 3.2l-3.46 1.74a1.5 1.5 0 0 0-.72.78L11.25 16a1 1 0 0 1-1.64.33L7 13.7 3.7 17H3v-.7L6.3 13l-2.62-2.61a1 1 0 0 1 .34-1.64L7.6 7.32q.52-.23.78-.72zm2.5.18a1 1 0 0 0-1.6.26L9.29 7.04a2.5 2.5 0 0 1-1.31 1.2L4.39 9.69l5.93 5.93 1.43-3.59a2.5 2.5 0 0 1 1.2-1.3l3.47-1.74a1 1 0 0 0 .25-1.6z".into()
+}
+</script>
+<style scoped>
+.splitEntry { display: flex; align-items: stretch; transition: background-color 100ms linear; border-radius: 4px; background-color: light-dark(#f0f0f0,#0a0a0a); }
+.splitEntry:hover { background-color: light-dark(#fafafa,#1f1f1f); }
+.splitEntry:active { background-color: light-dark(#f5f5f5,#000000); }
+.primary { flex: 1; min-width: 0; }
+.splitEntry.nested .primary :deep(.navItem) { padding-inline-start: 46px; }
+.splitEntry .primary :deep(.navItem) { background-color: transparent; }
+.splitEntry .primary:hover :deep(.navItem) { background-color: light-dark(#fafafa,#1f1f1f); }
+.splitEntry button.secondary[data-size="small"] {
+  min-width: 28px; max-width: 28px; padding-block: 9px 1px; padding-inline: 5px 12px; align-items: flex-start;
+  opacity: 0; pointer-events: none; will-change: opacity;
+  transition: opacity 150ms cubic-bezier(.33,0,.67,1);
+}
+.splitEntry.compact button.secondary[data-size="small"] { padding-top: 5px; }
+.splitEntry:hover button.secondary[data-size="small"], .splitEntry:focus-within button.secondary[data-size="small"] {
+  opacity: 1; pointer-events: auto;
+}
+@media (prefers-reduced-motion: reduce) {
+  .splitEntry button.secondary[data-size="small"] { transition: opacity 0.01ms cubic-bezier(.33,0,.67,1); }
+}
+.pin { width: 20px; height: 20px; }
+</style>

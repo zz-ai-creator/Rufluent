@@ -1,0 +1,62 @@
+<template>
+  <div class="panel" :class="{ shown: visible }" :inert="!item_open" :style="{ maxHeight: limit }" @transitionend.self="finish">
+    <div class="body" :id="body_id" v-if="present"><slot/></div>
+  </div>
+</template>
+<script lang="rust">
+struct Inject { item_open: bool }
+#[derive(Default)]
+struct State { body_id: String, visible: bool, present: bool, limit: String }
+fn mounted(state: &mut State, ctx: &Inject) {
+    use std::sync::atomic::{AtomicU64, Ordering};
+    static NEXT: AtomicU64 = AtomicU64::new(1);
+    state.body_id = format!("accordion-body-{}", NEXT.fetch_add(1, Ordering::Relaxed));
+    state.visible = ctx.item_open;
+    state.present = ctx.item_open;
+    state.limit = if ctx.item_open { "none" } else { "0px" }.into();
+}
+fn props_changed(state: &mut State, ctx: &Inject, tasks: &mut Tasks<State>) {
+    tasks.cancel("size");
+    if ctx.item_open == state.visible {
+        state.present = ctx.item_open;
+        return;
+    }
+    let doc = tasks.host().document();
+    let open = ctx.item_open;
+    if open {
+        state.present = true;
+    } else if let Some(rect) = doc.get_element_by_id(&state.body_id).and_then(|el| el.get_bounding_client_rect()) {
+        state.limit = format!("{}px", rect.height);
+    }
+    if tasks.after_frame("size", move |s| {
+        s.visible = open;
+        s.limit = if open {
+            doc.get_element_by_id(&s.body_id).and_then(|el| el.get_bounding_client_rect())
+                .map_or_else(|| "none".into(), |r| format!("{}px",r.height))
+        } else { "0px".into() };
+    }).is_err() {
+        state.visible = open;
+        state.present = open;
+        state.limit = if open { "none" } else { "0px" }.into();
+    }
+}
+impl State {
+    fn finish(&mut self, event: TransitionEvent) {
+        let name = event.property_name();
+        if name == "opacity" && !self.visible { self.present = false; }
+        if name == "max-height" && self.visible { self.limit = "none".into(); }
+    }
+}
+</script>
+<style scoped>
+.body { display: flex; flex-direction: column; flex-shrink: 0; }
+.panel {
+  margin: 0 12px; overflow: hidden; opacity: 0;
+  will-change: transform, opacity;
+  transition: max-height 200ms cubic-bezier(.8,0,.2,1), opacity 200ms cubic-bezier(.8,0,.2,1);
+}
+.shown { opacity: 1; }
+@media (prefers-reduced-motion: reduce) {
+  .panel { transition: max-height 1ms cubic-bezier(.8,0,.2,1), opacity 1ms cubic-bezier(.8,0,.2,1); }
+}
+</style>

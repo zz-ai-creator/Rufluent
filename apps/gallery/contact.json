@@ -1,0 +1,74 @@
+[
+  {
+    "click": "Fields"
+  },
+  {
+    "tree": true
+  },
+  {
+    "focus": "Clear fields"
+  },
+  {
+    "key": "Tab"
+  },
+  {
+    "assertFocused": "Optional"
+  },
+  {
+    "key": "ArrowRight"
+  },
+  {
+    "assertFocused": "Required"
+  },
+  {
+    "assertVisible": "Enter a review contact"
+  },
+  {
+    "tree": true
+  },
+  {
+    "key": "Tab"
+  },
+  {
+    "assertFocused": "Review contact"
+  },
+  {
+    "type": "Ada"
+  },
+  {
+    "assertHidden": "Enter a review contact"
+  },
+  {
+    "tree": true
+  },
+  {
+    "click": "Clear fields"
+  },
+  {
+    "tree": true
+  },
+  {
+    "click": "Required"
+  },
+  {
+    "assertVisible": "Enter a review contact"
+  },
+  {
+    "click": "Optional"
+  },
+  {
+    "assertHidden": "Enter a review contact"
+  },
+  {
+    "click": "Cards"
+  },
+  {
+    "assertHidden": "Review contact"
+  },
+  {
+    "click": "Fields"
+  },
+  {
+    "tree": true
+  }
+]

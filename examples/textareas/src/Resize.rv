@@ -1,0 +1,19 @@
+<template>
+  <window title="Textarea resize" width="816px" height="128px">
+    <div class="row">
+      <div class="item"><RTextarea label="none" resize="none"/></div>
+      <div class="item"><RTextarea label="horizontal" resize="horizontal"/></div>
+      <div class="item"><RTextarea label="vertical" resize="vertical"/></div>
+      <div class="item"><RTextarea label="both" resize="both"/></div>
+    </div>
+  </window>
+</template>
+<script lang="rust">
+use rufluent::views::RTextarea;
+#[derive(Default)]
+struct State {}
+</script>
+<style scoped>
+.row { display: flex; gap: 40px; padding: 16px; height: 100%; color-scheme: light dark; background: light-dark(#ffffff,#292929); }
+.item { width: 160px; }
+</style>

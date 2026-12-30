@@ -1,0 +1,9 @@
+<template>
+  <slot/>
+</template>
+<script lang="rust">
+#[derive(Default)]
+struct State {}
+struct Props { scroll_state: Option<String> }
+fn provide_drawer_scroll(props: &Props) -> Option<String> { props.scroll_state.clone() }
+</script>

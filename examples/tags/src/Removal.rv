@@ -1,0 +1,36 @@
+<template>
+  <window title="Remove labels" width="480px" height="320px">
+    <RFluentProvider>
+      <div class="page">
+        <RTagGroup aria-label="Archived" disabled dismissible>
+          <RTag value="closed">Closed</RTag>
+        </RTagGroup>
+        <RTagGroup aria-label="File labels" selectable @dismiss="remove_label">
+          <RInteractionTag v-if="!review_removed" value="review">
+            <RInteractionTagPrimary has-secondary-action>In review</RInteractionTagPrimary>
+            <RInteractionTagSecondary aria-label="Remove"/>
+          </RInteractionTag>
+          <RTag v-if="!internal_removed" value="internal" dismissible appearance="outline">Internal</RTag>
+        </RTagGroup>
+        <button type="button">Done</button>
+      </div>
+    </RFluentProvider>
+  </window>
+</template>
+<script lang="rust">
+use rufluent::views::{RFluentProvider, RTagGroup, RTag, RInteractionTag, RInteractionTagPrimary, RInteractionTagSecondary};
+#[derive(Default)]
+struct State { review_removed: bool, internal_removed: bool }
+impl State {
+    fn remove_label(&mut self, value: String) {
+        match value.as_str() {
+            "review" => self.review_removed = true,
+            "internal" => self.internal_removed = true,
+            _ => {}
+        }
+    }
+}
+</script>
+<style scoped>
+.page { display: flex; flex-direction: column; gap: 16px; align-items: flex-start; padding: 16px; }
+</style>

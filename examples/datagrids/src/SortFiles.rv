@@ -1,0 +1,88 @@
+<template>
+  <RFluentProvider>
+    <div class="page">
+      <RButton>Before</RButton>
+      <RDataGrid class="files" aria-label="Files" sortable
+        :sort-column="bound_column" :sort-direction="bound_direction"
+        @update:sort-column="accept_column" @update:sort-direction="accept_direction"
+        :default-sort-column="initial_column" :default-sort-direction="initial_direction"
+        @sort-change="request">
+        <RDataGridHeader>
+          <RDataGridRow>
+            <RColumnIdContextProvider value="File"><RDataGridHeaderCell>File</RDataGridHeaderCell></RColumnIdContextProvider>
+            <RDataGridHeaderCell column="Owner">Owner</RDataGridHeaderCell>
+            <RDataGridHeaderCell column="Modified" :sortable="false">Modified</RDataGridHeaderCell>
+          </RDataGridRow>
+        </RDataGridHeader>
+        <RDataGridBody>
+          <FileRow v-for="file in files" :key="file" :file="file"/>
+        </RDataGridBody>
+      </RDataGrid>
+      <RButton>After</RButton>
+      <span>Requests {{ history }}.</span>
+    </div>
+  </RFluentProvider>
+</template>
+<script lang="rust">
+use crate::views::FileRow;
+use rufluent::views::{RButton, RColumnIdContextProvider, RDataGrid, RDataGridBody,
+    RDataGridHeader, RDataGridHeaderCell, RDataGridRow, RFluentProvider};
+
+struct Props { initial: Option<bool>, locked: Option<bool>, accepted: Option<bool> }
+#[derive(Default)]
+struct State {
+    files: Vec<String>, history: String, fixed: bool, accepting: bool,
+    controlled_column: Option<String>, controlled_direction: Option<String>,
+}
+
+fn records(accepted: bool) -> [[&'static str; 3]; 3] {
+    if accepted {
+        // Equal owners retain source order, even after a previous File sort.
+        return [["Draft", "Grace", "Today"], ["Research notes", "Ada", "Monday"], ["Invoices", "Ada", "Friday"]];
+    }
+    [["Draft", "Ada", "Today"], ["Research notes", "Grace", "Monday"], ["Invoices", "Alan", "Friday"]]
+}
+fn provide_names(props: &Props) -> Vec<String> { records(props.accepted.unwrap_or(false)).iter().map(|row| row[0].into()).collect() }
+fn provide_owners(props: &Props) -> Vec<String> { records(props.accepted.unwrap_or(false)).iter().map(|row| row[1].into()).collect() }
+fn provide_dates(props: &Props) -> Vec<String> { records(props.accepted.unwrap_or(false)).iter().map(|row| row[2].into()).collect() }
+fn initial_column(props: &Props) -> Option<String> { props.initial.unwrap_or(false).then(|| "Owner".into()) }
+fn initial_direction(props: &Props) -> Option<String> { props.initial.unwrap_or(false).then(|| "descending".into()) }
+
+fn mounted(state: &mut State, props: &Props) {
+    state.fixed = props.locked.unwrap_or(false);
+    state.accepting = props.accepted.unwrap_or(false);
+    if state.accepting { state.controlled_direction = Some("ascending".into()); }
+    if state.fixed {
+        state.controlled_column = Some("File".into());
+        state.controlled_direction = Some("ascending".into());
+        state.order("File", false);
+    }
+    else if props.initial.unwrap_or(false) { state.order("Owner", true); }
+    else { state.files = provide_names(props); }
+}
+impl State {
+    fn bound_column(&self) -> Option<String> { self.controlled_column.clone() }
+    fn bound_direction(&self) -> Option<String> { self.controlled_direction.clone() }
+    fn accept_column(&mut self, value: String) {
+        if self.accepting { self.controlled_column = Some(value); }
+    }
+    fn accept_direction(&mut self, value: String) {
+        if self.accepting { self.controlled_direction = Some(value); }
+    }
+    fn request(&mut self, column: String, direction: String) {
+        let descending = direction == "descending";
+        self.history.push_str(&format!("[{column}{}]", if descending { "-" } else { "+" }));
+        if !self.fixed { self.order(&column, descending); }
+    }
+    fn order(&mut self, column: &str, descending: bool) {
+        let mut rows = records(self.accepting);
+        let index = usize::from(column == "Owner");
+        rows.sort_by(|a, b| if descending { b[index].cmp(a[index]) } else { a[index].cmp(b[index]) });
+        self.files = rows.iter().map(|row| row[0].into()).collect();
+    }
+}
+</script>
+<style scoped>
+.page { display: flex; flex-direction: column; align-items: flex-start; padding: 20px; gap: 16px; }
+.files { width: 100%; }
+</style>

@@ -1,0 +1,30 @@
+<template>
+  <div class="column">
+    <RMenuList aria-label="Project">
+      <RMenuGroup>
+        <RMenuGroupHeader>ملفات المشروع (PDF 12)</RMenuGroupHeader>
+        <RMenuItem>Open<template #subText>افتح الملف</template></RMenuItem>
+      </RMenuGroup>
+      <RMenuGroup>
+        <RMenuGroupHeader>דוחות שנתיים ופרטי גישה עבור כל חברי הפרויקט (Q4)</RMenuGroupHeader>
+        <RMenuItem>Reports<template #subText>דוחות</template></RMenuItem>
+      </RMenuGroup>
+      <RMenuGroup>
+        <RMenuGroupHeader>إعدادات المشاركة لجميع أعضاء المشروع وفريق الدعم (2026)</RMenuGroupHeader>
+        <RMenuItem :disabled="true">Share<template #subText>مشاركة</template></RMenuItem>
+      </RMenuGroup>
+      <RMenuGroup>
+        <RMenuGroupHeader>פריטי ארכיון (2025)</RMenuGroupHeader>
+        <RMenuItem>Archive<template #subText>ארכיון</template></RMenuItem>
+      </RMenuGroup>
+    </RMenuList>
+  </div>
+</template>
+<script lang="rust">
+use rufluent::views::{RMenuList, RMenuGroup, RMenuGroupHeader, RMenuItem};
+#[derive(Default)]
+struct State {}
+</script>
+<style scoped>
+.column { display: flex; flex-direction: column; width: 260px; }
+</style>

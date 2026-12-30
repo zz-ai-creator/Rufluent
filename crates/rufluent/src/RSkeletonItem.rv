@@ -1,0 +1,82 @@
+<template>
+  <div class="placeholder" :class="{ circle: round, rectangle: rectangular, pulse: pulsing, translucent: translucent }"
+    :style="{ width: item_width, height: extent }">
+    <div class="effect"></div>
+  </div>
+</template>
+<script lang="rust">
+struct Props {
+    animation: Option<String>,
+    appearance: Option<String>,
+    shape: Option<String>,
+    size: Option<i32>,
+}
+struct Inject {
+    skeleton_animation: Option<String>,
+    skeleton_appearance: Option<String>,
+    skeleton_size: Option<i32>,
+    skeleton_shape: Option<String>,
+}
+#[derive(Default)]
+struct State {}
+fn extent(props: &Props, ctx: &Inject) -> String {
+    format!("{}px", props.size.or(ctx.skeleton_size).unwrap_or(16))
+}
+fn item_width(props: &Props, ctx: &Inject) -> String {
+    if rectangular(props, ctx) { "100%".into() } else { extent(props, ctx) }
+}
+fn rectangular(props: &Props, ctx: &Inject) -> bool {
+    props.shape.as_deref().or(ctx.skeleton_shape.as_deref()).unwrap_or("rectangle") == "rectangle"
+}
+fn round(props: &Props, ctx: &Inject) -> bool {
+    props.shape.as_deref().or(ctx.skeleton_shape.as_deref()) == Some("circle")
+}
+fn pulsing(props: &Props, ctx: &Inject) -> bool {
+    props.animation.as_deref().or(ctx.skeleton_animation.as_deref()) == Some("pulse")
+}
+fn translucent(props: &Props, ctx: &Inject) -> bool {
+    props.appearance.as_deref().or(ctx.skeleton_appearance.as_deref()) == Some("translucent")
+}
+</script>
+<style scoped>
+.placeholder {
+  position: relative;
+  overflow: hidden;
+  --base: light-dark(#e6e6e6,#575757);
+  --peak: light-dark(#fafafa,#333333);
+  background-color: var(--base);
+}
+.rectangle { border-radius: 4px; }
+.circle { border-radius: 10000px; }
+.translucent { --base: light-dark(rgba(0,0,0,0.1),rgba(255,255,255,0.1)); }
+.effect {
+  position: absolute;
+  inset: 0;
+  background-image: linear-gradient(to right, var(--base) 0%, var(--peak) 50%, var(--base) 100%);
+  transform: translateX(-100%);
+  animation: wave 3s ease-in-out infinite;
+}
+.pulse { background-color: transparent; }
+.pulse .effect {
+  background-color: var(--base);
+  background-image: none;
+  transform: none;
+  animation: pulse 1s ease-in-out infinite;
+}
+.translucent .effect {
+  background-image: linear-gradient(to right, transparent 0%, var(--base) 50%, transparent 100%);
+}
+@keyframes wave {
+  from { transform: translateX(-100%); }
+  to { transform: translateX(100%); }
+}
+@keyframes pulse {
+  0% { opacity: 1; }
+  50% { opacity: 0.4; }
+  100% { opacity: 1; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .effect { animation: wave 0.01ms ease-in-out 1; }
+  .pulse .effect { animation: pulse 0.01ms ease-in-out 1; }
+}
+</style>

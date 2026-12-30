@@ -1,0 +1,9 @@
+<template>
+  <slot/>
+</template>
+<script lang="rust">
+#[derive(Default)]
+struct State {}
+struct Props { target: String }
+fn provide_announce_target(props: &Props) -> String { props.target.clone() }
+</script>

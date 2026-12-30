@@ -1,0 +1,23 @@
+[
+  {
+    "advanceMs": 100
+  },
+  {
+    "tree": true
+  },
+  {
+    "key": "Tab"
+  },
+  {
+    "key": "Enter"
+  },
+  {
+    "key": "Tab"
+  },
+  {
+    "assertFocused": "Reports"
+  },
+  {
+    "tree": true
+  }
+]

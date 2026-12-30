@@ -1,0 +1,76 @@
+<template>
+  <div class="column">
+    <RMenuList aria-label="Display">
+      <RMenuItem>
+        <template #checkmark><svg class="small" viewBox="0 0 12 12"><path fill="currentColor" d="M2 2H6V8H10V10H2Z"/></svg></template>
+        Help topics
+        <template #secondaryContent>F1</template>
+      </RMenuItem>
+      <RMenuItemLink href="#docs">
+        <template #checkmark><svg class="large" viewBox="0 0 16 16"><path fill="currentColor" d="M2 2H14V6H6V14H2Z"/></svg></template>
+        Documentation
+        <template #secondaryContent>F2</template>
+      </RMenuItemLink>
+      <RMenuItemCheckbox name="tools" value="sync" :checked="true">
+        <template #checkmark><svg class="small" viewBox="0 0 12 12"><path fill="currentColor" d="M2 2H6V8H10V10H2Z"/></svg></template>
+        <template #icon><svg class="glyph" viewBox="0 0 20 20"><path fill="currentColor" d="M4 4H16V16H4Z"/></svg></template>
+        Sync
+        <template #subText>On this device</template>
+        <template #secondaryContent>Ctrl+S</template>
+      </RMenuItemCheckbox>
+      <RMenuItemCheckbox name="tools" value="backup" :checked="false">
+        <template #checkmark><svg class="small" viewBox="0 0 12 12"><path fill="currentColor" d="M2 2H6V8H10V10H2Z"/></svg></template>
+        <template #icon><svg class="glyph" viewBox="0 0 20 20"><path fill="currentColor" d="M4 4H16V16H4Z"/></svg></template>
+        Backup
+      </RMenuItemCheckbox>
+      <RMenuItemRadio name="view" value="grid" :checked="true">
+        <template #checkmark><svg class="large" viewBox="0 0 16 16"><path fill="currentColor" d="M2 2H14V6H6V14H2Z"/></svg></template>
+        Grid view
+        <template #secondaryContent>Ctrl+G</template>
+      </RMenuItemRadio>
+      <RMenuItemRadio name="view" value="list" :checked="false">
+        <template #checkmark><svg class="large" viewBox="0 0 16 16"><path fill="currentColor" d="M2 2H14V6H6V14H2Z"/></svg></template>
+        List view
+        <template #secondaryContent>Ctrl+L</template>
+      </RMenuItemRadio>
+      <RMenuItemCheckbox name="tools" value="locked" :checked="true" :disabled="true">
+        <template #checkmark><svg class="small" viewBox="0 0 12 12"><path fill="currentColor" d="M2 2H6V8H10V10H2Z"/></svg></template>
+        Restricted
+      </RMenuItemCheckbox>
+      <RMenuItemCheckbox name="tools" value="dates" :checked="true">
+        Show dates
+      </RMenuItemCheckbox>
+      <RMenuItemLink href="#tools" aria-label="Tools">
+        <template #icon><svg class="glyph" viewBox="0 0 20 20"><path fill="currentColor" d="M4 4H16V16H4Z"/></svg></template>
+        <template #secondaryContent>F6</template>
+      </RMenuItemLink>
+      <RMenuItemLink href="#history" aria-label="History">
+        <template #checkmark><svg class="small" viewBox="0 0 12 12"><path fill="currentColor" d="M2 2H6V8H10V10H2Z"/></svg></template>
+        <template #icon><svg class="glyph" viewBox="0 0 20 20"><path fill="currentColor" d="M4 4H16V16H4Z"/></svg></template>
+        <template #secondaryContent>F7</template>
+      </RMenuItemLink>
+      <RMenuItem>
+        <template #checkmark><svg class="small" viewBox="0 0 12 12"><path fill="currentColor" d="M2 2H6V8H10V10H2Z"/></svg></template>
+        Recent documents
+        <template #subText>Open in a separate window</template>
+      </RMenuItem>
+      <RMenuItemLink href="#workspace">
+        <template #checkmark><svg class="large" viewBox="0 0 16 16"><path fill="currentColor" d="M2 2H14V6H6V14H2Z"/></svg></template>
+        <template #icon><svg class="glyph" viewBox="0 0 20 20"><path fill="currentColor" d="M4 4H16V16H4Z"/></svg></template>
+        Workspace configuration and permissions
+        <template #secondaryContent>F8</template>
+      </RMenuItemLink>
+    </RMenuList>
+  </div>
+</template>
+<script lang="rust">
+use rufluent::views::{RMenuList, RMenuItem, RMenuItemLink, RMenuItemCheckbox, RMenuItemRadio};
+#[derive(Default)]
+struct State {}
+</script>
+<style scoped>
+.column { display: flex; flex-direction: column; width: 260px; }
+.small { width: 12px; height: 12px; }
+.large { width: 16px; height: 16px; }
+.glyph { width: 1em; height: 1em; }
+</style>

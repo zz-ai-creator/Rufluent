@@ -1,0 +1,35 @@
+<template>
+  <RTree :aria-label="aria_label" :size="size" :open-items="open_items"
+         :selection-mode="selection_mode" :checked-items="checked_items"
+         @open-change="opened" @checked-change="checked" @update:checked-items="updated">
+    <slot/>
+  </RTree>
+</template>
+<script lang="rust">
+use crate::views::RTree;
+struct Props {
+    aria_label: String,
+    open_items: Vec<String>,
+    size: Option<String>,
+    selection_mode: Option<String>,
+    checked_items: Option<Vec<String>>,
+}
+#[derive(Default)]
+struct State {}
+enum Emit {
+    OpenChange(String, bool),
+    CheckedChange(String, bool),
+    UpdateCheckedItems(Vec<String>),
+}
+impl State {
+    fn opened(&mut self, value: String, open: bool) -> Emit {
+        Emit::OpenChange(value, open)
+    }
+    fn checked(&mut self, value: String, checked: bool) -> Emit {
+        Emit::CheckedChange(value, checked)
+    }
+    fn updated(&mut self, items: Vec<String>) -> Emit {
+        Emit::UpdateCheckedItems(items)
+    }
+}
+</script>

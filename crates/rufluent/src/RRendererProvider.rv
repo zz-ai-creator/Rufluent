@@ -1,0 +1,9 @@
+<template>
+  <slot/>
+</template>
+<script lang="rust">
+#[derive(Default)]
+struct State {}
+struct Props { renderer: String }
+fn provide_renderer_id(props: &Props) -> String { props.renderer.clone() }
+</script>

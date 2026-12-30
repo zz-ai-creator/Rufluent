@@ -1,0 +1,11 @@
+<template>
+  <slot/>
+</template>
+<script lang="rust">
+#[derive(Default)]
+struct State {}
+struct Props { size: Option<String> }
+fn provide_breadcrumb_size(props: &Props) -> String {
+    props.size.clone().unwrap_or_else(|| "medium".into())
+}
+</script>

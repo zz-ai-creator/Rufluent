@@ -1,0 +1,125 @@
+<template>
+  <window title="Buttons" width="480px" height="704px">
+    <div class="stack">
+      <div class="row">
+        <RButton size="small" @click="record(1)">A1</RButton>
+        <RButton size="small" shape="square" @click="record(2)">B1</RButton>
+        <RButton size="small" shape="circular" @click="record(3)">C1</RButton>
+        <RButton size="small" :disabled="true" @click="record(4)">D1</RButton>
+      </div>
+      <div class="row">
+        <RButton @click="record(5)">A2</RButton>
+        <RButton shape="square" @click="record(6)">B2</RButton>
+        <RButton shape="circular" @click="record(7)">C2</RButton>
+        <RButton :disabled="true" @click="record(8)">D2</RButton>
+      </div>
+      <div class="row">
+        <RButton size="large" @click="record(9)">A3</RButton>
+        <RButton size="large" shape="square" @click="record(10)">B3</RButton>
+        <RButton size="large" shape="circular" @click="record(11)">C3</RButton>
+        <RButton size="large" :disabled="true" @click="record(12)">D3</RButton>
+      </div>
+      <div class="row">
+        <RButton appearance="primary" size="small" @click="record(13)">A4</RButton>
+        <RButton appearance="primary" size="small" shape="square" @click="record(14)">B4</RButton>
+        <RButton appearance="primary" size="small" shape="circular" @click="record(15)">C4</RButton>
+        <RButton appearance="primary" size="small" :disabled="true" @click="record(16)">D4</RButton>
+      </div>
+      <div class="row">
+        <RButton appearance="primary" @click="record(17)">A5</RButton>
+        <RButton appearance="primary" shape="square" @click="record(18)">B5</RButton>
+        <RButton appearance="primary" shape="circular" @click="record(19)">C5</RButton>
+        <RButton appearance="primary" :disabled="true" @click="record(20)">D5</RButton>
+      </div>
+      <div class="row">
+        <RButton appearance="primary" size="large" @click="record(21)">A6</RButton>
+        <RButton appearance="primary" size="large" shape="square" @click="record(22)">B6</RButton>
+        <RButton appearance="primary" size="large" shape="circular" @click="record(23)">C6</RButton>
+        <RButton appearance="primary" size="large" :disabled="true" @click="record(24)">D6</RButton>
+      </div>
+      <div class="row">
+        <RButton appearance="outline" size="small" @click="record(25)">A7</RButton>
+        <RButton appearance="outline" size="small" shape="square" @click="record(26)">B7</RButton>
+        <RButton appearance="outline" size="small" shape="circular" @click="record(27)">C7</RButton>
+        <RButton appearance="outline" size="small" :disabled="true" @click="record(28)">D7</RButton>
+      </div>
+      <div class="row">
+        <RButton appearance="outline" @click="record(29)">A8</RButton>
+        <RButton appearance="outline" shape="square" @click="record(30)">B8</RButton>
+        <RButton appearance="outline" shape="circular" @click="record(31)">C8</RButton>
+        <RButton appearance="outline" :disabled="true" @click="record(32)">D8</RButton>
+      </div>
+      <div class="row">
+        <RButton appearance="outline" size="large" @click="record(33)">A9</RButton>
+        <RButton appearance="outline" size="large" shape="square" @click="record(34)">B9</RButton>
+        <RButton appearance="outline" size="large" shape="circular" @click="record(35)">C9</RButton>
+        <RButton appearance="outline" size="large" :disabled="true" @click="record(36)">D9</RButton>
+      </div>
+      <div class="row">
+        <RButton appearance="subtle" size="small" @click="record(37)">A10</RButton>
+        <RButton appearance="subtle" size="small" shape="square" @click="record(38)">B10</RButton>
+        <RButton appearance="subtle" size="small" shape="circular" @click="record(39)">C10</RButton>
+        <RButton appearance="subtle" size="small" :disabled="true" @click="record(40)">D10</RButton>
+      </div>
+      <div class="row">
+        <RButton appearance="subtle" @click="record(41)">A11</RButton>
+        <RButton appearance="subtle" shape="square" @click="record(42)">B11</RButton>
+        <RButton appearance="subtle" shape="circular" @click="record(43)">C11</RButton>
+        <RButton appearance="subtle" :disabled="true" @click="record(44)">D11</RButton>
+      </div>
+      <div class="row">
+        <RButton appearance="subtle" size="large" @click="record(45)">A12</RButton>
+        <RButton appearance="subtle" size="large" shape="square" @click="record(46)">B12</RButton>
+        <RButton appearance="subtle" size="large" shape="circular" @click="record(47)">C12</RButton>
+        <RButton appearance="subtle" size="large" :disabled="true" @click="record(48)">D12</RButton>
+      </div>
+      <div class="row">
+        <RButton appearance="transparent" size="small" @click="record(49)">A13</RButton>
+        <RButton appearance="transparent" size="small" shape="square" @click="record(50)">B13</RButton>
+        <RButton appearance="transparent" size="small" shape="circular" @click="record(51)">C13</RButton>
+        <RButton appearance="transparent" size="small" :disabled="true" @click="record(52)">D13</RButton>
+      </div>
+      <div class="row">
+        <RButton appearance="transparent" @click="record(53)">A14</RButton>
+        <RButton appearance="transparent" shape="square" @click="record(54)">B14</RButton>
+        <RButton appearance="transparent" shape="circular" @click="record(55)">C14</RButton>
+        <RButton appearance="transparent" :disabled="true" @click="record(56)">D14</RButton>
+      </div>
+      <div class="row">
+        <RButton appearance="transparent" size="large" @click="record(57)">A15</RButton>
+        <RButton appearance="transparent" size="large" shape="square" @click="record(58)">B15</RButton>
+        <RButton appearance="transparent" size="large" shape="circular" @click="record(59)">C15</RButton>
+        <RButton appearance="transparent" size="large" :disabled="true" @click="record(60)">D15</RButton>
+      </div>
+      <text>{{ history }}</text>
+    </div>
+  </window>
+</template>
+<script lang="rust">
+use rufluent::views::RButton;
+#[derive(Default)]
+struct State { history: String }
+impl State {
+    fn record(&mut self, index: i32) {
+        let letter = ['A', 'B', 'C', 'D'][((index - 1) % 4) as usize];
+        self.history.push_str(&format!("{letter}{}", (index + 3) / 4));
+    }
+}
+</script>
+<style scoped>
+.stack {
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 16px;
+  height: 100%;
+  color-scheme: light dark;
+  background: light-dark(#ffffff,#292929);
+  color: light-dark(#242424,#ffffff);
+  font-family: "Segoe UI";
+  font-size: 14px;
+  line-height: 20px;
+}
+.row { display: flex; gap: 16px; }
+</style>

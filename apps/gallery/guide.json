@@ -1,0 +1,134 @@
+[
+  {
+    "click": "Tabs"
+  },
+  {
+    "click": "Lists and options"
+  },
+  {
+    "click": "Color choices"
+  },
+  {
+    "click": "Choose reviewers"
+  },
+  {
+    "click": "Review schedule"
+  },
+  {
+    "focus": "How to prepare"
+  },
+  {
+    "key": "Enter"
+  },
+  {
+    "advanceMs": 500
+  },
+  {
+    "assertVisible": "Invite a reviewer"
+  },
+  {
+    "assertFocused": "Dismiss review guide"
+  },
+  {
+    "key": "Tab"
+  },
+  {
+    "assertFocused": "Skip"
+  },
+  {
+    "key": "Tab"
+  },
+  {
+    "assertFocused": "Invitation step"
+  },
+  {
+    "inspect": "Invitation step"
+  },
+  {
+    "key": "ArrowRight"
+  },
+  {
+    "assertFocused": "Agenda step"
+  },
+  {
+    "assertVisible": "Invite a reviewer"
+  },
+  {
+    "key": "Enter"
+  },
+  {
+    "assertVisible": "Share the agenda"
+  },
+  {
+    "assertFocused": "Agenda step"
+  },
+  {
+    "inspect": "Agenda step"
+  },
+  {
+    "key": "Home"
+  },
+  {
+    "assertFocused": "Invitation step"
+  },
+  {
+    "key": "Space"
+  },
+  {
+    "assertVisible": "Invite a reviewer"
+  },
+  {
+    "key": "End"
+  },
+  {
+    "assertFocused": "Agenda step"
+  },
+  {
+    "key": "Space"
+  },
+  {
+    "assertVisible": "Share the agenda"
+  },
+  {
+    "key": "Tab"
+  },
+  {
+    "assertFocused": "Done"
+  },
+  {
+    "key": "Enter"
+  },
+  {
+    "assertFocused": "How to prepare"
+  },
+  {
+    "key": "Enter"
+  },
+  {
+    "advanceMs": 500
+  },
+  {
+    "assertVisible": "Invite a reviewer"
+  },
+  {
+    "key": "Shift+Tab"
+  },
+  {
+    "assertFocused": "Next step"
+  },
+  {
+    "key": "Enter"
+  },
+  {
+    "assertVisible": "Share the agenda"
+  },
+  {
+    "assertFocused": "Done"
+  },
+  {
+    "key": "Escape"
+  },
+  {
+    "assertFocused": "How to prepare"
+  }
+]

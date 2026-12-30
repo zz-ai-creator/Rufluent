@@ -1,0 +1,21 @@
+<template>
+  <div class="groupHeader" :id="header_id"><slot/></div>
+</template>
+<script lang="rust">
+struct Inject { menu_header_id: Option<String> }
+#[derive(Default)]
+struct State {}
+fn header_id(ctx: &Inject) -> String { ctx.menu_header_id.clone().unwrap_or_default() }
+</script>
+<style scoped>
+.groupHeader {
+  display: flex;
+  align-items: center;
+  padding: 0 8px;
+  height: 32px;
+  white-space: normal;
+  font-size: 12px;
+  font-weight: 600;
+  color: light-dark(#616161, #adadad);
+}
+</style>

@@ -1,0 +1,10 @@
+<template>
+  <RNavItem class="subEntry" :value="value" :href="href" :aria-label="aria_label" :disabled="disabled"><slot/></RNavItem>
+</template>
+<script lang="rust">
+use crate::views::RNavItem;
+struct Props { value: String, href: Option<String>, aria_label: Option<String>, disabled: Option<bool> }
+</script>
+<style scoped>
+.subEntry > :deep(.navItem) { padding-inline-start: 46px; }
+</style>

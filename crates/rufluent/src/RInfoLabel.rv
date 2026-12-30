@@ -1,0 +1,32 @@
+<template>
+  <div class="pair">
+    <RLabel :id="caption" :size="size" :weight="weight" :html-for="html_for" :required="required" :disabled="disabled"><slot/></RLabel>
+    <RInfoButton v-if="has_info" :size="size" :label-id="caption" :info="info" @open-change="changed"/>
+  </div>
+</template>
+<script lang="rust">
+use crate::views::{RLabel, RInfoButton};
+struct Props {
+    size: Option<String>,
+    weight: Option<String>,
+    html_for: Option<String>,
+    required: Option<bool>,
+    disabled: Option<bool>,
+    info: Option<String>,
+}
+#[derive(Default)]
+struct State { caption: String }
+enum Emit { OpenChange(bool) }
+fn mounted(state: &mut State) {
+    use std::sync::atomic::{AtomicU64, Ordering};
+    static NEXT: AtomicU64 = AtomicU64::new(1);
+    state.caption = format!("info-caption-{}", NEXT.fetch_add(1, Ordering::Relaxed));
+}
+fn has_info(props: &Props) -> bool { props.info.is_some() }
+impl State {
+    fn changed(&mut self, value: bool) -> Vec<Emit> { vec![Emit::OpenChange(value)] }
+}
+</script>
+<style scoped>
+.pair { display: flex; align-items: flex-start; min-height: 20px; }
+</style>

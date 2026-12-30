@@ -1,0 +1,40 @@
+<template>
+  <slot/>
+</template>
+<script lang="rust">
+#[derive(Default)]
+struct State { id: String, local: Option<String> }
+struct Props {
+    name: Option<String>, value: Option<String>, default_value: Option<String>,
+    required: Option<bool>, disabled: Option<bool>, layout: Option<String>,
+    aria_describedby: Option<String>,
+}
+fn provide_radio_name(props: &Props) -> String { props.name.clone().unwrap_or_default() }
+fn mounted(state: &mut State, props: &Props, tasks: &mut Tasks<State>) {
+    use std::sync::atomic::{AtomicU64, Ordering};
+    static NEXT: AtomicU64 = AtomicU64::new(1);
+    state.id = format!("radio-provider-{}", NEXT.fetch_add(1, Ordering::Relaxed));
+    state.local = props.default_value.clone();
+    tasks.listen_document("selection", "change", true, "select").unwrap();
+}
+impl State {
+    fn select(&mut self, event: Event, props: &Props) {
+        if props.value.is_some() || event.target().checked != Some(true) { return; }
+        let Some(node) = event.target().as_element() else { return; };
+        if event.target().r#type != Some("radio") || self.id.is_empty() { return; }
+        if node.get_attribute("data-provider").as_deref() == Some(self.id.as_str())
+            && node.get_attribute("name").unwrap_or_default() == props.name.as_deref().unwrap_or_default() {
+            self.local = event.target().value.clone();
+        }
+    }
+    fn provide_radio_provider(&self) -> String { self.id.clone() }
+    fn provide_radio_value(&self, props: &Props) -> String {
+        props.value.clone().or_else(|| self.local.clone()).unwrap_or_default()
+    }
+    fn provide_radio_has_value(&self, props: &Props) -> bool { props.value.is_some() || self.local.is_some() }
+}
+fn provide_radio_required(props: &Props) -> bool { props.required.unwrap_or(false) }
+fn provide_radio_disabled(props: &Props) -> bool { props.disabled.unwrap_or(false) }
+fn provide_radio_stacked(props: &Props) -> bool { props.layout.as_deref()==Some("horizontal-stacked") }
+fn provide_field_described_by(props: &Props) -> String { props.aria_describedby.clone().unwrap_or_default() }
+</script>

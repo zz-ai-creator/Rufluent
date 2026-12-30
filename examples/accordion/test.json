@@ -1,0 +1,38 @@
+[
+  {
+    "assertVisible": "Account details"
+  },
+  {
+    "assertHidden": "Files details"
+  },
+  {
+    "key": "Tab"
+  },
+  {
+    "assertFocused": "Account"
+  },
+  {
+    "key": "Enter"
+  },
+  {
+    "key": "Tab"
+  },
+  {
+    "assertFocused": "Files"
+  },
+  {
+    "key": "Space"
+  },
+  {
+    "advanceMs": 300
+  },
+  {
+    "assertVisible": "Files details"
+  },
+  {
+    "assertHidden": "Account details"
+  },
+  {
+    "assertVisible": "History FF|."
+  }
+]

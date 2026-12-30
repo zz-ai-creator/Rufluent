@@ -1,0 +1,17 @@
+<template>
+  <window title="Tooltip directions" width="800px" height="520px">
+    <RFluentProvider class="page">
+      <HintColumn flow="ltr"/>
+      <HintColumn flow="rtl"/>
+    </RFluentProvider>
+  </window>
+</template>
+<script lang="rust">
+use rufluent::views::RFluentProvider;
+use crate::views::HintColumn;
+#[derive(Default)]
+struct State {}
+</script>
+<style scoped>
+.page { display: flex; height: 100%; }
+</style>

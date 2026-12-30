@@ -1,0 +1,11 @@
+[
+  {"assertSemantics":{"label":"Morgan","role":"Image"}},
+  {"assertSemantics":{"label":"Custom","role":"Image"}},
+  {"key":"Tab"},
+  {"assertFocused":"Change status"},
+  {"key":"Space"},
+  {"assertFocused":"Change status"},
+  {"inspect":"Morgan"},
+  {"key":"Enter"},
+  {"inspect":"Morgan"}
+]

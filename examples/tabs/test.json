@@ -1,0 +1,149 @@
+[
+  {
+    "assertVisible": "History ."
+  },
+  {
+    "key": "Tab"
+  },
+  {
+    "assertFocused": "Home"
+  },
+  {
+    "assertVisible": "History ."
+  },
+  {
+    "key": "ArrowRight"
+  },
+  {
+    "assertFocused": "Files"
+  },
+  {
+    "assertVisible": "History ."
+  },
+  {
+    "key": "Space"
+  },
+  {
+    "assertFocused": "Files"
+  },
+  {
+    "assertVisible": "History F."
+  },
+  {
+    "key": "Home"
+  },
+  {
+    "assertFocused": "Home"
+  },
+  {
+    "assertVisible": "History F."
+  },
+  {
+    "key": "Enter"
+  },
+  {
+    "assertFocused": "Home"
+  },
+  {
+    "assertVisible": "History FH."
+  },
+  {
+    "key": "Tab"
+  },
+  {
+    "assertFocused": "News"
+  },
+  {
+    "assertVisible": "History FHN."
+  },
+  {
+    "key": "ArrowRight"
+  },
+  {
+    "assertFocused": "Tasks"
+  },
+  {
+    "assertVisible": "History FHNT."
+  },
+  {
+    "key": "End"
+  },
+  {
+    "assertFocused": "Plans"
+  },
+  {
+    "assertVisible": "History FHNTP."
+  },
+  {
+    "key": "Tab"
+  },
+  {
+    "assertFocused": "Daily"
+  },
+  {
+    "assertVisible": "History FHNTP."
+  },
+  {
+    "key": "ArrowDown"
+  },
+  {
+    "assertFocused": "Weekly"
+  },
+  {
+    "assertVisible": "History FHNTP."
+  },
+  {
+    "key": "Enter"
+  },
+  {
+    "assertFocused": "Weekly"
+  },
+  {
+    "assertVisible": "History FHNTPW."
+  },
+  {
+    "key": "ArrowUp"
+  },
+  {
+    "assertFocused": "Daily"
+  },
+  {
+    "assertVisible": "History FHNTPW."
+  },
+  {
+    "clickAt": [
+      103,
+      82
+    ]
+  },
+  {
+    "assertFocused": "Tasks"
+  },
+  {
+    "assertVisible": "History FHNTPWTT."
+  },
+  {
+    "clickAt": [
+      103,
+      82
+    ]
+  },
+  {
+    "assertFocused": "Tasks"
+  },
+  {
+    "assertVisible": "History FHNTPWTTT."
+  },
+  {
+    "clickAt": [
+      45,
+      82
+    ]
+  },
+  {
+    "assertFocused": "News"
+  },
+  {
+    "assertVisible": "History FHNTPWTTTNN."
+  }
+]

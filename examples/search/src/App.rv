@@ -1,0 +1,26 @@
+<template>
+  <window title="Search" width="320px" height="336px">
+    <RFluentProvider>
+      <div class="page">
+        <RSearchBox label="Files" placeholder="Files" v-model="files"/>
+        <RSearchBox label="Offline" placeholder="Offline" size="small" disabled :model-value="offline"/>
+        <RSearchBox label="Locked" placeholder="Locked" size="large" read-only :model-value="locked"/>
+        <RSearchBox label="Notes" placeholder="Notes" size="small" appearance="filled-darker" v-model="notes"/>
+        <RSearchBox label="People" placeholder="People" size="large" appearance="filled-lighter"/>
+        <RSearchBox label="Issues" placeholder="Issues" invalid appearance="underline"/>
+      </div>
+    </RFluentProvider>
+  </window>
+</template>
+<script lang="rust">
+use rufluent::views::{RFluentProvider, RSearchBox};
+#[derive(Default)]
+struct State { files: String, notes: String }
+impl State {
+    fn offline(&self) -> String { "Draft".into() }
+    fn locked(&self) -> String { "Report".into() }
+}
+</script>
+<style scoped>
+.page { display: flex; flex-direction: column; width: 240px; gap: 16px; margin: 16px; }
+</style>

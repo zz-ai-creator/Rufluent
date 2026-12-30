@@ -1,0 +1,27 @@
+<template>
+  <window title="Tree direction" width="1024px" height="480px">
+    <RFluentProvider class="page">
+      <div class="toolbar"><RButton @click="reverse()">Reverse</RButton></div>
+      <RFluentProvider class="trees" :dir="rtl ? 'rtl' : 'ltr'">
+        <People v-for="mode in columns" :key="mode" :mode="mode"/>
+      </RFluentProvider>
+    </RFluentProvider>
+  </window>
+</template>
+<script lang="rust">
+use rufluent::views::{RButton, RFluentProvider};
+use crate::views::People;
+struct State { rtl: bool, columns: Vec<String> }
+impl Default for State {
+    fn default() -> Self {
+        Self { rtl: false, columns: vec!["inherit".into(), "ltr".into(), "rtl".into()] }
+    }
+}
+impl State {
+    fn reverse(&mut self) { self.rtl = !self.rtl; }
+}
+</script>
+<style scoped>
+.page { height: 100%; box-sizing: border-box; padding: 20px; display: flex; flex-direction: column; gap: 16px; }
+.toolbar, .trees { display: flex; gap: 24px; align-items: flex-start; }
+</style>

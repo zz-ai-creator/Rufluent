@@ -1,0 +1,35 @@
+<template>
+  <RButton :appearance="appearance" :size="size" :shape="shape" :disabled="disabled"
+    :aria-label="aria_label" :icon-position="icon_position"
+    :aria-pressed="selected" :class="{ checked: selected }" @click="forward($event); toggle($event)">
+    <template v-if="!!$slots.icon" #icon><slot name="icon"/></template>
+    <template v-if="!!$slots.default" #default><slot/></template>
+  </RButton>
+</template>
+<script lang="rust">
+use crate::views::RButton;
+struct Props {
+    appearance: Option<String>,
+    size: Option<String>,
+    shape: Option<String>,
+    disabled: Option<bool>,
+    icon_position: Option<String>,
+    aria_label: Option<String>,
+    checked: Option<bool>,
+    default_checked: Option<bool>,
+}
+#[derive(Default)]
+struct State { button: crate::toggle::Toggle }
+fn mounted(state: &mut State, props: &Props) {
+    state.button.initialize(props.default_checked);
+}
+enum Emit { Click(PointerEvent), UpdateChecked(bool) }
+fn forward(event: PointerEvent) -> Emit { Emit::Click(event) }
+fn selected(state: &State, props: &Props) -> bool {
+    state.button.selected(props.checked)
+}
+fn toggle(state: &mut State, props: &Props, event: PointerEvent) -> Vec<Emit> {
+    if event.default_prevented() { return vec![]; }
+    vec![Emit::UpdateChecked(state.button.request(props.checked))]
+}
+</script>

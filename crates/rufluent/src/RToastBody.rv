@@ -1,0 +1,18 @@
+<template>
+  <div class="toastBody">
+    <div class="message" :id="html_id"><slot/></div>
+    <div v-if="!!$slots.subtitle" class="subtitle" :class="{ inverted: toast_inverted }"><slot name="subtitle"/></div>
+  </div>
+</template>
+<script lang="rust">
+struct Props { html_id: Option<String> }
+struct Inject { toast_inverted: Option<bool> }
+#[derive(Default)]
+struct State {}
+</script>
+<style scoped>
+.toastBody { display: flex; flex-direction: column; grid-column: 2; font-size: 14px; line-height: 20px; font-weight: 400; white-space: normal; }
+.message { padding-top: 6px; }
+.subtitle { padding-top: 4px; font-size: 12px; line-height: 12px; color: light-dark(#424242,#d6d6d6); }
+.inverted { color: light-dark(#ffffff,#242424); }
+</style>

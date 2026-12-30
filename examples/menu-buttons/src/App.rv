@@ -1,0 +1,45 @@
+<template>
+  <window title="Menu buttons" width="320px" height="400px">
+    <RFluentProvider class="sample">
+      <RMenuButton :expanded="open" @click="record(0)">Actions</RMenuButton>
+      <RMenuButton size="small" appearance="primary" @click="record(1)">Save</RMenuButton>
+      <RMenuButton size="large" @click="record(2)">
+        <template #icon><svg class="tile" viewBox="0 0 20 20"><path fill="currentColor" d="M4 4H16V16H4Z"/></svg></template>
+        Downloads
+      </RMenuButton>
+      <RMenuButton aria-label="More" @click="record(3)"/>
+      <RMenuButton aria-label="Tools" @click="record(4)">
+        <template #icon><svg class="tile" viewBox="0 0 20 20"><path fill="currentColor" d="M4 4H16V16H4Z"/></svg></template>
+      </RMenuButton>
+      <RMenuButton appearance="subtle" @click="record(5)">
+        <template #menuIcon><svg class="tile" viewBox="0 0 20 20"><path fill="currentColor" d="M4 4H16V16H4Z"/></svg></template>
+        Custom
+      </RMenuButton>
+      <RMenuButton :disabled="true" @click="record(6)">Locked</RMenuButton>
+      <span>Events {{ history }}.</span>
+    </RFluentProvider>
+  </window>
+</template>
+<script lang="rust">
+use rufluent::views::{RFluentProvider, RMenuButton};
+#[derive(Default)]
+struct State { open: bool, history: String }
+impl State {
+    fn record(&mut self, index: i32) {
+        if index == 0 { self.open = !self.open; }
+        self.history.push_str(&index.to_string());
+    }
+}
+</script>
+<style scoped>
+.sample {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 16px;
+  padding: 16px;
+  box-sizing: border-box;
+  height: 100%;
+}
+.tile { width: 1em; height: 1em; }
+</style>

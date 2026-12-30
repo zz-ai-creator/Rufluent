@@ -1,0 +1,32 @@
+<template>
+  <window title="Submenu requests" width="400px" height="320px">
+    <div class="page">
+      <RMenu>
+        <template #trigger>Actions</template>
+        <RMenuList aria-label="Commands">
+          <RMenuSubTrigger label="Share" v-model="expanded" @click.stop="record"/>
+          <RMenuSubTrigger label="Restricted" :model-value="false" @update:model-value="reject" @click.stop="record">
+            More
+            <template #submenuIndicator><span aria-hidden="true">+</span></template>
+          </RMenuSubTrigger>
+          <RMenuSubTrigger label="Cancel" @click.prevent.stop="record"/>
+          <RMenuSubTrigger label="Locked" :disabled="true" @click.stop="record"/>
+        </RMenuList>
+      </RMenu>
+      <span>Events {{ history }}.</span>
+      <span v-if="expanded">Share requested</span>
+    </div>
+  </window>
+</template>
+<script lang="rust">
+use rufluent::views::{RMenu, RMenuList, RMenuSubTrigger};
+#[derive(Default)]
+struct State { expanded: bool, history: String }
+impl State {
+    fn record(&mut self, _event: PointerEvent) { self.history.push('C'); }
+    fn reject(&mut self, value: bool) { if value { self.history.push('R'); } }
+}
+</script>
+<style scoped>
+.page { display: flex; flex-direction: column; align-items: flex-start; padding: 32px; }
+</style>

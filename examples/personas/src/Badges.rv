@@ -1,0 +1,268 @@
+<template>
+  <window title="Personas" width="1100px" height="768px">
+    <div class="page">
+      <div class="row">
+        <div class="cell">
+          <RPersona name="Ada Lovelace" avatar-label="Person 1" size="extra-small" status="available" secondary-text="Fallback">
+            <template #primaryText>Ada</template>
+            <template #secondaryText>Engineer</template>
+            <template #tertiaryText>London</template>
+            <template #quaternaryText>Research</template>
+          </RPersona>
+        </div>
+        <div class="cell">
+          <RPersona name="Ada Lovelace" avatar-label="Person 2" size="extra-small" status="busy" secondary-text="Fallback">
+            <template #primaryText>Ada</template>
+            <template #secondaryText>Engineer</template>
+            <template #tertiaryText>London</template>
+            <template #quaternaryText>Research</template>
+          </RPersona>
+        </div>
+        <div class="cell">
+          <RPersona name="Ada Lovelace" avatar-label="Person 3" size="extra-small" status="away" secondary-text="Fallback">
+            <template #primaryText>Ada</template>
+            <template #secondaryText>Engineer</template>
+            <template #tertiaryText>London</template>
+            <template #quaternaryText>Research</template>
+          </RPersona>
+        </div>
+        <div class="cell">
+          <RPersona name="Ada Lovelace" avatar-label="Person 4" size="extra-small" status="do-not-disturb" secondary-text="Fallback">
+            <template #primaryText>Ada</template>
+            <template #secondaryText>Engineer</template>
+            <template #tertiaryText>London</template>
+            <template #quaternaryText>Research</template>
+          </RPersona>
+        </div>
+        <div class="cell">
+          <RPersona name="Ada Lovelace" avatar-label="Person 5" size="extra-small" status="offline" secondary-text="Fallback">
+            <template #primaryText>Ada</template>
+            <template #secondaryText>Engineer</template>
+            <template #tertiaryText>London</template>
+            <template #quaternaryText>Research</template>
+          </RPersona>
+        </div>
+      </div>
+      <div class="row">
+        <div class="cell">
+          <RPersona name="Ada Lovelace" avatar-label="Person 6" size="small" status="available" secondary-text="Fallback">
+            <template #primaryText>Ada</template>
+            <template #secondaryText>Engineer</template>
+            <template #tertiaryText>London</template>
+            <template #quaternaryText>Research</template>
+          </RPersona>
+        </div>
+        <div class="cell">
+          <RPersona name="Ada Lovelace" avatar-label="Person 7" size="small" status="busy" secondary-text="Fallback">
+            <template #primaryText>Ada</template>
+            <template #secondaryText>Engineer</template>
+            <template #tertiaryText>London</template>
+            <template #quaternaryText>Research</template>
+          </RPersona>
+        </div>
+        <div class="cell">
+          <RPersona name="Ada Lovelace" avatar-label="Person 8" size="small" status="away" secondary-text="Fallback">
+            <template #primaryText>Ada</template>
+            <template #secondaryText>Engineer</template>
+            <template #tertiaryText>London</template>
+            <template #quaternaryText>Research</template>
+          </RPersona>
+        </div>
+        <div class="cell">
+          <RPersona name="Ada Lovelace" avatar-label="Person 9" size="small" status="do-not-disturb" secondary-text="Fallback">
+            <template #primaryText>Ada</template>
+            <template #secondaryText>Engineer</template>
+            <template #tertiaryText>London</template>
+            <template #quaternaryText>Research</template>
+          </RPersona>
+        </div>
+        <div class="cell">
+          <RPersona name="Ada Lovelace" avatar-label="Person 10" size="small" status="offline" secondary-text="Fallback">
+            <template #primaryText>Ada</template>
+            <template #secondaryText>Engineer</template>
+            <template #tertiaryText>London</template>
+            <template #quaternaryText>Research</template>
+          </RPersona>
+        </div>
+      </div>
+      <div class="row">
+        <div class="cell">
+          <RPersona name="Ada Lovelace" avatar-label="Person 11" size="medium" status="available" secondary-text="Fallback">
+            <template #primaryText>Ada</template>
+            <template #secondaryText>Engineer</template>
+            <template #tertiaryText>London</template>
+            <template #quaternaryText>Research</template>
+          </RPersona>
+        </div>
+        <div class="cell">
+          <RPersona name="Ada Lovelace" avatar-label="Person 12" size="medium" status="busy" secondary-text="Fallback">
+            <template #primaryText>Ada</template>
+            <template #secondaryText>Engineer</template>
+            <template #tertiaryText>London</template>
+            <template #quaternaryText>Research</template>
+          </RPersona>
+        </div>
+        <div class="cell">
+          <RPersona name="Ada Lovelace" avatar-label="Person 13" size="medium" status="away" secondary-text="Fallback">
+            <template #primaryText>Ada</template>
+            <template #secondaryText>Engineer</template>
+            <template #tertiaryText>London</template>
+            <template #quaternaryText>Research</template>
+          </RPersona>
+        </div>
+        <div class="cell">
+          <RPersona name="Ada Lovelace" avatar-label="Person 14" size="medium" status="do-not-disturb" secondary-text="Fallback">
+            <template #primaryText>Ada</template>
+            <template #secondaryText>Engineer</template>
+            <template #tertiaryText>London</template>
+            <template #quaternaryText>Research</template>
+          </RPersona>
+        </div>
+        <div class="cell">
+          <RPersona name="Ada Lovelace" avatar-label="Person 15" size="medium" status="offline" secondary-text="Fallback">
+            <template #primaryText>Ada</template>
+            <template #secondaryText>Engineer</template>
+            <template #tertiaryText>London</template>
+            <template #quaternaryText>Research</template>
+          </RPersona>
+        </div>
+      </div>
+      <div class="row">
+        <div class="cell">
+          <RPersona name="Ada Lovelace" avatar-label="Person 16" size="large" status="available" secondary-text="Fallback">
+            <template #primaryText>Ada</template>
+            <template #secondaryText>Engineer</template>
+            <template #tertiaryText>London</template>
+            <template #quaternaryText>Research</template>
+          </RPersona>
+        </div>
+        <div class="cell">
+          <RPersona name="Ada Lovelace" avatar-label="Person 17" size="large" status="busy" secondary-text="Fallback">
+            <template #primaryText>Ada</template>
+            <template #secondaryText>Engineer</template>
+            <template #tertiaryText>London</template>
+            <template #quaternaryText>Research</template>
+          </RPersona>
+        </div>
+        <div class="cell">
+          <RPersona name="Ada Lovelace" avatar-label="Person 18" size="large" status="away" secondary-text="Fallback">
+            <template #primaryText>Ada</template>
+            <template #secondaryText>Engineer</template>
+            <template #tertiaryText>London</template>
+            <template #quaternaryText>Research</template>
+          </RPersona>
+        </div>
+        <div class="cell">
+          <RPersona name="Ada Lovelace" avatar-label="Person 19" size="large" status="do-not-disturb" secondary-text="Fallback">
+            <template #primaryText>Ada</template>
+            <template #secondaryText>Engineer</template>
+            <template #tertiaryText>London</template>
+            <template #quaternaryText>Research</template>
+          </RPersona>
+        </div>
+        <div class="cell">
+          <RPersona name="Ada Lovelace" avatar-label="Person 20" size="large" status="offline" secondary-text="Fallback">
+            <template #primaryText>Ada</template>
+            <template #secondaryText>Engineer</template>
+            <template #tertiaryText>London</template>
+            <template #quaternaryText>Research</template>
+          </RPersona>
+        </div>
+      </div>
+      <div class="row">
+        <div class="cell">
+          <RPersona name="Ada Lovelace" avatar-label="Person 21" size="extra-large" status="available" secondary-text="Fallback">
+            <template #primaryText>Ada</template>
+            <template #secondaryText>Engineer</template>
+            <template #tertiaryText>London</template>
+            <template #quaternaryText>Research</template>
+          </RPersona>
+        </div>
+        <div class="cell">
+          <RPersona name="Ada Lovelace" avatar-label="Person 22" size="extra-large" status="busy" secondary-text="Fallback">
+            <template #primaryText>Ada</template>
+            <template #secondaryText>Engineer</template>
+            <template #tertiaryText>London</template>
+            <template #quaternaryText>Research</template>
+          </RPersona>
+        </div>
+        <div class="cell">
+          <RPersona name="Ada Lovelace" avatar-label="Person 23" size="extra-large" status="away" secondary-text="Fallback">
+            <template #primaryText>Ada</template>
+            <template #secondaryText>Engineer</template>
+            <template #tertiaryText>London</template>
+            <template #quaternaryText>Research</template>
+          </RPersona>
+        </div>
+        <div class="cell">
+          <RPersona name="Ada Lovelace" avatar-label="Person 24" size="extra-large" status="do-not-disturb" secondary-text="Fallback">
+            <template #primaryText>Ada</template>
+            <template #secondaryText>Engineer</template>
+            <template #tertiaryText>London</template>
+            <template #quaternaryText>Research</template>
+          </RPersona>
+        </div>
+        <div class="cell">
+          <RPersona name="Ada Lovelace" avatar-label="Person 25" size="extra-large" status="offline" secondary-text="Fallback">
+            <template #primaryText>Ada</template>
+            <template #secondaryText>Engineer</template>
+            <template #tertiaryText>London</template>
+            <template #quaternaryText>Research</template>
+          </RPersona>
+        </div>
+      </div>
+      <div class="row">
+        <div class="cell">
+          <RPersona name="Ada Lovelace" avatar-label="Person 26" size="huge" status="available" secondary-text="Fallback">
+            <template #primaryText>Ada</template>
+            <template #secondaryText>Engineer</template>
+            <template #tertiaryText>London</template>
+            <template #quaternaryText>Research</template>
+          </RPersona>
+        </div>
+        <div class="cell">
+          <RPersona name="Ada Lovelace" avatar-label="Person 27" size="huge" status="busy" secondary-text="Fallback">
+            <template #primaryText>Ada</template>
+            <template #secondaryText>Engineer</template>
+            <template #tertiaryText>London</template>
+            <template #quaternaryText>Research</template>
+          </RPersona>
+        </div>
+        <div class="cell">
+          <RPersona name="Ada Lovelace" avatar-label="Person 28" size="huge" status="away" secondary-text="Fallback">
+            <template #primaryText>Ada</template>
+            <template #secondaryText>Engineer</template>
+            <template #tertiaryText>London</template>
+            <template #quaternaryText>Research</template>
+          </RPersona>
+        </div>
+        <div class="cell">
+          <RPersona name="Ada Lovelace" avatar-label="Person 29" size="huge" status="do-not-disturb" secondary-text="Fallback">
+            <template #primaryText>Ada</template>
+            <template #secondaryText>Engineer</template>
+            <template #tertiaryText>London</template>
+            <template #quaternaryText>Research</template>
+          </RPersona>
+        </div>
+        <div class="cell">
+          <RPersona name="Ada Lovelace" avatar-label="Person 30" size="huge" status="offline" secondary-text="Fallback">
+            <template #primaryText>Ada</template>
+            <template #secondaryText>Engineer</template>
+            <template #tertiaryText>London</template>
+            <template #quaternaryText>Research</template>
+          </RPersona>
+        </div>
+      </div>
+    </div>
+  </window>
+</template>
+<script lang="rust">
+use rufluent::views::RPersona;
+#[derive(Default)]
+struct State {}
+</script>
+<style scoped>
+.page { display: flex; flex-direction: column; background: light-dark(#ffffff,#292929); color-scheme: light dark; }
+.row { display: flex; }
+.cell { display: flex; align-items: flex-start; box-sizing: border-box; width: 220px; height: 128px; padding: 8px; }
+</style>

@@ -1,0 +1,13 @@
+<template>
+  <RDivider class="toolbarDivider" :vertical="upright" :appearance="appearance"/>
+</template>
+<script lang="rust">
+use crate::views::RDivider;
+struct Props { vertical: Option<bool>, appearance: Option<String> }
+struct Inject { toolbar_vertical: bool }
+fn upright(props: &Props, ctx: &Inject) -> bool { props.vertical.unwrap_or(!ctx.toolbar_vertical) }
+</script>
+<style scoped>
+.toolbarDivider { padding: 0 12px; flex-grow: 0; }
+.toolbarDivider.vertical { box-sizing: border-box; max-width: 1px; height: 20px; }
+</style>

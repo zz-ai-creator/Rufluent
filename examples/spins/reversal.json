@@ -1,0 +1,15 @@
+[
+  {"pointerMove": [244, 412]},
+  {"pointerDown": [244, 412]},
+  {"pointerUp": [244, 412]},
+  {"assertVisible": "Trace 3.25,|end"},
+  {"pointerMove": [244, 428]},
+  {"pointerDown": [244, 428]},
+  {"advanceMs": 600},
+  {"pointerUp": [244, 428]},
+  {"assertVisible": "Trace 3.25,|end"},
+  {"pointerMove": [244, 412]},
+  {"pointerDown": [244, 412]},
+  {"pointerUp": [244, 412]},
+  {"assertVisible": "Trace 3.25,3.5,|end"}
+]

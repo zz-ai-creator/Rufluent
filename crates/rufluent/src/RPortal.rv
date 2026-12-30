@@ -1,0 +1,22 @@
+<template>
+  <Teleport :to="destination" defer>
+    <div v-if="!explicit" class="portal" @click="route"><slot/></div>
+    <div v-if="explicit" class="direct" @click="route"><slot/></div>
+  </Teleport>
+</template>
+<script lang="rust">
+#[derive(Default)]
+struct State {}
+enum Emit { Click(PointerEvent) }
+fn route(event: PointerEvent) -> Emit { Emit::Click(event) }
+struct Inject { portal_target: Option<String> }
+struct Props { mount_node: Option<String> }
+fn destination(props: &Props, ctx: &Inject) -> String {
+    props.mount_node.clone().or_else(|| ctx.portal_target.clone()).unwrap_or_else(|| "body".into())
+}
+fn explicit(props: &Props) -> bool { props.mount_node.is_some() }
+</script>
+<style scoped>
+.portal { position:absolute; left:0; top:0; right:0; z-index:1000000; }
+.direct { display:contents; }
+</style>

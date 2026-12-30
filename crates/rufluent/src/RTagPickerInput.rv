@@ -1,0 +1,21 @@
+<template>
+  <span class="inputSlot">
+    <input :value="picker_query" @input="edit" type="text" class="editor" :data-size="picker_size" role="combobox" :aria-label="aria_label" :placeholder="placeholder"
+           :id="picker_editor" :aria-expanded="picker_open" :aria-controls="picker_list" :aria-activedescendant="box_active"/>
+  </span>
+</template>
+<script lang="rust">
+#[derive(Default)]
+struct State {}
+// The bubbling input listener on RTagPicker owns the query and updates the active option.
+impl State { fn edit(&self, _event: InputEvent) {} }
+struct Props { aria_label: String, placeholder: Option<String> }
+struct Inject { picker_size: String, picker_query: String, picker_editor: String, picker_list: Option<String>, picker_open: bool, box_active: Option<String> }
+</script>
+<style scoped src="./editor.css"></style>
+<style scoped>
+.inputSlot { display: flex; flex-grow: 1; width: 0; min-width: 24px; }
+.editor { padding: 6px 0; width: 0; height: auto; min-height: 32px; align-self: stretch; }
+.editor[data-size="large"] { padding: 10px 0; min-height: 40px; }
+.editor[data-size="extra-large"] { padding: 12px 0; min-height: 44px; }
+</style>

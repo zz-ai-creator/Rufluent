@@ -1,0 +1,10 @@
+[
+  "start","Tab","ArrowDown","Enter","ArrowDown","Space","Space","ArrowDown","Enter",
+  "End","Enter","Alt+ArrowUp","Home","Space","Escape","ArrowDown","Tab","Tab",
+  "ArrowDown","ArrowDown","Enter","End","Space","Escape","ArrowDown","Escape",
+  "Tab","Tab","ArrowDown","Enter","text:d","Enter","text:q","Enter","Escape","Tab","Tab",
+  [100,40],"pick",[80,112],"pick",[80,146],"pick",[80,180],"pick",[8,8],"Escape",
+  [526,40],"pick",[370,78],"pick",[370,112],"pick",[8,8],"Escape",
+  [650,40],"pick",[616,78],"pick",[616,112],"pick",[8,8],"Escape",
+  [86,40],"pick",[8,8],"Control+a","text:b","Enter","text:x","Escape","Tab","Tab","Tab","Tab","Tab","Tab"
+]

@@ -1,0 +1,23 @@
+<template>
+  <window width="480px" height="400px" title="Information">
+    <RFluentProvider>
+      <div class="page">
+        <RInfoButton aria-label="About" info="About reports"/>
+        <RInfoLabel size="small" info="Unique identifier">Code</RInfoLabel>
+        <RInfoLabel info="Shown on reports">Name</RInfoLabel>
+        <RInfoLabel size="large" info="Visible to your team">Team</RInfoLabel>
+        <RInfoLabel>Optional</RInfoLabel>
+        <RButton @click="proceed()">Continue</RButton>
+      </div>
+    </RFluentProvider>
+  </window>
+</template>
+<script lang="rust">
+use rufluent::views::{RFluentProvider, RInfoButton, RInfoLabel, RButton};
+#[derive(Default)]
+struct State { continued: bool }
+impl State { fn proceed(&mut self) { self.continued = true; } }
+</script>
+<style scoped>
+.page { display: flex; flex-direction: column; align-items: flex-start; gap: 20px; padding: 88px 32px 0; }
+</style>

@@ -1,0 +1,52 @@
+<template>
+  <button class="swatch" type="button" :role="swatch_role" :id="item_id" :value="value" :data-color="src"
+    :aria-label="aria_label" :disabled="disabled" :tabindex="order" :aria-selected="cell_selected" :aria-checked="radio_checked"
+    :class="{ chosen: selected }" :data-size="extent" :data-shape="form" :style="{ backgroundImage: image }">
+  </button>
+</template>
+<script lang="rust">
+struct Props {
+    aria_label: String, value: String, src: String, disabled: Option<bool>,
+    size: Option<String>, shape: Option<String>,
+}
+struct Inject {
+    swatch_grid: Option<bool>,
+    swatch_stop: Option<String>, swatch_size: Option<String>,
+    swatch_shape: Option<String>, swatch_value: Option<String>,
+}
+fn image(props: &Props) -> String { format!("url({})",props.src) }
+fn swatch_role(ctx: &Inject) -> String {
+    if ctx.swatch_grid.unwrap_or(false) { "gridcell" } else { "radio" }.into()
+}
+fn cell_selected(props: &Props, ctx: &Inject) -> Option<bool> {
+    ctx.swatch_grid.unwrap_or(false).then(||selected(props,ctx))
+}
+fn radio_checked(props: &Props, ctx: &Inject) -> Option<bool> {
+    (!ctx.swatch_grid.unwrap_or(false)).then(||selected(props,ctx))
+}
+fn selected(props: &Props, ctx: &Inject) -> bool { ctx.swatch_value.as_ref() == Some(&props.value) }
+fn extent(props: &Props, ctx: &Inject) -> String {
+    props.size.clone().or_else(||ctx.swatch_size.clone()).unwrap_or_else(||"medium".into())
+}
+fn form(props: &Props, ctx: &Inject) -> String {
+    props.shape.clone().or_else(||ctx.swatch_shape.clone()).unwrap_or_else(||"square".into())
+}
+struct State { item_id: String }
+impl Default for State {
+    fn default() -> Self {
+        use std::sync::atomic::{AtomicU64, Ordering};
+        static NEXT: AtomicU64 = AtomicU64::new(1);
+        Self { item_id: format!("image-swatch-{}", NEXT.fetch_add(1, Ordering::Relaxed)) }
+    }
+}
+impl State {
+    fn order(&self, ctx: &Inject) -> i32 {
+        if ctx.swatch_stop.as_ref().is_some_and(|id| id != &self.item_id) { -1 } else { 0 }
+    }
+}
+</script>
+<style scoped src="./swatch.css"></style>
+<style scoped src="./swatch-size.css"></style>
+<style scoped>
+.swatch { background-color: #f0f0f0; background-size: cover; background-repeat: no-repeat; }
+</style>

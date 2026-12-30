@@ -1,0 +1,41 @@
+<template>
+  <div class="entry">
+    <button type="button" class="navItem categoryToggle" :tabindex="order" :data-value="category_id" :aria-expanded="category_open"
+      :aria-current="page" :disabled="disabled" :aria-label="aria_label" :class="{ reverse: fluent_dir === 'rtl', chosen: category_selected, small: small }">
+      <span v-if="!!$slots.icon" class="icon" aria-hidden="true"><slot name="icon"/></span>
+      <span><slot/></span>
+      <span class="expand" aria-hidden="true" :class="{ open: category_open }">
+        <slot name="expandIcon">
+          <!-- Microsoft Fluent System Icons, MIT. See licenses/fluent-icons.txt. -->
+          <svg class="chevron" viewBox="0 0 20 20"><path fill="currentColor" d="M15.85 7.65c.2.2.2.5 0 .7l-5.46 5.49a.55.55 0 0 1-.78 0L4.15 8.35a.5.5 0 1 1 .7-.7L10 12.8l5.15-5.16c.2-.2.5-.2.7 0"/></svg>
+        </slot>
+      </span>
+      <span v-if="category_selected" class="indicator" aria-hidden="true"/>
+    </button>
+  </div>
+</template>
+<script lang="rust">
+struct Props { disabled: Option<bool>, aria_label: Option<String> }
+struct Inject { fluent_dir: Option<String>, nav_stop: Option<String>, nav_density: Option<String>, category_id: String, category_open: bool, category_selected: bool }
+#[derive(Default)]
+struct State {}
+fn order(ctx: &Inject) -> Option<i32> {
+    ctx.nav_stop.as_ref().map(|v| if v == &ctx.category_id { 0 } else { -1 })
+}
+fn small(ctx: &Inject) -> bool { ctx.nav_density.as_deref() == Some("small") }
+fn page(ctx: &Inject) -> String { if ctx.category_selected { "page" } else { "false" }.into() }
+</script>
+<style scoped src="./nav-item.css"></style>
+<style scoped>
+.expand {
+  will-change: transform; display: flex; margin-inline-start: auto; height: 20px;
+  transform: rotate(0deg);
+  transition: transform 150ms cubic-bezier(.9,.1,1,.2);
+}
+.chevron { width: 20px; height: 20px; }
+.open { transform: rotate(180deg); transition: transform 150ms cubic-bezier(.33,0,.67,1); }
+@media (prefers-reduced-motion: reduce) {
+  .expand { transition: transform 1ms cubic-bezier(.9,.1,1,.2); }
+  .open { transition: transform 1ms cubic-bezier(.33,0,.67,1); }
+}
+</style>

@@ -1,0 +1,355 @@
+[
+  [
+    {
+      "name": "Alex A0",
+      "size": 16,
+      "shape": "circular",
+      "color": "neutral"
+    },
+    {
+      "name": "Alex B0",
+      "size": 20,
+      "shape": "circular",
+      "color": "neutral"
+    },
+    {
+      "name": "Alex C0",
+      "size": 24,
+      "shape": "circular",
+      "color": "neutral"
+    },
+    {
+      "name": "Alex D0",
+      "size": 28,
+      "shape": "circular",
+      "color": "neutral"
+    },
+    {
+      "name": "Alex E0",
+      "size": 32,
+      "shape": "circular",
+      "color": "neutral"
+    },
+    {
+      "name": "Alex F0",
+      "size": 40,
+      "shape": "circular",
+      "color": "neutral"
+    },
+    {
+      "name": "Alex G0",
+      "size": 48,
+      "shape": "circular",
+      "color": "neutral"
+    },
+    {
+      "name": "Alex H0",
+      "size": 56,
+      "shape": "circular",
+      "color": "neutral"
+    },
+    {
+      "name": "Alex I0",
+      "size": 64,
+      "shape": "circular",
+      "color": "neutral"
+    },
+    {
+      "name": "Alex J0",
+      "size": 72,
+      "shape": "circular",
+      "color": "neutral"
+    },
+    {
+      "name": "Alex K0",
+      "size": 96,
+      "shape": "circular",
+      "color": "neutral"
+    },
+    {
+      "name": "Alex L0",
+      "size": 128,
+      "shape": "circular",
+      "color": "neutral"
+    }
+  ],
+  [
+    {
+      "name": "Alex A1",
+      "size": 16,
+      "shape": "square",
+      "color": "brand"
+    },
+    {
+      "name": "Alex B1",
+      "size": 20,
+      "shape": "square",
+      "color": "brand"
+    },
+    {
+      "name": "Alex C1",
+      "size": 24,
+      "shape": "square",
+      "color": "brand"
+    },
+    {
+      "name": "Alex D1",
+      "size": 28,
+      "shape": "square",
+      "color": "brand"
+    },
+    {
+      "name": "Alex E1",
+      "size": 32,
+      "shape": "square",
+      "color": "brand"
+    },
+    {
+      "name": "Alex F1",
+      "size": 40,
+      "shape": "square",
+      "color": "brand"
+    },
+    {
+      "name": "Alex G1",
+      "size": 48,
+      "shape": "square",
+      "color": "brand"
+    },
+    {
+      "name": "Alex H1",
+      "size": 56,
+      "shape": "square",
+      "color": "brand"
+    },
+    {
+      "name": "Alex I1",
+      "size": 64,
+      "shape": "square",
+      "color": "brand"
+    },
+    {
+      "name": "Alex J1",
+      "size": 72,
+      "shape": "square",
+      "color": "brand"
+    },
+    {
+      "name": "Alex K1",
+      "size": 96,
+      "shape": "square",
+      "color": "brand"
+    },
+    {
+      "name": "Alex L1",
+      "size": 128,
+      "shape": "square",
+      "color": "brand"
+    }
+  ],
+  [
+    {
+      "name": "Color dark-red",
+      "color": "dark-red",
+      "size": 40
+    },
+    {
+      "name": "Color cranberry",
+      "color": "cranberry",
+      "size": 40
+    },
+    {
+      "name": "Color red",
+      "color": "red",
+      "size": 40
+    },
+    {
+      "name": "Color pumpkin",
+      "color": "pumpkin",
+      "size": 40
+    },
+    {
+      "name": "Color peach",
+      "color": "peach",
+      "size": 40
+    },
+    {
+      "name": "Color marigold",
+      "color": "marigold",
+      "size": 40
+    },
+    {
+      "name": "Color gold",
+      "color": "gold",
+      "size": 40
+    },
+    {
+      "name": "Color brass",
+      "color": "brass",
+      "size": 40
+    },
+    {
+      "name": "Color brown",
+      "color": "brown",
+      "size": 40
+    },
+    {
+      "name": "Color forest",
+      "color": "forest",
+      "size": 40
+    }
+  ],
+  [
+    {
+      "name": "Color seafoam",
+      "color": "seafoam",
+      "size": 40
+    },
+    {
+      "name": "Color dark-green",
+      "color": "dark-green",
+      "size": 40
+    },
+    {
+      "name": "Color light-teal",
+      "color": "light-teal",
+      "size": 40
+    },
+    {
+      "name": "Color teal",
+      "color": "teal",
+      "size": 40
+    },
+    {
+      "name": "Color steel",
+      "color": "steel",
+      "size": 40
+    },
+    {
+      "name": "Color blue",
+      "color": "blue",
+      "size": 40
+    },
+    {
+      "name": "Color royal-blue",
+      "color": "royal-blue",
+      "size": 40
+    },
+    {
+      "name": "Color cornflower",
+      "color": "cornflower",
+      "size": 40
+    },
+    {
+      "name": "Color navy",
+      "color": "navy",
+      "size": 40
+    },
+    {
+      "name": "Color lavender",
+      "color": "lavender",
+      "size": 40
+    }
+  ],
+  [
+    {
+      "name": "Color purple",
+      "color": "purple",
+      "size": 40
+    },
+    {
+      "name": "Color grape",
+      "color": "grape",
+      "size": 40
+    },
+    {
+      "name": "Color lilac",
+      "color": "lilac",
+      "size": 40
+    },
+    {
+      "name": "Color pink",
+      "color": "pink",
+      "size": 40
+    },
+    {
+      "name": "Color magenta",
+      "color": "magenta",
+      "size": 40
+    },
+    {
+      "name": "Color plum",
+      "color": "plum",
+      "size": 40
+    },
+    {
+      "name": "Color beige",
+      "color": "beige",
+      "size": 40
+    },
+    {
+      "name": "Color mink",
+      "color": "mink",
+      "size": 40
+    },
+    {
+      "name": "Color platinum",
+      "color": "platinum",
+      "size": 40
+    },
+    {
+      "name": "Color anchor",
+      "color": "anchor",
+      "size": 40
+    }
+  ],
+  [
+    {
+      "name": "Ada Lovelace"
+    },
+    {
+      "name": "Andrew West",
+      "color": "colorful"
+    },
+    {
+      "name": "Maya Lin",
+      "color": "colorful",
+      "idForColor": "sample"
+    },
+    {
+      "name": "Rae Grey",
+      "initials": "RGX",
+      "size": 48
+    },
+    {
+      "name": "Photo",
+      "image": "./bands.svg",
+      "size": 48
+    },
+    {
+      "name": "Broken image",
+      "image": "./missing.png",
+      "size": 48
+    },
+    {
+      "name": "\u5f20\u4f1f",
+      "size": 16
+    },
+    {
+      "name": "\u5c71\u7530\u592a\u90ce",
+      "size": 24
+    },
+    {
+      "name": "\u0646\u0648\u0631",
+      "size": 40
+    },
+    {
+      "name": "123456",
+      "size": 56
+    },
+    {
+      "name": "\ud64d\uae38\ub3d9",
+      "size": 72
+    }
+  ]
+]

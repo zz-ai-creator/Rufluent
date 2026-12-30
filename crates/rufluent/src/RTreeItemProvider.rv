@@ -1,0 +1,24 @@
+<template>
+  <slot/>
+</template>
+<script lang="rust">
+#[derive(Default)]
+struct State {}
+struct Props { value: String, item_type: Option<String>, open: Option<bool>, checked: Option<bool>, level: Option<i32> }
+struct Inject {
+    tree_level: Option<i32>, tree_mode: Option<String>, tree_size: Option<String>,
+    tree_items: Option<Vec<String>>, tree_checked: Option<Vec<String>>,
+}
+fn provide_parent_level(props: &Props,ctx: &Inject) -> Option<i32> { props.level.or(ctx.tree_level) }
+fn provide_parent_mode(ctx: &Inject) -> Option<String> { ctx.tree_mode.clone() }
+fn provide_parent_size(ctx: &Inject) -> Option<String> { ctx.tree_size.clone() }
+fn provide_row_value(props: &Props) -> String { props.value.clone() }
+fn provide_row_checked(props: &Props,ctx: &Inject) -> bool {
+    props.checked.unwrap_or_else(||ctx.tree_checked.as_ref().is_some_and(|v| v.contains(&props.value)))
+}
+fn provide_parent_open(props: &Props,ctx: &Inject) -> Option<bool> {
+    (props.item_type.as_deref()==Some("branch")).then(||props.open.unwrap_or_else(|| {
+        ctx.tree_items.as_ref().is_some_and(|v| v.contains(&props.value))
+    }))
+}
+</script>

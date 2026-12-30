@@ -1,0 +1,42 @@
+<template>
+  <div class="entry">
+    <a v-if="anchor" role="link" :href="destination" :aria-disabled="disabled" @keydown="guard"
+      @keyup.space="!$event.defaultPrevented && $event.currentTarget.click()" class="navItem" :tabindex="order" :data-value="value" :aria-current="page" :aria-label="aria_label"
+      :class="{ reverse: fluent_dir === 'rtl', chosen: selected, small: small }" @click="forward">
+      <span v-if="!!$slots.icon" class="icon" aria-hidden="true"><slot name="icon"/></span>
+      <span><slot/></span>
+      <span v-if="selected" class="indicator" aria-hidden="true"/>
+    </a>
+    <button v-if="!anchor" type="button" :disabled="disabled" class="navItem" :tabindex="order" :data-value="value" :aria-current="page" :aria-label="aria_label"
+      :class="{ reverse: fluent_dir === 'rtl', chosen: selected, small: small }" @click="forward">
+      <span v-if="!!$slots.icon" class="icon" aria-hidden="true"><slot name="icon"/></span>
+      <span><slot/></span>
+      <span v-if="selected" class="indicator" aria-hidden="true"/>
+    </button>
+  </div>
+</template>
+<script lang="rust">
+struct Props { value: String, href: Option<String>, disabled: Option<bool>, aria_label: Option<String> }
+struct Inject { fluent_dir: Option<String>, nav_stop: Option<String>, nav_selected: Option<String>, nav_density: Option<String> }
+#[derive(Default)]
+struct State {}
+enum Emit { Click(PointerEvent) }
+fn anchor(props: &Props) -> bool { props.href.as_deref().is_some_and(|s| !s.is_empty()) }
+fn destination(props: &Props) -> Option<String> {
+    if props.disabled.unwrap_or(false) { None } else { props.href.clone() }
+}
+fn order(props: &Props, ctx: &Inject) -> Option<i32> {
+    ctx.nav_stop.as_ref().map(|v| if v == &props.value { 0 } else { -1 })
+}
+fn small(ctx: &Inject) -> bool { ctx.nav_density.as_deref() == Some("small") }
+fn selected(props: &Props, ctx: &Inject) -> bool { ctx.nav_selected.as_ref() == Some(&props.value) }
+fn page(props: &Props, ctx: &Inject) -> String { if selected(props,ctx) { "page" } else { "false" }.into() }
+fn forward(event: PointerEvent, props: &Props) -> Vec<Emit> {
+    if props.disabled.unwrap_or(false) { event.prevent_default(); event.stop_propagation(); return vec![]; }
+    vec![Emit::Click(event)]
+}
+fn guard(event: KeyboardEvent) {
+    if event.keyboard().key == " " { event.prevent_default(); }
+}
+</script>
+<style scoped src="./nav-item.css"></style>

@@ -1,0 +1,50 @@
+<template>
+  <window title="Overlay drawer" width="1040px" height="640px">
+    <div class="workspace">
+      <RButton @click="show()">Open</RButton>
+      <RDrawer :open="open" @update:open="change" @open-change="record">
+        <RDrawerHeader>
+          <RDrawerHeaderTitle>
+            Report
+            <template #action><RButton appearance="subtle" @click="close()">Close</RButton></template>
+          </RDrawerHeaderTitle>
+        </RDrawerHeader>
+        <RDrawerBody><div>History {{ history }}.</div></RDrawerBody>
+        <RDrawerFooter>
+          <RButton appearance="primary" @click="allow()">Allow</RButton>
+          <RButton @click="close()">Cancel</RButton>
+        </RDrawerFooter>
+      </RDrawer>
+      <RButton>After</RButton>
+    </div>
+  </window>
+</template>
+<script lang="rust">
+use rufluent::views::{RButton, RDrawer, RDrawerBody, RDrawerHeader, RDrawerHeaderTitle, RDrawerFooter};
+#[derive(Default)]
+struct State { open: bool, accept: bool, history: String }
+impl State {
+    fn change(&mut self, value: bool) {
+        self.history.push(if value { '+' } else { '-' });
+        if self.accept { self.open = value; }
+    }
+    fn show(&mut self) { self.open = true; }
+    fn close(&mut self) { self.open = false; }
+    fn allow(&mut self) { self.accept = true; }
+    fn record(&mut self, open: bool, reason: String) {
+        self.history.push(match (open, reason.as_str()) {
+            (false, "escapeKeyDown") => 'E',
+            (false, "backdropClick") => 'B',
+            _ => '?',
+        });
+    }
+}
+</script>
+<style scoped>
+.workspace {
+  display: flex; flex-direction: row; gap: 12px; align-items: flex-start;
+  width: 100%; height: 100%; padding: 32px; box-sizing: border-box;
+  background: light-dark(#ffffff,#292929); color: light-dark(#242424,#ffffff);
+  font-family: "Segoe UI"; font-size: 14px; line-height: 20px;
+}
+</style>

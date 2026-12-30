@@ -1,0 +1,11 @@
+<template>
+  <div role="row" class="swatchRow" :data-spacing="spacing"><slot/></div>
+</template>
+<script lang="rust">
+struct Inject { swatch_spacing: Option<String> }
+fn spacing(ctx: &Inject) -> String { ctx.swatch_spacing.clone().unwrap_or_else(||"medium".into()) }
+</script>
+<style scoped>
+.swatchRow { display: flex; column-gap: 4px; }
+[data-spacing="small"] { column-gap: 2px; }
+</style>

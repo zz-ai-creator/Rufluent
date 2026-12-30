@@ -1,0 +1,8 @@
+<template>
+  <div class="tourCard" v-show="active"><slot/></div>
+</template>
+<script lang="rust">
+struct Props { value: String }
+struct Inject { tour_value: String }
+fn active(props: &Props, ctx: &Inject) -> bool { props.value == ctx.tour_value }
+</script>

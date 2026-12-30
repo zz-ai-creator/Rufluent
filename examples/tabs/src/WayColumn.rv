@@ -1,0 +1,75 @@
+<template>
+  <div class="wayColumn">
+    <RBreadcrumb aria-label="Home" size="small">
+      <RBreadcrumbItem><RBreadcrumbButton href="#Home"><template #icon><svg class="tile" viewBox="0 0 20 20"><path fill="currentColor" d="M3 3H17V9H9V17H3Z"/></svg></template>Home</RBreadcrumbButton></RBreadcrumbItem>
+      <RBreadcrumbDivider/>
+      <RBreadcrumbItem><RBreadcrumbButton :current="true">Tasks</RBreadcrumbButton></RBreadcrumbItem>
+    </RBreadcrumb>
+    <RBreadcrumb aria-label="Notes" size="medium">
+      <RBreadcrumbItem><RBreadcrumbButton href="#Notes"><template #icon><svg class="tile" viewBox="0 0 20 20"><path fill="currentColor" d="M3 3H17V9H9V17H3Z"/></svg></template>Notes</RBreadcrumbButton></RBreadcrumbItem>
+      <RBreadcrumbDivider/>
+      <RBreadcrumbItem><RBreadcrumbButton :current="true">Teams</RBreadcrumbButton></RBreadcrumbItem>
+    </RBreadcrumb>
+    <RBreadcrumb aria-label="Mail" size="large">
+      <RBreadcrumbItem><RBreadcrumbButton href="#Mail"><template #icon><svg class="tile" viewBox="0 0 20 20"><path fill="currentColor" d="M3 3H17V9H9V17H3Z"/></svg></template>Mail</RBreadcrumbButton></RBreadcrumbItem>
+      <RBreadcrumbDivider/>
+      <RBreadcrumbItem><RBreadcrumbButton :current="true">Drafts</RBreadcrumbButton></RBreadcrumbItem>
+    </RBreadcrumb>
+    <RTabList size="medium" aria-label="News" default-selected-value="News">
+      <RTab value="News"><template #icon><svg class="tile" viewBox="0 0 20 20"><path fill="currentColor" d="M3 3H17V9H9V17H3Z"/></svg></template>News</RTab>
+      <RTab value="Files">Files</RTab>
+      <RTab value="Pages">Pages</RTab>
+    </RTabList>
+    <RTabList size="small" aria-label="Small" default-selected-value="Details" :vertical="true">
+      <RTab value="Small"><template #icon><svg class="tile" viewBox="0 0 20 20"><path fill="currentColor" d="M3 3H17V9H9V17H3Z"/></svg></template>Small</RTab>
+      <RTab value="Details">Details</RTab>
+    </RTabList>
+    <RTabList size="medium" aria-label="Medium" default-selected-value="Medium" :vertical="true">
+      <RTab value="Medium"><template #icon><svg class="tile" viewBox="0 0 20 20"><path fill="currentColor" d="M3 3H17V9H9V17H3Z"/></svg></template>Medium</RTab>
+      <RTab value="Work">Work</RTab>
+    </RTabList>
+    <RTabList size="large" aria-label="Large" default-selected-value="Large" :vertical="true">
+      <RTab value="Large"><template #icon><svg class="tile" viewBox="0 0 20 20"><path fill="currentColor" d="M3 3H17V9H9V17H3Z"/></svg></template>Large</RTab>
+      <RTab value="Next">Next</RTab>
+    </RTabList>
+    <RAccordion :multiple="true" :collapsible="true" :default-open-items="initial">
+      <RAccordionItem value="Display">
+        <RAccordionHeader size="small" expand-icon-position="start">Display</RAccordionHeader>
+        <RAccordionPanel><span>Display options</span></RAccordionPanel>
+      </RAccordionItem>
+      <RAccordionItem value="Reports">
+        <RAccordionHeader size="medium" expand-icon-position="start"><template #icon><svg class="tile" viewBox="0 0 20 20"><path fill="currentColor" d="M3 3H17V9H9V17H3Z"/></svg></template>Reports</RAccordionHeader>
+        <RAccordionPanel><span>Reports options</span></RAccordionPanel>
+      </RAccordionItem>
+      <RAccordionItem value="Print">
+        <RAccordionHeader size="large" expand-icon-position="end">Print</RAccordionHeader>
+        <RAccordionPanel><span>Print options</span></RAccordionPanel>
+      </RAccordionItem>
+      <RAccordionItem value="Folder">
+        <RAccordionHeader size="extra-large" expand-icon-position="end"><template #icon><svg class="tile" viewBox="0 0 20 20"><path fill="currentColor" d="M3 3H17V9H9V17H3Z"/></svg></template>Folder</RAccordionHeader>
+        <RAccordionPanel><span>Folder options</span></RAccordionPanel>
+      </RAccordionItem>
+      <RAccordionItem value="Projects">
+        <RAccordionHeader size="medium" expand-icon-position="end"><template #icon><svg class="tile" viewBox="0 0 20 20"><path fill="currentColor" d="M3 3H17V9H9V17H3Z"/></svg></template>Projects</RAccordionHeader>
+        <RAccordionPanel><span>Projects options</span></RAccordionPanel>
+      </RAccordionItem>
+      <RAccordionItem value="Storage">
+        <RAccordionHeader size="large" expand-icon-position="start"><template #icon><svg class="tile" viewBox="0 0 20 20"><path fill="currentColor" d="M3 3H17V9H9V17H3Z"/></svg></template>Storage</RAccordionHeader>
+        <RAccordionPanel><span>Storage options</span></RAccordionPanel>
+      </RAccordionItem>
+    </RAccordion>
+  </div>
+</template>
+<script lang="rust">
+use rufluent::views::{RAccordion, RAccordionItem, RAccordionHeader, RAccordionPanel,
+    RTabList, RTab, RBreadcrumb, RBreadcrumbItem, RBreadcrumbButton, RBreadcrumbDivider};
+#[derive(Default)]
+struct State {}
+impl State {
+    fn initial(&self) -> Option<Vec<String>> { Some(vec!["Reports".into(), "Folder".into()]) }
+}
+</script>
+<style scoped>
+.wayColumn { display: flex; flex-direction: column; gap: 10px; width: 300px; }
+.tile { width: 1em; height: 1em; }
+</style>

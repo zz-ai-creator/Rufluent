@@ -1,0 +1,48 @@
+<template>
+  <window title="Heading contexts" width="580px" height="360px">
+    <RFluentProvider>
+      <div class="demo">
+        <RButton @click="toggle()">Change mode</RButton>
+        <div class="notice" id="notice" role="group" :aria-labelledby="title_id">
+          <RMessageBarContextProvider :title-id="title_id">
+            <RMessageBarTitle>{{ title }}</RMessageBarTitle>
+          </RMessageBarContextProvider>
+          <RButton>Details</RButton>
+        </div>
+        <div class="commands" id="commands" role="group" :aria-labelledby="header_id">
+          <RMenuGroupContextProvider :header-id="header_id">
+            <RMenuGroupHeader>{{ heading }}</RMenuGroupHeader>
+          </RMenuGroupContextProvider>
+          <RButton>Open</RButton>
+        </div>
+      </div>
+    </RFluentProvider>
+  </window>
+</template>
+<script lang="rust">
+use rufluent::views::{RFluentProvider,RButton,RMessageBarContextProvider,RMenuGroupContextProvider,RMessageBarTitle,RMenuGroupHeader};
+#[derive(Default)]
+struct State { changed: bool }
+impl State {
+    fn toggle(&mut self, tasks: &mut Tasks<Self>) {
+        let doc = tasks.host().document();
+        for (id, current, stale) in [("notice",self.title_id(),if self.changed {"pending"} else {"saved"}),
+                                    ("commands",self.header_id(),if self.changed {"edit"} else {"share"})] {
+            let row = doc.get_element_by_id(id).unwrap();
+            assert_eq!(row.children().iter().count(),2);
+            assert_eq!(row.children().iter().next().unwrap().id(),current);
+            assert!(doc.get_element_by_id(stale).is_none());
+        }
+        self.changed = !self.changed;
+    }
+    fn title_id(&self) -> String { if self.changed {"saved"} else {"pending"}.into() }
+    fn header_id(&self) -> String { if self.changed {"share"} else {"edit"}.into() }
+    fn title(&self) -> String { if self.changed {"Saved"} else {"Pending"}.into() }
+    fn heading(&self) -> String { if self.changed {"Sharing"} else {"Editing"}.into() }
+}
+</script>
+<style scoped>
+.demo { padding:20px; display:flex; flex-direction:column; align-items:flex-start; gap:12px; }
+.notice { display:flex; align-items:center; gap:12px; width:300px; }
+.commands { display:flex; flex-direction:column; width:300px; }
+</style>

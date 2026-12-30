@@ -1,0 +1,114 @@
+<template>
+  <div class="resizeHandle" :class="{ reverse: fluent_dir === 'rtl' }" :id="handle_id" role="separator" :aria-label="label"
+       :aria-valuetext="value_text" :aria-hidden="hidden" :tabindex="order"
+       @click.stop="forward" @pointerdown="pressed" @keydown="key" @blur="finish"></div>
+</template>
+<script lang="rust">
+struct Props {
+    width: i32,
+    active: bool,
+    aria_label: Option<String>,
+    aria_valuetext: Option<String>,
+}
+struct Inject { fluent_dir: Option<String> }
+#[derive(Default)]
+struct State {
+    handle_id: String,
+    start: Option<(f64, i32)>,
+    editing: bool,
+}
+enum Emit {
+    Resize(i32),
+    Finish,
+    Click(PointerEvent),
+}
+fn mounted(state: &mut State, props: &Props, tasks: &mut Tasks<State>) {
+    use std::sync::atomic::{AtomicU64, Ordering};
+    static NEXT: AtomicU64 = AtomicU64::new(1);
+    state.handle_id = format!("resize-{}", NEXT.fetch_add(1, Ordering::Relaxed));
+    tasks.listen_document("move", "pointermove", false, "drag").unwrap();
+    tasks.listen_document("up", "pointerup", false, "release").unwrap();
+    tasks.listen_document("cancel", "pointercancel", false, "release").unwrap();
+    props_changed(state, props, tasks);
+}
+fn props_changed(state: &mut State, props: &Props, tasks: &mut Tasks<State>) {
+    if state.editing == props.active { return; }
+    state.editing = props.active;
+    if props.active {
+        let doc = tasks.host().document();
+        tasks.after_frame("start", move |state| {
+            if state.editing {
+                if let Some(el) = doc.get_element_by_id(&state.handle_id) {
+                    el.focus();
+                }
+            }
+        }).unwrap();
+    }
+}
+fn label(props: &Props) -> String {
+    props.aria_label.clone().unwrap_or_else(|| "Resize column".into())
+}
+fn value_text(props: &Props) -> String {
+    props.aria_valuetext.clone().unwrap_or_else(|| format!("{} pixels", props.width))
+}
+fn hidden(props: &Props) -> bool { !props.active }
+fn order(props: &Props) -> Option<i32> { props.active.then_some(0) }
+impl State {
+    fn forward(&self, event: PointerEvent) -> Emit { Emit::Click(event) }
+    fn pressed(&mut self, event: PointerEvent, props: &Props) {
+        self.start = Some((event.pointer().client_x, props.width));
+    }
+    fn drag(&mut self, event: PointerEvent) -> Vec<Emit> {
+        if event.pointer().buttons == 0 { self.start = None; }
+        let Some((x, width)) = self.start else { return vec![]; };
+        vec![Emit::Resize((width as f64 + event.pointer().client_x - x).round() as i32)]
+    }
+    fn release(&mut self, _event: PointerEvent) { self.start = None; }
+    fn finish(&self, _event: FocusEvent) -> Emit { Emit::Finish }
+    fn key(&self, event: KeyboardEvent, props: &Props) -> Vec<Emit> {
+        let step = if event.keyboard().modifiers.shift_key { 5 } else { 20 };
+        let change = match event.keyboard().key.as_str() {
+            "ArrowLeft" => -step,
+            "ArrowRight" => step,
+            "Enter" | " " | "Escape" => 0,
+            _ => return vec![],
+        };
+        event.prevent_default();
+        event.stop_propagation();
+        if change == 0 {
+            if let Some(el) = event.target().as_element() { el.blur(); }
+            return vec![];
+        }
+        vec![Emit::Resize(props.width.saturating_add(change))]
+    }
+}
+</script>
+<style scoped>
+.resizeHandle {
+  position: absolute;
+  right: 0;
+  top: 0;
+  bottom: 0;
+  width: 16px;
+  margin: 0 -8px;
+  cursor: col-resize;
+  opacity: 0;
+  transition: opacity 200ms;
+  z-index: 1;
+}
+/* Fluent mirrors the grip with the provider, even if the table has a local dir. */
+.resizeHandle.reverse { right: auto; left: 0; }
+.resizeHandle:focus { opacity: 1; outline-style: none; }
+.resizeHandle:hover { opacity: 1; }
+.resizeHandle::after {
+  content: "";
+  display: block;
+  position: absolute;
+  left: 50%;
+  width: 1px;
+  top: 0;
+  bottom: 0;
+  background-color: var(--colorNeutralStroke1);
+}
+.resizeHandle.reverse::after { left: auto; right: 50%; }
+</style>

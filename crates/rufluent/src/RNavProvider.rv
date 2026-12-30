@@ -1,0 +1,17 @@
+<template>
+  <slot/>
+</template>
+<script lang="rust">
+#[derive(Default)]
+struct State {}
+struct Props {
+    density: Option<String>, selected_value: Option<String>,
+    selected_category_value: Option<String>, open_categories: Option<Vec<String>>,
+    tabbable: Option<bool>,
+}
+fn provide_nav_density(props: &Props) -> Option<String> { props.density.clone() }
+fn provide_nav_selected(props: &Props) -> Option<String> { props.selected_value.clone() }
+fn provide_nav_category(props: &Props) -> Option<String> { props.selected_category_value.clone() }
+fn provide_nav_open(props: &Props) -> Option<Vec<String>> { props.open_categories.clone() }
+fn provide_nav_tabbable(props: &Props) -> Option<bool> { props.tabbable }
+</script>

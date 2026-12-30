@@ -1,0 +1,32 @@
+[
+  {
+    "click": "Local"
+  },
+  {
+    "inspect": "Local"
+  },
+  {
+    "inspect": {
+      "label": "Beta",
+      "role": "Option"
+    }
+  },
+  {
+    "click": "Charlie"
+  },
+  {
+    "inspect": "Local"
+  },
+  {
+    "click": "Local"
+  },
+  {
+    "key": "Escape"
+  },
+  {
+    "assertFocused": "Local"
+  },
+  {
+    "inspect": "Local"
+  }
+]

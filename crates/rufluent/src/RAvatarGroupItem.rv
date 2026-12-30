@@ -1,0 +1,30 @@
+<template>
+  <div class="item groupChild" :class="{ reverse: reverse, inList: in_list }" :data-spacing="spacing">
+    <RAvatar :name="name" :color="tone" :initials="resolved" :image="image" :aria-label="aria_label" :id-for-color="id_for_color"/>
+    <span v-if="in_list" aria-hidden="true">{{ name }}</span>
+  </div>
+</template>
+<script lang="rust">
+use crate::views::RAvatar;
+struct Props {
+    name: String, color: Option<String>, initials: Option<String>,
+    image: Option<String>, aria_label: Option<String>, id_for_color: Option<String>,
+}
+struct Inject { fluent_dir: Option<String>, avatar_size: Option<i32>, avatar_stack: bool, avatar_overflow: bool }
+fn in_list(ctx: &Inject) -> bool { ctx.avatar_overflow }
+#[derive(Default)]
+struct State {}
+fn reverse(ctx: &Inject) -> bool { ctx.fluent_dir.as_deref() == Some("rtl") }
+fn resolved(props: &Props, ctx: &Inject) -> String {
+    props.initials.clone().unwrap_or_else(|| crate::initials(&props.name, reverse(ctx), ctx.avatar_size.unwrap_or(32) <= 16))
+}
+fn tone(props: &Props) -> String { props.color.clone().unwrap_or_else(|| "colorful".into()) }
+fn spacing(ctx: &Inject) -> String {
+    crate::avatar_group_spacing(ctx.avatar_size.unwrap_or(32),ctx.avatar_stack).into()
+}
+</script>
+<style scoped src="./avatar-group.css"></style>
+<style scoped>
+.item { display: flex; box-shadow: var(--groupRing, none); border-radius: 10000px; }
+.item.inList { align-items: center; gap: 8px; padding: 4px; border-radius: 0; margin: 0; }
+</style>

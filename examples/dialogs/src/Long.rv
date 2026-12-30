@@ -1,0 +1,48 @@
+<template>
+  <window title="Dialog" width="800px" height="520px">
+    <div class="page">
+      <RDialog @open-change="record">
+        <template #trigger>Open report</template>
+        <RDialogSurface>
+          <RDialogBody>
+            <RDialogTitle>Save changes?</RDialogTitle>
+            <RDialogContent>
+              <div class="section">Report section 1</div>
+              <div class="section">Report section 2</div>
+              <div class="section">Report section 3</div>
+              <div class="section">Report section 4</div>
+              <div class="section">Report section 5</div>
+              <div class="section">Report section 6</div>
+              <div class="section">Report section 7</div>
+              <div class="section">Report section 8</div>
+              <div class="section">Report section 9</div>
+              <div class="section">Report section 10</div>
+              <div class="section">Report section 11</div>
+              <div class="section">Report section 12</div>
+            </RDialogContent>
+            <RDialogActions>
+              <RDialogTrigger>Cancel</RDialogTrigger>
+              <RDialogTrigger appearance="primary">Save</RDialogTrigger>
+            </RDialogActions>
+          </RDialogBody>
+        </RDialogSurface>
+      </RDialog>
+      <RButton>After</RButton>
+      <span>Log {{ log }}.</span>
+    </div>
+  </window>
+</template>
+<script lang="rust">
+use rufluent::views::{RButton, RDialog, RDialogSurface, RDialogBody, RDialogTitle, RDialogContent, RDialogActions, RDialogTrigger};
+#[derive(Default)]
+struct State { log: String }
+impl State {
+    fn record(&mut self, open: bool, reason: String) {
+        self.log.push(if open { 'O' } else if reason == "escapeKeyDown" { 'E' } else if reason == "backdropClick" { 'B' } else { 'C' });
+    }
+}
+</script>
+<style>
+.section { height: 48px; }
+.page { display: flex; flex-direction: row; flex-wrap: wrap; align-content: flex-start; align-items: flex-start; gap: 24px; padding: 40px; font-family: "Segoe UI"; font-size: 14px; line-height: 20px; color: light-dark(#242424,#ffffff); height: 100vh; background: light-dark(#fafafa,#1f1f1f); }
+</style>

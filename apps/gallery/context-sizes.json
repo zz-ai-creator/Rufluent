@@ -1,0 +1,92 @@
+[
+  {
+    "click": "Breadcrumbs"
+  },
+  {
+    "advanceMs": 64
+  },
+  {
+    "tree": true
+  },
+  {
+    "assertVisible": "Shared sizes \u00b7 Large"
+  },
+  {
+    "click": "Change size"
+  },
+  {
+    "advanceMs": 64
+  },
+  {
+    "tree": true
+  },
+  {
+    "assertVisible": "Shared sizes \u00b7 Small"
+  },
+  {
+    "assertFocused": "Change size"
+  },
+  {
+    "key": "Tab"
+  },
+  {
+    "assertFocused": "Reports"
+  },
+  {
+    "key": "Enter"
+  },
+  {
+    "assertVisible": "Viewing Reports"
+  },
+  {
+    "key": "Tab"
+  },
+  {
+    "assertFocused": "Quarter"
+  },
+  {
+    "key": "Space"
+  },
+  {
+    "assertVisible": "Viewing Quarter"
+  },
+  {
+    "key": "Tab"
+  },
+  {
+    "assertFocused": "Summary"
+  },
+  {
+    "key": "Enter"
+  },
+  {
+    "assertVisible": "Viewing Summary"
+  },
+  {
+    "click": "About shared sizes"
+  },
+  {
+    "advanceMs": 350
+  },
+  {
+    "assertVisible": "Quarter stays medium and the square stays 32 pixels wide."
+  },
+  {
+    "key": "Escape"
+  },
+  {
+    "assertFocused": "About shared sizes"
+  },
+  {
+    "click": "Fields"
+  },
+  {
+    "assertHidden": "Change size"
+  },
+  {
+    "click": "Breadcrumbs"
+  },
+  {
+    "assertVisible": "Shared sizes \u00b7 Large"
+  }
+]

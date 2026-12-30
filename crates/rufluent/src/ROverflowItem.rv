@@ -1,0 +1,18 @@
+<template>
+  <div class="overflowItem" v-show="visible" :data-overflowing="hidden_attribute" :data-overflow-item="item_id" :data-priority="rank" :data-group="group_id" :data-pinned="fixed"><slot/></div>
+</template>
+<script lang="rust">
+struct Props { item_id: String, priority: Option<i32>, group_id: Option<String>, pinned: Option<bool> }
+struct Inject { overflow_hidden: Option<Vec<String>> }
+fn visible(props: &Props, ctx: &Inject) -> bool {
+    !ctx.overflow_hidden.as_ref().is_some_and(|items| items.contains(&props.item_id))
+}
+fn fixed(props: &Props) -> String { props.pinned.unwrap_or(false).to_string() }
+fn rank(props: &Props) -> String { props.priority.unwrap_or_default().to_string() }
+fn hidden_attribute(props: &Props, ctx: &Inject) -> Option<String> {
+    (!visible(props,ctx)).then(String::new)
+}
+</script>
+<style scoped>
+.overflowItem { display: flex; flex: none; }
+</style>

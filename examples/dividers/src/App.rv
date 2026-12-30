@@ -1,0 +1,43 @@
+<template>
+  <window title="Dividers" width="512px" height="528px">
+    <div class="stack">
+      <div class="row"><RDivider/></div>
+      <div class="row"><RDivider appearance="brand" align-content="start">H1</RDivider></div>
+      <div class="row"><RDivider appearance="strong" align-content="end">H2</RDivider></div>
+      <div class="row"><RDivider appearance="subtle" align-content="center">H3</RDivider></div>
+      <div class="row"><RDivider :inset="true"/></div>
+      <div class="row"><RDivider :inset="true" appearance="brand" align-content="start">H5</RDivider></div>
+      <div class="row"><RDivider :inset="true" appearance="strong" align-content="end">H6</RDivider></div>
+      <div class="row"><RDivider :inset="true" appearance="subtle" align-content="center">H7</RDivider></div>
+      <div class="columns">
+        <div class="column"><RDivider :vertical="true"/></div>
+        <div class="column"><RDivider :vertical="true" appearance="brand" align-content="start">V1</RDivider></div>
+        <div class="column"><RDivider :vertical="true" appearance="strong" align-content="end">V2</RDivider></div>
+        <div class="column"><RDivider :vertical="true" appearance="subtle" align-content="center">V3</RDivider></div>
+        <div class="column"><RDivider :vertical="true" :inset="true"/></div>
+        <div class="column"><RDivider :vertical="true" :inset="true" appearance="brand" align-content="start">V5</RDivider></div>
+        <div class="column"><RDivider :vertical="true" :inset="true" appearance="strong" align-content="end">V6</RDivider></div>
+        <div class="column"><RDivider :vertical="true" :inset="true" appearance="subtle" align-content="center">V7</RDivider></div>
+      </div>
+    </div>
+  </window>
+</template>
+<script lang="rust">
+use rufluent::views::RDivider;
+#[derive(Default)]
+struct State {}
+</script>
+<style scoped>
+.stack {
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  height: 100%;
+  padding: 16px;
+  color-scheme: light dark;
+  background: light-dark(#ffffff,#292929);
+}
+.row { display: flex; width: 480px; height: 36px; align-items: center; }
+.columns { display: flex; }
+.column { display: flex; width: 56px; height: 208px; align-items: stretch; }
+</style>

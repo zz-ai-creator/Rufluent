@@ -1,0 +1,34 @@
+<template>
+  <span class="text"><slot/></span>
+</template>
+<script lang="rust">
+#[derive(Default)]
+struct State {}
+</script>
+<style scoped>
+.text {
+  font-family: "Segoe UI";
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 20px;
+  text-align: start;
+  overflow: visible;
+}
+.body1 { font-size: 14px; line-height: 20px; font-weight: 400; }
+.body1Strong { font-size: 14px; line-height: 20px; font-weight: 600; }
+.body1Stronger { font-size: 14px; line-height: 20px; font-weight: 700; }
+.body2 { font-size: 16px; line-height: 22px; font-weight: 400; }
+.caption1 { font-size: 12px; line-height: 16px; font-weight: 400; }
+.caption1Strong { font-size: 12px; line-height: 16px; font-weight: 600; }
+.caption1Stronger { font-size: 12px; line-height: 16px; font-weight: 700; }
+.caption2 { font-size: 10px; line-height: 14px; font-weight: 400; }
+.caption2Strong { font-size: 10px; line-height: 14px; font-weight: 600; }
+.subtitle1 { font-size: 20px; line-height: 28px; font-weight: 600; }
+.subtitle2 { font-size: 16px; line-height: 22px; font-weight: 600; }
+.subtitle2Stronger { font-size: 16px; line-height: 22px; font-weight: 700; }
+.title1 { font-size: 32px; line-height: 40px; font-weight: 600; }
+.title2 { font-size: 28px; line-height: 36px; font-weight: 600; }
+.title3 { font-size: 24px; line-height: 32px; font-weight: 600; }
+.largeTitle { font-size: 40px; line-height: 52px; font-weight: 600; }
+.display { font-size: 68px; line-height: 92px; font-weight: 600; }
+</style>

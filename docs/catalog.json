@@ -1,0 +1,4085 @@
+{
+  "react": "9.75.0",
+  "contracts": "contracts.json",
+  "constants": [
+    "DATA_OVERFLOWING",
+    "DATA_OVERFLOW_DIVIDER",
+    "DATA_OVERFLOW_ITEM",
+    "DATA_OVERFLOW_MENU"
+  ],
+  "publicEntries": {
+    "Accordion": "src/RAccordion.rv",
+    "AccordionHeader": "src/RAccordionHeader.rv",
+    "AccordionItem": "src/RAccordionItem.rv",
+    "AccordionItemProvider": "src/RAccordionItemProvider.rv",
+    "AccordionPanel": "src/RAccordionPanel.rv",
+    "AccordionProvider": "src/RAccordionProvider.rv",
+    "AlphaSlider": "src/RAlphaSlider.rv",
+    "AnnounceProvider": "src/RAnnounceProvider.rv",
+    "AppItem": "src/RAppItem.rv",
+    "AppItemStatic": "src/RAppItemStatic.rv",
+    "AriaLiveAnnouncer": "src/RAriaLiveAnnouncer.rv",
+    "Avatar": "src/RAvatar.rv",
+    "AvatarGroup": "src/RAvatarGroup.rv",
+    "AvatarGroupItem": "src/RAvatarGroupItem.rv",
+    "AvatarGroupPopover": "src/RAvatarGroupPopover.rv",
+    "AvatarGroupProvider": "src/RAvatarGroupProvider.rv",
+    "Badge": "src/RBadge.rv",
+    "Body1": "src/typography/RBody1.rv",
+    "Body1Strong": "src/typography/RBody1Strong.rv",
+    "Body1Stronger": "src/typography/RBody1Stronger.rv",
+    "Body2": "src/typography/RBody2.rv",
+    "Breadcrumb": "src/RBreadcrumb.rv",
+    "BreadcrumbButton": "src/RBreadcrumbButton.rv",
+    "BreadcrumbDivider": "src/RBreadcrumbDivider.rv",
+    "BreadcrumbItem": "src/RBreadcrumbItem.rv",
+    "BreadcrumbProvider": "src/RBreadcrumbProvider.rv",
+    "Button": "src/RButton.rv",
+    "Caption1": "src/typography/RCaption1.rv",
+    "Caption1Strong": "src/typography/RCaption1Strong.rv",
+    "Caption1Stronger": "src/typography/RCaption1Stronger.rv",
+    "Caption2": "src/typography/RCaption2.rv",
+    "Caption2Strong": "src/typography/RCaption2Strong.rv",
+    "Card": "src/RCard.rv",
+    "CardFooter": "src/RCardFooter.rv",
+    "CardHeader": "src/RCardHeader.rv",
+    "CardPreview": "src/RCardPreview.rv",
+    "Carousel": "src/RCarousel.rv",
+    "CarouselAutoplayButton": "src/RCarouselAutoplayButton.rv",
+    "CarouselButton": "src/RCarouselButton.rv",
+    "CarouselCard": "src/RCarouselCard.rv",
+    "CarouselNav": "src/RCarouselNav.rv",
+    "CarouselNavButton": "src/RCarouselNavButton.rv",
+    "CarouselNavContainer": "src/RCarouselNavContainer.rv",
+    "CarouselNavImageButton": "src/RCarouselNavImageButton.rv",
+    "CarouselProvider": "src/RCarouselProvider.rv",
+    "CarouselSlider": "src/RCarouselSlider.rv",
+    "CarouselViewport": "src/RCarouselViewport.rv",
+    "Checkbox": "src/RCheckbox.rv",
+    "ColorArea": "src/RColorArea.rv",
+    "ColorPicker": "src/RColorPicker.rv",
+    "ColorSlider": "src/RColorSlider.rv",
+    "ColorSwatch": "src/RColorSwatch.rv",
+    "ColumnIdContextProvider": "src/RColumnIdContextProvider.rv",
+    "Combobox": "src/RCombobox.rv",
+    "ComboboxProvider": "src/RComboboxProvider.rv",
+    "CompoundButton": "src/RCompoundButton.rv",
+    "CounterBadge": "src/RCounterBadge.rv",
+    "DataGrid": "src/RDataGrid.rv",
+    "DataGridBody": "src/RDataGridBody.rv",
+    "DataGridCell": "src/RDataGridCell.rv",
+    "DataGridContextProvider": "src/RDataGridContextProvider.rv",
+    "DataGridHeader": "src/RDataGridHeader.rv",
+    "DataGridHeaderCell": "src/RDataGridHeaderCell.rv",
+    "DataGridRow": "src/RDataGridRow.rv",
+    "DataGridSelectionCell": "src/RDataGridSelectionCell.rv",
+    "Dialog": "src/RDialog.rv",
+    "DialogActions": "src/RDialogActions.rv",
+    "DialogBody": "src/RDialogBody.rv",
+    "DialogContent": "src/RDialogContent.rv",
+    "DialogProvider": "src/RDialogProvider.rv",
+    "DialogSurface": "src/RDialogSurface.rv",
+    "DialogTitle": "src/RDialogTitle.rv",
+    "DialogTrigger": "src/RDialogTrigger.rv",
+    "Display": "src/typography/RDisplay.rv",
+    "Divider": "src/RDivider.rv",
+    "Drawer": "src/RDrawer.rv",
+    "DrawerBody": "src/RDrawerBody.rv",
+    "DrawerFooter": "src/RDrawerFooter.rv",
+    "DrawerHeader": "src/RDrawerHeader.rv",
+    "DrawerHeaderNavigation": "src/RDrawerHeaderNavigation.rv",
+    "DrawerHeaderTitle": "src/RDrawerHeaderTitle.rv",
+    "DrawerProvider": "src/RDrawerProvider.rv",
+    "Dropdown": "src/RDropdown.rv",
+    "EmptySwatch": "src/REmptySwatch.rv",
+    "Field": "src/RField.rv",
+    "FieldContextProvider": "src/RFieldContextProvider.rv",
+    "FlatTree": "src/RFlatTree.rv",
+    "FlatTreeItem": "src/RFlatTreeItem.rv",
+    "FluentProvider": "src/RFluentProvider.rv",
+    "Hamburger": "src/RHamburger.rv",
+    "IdPrefixProvider": "src/RIdPrefixProvider.rv",
+    "Image": "src/RImage.rv",
+    "ImageSwatch": "src/RImageSwatch.rv",
+    "InfoButton": "src/RInfoButton.rv",
+    "InfoLabel": "src/RInfoLabel.rv",
+    "InlineDrawer": "src/RInlineDrawer.rv",
+    "Input": "src/RInput.rv",
+    "InteractionTag": "src/RInteractionTag.rv",
+    "InteractionTagPrimary": "src/RInteractionTagPrimary.rv",
+    "InteractionTagSecondary": "src/RInteractionTagSecondary.rv",
+    "Label": "src/RLabel.rv",
+    "LargeTitle": "src/typography/RLargeTitle.rv",
+    "Link": "src/RLink.rv",
+    "List": "src/RList.rv",
+    "ListItem": "src/RListItem.rv",
+    "Listbox": "src/RListbox.rv",
+    "ListboxProvider": "src/RListboxProvider.rv",
+    "Menu": "src/RMenu.rv",
+    "MenuButton": "src/RMenuButton.rv",
+    "MenuDivider": "src/RMenuDivider.rv",
+    "MenuGroup": "src/RMenuGroup.rv",
+    "MenuGroupContextProvider": "src/RMenuGroupContextProvider.rv",
+    "MenuGroupHeader": "src/RMenuGroupHeader.rv",
+    "MenuItem": "src/RMenuItem.rv",
+    "MenuItemCheckbox": "src/RMenuItemCheckbox.rv",
+    "MenuItemLink": "src/RMenuItemLink.rv",
+    "MenuItemRadio": "src/RMenuItemRadio.rv",
+    "MenuItemSwitch": "src/RMenuItemSwitch.rv",
+    "MenuList": "src/RMenuList.rv",
+    "MenuListProvider": "src/RMenuListProvider.rv",
+    "MenuPopover": "src/RMenuPopover.rv",
+    "MenuProvider": "src/RMenuProvider.rv",
+    "MenuSplitGroup": "src/RMenuSplitGroup.rv",
+    "MenuTrigger": "src/RMenuTrigger.rv",
+    "MenuTriggerContextProvider": "src/RMenuTriggerContextProvider.rv",
+    "MessageBar": "src/RMessageBar.rv",
+    "MessageBarActions": "src/RMessageBarActions.rv",
+    "MessageBarBody": "src/RMessageBarBody.rv",
+    "MessageBarContextProvider": "src/RMessageBarContextProvider.rv",
+    "MessageBarGroup": "src/RMessageBarGroup.rv",
+    "MessageBarTitle": "src/RMessageBarTitle.rv",
+    "Nav": "src/RNav.rv",
+    "NavCategory": "src/RNavCategory.rv",
+    "NavCategoryItem": "src/RNavCategoryItem.rv",
+    "NavCategoryItemProvider": "src/RNavCategoryItemProvider.rv",
+    "NavCategoryProvider": "src/RNavCategoryProvider.rv",
+    "NavDivider": "src/RNavDivider.rv",
+    "NavDrawer": "src/RNavDrawer.rv",
+    "NavDrawerBody": "src/RNavDrawerBody.rv",
+    "NavDrawerFooter": "src/RNavDrawerFooter.rv",
+    "NavDrawerHeader": "src/RNavDrawerHeader.rv",
+    "NavItem": "src/RNavItem.rv",
+    "NavProvider": "src/RNavProvider.rv",
+    "NavSectionHeader": "src/RNavSectionHeader.rv",
+    "NavSubItem": "src/RNavSubItem.rv",
+    "NavSubItemGroup": "src/RNavSubItemGroup.rv",
+    "Option": "src/ROption.rv",
+    "OptionGroup": "src/ROptionGroup.rv",
+    "Overflow": "src/ROverflow.rv",
+    "OverflowDivider": "src/ROverflowDivider.rv",
+    "OverflowItem": "src/ROverflowItem.rv",
+    "OverflowReorderObserver": "src/ROverflowReorderObserver.rv",
+    "OverlayDrawer": "src/ROverlayDrawer.rv",
+    "Persona": "src/RPersona.rv",
+    "Popover": "src/RPopover.rv",
+    "PopoverProvider": "src/RPopoverProvider.rv",
+    "PopoverSurface": "src/RPopoverSurface.rv",
+    "PopoverTrigger": "src/RPopoverTrigger.rv",
+    "Portal": "src/RPortal.rv",
+    "PortalMountNodeProvider": "src/RPortalMountNodeProvider.rv",
+    "PositioningConfigurationProvider": "src/RPositioningConfigurationProvider.rv",
+    "PresenceBadge": "src/RPresenceBadge.rv",
+    "PresenceGroup": "src/RPresenceGroup.rv",
+    "ProgressBar": "src/RProgressBar.rv",
+    "Radio": "src/RRadio.rv",
+    "RadioGroup": "src/RRadioGroup.rv",
+    "RadioGroupProvider": "src/RRadioGroupProvider.rv",
+    "Rating": "src/RRating.rv",
+    "RatingDisplay": "src/RRatingDisplay.rv",
+    "RatingItem": "src/RRatingItem.rv",
+    "RatingItemProvider": "src/RRatingItemProvider.rv",
+    "RendererProvider": "src/RRendererProvider.rv",
+    "SSRProvider": "src/RSSRProvider.rv",
+    "SearchBox": "src/RSearchBox.rv",
+    "Select": "src/RSelect.rv",
+    "Skeleton": "src/RSkeleton.rv",
+    "SkeletonContextProvider": "src/RSkeletonContextProvider.rv",
+    "SkeletonItem": "src/RSkeletonItem.rv",
+    "Slider": "src/RSlider.rv",
+    "SpinButton": "src/RSpinButton.rv",
+    "Spinner": "src/RSpinner.rv",
+    "SplitButton": "src/RSplitButton.rv",
+    "SplitNavItem": "src/RSplitNavItem.rv",
+    "Subtitle1": "src/typography/RSubtitle1.rv",
+    "Subtitle2": "src/typography/RSubtitle2.rv",
+    "Subtitle2Stronger": "src/typography/RSubtitle2Stronger.rv",
+    "SwatchPicker": "src/RSwatchPicker.rv",
+    "SwatchPickerProvider": "src/RSwatchPickerProvider.rv",
+    "SwatchPickerRow": "src/RSwatchPickerRow.rv",
+    "Switch": "src/RSwitch.rv",
+    "Tab": "src/RTab.rv",
+    "TabList": "src/RTabList.rv",
+    "TabListProvider": "src/RTabListProvider.rv",
+    "Table": "src/RTable.rv",
+    "TableBody": "src/RTableBody.rv",
+    "TableCell": "src/RTableCell.rv",
+    "TableCellActions": "src/RTableCellActions.rv",
+    "TableCellLayout": "src/RTableCellLayout.rv",
+    "TableContextProvider": "src/RTableContextProvider.rv",
+    "TableHeader": "src/RTableHeader.rv",
+    "TableHeaderCell": "src/RTableHeaderCell.rv",
+    "TableHeaderContextProvider": "src/RTableHeaderContextProvider.rv",
+    "TableResizeHandle": "src/RTableResizeHandle.rv",
+    "TableRow": "src/RTableRow.rv",
+    "TableRowIdContextProvider": "src/RTableRowIdContextProvider.rv",
+    "TableSelectionCell": "src/RTableSelectionCell.rv",
+    "Tag": "src/RTag.rv",
+    "TagGroup": "src/RTagGroup.rv",
+    "TagPicker": "src/RTagPicker.rv",
+    "TagPickerButton": "src/RTagPickerButton.rv",
+    "TagPickerControl": "src/RTagPickerControl.rv",
+    "TagPickerGroup": "src/RTagPickerGroup.rv",
+    "TagPickerInput": "src/RTagPickerInput.rv",
+    "TagPickerList": "src/RTagPickerList.rv",
+    "TagPickerOption": "src/RTagPickerOption.rv",
+    "TagPickerOptionGroup": "src/RTagPickerOptionGroup.rv",
+    "TeachingPopover": "src/RTeachingPopover.rv",
+    "TeachingPopoverBody": "src/RTeachingPopoverBody.rv",
+    "TeachingPopoverCarousel": "src/RTeachingPopoverCarousel.rv",
+    "TeachingPopoverCarouselCard": "src/RTeachingPopoverCarouselCard.rv",
+    "TeachingPopoverCarouselFooter": "src/RTeachingPopoverCarouselFooter.rv",
+    "TeachingPopoverCarouselNav": "src/RTeachingPopoverCarouselNav.rv",
+    "TeachingPopoverCarouselNavButton": "src/RTeachingPopoverCarouselNavButton.rv",
+    "TeachingPopoverCarouselPageCount": "src/RTeachingPopoverCarouselPageCount.rv",
+    "TeachingPopoverFooter": "src/RTeachingPopoverFooter.rv",
+    "TeachingPopoverHeader": "src/RTeachingPopoverHeader.rv",
+    "TeachingPopoverSurface": "src/RTeachingPopoverSurface.rv",
+    "TeachingPopoverTitle": "src/RTeachingPopoverTitle.rv",
+    "TeachingPopoverTrigger": "src/RTeachingPopoverTrigger.rv",
+    "Text": "src/typography/RText.rv",
+    "Textarea": "src/RTextarea.rv",
+    "Title1": "src/typography/RTitle1.rv",
+    "Title2": "src/typography/RTitle2.rv",
+    "Title3": "src/typography/RTitle3.rv",
+    "Toast": "src/RToast.rv",
+    "ToastBody": "src/RToastBody.rv",
+    "ToastFooter": "src/RToastFooter.rv",
+    "ToastTitle": "src/RToastTitle.rv",
+    "ToastTrigger": "src/RToastTrigger.rv",
+    "Toaster": "src/RToaster.rv",
+    "ToggleButton": "src/RToggleButton.rv",
+    "Toolbar": "src/RToolbar.rv",
+    "ToolbarButton": "src/RToolbarButton.rv",
+    "ToolbarDivider": "src/RToolbarDivider.rv",
+    "ToolbarGroup": "src/RToolbarGroup.rv",
+    "ToolbarRadioButton": "src/RToolbarRadioButton.rv",
+    "ToolbarRadioGroup": "src/RToolbarRadioGroup.rv",
+    "ToolbarToggleButton": "src/RToolbarToggleButton.rv",
+    "Tooltip": "src/RTooltip.rv",
+    "Tree": "src/RTree.rv",
+    "TreeItem": "src/RTreeItem.rv",
+    "TreeItemLayout": "src/RTreeItemLayout.rv",
+    "TreeItemPersonaLayout": "src/RTreeItemPersonaLayout.rv",
+    "TreeItemProvider": "src/RTreeItemProvider.rv",
+    "TreeProvider": "src/RTreeProvider.rv",
+    "TreeRootReset": "src/RTreeRootReset.rv"
+  },
+  "legacyWithoutDirectMatch": [
+    "RHighContrast",
+    "RIcon",
+    "RMenuSubTrigger",
+    "RTheme"
+  ],
+  "templateReferences": {
+    "RAccordion": {
+      "examples": [
+        "examples/accordion/src/App.rv",
+        "examples/accordion/src/Lifecycle.rv",
+        "examples/tabs/src/WayColumn.rv"
+      ],
+      "gallery": [
+        "apps/gallery/src/App.rv"
+      ],
+      "composedBy": []
+    },
+    "RAccordionHeader": {
+      "examples": [
+        "examples/accordion/src/App.rv",
+        "examples/accordion/src/Lifecycle.rv",
+        "examples/providers/src/Sections.rv",
+        "examples/tabs/src/WayColumn.rv"
+      ],
+      "gallery": [
+        "apps/gallery/src/App.rv"
+      ],
+      "composedBy": []
+    },
+    "RAccordionItem": {
+      "examples": [
+        "examples/accordion/src/App.rv",
+        "examples/accordion/src/Lifecycle.rv",
+        "examples/providers/src/Sections.rv",
+        "examples/tabs/src/WayColumn.rv"
+      ],
+      "gallery": [
+        "apps/gallery/src/App.rv"
+      ],
+      "composedBy": []
+    },
+    "RAccordionItemProvider": {
+      "examples": [
+        "examples/providers/src/Sections.rv"
+      ],
+      "gallery": [],
+      "composedBy": []
+    },
+    "RAccordionPanel": {
+      "examples": [
+        "examples/accordion/src/App.rv",
+        "examples/accordion/src/Lifecycle.rv",
+        "examples/providers/src/Sections.rv",
+        "examples/tabs/src/WayColumn.rv"
+      ],
+      "gallery": [
+        "apps/gallery/src/App.rv"
+      ],
+      "composedBy": []
+    },
+    "RAccordionProvider": {
+      "examples": [
+        "examples/providers/src/Sections.rv"
+      ],
+      "gallery": [],
+      "composedBy": []
+    },
+    "RAlphaSlider": {
+      "examples": [
+        "examples/color-sliders/src/Alpha.rv"
+      ],
+      "gallery": [
+        "apps/gallery/src/App.rv"
+      ],
+      "composedBy": []
+    },
+    "RAnnounceProvider": {
+      "examples": [
+        "examples/providers/src/Announce.rv",
+        "examples/providers/src/Direct.rv"
+      ],
+      "gallery": [],
+      "composedBy": []
+    },
+    "RAppItem": {
+      "examples": [
+        "examples/nav/src/Apps.rv",
+        "examples/nav/src/Hover.rv",
+        "examples/nav/src/NavLinks.rv"
+      ],
+      "gallery": [
+        "apps/gallery/src/App.rv"
+      ],
+      "composedBy": []
+    },
+    "RAppItemStatic": {
+      "examples": [
+        "examples/nav/src/Apps.rv",
+        "examples/nav/src/NavLinks.rv"
+      ],
+      "gallery": [
+        "apps/gallery/src/App.rv"
+      ],
+      "composedBy": []
+    },
+    "RAriaLiveAnnouncer": {
+      "examples": [
+        "examples/providers/src/Announce.rv",
+        "examples/providers/src/Direct.rv"
+      ],
+      "gallery": [
+        "apps/gallery/src/App.rv"
+      ],
+      "composedBy": []
+    },
+    "RAvatar": {
+      "examples": [
+        "examples/avatars/src/App.rv",
+        "examples/tables/src/Avatars.rv",
+        "examples/tag-picker/src/Directory.rv",
+        "examples/tree/src/People.rv",
+        "examples/tree/src/Persona.rv",
+        "examples/tree/src/PersonaSmall.rv"
+      ],
+      "gallery": [
+        "apps/gallery/src/App.rv"
+      ],
+      "composedBy": [
+        "crates/rufluent/src/RAvatarGroupItem.rv",
+        "crates/rufluent/src/RPersona.rv"
+      ]
+    },
+    "RAvatarGroup": {
+      "examples": [
+        "examples/avatar-groups/src/App.rv",
+        "examples/avatar-groups/src/Controlled.rv",
+        "examples/avatar-groups/src/Counts.rv",
+        "examples/avatar-groups/src/Direction.rv",
+        "examples/avatar-groups/src/Initial.rv",
+        "examples/avatar-groups/src/Local.rv",
+        "examples/avatar-groups/src/Overflow.rv"
+      ],
+      "gallery": [
+        "apps/gallery/src/App.rv"
+      ],
+      "composedBy": []
+    },
+    "RAvatarGroupItem": {
+      "examples": [
+        "examples/avatar-groups/src/App.rv",
+        "examples/avatar-groups/src/Controlled.rv",
+        "examples/avatar-groups/src/Counts.rv",
+        "examples/avatar-groups/src/Direction.rv",
+        "examples/avatar-groups/src/Initial.rv",
+        "examples/avatar-groups/src/Local.rv",
+        "examples/avatar-groups/src/Overflow.rv",
+        "examples/providers/src/App.rv"
+      ],
+      "gallery": [
+        "apps/gallery/src/App.rv",
+        "apps/gallery/src/SizePreview.rv"
+      ],
+      "composedBy": []
+    },
+    "RAvatarGroupPopover": {
+      "examples": [
+        "examples/avatar-groups/src/Controlled.rv",
+        "examples/avatar-groups/src/Counts.rv",
+        "examples/avatar-groups/src/Initial.rv",
+        "examples/avatar-groups/src/Overflow.rv"
+      ],
+      "gallery": [
+        "apps/gallery/src/App.rv"
+      ],
+      "composedBy": []
+    },
+    "RAvatarGroupProvider": {
+      "examples": [
+        "examples/providers/src/App.rv"
+      ],
+      "gallery": [
+        "apps/gallery/src/SizePreview.rv"
+      ],
+      "composedBy": []
+    },
+    "RBadge": {
+      "examples": [
+        "examples/badges/src/App.rv",
+        "examples/badges/src/Direction.rv"
+      ],
+      "gallery": [
+        "apps/gallery/src/App.rv"
+      ],
+      "composedBy": [
+        "crates/rufluent/src/RCounterBadge.rv"
+      ]
+    },
+    "RBody1": {
+      "examples": [
+        "examples/pilot/src/App.rv",
+        "examples/providers/src/ReviewPages.rv",
+        "examples/typography/src/App.rv"
+      ],
+      "gallery": [
+        "apps/gallery/src/App.rv",
+        "apps/gallery/src/ReviewNote.rv",
+        "apps/gallery/src/SizePreview.rv"
+      ],
+      "composedBy": []
+    },
+    "RBody1Strong": {
+      "examples": [
+        "examples/typography/src/App.rv"
+      ],
+      "gallery": [
+        "apps/gallery/src/App.rv",
+        "apps/gallery/src/SizePreview.rv"
+      ],
+      "composedBy": []
+    },
+    "RBody1Stronger": {
+      "examples": [
+        "examples/typography/src/App.rv"
+      ],
+      "gallery": [
+        "apps/gallery/src/App.rv"
+      ],
+      "composedBy": []
+    },
+    "RBody2": {
+      "examples": [
+        "examples/typography/src/App.rv"
+      ],
+      "gallery": [
+        "apps/gallery/src/App.rv"
+      ],
+      "composedBy": []
+    },
+    "RBreadcrumb": {
+      "examples": [
+        "examples/breadcrumbs/src/Activation.rv",
+        "examples/breadcrumbs/src/App.rv",
+        "examples/breadcrumbs/src/Arrows.rv",
+        "examples/breadcrumbs/src/ArrowsRtl.rv",
+        "examples/breadcrumbs/src/Links.rv",
+        "examples/breadcrumbs/src/LinksRtl.rv",
+        "examples/breadcrumbs/src/Mixed.rv",
+        "examples/breadcrumbs/src/Rtl.rv",
+        "examples/tabs/src/WayColumn.rv"
+      ],
+      "gallery": [
+        "apps/gallery/src/App.rv"
+      ],
+      "composedBy": []
+    },
+    "RBreadcrumbButton": {
+      "examples": [
+        "examples/breadcrumbs/src/Activation.rv",
+        "examples/breadcrumbs/src/App.rv",
+        "examples/breadcrumbs/src/Arrows.rv",
+        "examples/breadcrumbs/src/ArrowsRtl.rv",
+        "examples/breadcrumbs/src/Links.rv",
+        "examples/breadcrumbs/src/LinksRtl.rv",
+        "examples/breadcrumbs/src/Mixed.rv",
+        "examples/breadcrumbs/src/Rtl.rv",
+        "examples/providers/src/App.rv",
+        "examples/providers/src/Portal.rv",
+        "examples/tabs/src/WayColumn.rv"
+      ],
+      "gallery": [
+        "apps/gallery/src/App.rv",
+        "apps/gallery/src/SizePreview.rv"
+      ],
+      "composedBy": []
+    },
+    "RBreadcrumbDivider": {
+      "examples": [
+        "examples/breadcrumbs/src/App.rv",
+        "examples/breadcrumbs/src/Arrows.rv",
+        "examples/breadcrumbs/src/ArrowsRtl.rv",
+        "examples/breadcrumbs/src/Links.rv",
+        "examples/breadcrumbs/src/LinksRtl.rv",
+        "examples/breadcrumbs/src/Mixed.rv",
+        "examples/breadcrumbs/src/Rtl.rv",
+        "examples/tabs/src/WayColumn.rv"
+      ],
+      "gallery": [
+        "apps/gallery/src/App.rv"
+      ],
+      "composedBy": []
+    },
+    "RBreadcrumbItem": {
+      "examples": [
+        "examples/breadcrumbs/src/Activation.rv",
+        "examples/breadcrumbs/src/App.rv",
+        "examples/breadcrumbs/src/Arrows.rv",
+        "examples/breadcrumbs/src/ArrowsRtl.rv",
+        "examples/breadcrumbs/src/Links.rv",
+        "examples/breadcrumbs/src/LinksRtl.rv",
+        "examples/breadcrumbs/src/Mixed.rv",
+        "examples/breadcrumbs/src/Rtl.rv",
+        "examples/tabs/src/WayColumn.rv"
+      ],
+      "gallery": [
+        "apps/gallery/src/App.rv"
+      ],
+      "composedBy": []
+    },
+    "RBreadcrumbProvider": {
+      "examples": [
+        "examples/providers/src/App.rv",
+        "examples/providers/src/Portal.rv"
+      ],
+      "gallery": [
+        "apps/gallery/src/App.rv",
+        "apps/gallery/src/SizePreview.rv"
+      ],
+      "composedBy": []
+    },
+    "RButton": {
+      "examples": [
+        "examples/avatar-groups/src/App.rv",
+        "examples/avatar-groups/src/Controlled.rv",
+        "examples/avatar-groups/src/Counts.rv",
+        "examples/avatar-groups/src/Direction.rv",
+        "examples/avatar-groups/src/Initial.rv",
+        "examples/avatar-groups/src/Local.rv",
+        "examples/avatar-groups/src/Overflow.rv",
+        "examples/badges/src/Direction.rv",
+        "examples/button-icons/src/App.rv",
+        "examples/button-icons/src/Direction.rv",
+        "examples/button-icons/src/IconColumn.rv",
+        "examples/button-icons/src/Targets.rv",
+        "examples/buttons/src/App.rv",
+        "examples/buttons/src/WrappedColumn.rv",
+        "examples/buttons/src/Wrapping.rv",
+        "examples/cards/src/App.rv",
+        "examples/cards/src/Choice.rv",
+        "examples/cards/src/CornerColumn.rv",
+        "examples/cards/src/Corners.rv",
+        "examples/cards/src/Direction.rv",
+        "examples/cards/src/EdgeColumn.rv",
+        "examples/cards/src/Edges.rv",
+        "examples/cards/src/Targets.rv",
+        "examples/carousel/src/App.rv",
+        "examples/carousel/src/Autoplay.rv",
+        "examples/carousel/src/Circular.rv",
+        "examples/carousel/src/Images.rv",
+        "examples/carousel/src/Locked.rv",
+        "examples/checkboxes/src/Direction.rv",
+        "examples/color-sliders/src/Alpha.rv",
+        "examples/color-sliders/src/App.rv",
+        "examples/color-sliders/src/Area.rv",
+        "examples/color-sliders/src/AreaLocked.rv",
+        "examples/color-sliders/src/Disabled.rv",
+        "examples/color-sliders/src/Locked.rv",
+        "examples/color-sliders/src/Standalone.rv",
+        "examples/color-sliders/src/Vertical.rv",
+        "examples/comboboxes/src/Activation.rv",
+        "examples/comboboxes/src/App.rv",
+        "examples/comboboxes/src/Composition.rv",
+        "examples/comboboxes/src/ControlledEdge.rv",
+        "examples/comboboxes/src/Freeform.rv",
+        "examples/comboboxes/src/Interleave.rv",
+        "examples/comboboxes/src/InterleaveDisabled.rv",
+        "examples/comboboxes/src/Multiple.rv",
+        "examples/comboboxes/src/Navigation.rv",
+        "examples/comboboxes/src/Replacement.rv",
+        "examples/comboboxes/src/Revision.rv",
+        "examples/comboboxes/src/Tabs.rv",
+        "examples/comboboxes/src/ToggleDisabled.rv",
+        "examples/datagrids/src/App.rv",
+        "examples/datagrids/src/Controlled.rv",
+        "examples/datagrids/src/ExtraSmall.rv",
+        "examples/datagrids/src/Intrinsic.rv",
+        "examples/datagrids/src/Multiple.rv",
+        "examples/datagrids/src/Narrow.rv",
+        "examples/datagrids/src/Single.rv",
+        "examples/datagrids/src/Small.rv",
+        "examples/datagrids/src/SortFiles.rv",
+        "examples/dialogs/src/Actions.rv",
+        "examples/dialogs/src/Alert.rv",
+        "examples/dialogs/src/App.rv",
+        "examples/dialogs/src/Controlled.rv",
+        "examples/dialogs/src/Fluid.rv",
+        "examples/dialogs/src/Initial.rv",
+        "examples/dialogs/src/Interrupt.rv",
+        "examples/dialogs/src/Long.rv",
+        "examples/dialogs/src/Modes.rv",
+        "examples/dialogs/src/Nested.rv",
+        "examples/dialogs/src/ResizeRtl.rv",
+        "examples/dialogs/src/TitleAction.rv",
+        "examples/dialogs/src/Trailing.rv",
+        "examples/dialogs/src/Triggerless.rv",
+        "examples/drawers/src/App.rv",
+        "examples/drawers/src/Controlled.rv",
+        "examples/drawers/src/Lifecycle.rv",
+        "examples/drawers/src/Overlay.rv",
+        "examples/dropdowns/src/App.rv",
+        "examples/dropdowns/src/Controlled.rv",
+        "examples/dropdowns/src/Narrow.rv",
+        "examples/events/src/App.rv",
+        "examples/events/src/Feedback.rv",
+        "examples/events/src/ValueWrite.rv",
+        "examples/fields/src/Direction.rv",
+        "examples/images/src/App.rv",
+        "examples/info/src/App.rv",
+        "examples/info/src/Controlled.rv",
+        "examples/info/src/Events.rv",
+        "examples/info/src/Initial.rv",
+        "examples/inputs/src/Tabs.rv",
+        "examples/listboxes/src/App.rv",
+        "examples/listboxes/src/Controlled.rv",
+        "examples/listboxes/src/Direction.rv",
+        "examples/lists/src/App.rv",
+        "examples/lists/src/Controlled.rv",
+        "examples/lists/src/Switching.rv",
+        "examples/menus/src/App.rv",
+        "examples/menus/src/Bidi.rv",
+        "examples/menus/src/BidiShortcuts.rv",
+        "examples/menus/src/ButtonLabels.rv",
+        "examples/menus/src/Content.rv",
+        "examples/menus/src/Details.rv",
+        "examples/menus/src/Direction.rv",
+        "examples/menus/src/ExpandedButtons.rv",
+        "examples/menus/src/Groups.rv",
+        "examples/menus/src/Headings.rv",
+        "examples/menus/src/Indicators.rv",
+        "examples/menus/src/Links.rv",
+        "examples/menus/src/Localized.rv",
+        "examples/menus/src/Marks.rv",
+        "examples/menus/src/MessageActions.rv",
+        "examples/menus/src/Nested.rv",
+        "examples/menus/src/Persist.rv",
+        "examples/menus/src/PopupChild.rv",
+        "examples/menus/src/PopupDirection.rv",
+        "examples/menus/src/PopupGroup.rv",
+        "examples/menus/src/PopupHeading.rv",
+        "examples/menus/src/PopupTriggerDetails.rv",
+        "examples/menus/src/PopupWrapped.rv",
+        "examples/menus/src/Search.rv",
+        "examples/menus/src/Sections.rv",
+        "examples/menus/src/Selectable.rv",
+        "examples/menus/src/Shortcuts.rv",
+        "examples/menus/src/Split.rv",
+        "examples/menus/src/SplitActions.rv",
+        "examples/menus/src/SplitCaptions.rv",
+        "examples/menus/src/SplitLinks.rv",
+        "examples/menus/src/SplitMultiline.rv",
+        "examples/menus/src/SplitNested.rv",
+        "examples/menus/src/SubmenuLabels.rv",
+        "examples/menus/src/Subtitles.rv",
+        "examples/menus/src/TriggerPairs.rv",
+        "examples/menus/src/Wrapping.rv",
+        "examples/messages/src/App.rv",
+        "examples/messages/src/Update.rv",
+        "examples/nav/src/App.rv",
+        "examples/nav/src/Apps.rv",
+        "examples/nav/src/Categories.rv",
+        "examples/nav/src/Controlled.rv",
+        "examples/nav/src/Direction.rv",
+        "examples/nav/src/Drawer.rv",
+        "examples/nav/src/DrawerDirection.rv",
+        "examples/nav/src/Exclusive.rv",
+        "examples/nav/src/Locked.rv",
+        "examples/nav/src/Small.rv",
+        "examples/nav/src/Split.rv",
+        "examples/nav/src/SplitLife.rv",
+        "examples/nav/src/SplitToggle.rv",
+        "examples/nav/src/Tabbable.rv",
+        "examples/overflow/src/App.rv",
+        "examples/overflow/src/Insert.rv",
+        "examples/overflow/src/Start.rv",
+        "examples/overflow/src/Vertical.rv",
+        "examples/pilot/src/App.rv",
+        "examples/popovers/src/App.rv",
+        "examples/popovers/src/Arrows.rv",
+        "examples/popovers/src/Controlled.rv",
+        "examples/popovers/src/Edges.rv",
+        "examples/popovers/src/Initial.rv",
+        "examples/popovers/src/Inline.rv",
+        "examples/popovers/src/Local.rv",
+        "examples/popovers/src/Position.rv",
+        "examples/popovers/src/Scroll.rv",
+        "examples/providers/src/Announce.rv",
+        "examples/providers/src/App.rv",
+        "examples/providers/src/BoxScopes.rv",
+        "examples/providers/src/Default.rv",
+        "examples/providers/src/Form.rv",
+        "examples/providers/src/Gap.rv",
+        "examples/providers/src/GridScopes.rv",
+        "examples/providers/src/Identity.rv",
+        "examples/providers/src/Labels.rv",
+        "examples/providers/src/LegacyStatus.rv",
+        "examples/providers/src/MenuScopes.rv",
+        "examples/providers/src/Navigation.rv",
+        "examples/providers/src/Options.rv",
+        "examples/providers/src/Pages.rv",
+        "examples/providers/src/Phase.rv",
+        "examples/providers/src/Portal.rv",
+        "examples/providers/src/Presence.rv",
+        "examples/providers/src/ReviewPages.rv",
+        "examples/providers/src/Sections.rv",
+        "examples/providers/src/Sender.rv",
+        "examples/providers/src/Stars.rv",
+        "examples/providers/src/Surfaces.rv",
+        "examples/providers/src/TreeScopes.rv",
+        "examples/ratings/src/App.rv",
+        "examples/ratings/src/Direction.rv",
+        "examples/ratings/src/Interactive.rv",
+        "examples/selects/src/Tabs.rv",
+        "examples/sliders/src/App.rv",
+        "examples/split-buttons/src/Direction.rv",
+        "examples/split-buttons/src/MessageActions.rv",
+        "examples/split-buttons/src/Wrapping.rv",
+        "examples/swatches/src/App.rv",
+        "examples/swatches/src/Grid.rv",
+        "examples/swatches/src/Media.rv",
+        "examples/swatches/src/Sizes.rv",
+        "examples/swatches/src/Tab.rv",
+        "examples/switches/src/App.rv",
+        "examples/tables/src/Actions.rv",
+        "examples/tables/src/Resize.rv",
+        "examples/tables/src/ResizeDirection.rv",
+        "examples/tabs/src/Direction.rv",
+        "examples/tag-picker/src/App.rv",
+        "examples/tag-picker/src/Button.rv",
+        "examples/tag-picker/src/Dismiss.rv",
+        "examples/tag-picker/src/Locked.rv",
+        "examples/tag-picker/src/Replacement.rv",
+        "examples/tag-picker/src/Variants.rv",
+        "examples/tag-picker/src/Widths.rv",
+        "examples/tags/src/Direction.rv",
+        "examples/teaching/src/App.rv",
+        "examples/teaching/src/Brand.rv",
+        "examples/teaching/src/Count.rv",
+        "examples/teaching/src/Steps.rv",
+        "examples/themes/src/App.rv",
+        "examples/themes/src/Choices.rv",
+        "examples/themes/src/ThemeRow.rv",
+        "examples/toast/src/App.rv",
+        "examples/toast/src/Direction.rv",
+        "examples/toast/src/Durations.rv",
+        "examples/toast/src/Live.rv",
+        "examples/toast/src/NoticeColumn.rv",
+        "examples/toast/src/Placement.rv",
+        "examples/toast/src/Timed.rv",
+        "examples/toolbars/src/Reentry.rv",
+        "examples/toolbars/src/Wrapping.rv",
+        "examples/tooltips/src/App.rv",
+        "examples/tooltips/src/Arrow.rv",
+        "examples/tooltips/src/Controlled.rv",
+        "examples/tooltips/src/HintColumn.rv",
+        "examples/tooltips/src/Initial.rv",
+        "examples/tooltips/src/Local.rv",
+        "examples/tooltips/src/Reflow.rv",
+        "examples/tooltips/src/Switch.rv",
+        "examples/tree/src/App.rv",
+        "examples/tree/src/Both.rv",
+        "examples/tree/src/Controlled.rv",
+        "examples/tree/src/Direction.rv",
+        "examples/tree/src/Flat.rv",
+        "examples/tree/src/FlatSmall.rv",
+        "examples/tree/src/Locked.rv",
+        "examples/tree/src/Multiple.rv",
+        "examples/tree/src/Persona.rv",
+        "examples/tree/src/PersonaSmall.rv",
+        "examples/tree/src/Reset.rv",
+        "examples/tree/src/Shared.rv",
+        "examples/tree/src/Single.rv",
+        "examples/tree/src/Small.rv"
+      ],
+      "gallery": [
+        "apps/gallery/src/App.rv",
+        "apps/gallery/src/ReviewNote.rv",
+        "apps/gallery/src/SizePreview.rv"
+      ],
+      "composedBy": [
+        "crates/rufluent/src/RDialogTrigger.rv",
+        "crates/rufluent/src/RHamburger.rv",
+        "crates/rufluent/src/ROverflow.rv",
+        "crates/rufluent/src/RPopoverTrigger.rv",
+        "crates/rufluent/src/RSplitButton.rv",
+        "crates/rufluent/src/RSplitNavItem.rv",
+        "crates/rufluent/src/RTeachingPopoverCarouselFooter.rv",
+        "crates/rufluent/src/RTeachingPopoverFooter.rv",
+        "crates/rufluent/src/RTeachingPopoverTrigger.rv",
+        "crates/rufluent/src/RToggleButton.rv"
+      ]
+    },
+    "RCaption1": {
+      "examples": [
+        "examples/typography/src/App.rv"
+      ],
+      "gallery": [
+        "apps/gallery/src/App.rv"
+      ],
+      "composedBy": []
+    },
+    "RCaption1Strong": {
+      "examples": [
+        "examples/typography/src/App.rv"
+      ],
+      "gallery": [
+        "apps/gallery/src/App.rv"
+      ],
+      "composedBy": []
+    },
+    "RCaption1Stronger": {
+      "examples": [
+        "examples/typography/src/App.rv"
+      ],
+      "gallery": [
+        "apps/gallery/src/App.rv"
+      ],
+      "composedBy": []
+    },
+    "RCaption2": {
+      "examples": [
+        "examples/typography/src/App.rv"
+      ],
+      "gallery": [
+        "apps/gallery/src/App.rv"
+      ],
+      "composedBy": []
+    },
+    "RCaption2Strong": {
+      "examples": [
+        "examples/typography/src/App.rv"
+      ],
+      "gallery": [
+        "apps/gallery/src/App.rv"
+      ],
+      "composedBy": []
+    },
+    "RCard": {
+      "examples": [
+        "examples/cards/src/App.rv",
+        "examples/cards/src/Choice.rv",
+        "examples/cards/src/CornerColumn.rv",
+        "examples/cards/src/EdgeColumn.rv",
+        "examples/cards/src/Targets.rv"
+      ],
+      "gallery": [
+        "apps/gallery/src/App.rv"
+      ],
+      "composedBy": []
+    },
+    "RCardFooter": {
+      "examples": [
+        "examples/cards/src/App.rv",
+        "examples/cards/src/Direction.rv"
+      ],
+      "gallery": [
+        "apps/gallery/src/App.rv"
+      ],
+      "composedBy": []
+    },
+    "RCardHeader": {
+      "examples": [
+        "examples/cards/src/App.rv",
+        "examples/cards/src/Choice.rv"
+      ],
+      "gallery": [
+        "apps/gallery/src/App.rv"
+      ],
+      "composedBy": []
+    },
+    "RCardPreview": {
+      "examples": [
+        "examples/cards/src/App.rv",
+        "examples/cards/src/CornerColumn.rv",
+        "examples/cards/src/EdgeColumn.rv"
+      ],
+      "gallery": [
+        "apps/gallery/src/App.rv"
+      ],
+      "composedBy": []
+    },
+    "RCarousel": {
+      "examples": [
+        "examples/carousel/src/App.rv",
+        "examples/carousel/src/Autoplay.rv",
+        "examples/carousel/src/Circular.rv",
+        "examples/carousel/src/Images.rv",
+        "examples/carousel/src/Locked.rv"
+      ],
+      "gallery": [
+        "apps/gallery/src/App.rv"
+      ],
+      "composedBy": []
+    },
+    "RCarouselAutoplayButton": {
+      "examples": [
+        "examples/carousel/src/Autoplay.rv"
+      ],
+      "gallery": [
+        "apps/gallery/src/App.rv"
+      ],
+      "composedBy": []
+    },
+    "RCarouselButton": {
+      "examples": [
+        "examples/providers/src/ReviewPages.rv"
+      ],
+      "gallery": [],
+      "composedBy": [
+        "crates/rufluent/src/RCarouselNavContainer.rv"
+      ]
+    },
+    "RCarouselCard": {
+      "examples": [
+        "examples/carousel/src/App.rv",
+        "examples/carousel/src/Autoplay.rv",
+        "examples/carousel/src/Circular.rv",
+        "examples/carousel/src/Images.rv",
+        "examples/carousel/src/Locked.rv"
+      ],
+      "gallery": [
+        "apps/gallery/src/App.rv"
+      ],
+      "composedBy": []
+    },
+    "RCarouselNav": {
+      "examples": [
+        "examples/carousel/src/App.rv",
+        "examples/carousel/src/Autoplay.rv",
+        "examples/carousel/src/Circular.rv",
+        "examples/carousel/src/Images.rv",
+        "examples/carousel/src/Locked.rv",
+        "examples/providers/src/Pages.rv"
+      ],
+      "gallery": [
+        "apps/gallery/src/App.rv"
+      ],
+      "composedBy": []
+    },
+    "RCarouselNavButton": {
+      "examples": [
+        "examples/carousel/src/App.rv",
+        "examples/carousel/src/Autoplay.rv",
+        "examples/carousel/src/Circular.rv",
+        "examples/carousel/src/Locked.rv",
+        "examples/providers/src/Pages.rv"
+      ],
+      "gallery": [
+        "apps/gallery/src/App.rv"
+      ],
+      "composedBy": []
+    },
+    "RCarouselNavContainer": {
+      "examples": [
+        "examples/carousel/src/App.rv",
+        "examples/carousel/src/Autoplay.rv",
+        "examples/carousel/src/Circular.rv",
+        "examples/carousel/src/Images.rv",
+        "examples/carousel/src/Locked.rv"
+      ],
+      "gallery": [
+        "apps/gallery/src/App.rv"
+      ],
+      "composedBy": []
+    },
+    "RCarouselNavImageButton": {
+      "examples": [
+        "examples/carousel/src/Images.rv"
+      ],
+      "gallery": [],
+      "composedBy": []
+    },
+    "RCarouselProvider": {
+      "examples": [
+        "examples/providers/src/Pages.rv",
+        "examples/providers/src/ReviewPages.rv"
+      ],
+      "gallery": [],
+      "composedBy": []
+    },
+    "RCarouselSlider": {
+      "examples": [
+        "examples/carousel/src/App.rv",
+        "examples/carousel/src/Autoplay.rv",
+        "examples/carousel/src/Circular.rv",
+        "examples/carousel/src/Images.rv",
+        "examples/carousel/src/Locked.rv"
+      ],
+      "gallery": [
+        "apps/gallery/src/App.rv"
+      ],
+      "composedBy": []
+    },
+    "RCarouselViewport": {
+      "examples": [
+        "examples/carousel/src/App.rv",
+        "examples/carousel/src/Autoplay.rv",
+        "examples/carousel/src/Circular.rv",
+        "examples/carousel/src/Images.rv",
+        "examples/carousel/src/Locked.rv"
+      ],
+      "gallery": [
+        "apps/gallery/src/App.rv"
+      ],
+      "composedBy": []
+    },
+    "RCheckbox": {
+      "examples": [
+        "examples/checkboxes/src/App.rv",
+        "examples/checkboxes/src/ChoiceColumn.rv",
+        "examples/themes/src/ChoiceRow.rv"
+      ],
+      "gallery": [
+        "apps/gallery/src/App.rv"
+      ],
+      "composedBy": [
+        "crates/rufluent/src/RDataGridSelectionCell.rv",
+        "crates/rufluent/src/RListItem.rv",
+        "crates/rufluent/src/RTableSelectionCell.rv",
+        "crates/rufluent/src/RTreeItemLayout.rv"
+      ]
+    },
+    "RColorArea": {
+      "examples": [
+        "examples/color-sliders/src/Area.rv",
+        "examples/color-sliders/src/AreaLocked.rv"
+      ],
+      "gallery": [
+        "apps/gallery/src/App.rv"
+      ],
+      "composedBy": []
+    },
+    "RColorPicker": {
+      "examples": [
+        "examples/color-sliders/src/Alpha.rv",
+        "examples/color-sliders/src/App.rv",
+        "examples/color-sliders/src/Area.rv",
+        "examples/color-sliders/src/AreaLocked.rv",
+        "examples/color-sliders/src/Locked.rv",
+        "examples/color-sliders/src/Vertical.rv"
+      ],
+      "gallery": [
+        "apps/gallery/src/App.rv"
+      ],
+      "composedBy": []
+    },
+    "RColorSlider": {
+      "examples": [
+        "examples/color-sliders/src/Alpha.rv",
+        "examples/color-sliders/src/App.rv",
+        "examples/color-sliders/src/Disabled.rv",
+        "examples/color-sliders/src/Locked.rv",
+        "examples/color-sliders/src/Standalone.rv",
+        "examples/color-sliders/src/Vertical.rv"
+      ],
+      "gallery": [
+        "apps/gallery/src/App.rv"
+      ],
+      "composedBy": []
+    },
+    "RColorSwatch": {
+      "examples": [
+        "examples/providers/src/Options.rv",
+        "examples/swatches/src/App.rv",
+        "examples/swatches/src/Grid.rv",
+        "examples/swatches/src/Media.rv",
+        "examples/swatches/src/Sizes.rv",
+        "examples/swatches/src/Tab.rv"
+      ],
+      "gallery": [
+        "apps/gallery/src/App.rv"
+      ],
+      "composedBy": []
+    },
+    "RColumnIdContextProvider": {
+      "examples": [
+        "examples/datagrids/src/SortFiles.rv",
+        "examples/tables/src/Contexts.rv"
+      ],
+      "gallery": [
+        "apps/gallery/src/App.rv"
+      ],
+      "composedBy": []
+    },
+    "RCombobox": {
+      "examples": [
+        "examples/comboboxes/src/Activation.rv",
+        "examples/comboboxes/src/App.rv",
+        "examples/comboboxes/src/Composition.rv",
+        "examples/comboboxes/src/ControlledEdge.rv",
+        "examples/comboboxes/src/Freeform.rv",
+        "examples/comboboxes/src/Interleave.rv",
+        "examples/comboboxes/src/InterleaveDisabled.rv",
+        "examples/comboboxes/src/Multiple.rv",
+        "examples/comboboxes/src/Navigation.rv",
+        "examples/comboboxes/src/Replacement.rv",
+        "examples/comboboxes/src/Revision.rv",
+        "examples/comboboxes/src/Tabs.rv",
+        "examples/comboboxes/src/ToggleDisabled.rv",
+        "examples/fields/src/EditorColumn.rv"
+      ],
+      "gallery": [
+        "apps/gallery/src/App.rv"
+      ],
+      "composedBy": []
+    },
+    "RComboboxProvider": {
+      "examples": [
+        "examples/providers/src/BoxScopes.rv"
+      ],
+      "gallery": [],
+      "composedBy": []
+    },
+    "RCompoundButton": {
+      "examples": [
+        "examples/button-icons/src/App.rv",
+        "examples/compound/src/App.rv",
+        "examples/compound/src/Direction.rv"
+      ],
+      "gallery": [
+        "apps/gallery/src/App.rv"
+      ],
+      "composedBy": []
+    },
+    "RCounterBadge": {
+      "examples": [
+        "examples/badges/src/App.rv"
+      ],
+      "gallery": [
+        "apps/gallery/src/App.rv"
+      ],
+      "composedBy": []
+    },
+    "RDataGrid": {
+      "examples": [
+        "examples/datagrids/src/App.rv",
+        "examples/datagrids/src/Controlled.rv",
+        "examples/datagrids/src/ExtraSmall.rv",
+        "examples/datagrids/src/Intrinsic.rv",
+        "examples/datagrids/src/Multiple.rv",
+        "examples/datagrids/src/Narrow.rv",
+        "examples/datagrids/src/Single.rv",
+        "examples/datagrids/src/Small.rv",
+        "examples/datagrids/src/SortFiles.rv"
+      ],
+      "gallery": [
+        "apps/gallery/src/App.rv"
+      ],
+      "composedBy": []
+    },
+    "RDataGridBody": {
+      "examples": [
+        "examples/datagrids/src/App.rv",
+        "examples/datagrids/src/Controlled.rv",
+        "examples/datagrids/src/ExtraSmall.rv",
+        "examples/datagrids/src/Intrinsic.rv",
+        "examples/datagrids/src/Multiple.rv",
+        "examples/datagrids/src/Narrow.rv",
+        "examples/datagrids/src/Single.rv",
+        "examples/datagrids/src/Small.rv",
+        "examples/datagrids/src/SortFiles.rv"
+      ],
+      "gallery": [
+        "apps/gallery/src/App.rv"
+      ],
+      "composedBy": []
+    },
+    "RDataGridCell": {
+      "examples": [
+        "examples/datagrids/src/App.rv",
+        "examples/datagrids/src/Controlled.rv",
+        "examples/datagrids/src/ExtraSmall.rv",
+        "examples/datagrids/src/FileRow.rv",
+        "examples/datagrids/src/Intrinsic.rv",
+        "examples/datagrids/src/Multiple.rv",
+        "examples/datagrids/src/Narrow.rv",
+        "examples/datagrids/src/Single.rv",
+        "examples/datagrids/src/Small.rv",
+        "examples/providers/src/GridScopes.rv"
+      ],
+      "gallery": [
+        "apps/gallery/src/DeliveryRow.rv"
+      ],
+      "composedBy": []
+    },
+    "RDataGridContextProvider": {
+      "examples": [
+        "examples/providers/src/GridScopes.rv"
+      ],
+      "gallery": [],
+      "composedBy": []
+    },
+    "RDataGridHeader": {
+      "examples": [
+        "examples/datagrids/src/App.rv",
+        "examples/datagrids/src/Controlled.rv",
+        "examples/datagrids/src/ExtraSmall.rv",
+        "examples/datagrids/src/Intrinsic.rv",
+        "examples/datagrids/src/Multiple.rv",
+        "examples/datagrids/src/Narrow.rv",
+        "examples/datagrids/src/Single.rv",
+        "examples/datagrids/src/Small.rv",
+        "examples/datagrids/src/SortFiles.rv"
+      ],
+      "gallery": [
+        "apps/gallery/src/App.rv"
+      ],
+      "composedBy": []
+    },
+    "RDataGridHeaderCell": {
+      "examples": [
+        "examples/datagrids/src/App.rv",
+        "examples/datagrids/src/Controlled.rv",
+        "examples/datagrids/src/ExtraSmall.rv",
+        "examples/datagrids/src/Intrinsic.rv",
+        "examples/datagrids/src/Multiple.rv",
+        "examples/datagrids/src/Narrow.rv",
+        "examples/datagrids/src/Single.rv",
+        "examples/datagrids/src/Small.rv",
+        "examples/datagrids/src/SortFiles.rv"
+      ],
+      "gallery": [
+        "apps/gallery/src/App.rv"
+      ],
+      "composedBy": []
+    },
+    "RDataGridRow": {
+      "examples": [
+        "examples/datagrids/src/App.rv",
+        "examples/datagrids/src/Controlled.rv",
+        "examples/datagrids/src/ExtraSmall.rv",
+        "examples/datagrids/src/FileRow.rv",
+        "examples/datagrids/src/Intrinsic.rv",
+        "examples/datagrids/src/Multiple.rv",
+        "examples/datagrids/src/Narrow.rv",
+        "examples/datagrids/src/Single.rv",
+        "examples/datagrids/src/Small.rv",
+        "examples/datagrids/src/SortFiles.rv"
+      ],
+      "gallery": [
+        "apps/gallery/src/App.rv",
+        "apps/gallery/src/DeliveryRow.rv"
+      ],
+      "composedBy": []
+    },
+    "RDataGridSelectionCell": {
+      "examples": [
+        "examples/datagrids/src/Controlled.rv",
+        "examples/datagrids/src/Multiple.rv",
+        "examples/datagrids/src/Single.rv"
+      ],
+      "gallery": [
+        "apps/gallery/src/App.rv",
+        "apps/gallery/src/DeliveryRow.rv"
+      ],
+      "composedBy": []
+    },
+    "RDialog": {
+      "examples": [
+        "examples/dialogs/src/Actions.rv",
+        "examples/dialogs/src/Alert.rv",
+        "examples/dialogs/src/App.rv",
+        "examples/dialogs/src/Controlled.rv",
+        "examples/dialogs/src/Fluid.rv",
+        "examples/dialogs/src/Initial.rv",
+        "examples/dialogs/src/Interrupt.rv",
+        "examples/dialogs/src/Long.rv",
+        "examples/dialogs/src/Modes.rv",
+        "examples/dialogs/src/Nested.rv",
+        "examples/dialogs/src/ResizeRtl.rv",
+        "examples/dialogs/src/TitleAction.rv",
+        "examples/dialogs/src/Trailing.rv",
+        "examples/dialogs/src/Triggerless.rv"
+      ],
+      "gallery": [
+        "apps/gallery/src/App.rv"
+      ],
+      "composedBy": []
+    },
+    "RDialogActions": {
+      "examples": [
+        "examples/dialogs/src/Actions.rv",
+        "examples/dialogs/src/Alert.rv",
+        "examples/dialogs/src/App.rv",
+        "examples/dialogs/src/Controlled.rv",
+        "examples/dialogs/src/Fluid.rv",
+        "examples/dialogs/src/Initial.rv",
+        "examples/dialogs/src/Interrupt.rv",
+        "examples/dialogs/src/Long.rv",
+        "examples/dialogs/src/Modes.rv",
+        "examples/dialogs/src/Nested.rv",
+        "examples/dialogs/src/ResizeRtl.rv",
+        "examples/dialogs/src/TitleAction.rv",
+        "examples/dialogs/src/Trailing.rv",
+        "examples/dialogs/src/Triggerless.rv"
+      ],
+      "gallery": [
+        "apps/gallery/src/App.rv"
+      ],
+      "composedBy": []
+    },
+    "RDialogBody": {
+      "examples": [
+        "examples/dialogs/src/Actions.rv",
+        "examples/dialogs/src/Alert.rv",
+        "examples/dialogs/src/App.rv",
+        "examples/dialogs/src/Controlled.rv",
+        "examples/dialogs/src/Fluid.rv",
+        "examples/dialogs/src/Initial.rv",
+        "examples/dialogs/src/Interrupt.rv",
+        "examples/dialogs/src/Long.rv",
+        "examples/dialogs/src/Modes.rv",
+        "examples/dialogs/src/Nested.rv",
+        "examples/dialogs/src/ResizeRtl.rv",
+        "examples/dialogs/src/TitleAction.rv",
+        "examples/dialogs/src/Trailing.rv",
+        "examples/dialogs/src/Triggerless.rv"
+      ],
+      "gallery": [
+        "apps/gallery/src/App.rv"
+      ],
+      "composedBy": []
+    },
+    "RDialogContent": {
+      "examples": [
+        "examples/dialogs/src/Actions.rv",
+        "examples/dialogs/src/Alert.rv",
+        "examples/dialogs/src/App.rv",
+        "examples/dialogs/src/Fluid.rv",
+        "examples/dialogs/src/Long.rv",
+        "examples/dialogs/src/ResizeRtl.rv",
+        "examples/dialogs/src/TitleAction.rv"
+      ],
+      "gallery": [
+        "apps/gallery/src/App.rv"
+      ],
+      "composedBy": []
+    },
+    "RDialogProvider": {
+      "examples": [
+        "examples/providers/src/Surfaces.rv"
+      ],
+      "gallery": [],
+      "composedBy": []
+    },
+    "RDialogSurface": {
+      "examples": [
+        "examples/dialogs/src/Actions.rv",
+        "examples/dialogs/src/Alert.rv",
+        "examples/dialogs/src/App.rv",
+        "examples/dialogs/src/Controlled.rv",
+        "examples/dialogs/src/Fluid.rv",
+        "examples/dialogs/src/Initial.rv",
+        "examples/dialogs/src/Interrupt.rv",
+        "examples/dialogs/src/Long.rv",
+        "examples/dialogs/src/Modes.rv",
+        "examples/dialogs/src/Nested.rv",
+        "examples/dialogs/src/ResizeRtl.rv",
+        "examples/dialogs/src/TitleAction.rv",
+        "examples/dialogs/src/Trailing.rv",
+        "examples/dialogs/src/Triggerless.rv"
+      ],
+      "gallery": [
+        "apps/gallery/src/App.rv"
+      ],
+      "composedBy": []
+    },
+    "RDialogTitle": {
+      "examples": [
+        "examples/dialogs/src/Actions.rv",
+        "examples/dialogs/src/Alert.rv",
+        "examples/dialogs/src/App.rv",
+        "examples/dialogs/src/Controlled.rv",
+        "examples/dialogs/src/Fluid.rv",
+        "examples/dialogs/src/Initial.rv",
+        "examples/dialogs/src/Interrupt.rv",
+        "examples/dialogs/src/Long.rv",
+        "examples/dialogs/src/Modes.rv",
+        "examples/dialogs/src/Nested.rv",
+        "examples/dialogs/src/ResizeRtl.rv",
+        "examples/dialogs/src/TitleAction.rv",
+        "examples/dialogs/src/Trailing.rv",
+        "examples/dialogs/src/Triggerless.rv",
+        "examples/providers/src/Surfaces.rv"
+      ],
+      "gallery": [
+        "apps/gallery/src/App.rv"
+      ],
+      "composedBy": []
+    },
+    "RDialogTrigger": {
+      "examples": [
+        "examples/dialogs/src/Actions.rv",
+        "examples/dialogs/src/Alert.rv",
+        "examples/dialogs/src/App.rv",
+        "examples/dialogs/src/Controlled.rv",
+        "examples/dialogs/src/Fluid.rv",
+        "examples/dialogs/src/Initial.rv",
+        "examples/dialogs/src/Interrupt.rv",
+        "examples/dialogs/src/Long.rv",
+        "examples/dialogs/src/Modes.rv",
+        "examples/dialogs/src/Nested.rv",
+        "examples/dialogs/src/ResizeRtl.rv",
+        "examples/dialogs/src/TitleAction.rv",
+        "examples/dialogs/src/Trailing.rv",
+        "examples/dialogs/src/Triggerless.rv"
+      ],
+      "gallery": [
+        "apps/gallery/src/App.rv"
+      ],
+      "composedBy": [
+        "crates/rufluent/src/RDialog.rv"
+      ]
+    },
+    "RDisplay": {
+      "examples": [
+        "examples/typography/src/App.rv"
+      ],
+      "gallery": [
+        "apps/gallery/src/App.rv"
+      ],
+      "composedBy": []
+    },
+    "RDivider": {
+      "examples": [
+        "examples/dividers/src/App.rv"
+      ],
+      "gallery": [
+        "apps/gallery/src/App.rv"
+      ],
+      "composedBy": [
+        "crates/rufluent/src/RNavDivider.rv",
+        "crates/rufluent/src/RToolbarDivider.rv"
+      ]
+    },
+    "RDrawer": {
+      "examples": [
+        "examples/drawers/src/Controlled.rv"
+      ],
+      "gallery": [
+        "apps/gallery/src/App.rv"
+      ],
+      "composedBy": []
+    },
+    "RDrawerBody": {
+      "examples": [
+        "examples/drawers/src/App.rv",
+        "examples/drawers/src/Controlled.rv",
+        "examples/drawers/src/Lifecycle.rv",
+        "examples/drawers/src/Overlay.rv"
+      ],
+      "gallery": [
+        "apps/gallery/src/App.rv"
+      ],
+      "composedBy": []
+    },
+    "RDrawerFooter": {
+      "examples": [
+        "examples/drawers/src/App.rv",
+        "examples/drawers/src/Controlled.rv",
+        "examples/drawers/src/Overlay.rv",
+        "examples/providers/src/Surfaces.rv"
+      ],
+      "gallery": [
+        "apps/gallery/src/App.rv"
+      ],
+      "composedBy": [
+        "crates/rufluent/src/RNavDrawerFooter.rv"
+      ]
+    },
+    "RDrawerHeader": {
+      "examples": [
+        "examples/drawers/src/App.rv",
+        "examples/drawers/src/Controlled.rv",
+        "examples/drawers/src/Overlay.rv",
+        "examples/providers/src/Surfaces.rv"
+      ],
+      "gallery": [
+        "apps/gallery/src/App.rv"
+      ],
+      "composedBy": [
+        "crates/rufluent/src/RNavDrawerHeader.rv"
+      ]
+    },
+    "RDrawerHeaderNavigation": {
+      "examples": [
+        "examples/drawers/src/App.rv"
+      ],
+      "gallery": [
+        "apps/gallery/src/App.rv"
+      ],
+      "composedBy": []
+    },
+    "RDrawerHeaderTitle": {
+      "examples": [
+        "examples/drawers/src/App.rv",
+        "examples/drawers/src/Controlled.rv",
+        "examples/drawers/src/Overlay.rv",
+        "examples/providers/src/Surfaces.rv"
+      ],
+      "gallery": [
+        "apps/gallery/src/App.rv"
+      ],
+      "composedBy": []
+    },
+    "RDrawerProvider": {
+      "examples": [
+        "examples/providers/src/Surfaces.rv"
+      ],
+      "gallery": [],
+      "composedBy": []
+    },
+    "RDropdown": {
+      "examples": [
+        "examples/comboboxes/src/Tabs.rv",
+        "examples/dropdowns/src/App.rv",
+        "examples/dropdowns/src/Controlled.rv",
+        "examples/dropdowns/src/Narrow.rv",
+        "examples/dropdowns/src/Styles.rv",
+        "examples/fields/src/EditorColumn.rv"
+      ],
+      "gallery": [
+        "apps/gallery/src/App.rv"
+      ],
+      "composedBy": []
+    },
+    "REmptySwatch": {
+      "examples": [
+        "examples/swatches/src/Media.rv"
+      ],
+      "gallery": [
+        "apps/gallery/src/App.rv"
+      ],
+      "composedBy": []
+    },
+    "RField": {
+      "examples": [
+        "examples/cards/src/Direction.rv",
+        "examples/fields/src/App.rv",
+        "examples/providers/src/Identity.rv"
+      ],
+      "gallery": [
+        "apps/gallery/src/App.rv",
+        "apps/gallery/src/ReviewNote.rv"
+      ],
+      "composedBy": []
+    },
+    "RFieldContextProvider": {
+      "examples": [
+        "examples/providers/src/Form.rv"
+      ],
+      "gallery": [
+        "apps/gallery/src/App.rv"
+      ],
+      "composedBy": []
+    },
+    "RFlatTree": {
+      "examples": [
+        "examples/tree/src/Flat.rv",
+        "examples/tree/src/FlatSmall.rv"
+      ],
+      "gallery": [
+        "apps/gallery/src/App.rv"
+      ],
+      "composedBy": []
+    },
+    "RFlatTreeItem": {
+      "examples": [
+        "examples/tree/src/Flat.rv",
+        "examples/tree/src/FlatSmall.rv"
+      ],
+      "gallery": [
+        "apps/gallery/src/App.rv"
+      ],
+      "composedBy": []
+    },
+    "RFluentProvider": {
+      "examples": [
+        "examples/avatar-groups/src/App.rv",
+        "examples/avatar-groups/src/Controlled.rv",
+        "examples/avatar-groups/src/Counts.rv",
+        "examples/avatar-groups/src/Direction.rv",
+        "examples/avatar-groups/src/Initial.rv",
+        "examples/avatar-groups/src/Local.rv",
+        "examples/avatar-groups/src/Overflow.rv",
+        "examples/badges/src/Direction.rv",
+        "examples/button-icons/src/App.rv",
+        "examples/button-icons/src/Direction.rv",
+        "examples/button-icons/src/Targets.rv",
+        "examples/buttons/src/Wrapping.rv",
+        "examples/cards/src/Corners.rv",
+        "examples/cards/src/Direction.rv",
+        "examples/cards/src/Edges.rv",
+        "examples/carousel/src/App.rv",
+        "examples/carousel/src/Autoplay.rv",
+        "examples/carousel/src/Circular.rv",
+        "examples/carousel/src/Images.rv",
+        "examples/carousel/src/Locked.rv",
+        "examples/checkboxes/src/App.rv",
+        "examples/checkboxes/src/Direction.rv",
+        "examples/color-sliders/src/Alpha.rv",
+        "examples/color-sliders/src/App.rv",
+        "examples/color-sliders/src/Area.rv",
+        "examples/color-sliders/src/AreaLocked.rv",
+        "examples/color-sliders/src/Disabled.rv",
+        "examples/color-sliders/src/Locked.rv",
+        "examples/color-sliders/src/Standalone.rv",
+        "examples/color-sliders/src/Vertical.rv",
+        "examples/comboboxes/src/Activation.rv",
+        "examples/comboboxes/src/App.rv",
+        "examples/comboboxes/src/Composition.rv",
+        "examples/comboboxes/src/ControlledEdge.rv",
+        "examples/comboboxes/src/Freeform.rv",
+        "examples/comboboxes/src/Interleave.rv",
+        "examples/comboboxes/src/InterleaveDisabled.rv",
+        "examples/comboboxes/src/Multiple.rv",
+        "examples/comboboxes/src/Navigation.rv",
+        "examples/comboboxes/src/Replacement.rv",
+        "examples/comboboxes/src/Revision.rv",
+        "examples/comboboxes/src/Tabs.rv",
+        "examples/comboboxes/src/ToggleDisabled.rv",
+        "examples/compound/src/App.rv",
+        "examples/compound/src/Direction.rv",
+        "examples/datagrids/src/App.rv",
+        "examples/datagrids/src/Controlled.rv",
+        "examples/datagrids/src/ExtraSmall.rv",
+        "examples/datagrids/src/Intrinsic.rv",
+        "examples/datagrids/src/Multiple.rv",
+        "examples/datagrids/src/Narrow.rv",
+        "examples/datagrids/src/Single.rv",
+        "examples/datagrids/src/Small.rv",
+        "examples/datagrids/src/SortFiles.rv",
+        "examples/dialogs/src/ResizeRtl.rv",
+        "examples/dropdowns/src/App.rv",
+        "examples/dropdowns/src/Controlled.rv",
+        "examples/dropdowns/src/Narrow.rv",
+        "examples/dropdowns/src/Styles.rv",
+        "examples/fields/src/Direction.rv",
+        "examples/images/src/App.rv",
+        "examples/info/src/App.rv",
+        "examples/info/src/Controlled.rv",
+        "examples/info/src/Events.rv",
+        "examples/info/src/Initial.rv",
+        "examples/inputs/src/Tabs.rv",
+        "examples/links/src/App.rv",
+        "examples/listboxes/src/App.rv",
+        "examples/listboxes/src/Controlled.rv",
+        "examples/listboxes/src/Direction.rv",
+        "examples/lists/src/App.rv",
+        "examples/lists/src/Controlled.rv",
+        "examples/lists/src/Switching.rv",
+        "examples/menu-buttons/src/Activation.rv",
+        "examples/menu-buttons/src/App.rv",
+        "examples/menu-buttons/src/Availability.rv",
+        "examples/menus/src/Bidi.rv",
+        "examples/menus/src/BidiShortcuts.rv",
+        "examples/menus/src/ButtonLabels.rv",
+        "examples/menus/src/Content.rv",
+        "examples/menus/src/Direction.rv",
+        "examples/menus/src/ExpandedButtons.rv",
+        "examples/menus/src/Headings.rv",
+        "examples/menus/src/Indicators.rv",
+        "examples/menus/src/Localized.rv",
+        "examples/menus/src/Marks.rv",
+        "examples/menus/src/MessageActions.rv",
+        "examples/menus/src/PopupChild.rv",
+        "examples/menus/src/PopupCorners.rv",
+        "examples/menus/src/PopupDirection.rv",
+        "examples/menus/src/PopupEdges.rv",
+        "examples/menus/src/PopupGroup.rv",
+        "examples/menus/src/PopupHeading.rv",
+        "examples/menus/src/PopupResize.rv",
+        "examples/menus/src/PopupTriggerDetails.rv",
+        "examples/menus/src/PopupWrapped.rv",
+        "examples/menus/src/Sections.rv",
+        "examples/menus/src/Selectable.rv",
+        "examples/menus/src/Shortcuts.rv",
+        "examples/menus/src/SplitActions.rv",
+        "examples/menus/src/SplitCaptions.rv",
+        "examples/menus/src/SplitLinks.rv",
+        "examples/menus/src/SubmenuLabels.rv",
+        "examples/menus/src/Subtitles.rv",
+        "examples/menus/src/TriggerPairs.rv",
+        "examples/menus/src/Wrapping.rv",
+        "examples/nav/src/App.rv",
+        "examples/nav/src/Apps.rv",
+        "examples/nav/src/Categories.rv",
+        "examples/nav/src/CategoryMotion.rv",
+        "examples/nav/src/Controlled.rv",
+        "examples/nav/src/Direction.rv",
+        "examples/nav/src/Drawer.rv",
+        "examples/nav/src/DrawerDirection.rv",
+        "examples/nav/src/Exclusive.rv",
+        "examples/nav/src/Hover.rv",
+        "examples/nav/src/Locked.rv",
+        "examples/nav/src/Small.rv",
+        "examples/nav/src/Split.rv",
+        "examples/nav/src/SplitLife.rv",
+        "examples/nav/src/SplitMotion.rv",
+        "examples/nav/src/SplitToggle.rv",
+        "examples/nav/src/Tabbable.rv",
+        "examples/overflow/src/App.rv",
+        "examples/overflow/src/Insert.rv",
+        "examples/overflow/src/Start.rv",
+        "examples/overflow/src/Vertical.rv",
+        "examples/popovers/src/Edges.rv",
+        "examples/popovers/src/Inline.rv",
+        "examples/popovers/src/Scroll.rv",
+        "examples/providers/src/Announce.rv",
+        "examples/providers/src/App.rv",
+        "examples/providers/src/BoxScopes.rv",
+        "examples/providers/src/Default.rv",
+        "examples/providers/src/Direct.rv",
+        "examples/providers/src/Form.rv",
+        "examples/providers/src/Gap.rv",
+        "examples/providers/src/GridScopes.rv",
+        "examples/providers/src/Identity.rv",
+        "examples/providers/src/Labels.rv",
+        "examples/providers/src/MenuScopes.rv",
+        "examples/providers/src/Navigation.rv",
+        "examples/providers/src/Options.rv",
+        "examples/providers/src/Pages.rv",
+        "examples/providers/src/Portal.rv",
+        "examples/providers/src/Presence.rv",
+        "examples/providers/src/ReviewPages.rv",
+        "examples/providers/src/Sections.rv",
+        "examples/providers/src/Stars.rv",
+        "examples/providers/src/Surfaces.rv",
+        "examples/providers/src/TreeScopes.rv",
+        "examples/radios/src/App.rv",
+        "examples/ratings/src/App.rv",
+        "examples/ratings/src/Direction.rv",
+        "examples/ratings/src/Interactive.rv",
+        "examples/search/src/App.rv",
+        "examples/search/src/Events.rv",
+        "examples/selects/src/App.rv",
+        "examples/selects/src/Tabs.rv",
+        "examples/sliders/src/App.rv",
+        "examples/spins/src/App.rv",
+        "examples/spins/src/Bindings.rv",
+        "examples/spins/src/HoldModel.rv",
+        "examples/spins/src/Precision.rv",
+        "examples/split-buttons/src/App.rv",
+        "examples/split-buttons/src/Direction.rv",
+        "examples/split-buttons/src/MessageActions.rv",
+        "examples/split-buttons/src/Wrapping.rv",
+        "examples/swatches/src/App.rv",
+        "examples/swatches/src/Grid.rv",
+        "examples/swatches/src/Media.rv",
+        "examples/swatches/src/Sizes.rv",
+        "examples/swatches/src/Tab.rv",
+        "examples/switches/src/App.rv",
+        "examples/tables/src/Actions.rv",
+        "examples/tables/src/App.rv",
+        "examples/tables/src/Appearance.rv",
+        "examples/tables/src/Avatars.rv",
+        "examples/tables/src/Contexts.rv",
+        "examples/tables/src/Layout.rv",
+        "examples/tables/src/Resize.rv",
+        "examples/tables/src/ResizeDirection.rv",
+        "examples/tables/src/Selection.rv",
+        "examples/tables/src/Sort.rv",
+        "examples/tabs/src/Direction.rv",
+        "examples/tag-picker/src/App.rv",
+        "examples/tag-picker/src/Button.rv",
+        "examples/tag-picker/src/Details.rv",
+        "examples/tag-picker/src/Directory.rv",
+        "examples/tag-picker/src/Dismiss.rv",
+        "examples/tag-picker/src/Locked.rv",
+        "examples/tag-picker/src/Replacement.rv",
+        "examples/tag-picker/src/Variants.rv",
+        "examples/tag-picker/src/Widths.rv",
+        "examples/tags/src/Actions.rv",
+        "examples/tags/src/App.rv",
+        "examples/tags/src/Compact.rv",
+        "examples/tags/src/Controlled.rv",
+        "examples/tags/src/Direction.rv",
+        "examples/tags/src/Removal.rv",
+        "examples/teaching/src/App.rv",
+        "examples/teaching/src/Brand.rv",
+        "examples/teaching/src/Count.rv",
+        "examples/teaching/src/Steps.rv",
+        "examples/themes/src/App.rv",
+        "examples/themes/src/Choices.rv",
+        "examples/toast/src/App.rv",
+        "examples/toast/src/Direction.rv",
+        "examples/toast/src/Durations.rv",
+        "examples/toast/src/Live.rv",
+        "examples/toast/src/Placement.rv",
+        "examples/toast/src/Timed.rv",
+        "examples/toolbars/src/App.rv",
+        "examples/toolbars/src/Choices.rv",
+        "examples/toolbars/src/Reentry.rv",
+        "examples/toolbars/src/Wrapping.rv",
+        "examples/tooltips/src/Arrow.rv",
+        "examples/tooltips/src/Direction.rv",
+        "examples/tooltips/src/HintColumn.rv",
+        "examples/tooltips/src/Reflow.rv",
+        "examples/tree/src/App.rv",
+        "examples/tree/src/Both.rv",
+        "examples/tree/src/Controlled.rv",
+        "examples/tree/src/Direction.rv",
+        "examples/tree/src/Flat.rv",
+        "examples/tree/src/FlatSmall.rv",
+        "examples/tree/src/Locked.rv",
+        "examples/tree/src/Multiple.rv",
+        "examples/tree/src/Persona.rv",
+        "examples/tree/src/PersonaSmall.rv",
+        "examples/tree/src/Reset.rv",
+        "examples/tree/src/Shared.rv",
+        "examples/tree/src/Single.rv",
+        "examples/tree/src/Small.rv"
+      ],
+      "gallery": [
+        "apps/gallery/src/App.rv"
+      ],
+      "composedBy": [
+        "crates/rufluent/src/RHighContrast.rv",
+        "crates/rufluent/src/RTheme.rv"
+      ]
+    },
+    "RHamburger": {
+      "examples": [
+        "examples/nav/src/Apps.rv"
+      ],
+      "gallery": [
+        "apps/gallery/src/App.rv"
+      ],
+      "composedBy": []
+    },
+    "RHighContrast": {
+      "examples": [
+        "examples/themes/src/App.rv"
+      ],
+      "gallery": [],
+      "composedBy": []
+    },
+    "RIcon": {
+      "examples": [
+        "examples/button-icons/src/Targets.rv",
+        "examples/icons/src/App.rv"
+      ],
+      "gallery": [
+        "apps/gallery/src/App.rv"
+      ],
+      "composedBy": []
+    },
+    "RIdPrefixProvider": {
+      "examples": [
+        "examples/providers/src/Identity.rv"
+      ],
+      "gallery": [
+        "apps/gallery/src/App.rv"
+      ],
+      "composedBy": []
+    },
+    "RImage": {
+      "examples": [
+        "examples/images/src/App.rv"
+      ],
+      "gallery": [
+        "apps/gallery/src/App.rv"
+      ],
+      "composedBy": []
+    },
+    "RImageSwatch": {
+      "examples": [
+        "examples/swatches/src/Media.rv"
+      ],
+      "gallery": [
+        "apps/gallery/src/App.rv"
+      ],
+      "composedBy": []
+    },
+    "RInfoButton": {
+      "examples": [
+        "examples/info/src/App.rv",
+        "examples/info/src/Controlled.rv",
+        "examples/info/src/Events.rv",
+        "examples/info/src/Initial.rv"
+      ],
+      "gallery": [
+        "apps/gallery/src/SizePreview.rv"
+      ],
+      "composedBy": [
+        "crates/rufluent/src/RInfoLabel.rv"
+      ]
+    },
+    "RInfoLabel": {
+      "examples": [
+        "examples/info/src/App.rv",
+        "examples/info/src/Events.rv"
+      ],
+      "gallery": [
+        "apps/gallery/src/App.rv"
+      ],
+      "composedBy": []
+    },
+    "RInlineDrawer": {
+      "examples": [
+        "examples/drawers/src/App.rv",
+        "examples/drawers/src/Lifecycle.rv"
+      ],
+      "gallery": [
+        "apps/gallery/src/App.rv"
+      ],
+      "composedBy": [
+        "crates/rufluent/src/RDrawer.rv",
+        "crates/rufluent/src/RNavDrawer.rv"
+      ]
+    },
+    "RInput": {
+      "examples": [
+        "examples/cards/src/Direction.rv",
+        "examples/events/src/App.rv",
+        "examples/events/src/EditingKeys.rv",
+        "examples/events/src/Feedback.rv",
+        "examples/events/src/ValueWrite.rv",
+        "examples/fields/src/App.rv",
+        "examples/inputs/src/App.rv",
+        "examples/inputs/src/Tabs.rv",
+        "examples/pilot/src/App.rv",
+        "examples/providers/src/Form.rv",
+        "examples/providers/src/Identity.rv"
+      ],
+      "gallery": [
+        "apps/gallery/src/App.rv",
+        "apps/gallery/src/ReviewNote.rv"
+      ],
+      "composedBy": []
+    },
+    "RInteractionTag": {
+      "examples": [
+        "examples/tags/src/Actions.rv",
+        "examples/tags/src/App.rv",
+        "examples/tags/src/Compact.rv",
+        "examples/tags/src/Controlled.rv",
+        "examples/tags/src/Removal.rv",
+        "examples/tags/src/TagColumn.rv"
+      ],
+      "gallery": [
+        "apps/gallery/src/App.rv"
+      ],
+      "composedBy": []
+    },
+    "RInteractionTagPrimary": {
+      "examples": [
+        "examples/tags/src/Actions.rv",
+        "examples/tags/src/App.rv",
+        "examples/tags/src/Compact.rv",
+        "examples/tags/src/Controlled.rv",
+        "examples/tags/src/Removal.rv",
+        "examples/tags/src/TagColumn.rv"
+      ],
+      "gallery": [
+        "apps/gallery/src/App.rv"
+      ],
+      "composedBy": []
+    },
+    "RInteractionTagSecondary": {
+      "examples": [
+        "examples/tags/src/Actions.rv",
+        "examples/tags/src/App.rv",
+        "examples/tags/src/Compact.rv",
+        "examples/tags/src/Removal.rv",
+        "examples/tags/src/TagColumn.rv"
+      ],
+      "gallery": [
+        "apps/gallery/src/App.rv"
+      ],
+      "composedBy": []
+    },
+    "RLabel": {
+      "examples": [
+        "examples/fields/src/EditorColumn.rv",
+        "examples/labels/src/App.rv"
+      ],
+      "gallery": [
+        "apps/gallery/src/App.rv"
+      ],
+      "composedBy": [
+        "crates/rufluent/src/RCheckbox.rv",
+        "crates/rufluent/src/RField.rv",
+        "crates/rufluent/src/RInfoLabel.rv",
+        "crates/rufluent/src/RRadio.rv",
+        "crates/rufluent/src/RSwitch.rv"
+      ]
+    },
+    "RLargeTitle": {
+      "examples": [
+        "examples/typography/src/App.rv"
+      ],
+      "gallery": [
+        "apps/gallery/src/App.rv"
+      ],
+      "composedBy": []
+    },
+    "RLink": {
+      "examples": [
+        "examples/links/src/App.rv"
+      ],
+      "gallery": [
+        "apps/gallery/src/App.rv"
+      ],
+      "composedBy": []
+    },
+    "RList": {
+      "examples": [
+        "examples/lists/src/App.rv",
+        "examples/lists/src/Controlled.rv",
+        "examples/lists/src/Switching.rv"
+      ],
+      "gallery": [
+        "apps/gallery/src/App.rv"
+      ],
+      "composedBy": []
+    },
+    "RListItem": {
+      "examples": [
+        "examples/lists/src/App.rv",
+        "examples/lists/src/Controlled.rv",
+        "examples/lists/src/Switching.rv"
+      ],
+      "gallery": [
+        "apps/gallery/src/App.rv"
+      ],
+      "composedBy": []
+    },
+    "RListbox": {
+      "examples": [
+        "examples/cards/src/EdgeColumn.rv",
+        "examples/listboxes/src/App.rv",
+        "examples/listboxes/src/Choices.rv",
+        "examples/listboxes/src/Controlled.rv"
+      ],
+      "gallery": [
+        "apps/gallery/src/App.rv"
+      ],
+      "composedBy": []
+    },
+    "RListboxProvider": {
+      "examples": [
+        "examples/providers/src/BoxScopes.rv"
+      ],
+      "gallery": [],
+      "composedBy": []
+    },
+    "RMenu": {
+      "examples": [
+        "examples/menus/src/App.rv",
+        "examples/menus/src/ChoiceDetails.rv",
+        "examples/menus/src/Choices.rv",
+        "examples/menus/src/Controlled.rv",
+        "examples/menus/src/ControlledSwitches.rv",
+        "examples/menus/src/Details.rv",
+        "examples/menus/src/EdgeActions.rv",
+        "examples/menus/src/Groups.rv",
+        "examples/menus/src/Links.rv",
+        "examples/menus/src/Nested.rv",
+        "examples/menus/src/Persist.rv",
+        "examples/menus/src/PersistChoices.rv",
+        "examples/menus/src/PopupChild.rv",
+        "examples/menus/src/PopupDirection.rv",
+        "examples/menus/src/PopupGroup.rv",
+        "examples/menus/src/PopupHeading.rv",
+        "examples/menus/src/PopupTriggerDetails.rv",
+        "examples/menus/src/PopupWrapped.rv",
+        "examples/menus/src/Search.rv",
+        "examples/menus/src/Split.rv",
+        "examples/menus/src/SplitCaptionColumn.rv",
+        "examples/menus/src/SplitLinkColumn.rv",
+        "examples/menus/src/SplitMultiline.rv",
+        "examples/menus/src/SplitNested.rv",
+        "examples/menus/src/SubTrigger.rv",
+        "examples/menus/src/SwitchDetails.rv",
+        "examples/menus/src/Switches.rv",
+        "examples/menus/src/TriggerPairColumn.rv"
+      ],
+      "gallery": [
+        "apps/gallery/src/App.rv"
+      ],
+      "composedBy": []
+    },
+    "RMenuButton": {
+      "examples": [
+        "examples/menu-buttons/src/Activation.rv",
+        "examples/menu-buttons/src/App.rv",
+        "examples/menu-buttons/src/Availability.rv",
+        "examples/menus/src/ButtonLabelColumn.rv",
+        "examples/menus/src/ExpandedButtonColumn.rv",
+        "examples/menus/src/MenuColumn.rv",
+        "examples/menus/src/MessageActionColumn.rv"
+      ],
+      "gallery": [
+        "apps/gallery/src/App.rv"
+      ],
+      "composedBy": [
+        "crates/rufluent/src/RMenuTrigger.rv",
+        "crates/rufluent/src/RSplitButton.rv"
+      ]
+    },
+    "RMenuDivider": {
+      "examples": [
+        "examples/menus/src/App.rv",
+        "examples/menus/src/ChoiceDetails.rv",
+        "examples/menus/src/Choices.rv",
+        "examples/menus/src/Details.rv",
+        "examples/menus/src/Groups.rv",
+        "examples/menus/src/Links.rv",
+        "examples/menus/src/Nested.rv",
+        "examples/menus/src/Persist.rv",
+        "examples/menus/src/PersistChoices.rv",
+        "examples/menus/src/Search.rv",
+        "examples/menus/src/SectionColumn.rv",
+        "examples/menus/src/Split.rv",
+        "examples/menus/src/SplitMultiline.rv",
+        "examples/menus/src/SplitNested.rv",
+        "examples/menus/src/SwitchDetails.rv",
+        "examples/menus/src/Switches.rv"
+      ],
+      "gallery": [
+        "apps/gallery/src/App.rv"
+      ],
+      "composedBy": []
+    },
+    "RMenuGroup": {
+      "examples": [
+        "examples/menus/src/GroupNames.rv",
+        "examples/menus/src/Groups.rv",
+        "examples/menus/src/HeadingColumn.rv",
+        "examples/menus/src/PopupGroup.rv",
+        "examples/menus/src/PopupHeading.rv",
+        "examples/menus/src/SectionColumn.rv"
+      ],
+      "gallery": [
+        "apps/gallery/src/App.rv"
+      ],
+      "composedBy": []
+    },
+    "RMenuGroupContextProvider": {
+      "examples": [
+        "examples/providers/src/Labels.rv"
+      ],
+      "gallery": [],
+      "composedBy": []
+    },
+    "RMenuGroupHeader": {
+      "examples": [
+        "examples/menus/src/GroupNames.rv",
+        "examples/menus/src/Groups.rv",
+        "examples/menus/src/HeadingColumn.rv",
+        "examples/menus/src/PopupHeading.rv",
+        "examples/menus/src/SectionColumn.rv",
+        "examples/providers/src/Labels.rv"
+      ],
+      "gallery": [
+        "apps/gallery/src/App.rv"
+      ],
+      "composedBy": []
+    },
+    "RMenuItem": {
+      "examples": [
+        "examples/menus/src/App.rv",
+        "examples/menus/src/BidiColumn.rv",
+        "examples/menus/src/BidiShortcutColumn.rv",
+        "examples/menus/src/ContentColumn.rv",
+        "examples/menus/src/Details.rv",
+        "examples/menus/src/EdgeActions.rv",
+        "examples/menus/src/GroupNames.rv",
+        "examples/menus/src/Groups.rv",
+        "examples/menus/src/HeadingColumn.rv",
+        "examples/menus/src/IndicatorColumn.rv",
+        "examples/menus/src/ItemNames.rv",
+        "examples/menus/src/LocaleColumn.rv",
+        "examples/menus/src/MarkColumn.rv",
+        "examples/menus/src/MenuColumn.rv",
+        "examples/menus/src/Nested.rv",
+        "examples/menus/src/Persist.rv",
+        "examples/menus/src/PopupChild.rv",
+        "examples/menus/src/PopupDirection.rv",
+        "examples/menus/src/PopupGroup.rv",
+        "examples/menus/src/PopupHeading.rv",
+        "examples/menus/src/PopupTriggerDetails.rv",
+        "examples/menus/src/PopupWrapped.rv",
+        "examples/menus/src/Search.rv",
+        "examples/menus/src/SectionColumn.rv",
+        "examples/menus/src/ShortcutColumn.rv",
+        "examples/menus/src/Split.rv",
+        "examples/menus/src/SplitActionColumn.rv",
+        "examples/menus/src/SplitCaptionColumn.rv",
+        "examples/menus/src/SplitLinkColumn.rv",
+        "examples/menus/src/SplitMultiline.rv",
+        "examples/menus/src/SplitNested.rv",
+        "examples/menus/src/SubtitleColumn.rv",
+        "examples/menus/src/TriggerPairColumn.rv",
+        "examples/menus/src/WrappedColumn.rv",
+        "examples/providers/src/MenuScopes.rv",
+        "examples/providers/src/ReviewPages.rv"
+      ],
+      "gallery": [
+        "apps/gallery/src/App.rv"
+      ],
+      "composedBy": [
+        "crates/rufluent/src/RMenuItemCheckbox.rv",
+        "crates/rufluent/src/RMenuItemRadio.rv",
+        "crates/rufluent/src/RMenuItemSwitch.rv",
+        "crates/rufluent/src/RMenuSubTrigger.rv"
+      ]
+    },
+    "RMenuItemCheckbox": {
+      "examples": [
+        "examples/menus/src/ChoiceDetails.rv",
+        "examples/menus/src/Choices.rv",
+        "examples/menus/src/ContentColumn.rv",
+        "examples/menus/src/Controlled.rv",
+        "examples/menus/src/LocaleColumn.rv",
+        "examples/menus/src/MarkColumn.rv",
+        "examples/menus/src/MenuColumn.rv",
+        "examples/menus/src/PersistChoices.rv",
+        "examples/menus/src/SectionColumn.rv",
+        "examples/menus/src/SelectableColumn.rv"
+      ],
+      "gallery": [
+        "apps/gallery/src/App.rv"
+      ],
+      "composedBy": []
+    },
+    "RMenuItemLink": {
+      "examples": [
+        "examples/menus/src/BidiColumn.rv",
+        "examples/menus/src/BidiShortcutColumn.rv",
+        "examples/menus/src/ContentColumn.rv",
+        "examples/menus/src/Links.rv",
+        "examples/menus/src/LocaleColumn.rv",
+        "examples/menus/src/MarkColumn.rv",
+        "examples/menus/src/MenuColumn.rv",
+        "examples/menus/src/PersistChoices.rv",
+        "examples/menus/src/SectionColumn.rv",
+        "examples/menus/src/ShortcutColumn.rv",
+        "examples/menus/src/SplitCaptionColumn.rv",
+        "examples/menus/src/SplitLinkColumn.rv",
+        "examples/menus/src/WrappedColumn.rv"
+      ],
+      "gallery": [
+        "apps/gallery/src/App.rv"
+      ],
+      "composedBy": []
+    },
+    "RMenuItemRadio": {
+      "examples": [
+        "examples/menus/src/ChoiceDetails.rv",
+        "examples/menus/src/Choices.rv",
+        "examples/menus/src/ContentColumn.rv",
+        "examples/menus/src/Controlled.rv",
+        "examples/menus/src/ControlledSwitches.rv",
+        "examples/menus/src/MarkColumn.rv",
+        "examples/menus/src/MenuColumn.rv",
+        "examples/menus/src/PersistChoices.rv",
+        "examples/menus/src/SectionColumn.rv",
+        "examples/menus/src/SelectableColumn.rv",
+        "examples/menus/src/SwitchDetails.rv",
+        "examples/menus/src/Switches.rv"
+      ],
+      "gallery": [
+        "apps/gallery/src/App.rv"
+      ],
+      "composedBy": []
+    },
+    "RMenuItemSwitch": {
+      "examples": [
+        "examples/menus/src/ContentColumn.rv",
+        "examples/menus/src/ControlledSwitches.rv",
+        "examples/menus/src/MenuColumn.rv",
+        "examples/menus/src/PersistChoices.rv",
+        "examples/menus/src/SectionColumn.rv",
+        "examples/menus/src/SelectableColumn.rv",
+        "examples/menus/src/SwitchDetails.rv",
+        "examples/menus/src/Switches.rv"
+      ],
+      "gallery": [
+        "apps/gallery/src/App.rv"
+      ],
+      "composedBy": []
+    },
+    "RMenuList": {
+      "examples": [
+        "examples/menus/src/App.rv",
+        "examples/menus/src/BidiColumn.rv",
+        "examples/menus/src/BidiShortcutColumn.rv",
+        "examples/menus/src/ChoiceDetails.rv",
+        "examples/menus/src/Choices.rv",
+        "examples/menus/src/ContentColumn.rv",
+        "examples/menus/src/Controlled.rv",
+        "examples/menus/src/ControlledSwitches.rv",
+        "examples/menus/src/Details.rv",
+        "examples/menus/src/EdgeActions.rv",
+        "examples/menus/src/GroupNames.rv",
+        "examples/menus/src/Groups.rv",
+        "examples/menus/src/HeadingColumn.rv",
+        "examples/menus/src/IndicatorColumn.rv",
+        "examples/menus/src/ItemNames.rv",
+        "examples/menus/src/Links.rv",
+        "examples/menus/src/LocaleColumn.rv",
+        "examples/menus/src/MarkColumn.rv",
+        "examples/menus/src/MenuColumn.rv",
+        "examples/menus/src/Nested.rv",
+        "examples/menus/src/Persist.rv",
+        "examples/menus/src/PersistChoices.rv",
+        "examples/menus/src/PopupChild.rv",
+        "examples/menus/src/PopupDirection.rv",
+        "examples/menus/src/PopupGroup.rv",
+        "examples/menus/src/PopupHeading.rv",
+        "examples/menus/src/PopupTriggerDetails.rv",
+        "examples/menus/src/PopupWrapped.rv",
+        "examples/menus/src/Search.rv",
+        "examples/menus/src/SectionColumn.rv",
+        "examples/menus/src/SelectableColumn.rv",
+        "examples/menus/src/ShortcutColumn.rv",
+        "examples/menus/src/Split.rv",
+        "examples/menus/src/SplitActionColumn.rv",
+        "examples/menus/src/SplitCaptionColumn.rv",
+        "examples/menus/src/SplitLinkColumn.rv",
+        "examples/menus/src/SplitMultiline.rv",
+        "examples/menus/src/SplitNested.rv",
+        "examples/menus/src/SubTrigger.rv",
+        "examples/menus/src/SubmenuLabelColumn.rv",
+        "examples/menus/src/SubtitleColumn.rv",
+        "examples/menus/src/SwitchDetails.rv",
+        "examples/menus/src/Switches.rv",
+        "examples/menus/src/TriggerPairColumn.rv",
+        "examples/menus/src/WrappedColumn.rv",
+        "examples/providers/src/ReviewPages.rv"
+      ],
+      "gallery": [
+        "apps/gallery/src/App.rv"
+      ],
+      "composedBy": []
+    },
+    "RMenuListProvider": {
+      "examples": [
+        "examples/providers/src/MenuScopes.rv"
+      ],
+      "gallery": [],
+      "composedBy": []
+    },
+    "RMenuPopover": {
+      "examples": [
+        "examples/providers/src/ReviewPages.rv"
+      ],
+      "gallery": [],
+      "composedBy": [
+        "crates/rufluent/src/RMenu.rv"
+      ]
+    },
+    "RMenuProvider": {
+      "examples": [
+        "examples/providers/src/MenuScopes.rv"
+      ],
+      "gallery": [],
+      "composedBy": []
+    },
+    "RMenuSplitGroup": {
+      "examples": [
+        "examples/menus/src/MenuColumn.rv",
+        "examples/menus/src/Split.rv",
+        "examples/menus/src/SplitActionColumn.rv",
+        "examples/menus/src/SplitCaptionColumn.rv",
+        "examples/menus/src/SplitLinkColumn.rv",
+        "examples/menus/src/SplitMultiline.rv",
+        "examples/menus/src/SplitNested.rv",
+        "examples/menus/src/TriggerPairColumn.rv"
+      ],
+      "gallery": [
+        "apps/gallery/src/App.rv"
+      ],
+      "composedBy": []
+    },
+    "RMenuSubTrigger": {
+      "examples": [
+        "examples/menus/src/IndicatorColumn.rv",
+        "examples/menus/src/SubTrigger.rv",
+        "examples/menus/src/SubmenuLabelColumn.rv",
+        "examples/menus/src/TriggerPairColumn.rv"
+      ],
+      "gallery": [],
+      "composedBy": [
+        "crates/rufluent/src/RMenu.rv"
+      ]
+    },
+    "RMenuTrigger": {
+      "examples": [
+        "examples/providers/src/ReviewPages.rv"
+      ],
+      "gallery": [],
+      "composedBy": [
+        "crates/rufluent/src/RMenu.rv"
+      ]
+    },
+    "RMenuTriggerContextProvider": {
+      "examples": [
+        "examples/providers/src/MenuScopes.rv"
+      ],
+      "gallery": [],
+      "composedBy": []
+    },
+    "RMessageBar": {
+      "examples": [
+        "examples/messages/src/App.rv",
+        "examples/messages/src/Update.rv",
+        "examples/toast/src/NoticeColumn.rv"
+      ],
+      "gallery": [
+        "apps/gallery/src/App.rv"
+      ],
+      "composedBy": []
+    },
+    "RMessageBarActions": {
+      "examples": [
+        "examples/menus/src/MessageActionColumn.rv",
+        "examples/messages/src/App.rv",
+        "examples/messages/src/Update.rv",
+        "examples/split-buttons/src/MessageActions.rv",
+        "examples/toast/src/NoticeColumn.rv"
+      ],
+      "gallery": [
+        "apps/gallery/src/App.rv"
+      ],
+      "composedBy": []
+    },
+    "RMessageBarBody": {
+      "examples": [
+        "examples/messages/src/App.rv",
+        "examples/messages/src/Update.rv",
+        "examples/toast/src/NoticeColumn.rv"
+      ],
+      "gallery": [
+        "apps/gallery/src/App.rv"
+      ],
+      "composedBy": []
+    },
+    "RMessageBarContextProvider": {
+      "examples": [
+        "examples/providers/src/Labels.rv"
+      ],
+      "gallery": [],
+      "composedBy": []
+    },
+    "RMessageBarGroup": {
+      "examples": [
+        "examples/messages/src/App.rv"
+      ],
+      "gallery": [
+        "apps/gallery/src/App.rv"
+      ],
+      "composedBy": []
+    },
+    "RMessageBarTitle": {
+      "examples": [
+        "examples/messages/src/App.rv",
+        "examples/messages/src/Update.rv",
+        "examples/providers/src/Labels.rv",
+        "examples/toast/src/NoticeColumn.rv"
+      ],
+      "gallery": [
+        "apps/gallery/src/App.rv"
+      ],
+      "composedBy": []
+    },
+    "RNav": {
+      "examples": [
+        "examples/nav/src/App.rv",
+        "examples/nav/src/Apps.rv",
+        "examples/nav/src/Categories.rv",
+        "examples/nav/src/CategoryMotion.rv",
+        "examples/nav/src/Controlled.rv",
+        "examples/nav/src/Exclusive.rv",
+        "examples/nav/src/Locked.rv",
+        "examples/nav/src/Small.rv",
+        "examples/nav/src/Split.rv",
+        "examples/nav/src/SplitLife.rv",
+        "examples/nav/src/SplitToggle.rv"
+      ],
+      "gallery": [
+        "apps/gallery/src/App.rv"
+      ],
+      "composedBy": [
+        "crates/rufluent/src/RNavDrawer.rv"
+      ]
+    },
+    "RNavCategory": {
+      "examples": [
+        "examples/nav/src/Categories.rv",
+        "examples/nav/src/CategoryMotion.rv",
+        "examples/nav/src/Exclusive.rv",
+        "examples/nav/src/Locked.rv"
+      ],
+      "gallery": [
+        "apps/gallery/src/App.rv"
+      ],
+      "composedBy": []
+    },
+    "RNavCategoryItem": {
+      "examples": [
+        "examples/nav/src/Categories.rv",
+        "examples/nav/src/CategoryMotion.rv",
+        "examples/nav/src/Exclusive.rv",
+        "examples/nav/src/Locked.rv",
+        "examples/nav/src/NavLinks.rv",
+        "examples/providers/src/Gap.rv",
+        "examples/providers/src/Navigation.rv"
+      ],
+      "gallery": [
+        "apps/gallery/src/App.rv"
+      ],
+      "composedBy": []
+    },
+    "RNavCategoryItemProvider": {
+      "examples": [
+        "examples/providers/src/Gap.rv",
+        "examples/providers/src/Navigation.rv"
+      ],
+      "gallery": [],
+      "composedBy": []
+    },
+    "RNavCategoryProvider": {
+      "examples": [
+        "examples/nav/src/NavLinks.rv",
+        "examples/nav/src/SplitMotion.rv",
+        "examples/providers/src/Gap.rv",
+        "examples/providers/src/Navigation.rv"
+      ],
+      "gallery": [],
+      "composedBy": []
+    },
+    "RNavDivider": {
+      "examples": [
+        "examples/nav/src/App.rv",
+        "examples/nav/src/Controlled.rv",
+        "examples/nav/src/Small.rv"
+      ],
+      "gallery": [
+        "apps/gallery/src/App.rv"
+      ],
+      "composedBy": []
+    },
+    "RNavDrawer": {
+      "examples": [
+        "examples/nav/src/Drawer.rv",
+        "examples/nav/src/DrawerDirection.rv",
+        "examples/nav/src/Tabbable.rv"
+      ],
+      "gallery": [
+        "apps/gallery/src/App.rv"
+      ],
+      "composedBy": []
+    },
+    "RNavDrawerBody": {
+      "examples": [
+        "examples/nav/src/Drawer.rv",
+        "examples/nav/src/DrawerDirection.rv",
+        "examples/nav/src/Tabbable.rv"
+      ],
+      "gallery": [
+        "apps/gallery/src/App.rv"
+      ],
+      "composedBy": []
+    },
+    "RNavDrawerFooter": {
+      "examples": [
+        "examples/nav/src/Drawer.rv",
+        "examples/nav/src/DrawerDirection.rv",
+        "examples/nav/src/Tabbable.rv"
+      ],
+      "gallery": [
+        "apps/gallery/src/App.rv"
+      ],
+      "composedBy": []
+    },
+    "RNavDrawerHeader": {
+      "examples": [
+        "examples/nav/src/Drawer.rv",
+        "examples/nav/src/DrawerDirection.rv",
+        "examples/nav/src/Tabbable.rv"
+      ],
+      "gallery": [
+        "apps/gallery/src/App.rv"
+      ],
+      "composedBy": []
+    },
+    "RNavItem": {
+      "examples": [
+        "examples/nav/src/App.rv",
+        "examples/nav/src/Categories.rv",
+        "examples/nav/src/Controlled.rv",
+        "examples/nav/src/Drawer.rv",
+        "examples/nav/src/DrawerDirection.rv",
+        "examples/nav/src/Exclusive.rv",
+        "examples/nav/src/Hover.rv",
+        "examples/nav/src/Locked.rv",
+        "examples/nav/src/NavLinks.rv",
+        "examples/nav/src/Small.rv",
+        "examples/nav/src/Split.rv",
+        "examples/nav/src/SplitLife.rv",
+        "examples/nav/src/SplitToggle.rv",
+        "examples/nav/src/Tabbable.rv",
+        "examples/providers/src/Gap.rv",
+        "examples/providers/src/Navigation.rv"
+      ],
+      "gallery": [
+        "apps/gallery/src/App.rv"
+      ],
+      "composedBy": [
+        "crates/rufluent/src/RNavSubItem.rv",
+        "crates/rufluent/src/RSplitNavItem.rv"
+      ]
+    },
+    "RNavProvider": {
+      "examples": [
+        "examples/nav/src/Hover.rv",
+        "examples/nav/src/NavColumn.rv",
+        "examples/nav/src/SplitMotion.rv",
+        "examples/providers/src/Gap.rv",
+        "examples/providers/src/Navigation.rv"
+      ],
+      "gallery": [],
+      "composedBy": []
+    },
+    "RNavSectionHeader": {
+      "examples": [
+        "examples/nav/src/App.rv",
+        "examples/nav/src/Controlled.rv",
+        "examples/nav/src/NavLinks.rv",
+        "examples/nav/src/Small.rv"
+      ],
+      "gallery": [
+        "apps/gallery/src/App.rv"
+      ],
+      "composedBy": []
+    },
+    "RNavSubItem": {
+      "examples": [
+        "examples/nav/src/Categories.rv",
+        "examples/nav/src/CategoryMotion.rv",
+        "examples/nav/src/Exclusive.rv",
+        "examples/nav/src/Locked.rv",
+        "examples/nav/src/NavLinks.rv",
+        "examples/providers/src/Gap.rv",
+        "examples/providers/src/Navigation.rv"
+      ],
+      "gallery": [
+        "apps/gallery/src/App.rv"
+      ],
+      "composedBy": []
+    },
+    "RNavSubItemGroup": {
+      "examples": [
+        "examples/nav/src/Categories.rv",
+        "examples/nav/src/CategoryMotion.rv",
+        "examples/nav/src/Exclusive.rv",
+        "examples/nav/src/Locked.rv",
+        "examples/nav/src/NavLinks.rv",
+        "examples/providers/src/Gap.rv",
+        "examples/providers/src/Navigation.rv"
+      ],
+      "gallery": [
+        "apps/gallery/src/App.rv"
+      ],
+      "composedBy": []
+    },
+    "ROption": {
+      "examples": [
+        "examples/cards/src/EdgeColumn.rv",
+        "examples/comboboxes/src/Activation.rv",
+        "examples/comboboxes/src/App.rv",
+        "examples/comboboxes/src/Composition.rv",
+        "examples/comboboxes/src/ControlledEdge.rv",
+        "examples/comboboxes/src/Freeform.rv",
+        "examples/comboboxes/src/Interleave.rv",
+        "examples/comboboxes/src/InterleaveDisabled.rv",
+        "examples/comboboxes/src/Multiple.rv",
+        "examples/comboboxes/src/Navigation.rv",
+        "examples/comboboxes/src/Replacement.rv",
+        "examples/comboboxes/src/Revision.rv",
+        "examples/comboboxes/src/Tabs.rv",
+        "examples/comboboxes/src/ToggleDisabled.rv",
+        "examples/dropdowns/src/App.rv",
+        "examples/dropdowns/src/Controlled.rv",
+        "examples/dropdowns/src/Narrow.rv",
+        "examples/dropdowns/src/Styles.rv",
+        "examples/fields/src/EditorColumn.rv",
+        "examples/listboxes/src/App.rv",
+        "examples/listboxes/src/Choices.rv",
+        "examples/listboxes/src/Controlled.rv",
+        "examples/providers/src/BoxScopes.rv"
+      ],
+      "gallery": [
+        "apps/gallery/src/App.rv"
+      ],
+      "composedBy": []
+    },
+    "ROptionGroup": {
+      "examples": [
+        "examples/listboxes/src/App.rv",
+        "examples/listboxes/src/Choices.rv",
+        "examples/listboxes/src/Controlled.rv"
+      ],
+      "gallery": [
+        "apps/gallery/src/App.rv"
+      ],
+      "composedBy": [
+        "crates/rufluent/src/RTagPickerOptionGroup.rv"
+      ]
+    },
+    "ROverflow": {
+      "examples": [
+        "examples/overflow/src/App.rv",
+        "examples/overflow/src/Insert.rv",
+        "examples/overflow/src/Start.rv",
+        "examples/overflow/src/Vertical.rv"
+      ],
+      "gallery": [
+        "apps/gallery/src/App.rv"
+      ],
+      "composedBy": []
+    },
+    "ROverflowDivider": {
+      "examples": [
+        "examples/overflow/src/App.rv",
+        "examples/overflow/src/Start.rv",
+        "examples/overflow/src/Vertical.rv"
+      ],
+      "gallery": [],
+      "composedBy": []
+    },
+    "ROverflowItem": {
+      "examples": [
+        "examples/overflow/src/App.rv",
+        "examples/overflow/src/Insert.rv",
+        "examples/overflow/src/Start.rv",
+        "examples/overflow/src/Vertical.rv"
+      ],
+      "gallery": [
+        "apps/gallery/src/App.rv"
+      ],
+      "composedBy": []
+    },
+    "ROverflowReorderObserver": {
+      "examples": [
+        "examples/overflow/src/App.rv",
+        "examples/overflow/src/Insert.rv",
+        "examples/overflow/src/Start.rv",
+        "examples/overflow/src/Vertical.rv"
+      ],
+      "gallery": [],
+      "composedBy": []
+    },
+    "ROverlayDrawer": {
+      "examples": [
+        "examples/drawers/src/Overlay.rv"
+      ],
+      "gallery": [
+        "apps/gallery/src/App.rv"
+      ],
+      "composedBy": [
+        "crates/rufluent/src/RDrawer.rv"
+      ]
+    },
+    "RPersona": {
+      "examples": [
+        "examples/personas/src/App.rv",
+        "examples/personas/src/Badges.rv",
+        "examples/personas/src/Photos.rv",
+        "examples/personas/src/Rtl.rv"
+      ],
+      "gallery": [
+        "apps/gallery/src/App.rv"
+      ],
+      "composedBy": []
+    },
+    "RPopover": {
+      "examples": [
+        "examples/popovers/src/App.rv",
+        "examples/popovers/src/Arrows.rv",
+        "examples/popovers/src/Controlled.rv",
+        "examples/popovers/src/Edges.rv",
+        "examples/popovers/src/Initial.rv",
+        "examples/popovers/src/Local.rv",
+        "examples/popovers/src/Position.rv",
+        "examples/popovers/src/Scroll.rv"
+      ],
+      "gallery": [
+        "apps/gallery/src/App.rv"
+      ],
+      "composedBy": []
+    },
+    "RPopoverProvider": {
+      "examples": [
+        "examples/popovers/src/Inline.rv"
+      ],
+      "gallery": [],
+      "composedBy": []
+    },
+    "RPopoverSurface": {
+      "examples": [
+        "examples/popovers/src/Inline.rv"
+      ],
+      "gallery": [],
+      "composedBy": [
+        "crates/rufluent/src/RPopover.rv"
+      ]
+    },
+    "RPopoverTrigger": {
+      "examples": [
+        "examples/popovers/src/Inline.rv"
+      ],
+      "gallery": [],
+      "composedBy": [
+        "crates/rufluent/src/RPopover.rv"
+      ]
+    },
+    "RPortal": {
+      "examples": [
+        "examples/providers/src/Portal.rv"
+      ],
+      "gallery": [
+        "apps/gallery/src/App.rv"
+      ],
+      "composedBy": []
+    },
+    "RPortalMountNodeProvider": {
+      "examples": [
+        "examples/providers/src/Portal.rv"
+      ],
+      "gallery": [
+        "apps/gallery/src/App.rv"
+      ],
+      "composedBy": []
+    },
+    "RPositioningConfigurationProvider": {
+      "examples": [
+        "examples/popovers/src/Position.rv"
+      ],
+      "gallery": [],
+      "composedBy": []
+    },
+    "RPresenceBadge": {
+      "examples": [
+        "examples/presence/src/App.rv"
+      ],
+      "gallery": [
+        "apps/gallery/src/App.rv"
+      ],
+      "composedBy": [
+        "crates/rufluent/src/RAvatar.rv",
+        "crates/rufluent/src/RPersona.rv"
+      ]
+    },
+    "RPresenceGroup": {
+      "examples": [
+        "examples/providers/src/Presence.rv"
+      ],
+      "gallery": [],
+      "composedBy": []
+    },
+    "RProgressBar": {
+      "examples": [
+        "examples/progress/src/App.rv"
+      ],
+      "gallery": [
+        "apps/gallery/src/App.rv"
+      ],
+      "composedBy": []
+    },
+    "RRadio": {
+      "examples": [
+        "examples/checkboxes/src/ChoiceColumn.rv",
+        "examples/providers/src/Default.rv",
+        "examples/providers/src/Form.rv",
+        "examples/radios/src/App.rv",
+        "examples/themes/src/ChoiceRow.rv"
+      ],
+      "gallery": [
+        "apps/gallery/src/App.rv"
+      ],
+      "composedBy": [
+        "crates/rufluent/src/RDataGridSelectionCell.rv",
+        "crates/rufluent/src/RTableSelectionCell.rv",
+        "crates/rufluent/src/RTreeItemLayout.rv"
+      ]
+    },
+    "RRadioGroup": {
+      "examples": [
+        "examples/providers/src/Default.rv",
+        "examples/radios/src/App.rv"
+      ],
+      "gallery": [
+        "apps/gallery/src/App.rv"
+      ],
+      "composedBy": []
+    },
+    "RRadioGroupProvider": {
+      "examples": [
+        "examples/providers/src/Default.rv",
+        "examples/providers/src/Form.rv"
+      ],
+      "gallery": [
+        "apps/gallery/src/App.rv"
+      ],
+      "composedBy": []
+    },
+    "RRating": {
+      "examples": [
+        "examples/ratings/src/Direction.rv",
+        "examples/ratings/src/Interactive.rv"
+      ],
+      "gallery": [
+        "apps/gallery/src/App.rv"
+      ],
+      "composedBy": []
+    },
+    "RRatingDisplay": {
+      "examples": [
+        "examples/cards/src/Direction.rv",
+        "examples/ratings/src/App.rv"
+      ],
+      "gallery": [
+        "apps/gallery/src/App.rv"
+      ],
+      "composedBy": []
+    },
+    "RRatingItem": {
+      "examples": [
+        "examples/providers/src/Stars.rv"
+      ],
+      "gallery": [],
+      "composedBy": [
+        "crates/rufluent/src/RRating.rv"
+      ]
+    },
+    "RRatingItemProvider": {
+      "examples": [
+        "examples/providers/src/Stars.rv"
+      ],
+      "gallery": [],
+      "composedBy": []
+    },
+    "RRendererProvider": {
+      "examples": [
+        "examples/providers/src/Identity.rv"
+      ],
+      "gallery": [],
+      "composedBy": []
+    },
+    "RSSRProvider": {
+      "examples": [
+        "examples/providers/src/Identity.rv"
+      ],
+      "gallery": [],
+      "composedBy": []
+    },
+    "RSearchBox": {
+      "examples": [
+        "examples/fields/src/EditorColumn.rv",
+        "examples/search/src/App.rv",
+        "examples/search/src/Events.rv"
+      ],
+      "gallery": [
+        "apps/gallery/src/App.rv"
+      ],
+      "composedBy": []
+    },
+    "RSelect": {
+      "examples": [
+        "examples/checkboxes/src/ChoiceColumn.rv",
+        "examples/selects/src/App.rv",
+        "examples/selects/src/Tabs.rv"
+      ],
+      "gallery": [
+        "apps/gallery/src/App.rv"
+      ],
+      "composedBy": []
+    },
+    "RSkeleton": {
+      "examples": [
+        "examples/skeletons/src/App.rv"
+      ],
+      "gallery": [
+        "apps/gallery/src/App.rv"
+      ],
+      "composedBy": []
+    },
+    "RSkeletonContextProvider": {
+      "examples": [
+        "examples/providers/src/App.rv"
+      ],
+      "gallery": [
+        "apps/gallery/src/SizePreview.rv"
+      ],
+      "composedBy": []
+    },
+    "RSkeletonItem": {
+      "examples": [
+        "examples/providers/src/App.rv",
+        "examples/skeletons/src/App.rv"
+      ],
+      "gallery": [
+        "apps/gallery/src/App.rv",
+        "apps/gallery/src/SizePreview.rv"
+      ],
+      "composedBy": []
+    },
+    "RSlider": {
+      "examples": [
+        "examples/sliders/src/App.rv"
+      ],
+      "gallery": [
+        "apps/gallery/src/App.rv"
+      ],
+      "composedBy": []
+    },
+    "RSpinButton": {
+      "examples": [
+        "examples/fields/src/EditorColumn.rv",
+        "examples/inputs/src/Tabs.rv",
+        "examples/spins/src/App.rv",
+        "examples/spins/src/Bindings.rv",
+        "examples/spins/src/Commit.rv",
+        "examples/spins/src/Empty.rv",
+        "examples/spins/src/HoldField.rv",
+        "examples/spins/src/KeyValues.rv",
+        "examples/spins/src/Keys.rv",
+        "examples/spins/src/Limits.rv",
+        "examples/spins/src/Measurements.rv",
+        "examples/spins/src/Pending.rv",
+        "examples/spins/src/Precision.rv",
+        "examples/spins/src/Release.rv"
+      ],
+      "gallery": [
+        "apps/gallery/src/App.rv"
+      ],
+      "composedBy": []
+    },
+    "RSpinner": {
+      "examples": [
+        "examples/spinners/src/App.rv",
+        "examples/spinners/src/Delay.rv"
+      ],
+      "gallery": [
+        "apps/gallery/src/App.rv"
+      ],
+      "composedBy": []
+    },
+    "RSplitButton": {
+      "examples": [
+        "examples/split-buttons/src/App.rv",
+        "examples/split-buttons/src/Names.rv",
+        "examples/split-buttons/src/SplitColumn.rv",
+        "examples/split-buttons/src/WrappedColumn.rv"
+      ],
+      "gallery": [
+        "apps/gallery/src/App.rv"
+      ],
+      "composedBy": []
+    },
+    "RSplitNavItem": {
+      "examples": [
+        "examples/nav/src/Split.rv",
+        "examples/nav/src/SplitLife.rv",
+        "examples/nav/src/SplitMotion.rv",
+        "examples/nav/src/SplitToggle.rv"
+      ],
+      "gallery": [
+        "apps/gallery/src/App.rv"
+      ],
+      "composedBy": []
+    },
+    "RSubtitle1": {
+      "examples": [
+        "examples/typography/src/App.rv"
+      ],
+      "gallery": [
+        "apps/gallery/src/App.rv"
+      ],
+      "composedBy": []
+    },
+    "RSubtitle2": {
+      "examples": [
+        "examples/typography/src/App.rv"
+      ],
+      "gallery": [
+        "apps/gallery/src/App.rv"
+      ],
+      "composedBy": []
+    },
+    "RSubtitle2Stronger": {
+      "examples": [
+        "examples/typography/src/App.rv"
+      ],
+      "gallery": [
+        "apps/gallery/src/App.rv"
+      ],
+      "composedBy": []
+    },
+    "RSwatchPicker": {
+      "examples": [
+        "examples/swatches/src/App.rv",
+        "examples/swatches/src/Grid.rv",
+        "examples/swatches/src/Media.rv",
+        "examples/swatches/src/Sizes.rv",
+        "examples/swatches/src/Tab.rv"
+      ],
+      "gallery": [
+        "apps/gallery/src/App.rv"
+      ],
+      "composedBy": []
+    },
+    "RSwatchPickerProvider": {
+      "examples": [
+        "examples/providers/src/Options.rv"
+      ],
+      "gallery": [],
+      "composedBy": []
+    },
+    "RSwatchPickerRow": {
+      "examples": [
+        "examples/swatches/src/Grid.rv"
+      ],
+      "gallery": [],
+      "composedBy": []
+    },
+    "RSwitch": {
+      "examples": [
+        "examples/checkboxes/src/ChoiceColumn.rv",
+        "examples/switches/src/App.rv",
+        "examples/themes/src/ChoiceRow.rv"
+      ],
+      "gallery": [
+        "apps/gallery/src/App.rv"
+      ],
+      "composedBy": []
+    },
+    "RTab": {
+      "examples": [
+        "examples/providers/src/Options.rv",
+        "examples/tabs/src/App.rv",
+        "examples/tabs/src/Appearances.rv",
+        "examples/tabs/src/Icons.rv",
+        "examples/tabs/src/Models.rv",
+        "examples/tabs/src/Motion.rv",
+        "examples/tabs/src/WayColumn.rv"
+      ],
+      "gallery": [
+        "apps/gallery/src/App.rv"
+      ],
+      "composedBy": []
+    },
+    "RTabList": {
+      "examples": [
+        "examples/tabs/src/App.rv",
+        "examples/tabs/src/Appearances.rv",
+        "examples/tabs/src/Icons.rv",
+        "examples/tabs/src/Models.rv",
+        "examples/tabs/src/Motion.rv",
+        "examples/tabs/src/WayColumn.rv"
+      ],
+      "gallery": [
+        "apps/gallery/src/App.rv"
+      ],
+      "composedBy": []
+    },
+    "RTabListProvider": {
+      "examples": [
+        "examples/providers/src/Options.rv"
+      ],
+      "gallery": [],
+      "composedBy": []
+    },
+    "RTable": {
+      "examples": [
+        "examples/cards/src/EdgeColumn.rv",
+        "examples/tables/src/Actions.rv",
+        "examples/tables/src/App.rv",
+        "examples/tables/src/Appearance.rv",
+        "examples/tables/src/Avatars.rv",
+        "examples/tables/src/Contexts.rv",
+        "examples/tables/src/Layout.rv",
+        "examples/tables/src/Resize.rv",
+        "examples/tables/src/ResizeDirection.rv",
+        "examples/tables/src/Selection.rv",
+        "examples/tables/src/Sort.rv"
+      ],
+      "gallery": [
+        "apps/gallery/src/App.rv"
+      ],
+      "composedBy": []
+    },
+    "RTableBody": {
+      "examples": [
+        "examples/cards/src/EdgeColumn.rv",
+        "examples/tables/src/Actions.rv",
+        "examples/tables/src/App.rv",
+        "examples/tables/src/Appearance.rv",
+        "examples/tables/src/Avatars.rv",
+        "examples/tables/src/Contexts.rv",
+        "examples/tables/src/Layout.rv",
+        "examples/tables/src/Resize.rv",
+        "examples/tables/src/ResizeDirection.rv",
+        "examples/tables/src/Selection.rv",
+        "examples/tables/src/Sort.rv"
+      ],
+      "gallery": [
+        "apps/gallery/src/App.rv"
+      ],
+      "composedBy": []
+    },
+    "RTableCell": {
+      "examples": [
+        "examples/cards/src/EdgeColumn.rv",
+        "examples/tables/src/Actions.rv",
+        "examples/tables/src/App.rv",
+        "examples/tables/src/Appearance.rv",
+        "examples/tables/src/Avatars.rv",
+        "examples/tables/src/Layout.rv",
+        "examples/tables/src/RecordValue.rv",
+        "examples/tables/src/Resize.rv",
+        "examples/tables/src/ResizeDirection.rv",
+        "examples/tables/src/Selection.rv",
+        "examples/tables/src/Sort.rv"
+      ],
+      "gallery": [
+        "apps/gallery/src/App.rv"
+      ],
+      "composedBy": []
+    },
+    "RTableCellActions": {
+      "examples": [
+        "examples/cards/src/EdgeColumn.rv",
+        "examples/tables/src/Actions.rv"
+      ],
+      "gallery": [
+        "apps/gallery/src/App.rv"
+      ],
+      "composedBy": []
+    },
+    "RTableCellLayout": {
+      "examples": [
+        "examples/tables/src/Avatars.rv",
+        "examples/tables/src/Layout.rv"
+      ],
+      "gallery": [
+        "apps/gallery/src/App.rv"
+      ],
+      "composedBy": []
+    },
+    "RTableContextProvider": {
+      "examples": [
+        "examples/providers/src/GridScopes.rv",
+        "examples/tables/src/Contexts.rv"
+      ],
+      "gallery": [
+        "apps/gallery/src/App.rv"
+      ],
+      "composedBy": []
+    },
+    "RTableHeader": {
+      "examples": [
+        "examples/tables/src/Actions.rv",
+        "examples/tables/src/App.rv",
+        "examples/tables/src/Appearance.rv",
+        "examples/tables/src/Avatars.rv",
+        "examples/tables/src/Layout.rv",
+        "examples/tables/src/Resize.rv",
+        "examples/tables/src/ResizeDirection.rv",
+        "examples/tables/src/Selection.rv",
+        "examples/tables/src/Sort.rv"
+      ],
+      "gallery": [
+        "apps/gallery/src/App.rv"
+      ],
+      "composedBy": []
+    },
+    "RTableHeaderCell": {
+      "examples": [
+        "examples/tables/src/Actions.rv",
+        "examples/tables/src/App.rv",
+        "examples/tables/src/Appearance.rv",
+        "examples/tables/src/Avatars.rv",
+        "examples/tables/src/Contexts.rv",
+        "examples/tables/src/Layout.rv",
+        "examples/tables/src/Resize.rv",
+        "examples/tables/src/ResizeDirection.rv",
+        "examples/tables/src/Selection.rv",
+        "examples/tables/src/Sort.rv"
+      ],
+      "gallery": [
+        "apps/gallery/src/App.rv"
+      ],
+      "composedBy": []
+    },
+    "RTableHeaderContextProvider": {
+      "examples": [
+        "examples/tables/src/Contexts.rv"
+      ],
+      "gallery": [],
+      "composedBy": []
+    },
+    "RTableResizeHandle": {
+      "examples": [
+        "examples/tables/src/Resize.rv",
+        "examples/tables/src/ResizeDirection.rv"
+      ],
+      "gallery": [
+        "apps/gallery/src/App.rv"
+      ],
+      "composedBy": []
+    },
+    "RTableRow": {
+      "examples": [
+        "examples/cards/src/EdgeColumn.rv",
+        "examples/tables/src/Actions.rv",
+        "examples/tables/src/App.rv",
+        "examples/tables/src/Appearance.rv",
+        "examples/tables/src/Avatars.rv",
+        "examples/tables/src/Contexts.rv",
+        "examples/tables/src/Layout.rv",
+        "examples/tables/src/Resize.rv",
+        "examples/tables/src/ResizeDirection.rv",
+        "examples/tables/src/Selection.rv",
+        "examples/tables/src/Sort.rv"
+      ],
+      "gallery": [
+        "apps/gallery/src/App.rv"
+      ],
+      "composedBy": []
+    },
+    "RTableRowIdContextProvider": {
+      "examples": [
+        "examples/datagrids/src/Multiple.rv",
+        "examples/tables/src/Contexts.rv"
+      ],
+      "gallery": [
+        "apps/gallery/src/App.rv"
+      ],
+      "composedBy": []
+    },
+    "RTableSelectionCell": {
+      "examples": [
+        "examples/tables/src/Appearance.rv",
+        "examples/tables/src/Selection.rv"
+      ],
+      "gallery": [
+        "apps/gallery/src/App.rv"
+      ],
+      "composedBy": []
+    },
+    "RTag": {
+      "examples": [
+        "examples/tag-picker/src/App.rv",
+        "examples/tag-picker/src/Button.rv",
+        "examples/tag-picker/src/Dismiss.rv",
+        "examples/tag-picker/src/Locked.rv",
+        "examples/tag-picker/src/PickerSample.rv",
+        "examples/tag-picker/src/Replacement.rv",
+        "examples/tag-picker/src/Widths.rv",
+        "examples/tags/src/Actions.rv",
+        "examples/tags/src/App.rv",
+        "examples/tags/src/Removal.rv",
+        "examples/tags/src/TagColumn.rv"
+      ],
+      "gallery": [
+        "apps/gallery/src/App.rv"
+      ],
+      "composedBy": []
+    },
+    "RTagGroup": {
+      "examples": [
+        "examples/tags/src/Actions.rv",
+        "examples/tags/src/App.rv",
+        "examples/tags/src/Compact.rv",
+        "examples/tags/src/Controlled.rv",
+        "examples/tags/src/Removal.rv"
+      ],
+      "gallery": [
+        "apps/gallery/src/App.rv"
+      ],
+      "composedBy": []
+    },
+    "RTagPicker": {
+      "examples": [
+        "examples/cards/src/EdgeColumn.rv",
+        "examples/fields/src/EditorColumn.rv",
+        "examples/tag-picker/src/App.rv",
+        "examples/tag-picker/src/Button.rv",
+        "examples/tag-picker/src/Directory.rv",
+        "examples/tag-picker/src/Dismiss.rv",
+        "examples/tag-picker/src/Locked.rv",
+        "examples/tag-picker/src/PickerSample.rv",
+        "examples/tag-picker/src/Replacement.rv",
+        "examples/tag-picker/src/Widths.rv"
+      ],
+      "gallery": [
+        "apps/gallery/src/App.rv"
+      ],
+      "composedBy": []
+    },
+    "RTagPickerButton": {
+      "examples": [
+        "examples/cards/src/EdgeColumn.rv",
+        "examples/tag-picker/src/Button.rv",
+        "examples/tag-picker/src/Directory.rv",
+        "examples/tag-picker/src/PickerSample.rv"
+      ],
+      "gallery": [],
+      "composedBy": []
+    },
+    "RTagPickerControl": {
+      "examples": [
+        "examples/cards/src/EdgeColumn.rv",
+        "examples/fields/src/EditorColumn.rv",
+        "examples/tag-picker/src/App.rv",
+        "examples/tag-picker/src/Button.rv",
+        "examples/tag-picker/src/Directory.rv",
+        "examples/tag-picker/src/Dismiss.rv",
+        "examples/tag-picker/src/Locked.rv",
+        "examples/tag-picker/src/PickerSample.rv",
+        "examples/tag-picker/src/Replacement.rv",
+        "examples/tag-picker/src/Widths.rv"
+      ],
+      "gallery": [
+        "apps/gallery/src/App.rv"
+      ],
+      "composedBy": []
+    },
+    "RTagPickerGroup": {
+      "examples": [
+        "examples/cards/src/EdgeColumn.rv",
+        "examples/fields/src/EditorColumn.rv",
+        "examples/tag-picker/src/App.rv",
+        "examples/tag-picker/src/Button.rv",
+        "examples/tag-picker/src/Directory.rv",
+        "examples/tag-picker/src/Dismiss.rv",
+        "examples/tag-picker/src/Locked.rv",
+        "examples/tag-picker/src/PickerSample.rv",
+        "examples/tag-picker/src/Replacement.rv",
+        "examples/tag-picker/src/Widths.rv"
+      ],
+      "gallery": [
+        "apps/gallery/src/App.rv"
+      ],
+      "composedBy": []
+    },
+    "RTagPickerInput": {
+      "examples": [
+        "examples/fields/src/EditorColumn.rv",
+        "examples/tag-picker/src/App.rv",
+        "examples/tag-picker/src/Dismiss.rv",
+        "examples/tag-picker/src/Locked.rv",
+        "examples/tag-picker/src/PickerSample.rv",
+        "examples/tag-picker/src/Replacement.rv",
+        "examples/tag-picker/src/Widths.rv"
+      ],
+      "gallery": [
+        "apps/gallery/src/App.rv"
+      ],
+      "composedBy": []
+    },
+    "RTagPickerList": {
+      "examples": [
+        "examples/cards/src/EdgeColumn.rv",
+        "examples/fields/src/EditorColumn.rv",
+        "examples/tag-picker/src/App.rv",
+        "examples/tag-picker/src/Button.rv",
+        "examples/tag-picker/src/Directory.rv",
+        "examples/tag-picker/src/Dismiss.rv",
+        "examples/tag-picker/src/Locked.rv",
+        "examples/tag-picker/src/PickerSample.rv",
+        "examples/tag-picker/src/Replacement.rv",
+        "examples/tag-picker/src/Widths.rv"
+      ],
+      "gallery": [
+        "apps/gallery/src/App.rv"
+      ],
+      "composedBy": []
+    },
+    "RTagPickerOption": {
+      "examples": [
+        "examples/cards/src/EdgeColumn.rv",
+        "examples/fields/src/EditorColumn.rv",
+        "examples/tag-picker/src/App.rv",
+        "examples/tag-picker/src/Button.rv",
+        "examples/tag-picker/src/Directory.rv",
+        "examples/tag-picker/src/Dismiss.rv",
+        "examples/tag-picker/src/Locked.rv",
+        "examples/tag-picker/src/PickerSample.rv",
+        "examples/tag-picker/src/Replacement.rv",
+        "examples/tag-picker/src/Widths.rv"
+      ],
+      "gallery": [
+        "apps/gallery/src/App.rv"
+      ],
+      "composedBy": []
+    },
+    "RTagPickerOptionGroup": {
+      "examples": [
+        "examples/tag-picker/src/App.rv",
+        "examples/tag-picker/src/Button.rv",
+        "examples/tag-picker/src/Dismiss.rv",
+        "examples/tag-picker/src/Locked.rv",
+        "examples/tag-picker/src/Replacement.rv",
+        "examples/tag-picker/src/Widths.rv"
+      ],
+      "gallery": [
+        "apps/gallery/src/App.rv"
+      ],
+      "composedBy": []
+    },
+    "RTeachingPopover": {
+      "examples": [
+        "examples/teaching/src/App.rv",
+        "examples/teaching/src/Brand.rv",
+        "examples/teaching/src/Count.rv",
+        "examples/teaching/src/Steps.rv"
+      ],
+      "gallery": [
+        "apps/gallery/src/App.rv"
+      ],
+      "composedBy": []
+    },
+    "RTeachingPopoverBody": {
+      "examples": [
+        "examples/providers/src/ReviewPages.rv",
+        "examples/teaching/src/App.rv",
+        "examples/teaching/src/Brand.rv",
+        "examples/teaching/src/Count.rv",
+        "examples/teaching/src/Steps.rv"
+      ],
+      "gallery": [
+        "apps/gallery/src/App.rv"
+      ],
+      "composedBy": []
+    },
+    "RTeachingPopoverCarousel": {
+      "examples": [
+        "examples/teaching/src/Count.rv",
+        "examples/teaching/src/Steps.rv"
+      ],
+      "gallery": [
+        "apps/gallery/src/App.rv"
+      ],
+      "composedBy": []
+    },
+    "RTeachingPopoverCarouselCard": {
+      "examples": [
+        "examples/teaching/src/Count.rv",
+        "examples/teaching/src/Steps.rv"
+      ],
+      "gallery": [
+        "apps/gallery/src/App.rv"
+      ],
+      "composedBy": []
+    },
+    "RTeachingPopoverCarouselFooter": {
+      "examples": [
+        "examples/teaching/src/Count.rv",
+        "examples/teaching/src/Steps.rv"
+      ],
+      "gallery": [
+        "apps/gallery/src/App.rv"
+      ],
+      "composedBy": []
+    },
+    "RTeachingPopoverCarouselNav": {
+      "examples": [
+        "examples/teaching/src/Steps.rv"
+      ],
+      "gallery": [
+        "apps/gallery/src/App.rv"
+      ],
+      "composedBy": []
+    },
+    "RTeachingPopoverCarouselNavButton": {
+      "examples": [
+        "examples/teaching/src/Steps.rv"
+      ],
+      "gallery": [
+        "apps/gallery/src/App.rv"
+      ],
+      "composedBy": []
+    },
+    "RTeachingPopoverCarouselPageCount": {
+      "examples": [
+        "examples/teaching/src/Count.rv"
+      ],
+      "gallery": [
+        "apps/gallery/src/App.rv"
+      ],
+      "composedBy": []
+    },
+    "RTeachingPopoverFooter": {
+      "examples": [
+        "examples/teaching/src/App.rv",
+        "examples/teaching/src/Brand.rv"
+      ],
+      "gallery": [],
+      "composedBy": []
+    },
+    "RTeachingPopoverHeader": {
+      "examples": [
+        "examples/cards/src/Direction.rv",
+        "examples/teaching/src/App.rv",
+        "examples/teaching/src/Brand.rv",
+        "examples/teaching/src/Count.rv",
+        "examples/teaching/src/Steps.rv"
+      ],
+      "gallery": [
+        "apps/gallery/src/App.rv"
+      ],
+      "composedBy": []
+    },
+    "RTeachingPopoverSurface": {
+      "examples": [
+        "examples/providers/src/ReviewPages.rv"
+      ],
+      "gallery": [],
+      "composedBy": [
+        "crates/rufluent/src/RTeachingPopover.rv"
+      ]
+    },
+    "RTeachingPopoverTitle": {
+      "examples": [
+        "examples/teaching/src/App.rv",
+        "examples/teaching/src/Brand.rv",
+        "examples/teaching/src/Count.rv",
+        "examples/teaching/src/Steps.rv"
+      ],
+      "gallery": [
+        "apps/gallery/src/App.rv"
+      ],
+      "composedBy": []
+    },
+    "RTeachingPopoverTrigger": {
+      "examples": [
+        "examples/providers/src/ReviewPages.rv"
+      ],
+      "gallery": [],
+      "composedBy": [
+        "crates/rufluent/src/RTeachingPopover.rv"
+      ]
+    },
+    "RText": {
+      "examples": [
+        "examples/typography/src/App.rv"
+      ],
+      "gallery": [
+        "apps/gallery/src/App.rv"
+      ],
+      "composedBy": [
+        "crates/rufluent/src/typography/RBody1.rv",
+        "crates/rufluent/src/typography/RBody1Strong.rv",
+        "crates/rufluent/src/typography/RBody1Stronger.rv",
+        "crates/rufluent/src/typography/RBody2.rv",
+        "crates/rufluent/src/typography/RCaption1.rv",
+        "crates/rufluent/src/typography/RCaption1Strong.rv",
+        "crates/rufluent/src/typography/RCaption1Stronger.rv",
+        "crates/rufluent/src/typography/RCaption2.rv",
+        "crates/rufluent/src/typography/RCaption2Strong.rv",
+        "crates/rufluent/src/typography/RDisplay.rv",
+        "crates/rufluent/src/typography/RLargeTitle.rv",
+        "crates/rufluent/src/typography/RSubtitle1.rv",
+        "crates/rufluent/src/typography/RSubtitle2.rv",
+        "crates/rufluent/src/typography/RSubtitle2Stronger.rv",
+        "crates/rufluent/src/typography/RTitle1.rv",
+        "crates/rufluent/src/typography/RTitle2.rv",
+        "crates/rufluent/src/typography/RTitle3.rv"
+      ]
+    },
+    "RTextarea": {
+      "examples": [
+        "examples/events/src/App.rv",
+        "examples/events/src/EditingKeys.rv",
+        "examples/events/src/Feedback.rv",
+        "examples/events/src/ValueWrite.rv",
+        "examples/fields/src/App.rv",
+        "examples/inputs/src/Tabs.rv",
+        "examples/textareas/src/App.rv",
+        "examples/textareas/src/Resize.rv",
+        "examples/textareas/src/ResizeFlex.rv",
+        "examples/textareas/src/ResizeLimits.rv"
+      ],
+      "gallery": [
+        "apps/gallery/src/App.rv"
+      ],
+      "composedBy": []
+    },
+    "RTheme": {
+      "examples": [
+        "examples/themes/src/App.rv"
+      ],
+      "gallery": [],
+      "composedBy": []
+    },
+    "RTitle1": {
+      "examples": [
+        "examples/providers/src/ReviewPages.rv",
+        "examples/typography/src/App.rv"
+      ],
+      "gallery": [
+        "apps/gallery/src/App.rv"
+      ],
+      "composedBy": []
+    },
+    "RTitle2": {
+      "examples": [
+        "examples/typography/src/App.rv"
+      ],
+      "gallery": [
+        "apps/gallery/src/App.rv"
+      ],
+      "composedBy": []
+    },
+    "RTitle3": {
+      "examples": [
+        "examples/typography/src/App.rv"
+      ],
+      "gallery": [
+        "apps/gallery/src/App.rv"
+      ],
+      "composedBy": []
+    },
+    "RToast": {
+      "examples": [
+        "examples/toast/src/App.rv",
+        "examples/toast/src/Durations.rv",
+        "examples/toast/src/Live.rv",
+        "examples/toast/src/Notice.rv",
+        "examples/toast/src/NoticeColumn.rv",
+        "examples/toast/src/Timed.rv"
+      ],
+      "gallery": [
+        "apps/gallery/src/App.rv"
+      ],
+      "composedBy": []
+    },
+    "RToastBody": {
+      "examples": [
+        "examples/toast/src/App.rv",
+        "examples/toast/src/Durations.rv",
+        "examples/toast/src/Live.rv",
+        "examples/toast/src/Notice.rv",
+        "examples/toast/src/NoticeColumn.rv",
+        "examples/toast/src/Timed.rv"
+      ],
+      "gallery": [
+        "apps/gallery/src/App.rv"
+      ],
+      "composedBy": []
+    },
+    "RToastFooter": {
+      "examples": [
+        "examples/toast/src/App.rv",
+        "examples/toast/src/NoticeColumn.rv"
+      ],
+      "gallery": [
+        "apps/gallery/src/App.rv"
+      ],
+      "composedBy": []
+    },
+    "RToastTitle": {
+      "examples": [
+        "examples/toast/src/App.rv",
+        "examples/toast/src/Durations.rv",
+        "examples/toast/src/Live.rv",
+        "examples/toast/src/Notice.rv",
+        "examples/toast/src/NoticeColumn.rv",
+        "examples/toast/src/Timed.rv"
+      ],
+      "gallery": [
+        "apps/gallery/src/App.rv"
+      ],
+      "composedBy": []
+    },
+    "RToastTrigger": {
+      "examples": [
+        "examples/toast/src/Durations.rv",
+        "examples/toast/src/Live.rv",
+        "examples/toast/src/Timed.rv"
+      ],
+      "gallery": [
+        "apps/gallery/src/App.rv"
+      ],
+      "composedBy": []
+    },
+    "RToaster": {
+      "examples": [
+        "examples/toast/src/Durations.rv",
+        "examples/toast/src/Live.rv",
+        "examples/toast/src/Placement.rv",
+        "examples/toast/src/Timed.rv"
+      ],
+      "gallery": [
+        "apps/gallery/src/App.rv"
+      ],
+      "composedBy": []
+    },
+    "RToggleButton": {
+      "examples": [
+        "examples/accordion/src/Lifecycle.rv",
+        "examples/button-icons/src/App.rv",
+        "examples/drawers/src/Lifecycle.rv",
+        "examples/toggles/src/App.rv"
+      ],
+      "gallery": [
+        "apps/gallery/src/App.rv"
+      ],
+      "composedBy": []
+    },
+    "RToolbar": {
+      "examples": [
+        "examples/toolbars/src/App.rv",
+        "examples/toolbars/src/Choices.rv",
+        "examples/toolbars/src/Reentry.rv"
+      ],
+      "gallery": [
+        "apps/gallery/src/App.rv"
+      ],
+      "composedBy": []
+    },
+    "RToolbarButton": {
+      "examples": [
+        "examples/button-icons/src/IconColumn.rv",
+        "examples/toolbars/src/App.rv",
+        "examples/toolbars/src/Reentry.rv",
+        "examples/toolbars/src/WrappedColumn.rv"
+      ],
+      "gallery": [
+        "apps/gallery/src/App.rv"
+      ],
+      "composedBy": [
+        "crates/rufluent/src/RToolbarRadioButton.rv",
+        "crates/rufluent/src/RToolbarToggleButton.rv"
+      ]
+    },
+    "RToolbarDivider": {
+      "examples": [
+        "examples/toolbars/src/App.rv"
+      ],
+      "gallery": [
+        "apps/gallery/src/App.rv"
+      ],
+      "composedBy": []
+    },
+    "RToolbarGroup": {
+      "examples": [
+        "examples/toolbars/src/App.rv",
+        "examples/toolbars/src/Reentry.rv"
+      ],
+      "gallery": [
+        "apps/gallery/src/App.rv"
+      ],
+      "composedBy": [
+        "crates/rufluent/src/RToolbarRadioGroup.rv"
+      ]
+    },
+    "RToolbarRadioButton": {
+      "examples": [
+        "examples/toolbars/src/Choices.rv"
+      ],
+      "gallery": [
+        "apps/gallery/src/App.rv"
+      ],
+      "composedBy": []
+    },
+    "RToolbarRadioGroup": {
+      "examples": [
+        "examples/toolbars/src/Choices.rv"
+      ],
+      "gallery": [
+        "apps/gallery/src/App.rv"
+      ],
+      "composedBy": []
+    },
+    "RToolbarToggleButton": {
+      "examples": [
+        "examples/toolbars/src/Choices.rv"
+      ],
+      "gallery": [
+        "apps/gallery/src/App.rv"
+      ],
+      "composedBy": []
+    },
+    "RTooltip": {
+      "examples": [
+        "examples/tooltips/src/App.rv",
+        "examples/tooltips/src/Arrow.rv",
+        "examples/tooltips/src/Controlled.rv",
+        "examples/tooltips/src/HintColumn.rv",
+        "examples/tooltips/src/Initial.rv",
+        "examples/tooltips/src/Local.rv",
+        "examples/tooltips/src/Reflow.rv",
+        "examples/tooltips/src/Switch.rv"
+      ],
+      "gallery": [
+        "apps/gallery/src/App.rv"
+      ],
+      "composedBy": [
+        "crates/rufluent/src/RAvatarGroupPopover.rv"
+      ]
+    },
+    "RTree": {
+      "examples": [
+        "examples/tree/src/App.rv",
+        "examples/tree/src/Both.rv",
+        "examples/tree/src/Controlled.rv",
+        "examples/tree/src/Locked.rv",
+        "examples/tree/src/Multiple.rv",
+        "examples/tree/src/People.rv",
+        "examples/tree/src/Persona.rv",
+        "examples/tree/src/PersonaSmall.rv",
+        "examples/tree/src/Reset.rv",
+        "examples/tree/src/Shared.rv",
+        "examples/tree/src/Single.rv",
+        "examples/tree/src/Small.rv"
+      ],
+      "gallery": [
+        "apps/gallery/src/App.rv"
+      ],
+      "composedBy": [
+        "crates/rufluent/src/RFlatTree.rv"
+      ]
+    },
+    "RTreeItem": {
+      "examples": [
+        "examples/tree/src/App.rv",
+        "examples/tree/src/Both.rv",
+        "examples/tree/src/Controlled.rv",
+        "examples/tree/src/Locked.rv",
+        "examples/tree/src/Multiple.rv",
+        "examples/tree/src/People.rv",
+        "examples/tree/src/Persona.rv",
+        "examples/tree/src/PersonaSmall.rv",
+        "examples/tree/src/Reset.rv",
+        "examples/tree/src/Shared.rv",
+        "examples/tree/src/Single.rv",
+        "examples/tree/src/Small.rv"
+      ],
+      "gallery": [
+        "apps/gallery/src/App.rv"
+      ],
+      "composedBy": [
+        "crates/rufluent/src/RFlatTreeItem.rv"
+      ]
+    },
+    "RTreeItemLayout": {
+      "examples": [
+        "examples/providers/src/TreeScopes.rv",
+        "examples/tree/src/App.rv",
+        "examples/tree/src/Both.rv",
+        "examples/tree/src/Controlled.rv",
+        "examples/tree/src/Flat.rv",
+        "examples/tree/src/FlatSmall.rv",
+        "examples/tree/src/Locked.rv",
+        "examples/tree/src/Multiple.rv",
+        "examples/tree/src/People.rv",
+        "examples/tree/src/Reset.rv",
+        "examples/tree/src/Shared.rv",
+        "examples/tree/src/Single.rv",
+        "examples/tree/src/Small.rv"
+      ],
+      "gallery": [
+        "apps/gallery/src/App.rv"
+      ],
+      "composedBy": [
+        "crates/rufluent/src/RTreeItemPersonaLayout.rv"
+      ]
+    },
+    "RTreeItemPersonaLayout": {
+      "examples": [
+        "examples/tree/src/People.rv",
+        "examples/tree/src/Persona.rv",
+        "examples/tree/src/PersonaSmall.rv"
+      ],
+      "gallery": [
+        "apps/gallery/src/App.rv"
+      ],
+      "composedBy": []
+    },
+    "RTreeItemProvider": {
+      "examples": [
+        "examples/providers/src/TreeScopes.rv"
+      ],
+      "gallery": [],
+      "composedBy": []
+    },
+    "RTreeProvider": {
+      "examples": [
+        "examples/providers/src/TreeScopes.rv"
+      ],
+      "gallery": [],
+      "composedBy": []
+    },
+    "RTreeRootReset": {
+      "examples": [
+        "examples/tree/src/Both.rv",
+        "examples/tree/src/Reset.rv",
+        "examples/tree/src/Shared.rv"
+      ],
+      "gallery": [
+        "apps/gallery/src/App.rv"
+      ],
+      "composedBy": []
+    }
+  },
+  "additionalExports": [
+    "RHighContrast",
+    "RIcon",
+    "RMenuSubTrigger",
+    "RTheme"
+  ]
+}

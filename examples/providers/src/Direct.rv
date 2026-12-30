@@ -1,0 +1,52 @@
+<template>
+  <window title="Announcements" width="420px" height="720px">
+    <RFluentProvider>
+      <RAriaLiveAnnouncer>
+        <Sender label="First" :messages="first"/>
+        <RAnnounceProvider target="custom">
+          <Sender label="Nested" :messages="private_messages"/>
+        </RAnnounceProvider>
+        <Sender label="Last" :messages="last"/>
+        <Sender label="Item 0" :messages="item_0"/>
+        <Sender label="Item 1" :messages="item_1"/>
+        <Sender label="Item 2" :messages="item_2"/>
+        <Sender label="Item 3" :messages="item_3"/>
+        <Sender label="Item 4" :messages="item_4"/>
+        <Sender label="Item 5" :messages="item_5"/>
+        <Sender label="Item 6" :messages="item_6"/>
+        <Sender label="Item 7" :messages="item_7"/>
+        <Sender label="Item 8" :messages="item_8"/>
+        <Sender label="Item 9" :messages="item_9"/>
+      </RAriaLiveAnnouncer>
+      <span id="custom" @announce="intercept">{{ log }}</span>
+    </RFluentProvider>
+  </window>
+</template>
+<script lang="rust">
+use crate::views::Sender;
+use rufluent::views::{RFluentProvider,RAnnounceProvider,RAriaLiveAnnouncer};
+use rufluent::announcement::Announcement;
+#[derive(Default)]
+struct State { log: String }
+impl State {
+    fn item_0(&self) -> Vec<String> { vec!["Inbox".into()] }
+    fn item_1(&self) -> Vec<String> { vec!["Expired".into()] }
+    fn item_2(&self) -> Vec<String> { vec!["Retry".into()] }
+    fn item_3(&self) -> Vec<String> { vec!["Done".into()] }
+    fn item_4(&self) -> Vec<String> { vec!["   ".into()] }
+    fn item_5(&self) -> Vec<String> { vec!["Urgent".into()] }
+    fn item_6(&self) -> Vec<String> { vec!["Both".into()] }
+    fn item_7(&self) -> Vec<String> { vec!["Export".into()] }
+    fn item_8(&self) -> Vec<String> { vec!["Share".into()] }
+    fn item_9(&self) -> Vec<String> { vec!["Done".into()] }
+
+    fn first(&self) -> Vec<String> {
+        ["Inbox","Expired","Retry","Done","   ","Urgent","Both"].into_iter().map(String::from).collect()
+    }
+    fn private_messages(&self) -> Vec<String> { vec!["Private".into()] }
+    fn last(&self) -> Vec<String> { vec!["Export".into(),"Share".into(),"Done".into()] }
+    fn intercept(&mut self, event: Event) {
+        self.log = Announcement::from_detail(event.detail()).unwrap().message;
+    }
+}
+</script>

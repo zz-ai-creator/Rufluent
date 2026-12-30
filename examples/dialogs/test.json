@@ -1,0 +1,41 @@
+[
+  {
+    "key": "Tab"
+  },
+  {
+    "key": "Enter"
+  },
+  {
+    "advanceMs": 500
+  },
+  {
+    "assertFocused": "Cancel"
+  },
+  {
+    "inspect": {
+      "role": "Dialog",
+      "label": "Save changes?"
+    }
+  },
+  {
+    "key": "Tab"
+  },
+  {
+    "assertFocused": "Save"
+  },
+  {
+    "key": "Escape"
+  },
+  {
+    "assertFocused": "Save"
+  },
+  {
+    "advanceMs": 250
+  },
+  {
+    "assertHidden": "Cancel"
+  },
+  {
+    "assertFocused": "Open report"
+  }
+]

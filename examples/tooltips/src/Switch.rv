@@ -1,0 +1,24 @@
+<template>
+  <window title="Switch" width="600px" height="260px">
+    <div class="page">
+      <RTooltip @visible-change="save" content="Save changes" relationship="description"><template #default="trigger"><RButton v-bind="trigger">Save</RButton></template></RTooltip>
+      <RTooltip @visible-change="copy" content="Copy link" relationship="label" appearance="inverted" positioning="below-start"><template #default="trigger"><RButton v-bind="trigger">Copy</RButton></template></RTooltip>
+      <RTooltip @visible-change="info" content="More information" relationship="inaccessible"><template #default="trigger"><RButton v-bind="trigger">Info</RButton></template></RTooltip>
+      <RButton>After</RButton>
+    </div>
+    <span>Events {{ log }}.</span>
+  </window>
+</template>
+<script lang="rust">
+use rufluent::views::{RButton, RTooltip};
+#[derive(Default)]
+struct State { log: String }
+impl State {
+    fn save(&mut self, shown: bool) { self.log.push_str(if shown { "Save+" } else { "Save-" }); }
+    fn copy(&mut self, shown: bool) { self.log.push_str(if shown { "Copy+" } else { "Copy-" }); }
+    fn info(&mut self, shown: bool) { self.log.push_str(if shown { "Info+" } else { "Info-" }); }
+}
+</script>
+<style>
+.page { display: flex; flex-direction: row; align-items: flex-start; gap: 24px; padding: 110px 64px 0; height: 190px; background: light-dark(#fafafa,#1f1f1f); }
+</style>

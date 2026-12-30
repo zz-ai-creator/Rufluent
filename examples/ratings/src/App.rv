@@ -1,0 +1,28 @@
+<template>
+  <window width="480px" height="300px" title="Ratings">
+    <RFluentProvider>
+      <div class="page">
+        <RButton @click="next()">Next</RButton>
+        <RRatingDisplay :value="value" :max="maximum" :compact="compact" :count="count" :color="color" :size="size" :aria-label="label"/>
+      </div>
+    </RFluentProvider>
+  </window>
+</template>
+<script lang="rust">
+use rufluent::views::{RButton,RFluentProvider,RRatingDisplay};
+#[derive(Default)]
+struct State { index: usize }
+impl State {
+    fn next(&mut self) { self.index = (self.index + 1) % 8; }
+    fn value(&self) -> f64 { [3.5,0.0,1.24,1.25,4.75,2.5,3.0,5.5][self.index] }
+    fn maximum(&self) -> i32 { match self.index { 6 => 3, 7 => 7, _ => 5 } }
+    fn compact(&self) -> bool { self.index == 5 }
+    fn count(&self) -> Option<i32> { [None,Some(0),Some(25),Some(1234),Some(1234567),Some(18),None,None][self.index] }
+    fn label(&self) -> Option<String> { (self.index == 6).then(|| "Three stars".into()) }
+    fn size(&self) -> String { match self.index { 1 => "small", 3 => "large", 4|7 => "extra-large", _ => "medium" }.into() }
+    fn color(&self) -> String { match self.index { 2|5 => "brand", 3|7 => "marigold", _ => "neutral" }.into() }
+}
+</script>
+<style scoped>
+.page { display: flex; flex-direction: column; align-items: flex-start; gap: 24px; padding: 24px; }
+</style>

@@ -1,0 +1,25 @@
+<template>
+  <window title="Card corners" width="928px" height="556px">
+    <RFluentProvider class="page">
+      <div class="toolbar"><RButton @click="reverse()">Reverse</RButton></div>
+      <RFluentProvider class="samples" :dir="rtl ? 'rtl' : 'ltr'">
+        <CornerColumn/>
+        <div dir="ltr"><CornerColumn/></div>
+        <div dir="rtl"><CornerColumn/></div>
+      </RFluentProvider>
+    </RFluentProvider>
+  </window>
+</template>
+<script lang="rust">
+use rufluent::views::{RButton, RFluentProvider};
+use crate::views::CornerColumn;
+#[derive(Default)]
+struct State { rtl: bool }
+impl State {
+    fn reverse(&mut self) { self.rtl = !self.rtl; }
+}
+</script>
+<style scoped>
+.page { box-sizing: border-box; display: flex; flex-direction: column; gap: 16px; padding: 20px; height: 100%; }
+.toolbar, .samples { display: flex; gap: 24px; align-items: flex-start; }
+</style>

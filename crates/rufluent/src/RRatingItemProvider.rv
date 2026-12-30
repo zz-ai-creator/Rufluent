@@ -1,0 +1,20 @@
+<template>
+  <slot/>
+</template>
+<script lang="rust">
+#[derive(Default)]
+struct State {}
+struct Props {
+    value: Option<f64>, hovered_value: Option<f64>, step: Option<f64>,
+    interactive: Option<bool>, compact: Option<bool>, name: Option<String>,
+    color: Option<String>, size: Option<String>,
+}
+fn provide_rating_value(props: &Props) -> f64 { props.value.unwrap_or_default() }
+fn provide_rating_hover(props: &Props) -> Option<f64> { props.hovered_value }
+fn provide_rating_step(props: &Props) -> f64 { props.step.unwrap_or(1.0) }
+fn provide_rating_interactive(props: &Props) -> bool { props.interactive.unwrap_or(false) }
+fn provide_rating_compact(props: &Props) -> bool { props.compact.unwrap_or(false) }
+fn provide_rating_name(props: &Props) -> Option<String> { props.name.clone() }
+fn provide_rating_color(props: &Props) -> Option<String> { props.color.clone() }
+fn provide_rating_size(props: &Props) -> Option<String> { props.size.clone() }
+</script>

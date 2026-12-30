@@ -1,0 +1,37 @@
+<template>
+  <window title="Spinners" width="400px" height="672px">
+    <div class="page">
+      <div class="column">
+        <div class="cell"><RSpinner label="Load 0" size="extra-tiny" label-position="after"/></div>
+        <div class="cell"><RSpinner label="Load 1" size="tiny" label-position="before"/></div>
+        <div class="cell"><RSpinner label="Load 2" size="extra-small" label-position="above"/></div>
+        <div class="cell"><RSpinner label="Load 3" size="small" label-position="below"/></div>
+        <div class="cell"><RSpinner label="Load 4" size="medium" label-position="after"/></div>
+        <div class="cell"><RSpinner label="Load 5" size="large" label-position="before"/></div>
+        <div class="cell"><RSpinner label="Load 6" size="extra-large" label-position="above"/></div>
+        <div class="cell"><RSpinner label="Load 7" size="huge" label-position="below"/></div>
+      </div>
+      <div class="column brand">
+        <div class="cell"><RSpinner label="Sync 0" size="extra-tiny" label-position="after" appearance="inverted"/></div>
+        <div class="cell"><RSpinner label="Sync 1" size="tiny" label-position="before" appearance="inverted"/></div>
+        <div class="cell"><RSpinner label="Sync 2" size="extra-small" label-position="above" appearance="inverted"/></div>
+        <div class="cell"><RSpinner label="Sync 3" size="small" label-position="below" appearance="inverted"/></div>
+        <div class="cell"><RSpinner label="Sync 4" size="medium" label-position="after" appearance="inverted"/></div>
+        <div class="cell"><RSpinner label="Sync 5" size="large" label-position="before" appearance="inverted"/></div>
+        <div class="cell"><RSpinner label="Sync 6" size="extra-large" label-position="above" appearance="inverted"/></div>
+        <div class="cell"><RSpinner label="Sync 7" size="huge" label-position="below" appearance="inverted"/></div>
+      </div>
+    </div>
+  </window>
+</template>
+<script lang="rust">
+use rufluent::views::RSpinner;
+#[derive(Default)]
+struct State {}
+</script>
+<style scoped>
+.page { display: flex; height: 100%; color-scheme: light dark; background: light-dark(#ffffff,#292929); }
+.column { display: flex; flex-direction: column; width: 200px; }
+.cell { display: flex; flex-direction: column; justify-content: center; height: 84px; }
+.brand { background: #0f6cbd; }
+</style>

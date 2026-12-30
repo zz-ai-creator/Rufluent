@@ -1,0 +1,201 @@
+[
+  {
+    "key": "Tab"
+  },
+  {
+    "assertFocused": "Save"
+  },
+  {
+    "assertSemantics": {
+      "label": "Save",
+      "role": "Button",
+      "description": "Save changes"
+    }
+  },
+  {
+    "advanceMs": 249
+  },
+  {
+    "assertHidden": {
+      "label": "Save changes",
+      "role": "Tooltip"
+    }
+  },
+  {
+    "advanceMs": 1
+  },
+  {
+    "assertVisible": {
+      "label": "Save changes",
+      "role": "Tooltip"
+    }
+  },
+  {
+    "key": "Escape"
+  },
+  {
+    "advanceMs": 300
+  },
+  {
+    "assertHidden": {
+      "label": "Save changes",
+      "role": "Tooltip"
+    }
+  },
+  {
+    "assertFocused": "Save"
+  },
+  {
+    "key": "Tab"
+  },
+  {
+    "assertFocused": "Copy link"
+  },
+  {
+    "advanceMs": 250
+  },
+  {
+    "assertVisible": {
+      "label": "Copy link",
+      "role": "Tooltip"
+    }
+  },
+  {
+    "key": "Tab"
+  },
+  {
+    "advanceMs": 1
+  },
+  {
+    "assertHidden": {
+      "label": "Copy link",
+      "role": "Tooltip"
+    }
+  },
+  {
+    "assertFocused": "Info"
+  },
+  {
+    "advanceMs": 250
+  },
+  {
+    "assertVisible": {
+      "label": "More information",
+      "role": "Tooltip"
+    }
+  },
+  {
+    "key": "Tab"
+  },
+  {
+    "advanceMs": 1
+  },
+  {
+    "assertHidden": {
+      "label": "More information",
+      "role": "Tooltip"
+    }
+  },
+  {
+    "assertFocused": "After"
+  },
+  {
+    "pointerMove": [
+      112,
+      126
+    ]
+  },
+  {
+    "advanceMs": 249
+  },
+  {
+    "assertHidden": {
+      "label": "Save changes",
+      "role": "Tooltip"
+    }
+  },
+  {
+    "advanceMs": 1
+  },
+  {
+    "assertVisible": {
+      "label": "Save changes",
+      "role": "Tooltip"
+    }
+  },
+  {
+    "pointerMove": [
+      12,
+      12
+    ]
+  },
+  {
+    "advanceMs": 249
+  },
+  {
+    "assertVisible": {
+      "label": "Save changes",
+      "role": "Tooltip"
+    }
+  },
+  {
+    "advanceMs": 1
+  },
+  {
+    "assertHidden": {
+      "label": "Save changes",
+      "role": "Tooltip"
+    }
+  },
+  {
+    "pointerMove": [
+      112,
+      126
+    ]
+  },
+  {
+    "advanceMs": 250
+  },
+  {
+    "assertVisible": {
+      "label": "Save changes",
+      "role": "Tooltip"
+    }
+  },
+  {
+    "pointerMove": [
+      232,
+      126
+    ]
+  },
+  {
+    "advanceMs": 16
+  },
+  {
+    "assertVisible": {
+      "label": "Copy link",
+      "role": "Tooltip"
+    }
+  },
+  {
+    "assertHidden": {
+      "label": "Save changes",
+      "role": "Tooltip"
+    }
+  },
+  {
+    "key": "Escape"
+  },
+  {
+    "advanceMs": 300
+  },
+  {
+    "assertHidden": {
+      "label": "Copy link",
+      "role": "Tooltip"
+    }
+  },
+  {
+    "assertFocused": "After"
+  }
+]

@@ -1,0 +1,48 @@
+<template>
+  <window title="Portal" width="580px" height="420px">
+    <RFluentProvider>
+      <div class="demo">
+        <div id="source" class="source">
+          <RButton @click="toggle()">Toggle</RButton>
+          <RButton @click="shift()">Move</RButton>
+          <RBreadcrumbProvider size="large">
+            <RPortalMountNodeProvider value="#outlet">
+              <RPortal :mount-node="target" @click="source">
+                <RBreadcrumbButton v-if="visible" @click="report()">Open report</RBreadcrumbButton>
+              </RPortal>
+            </RPortalMountNodeProvider>
+          </RBreadcrumbProvider>
+        </div>
+        <RButton>Middle</RButton>
+        <div id="outlet" class="outlet" @click="physical()"/>
+        <RButton>Between</RButton>
+        <div id="alt" class="alt" @click="physical()"/>
+        <RButton>After</RButton>
+        <span id="history">History {{ log }}.</span>
+      </div>
+    </RFluentProvider>
+  </window>
+</template>
+<script lang="rust">
+use rufluent::views::{RFluentProvider,RButton,RBreadcrumbProvider,RBreadcrumbButton,RPortalMountNodeProvider,RPortal};
+#[derive(Default)]
+struct State { hidden: bool, moved: bool, log: String }
+impl State {
+    fn toggle(&mut self) { self.hidden = !self.hidden; }
+    fn shift(&mut self) { self.moved = !self.moved; }
+    fn target(&self) -> Option<String> { self.moved.then(|| "#alt".into()) }
+    fn visible(&self) -> bool { !self.hidden }
+    fn report(&mut self) { self.log.push('P'); }
+    fn source(&mut self, event: PointerEvent) {
+        event.stop_propagation();
+        self.log.push('S');
+    }
+    fn physical(&mut self) { self.log.push('D'); }
+}
+</script>
+<style scoped>
+.demo { padding:20px; display:flex; flex-direction:column; align-items:flex-start; gap:12px; }
+.source { display:flex; gap:12px; overflow:hidden; width:300px; height:32px; }
+.outlet { position:relative; width:300px; height:48px; }
+.alt { display:flex; width:300px; height:48px; }
+</style>

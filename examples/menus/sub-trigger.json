@@ -1,0 +1,86 @@
+[
+  {
+    "key": "Tab"
+  },
+  {
+    "key": "Enter"
+  },
+  {
+    "assertFocused": {"label": "Share", "role": "MenuItem"}
+  },
+  {
+    "inspect": {"label": "Share", "role": "MenuItem"}
+  },
+  {
+    "key": "Enter"
+  },
+  {
+    "assertVisible": "Events C."
+  },
+  {
+    "inspect": {"label": "Share", "role": "MenuItem"}
+  },
+  {
+    "assertVisible": "Share requested"
+  },
+  {
+    "key": "ArrowDown"
+  },
+  {
+    "assertFocused": "Restricted"
+  },
+  {
+    "key": "Space"
+  },
+  {
+    "assertVisible": "Events CCR."
+  },
+  {
+    "inspect": "Restricted"
+  },
+  {
+    "key": "Space"
+  },
+  {
+    "assertVisible": "Events CCRCR."
+  },
+  {
+    "inspect": "Restricted"
+  },
+  {
+    "key": "ArrowDown"
+  },
+  {
+    "assertFocused": "Cancel"
+  },
+  {
+    "key": "Enter"
+  },
+  {
+    "assertVisible": "Events CCRCRC."
+  },
+  {
+    "inspect": "Cancel"
+  },
+  {
+    "key": "ArrowDown"
+  },
+  {
+    "assertFocused": "Locked"
+  },
+  {
+    "key": "Enter"
+  },
+  {
+    "assertVisible": "Events CCRCRC."
+  },
+  {
+    "inspect": "Locked"
+  },
+  {
+    "key": "Escape"
+  },
+  {
+    "assertFocused": {"label": "Actions", "role": "Button"}
+  }
+]

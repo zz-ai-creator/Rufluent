@@ -1,0 +1,40 @@
+<template>
+  <window title="Surface contexts" width="580px" height="360px">
+    <RFluentProvider>
+      <div class="demo">
+        <RButton @click="next()">Change position</RButton>
+        <div class="notice" id="notice" role="group" :aria-labelledby="title_id">
+          <RDialogProvider :dialog-title-id="title_id">
+            <RDialogTitle>Design review</RDialogTitle>
+          </RDialogProvider>
+        </div>
+        <div class="commands" id="commands" role="group" :aria-labelledby="header_id">
+          <RDialogProvider :dialog-title-id="header_id">
+            <RDrawerProvider :scroll-state="position">
+              <RDrawerHeader><RDrawerHeaderTitle>Sharing</RDrawerHeaderTitle></RDrawerHeader>
+              <div class="body">Position {{ position }}</div>
+              <RDrawerFooter><RButton>Details</RButton></RDrawerFooter>
+            </RDrawerProvider>
+          </RDialogProvider>
+        </div>
+      </div>
+    </RFluentProvider>
+  </window>
+</template>
+<script lang="rust">
+use rufluent::views::{RFluentProvider,RButton,RDialogProvider,RDialogTitle,RDrawerProvider,RDrawerHeader,RDrawerHeaderTitle,RDrawerFooter};
+#[derive(Default)]
+struct State { index: i32 }
+impl State {
+    fn next(&mut self) { self.index=(self.index+1)%4; }
+    fn title_id(&self) -> String { format!("draft-{}",self.index) }
+    fn header_id(&self) -> String { format!("sharing-{}",self.index) }
+    fn position(&self) -> String { ["none","top","middle","bottom"][self.index as usize].into() }
+}
+</script>
+<style scoped>
+.demo { padding:20px; display:flex; flex-direction:column; align-items:flex-start; gap:12px; }
+.notice { width:340px; }
+.commands { width:340px; display:flex; flex-direction:column; }
+.body { padding:24px; }
+</style>

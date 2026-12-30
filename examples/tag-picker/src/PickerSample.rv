@@ -1,0 +1,26 @@
+<template>
+  <RTagPicker :size="size" :appearance="appearance" :selected-options="people">
+    <RTagPickerControl :aria-label="name">
+      <RTagPickerGroup :aria-label="group">
+        <RTag v-if="chosen" value="Ada" dismissible>Ada</RTag>
+        <RTag v-if="chosen" value="Ben" dismissible>Ben</RTag>
+      </RTagPickerGroup>
+      <RTagPickerInput v-if="!button" :aria-label="name" placeholder="Add people"/>
+      <RTagPickerButton v-if="button" :aria-label="name" :placeholder="prompt"/>
+    </RTagPickerControl>
+    <template #list>
+      <RTagPickerList><RTagPickerOption value="Cleo">Cleo</RTagPickerOption></RTagPickerList>
+    </template>
+  </RTagPicker>
+</template>
+<script lang="rust">
+use rufluent::views::{
+    RTag, RTagPicker, RTagPickerButton, RTagPickerControl, RTagPickerGroup, RTagPickerInput,
+    RTagPickerList, RTagPickerOption,
+};
+struct Props { size: String, appearance: String, people: Vec<String>, button: bool }
+fn chosen(props: &Props) -> bool { !props.people.is_empty() }
+fn name(props: &Props) -> String { format!("{} {}", props.size, props.appearance) }
+fn prompt(props: &Props) -> String { format!("Pick {}", name(props)) }
+fn group(props: &Props) -> String { format!("Chosen {}", name(props)) }
+</script>

@@ -1,0 +1,71 @@
+[
+  {
+    "advanceMs": 500
+  },
+  {
+    "assertFocused": "Toggle"
+  },
+  {
+    "assertVisible": "Log ."
+  },
+  {
+    "inspect": {
+      "role": "Dialog",
+      "label": "Outer"
+    }
+  },
+  {
+    "inspect": {
+      "role": "Heading",
+      "label": "Outer"
+    }
+  },
+  {
+    "key": "Enter"
+  },
+  {
+    "advanceMs": 500
+  },
+  {
+    "assertFocused": "Toggle"
+  },
+  {
+    "assertVisible": "Log A."
+  },
+  {
+    "inspect": {
+      "role": "AlertDialog",
+      "label": "Outer"
+    }
+  },
+  {
+    "inspect": {
+      "role": "Heading",
+      "label": "Outer"
+    }
+  },
+  {
+    "key": "Enter"
+  },
+  {
+    "advanceMs": 500
+  },
+  {
+    "assertFocused": "Toggle"
+  },
+  {
+    "assertVisible": "Log AA."
+  },
+  {
+    "inspect": {
+      "role": "Dialog",
+      "label": "Outer"
+    }
+  },
+  {
+    "inspect": {
+      "role": "Heading",
+      "label": "Outer"
+    }
+  }
+]

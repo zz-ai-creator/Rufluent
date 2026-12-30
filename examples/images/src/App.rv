@@ -1,0 +1,65 @@
+<template>
+  <window title="Images" width="448px" height="200px">
+    <RFluentProvider class="stack">
+      <div class="row">
+        <RImage src="./bands.svg" alt="Stretched" :width="48" :height="48"/>
+        <RImage src="./bands.svg" alt="Center" fit="center" :width="48" :height="48"/>
+        <RImage src="./bands.svg" alt="None" fit="none" :width="48" :height="48"/>
+        <RImage src="./bands.svg" alt="Contain" fit="contain" :width="48" :height="48"/>
+        <RImage src="./bands.svg" alt="Cover" fit="cover" :width="48" :height="48"/>
+        <RImage src="./bands.svg" alt="Border" fit="contain" :bordered="true" :width="48" :height="48"/>
+      </div>
+      <div class="row">
+        <RImage src="./bands.svg" alt="Intrinsic"/>
+        <RImage src="./bands.svg" alt="Width" :width="32"/>
+        <RImage src="./bands.svg" alt="Round" shape="rounded" :width="48" :height="48"/>
+        <RImage src="./bands.svg" alt="Circle" shape="circular" :width="48" :height="48"/>
+        <RImage src="./bands.svg" alt="Shadow" :shadow="true" :width="48" :height="48"/>
+        <div class="frame"><RImage src="./bands.svg" alt="Fill" fit="contain"/></div>
+      </div>
+      <div class="row">
+        <RImage id="preview" :src="source" alt="Preview" :width="48" :height="32" @load="loaded" @error="failed"/>
+        <RButton @click="swap()">Switch</RButton>
+        <span>{{ log }}</span>
+      </div>
+    </RFluentProvider>
+  </window>
+</template>
+<script lang="rust">
+use rufluent::views::{RButton, RFluentProvider, RImage};
+struct State { source: String, log: String }
+fn init() -> State { State { source: "./bands.svg".into(), log: "Events ".into() } }
+impl State {
+    fn loaded(&mut self, event: Event) {
+        if event.event_type() == "load" && !event.bubbles() && !event.cancelable()
+            && event.target().id == "preview" && event.current_target().unwrap().id == "preview" {
+            self.log.push('L');
+        } else {
+            self.log.push('X');
+        }
+    }
+    fn failed(&mut self, event: Event) {
+        if event.event_type() == "error" && !event.bubbles() && !event.cancelable()
+            && event.target().id == "preview" && event.current_target().unwrap().id == "preview" {
+            self.log.push('E');
+        } else {
+            self.log.push('X');
+        }
+    }
+    fn swap(&mut self) {
+        self.source = if self.source == "./bands.svg" { "./missing.png" } else { "./bands.svg" }.into();
+    }
+}
+</script>
+<style scoped>
+.stack {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 16px;
+  box-sizing: border-box;
+  height: 100%;
+}
+.row { display: flex; align-items: center; gap: 16px; }
+.frame { width: 48px; height: 48px; }
+</style>

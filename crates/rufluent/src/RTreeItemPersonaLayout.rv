@@ -1,0 +1,22 @@
+<template>
+  <RTreeItemLayout :persona="true">
+    <TreeItemMedia><slot name="media"/></TreeItemMedia>
+    <div class="person" :class="{ reverse: fluent_dir === 'rtl' }">
+      <div class="name" :class="{ detailed: !!$slots.description }"><slot/></div>
+      <div v-if="!!$slots.description" class="description"><slot name="description"/></div>
+    </div>
+  </RTreeItemLayout>
+</template>
+<script lang="rust">
+use crate::views::{RTreeItemLayout, TreeItemMedia};
+struct Inject { fluent_dir: Option<String> }
+#[derive(Default)]
+struct State {}
+</script>
+<style scoped>
+.person { display: flex; flex-direction: column; flex: 1 1 0px; }
+.name { padding: 10px 4px 10px 8px; }
+.detailed { padding-bottom: 0; }
+.description { padding: 0 4px 10px 8px; font-size: 12px; line-height: 16px; }
+.reverse .name, .reverse .description { padding-left: 4px; padding-right: 8px; }
+</style>

@@ -1,0 +1,52 @@
+<template>
+  <window title="Updates" width="400px" height="480px">
+    <RFluentProvider>
+      <div class="page">
+        <RButton @click="notify()">Notify</RButton>
+        <RButton @click="retry()">Retry</RButton>
+        <RToaster :items="notices" :assertive-items="urgent" :timeout="1200" v-if="inbox || upload" @dismiss="dismiss" @dismiss-all="clear()">
+          <li v-if="inbox" id="inbox" tabindex="0" aria-labelledby="inbox-title" aria-describedby="inbox-body">
+            <RToast>
+              <template #action><RToastTrigger><RButton size="small" @click="closed()">Close Inbox</RButton></RToastTrigger></template>
+              <RToastTitle html-id="inbox-title">Inbox</RToastTitle>
+              <RToastBody html-id="inbox-body">New messages</RToastBody>
+            </RToast>
+          </li>
+          <li v-if="upload" id="upload" tabindex="0" aria-labelledby="upload-title" aria-describedby="upload-body">
+            <RToast>
+              <template #action><RToastTrigger><RButton size="small" @click="closed()">Close Upload</RButton></RToastTrigger></template>
+              <RToastTitle html-id="upload-title">Upload</RToastTitle>
+              <RToastBody html-id="upload-body">Try again</RToastBody>
+            </RToast>
+          </li>
+        </RToaster>
+        <RButton>After</RButton>
+        <span>Requests {{ history }}.</span>
+      </div>
+    </RFluentProvider>
+  </window>
+</template>
+<script lang="rust">
+use rufluent::views::{RFluentProvider, RButton, RToast, RToastTitle, RToastBody, RToaster, RToastTrigger};
+#[derive(Default)]
+struct State { inbox: bool, upload: bool, history: String }
+impl State {
+    fn urgent(&self) -> Vec<String> { vec!["upload".into()] }
+    fn notices(&self) -> Vec<String> {
+        let mut ids = Vec::new();
+        if self.inbox { ids.push("inbox".into()); }
+        if self.upload { ids.push("upload".into()); }
+        ids
+    }
+    fn notify(&mut self) { self.history.push('I'); self.inbox = true; }
+    fn retry(&mut self) { self.history.push('U'); self.upload = true; }
+    fn closed(&mut self) { self.history.push('X'); }
+    fn dismiss(&mut self, id: String) {
+        if id=="inbox" { self.inbox=false; } else if id=="upload" { self.upload=false; }
+    }
+    fn clear(&mut self) { self.inbox=false; self.upload=false; }
+}
+</script>
+<style scoped>
+.page { position: relative; box-sizing: border-box; height: 100vh; display: flex; flex-direction: column; align-items: flex-start; gap: 20px; padding: 24px; }
+</style>

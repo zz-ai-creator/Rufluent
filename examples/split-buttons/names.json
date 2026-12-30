@@ -1,0 +1,38 @@
+[
+  {
+    "key": "Tab"
+  },
+  {
+    "key": "Enter"
+  },
+  {
+    "assertVisible": "Source P."
+  },
+  {
+    "key": "Tab"
+  },
+  {
+    "key": "Space"
+  },
+  {
+    "assertVisible": "Source PM."
+  },
+  {
+    "clickAt": [
+      108,
+      16
+    ]
+  },
+  {
+    "assertVisible": "Source PMM."
+  },
+  {
+    "clickAt": [
+      48,
+      16
+    ]
+  },
+  {
+    "assertVisible": "Source PMMP."
+  }
+]

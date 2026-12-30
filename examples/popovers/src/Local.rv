@@ -1,0 +1,30 @@
+<template>
+  <window title="Local" width="480px" height="320px">
+    <div class="page">
+      <div class="row">
+        <RPopover aria-label="Information" @open-change="request">
+          <template #trigger>Details</template>
+          <RButton @click="inside()">Inside</RButton>
+        </RPopover>
+        <RButton @click="allow()">Allow</RButton>
+        <RButton @click="external()">External</RButton>
+      </div>
+      <span>Log {{ log }}.</span>
+    </div>
+  </window>
+</template>
+<script lang="rust">
+use rufluent::views::{RButton, RPopover};
+#[derive(Default)]
+struct State { log: String }
+impl State {
+    fn inside(&mut self) { self.log.push('I'); }
+    fn allow(&mut self) { self.log.push('A'); }
+    fn external(&mut self) { self.log.push('X'); }
+    fn request(&mut self, next: bool) { self.log.push(if next { 'O' } else { 'C' }); }
+}
+</script>
+<style scoped>
+.page { display: flex; flex-direction: column; padding: 150px 40px 0; }
+.row { display: flex; flex-direction: row; gap: 20px; }
+</style>

@@ -1,0 +1,26 @@
+[
+  {
+    "id": "shortcuts-light-1",
+    "theme": "light",
+    "scale": 1,
+    "scenario": "apps/gallery/report-shortcuts.json"
+  },
+  {
+    "id": "shortcuts-light-2",
+    "theme": "light",
+    "scale": 2,
+    "scenario": "apps/gallery/report-shortcuts.json"
+  },
+  {
+    "id": "shortcuts-dark-1",
+    "theme": "dark",
+    "scale": 1,
+    "scenario": "apps/gallery/report-shortcuts.json"
+  },
+  {
+    "id": "shortcuts-dark-2",
+    "theme": "dark",
+    "scale": 2,
+    "scenario": "apps/gallery/report-shortcuts.json"
+  }
+]

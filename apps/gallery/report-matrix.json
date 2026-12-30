@@ -1,0 +1,50 @@
+[
+  {
+    "id": "report-drawer-light-1",
+    "theme": "light",
+    "scale": 1,
+    "scenario": "apps/gallery/report-drawer.json"
+  },
+  {
+    "id": "report-drawer-light-2",
+    "theme": "light",
+    "scale": 2,
+    "scenario": "apps/gallery/report-drawer.json"
+  },
+  {
+    "id": "report-drawer-dark-1",
+    "theme": "dark",
+    "scale": 1,
+    "scenario": "apps/gallery/report-drawer.json"
+  },
+  {
+    "id": "report-drawer-dark-2",
+    "theme": "dark",
+    "scale": 2,
+    "scenario": "apps/gallery/report-drawer.json"
+  },
+  {
+    "id": "owner-resize-light-1",
+    "theme": "light",
+    "scale": 1,
+    "scenario": "apps/gallery/owner-resize.json"
+  },
+  {
+    "id": "owner-resize-light-2",
+    "theme": "light",
+    "scale": 2,
+    "scenario": "apps/gallery/owner-resize.json"
+  },
+  {
+    "id": "owner-resize-dark-1",
+    "theme": "dark",
+    "scale": 1,
+    "scenario": "apps/gallery/owner-resize.json"
+  },
+  {
+    "id": "owner-resize-dark-2",
+    "theme": "dark",
+    "scale": 2,
+    "scenario": "apps/gallery/owner-resize.json"
+  }
+]

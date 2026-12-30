@@ -1,0 +1,45 @@
+<template>
+  <window width="640px" height="420px" title="Navigation">
+    <RFluentProvider>
+      <div class="page">
+        <RButton>Before</RButton>
+        <nav class="workspace" aria-label="Workspace">
+          <RNav default-selected-value="H" @nav-item-select="record">
+            <RNavItem value="H">Home</RNavItem>
+            <RSplitNavItem value="B" toggle-label="Pin budget" @toggle-click="pin" @update:checked="changed">Budget</RSplitNavItem>
+            <RSplitNavItem value="D" toggle-label="Pin drafts" :default-checked="true" @toggle-click="cancel" @update:checked="changed">Drafts</RSplitNavItem>
+            <RSplitNavItem value="R" toggle-label="Pin reports" :checked="false" @toggle-click="reject" @update:checked="changed">Reports</RSplitNavItem>
+            <RSplitNavItem value="C" toggle-label="Pin calendar" :checked="calendar" @toggle-click="calendar_click" @update:checked="accept">Calendar</RSplitNavItem>
+            <RNavItem value="S">Settings</RNavItem>
+          </RNav>
+        </nav>
+        <RButton>After</RButton>
+        <span>Requests {{ history }}.</span>
+      </div>
+    </RFluentProvider>
+  </window>
+</template>
+<script lang="rust">
+use rufluent::views::{RFluentProvider, RButton, RNav, RNavItem, RSplitNavItem};
+#[derive(Default)]
+struct State { history: String, calendar: bool }
+impl State {
+    fn pin(&mut self, _event: PointerEvent) { self.history.push('p'); }
+    fn cancel(&mut self, event: PointerEvent) {
+        self.history.push('d');
+        event.prevent_default();
+    }
+    fn reject(&mut self, _event: PointerEvent) { self.history.push('r'); }
+    fn calendar_click(&mut self, _event: PointerEvent) { self.history.push('c'); }
+    fn changed(&mut self, value: bool) { self.history.push(if value { '+' } else { '-' }); }
+    fn accept(&mut self, value: bool) {
+        self.calendar = value;
+        self.changed(value);
+    }
+    fn record(&mut self, value: String) { self.history.push_str(&value); }
+}
+</script>
+<style scoped>
+.page { box-sizing: border-box; height: 100vh; display: flex; flex-direction: column; align-items: flex-start; padding: 20px; gap: 16px; }
+.workspace { display: flex; flex-direction: column; width: 240px; }
+</style>

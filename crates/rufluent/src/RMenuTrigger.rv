@@ -1,0 +1,11 @@
+<template>
+  <RMenuButton :expanded="expanded" :disabled="disabled" aria-haspopup="menu">
+    <template v-if="!!$slots.icon" #icon><slot name="icon"/></template>
+    <slot/>
+    <template v-if="!!$slots.menuIcon" #menuIcon><slot name="menuIcon"/></template>
+  </RMenuButton>
+</template>
+<script lang="rust">
+use crate::views::RMenuButton;
+struct Props { expanded: Option<bool>, disabled: Option<bool> }
+</script>

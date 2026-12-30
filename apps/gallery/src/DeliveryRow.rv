@@ -1,0 +1,21 @@
+<template>
+  <RDataGridRow :row-id="team">
+    <RDataGridSelectionCell :indicator-label="selection_label"/>
+    <RDataGridCell>{{ milestone }}</RDataGridCell>
+    <RDataGridCell>{{ team }}</RDataGridCell>
+    <RDataGridCell>{{ due }}</RDataGridCell>
+  </RDataGridRow>
+</template>
+<script lang="rust">
+use rufluent::views::{RDataGridCell, RDataGridRow, RDataGridSelectionCell};
+#[derive(Default)]
+struct State {}
+struct Props { team: String }
+fn milestone(props: &Props) -> String {
+    if props.team == "Product" { "Design review" } else { "Release" }.into()
+}
+fn selection_label(props: &Props) -> String { format!("Select {}", milestone(props)) }
+fn due(props: &Props) -> String {
+    if props.team == "Product" { "March 12" } else { "March 18" }.into()
+}
+</script>

@@ -1,0 +1,325 @@
+{
+  "RDropdown": {
+    "example": "examples/dropdowns/src/Narrow.rv",
+    "layout": [
+      "The root has a 250px minimum width. The popup has its own default width of 250px.",
+      "For a narrow column, pass a class to RDropdown and set its min-width to 0 and width to 100% within that column. The caption can ellipsize while the arrow keeps its width."
+    ],
+    "accessibility": [
+      "Supply the required aria-label on RDropdown. The trigger is a button with role combobox, expanded state and the full caption in aria-valuetext.",
+      "Give each ROption a unique string value and a readable label. The popup exposes a single-select listbox."
+    ],
+    "keyboard": [
+      "Enter, Space, ArrowDown or ArrowUp opens the list. The active option starts at the selected value or the first option.",
+      "ArrowUp and ArrowDown stop at the ends. Home and PageUp go to the first option. End and PageDown go to the last.",
+      "Enter or Space selects an enabled option. A disabled option can be active but cannot be selected. Escape closes without selecting."
+    ],
+    "focus": "Focus stays on the trigger as aria-activedescendant tracks the active option. Blur closes the popup. button-tab-index defaults to 0.",
+    "binding": [
+      "For controlled selection, bind selected-options to a Vec<String> containing at most one option ID and value to the display text. Update both when accepting a selection.",
+      "For local state, use default-selected-options and default-value for the initial ID and caption. Picking an option then uses its text content.",
+      "@option-select receives the option ID as String and the next selection as Vec<String>. The separate UpdateSelectedOptions request carries the list. @open-change carries a bool."
+    ],
+    "pitfalls": [
+      "An option ID alone does not supply the caption. Reconcile the ID and caption when options change. An empty caption shows the placeholder.",
+      "Changing the width of the parent alone leaves the root minimum in place."
+    ],
+    "tokens": [],
+    "composition": [
+      "Put ROption children in the default slot. Use their values as IDs and their default slots for visible text."
+    ]
+  },
+  "RCheckbox": {
+    "example": "examples/checkboxes/src/App.rv",
+    "layout": [
+      "The root fits its contents up to the available width. The indicator keeps its size and has 8px margins.",
+      "The default indicator is 16px square with a 32px input width. size=large uses 20px and 36px. label-position=before places the label first."
+    ],
+    "accessibility": [
+      "Name the checkbox with label, aria-label, aria-labelledby or a labelled RField. The visible label targets the checkbox input.",
+      "Use required for a mandatory choice and indeterminate for a mixed state. The indicator is decorative."
+    ],
+    "keyboard": [
+      "Tab reaches the enabled input in the normal tab order. Space toggles it. Canceling the click prevents the default toggle."
+    ],
+    "focus": "The native checkbox receives focus. input-id identifies it and input-tab-index defaults to 0. Keyboard focus draws an outline on the wrapper.",
+    "binding": [
+      "Use v-model:checked or bind checked and handle @update:checked with a bool. Leave checked unset and use default-checked for local state.",
+      "Control the mixed state separately with indeterminate or seed it with default-indeterminate. Activation clears the native mixed state and requests a boolean checked value."
+    ],
+    "pitfalls": [
+      "A controlled parent must update checked to accept the request and clear indeterminate to remove a controlled mixed mark.",
+      "Checked fill uses the compound brand background. The mixed border and mark use compound brand stroke and foreground. Set the hover and pressed variants as well."
+    ],
+    "tokens": [
+      "--colorCompoundBrandBackground",
+      "--colorCompoundBrandBackgroundHover",
+      "--colorCompoundBrandBackgroundPressed",
+      "--colorCompoundBrandStroke",
+      "--colorCompoundBrandStrokeHover",
+      "--colorCompoundBrandStrokePressed",
+      "--colorCompoundBrandForeground1",
+      "--colorCompoundBrandForeground1Hover",
+      "--colorCompoundBrandForeground1Pressed",
+      "--colorNeutralForegroundInverted",
+      "--colorNeutralForeground1",
+      "--colorNeutralForeground2",
+      "--colorNeutralForeground3",
+      "--colorNeutralForegroundDisabled",
+      "--colorNeutralStrokeAccessible",
+      "--colorNeutralStrokeAccessibleHover",
+      "--colorNeutralStrokeAccessiblePressed",
+      "--colorNeutralStrokeDisabled",
+      "--colorStrokeFocus2",
+      "--colorPaletteRedForeground3"
+    ],
+    "composition": [
+      "RField can supply the input ID, label association, description, required state and invalid state. Use label for an inline RLabel.",
+      "The optional #indicator slot replaces the default check or mixed glyph. Keep the control name outside this slot."
+    ]
+  },
+  "RSwitch": {
+    "example": "examples/switches/src/App.rv",
+    "layout": [
+      "The track keeps its size. It measures 40 by 20px by default and 32 by 16px with size=small.",
+      "The default label follows the track. Use label-position=before or above to move it. With a side label the input width is 56px by default or 48px for small."
+    ],
+    "accessibility": [
+      "Give the switch a label, aria-label or labelled RField. The native checkbox input exposes role switch and a boolean checked state.",
+      "Use disabled to skip the control in normal keyboard navigation. Use disabled-focusable to expose aria-disabled while preserving keyboard focus."
+    ],
+    "keyboard": [
+      "Space toggles the focused switch. A disabled-focusable switch cancels click activation and the Space and Enter key defaults."
+    ],
+    "focus": "The input receives focus and can be addressed by input-id. The wrapper draws the keyboard focus outline.",
+    "binding": [
+      "For controlled state, bind checked and accept or reject the bool from @update:checked. For local state, leave checked unset and set default-checked.",
+      "A native change event carries the input target. The separate @update:checked request carries the proposed value."
+    ],
+    "pitfalls": [
+      "The on track uses the compound brand background and its hover and pressed variants. The on thumb uses the inverted neutral foreground.",
+      "The off thumb and track border use accessible neutral strokes. Changing only the regular brand background leaves these states unchanged."
+    ],
+    "tokens": [
+      "--colorCompoundBrandBackground",
+      "--colorCompoundBrandBackgroundHover",
+      "--colorCompoundBrandBackgroundPressed",
+      "--colorNeutralForegroundInverted",
+      "--colorNeutralForeground1",
+      "--colorNeutralForegroundDisabled",
+      "--colorNeutralBackgroundDisabled",
+      "--colorNeutralStrokeAccessible",
+      "--colorNeutralStrokeAccessibleHover",
+      "--colorNeutralStrokeAccessiblePressed",
+      "--colorNeutralStrokeDisabled",
+      "--colorTransparentStroke",
+      "--colorTransparentStrokeInteractive",
+      "--colorTransparentStrokeDisabled",
+      "--colorStrokeFocus2",
+      "--colorPaletteRedForeground3"
+    ],
+    "composition": [
+      "RField can supply the input ID, label association, description and required state. The label prop renders an associated RLabel.",
+      "The optional #indicator slot replaces the thumb inside the decorative track."
+    ]
+  },
+  "RNavItem": {
+    "example": "examples/nav/src/Controlled.rv",
+    "layout": [
+      "The button or link fills the entry width. A single 20px text line with vertical padding takes 40px by default or 28px with density=small on RNav.",
+      "The optional icon has a minimum box of 20 by 20px and a 16px gap to the label."
+    ],
+    "accessibility": [
+      "Supply the required value as a unique navigation ID. Give the item readable default content or an aria-label. The selected item exposes aria-current=page.",
+      "A nonempty href renders a link. Otherwise the item renders a button. Disabling a link removes its destination and sets aria-disabled."
+    ],
+    "keyboard": [
+      "Enter and Space activate enabled items. In a plain RNav, use Tab to move between items.",
+      "Inside RNavDrawerBody, ArrowUp and ArrowDown wrap across enabled items. Home and End jump to the first and last enabled items."
+    ],
+    "focus": "The inner button or link receives focus. RNavDrawerBody tracks the current item after focus enters unless its nav context sets tabbable to true.",
+    "binding": [
+      "On RNav, seed default-selected-value or control selected-value and update it when accepting a selection. @nav-item-select receives the selected String ID.",
+      "On RNavItem, @click forwards the original PointerEvent. RNav ignores a click whose default was prevented."
+    ],
+    "pitfalls": [
+      "Read the ID from the parent selection event. The item click handler receives an event object.",
+      "Moving focus in the drawer does not select a page. Activate the item to request selection."
+    ],
+    "tokens": [],
+    "composition": [
+      "Place RNavItem in RNav, optionally inside RNavDrawerBody. A labelled nav element can provide the navigation landmark.",
+      "Use the default slot for text and #icon for decorative content."
+    ]
+  },
+  "RSearchBox": {
+    "example": "examples/search/src/Events.rv",
+    "layout": [
+      "The root uses 100% width up to 468px. Its minimum height is 32px by default, 24px for small and 40px for large.",
+      "The editor can shrink to zero minimum width. Focus reserves space for the clear button."
+    ],
+    "accessibility": [
+      "Use label for the search input's aria-label or supply a labelled RField. Keep the placeholder as a hint.",
+      "Use required and invalid for form state. read-only keeps the value available for focus while preventing edits and clearing."
+    ],
+    "keyboard": [
+      "Tab reaches the enabled search input and skips the clear button. Enter commits an edited query and triggers search.",
+      "Escape clears a nonempty editable query and triggers search. An already empty query stays empty."
+    ],
+    "focus": "Set a unique input-id. After mount, call tasks.host().document().get_element_by_id(id) and call focus() on the returned input when present and enabled. The clear action returns focus to that input.",
+    "binding": [
+      "Use v-model for a String query or bind model-value and handle @update:modelValue. The clear button requests an empty string.",
+      "Listen for native input, change or search events separately. Read the editor text from the event target."
+    ],
+    "pitfalls": [
+      "The root is a wrapper. Use input-id for the actual editor. When RField supplies a control-id, keep any explicit input-id consistent with it.",
+      "The clear button requests a model update directly. Avoid relying on a synthetic input event from the button."
+    ],
+    "tokens": [],
+    "composition": [
+      "RField supplies the label and description associations, size, required and invalid defaults. The search icon, editor and clear button are built in."
+    ]
+  },
+  "RIcon": {
+    "example": "examples/icons/src/App.rv",
+    "layout": [
+      "The inline-flex wrapper reserves a nonshrinking 1em square by default. A positive numeric font-size sets both dimensions in CSS pixels.",
+      "For a 21px icon in 14px text, bind 21 to font-size and size the child SVG to 100% width and height."
+    ],
+    "accessibility": [
+      "For a meaningful image, supply title or aria-label. A nonempty title takes precedence. Without a name the wrapper is aria-hidden.",
+      "For an action, name the containing button or link and leave its decorative icon unnamed."
+    ],
+    "keyboard": [
+      "RIcon has no activation keys. Use an interactive parent for keyboard actions."
+    ],
+    "focus": "The image span has no default tab stop. Focus its interactive parent.",
+    "binding": [
+      "Bind font-size as a number and primary-fill as a color string. The wrapper sets color so SVG paths using currentColor follow it.",
+      "Bind title or aria-label when the image meaning changes."
+    ],
+    "pitfalls": [
+      "Enlarging only the SVG leaves the reserved width at 1em. A fixed SVG fill also prevents primary-fill from changing that path."
+    ],
+    "tokens": [],
+    "composition": [
+      "Put the SVG in the default slot. Use RIcon in a parent's #icon slot when that parent provides one."
+    ]
+  },
+  "RTableRow": {
+    "example": "examples/tables/src/Sort.rv",
+    "layout": [
+      "RTable uses full width, fixed table layout and collapsed borders. Columns follow the table layout. A row has no independent fixed height.",
+      "RTableCell uses a 44px height by default, 34px for small and 24px for extra-small. The extra-small row uses 12px text and removes its bottom border."
+    ],
+    "accessibility": [
+      "Use a native table structure with an accessible name on RTable. The row renders a tr. Give header cells meaningful column labels."
+    ],
+    "keyboard": [
+      "The row has no built-in selection or arrow-key behavior. Tab reaches focusable controls inside its cells."
+    ],
+    "focus": "Focus a control in a cell. Keyboard focus within the row reveals selection controls and cell actions.",
+    "binding": [
+      "Bind appearance to brand or neutral for a highlighted row. Maintain selection state in the caller and expose it through a selection control when needed.",
+      "RTable provides the size. RTableHeader supplies the header context independently of appearance."
+    ],
+    "pitfalls": [
+      "Keep application selectors scoped. A global .heading rule can add a gap to header rows and shift column starts.",
+      "Appearance changes the visual treatment only. It does not select or sort rows."
+    ],
+    "tokens": [
+      "--colorNeutralForeground1",
+      "--colorNeutralForeground1Hover",
+      "--colorNeutralForeground1Pressed",
+      "--colorNeutralStroke2",
+      "--colorNeutralStrokeOnBrand",
+      "--colorBrandBackground2",
+      "--colorSubtleBackgroundSelected",
+      "--colorSubtleBackgroundHover",
+      "--colorSubtleBackgroundPressed",
+      "--colorTransparentStrokeInteractive"
+    ],
+    "composition": [
+      "Use RTableHeader with RTableRow and RTableHeaderCell for column headings. Use RTableBody with RTableRow and RTableCell for data."
+    ]
+  },
+  "RTableHeaderCell": {
+    "example": "examples/tables/src/Sort.rv",
+    "layout": [
+      "Bind width as an integer number of CSS pixels. Omit it to let the fixed table layout allocate the column.",
+      "The cell has 8px horizontal padding on each side. The content or sort button has a 32px minimum height."
+    ],
+    "accessibility": [
+      "The cell renders a th with scope=col. Supply a readable column name in the default slot.",
+      "Sortable headers expose aria-sort. Use ascending or descending on the sorted column. Unset sort-direction defaults to none on sortable columns."
+    ],
+    "keyboard": [
+      "Tab reaches the sort button when sorting is enabled. Enter and Space activate the button."
+    ],
+    "focus": "The inner sort button receives focus. The header cell draws a keyboard focus outline. A plain header has no built-in tab stop.",
+    "binding": [
+      "Set sortable on RTable or override it per header. Sorting defaults to off.",
+      "Handle @click in the caller, reorder the data and bind sort-direction to the result. Clear the previous column's direction when changing columns."
+    ],
+    "pitfalls": [
+      "A width such as 135px is a CSS string. Bind the integer 135 to the width prop.",
+      "Setting sort-direction alone neither enables sorting nor changes the data order."
+    ],
+    "tokens": [
+      "--colorStrokeFocus2",
+      "--colorSubtleBackgroundHover",
+      "--colorSubtleBackgroundPressed",
+      "--colorNeutralForeground1Hover",
+      "--colorNeutralForeground1Pressed"
+    ],
+    "composition": [
+      "Place RTableHeaderCell inside an RTableRow under RTableHeader. Use #sortIcon to replace the arrow on a sorted column and #aside for a separate control such as RTableResizeHandle."
+    ]
+  },
+  "RButton": {
+    "example": "examples/button-icons/src/Targets.rv",
+    "layout": [
+      "Text buttons have a 96px minimum width by default and at large size. Small text buttons use a 64px minimum. The caption can wrap.",
+      "Small, default and large icon-only buttons use 24px, 32px and 40px width limits respectively. Their icon boxes are 20px, 20px and 24px.",
+      "For a 45px square, set width, max-width and height to 45px with a caller selector such as .page .actions > .target. The medium icon stays at 20px."
+    ],
+    "accessibility": [
+      "Supply visible text or an aria-label. An icon-only button needs an accessible name on the button because the icon wrapper is aria-hidden.",
+      "Use disabled for an unavailable native button."
+    ],
+    "keyboard": [
+      "Tab reaches an enabled button. Enter and Space trigger its native click."
+    ],
+    "focus": "The root button receives focus and draws a keyboard focus treatment. Disabled buttons leave the normal tab order.",
+    "binding": [
+      "Listen to @click for the native PointerEvent. Bind disabled, size, shape and appearance to application state.",
+      "An explicit size overrides the size supplied by the surrounding button context."
+    ],
+    "pitfalls": [
+      "Setting width alone cannot enlarge an icon-only button beyond its max-width. For a larger square target, address the root width limits and height together.",
+      "Primary buttons use the regular brand background family. Checkboxes and switches use compound brand backgrounds."
+    ],
+    "tokens": [
+      "--colorNeutralStroke1",
+      "--colorNeutralStroke1Hover",
+      "--colorNeutralStroke1Pressed",
+      "--colorNeutralBackground1",
+      "--colorNeutralBackground1Hover",
+      "--colorNeutralBackground1Pressed",
+      "--colorNeutralForeground1",
+      "--colorBrandBackground",
+      "--colorBrandBackgroundHover",
+      "--colorBrandBackgroundPressed",
+      "--colorNeutralForegroundOnBrand",
+      "--colorNeutralBackgroundDisabled",
+      "--colorNeutralStrokeDisabled",
+      "--colorNeutralForegroundDisabled",
+      "--colorStrokeFocus2",
+      "--colorTransparentStroke"
+    ],
+    "composition": [
+      "Use the default slot for the caption and #icon for a decorative graphic. Set icon-position=after to place the icon after the text.",
+      "Supply only #icon to select the icon-only layout."
+    ]
+  }
+}

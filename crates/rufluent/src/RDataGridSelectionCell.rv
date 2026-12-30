@@ -1,0 +1,41 @@
+<template>
+  <div class="dataCell gridIndicator" role="gridcell" :class="{ radio: radio }" :id="cell_id" :aria-selected="selected">
+    <RCheckbox v-if="!radio" :input-id="control_id" :input-tab-index="order" :aria-label="indicator_label" :checked="checked" :indeterminate="mixed"/>
+    <RRadio v-if="show_radio" :input-id="control_id" :input-tab-index="order" :name="control_id" :aria-label="indicator_label" :checked="checked" value="on"/>
+  </div>
+</template>
+<script lang="rust">
+use crate::views::{RCheckbox,RRadio};
+struct Props { indicator_label: Option<String> }
+struct Inject {
+    grid_mode: Option<String>, grid_stop: Option<String>, grid_header: Option<bool>,
+    grid_row_selected: bool, grid_selected: Option<Vec<String>>, grid_all: bool,
+}
+struct State { cell_id: String, control_id: String }
+impl Default for State {
+    fn default() -> Self {
+        use std::sync::atomic::{AtomicU64, Ordering};
+        static NEXT: AtomicU64 = AtomicU64::new(1);
+        let id = format!("grid-indicator-{}",NEXT.fetch_add(1, Ordering::Relaxed));
+        Self { control_id: format!("{id}-input"), cell_id: id }
+    }
+}
+fn radio(ctx: &Inject) -> bool { ctx.grid_mode.as_deref() == Some("single") }
+fn show_radio(ctx: &Inject) -> bool { radio(ctx) && !ctx.grid_header.unwrap_or(false) }
+fn checked(ctx: &Inject) -> bool {
+    if ctx.grid_header.unwrap_or(false) { !radio(ctx) && ctx.grid_all } else { ctx.grid_row_selected }
+}
+fn mixed(ctx: &Inject) -> bool {
+    !radio(ctx) && ctx.grid_header.unwrap_or(false) && !ctx.grid_all && ctx.grid_selected.as_ref().is_some_and(|s| !s.is_empty())
+}
+fn selected(ctx: &Inject) -> Option<bool> { (!mixed(ctx)).then(||checked(ctx)) }
+impl State {
+    fn order(&self, ctx: &Inject) -> i32 {
+        if ctx.grid_stop.as_ref().is_some_and(|id| id != &self.control_id) { -1 } else { 0 }
+    }
+}
+</script>
+<style scoped>
+.gridIndicator { display: flex; align-items: center; justify-content: center; min-width: 44px; max-width: 44px; flex: 1 1 0px; }
+.radio :deep(.choice) { flex-grow: 1; justify-content: center; }
+</style>

@@ -1,0 +1,159 @@
+<template>
+  <window width="1680px" height="350px" title="Controlled combobox selection revisions">
+    <RFluentProvider>
+      <div class="page" @keydown.capture="command">
+        <button type="button" class="before">Before</button>
+        <div class="row">
+          <RCombobox :multiselect="flipped" aria-label="One" placeholder="Colors"
+            @open-change="opened_one" @option-select="picked_one">
+            <ROption value="A">Amber</ROption>
+            <ROption value="B">Blue</ROption>
+            <ROption value="C" disabled>Coral</ROption>
+            <ROption value="D">Denim</ROption>
+          </RCombobox>
+          <RCombobox :multiselect="!flipped" aria-label="Many" placeholder="Colors" :default-selected-options="blue"
+            @open-change="opened_many" @option-select="picked_many">
+            <ROption value="A">Amber</ROption>
+            <ROption value="B">Blue</ROption>
+            <ROption value="C" disabled>Coral</ROption>
+            <ROption value="D">Denim</ROption>
+          </RCombobox>
+          <RCombobox :multiselect="!flipped" aria-label="Seed" placeholder="Colors" default-value="seed" :default-selected-options="blue"
+            @open-change="opened_seed" @option-select="picked_seed">
+            <ROption value="A">Amber</ROption>
+            <ROption value="B">Blue</ROption>
+            <ROption value="C" disabled>Coral</ROption>
+            <ROption value="D">Denim</ROption>
+          </RCombobox>
+          <RCombobox :multiselect="!flipped" aria-label="Fixed" placeholder="Colors" :value="fixed" :default-selected-options="blue"
+            @open-change="opened_fixed" @option-select="picked_fixed">
+            <ROption value="A">Amber</ROption>
+            <ROption value="B">Blue</ROption>
+            <ROption value="C" disabled>Coral</ROption>
+            <ROption value="D">Denim</ROption>
+          </RCombobox>
+          <RCombobox :multiselect="flipped" aria-label="Managed" placeholder="Colors" :selected-options="selected" :selection-revision="selection_revision"
+            @open-change="opened_managed" @option-select="picked_managed">
+            <ROption value="A">Amber</ROption>
+            <ROption value="B">Blue</ROption>
+            <ROption value="C" disabled>Coral</ROption>
+            <ROption value="D">Denim</ROption>
+          </RCombobox>
+          <RCombobox :multiselect="!flipped" aria-label="Free" placeholder="Colors" freeform :default-selected-options="blue"
+            @open-change="opened_free" @option-select="picked_free">
+            <ROption value="A">Amber</ROption>
+            <ROption value="B">Blue</ROption>
+            <ROption value="C" disabled>Coral</ROption>
+            <ROption value="D">Denim</ROption>
+          </RCombobox>
+        </div>
+        <RButton>After</RButton>
+        <span>{{ trace }}</span>
+        <span>{{ status }}</span>
+        <span>{{ audit }}</span>
+      </div>
+    </RFluentProvider>
+  </window>
+</template>
+<script lang="rust">
+use rufluent::views::{RButton, RCombobox, RFluentProvider, ROption};
+
+struct State {
+    flipped: bool,
+    selected: Vec<String>,
+    journal: String,
+    policy: i32,
+    selection_revision: i32,
+    writes: i32,
+    unrelated: i32,
+}
+impl Default for State {
+    fn default() -> Self {
+        Self { flipped: false, selected: vec!["B".into()], journal: String::new(),
+            policy: 0, selection_revision: 0, writes: 0, unrelated: 0 }
+    }
+}
+impl State {
+    fn blue(&self) -> Vec<String> { vec!["B".into()] }
+    fn fixed(&self) -> String { "fixed".into() }
+    fn status(&self) -> String { format!("Mode|{}|{}.", self.flipped, self.selected.concat()) }
+    fn trace(&self) -> String { format!("Calls|{}.", self.journal) }
+
+    fn audit(&self) -> String {
+        format!("Audit|{}|{}|{}|{}.", self.policy, self.selection_revision, self.writes, self.unrelated)
+    }
+
+    fn command(&mut self, event: KeyboardEvent) {
+        match event.keyboard().key.as_str() {
+            "2" => self.flipped = !self.flipped,
+            // Choose a parent policy while Before has focus. This does not touch the selection.
+            "5" => self.policy = 5,
+            "6" => self.policy = 6,
+            "7" => self.policy = 7,
+            "8" => self.policy = 8,
+            "9" => self.unrelated += 1,
+            _ => return,
+        }
+        event.prevent_default();
+        event.stop_propagation();
+    }
+
+    fn open_for(&mut self, owner: &str, shown: bool) {
+        self.journal.push_str(&format!("{owner}:{}|", if shown { '+' } else { '-' }));
+    }
+    fn pick_for(&mut self, owner: &str, item: String, items: Vec<String>) {
+        self.journal.push_str(&format!("{owner}:{item}[{}]|", items.concat()));
+    }
+    fn opened_one(&mut self, shown: bool) { self.open_for("One", shown); }
+    fn picked_one(&mut self, item: String, items: Vec<String>) {
+        self.pick_for("One", item, items);
+    }
+    fn opened_many(&mut self, shown: bool) { self.open_for("Many", shown); }
+    fn picked_many(&mut self, item: String, items: Vec<String>) {
+        self.pick_for("Many", item, items);
+    }
+    fn opened_seed(&mut self, shown: bool) { self.open_for("Seed", shown); }
+    fn picked_seed(&mut self, item: String, items: Vec<String>) {
+        self.pick_for("Seed", item, items);
+    }
+    fn opened_fixed(&mut self, shown: bool) { self.open_for("Fixed", shown); }
+    fn picked_fixed(&mut self, item: String, items: Vec<String>) {
+        self.pick_for("Fixed", item, items);
+    }
+    fn opened_managed(&mut self, shown: bool) { self.open_for("Managed", shown); }
+    fn picked_managed(&mut self, item: String, items: Vec<String>) {
+        // Only accepted new arrays change the revision. The request and the
+        // parent's final selection are recorded independently.
+        match self.policy {
+            5 => {
+                self.selected = items.clone();
+                self.selection_revision += 1;
+                self.writes += 1;
+            }
+            6 => {
+                // Returning the same selection keeps the original allocation.
+                let original = std::mem::take(&mut self.selected);
+                self.selected = original;
+                self.writes += 1;
+            }
+            7 => {}
+            8 => {
+                self.selected = vec!["A".into()];
+                self.selection_revision += 1;
+                self.writes += 1;
+            }
+            _ => unreachable!(),
+        }
+        self.pick_for("Managed", item, items);
+    }
+    fn opened_free(&mut self, shown: bool) { self.open_for("Free", shown); }
+    fn picked_free(&mut self, item: String, items: Vec<String>) {
+        self.pick_for("Free", item, items);
+    }
+}
+</script>
+<style scoped>
+.page { display: flex; flex-direction: column; align-items: flex-start; }
+.before { height: 21px; }
+.row { display: flex; align-items: flex-start; padding: 24px; height: 200px; column-gap: 24px; }
+</style>

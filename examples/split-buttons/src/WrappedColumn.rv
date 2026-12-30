@@ -1,0 +1,20 @@
+<template>
+  <div class="column">
+    <RSplitButton menu-label="إعدادات مساحة العمل المشتركة للفريق options">إعدادات مساحة العمل المشتركة للفريق</RSplitButton>
+    <RSplitButton menu-label="שיתוף מסמכי הפרויקט עם הצוות שלי options" size="small" appearance="primary"><template #icon><svg class="tile" viewBox="0 0 20 20"><path fill="currentColor" d="M4 4H16V16H4Z"/></svg></template>שיתוף מסמכי הפרויקט עם הצוות שלי</RSplitButton>
+    <RSplitButton menu-label="Manage project notifications options"><template #icon><svg class="tile" viewBox="0 0 20 20"><path fill="currentColor" d="M4 4H16V16H4Z"/></svg></template>Manage project notifications</RSplitButton>
+    <RSplitButton menu-label="גישה לקבצים ולתיקיות משותפים options" size="large"><template #icon><svg class="tile" viewBox="0 0 20 20"><path fill="currentColor" d="M4 4H16V16H4Z"/></svg></template>גישה לקבצים ולתיקיות משותפים</RSplitButton>
+    <RSplitButton menu-label="تصدير التقارير الشهرية بصيغة PDF options" appearance="subtle" icon-position="after"><template #icon><svg class="tile" viewBox="0 0 20 20"><path fill="currentColor" d="M4 4H16V16H4Z"/></svg></template>تصدير التقارير الشهرية بصيغة PDF</RSplitButton>
+    <RSplitButton menu-label="מסמכים שנערכו לאחרונה (2026) options" :disabled="true">מסמכים שנערכו לאחרונה (2026)</RSplitButton>
+    <RSplitButton menu-label="ملفات options">ملفات</RSplitButton>
+  </div>
+</template>
+<script lang="rust">
+use rufluent::views::RSplitButton;
+#[derive(Default)]
+struct State {}
+</script>
+<style scoped>
+.column { display: flex; flex-direction: column; align-items: flex-start; width: 224px; gap: 12px; }
+.tile { width: 1em; height: 1em; }
+</style>

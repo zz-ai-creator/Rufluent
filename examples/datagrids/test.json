@@ -1,0 +1,44 @@
+[
+  {
+    "key": "Tab"
+  },
+  {
+    "assertFocused": "Before"
+  },
+  {
+    "key": "Tab"
+  },
+  {
+    "assertFocused": "File"
+  },
+  {
+    "key": "ArrowRight"
+  },
+  {
+    "assertFocused": "Owner"
+  },
+  {
+    "key": "ArrowDown"
+  },
+  {
+    "assertFocused": "Ada"
+  },
+  {
+    "key": "Control+End"
+  },
+  {
+    "assertFocused": "Friday"
+  },
+  {
+    "key": "Tab"
+  },
+  {
+    "assertFocused": "After"
+  },
+  {
+    "key": "Shift+Tab"
+  },
+  {
+    "assertFocused": "Friday"
+  }
+]

@@ -1,0 +1,52 @@
+<template>
+  <div class="column">
+    <RToast>
+      <RToastTitle>Connected</RToastTitle>
+    </RToast>
+    <RToast>
+      <template #media><svg class="tile" viewBox="0 0 20 20"><path fill="currentColor" d="M3 3H17V9H9V17H3Z"/></svg></template>
+      <template #action><RButton size="small">Open</RButton></template>
+      <RToastTitle>New file</RToastTitle>
+      <RToastBody>Shared today</RToastBody>
+      <RToastFooter><RButton size="small">Save</RButton><RButton size="small">Later</RButton></RToastFooter>
+    </RToast>
+    <RToast appearance="inverted">
+      <template #media><svg class="tile" viewBox="0 0 20 20"><path fill="currentColor" d="M3 3H17V9H9V17H3Z"/></svg></template>
+      <RToastTitle>Offline</RToastTitle>
+      <RToastBody>Saved locally</RToastBody>
+    </RToast>
+    <RToast>
+      <template #action><RButton size="small">Undo</RButton></template>
+      <RToastTitle>Updated</RToastTitle>
+      <RToastBody>Changes saved</RToastBody>
+    </RToast>
+    <RMessageBar intent="info">
+      <RMessageBarBody><RMessageBarTitle>Sync</RMessageBarTitle>Ready</RMessageBarBody>
+      <RMessageBarActions><RButton>Upload</RButton></RMessageBarActions>
+    </RMessageBar>
+    <RMessageBar intent="success" shape="square">
+      <RMessageBarBody><RMessageBarTitle>Sent</RMessageBarTitle>Saved</RMessageBarBody>
+    </RMessageBar>
+    <RMessageBar intent="warning" layout="multiline">
+      <RMessageBarBody><RMessageBarTitle>Draft</RMessageBarTitle>Review settings</RMessageBarBody>
+      <RMessageBarActions><RButton>Edit</RButton></RMessageBarActions>
+    </RMessageBar>
+    <RMessageBar intent="error">
+      <RMessageBarBody><RMessageBarTitle>Failed</RMessageBarTitle>Try again</RMessageBarBody>
+      <RMessageBarActions><RButton>Retry</RButton></RMessageBarActions>
+    </RMessageBar>
+    <RMessageBar intent="info" :hide-icon="true">
+      <RMessageBarBody><RMessageBarTitle>News</RMessageBarTitle>File available</RMessageBarBody>
+    </RMessageBar>
+  </div>
+</template>
+<script lang="rust">
+use rufluent::views::{RButton, RToast, RToastTitle, RToastBody, RToastFooter,
+    RMessageBar, RMessageBarTitle, RMessageBarBody, RMessageBarActions};
+#[derive(Default)]
+struct State {}
+</script>
+<style scoped>
+.column { display: flex; flex-direction: column; gap: 14px; width: 300px; }
+.tile { width: 1em; height: 1em; }
+</style>

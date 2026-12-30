@@ -1,0 +1,71 @@
+<template>
+  <window title="Spin keyboard values" width="900px" height="480px">
+    <div class="stack">
+      <RSpinButton :text-commit="text_commit" label="Local" input-id="Local" :default-value="2" :min="0" :max="5" :step="0.25" :step-page="2"
+        @update:value="local_step" @update:display-value="local_text"/>
+      <RSpinButton :text-commit="text_commit" label="Accepted" input-id="Accepted" :value="accepted" :min="0" :max="5" :step="0.25" :step-page="2"
+        @update:value="accept" @update:display-value="accepted_text"/>
+      <RSpinButton :text-commit="text_commit" label="Rejected" input-id="Rejected" :value="2" :min="0" :max="5" :step="0.25" :step-page="2"
+        @update:value="reject" @update:display-value="rejected_text"/>
+      <RSpinButton :text-commit="text_commit" label="Model" input-id="Model" v-model:value="model" :min="0" :max="5" :step="0.25" :step-page="2"
+        @update:display-value="model_text"/>
+      <text>Document {{ trace }}.</text>
+      <text>Bound {{ accepted }}:{{ model }}.</text>
+      <text>Requests {{ requests }}.</text>
+      <button type="button" @click="use_text()">Use text commits</button>
+    </div>
+  </window>
+</template>
+<script lang="rust">
+use rufluent::views::RSpinButton;
+struct State {
+    accepted: f64,
+    model: f64,
+    requests: String,
+    count: i32,
+    trace: String,
+    text_commit: bool,
+}
+impl Default for State {
+    fn default() -> Self {
+        Self { accepted: 2.0, model: 2.0, requests: String::new(), count: 0, trace: String::new(), text_commit: false }
+    }
+}
+fn mounted(_state: &mut State, tasks: &mut Tasks<State>) {
+    for name in ["keydown", "keyup"] {
+        tasks.listen_document(name, name, false, "observe").unwrap();
+    }
+}
+impl State {
+    fn use_text(&mut self) { self.text_commit = true; }
+    fn local_step(&mut self, value: f64) { self.requests.push_str(&format!("LN[{value}]")); }
+    fn accept(&mut self, value: f64) {
+        self.requests.push_str(&format!("AN[{value}]"));
+        self.accepted = value;
+    }
+    fn reject(&mut self, value: f64) { self.requests.push_str(&format!("RN[{value}]")); }
+    fn local_text(&mut self, text: String) { self.requests.push_str(&format!("LT[{text}]")); }
+    fn accepted_text(&mut self, text: String) { self.requests.push_str(&format!("AT[{text}]")); }
+    fn rejected_text(&mut self, text: String) { self.requests.push_str(&format!("RT[{text}]")); }
+    fn model_text(&mut self, text: String) { self.requests.push_str(&format!("MT[{text}]")); }
+    fn observe(&mut self, event: KeyboardEvent, tasks: &mut Tasks<Self>) {
+        let key = event.keyboard().key.as_str();
+        if !matches!(key, "ArrowUp" | "ArrowDown" | "PageUp" | "PageDown" | "Home" | "End" | "Enter") {
+            return;
+        }
+        let target = event.target();
+        let node = target.as_element();
+        let value = node.as_ref().and_then(|el| el.value()).unwrap_or_else(|| "~".into());
+        let raw = node.as_ref().and_then(|el| el.aria_value_now()).unwrap_or_else(|| "~".into());
+        let active = tasks.host().document().active_element().map(|el| el.id()).unwrap_or_default();
+        let selection = node.and_then(|el| el.selection()).map(|[a,b]| format!("{a}:{b}"))
+            .unwrap_or_else(|| "~:~".into());
+        self.count += 1;
+        self.trace = format!("{}:{}:{}:{}:{}:{}:{}:{}:{}", self.count, event.event_type(), key,
+            target.id, event.default_prevented(), value, raw, active, selection);
+    }
+}
+</script>
+<style scoped>
+.stack { display: flex; flex-direction: column; gap: 12px; padding: 16px; }
+</style>

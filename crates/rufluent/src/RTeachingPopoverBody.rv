@@ -1,0 +1,10 @@
+<template>
+  <div class="teachBody"><slot/></div>
+</template>
+<script lang="rust">
+#[derive(Default)]
+struct State {}
+</script>
+<style scoped>
+.teachBody { display: flex; flex-direction: column; padding-bottom: 12px; }
+</style>

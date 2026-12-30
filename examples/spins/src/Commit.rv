@@ -1,0 +1,65 @@
+<template>
+  <window title="Spin text commits" width="520px" height="420px">
+    <div class="stack">
+      <RSpinButton text-commit label="Local" input-id="Local" :default-value="2" :min="0" :max="9" :step="0.25"
+        @update:value="local_step" @update:display-value="local_text"/>
+      <RSpinButton text-commit label="Accepted" input-id="Accepted" :value="bound" :min="0" :max="9" :step="0.25"
+        @update:value="accept_step" @update:display-value="accept_text"/>
+      <RSpinButton text-commit label="Rejected" input-id="Rejected" :value="2" :min="0" :max="9" :step="0.25"
+        @update:value="reject_step" @update:display-value="reject_text"/>
+      <RSpinButton text-commit label="Fixed" input-id="Fixed" :value="2" display-value="2 kg" :min="0" :max="9" :step="0.25"
+        @update:value="fixed_step" @update:display-value="fixed_text"/>
+      <button type="button">Done</button>
+      <text>Bound {{ bound }}.</text>
+      <text>Requests {{ requests }}.</text>
+    </div>
+  </window>
+</template>
+<script lang="rust">
+use rufluent::views::RSpinButton;
+struct State {
+    bound: f64,
+    edge: String,
+    requests: String,
+}
+impl Default for State {
+    fn default() -> Self {
+        Self { bound: 2.0, edge: String::new(), requests: String::new() }
+    }
+}
+fn mounted(_state: &mut State, tasks: &mut Tasks<State>) {
+    tasks.listen_document("keys", "keydown", true, "pressed").unwrap();
+    tasks.listen_document("blur", "blur", true, "leaving").unwrap();
+}
+impl State {
+    fn pressed(&mut self, event: KeyboardEvent) { self.edge = event.event_type().to_string(); }
+    fn leaving(&mut self, event: FocusEvent) { self.edge = event.event_type().to_string(); }
+    fn number(&mut self, name: &str, value: f64) {
+        self.requests.push_str(&format!("{name}|{}|N|{value};", self.edge));
+    }
+    fn text(&mut self, name: &str, value: &str) {
+        // Preserve whitespace, punctuation and empty requests in the single-line trace.
+        let bytes: String = value.as_bytes().iter().map(|b| format!("{b:02x}")).collect();
+        self.requests.push_str(&format!("{name}|{}|T|{bytes};", self.edge));
+    }
+    fn local_step(&mut self, value: f64) { self.number("Local", value); }
+    fn local_text(&mut self, value: String) { self.text("Local", &value); }
+    fn accept_step(&mut self, value: f64) {
+        self.number("Accepted", value);
+        self.bound = value;
+    }
+    fn accept_text(&mut self, value: String) {
+        self.text("Accepted", &value);
+        if let Ok(parsed) = value.trim().parse::<f64>() && parsed.is_finite() {
+            self.bound = parsed;
+        }
+    }
+    fn reject_step(&mut self, value: f64) { self.number("Rejected", value); }
+    fn reject_text(&mut self, value: String) { self.text("Rejected", &value); }
+    fn fixed_step(&mut self, value: f64) { self.number("Fixed", value); }
+    fn fixed_text(&mut self, value: String) { self.text("Fixed", &value); }
+}
+</script>
+<style scoped>
+.stack { display: flex; flex-direction: column; gap: 12px; padding: 16px; }
+</style>

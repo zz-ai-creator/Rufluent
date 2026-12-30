@@ -1,0 +1,56 @@
+[
+  {
+    "inspect": "Checking"
+  },
+  {
+    "key": "Tab"
+  },
+  {
+    "assertFocused": "Toggle"
+  },
+  {
+    "key": "Enter"
+  },
+  {
+    "advanceMs": 249
+  },
+  {
+    "assertHidden": "Saving"
+  },
+  {
+    "key": "Enter"
+  },
+  {
+    "advanceMs": 1
+  },
+  {
+    "assertHidden": "Saving"
+  },
+  {
+    "key": "Enter"
+  },
+  {
+    "advanceMs": 249
+  },
+  {
+    "assertHidden": "Saving"
+  },
+  {
+    "advanceMs": 1
+  },
+  {
+    "inspect": "Saving"
+  },
+  {
+    "key": "Tab"
+  },
+  {
+    "assertFocused": "After"
+  },
+  {
+    "key": "Enter"
+  },
+  {
+    "assertHidden": "Saving"
+  }
+]

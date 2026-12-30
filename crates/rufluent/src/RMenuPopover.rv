@@ -1,0 +1,56 @@
+<template>
+  <div class="menuPanel" :class="{ submenu: nested, flipped: flipped, above: above || (flipped && !nested) }"><slot/></div>
+</template>
+<script lang="rust">
+struct Props { flipped: Option<bool>, above: Option<bool> }
+struct Inject { in_menu: Option<bool> }
+fn nested(ctx: &Inject) -> bool { ctx.in_menu.unwrap_or(false) }
+#[derive(Default)]
+struct State {}
+</script>
+<style scoped>
+.menuPanel {
+  --menu-slide-y: -10px;
+  animation: enterMenu 400ms cubic-bezier(0,0,0,1);
+  will-change: transform;
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  min-width: 138px;
+  max-width: 300px;
+  border: 1px solid transparent;
+  border-radius: 4px;
+  padding: 4px;
+  font-family: "Segoe UI";
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 20px;
+  background: light-dark(#ffffff,#292929);
+  color: light-dark(#242424,#ffffff);
+  --key: light-dark(#0000001f,#0000003d);
+  --ambient: light-dark(#00000024,#00000047);
+  box-shadow: 0 0 2px var(--key), 0 8px 16px var(--ambient);
+}
+.above { --menu-slide-y: 10px; }
+/* Keep the running animation when placement changes. */
+.submenu {
+  --menu-slide-x: -10px;
+  --menu-slide-y: 0px;
+  animation: enterSubmenu 400ms cubic-bezier(0,0,0,1);
+}
+.submenu:dir(rtl), .submenu.flipped { --menu-slide-x: 10px; }
+.submenu.flipped:dir(rtl) { --menu-slide-x: -10px; }
+.submenu.above { --menu-slide-x: 0px; --menu-slide-y: 10px; }
+@keyframes enterMenu {
+  from { opacity: 0; transform: translateY(var(--menu-slide-y)); }
+  to { opacity: 1; transform: translateY(0px); }
+}
+@keyframes enterSubmenu {
+  from { opacity: 0; transform: translate(var(--menu-slide-x), var(--menu-slide-y)); }
+  to { opacity: 1; transform: translate(0px, 0px); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .menuPanel { animation: enterMenu 1ms cubic-bezier(0,0,0,1); }
+  .submenu { animation: enterSubmenu 1ms cubic-bezier(0,0,0,1); }
+}
+</style>

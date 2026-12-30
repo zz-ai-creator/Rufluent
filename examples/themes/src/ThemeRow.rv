@@ -1,0 +1,18 @@
+<template>
+  <div class="row">
+    <span>{{ label }}</span>
+    <div class="swatch"/>
+    <RButton>Open {{ label }}</RButton>
+    <RButton appearance="primary">Save {{ label }}</RButton>
+    <RButton :disabled="true">Lock {{ label }}</RButton>
+  </div>
+</template>
+<script lang="rust">
+use rufluent::views::RButton;
+struct Props { label: String }
+</script>
+<style scoped>
+.row { display: flex; flex-direction: row; align-items: center; height: 48px; padding: 0 16px; gap: 12px; }
+span { width: 64px; }
+.swatch { width: 32px; height: 24px; background: var(--colorBrandBackground); }
+</style>

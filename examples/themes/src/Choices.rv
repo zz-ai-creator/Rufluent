@@ -1,0 +1,51 @@
+<template>
+  <window title="Choice themes" width="960px" height="288px">
+    <RFluentProvider>
+      <div class="palette" :class="{ copper: custom }">
+        <ChoiceRow name="Palette"/>
+        <RFluentProvider :theme="nested">
+          <ChoiceRow name="Nested"/>
+        </RFluentProvider>
+      </div>
+      <ChoiceRow name="Default"/>
+      <div class="controls"><RButton @click="change()">Change palette</RButton></div>
+    </RFluentProvider>
+    <div class="standalone"><ChoiceRow name="Standalone"/></div>
+  </window>
+</template>
+<script lang="rust">
+use rufluent::views::{RButton, RFluentProvider};
+use crate::views::ChoiceRow;
+struct State { custom: bool }
+fn init() -> State { State { custom: true } }
+impl State {
+    fn nested(&self) -> String {
+        if self.custom { "teamsDark" } else { "teamsHighContrast" }.into()
+    }
+    fn change(&mut self) { self.custom = !self.custom; }
+}
+</script>
+<style scoped>
+/* A primary button and a compound choice can use different palettes. */
+.palette { --colorBrandBackground: #714cb6; }
+.copper {
+  --colorCompoundBrandBackground: light-dark(#a64210,#ffb580);
+  --colorCompoundBrandBackgroundHover: light-dark(#903804,#ffc69c);
+  --colorCompoundBrandBackgroundPressed: light-dark(#762b04,#f39a5c);
+  --colorCompoundBrandStroke: light-dark(#984820,#f9b081);
+  --colorCompoundBrandStrokeHover: light-dark(#823717,#ffd2a4);
+  --colorCompoundBrandStrokePressed: light-dark(#6a2607,#f19660);
+  --colorCompoundBrandForeground1: light-dark(#7e350f,#ffd5b6);
+  --colorCompoundBrandForeground1Hover: light-dark(#692809,#ffe4cd);
+  --colorCompoundBrandForeground1Pressed: light-dark(#522005,#ffc393);
+  --colorNeutralForegroundInverted: light-dark(#fff8f2,#301506);
+}
+.controls { display: flex; align-items: center; padding: 0 16px; height: 64px; }
+.standalone {
+  background: light-dark(#ffffff,#292929);
+  color: light-dark(#242424,#ffffff);
+  font-family: "Segoe UI";
+  font-size: 14px;
+  line-height: 20px;
+}
+</style>

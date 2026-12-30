@@ -1,0 +1,53 @@
+[
+  {
+    "advanceMs": 64
+  },
+  {
+    "assertVisible": "Redo"
+  },
+  {
+    "key": "Tab"
+  },
+  {
+    "assertFocused": "Resize"
+  },
+  {
+    "key": "Enter"
+  },
+  {
+    "advanceMs": 64
+  },
+  {
+    "assertVisible": "More 2"
+  },
+  {
+    "click": "More 2"
+  },
+  {
+    "assertVisible": "Copy, Redo"
+  },
+  {
+    "click": "Reorder"
+  },
+  {
+    "advanceMs": 64
+  },
+  {
+    "click": "More 2"
+  },
+  {
+    "assertVisible": "Edit, Redo"
+  },
+  {
+    "click": "Resize"
+  },
+  {
+    "advanceMs": 64
+  },
+  {
+    "click": "More 4"
+  },
+  {
+    "assertVisible": "Copy, Edit, Undo, Redo"
+  }
+]

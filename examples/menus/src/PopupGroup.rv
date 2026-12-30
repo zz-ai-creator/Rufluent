@@ -1,0 +1,45 @@
+<template>
+  <window title="Grouped sharing options" width="900px" height="360px">
+    <RFluentProvider class="page">
+      <RButton @click="next()">Next</RButton>
+      <RFluentProvider :dir="rtl ? 'rtl' : 'ltr'">
+        <div :dir="local_rtl ? 'rtl' : 'ltr'">
+          <RMenu>
+            <template #trigger>Actions</template>
+            <RMenuList aria-label="Commands">
+              <RMenu>
+                <template #trigger>Share</template>
+                <RMenuList aria-label="Share options">
+                  <RMenuGroup>
+                    <RMenuItem>Mail</RMenuItem>
+                    <RMenuItem>
+                      إرسال نسخة من ملف المشروع إلى فريق العمل المشترك (2026)
+                      <template #subText>דוח שנתי (PDF 12)</template>
+                      <template #secondaryContent>F4</template>
+                    </RMenuItem>
+                  </RMenuGroup>
+                </RMenuList>
+              </RMenu>
+              <RMenuItem>Rename</RMenuItem>
+              <RMenuItem :disabled="true">Delete</RMenuItem>
+            </RMenuList>
+          </RMenu>
+        </div>
+      </RFluentProvider>
+    </RFluentProvider>
+  </window>
+</template>
+<script lang="rust">
+use rufluent::views::{RButton, RFluentProvider, RMenu, RMenuList, RMenuGroup, RMenuItem};
+#[derive(Default)]
+struct State { mode: i32 }
+impl State {
+    fn next(&mut self) { self.mode = (self.mode + 1) % 4; }
+    fn rtl(&self) -> bool { matches!(self.mode, 1 | 2) }
+    fn local_rtl(&self) -> bool { matches!(self.mode, 1 | 3) }
+}
+</script>
+<style scoped>
+.page { display: flex; flex-direction: column; align-items: center; gap: 16px;
+  padding: 24px; height: 100%; box-sizing: border-box; }
+</style>

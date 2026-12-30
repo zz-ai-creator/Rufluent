@@ -1,0 +1,52 @@
+<template>
+  <window title="People" width="480px" height="520px">
+    <RFluentProvider>
+      <div class="page">
+        <RButton>Before</RButton>
+        <div class="picker">
+          <RTagPicker :selected-options="selected" @open-change="opened" @option-select="record">
+            <RTagPickerControl aria-label="People">
+              <RTagPickerGroup aria-label="Chosen">
+                <RTag v-for="person in selected" :key="person" :value="person" dismissible>{{ person }}</RTag>
+              </RTagPickerGroup>
+              <RTagPickerButton aria-label="People" placeholder="Add people"/>
+            </RTagPickerControl>
+            <template #list>
+              <RTagPickerList>
+                <RTagPickerOptionGroup label="Team">
+                  <RTagPickerOption v-if="ada" value="Ada">Ada</RTagPickerOption>
+                  <RTagPickerOption v-if="ben" value="Ben">Ben</RTagPickerOption>
+                  <RTagPickerOption value="Cleo" disabled>Cleo</RTagPickerOption>
+                  <RTagPickerOption v-if="drew" value="Drew">Drew</RTagPickerOption>
+                </RTagPickerOptionGroup>
+              </RTagPickerList>
+            </template>
+          </RTagPicker>
+        </div>
+        <RButton>After</RButton>
+        <span>History {{ log }}.</span>
+      </div>
+    </RFluentProvider>
+  </window>
+</template>
+<script lang="rust">
+use rufluent::views::{RFluentProvider, RButton, RTagPicker, RTagPickerControl, RTagPickerGroup, RTagPickerButton, RTagPickerList, RTagPickerOption, RTagPickerOptionGroup, RTag};
+#[derive(Default)]
+struct State { selected: Vec<String>, log: String }
+impl State {
+    fn ada(&self) -> bool { !self.selected.iter().any(|v| v=="Ada") }
+    fn ben(&self) -> bool { !self.selected.iter().any(|v| v=="Ben") }
+    fn drew(&self) -> bool { !self.selected.iter().any(|v| v=="Drew") }
+    fn opened(&mut self, open: bool) { self.log.push(if open { '+' } else { '-' }); }
+    fn record(&mut self, _value: String, next: Vec<String>) {
+        self.log.push('[');
+        self.log.extend(next.iter().filter_map(|value|value.chars().next()));
+        self.log.push(']');
+        self.selected = next;
+    }
+}
+</script>
+<style scoped>
+.page { display: flex; flex-direction: column; align-items: flex-start; gap: 16px; padding: 24px; }
+.picker { width: 350px; }
+</style>

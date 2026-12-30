@@ -1,0 +1,74 @@
+[
+  {
+    "assertSemantics": {
+      "label": "Readers",
+      "role": "Group"
+    }
+  },
+  {
+    "assertSemantics": {
+      "label": "Authors",
+      "role": "Group"
+    }
+  },
+  {
+    "assertSemantics": {
+      "label": "Editors",
+      "role": "Group"
+    }
+  },
+  {
+    "assertSemantics": {
+      "label": "Review",
+      "role": "Group"
+    }
+  },
+  {
+    "assertSemantics": {
+      "label": "Owners",
+      "role": "Group"
+    }
+  },
+  {
+    "assertSemantics": {
+      "label": "Design",
+      "role": "Group"
+    }
+  },
+  {
+    "assertSemantics": {
+      "label": "Right to left",
+      "role": "Group"
+    }
+  },
+  {
+    "key": "Tab"
+  },
+  {
+    "assertFocused": "Resize"
+  },
+  {
+    "key": "Enter"
+  },
+  {
+    "assertFocused": "Resize"
+  },
+  {
+    "key": "Tab"
+  },
+  {
+    "assertFocused": "Done"
+  },
+  {
+    "key": "Shift+Tab"
+  },
+  {
+    "assertFocused": "Resize"
+  },
+  {
+    "key": "Space"
+  },
+  {
+    "assertFocused": "Resize"
+  }
+]

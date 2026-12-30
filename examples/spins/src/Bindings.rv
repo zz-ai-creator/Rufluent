@@ -1,0 +1,90 @@
+<template>
+  <window title="Spin binding precision" width="600px" height="600px">
+    <RFluentProvider class="stack">
+      <RSpinButton label="Rejected" input-id="Rejected" text-commit :value="1.25" :min="1" :max="9" :step="1" :precision="0"
+        @update:value="reject" @update:display-value="reject_text"/>
+      <RSpinButton label="Accepted" input-id="Accepted" text-commit :value="accepted" :min="1" :max="9" :step="1" :precision="0"
+        @update:value="accept" @update:display-value="accept_text"/>
+      <RSpinButton label="Rewritten" input-id="Rewritten" text-commit :value="rewritten" :min="1" :max="9" :step="1" :precision="0"
+        @update:value="rewrite" @update:display-value="rewrite_text"/>
+      <RSpinButton label="LocalText" input-id="LocalText" text-commit :default-value="1.25" :min="1" :max="9" :step="1" :precision="0"
+        @update:value="local_text_step" @update:display-value="local_text"/>
+      <RSpinButton label="LocalStep" input-id="LocalStep" text-commit :default-value="1.25" :min="1" :max="9" :step="1" :precision="0"
+        @update:value="local_step" @update:display-value="local_step_text"/>
+      <RSpinButton label="Exact" input-id="Exact" text-commit :value="1" :min="1" :max="9" :step="1" :precision="0"
+        @update:value="exact" @update:display-value="exact_text"/>
+      <RSpinButton label="Positive" input-id="Positive" text-commit :value="1.5" :min="1" :max="2" :step="1" :precision="0"
+        @update:value="positive" @update:display-value="positive_text"/>
+      <RSpinButton label="Negative" input-id="Negative" text-commit :value="-1.5" :min="-9" :max="-1" :step="1" :precision="0"
+        @update:value="negative" @update:display-value="negative_text"/>
+      <RSpinButton label="SameBound" input-id="SameBound" text-commit :value="1.75" :min="1.75" :max="9" :step="1" :precision="0"
+        @update:value="same" @update:display-value="same_text"/>
+      <button type="button" aria-label="Done">Done</button>
+      <text>Accepted {{ accepted }}.</text>
+      <text>Rewritten {{ rewritten }}.</text>
+      <text>Requests {{ requests }}.</text>
+    </RFluentProvider>
+  </window>
+</template>
+<script lang="rust">
+use rufluent::views::{RFluentProvider, RSpinButton};
+struct State {
+    accepted: f64,
+    rewritten: f64,
+    edge: String,
+    requests: String,
+}
+impl Default for State {
+    fn default() -> Self {
+        Self { accepted: 1.25, rewritten: 1.25, edge: String::new(), requests: String::new() }
+    }
+}
+fn mounted(_state: &mut State, tasks: &mut Tasks<State>) {
+    tasks.listen_document("keys", "keydown", true, "pressed").unwrap();
+    tasks.listen_document("blur", "blur", true, "leaving").unwrap();
+}
+impl State {
+    fn pressed(&mut self, event: KeyboardEvent) { self.edge = event.event_type().to_string(); }
+    fn leaving(&mut self, event: FocusEvent) { self.edge = event.event_type().to_string(); }
+    fn number(&mut self, name: &str, value: f64) {
+        self.requests.push_str(&format!("{name}|{}|N|{value};", self.edge));
+    }
+    fn text(&mut self, name: &str, value: &str) {
+        let bytes: String = value.as_bytes().iter().map(|b| format!("{b:02x}")).collect();
+        self.requests.push_str(&format!("{name}|{}|T|{bytes};", self.edge));
+    }
+    fn reject(&mut self, value: f64) { self.number("Rejected", value); }
+    fn reject_text(&mut self, value: String) { self.text("Rejected", &value); }
+    fn accept(&mut self, value: f64) {
+        self.number("Accepted", value);
+        self.accepted = value;
+    }
+    fn accept_text(&mut self, value: String) {
+        self.text("Accepted", &value);
+        if let Ok(n) = value.parse::<f64>() && n.is_finite() { self.accepted = n; }
+    }
+    fn rewrite(&mut self, value: f64) {
+        self.number("Rewritten", value);
+        self.rewritten = value + 0.375;
+    }
+    fn rewrite_text(&mut self, value: String) {
+        self.text("Rewritten", &value);
+        if let Ok(n) = value.parse::<f64>() && n.is_finite() { self.rewritten = n; }
+    }
+    fn local_text_step(&mut self, value: f64) { self.number("LocalText", value); }
+    fn local_text(&mut self, value: String) { self.text("LocalText", &value); }
+    fn local_step(&mut self, value: f64) { self.number("LocalStep", value); }
+    fn local_step_text(&mut self, value: String) { self.text("LocalStep", &value); }
+    fn exact(&mut self, value: f64) { self.number("Exact", value); }
+    fn exact_text(&mut self, value: String) { self.text("Exact", &value); }
+    fn positive(&mut self, value: f64) { self.number("Positive", value); }
+    fn positive_text(&mut self, value: String) { self.text("Positive", &value); }
+    fn negative(&mut self, value: f64) { self.number("Negative", value); }
+    fn negative_text(&mut self, value: String) { self.text("Negative", &value); }
+    fn same(&mut self, value: f64) { self.number("SameBound", value); }
+    fn same_text(&mut self, value: String) { self.text("SameBound", &value); }
+}
+</script>
+<style scoped>
+.stack { display: flex; flex-direction: column; gap: 8px; padding: 16px; }
+</style>

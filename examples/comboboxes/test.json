@@ -1,0 +1,65 @@
+[
+  {
+    "key": "Tab"
+  },
+  {
+    "key": "Tab"
+  },
+  {
+    "assertFocused": "Colors"
+  },
+  {
+    "key": "ArrowDown"
+  },
+  {
+    "advanceMs": 32
+  },
+  {
+    "tree": true
+  },
+  {
+    "key": "ArrowDown"
+  },
+  {
+    "key": "ArrowDown"
+  },
+  {
+    "key": "Enter"
+  },
+  {
+    "assertVisible": "History +."
+  },
+  {
+    "key": "ArrowDown"
+  },
+  {
+    "key": "Enter"
+  },
+  {
+    "assertVisible": "History +-[D]."
+  },
+  {
+    "assertFocused": "Colors"
+  },
+  {
+    "tree": true
+  },
+  {
+    "key": "Control+a"
+  },
+  {
+    "key": "a"
+  },
+  {
+    "key": "m"
+  },
+  {
+    "key": "Enter"
+  },
+  {
+    "assertVisible": "History +-[D]+(a)(am)-[A]."
+  },
+  {
+    "assertFocused": "Colors"
+  }
+]

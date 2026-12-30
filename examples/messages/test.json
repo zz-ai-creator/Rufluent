@@ -1,0 +1,50 @@
+[
+  {
+    "key": "Tab"
+  },
+  {
+    "assertFocused": "Upload"
+  },
+  {
+    "key": "Enter"
+  },
+  {
+    "key": "Tab"
+  },
+  {
+    "assertFocused": "Retry"
+  },
+  {
+    "key": "Tab"
+  },
+  {
+    "assertFocused": "Dismiss"
+  },
+  {
+    "key": "Space"
+  },
+  {
+    "assertVisible": "Dismiss"
+  },
+  {
+    "advanceMs": 250
+  },
+  {
+    "assertHidden": "Dismiss"
+  },
+  {
+    "assertFocused": null
+  },
+  {
+    "key": "Shift+Tab"
+  },
+  {
+    "assertFocused": "Retry"
+  },
+  {
+    "key": "Enter"
+  },
+  {
+    "assertVisible": "Dismiss"
+  }
+]

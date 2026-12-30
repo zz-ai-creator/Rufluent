@@ -1,0 +1,54 @@
+<template>
+  <window title="Columns" width="440px" height="420px">
+    <RFluentProvider>
+      <div class="page">
+        <RButton id="edit" @click="start()">Resize name</RButton>
+        <RTable aria-label="Documents">
+          <RTableHeader>
+            <RTableRow>
+              <RTableHeaderCell :width="width" @click="parent()">
+                <span>Name</span>
+                <template #aside>
+                  <RTableResizeHandle :width="width" :active="active" @resize="resize" @finish="finish" @click="clicked"/>
+                </template>
+              </RTableHeaderCell>
+              <RTableHeaderCell>Owner</RTableHeaderCell>
+            </RTableRow>
+          </RTableHeader>
+          <RTableBody>
+            <RTableRow><RTableCell>Notes</RTableCell><RTableCell>Ada</RTableCell></RTableRow>
+          </RTableBody>
+        </RTable>
+        <span>Width {{ width }} / Events {{ log }}.</span>
+        <RButton>After</RButton>
+      </div>
+    </RFluentProvider>
+  </window>
+</template>
+<script lang="rust">
+use rufluent::views::{RButton, RFluentProvider, RTable, RTableHeader, RTableHeaderCell, RTableRow, RTableBody, RTableCell, RTableResizeHandle};
+struct State {
+    width: i32,
+    active: bool,
+    log: String,
+}
+impl Default for State {
+    fn default() -> Self { Self { width: 180, active: false, log: String::new() } }
+}
+impl State {
+    fn start(&mut self) { self.active = true; }
+    fn resize(&mut self, width: i32) { self.width = width.clamp(80, 300); }
+    fn parent(&mut self) { self.log.push('P'); }
+    fn clicked(&mut self, _event: PointerEvent) { self.log.push('H'); }
+    fn finish(&mut self, tasks: &mut Tasks<Self>) {
+        self.active = false;
+        if let Some(button) = tasks.host().document().get_element_by_id("edit") {
+            button.focus();
+        }
+    }
+}
+</script>
+<style scoped>
+.page :deep(table) { user-select: none; }
+.page { box-sizing: border-box; height: 100vh; display: flex; flex-direction: column; align-items: flex-start; padding: 20px; gap: 16px; }
+</style>

@@ -1,0 +1,647 @@
+[
+  {
+    "click": "Buttons"
+  },
+  {
+    "assertHidden": "Place a report shortcut"
+  },
+  {
+    "focus": "More actions"
+  },
+  {
+    "key": "Space"
+  },
+  {
+    "key": "Tab"
+  },
+  {
+    "assertFocused": {
+      "role": "Button",
+      "label": "Add another"
+    }
+  },
+  {
+    "key": "Tab"
+  },
+  {
+    "assertFocused": {
+      "role": "Button",
+      "label": "Place a report shortcut"
+    }
+  },
+  {
+    "key": "Enter"
+  },
+  {
+    "assertVisible": "Report shortcuts"
+  },
+  {
+    "assertVisible": "Report summary"
+  },
+  {
+    "assertVisible": "Open report is in Summary."
+  },
+  {
+    "focus": "Hide shortcut"
+  },
+  {
+    "assertFocused": {
+      "role": "Button",
+      "label": "Hide shortcut"
+    }
+  },
+  {
+    "key": "Tab"
+  },
+  {
+    "assertFocused": {
+      "role": "Button",
+      "label": "Move to activity"
+    }
+  },
+  {
+    "key": "Tab"
+  },
+  {
+    "assertFocused": {
+      "role": "Button",
+      "label": "Summary"
+    }
+  },
+  {
+    "key": "Tab"
+  },
+  {
+    "assertFocused": {
+      "role": "Button",
+      "label": "Open report"
+    }
+  },
+  {
+    "assertVisible": "Open report"
+  },
+  {
+    "assertSemantics": {
+      "role": "Button",
+      "label": "Open report",
+      "disabled": false,
+      "accessibilityHidden": false
+    }
+  },
+  {
+    "assertBounds": {
+      "role": "Button",
+      "label": "Open report",
+      "height": 40
+    }
+  },
+  {
+    "tree": true
+  },
+  {
+    "key": "Tab"
+  },
+  {
+    "assertFocused": {
+      "role": "Button",
+      "label": "Activity"
+    }
+  },
+  {
+    "key": "Enter"
+  },
+  {
+    "assertVisible": "No report opens yet."
+  },
+  {
+    "key": "Shift+Tab"
+  },
+  {
+    "assertFocused": {
+      "role": "Button",
+      "label": "Open report"
+    }
+  },
+  {
+    "key": "Enter"
+  },
+  {
+    "assertFocused": {
+      "role": "Button",
+      "label": "Open report"
+    }
+  },
+  {
+    "assertVisible": "Quarterly report details"
+  },
+  {
+    "assertVisible": "Ada owns the draft. Grace will check the research notes before review."
+  },
+  {
+    "key": "Tab"
+  },
+  {
+    "assertFocused": {
+      "role": "Button",
+      "label": "Activity"
+    }
+  },
+  {
+    "key": "Enter"
+  },
+  {
+    "assertFocused": {
+      "role": "Button",
+      "label": "Activity"
+    }
+  },
+  {
+    "assertVisible": "Report activity"
+  },
+  {
+    "assertVisible": "1 open in this session. Last opened from Summary."
+  },
+  {
+    "key": "Shift+Tab"
+  },
+  {
+    "assertFocused": {
+      "role": "Button",
+      "label": "Open report"
+    }
+  },
+  {
+    "key": "Shift+Tab"
+  },
+  {
+    "assertFocused": {
+      "role": "Button",
+      "label": "Summary"
+    }
+  },
+  {
+    "key": "Shift+Tab"
+  },
+  {
+    "assertFocused": {
+      "role": "Button",
+      "label": "Move to activity"
+    }
+  },
+  {
+    "key": "Enter"
+  },
+  {
+    "assertFocused": {
+      "role": "Button",
+      "label": "Move to summary"
+    }
+  },
+  {
+    "assertVisible": "Open report is in Activity."
+  },
+  {
+    "key": "Tab"
+  },
+  {
+    "assertFocused": {
+      "role": "Button",
+      "label": "Summary"
+    }
+  },
+  {
+    "key": "Enter"
+  },
+  {
+    "assertFocused": {
+      "role": "Button",
+      "label": "Summary"
+    }
+  },
+  {
+    "assertVisible": "Report summary"
+  },
+  {
+    "key": "Tab"
+  },
+  {
+    "assertFocused": {
+      "role": "Button",
+      "label": "Activity"
+    }
+  },
+  {
+    "key": "Tab"
+  },
+  {
+    "assertFocused": {
+      "role": "Button",
+      "label": "Open report"
+    }
+  },
+  {
+    "assertVisible": "Open report"
+  },
+  {
+    "assertSemantics": {
+      "role": "Button",
+      "label": "Open report",
+      "disabled": false,
+      "accessibilityHidden": false
+    }
+  },
+  {
+    "assertBounds": {
+      "role": "Button",
+      "label": "Open report",
+      "height": 40
+    }
+  },
+  {
+    "tree": true
+  },
+  {
+    "key": "Space"
+  },
+  {
+    "assertFocused": {
+      "role": "Button",
+      "label": "Open report"
+    }
+  },
+  {
+    "assertVisible": "Quarterly report details"
+  },
+  {
+    "assertVisible": "Ada owns the draft. Grace will check the research notes before review."
+  },
+  {
+    "key": "Tab"
+  },
+  {
+    "assertFocused": {
+      "role": "Button",
+      "label": "Back to buttons"
+    }
+  },
+  {
+    "key": "Shift+Tab"
+  },
+  {
+    "assertFocused": {
+      "role": "Button",
+      "label": "Open report"
+    }
+  },
+  {
+    "key": "Shift+Tab"
+  },
+  {
+    "assertFocused": {
+      "role": "Button",
+      "label": "Activity"
+    }
+  },
+  {
+    "key": "Enter"
+  },
+  {
+    "assertFocused": {
+      "role": "Button",
+      "label": "Activity"
+    }
+  },
+  {
+    "assertVisible": "Report activity"
+  },
+  {
+    "assertVisible": "2 opens in this session. Last opened from Activity."
+  },
+  {
+    "key": "Shift+Tab"
+  },
+  {
+    "assertFocused": {
+      "role": "Button",
+      "label": "Summary"
+    }
+  },
+  {
+    "key": "Shift+Tab"
+  },
+  {
+    "assertFocused": {
+      "role": "Button",
+      "label": "Move to summary"
+    }
+  },
+  {
+    "key": "Shift+Tab"
+  },
+  {
+    "assertFocused": {
+      "role": "Button",
+      "label": "Hide shortcut"
+    }
+  },
+  {
+    "key": "Space"
+  },
+  {
+    "assertFocused": {
+      "role": "Button",
+      "label": "Show shortcut"
+    }
+  },
+  {
+    "assertVisible": "The shortcut is hidden."
+  },
+  {
+    "assertHidden": "Open report"
+  },
+  {
+    "tree": true
+  },
+  {
+    "key": "Tab"
+  },
+  {
+    "assertFocused": {
+      "role": "Button",
+      "label": "Move to summary"
+    }
+  },
+  {
+    "key": "Tab"
+  },
+  {
+    "assertFocused": {
+      "role": "Button",
+      "label": "Summary"
+    }
+  },
+  {
+    "key": "Tab"
+  },
+  {
+    "assertFocused": {
+      "role": "Button",
+      "label": "Activity"
+    }
+  },
+  {
+    "key": "Tab"
+  },
+  {
+    "assertFocused": {
+      "role": "Button",
+      "label": "Back to buttons"
+    }
+  },
+  {
+    "key": "Shift+Tab"
+  },
+  {
+    "assertFocused": {
+      "role": "Button",
+      "label": "Activity"
+    }
+  },
+  {
+    "key": "Shift+Tab"
+  },
+  {
+    "assertFocused": {
+      "role": "Button",
+      "label": "Summary"
+    }
+  },
+  {
+    "key": "Shift+Tab"
+  },
+  {
+    "assertFocused": {
+      "role": "Button",
+      "label": "Move to summary"
+    }
+  },
+  {
+    "key": "Shift+Tab"
+  },
+  {
+    "assertFocused": {
+      "role": "Button",
+      "label": "Show shortcut"
+    }
+  },
+  {
+    "key": "Enter"
+  },
+  {
+    "assertFocused": {
+      "role": "Button",
+      "label": "Hide shortcut"
+    }
+  },
+  {
+    "assertVisible": "Open report is in Activity."
+  },
+  {
+    "key": "Tab"
+  },
+  {
+    "assertFocused": {
+      "role": "Button",
+      "label": "Move to summary"
+    }
+  },
+  {
+    "key": "Tab"
+  },
+  {
+    "assertFocused": {
+      "role": "Button",
+      "label": "Summary"
+    }
+  },
+  {
+    "key": "Tab"
+  },
+  {
+    "assertFocused": {
+      "role": "Button",
+      "label": "Activity"
+    }
+  },
+  {
+    "key": "Tab"
+  },
+  {
+    "assertFocused": {
+      "role": "Button",
+      "label": "Open report"
+    }
+  },
+  {
+    "assertVisible": "Open report"
+  },
+  {
+    "assertSemantics": {
+      "role": "Button",
+      "label": "Open report",
+      "disabled": false,
+      "accessibilityHidden": false
+    }
+  },
+  {
+    "assertBounds": {
+      "role": "Button",
+      "label": "Open report",
+      "height": 40
+    }
+  },
+  {
+    "tree": true
+  },
+  {
+    "click": "Open report"
+  },
+  {
+    "assertVisible": "Quarterly report details"
+  },
+  {
+    "assertVisible": "Ada owns the draft. Grace will check the research notes before review."
+  },
+  {
+    "click": "Activity"
+  },
+  {
+    "assertVisible": "Report activity"
+  },
+  {
+    "assertVisible": "3 opens in this session. Last opened from Activity."
+  },
+  {
+    "click": "Move to summary"
+  },
+  {
+    "assertVisible": "Open report is in Summary."
+  },
+  {
+    "focus": "Summary"
+  },
+  {
+    "key": "Tab"
+  },
+  {
+    "assertFocused": {
+      "role": "Button",
+      "label": "Open report"
+    }
+  },
+  {
+    "assertVisible": "Open report"
+  },
+  {
+    "assertSemantics": {
+      "role": "Button",
+      "label": "Open report",
+      "disabled": false,
+      "accessibilityHidden": false
+    }
+  },
+  {
+    "assertBounds": {
+      "role": "Button",
+      "label": "Open report",
+      "height": 40
+    }
+  },
+  {
+    "tree": true
+  },
+  {
+    "click": "Open report"
+  },
+  {
+    "assertVisible": "Quarterly report details"
+  },
+  {
+    "assertVisible": "Ada owns the draft. Grace will check the research notes before review."
+  },
+  {
+    "click": "Activity"
+  },
+  {
+    "assertVisible": "Report activity"
+  },
+  {
+    "assertVisible": "4 opens in this session. Last opened from Summary."
+  },
+  {
+    "click": "Back to buttons"
+  },
+  {
+    "assertVisible": "Button appearances"
+  },
+  {
+    "assertVisible": "Place a report shortcut"
+  },
+  {
+    "assertHidden": "Open report"
+  },
+  {
+    "tree": true
+  },
+  {
+    "click": "Place a report shortcut"
+  },
+  {
+    "assertVisible": "Report summary"
+  },
+  {
+    "assertVisible": "Open report is in Summary."
+  },
+  {
+    "assertVisible": "Open report"
+  },
+  {
+    "assertSemantics": {
+      "role": "Button",
+      "label": "Open report",
+      "disabled": false,
+      "accessibilityHidden": false
+    }
+  },
+  {
+    "assertBounds": {
+      "role": "Button",
+      "label": "Open report",
+      "height": 40
+    }
+  },
+  {
+    "tree": true
+  },
+  {
+    "click": "Activity"
+  },
+  {
+    "assertVisible": "Report activity"
+  },
+  {
+    "assertVisible": "4 opens in this session. Last opened from Summary."
+  },
+  {
+    "click": "Back to buttons"
+  },
+  {
+    "click": "More actions"
+  },
+  {
+    "assertHidden": "Place a report shortcut"
+  },
+  {
+    "assertHidden": "Open report"
+  }
+]

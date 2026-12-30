@@ -1,0 +1,32 @@
+<template>
+  <window width="480px" height="520px" title="Swatches">
+    <RFluentProvider>
+      <div class="page">
+        <RButton>Before</RButton>
+        <RSwatchPicker aria-label="extra-small" size="extra-small" spacing="small" shape="rounded" @selection-change="record">
+          <RColorSwatch aria-label="Red extra-small" value="Red" color="#c4314b"/>
+          <RColorSwatch aria-label="Blue extra-small" value="Blue" color="#0078d4"/>
+          <RColorSwatch aria-label="Mint extra-small" value="Mint" color="#00ad56" disabled/>
+        </RSwatchPicker>
+        <RSwatchPicker aria-label="large" size="large" selected-value="Red" shape="circular" @selection-change="record">
+          <RColorSwatch aria-label="Red large" value="Red" color="#c4314b"/>
+          <RColorSwatch aria-label="Blue large" value="Blue" color="#0078d4"/>
+          <RColorSwatch aria-label="Mint large" value="Mint" color="#00ad56" disabled/>
+        </RSwatchPicker>
+        <RButton>After</RButton>
+        <span>History {{ history }}.</span>
+      </div>
+    </RFluentProvider>
+  </window>
+</template>
+<script lang="rust">
+use rufluent::views::{RButton,RFluentProvider,RSwatchPicker,RColorSwatch};
+#[derive(Default)]
+struct State { history: String }
+impl State {
+    fn record(&mut self, value: String, _color: String) { self.history.push_str(&format!("[{value}]")); }
+}
+</script>
+<style scoped>
+.page { display: flex; flex-direction: column; align-items: flex-start; padding: 24px; gap: 16px; }
+</style>

@@ -1,0 +1,14 @@
+<template>
+  <slot/>
+</template>
+<script lang="rust">
+#[derive(Default)]
+struct State {}
+struct Props {
+    size: Option<i32>, shape: Option<String>, animation: Option<String>, appearance: Option<String>,
+}
+fn provide_skeleton_size(props: &Props) -> Option<i32> { props.size }
+fn provide_skeleton_shape(props: &Props) -> Option<String> { props.shape.clone() }
+fn provide_skeleton_animation(props: &Props) -> Option<String> { props.animation.clone() }
+fn provide_skeleton_appearance(props: &Props) -> Option<String> { props.appearance.clone() }
+</script>

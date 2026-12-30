@@ -1,0 +1,23 @@
+<template>
+  <div class="treeReset"><slot/></div>
+</template>
+<script lang="rust">
+#[derive(Default)]
+struct State {}
+struct Inject {
+    parent_delegated: Option<bool>,
+}
+fn provide_parent_mode() -> Option<String> { None }
+fn provide_parent_checked() -> Option<Vec<String>> { None }
+fn provide_parent_level() -> Option<i32> { None }
+fn provide_parent_open() -> Option<bool> { None }
+fn provide_parent_size() -> Option<String> { None }
+fn provide_parent_items() -> Option<Vec<String>> { None }
+fn provide_parent_delegated(ctx: &Inject) -> Option<bool> {
+    ctx.parent_delegated.map(|outer_delegated| !outer_delegated)
+}
+fn provide_parent_stop() -> Option<String> { None }
+</script>
+<style scoped>
+.treeReset { display: flex; flex-direction: column; }
+</style>

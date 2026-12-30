@@ -1,0 +1,55 @@
+<template>
+  <window title="Providers" width="580px" height="360px">
+    <RFluentProvider>
+      <div class="demo">
+        <RButton @click="toggle()">Toggle size</RButton>
+        <div class="row" id="shapes">
+          <RSkeletonContextProvider :size="extent" shape="circle" animation="pulse">
+            <RSkeletonItem/>
+            <RSkeletonContextProvider :size="32" shape="square"><RSkeletonItem/></RSkeletonContextProvider>
+            <RSkeletonItem :size="40"/>
+            <RSkeletonItem/>
+          </RSkeletonContextProvider>
+        </div>
+        <div class="people" id="people">
+          <RAvatarGroupProvider :size="avatar" layout="spread">
+            <RAvatarGroupItem name="Ada Lovelace"/>
+            <RAvatarGroupItem name="Grace Hopper"/>
+          </RAvatarGroupProvider>
+        </div>
+        <div class="row" id="crumbs">
+          <RBreadcrumbProvider :size="scale">
+            <RBreadcrumbButton>Reports</RBreadcrumbButton>
+            <RBreadcrumbProvider size="medium"><RBreadcrumbButton>Quarter</RBreadcrumbButton></RBreadcrumbProvider>
+            <RBreadcrumbButton current>Summary</RBreadcrumbButton>
+          </RBreadcrumbProvider>
+        </div>
+        <RButton>After</RButton>
+      </div>
+    </RFluentProvider>
+  </window>
+</template>
+<script lang="rust">
+use rufluent::views::{RFluentProvider, RButton, RSkeletonItem, RAvatarGroupItem, RBreadcrumbButton,
+    RSkeletonContextProvider, RAvatarGroupProvider, RBreadcrumbProvider};
+#[derive(Default)]
+struct State { small: bool }
+impl State {
+    fn toggle(&mut self, tasks: &mut Tasks<Self>) {
+        let doc = tasks.host().document();
+        for (name, count) in [("shapes", 4), ("people", 2), ("crumbs", 3)] {
+            let row = doc.get_element_by_id(name).expect("example row");
+            assert_eq!(row.children().iter().count(), count);
+        }
+        self.small = !self.small;
+    }
+    fn extent(&self) -> i32 { if self.small {24} else {48} }
+    fn avatar(&self) -> i32 { if self.small {24} else {40} }
+    fn scale(&self) -> String { if self.small {"small"} else {"large"}.into() }
+}
+</script>
+<style scoped>
+.demo { padding:20px; display:flex; flex-direction:column; align-items:flex-start; gap:16px; }
+.row { display:flex; align-items:center; gap:12px; }
+.people { display:flex; align-items:center; }
+</style>

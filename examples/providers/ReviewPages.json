@@ -1,0 +1,80 @@
+[
+  {
+    "assertVisible": "1 of 3. Overview"
+  },
+  {
+    "key": "Tab"
+  },
+  {
+    "assertFocused": "Next topic"
+  },
+  {
+    "key": "Enter"
+  },
+  {
+    "assertVisible": "2 of 3. Accessibility"
+  },
+  {
+    "key": "Tab"
+  },
+  {
+    "assertFocused": "Jump to"
+  },
+  {
+    "key": "ArrowDown"
+  },
+  {
+    "assertFocused": "Overview"
+  },
+  {
+    "key": "End"
+  },
+  {
+    "assertFocused": "Next steps"
+  },
+  {
+    "key": "Enter"
+  },
+  {
+    "assertVisible": "3 of 3. Next steps"
+  },
+  {
+    "assertFocused": "Jump to"
+  },
+  {
+    "key": "Tab"
+  },
+  {
+    "assertFocused": "Page help"
+  },
+  {
+    "key": "Enter"
+  },
+  {
+    "assertFocused": "Got it"
+  },
+  {
+    "key": "Escape"
+  },
+  {
+    "assertFocused": "Page help"
+  },
+  {
+    "click": "Page help"
+  },
+  {
+    "assertFocused": "Got it"
+  },
+  {
+    "click": "Got it"
+  },
+  {
+    "assertFocused": "Page help"
+  },
+  {
+    "click": "Previous topic"
+  },
+  {
+    "assertVisible": "2 of 3. Accessibility"
+  }
+]

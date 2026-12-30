@@ -1,0 +1,125 @@
+"""Check matrix reuse and reject changed evidence without running a renderer."""
+import json
+import os
+
+import ruvis_pin
+from pathlib import Path
+import tempfile
+import unittest
+from unittest.mock import patch
+from subprocess import CompletedProcess
+
+from visual_matrix import VisualMatrix
+
+
+def fixture_host(root):
+    root = root.resolve()
+    exe = root / "cache" / ruvis_pin.REV / "hosts/fixture/app.exe"
+    exe.parent.mkdir(parents=True)
+    exe.write_bytes(b"fixture")
+    manifest = root / "crates/ruvis/Cargo.toml"
+    info = dict(revision=ruvis_pin.REV, executable=str(exe), checkout=str(root),
+                ruvue=ruvis_pin.VUE_REV, snapshot=ruvis_pin.SNAPSHOT, icu="d" * 64,
+                packages={"ruvis": dict(source=None, manifest=str(manifest))},
+                sha256=ruvis_pin.digest(exe), lock="b" * 64, manifest="c" * 64)
+    return info
+
+
+def stub_host(case, root):
+    """Stub Cargo's workspace and host inspection, keeping receipt creation and validation real."""
+    info = fixture_host(root)
+    case.enterContext(patch.dict(os.environ, RUVUE_CACHE_DIR=str(root.resolve() / "cache")))
+    case.enterContext(patch.object(ruvis_pin, "check_renderer", return_value=info))
+    case.enterContext(patch.object(ruvis_pin, "check_host", return_value=info))
+    return dict(ok=True, cached=False, executable=info["executable"])
+
+
+class MatrixTest(unittest.TestCase):
+    def setUp(self):
+        base = Path("target/rust")
+        base.mkdir(exist_ok=True, parents=True)
+        self.folder = Path(tempfile.mkdtemp(prefix="matrix-test-", dir=base))
+        self.cli = self.folder / "cli"
+        self.cli.write_bytes(b"stub")
+        self.source = self.folder / "Empty.rv"
+        self.source.write_bytes(b"empty")
+        self.result = stub_host(self, self.folder)
+        self.args = [str(self.cli), "git", str(self.folder)]
+        self.capture = VisualMatrix("spins", self.args, prefix="spin-empty")
+        self.shot = self.capture.root / "light-1.png"
+        self.shot.write_bytes(b"frame")
+        self.steps = [{"tree": True}, {"screenshot": str(self.shot)}]
+        self.capture.add("light-1", "light", 1, self.steps)
+
+    def record(self, source=None, mutate=False, release=False):
+        trace = {"ok": True, "cases": [{"id": "light-1", "exitCode": 0, "result": self.result}]}
+
+        def execute(cmd, **kwargs):
+            if mutate:
+                self.source.write_bytes(b"different")
+            return CompletedProcess(cmd, 0, json.dumps(trace).encode(), b"")
+
+        with patch("visual_matrix.subprocess.run", side_effect=execute) as run:
+            self.capture.run(source=source, release=release)
+            self.assertEqual(run.call_count, 1)
+            command = run.call_args.args[0]
+            self.assertEqual(command.count("--release"), int(release))
+            self.assertEqual(command[4:command.index("--engine")], [] if source is None else [source])
+
+    def replay(self, source=None, scale=1, release=False):
+        matrix = VisualMatrix("spins", [*self.args, "--recheck", str(self.capture.root)])
+        with patch("visual_matrix.subprocess.run", side_effect=AssertionError("unexpected build")):
+            matrix.add("light-1", "light", scale, self.steps)
+            self.assertEqual(matrix.run(source=source, release=release), {"light-1": self.result})
+
+    def test_release_identity(self):
+        self.record(release=True)
+        self.replay(release=True)
+        with self.assertRaisesRegex(ValueError, "identity changed"):
+            self.replay()
+
+    def test_alternate_source(self):
+        self.record(self.source)
+        self.replay(self.source)
+        self.source.write_bytes(b"modified")
+        with self.assertRaisesRegex(ValueError, "identity changed"):
+            self.replay(self.source)
+
+    def test_mid_capture_edit(self):
+        with self.assertRaisesRegex(ValueError, "source changed"):
+            self.record(self.source, mutate=True)
+        self.assertFalse((self.capture.root / "capture.json").exists())
+
+    def test_matrix_and_scenario(self):
+        self.record()
+        self.replay()
+        with self.assertRaisesRegex(ValueError, "Variant"):
+            self.replay(scale=2)
+        self.steps.append({"key": "Tab"})
+        with self.assertRaisesRegex(ValueError, "Scenario"):
+            self.replay()
+
+    def test_mismatched_revision_and_host_are_rejected(self):
+        self.record()
+        path = self.capture.root / "ruvis-pin.json"
+        original = json.loads(path.read_bytes())
+        for changes, reason in [({"revision": "0" * 40}, "historical"),
+                                ({"hosts": {"other": {}}}, "Host set")]:
+            path.write_text(json.dumps(dict(original, **changes)))
+            with self.assertRaisesRegex(ValueError, reason):
+                self.replay()
+
+    def test_capture_identity(self):
+        self.record()
+        for item in (self.cli, self.shot, self.capture.root / "matrix.trace.json"):
+            with self.subTest(path=item):
+                saved = item.read_bytes()
+                item.write_bytes(saved + b" ")
+                reason = "historical" if item.name == "matrix.trace.json" else "identity changed"
+                with self.assertRaisesRegex(ValueError, reason):
+                    self.replay()
+                item.write_bytes(saved)
+
+
+if __name__ == "__main__":
+    unittest.main()

@@ -1,0 +1,173 @@
+[
+  {
+    "key": "Tab"
+  },
+  {
+    "assertFocused": "Before"
+  },
+  {
+    "key": "Tab"
+  },
+  {
+    "assertFocused": {
+      "label": "Inbox",
+      "role": "ListItem"
+    }
+  },
+  {
+    "key": "ArrowDown"
+  },
+  {
+    "assertFocused": {
+      "label": "Sent",
+      "role": "ListItem"
+    }
+  },
+  {
+    "key": "Enter"
+  },
+  {
+    "assertFocused": {
+      "label": "Sent",
+      "role": "ListItem"
+    }
+  },
+  {
+    "assertVisible": "History S."
+  },
+  {
+    "key": "End"
+  },
+  {
+    "assertFocused": {
+      "label": "Trash",
+      "role": "ListItem"
+    }
+  },
+  {
+    "key": "Space"
+  },
+  {
+    "assertFocused": {
+      "label": "Trash",
+      "role": "ListItem"
+    }
+  },
+  {
+    "assertVisible": "History ST."
+  },
+  {
+    "key": "Home"
+  },
+  {
+    "assertFocused": {
+      "label": "Inbox",
+      "role": "ListItem"
+    }
+  },
+  {
+    "key": "ArrowUp"
+  },
+  {
+    "assertFocused": {
+      "label": "Inbox",
+      "role": "ListItem"
+    }
+  },
+  {
+    "key": "Tab"
+  },
+  {
+    "assertFocused": {
+      "label": "Amber",
+      "role": "Option"
+    }
+  },
+  {
+    "key": "ArrowDown"
+  },
+  {
+    "assertFocused": {
+      "label": "Blue",
+      "role": "Option"
+    }
+  },
+  {
+    "key": "Space"
+  },
+  {
+    "assertFocused": {
+      "label": "Blue",
+      "role": "Option"
+    }
+  },
+  {
+    "assertVisible": "History ST."
+  },
+  {
+    "key": "ArrowDown"
+  },
+  {
+    "assertFocused": {
+      "label": "Coral",
+      "role": "Option"
+    }
+  },
+  {
+    "key": "Enter"
+  },
+  {
+    "assertFocused": {
+      "label": "Coral",
+      "role": "Option"
+    }
+  },
+  {
+    "assertVisible": "History ST[AC]."
+  },
+  {
+    "key": "Home"
+  },
+  {
+    "assertFocused": {
+      "label": "Amber",
+      "role": "Option"
+    }
+  },
+  {
+    "key": "Space"
+  },
+  {
+    "assertFocused": {
+      "label": "Amber",
+      "role": "Option"
+    }
+  },
+  {
+    "assertVisible": "History ST[AC][C]."
+  },
+  {
+    "key": "Tab"
+  },
+  {
+    "assertFocused": "After"
+  },
+  {
+    "key": "Shift+Tab"
+  },
+  {
+    "assertFocused": {
+      "label": "Amber",
+      "role": "Option"
+    }
+  },
+  {
+    "key": "Shift+Tab"
+  },
+  {
+    "assertFocused": {
+      "label": "Inbox",
+      "role": "ListItem"
+    }
+  }
+]

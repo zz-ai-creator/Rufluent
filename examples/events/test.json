@@ -1,0 +1,153 @@
+[
+  {
+    "key": "Tab"
+  },
+  {
+    "type": "X"
+  },
+  {
+    "assertSelection": {
+      "label": "Name",
+      "display": "",
+      "caret": 0
+    }
+  },
+  {
+    "assertVisible": "Changes blocked|end"
+  },
+  {
+    "type": "A"
+  },
+  {
+    "assertVisible": "Events input-name|end"
+  },
+  {
+    "type": "X"
+  },
+  {
+    "assertVisible": "Changes blocked A blocked|end"
+  },
+  {
+    "assertVisible": "Value A|end"
+  },
+  {
+    "assertSelection": {
+      "label": "Name",
+      "display": "A",
+      "caret": 1
+    }
+  },
+  {
+    "type": "B"
+  },
+  {
+    "assertVisible": "Value AB|end"
+  },
+  {
+    "assertVisible": "Events input-name input-name|end"
+  },
+  {
+    "assertVisible": "Changes blocked A blocked AB|end"
+  },
+  {
+    "key": "Tab"
+  },
+  {
+    "assertFocused": "Save"
+  },
+  {
+    "assertVisible": "Events input-name input-name change-name|end"
+  },
+  {
+    "key": "Enter"
+  },
+  {
+    "assertVisible": "Events input-name input-name change-name click-save|end"
+  },
+  {
+    "click": "Save"
+  },
+  {
+    "assertVisible": "Events input-name input-name change-name click-save click-save|end"
+  },
+  {
+    "key": "Shift+Tab"
+  },
+  {
+    "assertFocused": "Name"
+  },
+  {
+    "key": "Tab"
+  },
+  {
+    "assertFocused": "Save"
+  },
+  {
+    "assertVisible": "Events input-name input-name change-name click-save click-save|end"
+  },
+  {
+    "assertVisible": "Changes blocked A blocked AB|end"
+  },
+  {
+    "assertVisible": "Order IICF|end"
+  },
+  {
+    "key": "Tab"
+  },
+  {
+    "assertFocused": "Rejected"
+  },
+  {
+    "key": "End"
+  },
+  {
+    "type": "x"
+  },
+  {
+    "assertVisible": "Attempts update-Basex input-Basex|end"
+  },
+  {
+    "assertVisible": "Parent Base|end"
+  },
+  {
+    "assertSelection": {
+      "label": "Rejected",
+      "display": "Base",
+      "caret": 4
+    }
+  },
+  {
+    "key": "End"
+  },
+  {
+    "type": "y"
+  },
+  {
+    "assertVisible": "Attempts update-Basex input-Basex update-Basey input-Basey|end"
+  },
+  {
+    "assertVisible": "Parent Base|end"
+  },
+  {
+    "assertSelection": {
+      "label": "Rejected",
+      "display": "Base",
+      "caret": 4
+    }
+  },
+  {
+    "key": "Shift+Tab"
+  },
+  {
+    "assertFocused": "Save"
+  },
+  {
+    "assertVisible": "Events input-name input-name change-name click-save click-save|end"
+  },
+  {
+    "assertVisible": "Changes blocked A blocked AB|end"
+  },
+  {
+    "assertVisible": "Order IICF|end"
+  }
+]

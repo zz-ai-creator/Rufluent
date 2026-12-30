@@ -1,0 +1,68 @@
+[
+  {
+    "focus": "Memo"
+  },
+  {
+    "type": "A"
+  },
+  {
+    "key": "Enter"
+  },
+  {
+    "type": "B"
+  },
+  {
+    "assertSelection": {
+      "label": "Memo",
+      "display": "A\nB",
+      "caret": 3
+    }
+  },
+  {
+    "assertVisible": "Breaks insertText-A insertLineBreak-null insertText-B|end"
+  },
+  {
+    "key": "Enter"
+  },
+  {
+    "assertSelection": {
+      "label": "Memo",
+      "display": "A\nB",
+      "caret": 3
+    }
+  },
+  {
+    "assertVisible": "Breaks insertText-A insertLineBreak-null insertText-B blocked|end"
+  },
+  {
+    "type": "C"
+  },
+  {
+    "assertSelection": {
+      "label": "Memo",
+      "display": "A\nBC",
+      "caret": 4
+    }
+  },
+  {
+    "assertVisible": "Breaks insertText-A insertLineBreak-null insertText-B blocked insertText-C|end"
+  },
+  {
+    "assertVisible": "Memo events input input input input|end"
+  },
+  {
+    "focus": "Save"
+  },
+  {
+    "assertVisible": "Memo events input input input input change form|end"
+  },
+  {
+    "focus": "Memo"
+  },
+  {
+    "focus": "Save"
+  },
+  {
+    "assertVisible": "Memo events input input input input change form|end"
+  }
+]

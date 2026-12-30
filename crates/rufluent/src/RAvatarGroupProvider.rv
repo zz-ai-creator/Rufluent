@@ -1,0 +1,11 @@
+<template>
+  <slot/>
+</template>
+<script lang="rust">
+#[derive(Default)]
+struct State {}
+struct Props { size: Option<i32>, layout: Option<String>, is_overflow: Option<bool> }
+fn provide_avatar_size(props: &Props) -> Option<i32> { props.size }
+fn provide_avatar_stack(props: &Props) -> bool { props.layout.as_deref() == Some("stack") }
+fn provide_avatar_overflow(props: &Props) -> bool { props.is_overflow.unwrap_or(false) }
+</script>

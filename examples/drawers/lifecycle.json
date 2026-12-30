@@ -1,0 +1,92 @@
+[
+  {
+    "assertHidden": "Fresh"
+  },
+  {
+    "assertHidden": "Kept"
+  },
+  {
+    "click": "Toggle"
+  },
+  {
+    "advanceMs": 250
+  },
+  {
+    "assertSemantics": {
+      "label": "Fresh",
+      "role": "Button",
+      "ariaPressed": false
+    }
+  },
+  {
+    "click": "Fresh"
+  },
+  {
+    "assertSemantics": {
+      "label": "Fresh",
+      "role": "Button",
+      "ariaPressed": true
+    }
+  },
+  {
+    "assertSemantics": {
+      "label": "Kept",
+      "role": "Button",
+      "ariaPressed": false
+    }
+  },
+  {
+    "click": "Kept"
+  },
+  {
+    "assertSemantics": {
+      "label": "Kept",
+      "role": "Button",
+      "ariaPressed": true
+    }
+  },
+  {
+    "click": "Toggle"
+  },
+  {
+    "advanceMs": 250
+  },
+  {
+    "assertHidden": "Fresh"
+  },
+  {
+    "assertHidden": "Kept"
+  },
+  {
+    "click": "Toggle"
+  },
+  {
+    "advanceMs": 250
+  },
+  {
+    "assertSemantics": {
+      "label": "Fresh",
+      "role": "Button",
+      "ariaPressed": false
+    }
+  },
+  {
+    "assertSemantics": {
+      "label": "Kept",
+      "role": "Button",
+      "ariaPressed": true
+    }
+  },
+  {
+    "click": "Toggle"
+  },
+  {
+    "advanceMs": 250
+  },
+  {
+    "assertHidden": "Fresh"
+  },
+  {
+    "assertHidden": "Kept"
+  }
+]

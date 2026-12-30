@@ -1,0 +1,27 @@
+<template>
+  <window title="Spin defaults" width="320px" height="220px">
+    <div class="stack">
+      <RSpinButton label="defaultNull" default-empty display-value="Pending" :min="3" :max="7"
+        @update:value="initial" @update:display-value="typed"/>
+      <RSpinButton label="controlledNull" empty display-value="Pending" :min="3" :max="7"
+        @update:value="controlled" @update:display-value="typed"/>
+      <RSpinButton label="missing" display-value="Pending" :min="3" :max="7"
+        @update:value="missing" @update:display-value="typed"/>
+      <text>History {{ history }}.</text>
+    </div>
+  </window>
+</template>
+<script lang="rust">
+use rufluent::views::RSpinButton;
+#[derive(Default)]
+struct State { history: String }
+impl State {
+    fn initial(&mut self, value: f64) { self.history.push_str(&format!("D[{value}]")); }
+    fn controlled(&mut self, value: f64) { self.history.push_str(&format!("C[{value}]")); }
+    fn missing(&mut self, value: f64) { self.history.push_str(&format!("M[{value}]")); }
+    fn typed(&mut self, text: String) { self.history.push_str(&format!("T[{text}]")); }
+}
+</script>
+<style scoped>
+.stack { display: flex; flex-direction: column; gap: 12px; padding: 16px; }
+</style>

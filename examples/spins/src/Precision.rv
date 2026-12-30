@@ -1,0 +1,24 @@
+<template>
+  <window title="Spin precision" width="360px" height="380px">
+    <RFluentProvider class="spins">
+      <RSpinButton label="Auto" :default-value="1.2345" :step="0.0000001"/>
+      <RSpinButton label="Mantissa" :default-value="1.2345" :step="0.000000125"/>
+      <RSpinButton label="Boundary" :default-value="0.000001" :step="0.000001"/>
+      <RSpinButton label="Small" :default-value="0.0000001" :step="0.0000001" :precision="7"/>
+      <RSpinButton label="Negative" :default-value="-0.000000125" :step="0.000000125" :precision="9"/>
+      <RSpinButton label="Huge" :default-value="huge" :step="1" :precision="0"/>
+      <RSpinButton label="Normal" :default-value="1.25" :step="0.25"/>
+    </RFluentProvider>
+  </window>
+</template>
+<script lang="rust">
+use rufluent::views::{RFluentProvider, RSpinButton};
+#[derive(Default)]
+struct State {}
+impl State {
+    fn huge(&self) -> f64 { 1e21 }
+}
+</script>
+<style scoped>
+.spins { display: flex; flex-direction: column; gap: 12px; padding: 16px; }
+</style>

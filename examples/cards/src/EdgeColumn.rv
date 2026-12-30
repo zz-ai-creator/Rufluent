@@ -1,0 +1,50 @@
+<template>
+  <div class="column">
+    <RCard size="medium" orientation="horizontal"><RCardPreview><div class="tile"/></RCardPreview><div>First</div></RCard>
+    <RCard size="small" orientation="horizontal"><div>Last</div><RCardPreview><div class="tile"/></RCardPreview></RCard>
+    <RCard size="large" orientation="horizontal"><RCardPreview><div class="tile"/></RCardPreview><div>First</div></RCard>
+    <RCard size="medium" orientation="horizontal"><div>Last</div><RCardPreview><div class="tile"/></RCardPreview></RCard>
+    <RListbox aria-label="Palette" :default-selected-options="selected"><ROption value="A">Amber</ROption><ROption value="B">Blue</ROption></RListbox>
+    <RListbox aria-label="Palette" multiselect :default-selected-options="selected"><ROption value="A">Amber</ROption><ROption value="B">Blue</ROption></RListbox>
+    <RTable aria-label="File actions">
+      <RTableBody>
+        <RTableRow>
+          <RTableCell><span>Draft</span><RTableCellActions visible><RButton>Edit</RButton></RTableCellActions></RTableCell>
+        </RTableRow>
+      </RTableBody>
+    </RTable>
+    <RTagPicker size="medium">
+      <RTagPickerControl aria-label="People">
+        <RTagPickerGroup aria-label="Chosen"/>
+        <RTagPickerButton aria-label="People" placeholder="Invite"/>
+      </RTagPickerControl>
+      <template #list><RTagPickerList><RTagPickerOption value="A">Amber</RTagPickerOption></RTagPickerList></template>
+    </RTagPicker>
+    <RTagPicker size="large">
+      <RTagPickerControl aria-label="People">
+        <RTagPickerGroup aria-label="Chosen"/>
+        <RTagPickerButton aria-label="People" placeholder="Invite"/>
+      </RTagPickerControl>
+      <template #list><RTagPickerList><RTagPickerOption value="A">Amber</RTagPickerOption></RTagPickerList></template>
+    </RTagPicker>
+    <RTagPicker size="extra-large">
+      <RTagPickerControl aria-label="People">
+        <RTagPickerGroup aria-label="Chosen"/>
+        <RTagPickerButton aria-label="People" placeholder="Invite"/>
+      </RTagPickerControl>
+      <template #list><RTagPickerList><RTagPickerOption value="A">Amber</RTagPickerOption></RTagPickerList></template>
+    </RTagPicker>
+  </div>
+</template>
+<script lang="rust">
+use rufluent::views::{RButton, RCard, RCardPreview, RListbox, ROption, RTable, RTableBody, RTableCell, RTableCellActions, RTableRow, RTagPicker, RTagPickerButton, RTagPickerControl, RTagPickerGroup, RTagPickerList, RTagPickerOption};
+#[derive(Default)]
+struct State {}
+impl State {
+    fn selected(&self) -> Vec<String> { vec!["A".into()] }
+}
+</script>
+<style scoped>
+.column { display: flex; flex-direction: column; gap: 16px; width: 300px; }
+.tile { width: 64px; height: 56px; background: #426a98; }
+</style>

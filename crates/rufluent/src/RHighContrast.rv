@@ -1,0 +1,8 @@
+<template>
+  <RFluentProvider theme="teamsHighContrast"><slot/></RFluentProvider>
+</template>
+<script lang="rust">
+use crate::views::RFluentProvider;
+#[derive(Default)]
+struct State {}
+</script>

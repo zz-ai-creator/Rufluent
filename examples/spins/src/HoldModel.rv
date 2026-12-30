@@ -1,0 +1,26 @@
+<template>
+  <window title="Hold and update" width="320px" height="1176px">
+    <RFluentProvider class="stack">
+      <HoldField v-for="name in names" :key="name" :name="name"/>
+    </RFluentProvider>
+  </window>
+</template>
+<script lang="rust">
+use crate::views::HoldField;
+use rufluent::views::RFluentProvider;
+struct State { names: Vec<String> }
+impl Default for State {
+    fn default() -> Self {
+        Self { names: [
+            "Accept", "Reject", "Local", "Rewrite", "Async", "Restore", "Same",
+            "Caption", "ParentOnly", "Clear", "ClearRestore", "PreRestore",
+            "Ceiling", "Floor", "Down", "Fraction", "EmptyAccept", "EmptyReject",
+            "EmptyLocal", "RepeatedReject", "Return", "ReturnRecover", "Late",
+            "ChangeStep", "ChangeMax", "LowClear",
+        ].into_iter().map(String::from).collect() }
+    }
+}
+</script>
+<style scoped>
+.stack { display: flex; flex-direction: column; gap: 12px; height: 100%; box-sizing: border-box; padding: 16px; }
+</style>

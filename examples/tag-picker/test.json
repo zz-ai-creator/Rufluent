@@ -1,0 +1,59 @@
+[
+  {
+    "key": "Tab"
+  },
+  {
+    "key": "Tab"
+  },
+  {
+    "assertFocused": "People"
+  },
+  {
+    "key": "ArrowDown"
+  },
+  {
+    "key": "ArrowDown"
+  },
+  {
+    "key": "Enter"
+  },
+  {
+    "assertVisible": "History +[B]-."
+  },
+  {
+    "key": "ArrowDown"
+  },
+  {
+    "key": "Enter"
+  },
+  {
+    "assertVisible": "History +[B]-+[BA]-."
+  },
+  {
+    "key": "ArrowLeft"
+  },
+  {
+    "assertFocused": {
+      "role": "Option",
+      "label": "Ada"
+    }
+  },
+  {
+    "key": "Backspace"
+  },
+  {
+    "assertVisible": "History +[B]-+[BA]-[B]."
+  },
+  {
+    "assertFocused": {
+      "role": "Option",
+      "label": "Ben"
+    }
+  },
+  {
+    "key": "Tab"
+  },
+  {
+    "assertFocused": "People"
+  }
+]

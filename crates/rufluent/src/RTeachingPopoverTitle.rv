@@ -1,0 +1,10 @@
+<template>
+  <h2 class="teachTitle"><slot/></h2>
+</template>
+<script lang="rust">
+#[derive(Default)]
+struct State {}
+</script>
+<style scoped>
+.teachTitle { margin: 0; padding-bottom: 8px; font-size: 16px; line-height: 22px; font-weight: 600; }
+</style>

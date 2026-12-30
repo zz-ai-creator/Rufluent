@@ -1,0 +1,47 @@
+<template>
+  <window title="View options" width="400px" height="320px">
+    <div class="page">
+      <div class="row">
+        <RMenu :persist-on-item-click="true" :default-checked-values="defaults" @checked-value-change="record">
+          <template #trigger>View</template>
+          <RMenuList aria-label="View options" :has-checkmarks="true">
+            <RMenuItemCheckbox name="extras" value="tags" :persist-on-click="false">Tags</RMenuItemCheckbox>
+            <RMenuItemSwitch name="extras" value="icons" :persist-on-click="false">Icons</RMenuItemSwitch>
+            <RMenuItemLink href="#help" @click="help">Help</RMenuItemLink>
+            <RMenuItemLink href="#done" :persist-on-click="false" @click="done">Done</RMenuItemLink>
+            <RMenuDivider/>
+            <RMenuItemRadio name="layout" value="grid" :persist-on-click="false">Grid</RMenuItemRadio>
+            <RMenuItemRadio name="layout" value="list">List</RMenuItemRadio>
+          </RMenuList>
+        </RMenu>
+      </div>
+      <span>Events {{ history }}.</span>
+    </div>
+  </window>
+</template>
+<script lang="rust">
+use rufluent::views::{RMenu, RMenuList, RMenuItemCheckbox, RMenuItemSwitch, RMenuItemLink, RMenuItemRadio, RMenuDivider};
+#[derive(Default)]
+struct State { history: String }
+impl State {
+    fn defaults(&self) -> Vec<(String, String)> {
+        vec![("layout".into(),"grid".into()), ("extras".into(),"tags".into())]
+    }
+    fn help(&mut self, event: PointerEvent) {
+        event.prevent_default();
+        self.history.push('H');
+    }
+    fn done(&mut self, event: PointerEvent) {
+        event.prevent_default();
+        self.history.push('D');
+    }
+    fn record(&mut self, name: String, values: Vec<String>) {
+        self.history.push_str(&format!("{name}={};", values.join(",")));
+    }
+}
+</script>
+<style scoped>
+.page { display: flex; flex-direction: column; height: 100%; justify-content: space-between;
+  color-scheme: light dark; color: light-dark(#242424,#ffffff); background: light-dark(#ffffff,#292929); }
+.row { display: flex; align-items: flex-start; padding: 32px; }
+</style>

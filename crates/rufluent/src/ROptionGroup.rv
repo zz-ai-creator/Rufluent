@@ -1,0 +1,45 @@
+<template>
+  <div class="optionGroup" :class="{ reverse: fluent_dir === 'rtl' }" role="group" :aria-labelledby="label_ref">
+    <span v-if="has_label" class="groupLabel" :id="label_id">{{ label }}</span>
+    <slot/>
+    <span class="divider" aria-hidden="true"/>
+  </div>
+</template>
+<script lang="rust">
+struct Inject { fluent_dir: Option<String> }
+struct Props { label: Option<String> }
+struct State { label_id: String }
+impl Default for State {
+    fn default() -> Self {
+        use std::sync::atomic::{AtomicU64, Ordering};
+        static NEXT: AtomicU64 = AtomicU64::new(1);
+        Self { label_id: format!("option-label-{}",NEXT.fetch_add(1,Ordering::Relaxed)) }
+    }
+}
+fn has_label(props: &Props) -> bool { props.label.is_some() }
+impl State {
+    fn label_ref(&self, props: &Props) -> Option<String> {
+        props.label.as_ref().map(|_| self.label_id.clone())
+    }
+}
+</script>
+<style scoped>
+.optionGroup { display: flex; flex-direction: column; row-gap: 2px; }
+.divider {
+  display: block;
+  margin: 0 -4px 4px;
+  padding-bottom: 4px;
+  border-bottom: 1px solid light-dark(#e0e0e0,#525252);
+}
+.optionGroup:last-child .divider { display: none; }
+.reverse .groupLabel { text-align: right; }
+.groupLabel {
+  text-align: left;
+  display: block;
+  color: light-dark(#616161,#adadad);
+  font-size: 12px;
+  line-height: 16px;
+  font-weight: 600;
+  padding: 8px 6px;
+}
+</style>

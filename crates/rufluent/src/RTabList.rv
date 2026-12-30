@@ -1,0 +1,137 @@
+<template>
+  <div class="tabList" :id="list_id" role="tablist" :aria-label="aria_label" :aria-orientation="orientation"
+    :class="{ column: vertical }" :data-appearance="appearance" :data-size="size" @focusin="entered" @focusout="departed" @click="clicked" @keydown="navigate"><slot/></div>
+</template>
+<script lang="rust">
+struct Props {
+    aria_label: String,
+    vertical: Option<bool>,
+    disabled: Option<bool>,
+    size: Option<String>,
+    appearance: Option<String>,
+    selected_value: Option<String>,
+    default_selected_value: Option<String>,
+    select_tab_on_focus: Option<bool>,
+}
+#[derive(Default)]
+struct State {
+    local: Option<String>, last: String, list_id: String,
+    committed: Option<String>, start: String,
+}
+fn mounted(state: &mut State, props: &Props) {
+    use std::sync::atomic::{AtomicU64, Ordering};
+    static NEXT: AtomicU64 = AtomicU64::new(1);
+    state.list_id = format!("tablist-{}", NEXT.fetch_add(1, Ordering::Relaxed));
+    state.local = props.default_selected_value.clone();
+    state.committed = props.selected_value.clone().or_else(|| state.local.clone());
+}
+fn props_changed(state: &mut State, props: &Props, tasks: &mut Tasks<State>) {
+    state.transition(props, tasks);
+}
+enum Emit { UpdateSelectedValue(String), TabSelect(String) }
+fn orientation(props: &Props) -> String {
+    if props.vertical == Some(true) { "vertical" } else { "horizontal" }.into()
+}
+fn provide_tab_managed() -> bool { true }
+fn provide_tab_appearance(props: &Props) -> String {
+    props.appearance.clone().unwrap_or_else(|| "transparent".into())
+}
+fn circular(props: &Props) -> bool {
+    matches!(props.appearance.as_deref(), Some("filled-circular" | "subtle-circular"))
+}
+fn provide_tab_vertical(props: &Props) -> bool { props.vertical.unwrap_or(false) }
+fn provide_tab_size(props: &Props) -> String { props.size.clone().unwrap_or_else(|| "medium".into()) }
+fn provide_tab_disabled(props: &Props) -> bool { props.disabled.unwrap_or(false) }
+impl State {
+    fn provide_tab_value(&self, props: &Props) -> Option<String> {
+        props.selected_value.clone().or_else(|| self.local.clone())
+    }
+    fn provide_tab_stop(&self) -> String { self.last.clone() }
+    fn provide_tab_start(&self) -> String { self.start.clone() }
+    fn transition(&mut self, props: &Props, tasks: &mut Tasks<Self>) {
+        let next = props.selected_value.clone().or_else(|| self.local.clone());
+        if next == self.committed { return; }
+        let previous = std::mem::replace(&mut self.committed, next);
+        self.start.clear();
+        tasks.cancel("indicator");
+        if circular(props) { return; }
+        let (Some(old), Some(new)) = (previous.as_ref(), self.committed.as_ref()) else { return; };
+        let Some(list) = tasks.host().document().get_element_by_id(&self.list_id) else { return; };
+        let Ok(items) = list.query_selector_all(".tab") else { return; };
+        let items: Vec<_> = items.iter().filter(|item| !item.disabled()).collect();
+        let rect = |value: &String| items.iter()
+            .find(|item| item.get_attribute("value").as_ref() == Some(value))
+            .and_then(|item| item.get_bounding_client_rect());
+        let (Some(a), Some(b)) = (rect(old), rect(new)) else { return; };
+        if a.width <= 0.0 || b.width <= 0.0 || a.height <= 0.0 || b.height <= 0.0 { return; }
+        self.start = if props.vertical == Some(true) {
+            format!("translateY({}px) scaleY({})", a.y-b.y, a.height/b.height)
+        } else {
+            format!("translateX({}px) scaleX({})", a.x-b.x, a.width/b.width)
+        };
+        if tasks.after_frame("indicator", |state| state.start.clear()).is_err() {
+            self.start.clear();
+        }
+    }
+    fn select(&mut self, value: String, props: &Props, tasks: &mut Tasks<Self>) -> Vec<Emit> {
+        if props.selected_value.is_none() {
+            self.local = Some(value.clone());
+            self.transition(props, tasks);
+        }
+        vec![Emit::UpdateSelectedValue(value.clone()), Emit::TabSelect(value)]
+    }
+    // Only the current tab participates in sequential focus while inside the list.
+    // On re-entry, start from the selected value, including a rejected request.
+    fn departed(&mut self, _event: FocusEvent) { self.last.clear(); }
+    fn entered(&mut self, _event: FocusEvent, props: &Props, tasks: &mut Tasks<Self>) -> Vec<Emit> {
+        let Some(active) = tasks.host().document().active_element() else { return vec![]; };
+        if active.disabled() || !active.matches(".tab").unwrap_or(false) { return vec![]; }
+        self.last = active.id().to_string();
+        if props.select_tab_on_focus != Some(true) { return vec![]; }
+        let Some(value) = active.get_attribute("value") else { return vec![]; };
+        self.select(value, props, tasks)
+    }
+    fn clicked(&mut self, event: PointerEvent, props: &Props, tasks: &mut Tasks<Self>) -> Vec<Emit> {
+        if event.default_prevented() { return vec![]; }
+        let doc = tasks.host().document();
+        for target in event.composed_path() {
+            if target.id.is_empty() { continue; }
+            let Some(node) = doc.get_element_by_id(&target.id) else { continue; };
+            if !node.disabled() && node.matches(".tab").unwrap_or(false) {
+                if let Some(value) = node.get_attribute("value") { return self.select(value, props, tasks); }
+            }
+        }
+        vec![]
+    }
+    fn navigate(&mut self, event: KeyboardEvent, props: &Props, tasks: &mut Tasks<Self>) {
+        if event.default_prevented() { return; }
+        let key = event.keyboard().key.as_str();
+        let vertical = props.vertical == Some(true);
+        let Some(active) = tasks.host().document().active_element() else { return; };
+        let Ok(Some(list)) = active.closest(".tabList") else { return; };
+        let Ok(items) = list.query_selector_all(".tab") else { return; };
+        let items: Vec<_> = items.iter().filter(|item| !item.disabled()).collect();
+        let Some(index) = items.iter().position(|item| item.id() == active.id()) else { return; };
+        let back = match key {
+            "Home" | "End" => false,
+            "ArrowLeft" | "ArrowRight" if !vertical => (key == "ArrowLeft") != list.matches(":dir(rtl)").unwrap_or(false),
+            "ArrowUp" | "ArrowDown" if vertical => key == "ArrowUp",
+            _ => return,
+        };
+        let next = match key {
+            "Home" => 0,
+            "End" => items.len() - 1,
+            _ if back => (index + items.len() - 1) % items.len(),
+            _ => (index + 1) % items.len(),
+        };
+        event.prevent_default();
+        items[next].focus();
+    }
+}
+</script>
+<style scoped>
+.tabList { display: flex; flex-direction: row; flex-shrink: 0; align-items: stretch; position: relative; }
+.column { flex-direction: column; }
+[data-appearance="filled-circular"], [data-appearance="subtle-circular"] { gap: 8px; }
+[data-appearance="filled-circular"][data-size="small"], [data-appearance="subtle-circular"][data-size="small"] { gap: 6px; }
+</style>

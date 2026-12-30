@@ -1,0 +1,21 @@
+<template>
+  <div class="teachHeader">
+    <span class="symbol" aria-hidden="true"><slot name="icon"/></span>
+    <span class="caption"><slot/></span>
+    <button class="teachDismiss" :aria-label="dismiss_label">
+      <!-- Microsoft Fluent System Icons, MIT. See licenses/fluent-icons.txt. -->
+      <svg class="tipIcon" viewBox="0 0 12 12" aria-hidden="true"><path fill="currentColor" d="m2.09 2.22.06-.07a.5.5 0 0 1 .63-.06l.07.06L6 5.29l3.15-3.14a.5.5 0 1 1 .7.7L6.71 6l3.14 3.15c.18.17.2.44.06.63l-.06.07a.5.5 0 0 1-.63.06l-.07-.06L6 6.71 2.85 9.85a.5.5 0 0 1-.7-.7L5.29 6 2.15 2.85a.5.5 0 0 1-.06-.63l.06-.07z"/></svg>
+    </button>
+  </div>
+</template>
+<script lang="rust">
+struct Props { dismiss_label: String }
+</script>
+<style scoped>
+.tipIcon { width: 12px; height: 12px; }
+.teachHeader { display: flex; align-items: center; padding-bottom: 4px; color: var(--caption); font-size: 12px; line-height: 16px; font-weight: 600; }
+.symbol { display: flex; align-items: center; justify-content: center; width: 12px; height: 12px; margin-inline-end: 4px; color: var(--symbol); }
+.caption { min-width: 0; }
+.teachDismiss { margin-inline-start: auto; flex-shrink: 0; display: flex; justify-content: center; align-items: center; width: 21px; height: 22px; border: none; background: transparent; border-radius: 4px; color: var(--symbol); padding: 0; }
+.teachDismiss:focus-visible { outline: 2px solid light-dark(#000000,#ffffff); outline-offset: 0; }
+</style>

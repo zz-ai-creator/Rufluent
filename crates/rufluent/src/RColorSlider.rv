@@ -1,0 +1,174 @@
+<template>
+  <div class="slider" :class="{ vertical: vertical }" role="group">
+    <input type="range" class="range" min="0" :max="maximum" step="1" :value="current"
+      :aria-label="aria_label" :data-channel="channel_name" :disabled="disabled" @input="slide"/>
+    <div class="rail" :class="{ square: square }" :style="{ backgroundImage: gradient }" aria-hidden="true"/>
+    <div class="thumb" :style="{ left: horizontal_position, top: vertical_position, backgroundColor: fill }" aria-hidden="true"/>
+  </div>
+</template>
+<script lang="rust">
+struct Props {
+    aria_label: String,
+    channel: Option<String>,
+    shape: Option<String>,
+    vertical: Option<bool>,
+    disabled: Option<bool>,
+    hue: Option<f64>,
+    saturation: Option<f64>,
+    value: Option<f64>,
+    default_hue: Option<f64>,
+    default_saturation: Option<f64>,
+    default_value: Option<f64>,
+}
+struct Inject {
+    picker_hue: Option<f64>,
+    picker_saturation: Option<f64>,
+    picker_value: Option<f64>,
+    picker_shape: Option<String>,
+}
+#[derive(Default)]
+struct State {
+    h: f64,
+    s: f64,
+    v: f64,
+}
+enum Emit {
+    ColorChange(f64, f64, f64),
+}
+fn mounted(state: &mut State, props: &Props) {
+    state.h = props.default_hue.unwrap_or(0.0);
+    state.s = props.default_saturation.unwrap_or(0.0);
+    state.v = props.default_value.unwrap_or(1.0);
+}
+impl State {
+    fn slide(&mut self, event: Event, props: &Props, ctx: &Inject) -> Vec<Emit> {
+        let Some(n) = event
+            .target()
+            .value
+            .as_deref()
+            .and_then(|v| v.parse::<f64>().ok())
+        else {
+            return vec![];
+        };
+        let channel = channel_name(props);
+        let value = if channel == "hue" { n } else { n / 100.0 };
+        match channel.as_str() {
+            "saturation" if props.saturation.or(ctx.picker_saturation).is_none() => self.s = value,
+            "value" if props.value.or(ctx.picker_value).is_none() => self.v = value,
+            "hue" if props.hue.or(ctx.picker_hue).is_none() => self.h = value,
+            _ => {}
+        }
+        let h = active_hue(self, props, ctx);
+        let s = active_saturation(self, props, ctx);
+        let v = active_value(self, props, ctx);
+        vec![match channel.as_str() {
+            "saturation" => Emit::ColorChange(h, value, v),
+            "value" => Emit::ColorChange(h, s, value),
+            _ => Emit::ColorChange(value, s, v),
+        }]
+    }
+}
+fn channel_name(props: &Props) -> String {
+    match props.channel.as_deref() {
+        Some("value") => "value",
+        Some("saturation") => "saturation",
+        _ => "hue",
+    }
+    .into()
+}
+fn maximum(props: &Props) -> f64 {
+    if channel_name(props) == "hue" {
+        360.0
+    } else {
+        100.0
+    }
+}
+fn square(props: &Props, ctx: &Inject) -> bool {
+    props
+        .shape
+        .as_ref()
+        .or(ctx.picker_shape.as_ref())
+        .is_some_and(|v| v == "square")
+}
+fn active_hue(state: &State, props: &Props, ctx: &Inject) -> f64 {
+    props
+        .hue
+        .or(ctx.picker_hue)
+        .unwrap_or(state.h)
+        .clamp(0.0, 360.0)
+}
+fn active_saturation(state: &State, props: &Props, ctx: &Inject) -> f64 {
+    props
+        .saturation
+        .or(ctx.picker_saturation)
+        .unwrap_or(state.s)
+        .clamp(0.0, 1.0)
+}
+fn active_value(state: &State, props: &Props, ctx: &Inject) -> f64 {
+    props
+        .value
+        .or(ctx.picker_value)
+        .unwrap_or(state.v)
+        .clamp(0.0, 1.0)
+}
+fn current(state: &State, props: &Props, ctx: &Inject) -> f64 {
+    let v = active_value(state, props, ctx);
+    let s = active_saturation(state, props, ctx);
+    let h = active_hue(state, props, ctx);
+    match props.channel.as_deref() {
+        Some("saturation") => s * 100.0,
+        Some("value") => v * 100.0,
+        _ => h,
+    }
+}
+fn progress(state: &State, props: &Props, ctx: &Inject) -> String {
+    format!("{}%", current(state, props, ctx) * 100.0 / maximum(props))
+}
+fn horizontal_position(state: &State, props: &Props, ctx: &Inject) -> String {
+    if props.vertical.unwrap_or(false) {
+        "50%".into()
+    } else {
+        progress(state, props, ctx)
+    }
+}
+fn vertical_position(state: &State, props: &Props, ctx: &Inject) -> String {
+    if props.vertical.unwrap_or(false) {
+        format!(
+            "{}%",
+            100.0 - current(state, props, ctx) * 100.0 / maximum(props)
+        )
+    } else {
+        "50%".into()
+    }
+}
+fn fill(state: &State, props: &Props, ctx: &Inject) -> String {
+    let v = active_value(state, props, ctx);
+    let s = active_saturation(state, props, ctx);
+    let h = active_hue(state, props, ctx);
+    if channel_name(props) == "hue" {
+        crate::hsv_rgb(h, 1.0, 1.0)
+    } else {
+        crate::hsv_rgb(h, s, v)
+    }
+}
+fn gradient(state: &State, props: &Props, ctx: &Inject) -> String {
+    let v = active_value(state, props, ctx);
+    let s = active_saturation(state, props, ctx);
+    let h = active_hue(state, props, ctx);
+    let stops = match props.channel.as_deref() {
+        Some("saturation") => format!("{}, {}", crate::hsv_rgb(h, 0.0, v), crate::hsv_rgb(h, 1.0, v)),
+        Some("value") => format!("#000000, {}", crate::hsv_rgb(h, s, 1.0)),
+        _ => "#ff0000, #ffff00, #00ff00, #00ffff, #0000ff, #ff00ff, #ff0000".into(),
+    };
+    let angle = if props.vertical.unwrap_or(false) {
+        0
+    } else {
+        90
+    };
+    format!("linear-gradient({angle}deg, {stops})")
+}
+</script>
+<style scoped src="./color-slider.css"></style>
+<style scoped>
+.thumb::before { content: ""; position: absolute; inset: 0; box-sizing: border-box; border: 2px solid light-dark(#ffffff,#292929); border-radius: 10000px; }
+</style>

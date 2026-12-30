@@ -1,0 +1,89 @@
+<template>
+  <div role="treeitem" class="treeItem" :data-value="value" :aria-level="level"
+       :aria-posinset="position" :aria-setsize="siblings" :data-parent="parent_value"
+       :aria-checked="checked" :aria-selected="selected" :aria-expanded="expanded" :tabindex="tab"><slot/></div>
+</template>
+<script lang="rust">
+struct Props {
+    value: String,
+    item_type: Option<String>,
+    parent_value: Option<String>,
+    aria_level: Option<i32>,
+    aria_posinset: Option<i32>,
+    aria_setsize: Option<i32>,
+}
+struct Inject {
+    tree_mode: Option<String>,
+    tree_checked: Option<Vec<String>>,
+    tree_level: Option<i32>,
+    tree_items: Option<Vec<String>>,
+    tree_size: Option<String>,
+    tree_delegated: bool,
+    tree_stop: Option<String>,
+}
+#[derive(Default)]
+struct State {}
+fn provide_parent_mode(ctx: &Inject) -> Option<String> {
+    ctx.tree_mode.clone()
+}
+fn provide_parent_checked(ctx: &Inject) -> Option<Vec<String>> {
+    ctx.tree_checked.clone()
+}
+fn provide_row_value(props: &Props) -> String {
+    props.value.clone()
+}
+fn provide_row_checked(props: &Props, ctx: &Inject) -> bool {
+    ctx.tree_checked
+        .as_ref()
+        .is_some_and(|v| v.contains(&props.value))
+}
+fn selected(props: &Props, ctx: &Inject) -> Option<bool> {
+    (ctx.tree_mode.as_deref() == Some("single")).then(|| provide_row_checked(props, ctx))
+}
+fn checked(props: &Props, ctx: &Inject) -> Option<bool> {
+    (ctx.tree_mode.as_deref() == Some("multiselect")).then(|| provide_row_checked(props, ctx))
+}
+fn position(props: &Props) -> Option<i32> { props.aria_posinset }
+fn siblings(props: &Props) -> Option<i32> { props.aria_setsize }
+fn level(props: &Props, ctx: &Inject) -> i32 {
+    props.aria_level.or(ctx.tree_level).unwrap_or(1)
+}
+fn tab(props: &Props, ctx: &Inject) -> i32 {
+    if !ctx.tree_delegated && ctx
+        .tree_stop
+        .as_ref()
+        .map_or(level(props, ctx) == 1, |v| v == &props.value)
+    {
+        0
+    } else {
+        -1
+    }
+}
+fn expanded(props: &Props, ctx: &Inject) -> Option<bool> {
+    (props.item_type.as_deref() == Some("branch")).then(|| {
+        ctx.tree_items
+            .as_ref()
+            .is_some_and(|v| v.contains(&props.value))
+    })
+}
+fn provide_parent_level(props: &Props, ctx: &Inject) -> Option<i32> {
+    Some(level(props, ctx))
+}
+fn provide_parent_open(props: &Props, ctx: &Inject) -> Option<bool> {
+    expanded(props, ctx)
+}
+fn provide_parent_size(ctx: &Inject) -> Option<String> {
+    ctx.tree_size.clone()
+}
+fn provide_parent_items(ctx: &Inject) -> Option<Vec<String>> {
+    ctx.tree_items.clone()
+}
+fn provide_parent_delegated(ctx: &Inject) -> Option<bool> { Some(ctx.tree_delegated) }
+fn provide_parent_stop(ctx: &Inject) -> Option<String> {
+    ctx.tree_stop.clone()
+}
+</script>
+<style scoped>
+.treeItem { color: light-dark(#424242,#d6d6d6); display: flex; flex-direction: column; position: relative; cursor: pointer; outline: none; }
+.treeItem:focus:input-modality(keyboard) > :deep(.treeLayout) { border-radius: 4px; outline: 2px solid light-dark(#000000,#ffffff); outline-offset: 0; }
+</style>

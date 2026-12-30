@@ -1,0 +1,38 @@
+<template>
+  <window title="Formatting" width="480px" height="360px">
+    <RFluentProvider>
+      <div class="page">
+        <RToolbar aria-label="Text" :default-checked-values="defaults" @checked-value-change="record">
+          <RToolbarToggleButton name="f" value="B">Bold</RToolbarToggleButton>
+          <RToolbarToggleButton name="f" value="I">Italic</RToolbarToggleButton>
+          <RToolbarRadioGroup aria-label="Alignment">
+            <RToolbarRadioButton name="a" value="L">Left</RToolbarRadioButton>
+            <RToolbarRadioButton name="a" value="R">Right</RToolbarRadioButton>
+          </RToolbarRadioGroup>
+        </RToolbar>
+        <RToolbar aria-label="Locked" :checked-values="empty" @checked-value-change="record">
+          <RToolbarToggleButton name="x" value="D">Draft</RToolbarToggleButton>
+          <RToolbarToggleButton name="x" value="A" :disabled="true">Archive</RToolbarToggleButton>
+        </RToolbar>
+        <div>History {{ history }}.</div>
+      </div>
+    </RFluentProvider>
+  </window>
+</template>
+<script lang="rust">
+use rufluent::views::{RFluentProvider,RToolbar,RToolbarRadioGroup,RToolbarRadioButton,RToolbarToggleButton};
+#[derive(Default)]
+struct State { history: String }
+impl State {
+    fn defaults(&self) -> Vec<(String,String)> {
+        vec![("f".into(),"B".into()),("a".into(),"L".into())]
+    }
+    fn empty(&self) -> Vec<(String,String)> { vec![] }
+    fn record(&mut self, name: String, values: Vec<String>) {
+        self.history.push_str(&format!("{name}:{};", values.join(",")));
+    }
+}
+</script>
+<style scoped>
+.page { display: flex; flex-direction: column; padding: 16px; gap: 12px; height: 360px; box-sizing: border-box; }
+</style>

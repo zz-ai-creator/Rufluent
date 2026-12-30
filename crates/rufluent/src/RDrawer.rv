@@ -1,0 +1,28 @@
+<template>
+  <div class="drawerHost" :class="{ overlay: !inline }">
+    <RInlineDrawer v-if="inline" :open="open" :size="size" :position="position" :separator="separator"
+      :unmount-on-close="unmount_on_close"><slot/></RInlineDrawer>
+    <ROverlayDrawer v-if="!inline" :open="open" :default-open="default_open" :size="size" :position="position"
+      @open-change="change"><slot/></ROverlayDrawer>
+  </div>
+</template>
+<script lang="rust">
+use crate::views::{RInlineDrawer, ROverlayDrawer};
+struct Props {
+    drawer_type: Option<String>, open: Option<bool>, default_open: Option<bool>,
+    size: Option<String>, position: Option<String>, separator: Option<bool>, unmount_on_close: Option<bool>,
+}
+#[derive(Default)]
+struct State {}
+enum Emit { UpdateOpen(bool), OpenChange(bool, String) }
+fn inline(props: &Props) -> bool { props.drawer_type.as_deref() == Some("inline") }
+impl State {
+    fn change(&mut self, open: bool, reason: String) -> Vec<Emit> {
+        vec![Emit::UpdateOpen(open), Emit::OpenChange(open, reason)]
+    }
+}
+</script>
+<style scoped>
+.drawerHost { display: flex; flex-shrink: 0; }
+.overlay { position: absolute; }
+</style>

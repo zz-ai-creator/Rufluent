@@ -1,0 +1,36 @@
+<template>
+  <div class="choices">
+    <RCheckbox label="Mail" :required="true"/>
+    <RCheckbox label="Reports" size="large" :default-checked="true"/>
+    <RCheckbox label="Shared" :default-indeterminate="true"/>
+    <RCheckbox label="Flags" label-position="before" :default-checked="true"/>
+    <RRadio label="Draft" value="draft"/>
+    <RRadio label="Published" value="published" :default-checked="true"/>
+    <RSwitch label="Sync" :required="true"/>
+    <RSwitch label="Backups" :default-checked="true"/>
+    <RSwitch label="Compact" size="small" :default-checked="true"/>
+    <RSwitch label="Alerts" label-position="before"/>
+    <RSwitch label="Online" label-position="above" :default-checked="true"/>
+    <RSwitch label="Offline" size="small" label-position="above"/>
+    <RSelect label="Format small" size="small" default-value="pdf">
+      <option value="pdf">PDF file</option>
+      <option value="txt">Plain text</option>
+    </RSelect>
+    <RSelect label="Format medium" size="medium" default-value="pdf">
+      <option value="pdf">PDF file</option>
+      <option value="txt">Plain text</option>
+    </RSelect>
+    <RSelect label="Format large" size="large" default-value="pdf">
+      <option value="pdf">PDF file</option>
+      <option value="txt">Plain text</option>
+    </RSelect>
+  </div>
+</template>
+<script lang="rust">
+use rufluent::views::{RCheckbox, RRadio, RSelect, RSwitch};
+#[derive(Default)]
+struct State {}
+</script>
+<style scoped>
+.choices { display: flex; flex-direction: column; width: 300px; gap: 12px; }
+</style>

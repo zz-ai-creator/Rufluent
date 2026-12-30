@@ -1,0 +1,11 @@
+<template>
+  <div class="toastTitle" :id="html_id"><slot/></div>
+</template>
+<script lang="rust">
+struct Props { html_id: Option<String> }
+#[derive(Default)]
+struct State {}
+</script>
+<style scoped>
+.toastTitle { grid-column: 2; display: flex; grid-row: 1; white-space: normal; }
+</style>

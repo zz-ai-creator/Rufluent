@@ -1,0 +1,18 @@
+[
+  {"key":"Tab"},
+  {"assertFocused":"Sync"},
+  {"click":"Before"},
+  {"advanceMs":200},
+  {"assertVisible":"Events +|end"},
+  {"key":"Tab"},
+  {"key":"Tab"},
+  {"key":"Tab"},
+  {"assertFocused":"Locked"},
+  {"key":"Space"},
+  {"assertVisible":"Events +|end"},
+  {"key":"Tab"},
+  {"assertFocused":"Rejected"},
+  {"key":"Space"},
+  {"key":"Space"},
+  {"assertVisible":"Events +T+T+|end"}
+]

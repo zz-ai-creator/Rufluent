@@ -1,0 +1,44 @@
+<template>
+  <window title="Switches" width="320px" height="560px">
+    <RFluentProvider class="switches" @change="observe">
+      <RSwitch label="Sync" :checked="enabled" :required="true"/>
+      <RSwitch label="Compact" :checked="compact" size="small"/>
+      <RSwitch label="Before" label-position="before"/>
+      <RSwitch label="Above" label-position="above" :default-checked="true"/>
+      <RSwitch label="Small above" label-position="above" size="small"/>
+      <RSwitch label="Off" :disabled="true"/>
+      <RSwitch label="On" :disabled="true" :default-checked="true"/>
+      <RSwitch label="Locked" :disabled-focusable="true"/>
+      <RSwitch label="Rejected" :checked="false" @update:checked="reject"/>
+      <RButton @click="toggle()">Reverse</RButton>
+      <span>{{ status }}</span>
+    </RFluentProvider>
+  </window>
+</template>
+<script lang="rust">
+use rufluent::views::{RButton, RFluentProvider, RSwitch};
+#[derive(Default)]
+struct State { enabled: bool, events: String }
+impl State {
+    fn compact(&self) -> bool { !self.enabled }
+    fn toggle(&mut self) { self.enabled = !self.enabled; }
+    fn reject(&mut self, value: bool) { self.events.push(if value { 'T' } else { 'F' }); }
+    fn observe(&mut self, event: Event) {
+        if event.bubbles() && event.target().r#type == Some("checkbox") {
+            self.events.push(if event.target().checked == Some(true) { '+' } else { '-' });
+        }
+    }
+    fn status(&self) -> String { format!("Events {}|end", self.events) }
+}
+</script>
+<style scoped>
+.switches {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 16px;
+  height: 100%;
+  box-sizing: border-box;
+}
+</style>

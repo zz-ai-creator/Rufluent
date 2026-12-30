@@ -1,0 +1,70 @@
+<template>
+  <a :href="href" role="menuitem" :tabindex="tab_stop" :id="item_id" class="menuItem"
+    :data-menu-persist="persist" :aria-disabled="disabled" :class="{ unavailable: disabled }" :aria-label="aria_label"
+    @keydown="search"
+    @keyup.space="!$event.defaultPrevented && $event.currentTarget.click()">
+    <span v-if="menu_split" class="splitDivider" aria-hidden="true"/>
+    <span v-if="!!$slots.checkmark || reserve_check" class="mark" :class="{ unchecked: !!$slots.checkmark }" aria-hidden="true"><slot name="checkmark"/></span>
+    <span v-if="!!$slots.icon || reserve_icon" class="itemIcon"><slot name="icon"/></span>
+    <span v-if="!!$slots.default || !!$slots.content" class="caption" :class="{ reverse: fluent_dir === 'rtl' }"><span v-if="!!$slots.content" class="headline"><slot name="content"/></span><span v-else class="headline"><slot/></span><span v-if="!!$slots.subText" class="subText"><slot name="subText"/></span></span>
+    <span v-if="!!$slots.secondaryContent" class="detail" :class="{ multiline: !!$slots.subText, reverse: fluent_dir === 'rtl' }"><slot name="secondaryContent"/></span>
+    <span class="focusRing" aria-hidden="true"/>
+  </a>
+</template>
+<script lang="rust">
+struct Props {
+    href: String,
+    disabled: Option<bool>,
+    persist_on_click: Option<bool>,
+    aria_label: Option<String>,
+}
+struct Inject {
+    fluent_dir: Option<String>,
+    menu_split: Option<bool>,
+    list_stop: Option<String>,
+    menu_persist: Option<bool>,
+    menu_icons: Option<bool>, menu_checks: Option<bool>,
+    list_icons: Option<bool>, list_checks: Option<bool>,
+}
+fn persist(props: &Props, ctx: &Inject) -> String {
+    props.persist_on_click.or(ctx.menu_persist).unwrap_or(false).to_string()
+}
+fn reserve_check(ctx: &Inject) -> bool { ctx.list_checks.or(ctx.menu_checks).unwrap_or(false) }
+fn reserve_icon(ctx: &Inject) -> bool { ctx.list_icons.or(ctx.menu_icons).unwrap_or(false) }
+struct State { item_id: String }
+impl Default for State {
+    fn default() -> Self {
+        use std::sync::atomic::{AtomicU64, Ordering};
+        static NEXT: AtomicU64 = AtomicU64::new(1);
+        Self { item_id: format!("menu-link-{}", NEXT.fetch_add(1, Ordering::Relaxed)) }
+    }
+}
+impl State {
+    fn tab_stop(&self, ctx: &Inject) -> i32 {
+        if ctx.list_stop.as_ref().is_some_and(|id| id.is_empty() || id == &self.item_id) { 0 } else { -1 }
+    }
+    fn search(&mut self, event: KeyboardEvent, tasks: &mut Tasks<Self>) {
+        let key = &event.keyboard().key;
+        if key == " " { event.prevent_default(); return; }
+        if event.default_prevented() || key.encode_utf16().count() != 1 { return; }
+        let document = tasks.host().document();
+        let Some(current) = document.get_element_by_id(&self.item_id) else { return; };
+        let Ok(Some(list)) = current.closest(".menuList") else { return; };
+        let Ok(items) = list.query_selector_all(".menuItem") else { return; };
+        let Some(index) = items.iter().position(|item| item.id() == self.item_id) else { return; };
+        // Fluent cycles by the first character of the slot text, including focusable disabled items.
+        let needle = key.to_lowercase();
+        for item in items[index + 1..].iter().chain(&items[..=index]) {
+            if item.text_content().chars().next().is_some_and(|ch| ch.to_lowercase().eq(needle.chars())) {
+                item.focus();
+                break;
+            }
+        }
+    }
+
+}
+</script>
+<style scoped src="./menu-item.css"></style>
+<style scoped>
+.menuItem { text-decoration: none; }
+</style>

@@ -1,0 +1,19 @@
+<template>
+  <div class="navCategory" :data-value="value"><slot/></div>
+</template>
+<script lang="rust">
+struct Props { value: String }
+struct Inject { nav_open: Option<Vec<String>>, nav_category: Option<String> }
+#[derive(Default)]
+struct State {}
+fn provide_category_id(props: &Props) -> String { props.value.clone() }
+fn provide_category_open(props: &Props, ctx: &Inject) -> bool {
+    ctx.nav_open.as_ref().is_some_and(|v| v.contains(&props.value))
+}
+fn provide_category_selected(props: &Props, ctx: &Inject) -> bool {
+    !provide_category_open(props,ctx) && ctx.nav_category.as_ref() == Some(&props.value)
+}
+</script>
+<style scoped>
+.navCategory { display: flex; flex-direction: column; }
+</style>

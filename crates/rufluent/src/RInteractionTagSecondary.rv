@@ -1,0 +1,26 @@
+<template>
+  <button type="button" class="tag tagCommand secondary" :id="identity" :value="item"
+    :aria-label="aria_label" :aria-labelledby="references" :tabindex="order" :disabled="inactive"
+    :data-size="dimension" :data-appearance="look" :class="{ reverse: fluent_dir === 'rtl', round: circular, chosen: selected }">
+    <slot><TagDismissIcon :size="dimension"/></slot>
+  </button>
+</template>
+<script lang="rust">
+use crate::views::TagDismissIcon;
+struct Props { aria_label: Option<String> }
+struct Inject {
+    fluent_dir: Option<String>,
+    primary_id: String, action_value: String, action_disabled: bool, action_appearance: String,
+    action_round: bool, action_size: String, action_selected: bool, tag_stop: Option<String>,
+}
+fn identity(ctx: &Inject) -> String { format!("{}-secondary", ctx.primary_id) }
+fn references(ctx: &Inject) -> String { format!("{} {}", ctx.primary_id, identity(ctx)) }
+fn item(ctx: &Inject) -> String { ctx.action_value.clone() }
+fn dimension(ctx: &Inject) -> String { ctx.action_size.clone() }
+fn look(ctx: &Inject) -> String { ctx.action_appearance.clone() }
+fn inactive(ctx: &Inject) -> bool { ctx.action_disabled }
+fn selected(ctx: &Inject) -> bool { ctx.action_selected }
+fn circular(ctx: &Inject) -> bool { ctx.action_round }
+fn order(ctx: &Inject) -> i32 { if ctx.tag_stop.as_ref().is_some_and(|id| id != &identity(ctx)) { -1 } else { 0 } }
+</script>
+<style scoped src="./tag.css"></style>

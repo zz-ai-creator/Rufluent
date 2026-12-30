@@ -1,0 +1,10 @@
+<template>
+  <div class="menuDivider" aria-hidden="true"/>
+</template>
+<script lang="rust">
+#[derive(Default)]
+struct State {}
+</script>
+<style scoped>
+.menuDivider { margin: 4px -5px; border-bottom: 1px solid light-dark(#e0e0e0,#525252); }
+</style>

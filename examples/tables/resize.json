@@ -1,0 +1,308 @@
+[
+  {
+    "advanceMs": 300
+  },
+  {
+    "assertVisible": "Width 180 / Events ."
+  },
+  {
+    "key": "Tab"
+  },
+  {
+    "advanceMs": 300
+  },
+  {
+    "assertVisible": "Width 180 / Events ."
+  },
+  {
+    "assertFocused": "Resize name"
+  },
+  {
+    "key": "Enter"
+  },
+  {
+    "advanceMs": 300
+  },
+  {
+    "assertVisible": "Width 180 / Events ."
+  },
+  {
+    "assertFocused": "Resize column"
+  },
+  {
+    "key": "ArrowRight"
+  },
+  {
+    "advanceMs": 300
+  },
+  {
+    "assertVisible": "Width 200 / Events ."
+  },
+  {
+    "assertFocused": "Resize column"
+  },
+  {
+    "key": "Shift+ArrowLeft"
+  },
+  {
+    "advanceMs": 300
+  },
+  {
+    "assertVisible": "Width 195 / Events ."
+  },
+  {
+    "assertFocused": "Resize column"
+  },
+  {
+    "key": "Escape"
+  },
+  {
+    "advanceMs": 300
+  },
+  {
+    "assertVisible": "Width 195 / Events ."
+  },
+  {
+    "assertFocused": "Resize name"
+  },
+  {
+    "key": "Enter"
+  },
+  {
+    "advanceMs": 300
+  },
+  {
+    "assertVisible": "Width 195 / Events ."
+  },
+  {
+    "assertFocused": "Resize column"
+  },
+  {
+    "key": "ArrowLeft"
+  },
+  {
+    "advanceMs": 300
+  },
+  {
+    "assertVisible": "Width 175 / Events ."
+  },
+  {
+    "assertFocused": "Resize column"
+  },
+  {
+    "key": "Space"
+  },
+  {
+    "advanceMs": 300
+  },
+  {
+    "assertVisible": "Width 175 / Events ."
+  },
+  {
+    "assertFocused": "Resize name"
+  },
+  {
+    "key": "Tab"
+  },
+  {
+    "advanceMs": 300
+  },
+  {
+    "assertVisible": "Width 175 / Events ."
+  },
+  {
+    "assertFocused": "After"
+  },
+  {
+    "key": "Shift+Tab"
+  },
+  {
+    "advanceMs": 300
+  },
+  {
+    "assertVisible": "Width 175 / Events ."
+  },
+  {
+    "assertFocused": "Resize name"
+  },
+  {
+    "pointerMove": [
+      195,
+      84
+    ]
+  },
+  {
+    "advanceMs": 300
+  },
+  {
+    "assertVisible": "Width 175 / Events ."
+  },
+  {
+    "pointerDown": [
+      195,
+      84
+    ]
+  },
+  {
+    "advanceMs": 300
+  },
+  {
+    "assertVisible": "Width 175 / Events ."
+  },
+  {
+    "pointerUp": [
+      195,
+      84
+    ]
+  },
+  {
+    "advanceMs": 300
+  },
+  {
+    "assertVisible": "Width 175 / Events H."
+  },
+  {
+    "pointerMove": [
+      204,
+      84
+    ]
+  },
+  {
+    "advanceMs": 300
+  },
+  {
+    "assertVisible": "Width 175 / Events H."
+  },
+  {
+    "pointerMove": [
+      195,
+      84
+    ]
+  },
+  {
+    "advanceMs": 300
+  },
+  {
+    "assertVisible": "Width 175 / Events H."
+  },
+  {
+    "pointerDown": [
+      195,
+      84
+    ]
+  },
+  {
+    "advanceMs": 300
+  },
+  {
+    "assertVisible": "Width 175 / Events H."
+  },
+  {
+    "pointerMove": [
+      230,
+      84
+    ]
+  },
+  {
+    "advanceMs": 300
+  },
+  {
+    "assertVisible": "Width 210 / Events H."
+  },
+  {
+    "pointerMove": [
+      260,
+      84
+    ]
+  },
+  {
+    "advanceMs": 300
+  },
+  {
+    "assertVisible": "Width 240 / Events H."
+  },
+  {
+    "pointerUp": [
+      260,
+      84
+    ]
+  },
+  {
+    "advanceMs": 300
+  },
+  {
+    "assertVisible": "Width 240 / Events HH."
+  },
+  {
+    "pointerMove": [
+      430,
+      300
+    ]
+  },
+  {
+    "advanceMs": 300
+  },
+  {
+    "assertVisible": "Width 240 / Events HH."
+  },
+  {
+    "pointerMove": [
+      260,
+      84
+    ]
+  },
+  {
+    "advanceMs": 300
+  },
+  {
+    "assertVisible": "Width 240 / Events HH."
+  },
+  {
+    "pointerDown": [
+      260,
+      84
+    ]
+  },
+  {
+    "advanceMs": 300
+  },
+  {
+    "assertVisible": "Width 240 / Events HH."
+  },
+  {
+    "pointerMove": [
+      50,
+      84
+    ]
+  },
+  {
+    "advanceMs": 300
+  },
+  {
+    "assertVisible": "Width 80 / Events HH."
+  },
+  {
+    "pointerUp": [
+      50,
+      84
+    ]
+  },
+  {
+    "advanceMs": 300
+  },
+  {
+    "assertVisible": "Width 80 / Events HHP."
+  },
+  {
+    "pointerMove": [
+      10,
+      300
+    ]
+  },
+  {
+    "advanceMs": 300
+  },
+  {
+    "assertVisible": "Width 80 / Events HHP."
+  }
+]

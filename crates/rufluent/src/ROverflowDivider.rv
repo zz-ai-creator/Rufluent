@@ -1,0 +1,16 @@
+<template>
+  <div class="overflowRule" v-show="visible" :data-overflowing="hidden_attribute" :data-overflow-divider="group_id"><slot/></div>
+</template>
+<script lang="rust">
+struct Props { group_id: String }
+struct Inject { overflow_collapsed: Option<Vec<String>> }
+fn visible(props: &Props, ctx: &Inject) -> bool {
+    !ctx.overflow_collapsed.as_ref().is_some_and(|groups| groups.contains(&props.group_id))
+}
+fn hidden_attribute(props: &Props, ctx: &Inject) -> Option<String> {
+    (!visible(props,ctx)).then(String::new)
+}
+</script>
+<style scoped>
+.overflowRule { display: flex; flex: none; }
+</style>

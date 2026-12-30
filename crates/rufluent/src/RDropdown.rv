@@ -1,0 +1,193 @@
+<template>
+  <div class="dropdown">
+    <div class="field" :data-size="size" :class="{ reverse: fluent_dir === 'rtl', disabled: disabled, darker: appearance === 'filled-darker', lighter: appearance === 'filled-lighter', underline: appearance === 'underline' }">
+      <button type="button" role="combobox" class="trigger" :tabindex="button_order" :disabled="disabled"
+        :class="{ empty: empty }" :aria-label="aria_label" :aria-expanded="shown"
+        :aria-controls="controls" :aria-activedescendant="provide_box_active" :aria-valuetext="caption"
+        @click="toggle" @keydown="navigate" @blur="leave">
+        <span class="caption">{{ caption }}</span>
+        <span class="arrow" aria-hidden="true">
+          <!-- Microsoft Fluent System Icons, MIT. See licenses/fluent-icons.txt. -->
+          <svg class="chevron" viewBox="0 0 20 20"><path fill="currentColor" d="M15.85 7.65c.2.2.2.5 0 .7l-5.46 5.49a.55.55 0 0 1-.78 0L4.15 8.35a.5.5 0 1 1 .7-.7L10 12.8l5.15-5.16c.2-.2.5-.2.7 0"/></svg>
+        </span>
+      </button>
+      <div class="focus-line" aria-hidden="true"/>
+    </div>
+    <dialog class="layer" popover="manual" placement="below-start" width="auto" height="auto" gap="2px"
+      v-model="shown" @toggle="opened($event.newState)">
+      <div role="listbox" class="box" :id="box_id" @mousedown.prevent="hold" @click="pick"><slot/></div>
+    </dialog>
+  </div>
+</template>
+<script lang="rust">
+struct Inject { fluent_dir: Option<String> }
+struct Props {
+    button_tab_index: Option<i32>,
+    size: Option<String>, appearance: Option<String>,
+    aria_label: String, placeholder: Option<String>, disabled: Option<bool>,
+    selected_options: Option<Vec<String>>, default_selected_options: Option<Vec<String>>,
+    value: Option<String>, default_value: Option<String>,
+}
+struct State {
+    box_id: String, active: Option<String>, shown: bool, local: Vec<String>, display: String,
+}
+impl Default for State {
+    fn default() -> Self {
+        use std::sync::atomic::{AtomicU64, Ordering};
+        static NEXT: AtomicU64 = AtomicU64::new(1);
+        Self { box_id: format!("dropdown-{}",NEXT.fetch_add(1,Ordering::Relaxed)), active: None,
+            shown: false, local: vec![], display: String::new() }
+    }
+}
+enum Emit { OpenChange(bool), UpdateSelectedOptions(Vec<String>), OptionSelect(String, Vec<String>) }
+fn button_order(props: &Props) -> i32 { props.button_tab_index.unwrap_or(0) }
+fn mounted(state: &mut State, props: &Props) {
+    state.local = props.default_selected_options.clone().unwrap_or_default();
+    state.display = props.default_value.clone().unwrap_or_default();
+}
+impl State {
+    fn provide_box_owner(&self) -> String { self.box_id.clone() }
+    fn provide_box_active(&self) -> Option<String> { self.active.clone() }
+    fn provide_box_multiple(&self) -> bool { false }
+    fn provide_box_selection(&self, props: &Props) -> Vec<String> {
+        props.selected_options.as_ref().unwrap_or(&self.local).clone()
+    }
+    fn controls(&self) -> Option<String> { self.shown.then(||self.box_id.clone()) }
+    fn empty(&self, props: &Props) -> bool { props.value.as_ref().unwrap_or(&self.display).is_empty() }
+    fn caption(&self, props: &Props) -> String {
+        if self.empty(props) { props.placeholder.clone().unwrap_or_default() }
+        else { props.value.as_ref().unwrap_or(&self.display).clone() }
+    }
+    fn hold(&mut self, _event: MouseEvent) {}
+    fn change_open(&mut self, next: bool) -> Vec<Emit> {
+        if self.shown == next { return vec![]; }
+        self.shown = next;
+        self.active = None;
+        vec![Emit::OpenChange(next)]
+    }
+    fn toggle(&mut self, event: PointerEvent) -> Vec<Emit> {
+        if event.default_prevented() { return vec![]; }
+        self.change_open(!self.shown)
+    }
+    fn leave(&mut self, _event: FocusEvent) -> Vec<Emit> { self.change_open(false) }
+    fn opened(&mut self, phase: String, props: &Props, tasks: &mut Tasks<Self>) {
+        if phase != "open" || !self.shown { return; }
+        let Some(root) = tasks.host().document().get_element_by_id(&self.box_id) else { return; };
+        let Ok(rows) = root.query_selector_all(".boxOption") else { return; };
+        let selected = self.provide_box_selection(props);
+        let target = selected.first().map(|v| format!("{}-{}",self.box_id,v));
+        self.active = rows.iter().find(|node| Some(node.id()) == target)
+            .or_else(|| rows.first()).map(|node| node.id());
+    }
+    fn select(&mut self, id: String, title: String, keyboard: bool, props: &Props) -> Vec<Emit> {
+        let Some(value) = id.strip_prefix(&format!("{}-",self.box_id)).map(str::to_owned) else { return vec![]; };
+        let next = vec![value.clone()];
+        if props.selected_options.is_none() {
+            self.local = next.clone();
+            self.display = title;
+        }
+        let mut result = vec![Emit::UpdateSelectedOptions(next.clone()), Emit::OptionSelect(value,next)];
+        let mut close = self.change_open(false);
+        if keyboard { close.extend(result); close } else { result.extend(close); result }
+    }
+    fn pick(&mut self, event: PointerEvent, props: &Props) -> Vec<Emit> {
+        if event.default_prevented() { return vec![]; }
+        for part in event.composed_path() {
+            let Some(el) = part.as_element() else { continue; };
+            if el.id() == self.box_id { break; }
+            if !el.matches(".boxOption").unwrap_or(false) { continue; }
+            event.prevent_default();
+            if el.get_attribute("aria-disabled").as_deref() == Some("true") { break; }
+            return self.select(el.id(),el.text_content(),false,props);
+        }
+        vec![]
+    }
+    fn navigate(&mut self, event: KeyboardEvent, props: &Props, tasks: &mut Tasks<Self>) -> Vec<Emit> {
+        if event.default_prevented() { return vec![]; }
+        let key = event.keyboard().key.as_str();
+        if !self.shown {
+            if matches!(key,"ArrowDown" | "ArrowUp") {
+                event.prevent_default();
+                return self.change_open(true);
+            }
+            return vec![];
+        }
+        if key == "Escape" {
+            event.prevent_default();
+            return self.change_open(false);
+        }
+        let Some(root) = tasks.host().document().get_element_by_id(&self.box_id) else { return vec![]; };
+        let Ok(rows) = root.query_selector_all(".boxOption") else { return vec![]; };
+        if rows.is_empty() { return vec![]; }
+        let i = rows.iter().position(|el| Some(el.id()) == self.active).unwrap_or(0);
+        let last = rows.len()-1;
+        let next = match key {
+            "Home" | "PageUp" => 0,
+            "End" | "PageDown" => last,
+            "ArrowUp" => i.saturating_sub(1),
+            "ArrowDown" => (i+1).min(last),
+            "Enter" | " " => {
+                event.prevent_default();
+                if rows[i].get_attribute("aria-disabled").as_deref() == Some("true") { return vec![]; }
+                return self.select(rows[i].id(),rows[i].text_content(),true,props);
+            }
+            _ => return vec![],
+        };
+        event.prevent_default();
+        self.active = Some(rows[next].id());
+        vec![]
+    }
+}
+</script>
+<style scoped src="./editor.css"></style>
+<style scoped src="./listbox.css"></style>
+<style scoped src="./combobox.css"></style>
+<style scoped>
+.trigger {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-grow: 1;
+  min-width: 0;
+  padding: 5px 10px 5px 12px;
+  background-color: transparent;
+  border: none;
+  outline: none;
+  font-family: "Segoe UI";
+  font-size: 14px;
+  line-height: 20px;
+  color: light-dark(#242424,#ffffff);
+  cursor: pointer;
+}
+.reverse .trigger { padding-left: 10px; padding-right: 12px; }
+.empty { color: light-dark(#707070,#999999); }
+.arrow { width: 20px; height: 20px; color: light-dark(#616161,#adadad); }
+.arrow { display: flex; }
+.field[data-size="small"] .trigger { padding: 3px 6px 3px 8px; font-size: 12px; line-height: 16px; }
+.field[data-size="large"] .trigger { padding: 7px 12px 7px 18px; font-size: 16px; line-height: 22px; }
+.field[data-size="small"] .arrow { width: 16px; height: 16px; }
+.field[data-size="large"] .arrow { width: 24px; height: 24px; }
+.field.reverse[data-size="small"] .trigger { padding-left: 6px; padding-right: 8px; }
+.field.reverse[data-size="large"] .trigger { padding-left: 12px; padding-right: 18px; }
+.disabled .arrow, .disabled .trigger { color: light-dark(#bdbdbd,#5c5c5c); cursor: default; }
+
+.caption {
+  flex-grow: 1;
+  min-width: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  text-align: left;
+}
+.reverse .caption { text-align: right; }
+.trigger { column-gap: 2px; }
+.arrow { margin-left: 2px; flex-shrink: 0; }
+.reverse .arrow { margin-left: 0; margin-right: 2px; }
+.field[data-size="large"] .trigger { column-gap: 6px; }
+.field[data-size="large"] .arrow { margin-left: 6px; }
+.field.reverse[data-size="large"] .arrow { margin-left: 0; margin-right: 6px; }
+/* Fluent positions the popup in a 3D layer above 1dppx. */
+@media (resolution > 1dppx) {
+  .box { will-change: transform; }
+}
+</style>

@@ -1,0 +1,14 @@
+<template>
+  <slot/>
+</template>
+<script lang="rust">
+#[derive(Default)]
+struct State { ready: bool }
+fn mounted(state: &mut State, tasks: &mut Tasks<State>) {
+    let _ = state;
+    tasks.after_frame("ready", |s| s.ready = true).unwrap();
+}
+impl State {
+    fn provide_initial_render(&self) -> bool { !self.ready }
+}
+</script>

@@ -1,0 +1,96 @@
+<template>
+  <window title="Menu button availability" width="460px" height="320px">
+    <RFluentProvider class="page">
+      <div class="buttons">
+        <RFluentProvider class="column" dir="ltr">
+          <RMenuButton appearance="secondary" :expanded="false" :disabled="true"
+            aria-label="Archive menu" @click="record(0)">
+            <template #icon><svg class="tile" viewBox="0 0 20 20"><path fill="currentColor" d="M4 4H16V16H4Z"/></svg></template>
+            Archive
+          </RMenuButton>
+          <RMenuButton appearance="secondary" :expanded="false" :disabled-focusable="true"
+            aria-label="Accounts menu" @click="record(1)">
+            <template #icon><svg class="tile" viewBox="0 0 20 20"><path fill="currentColor" d="M4 4H16V16H4Z"/></svg></template>
+            Accounts
+          </RMenuButton>
+          <RMenuButton appearance="primary" :expanded="false" :disabled-focusable="true"
+            aria-label="Publish menu" @click="record(2)">
+            <template #icon><svg class="tile" viewBox="0 0 20 20"><path fill="currentColor" d="M4 4H16V16H4Z"/></svg></template>
+            Publish
+          </RMenuButton>
+          <RMenuButton appearance="outline" :expanded="false" :disabled="true" :disabled-focusable="true"
+            aria-label="Versions menu" @click="record(3)">
+            <template #icon><svg class="tile" viewBox="0 0 20 20"><path fill="currentColor" d="M4 4H16V16H4Z"/></svg></template>
+            Versions
+          </RMenuButton>
+          <RMenuButton appearance="subtle" :expanded="false" :disabled-focusable="true"
+            aria-label="Pin menu" @click="record(4)">
+            <template #icon><svg class="tile" viewBox="0 0 20 20"><path fill="currentColor" d="M4 4H16V16H4Z"/></svg></template>
+            Pin
+          </RMenuButton>
+          <RMenuButton appearance="transparent" :expanded="false" :disabled-focusable="true"
+            aria-label="Details menu" @click="record(5)">
+            <template #icon><svg class="tile" viewBox="0 0 20 20"><path fill="currentColor" d="M4 4H16V16H4Z"/></svg></template>
+            Details
+          </RMenuButton>
+        </RFluentProvider>
+        <RFluentProvider class="column" dir="rtl">
+          <RMenuButton appearance="secondary" :expanded="true" :disabled-focusable="true"
+            aria-label="תפריט הודעות" @click="record(6)">
+            <template #icon><svg class="tile" viewBox="0 0 20 20"><path fill="currentColor" d="M4 4H16V16H4Z"/></svg></template>
+            הודעות
+          </RMenuButton>
+          <RMenuButton appearance="primary" :expanded="true" :disabled-focusable="true"
+            aria-label="תפריט שליחה" @click="record(7)">
+            <template #icon><svg class="tile" viewBox="0 0 20 20"><path fill="currentColor" d="M4 4H16V16H4Z"/></svg></template>
+            שליחה
+          </RMenuButton>
+          <RMenuButton appearance="outline" :expanded="true" :disabled="true" :disabled-focusable="true"
+            aria-label="תפריט גרסאות" @click="record(8)">
+            <template #icon><svg class="tile" viewBox="0 0 20 20"><path fill="currentColor" d="M4 4H16V16H4Z"/></svg></template>
+            גרסאות
+          </RMenuButton>
+          <RMenuButton appearance="subtle" :expanded="true" :disabled-focusable="true"
+            aria-label="תפריט סימון" @click="record(9)">
+            <template #icon><svg class="tile" viewBox="0 0 20 20"><path fill="currentColor" d="M4 4H16V16H4Z"/></svg></template>
+            סימון
+          </RMenuButton>
+          <RMenuButton appearance="transparent" :expanded="true" :disabled-focusable="true"
+            aria-label="תפריט פרטים" @click="record(10)">
+            <template #icon><svg class="tile" viewBox="0 0 20 20"><path fill="currentColor" d="M4 4H16V16H4Z"/></svg></template>
+            פרטים
+          </RMenuButton>
+          <RMenuButton appearance="secondary" :expanded="false"
+            aria-label="תפריט פעולות" @click="record(11)">
+            <template #icon><svg class="tile" viewBox="0 0 20 20"><path fill="currentColor" d="M4 4H16V16H4Z"/></svg></template>
+            פעולות
+          </RMenuButton>
+        </RFluentProvider>
+      </div>
+      <span>Events <span>{{ history }}</span>.</span>
+    </RFluentProvider>
+  </window>
+</template>
+<script lang="rust">
+use rufluent::views::{RFluentProvider, RMenuButton};
+#[derive(Default)]
+struct State { history: String }
+impl State {
+    fn record(&mut self, index: i32) {
+        self.history.push_str(&index.to_string());
+    }
+}
+</script>
+<style scoped>
+.page {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 20px;
+  box-sizing: border-box;
+  height: 100%;
+}
+.buttons { display: flex; gap: 20px; }
+.column { display: flex; flex-direction: column; width: 200px; gap: 10px; }
+.tile { width: 1em; height: 1em; }
+</style>

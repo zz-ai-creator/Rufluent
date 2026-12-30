@@ -1,0 +1,22 @@
+<template>
+  <button type="button" role="tab" :id="page_id" class="page slideCommand" :aria-label="aria_label" :aria-selected="selection"
+    :value="target" :tabindex="order" :class="{ current: current }"><span aria-hidden="true" class="dot"/></button>
+</template>
+<script lang="rust">
+struct Props { index: i32, aria_label: String }
+struct Inject { slide_index: i32, slide_root: String }
+fn page_id(props: &Props, ctx: &Inject) -> String { format!("{}-page-{}",ctx.slide_root,props.index) }
+fn current(props: &Props, ctx: &Inject) -> bool { props.index == ctx.slide_index }
+fn selection(props: &Props, ctx: &Inject) -> Option<bool> { Some(current(props,ctx)) }
+fn order(props: &Props, ctx: &Inject) -> i32 { if current(props,ctx) { 0 } else { -1 } }
+fn target(props: &Props) -> String { props.index.to_string() }
+</script>
+<style scoped>
+.page { display: flex; align-items: center; justify-content: center; width: 24px; height: 24px; padding: 0; border: none; background: transparent; cursor: pointer; }
+.dot { width: 8px; height: 8px; border-radius: 4px; background: var(--colorNeutralForeground1, light-dark(#242424,#ffffff)); opacity: .6; }
+.current .dot { width: 16px; opacity: 1; }
+.page:hover .dot { opacity: .75; }
+.page:active .dot { opacity: 1; }
+.page.current:active .dot { opacity: .65; }
+.page:focus-visible { width: 28px; height: 28px; border: 2px solid var(--colorStrokeFocus2, light-dark(#000000,#ffffff)); border-radius: 4px; margin: -2px; outline: none; }
+</style>

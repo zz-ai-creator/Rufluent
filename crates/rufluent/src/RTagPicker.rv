@@ -1,0 +1,279 @@
+<template>
+  <div class="dropdown" :id="control_id" @focusin="enter" @focusout="leave" @input="typed" @keydown="navigate" @mousedown="press_arrow" @click="activate">
+    <slot/>
+    <dialog class="layer" popover="manual" placement="below-start" width="auto" height="auto" gap="2px"
+      v-model="shown" @toggle="opened($event.newState)">
+      <div :id="outlet_id" class="outlet"/>
+    </dialog>
+    <!-- Match edits while collapsed and keep the option mounted across opening. -->
+    <Teleport :to="destination" :disabled="!shown" defer>
+      <div v-if="has_options" v-show="shown" @mousedown.prevent="hold"><slot name="list"/></div>
+    </Teleport>
+  </div>
+</template>
+<script lang="rust">
+struct Props {
+    selected_options: Option<Vec<String>>, default_selected_options: Option<Vec<String>>,
+    size: Option<String>, appearance: Option<String>,
+}
+struct State { popup_width: String, typing: bool, last_character: bool, focused: bool, query: String, box_id: String, active: Option<String>, shown: bool, local: Vec<String> }
+impl Default for State {
+    fn default() -> Self {
+        use std::sync::atomic::{AtomicU64, Ordering};
+        static NEXT: AtomicU64 = AtomicU64::new(1);
+        Self { popup_width: String::new(), typing: false, last_character: false, focused: false, query: String::new(), box_id: format!("picker-{}",NEXT.fetch_add(1,Ordering::Relaxed)), active: None, shown: false, local: vec![] }
+    }
+}
+enum Emit { OpenChange(bool), UpdateSelectedOptions(Vec<String>), OptionSelect(String, Vec<String>) }
+fn mounted(state: &mut State, props: &Props, tasks: &mut Tasks<State>) {
+    let doc = tasks.host().document();
+    let pending = std::rc::Rc::new(std::cell::RefCell::new(None));
+    let target = pending.clone();
+    tasks.after_frame("observe", move |state| {
+        let Some(node) = doc.get_element_by_id(&state.control_id()) else { return; };
+        if let Some(rect) = node.get_bounding_client_rect() {
+            state.popup_width = format!("{}px", rect.width);
+        }
+        *target.borrow_mut() = node.observe(ruvue_runtime::app::ObservationKind::BorderBox);
+    }).unwrap();
+    tasks.on_web_ready("width", &[ruvue_runtime::tasks::WebSource::Layout], move |state| {
+        let pending = pending.borrow();
+        let Some(observer) = pending.as_ref() else { return; };
+        if let Some(rect) = observer.take_record().and_then(|v| v.rect) {
+            state.popup_width = format!("{}px", rect.width);
+        }
+    }).unwrap();
+    state.local = props.default_selected_options.clone().unwrap_or_default();
+}
+impl State {
+    fn control_id(&self) -> String { format!("{}-root", self.box_id) }
+    fn outlet_id(&self) -> String { format!("popup-{}", self.box_id) }
+    fn destination(&self) -> String { format!("#{}", self.outlet_id()) }
+    fn has_options(&self) -> bool { self.shown || self.focused }
+    fn enter(&mut self, event: FocusEvent) {
+        self.focused = event.target().as_element().is_some_and(|el| el.id() == self.provide_picker_editor());
+    }
+    fn provide_picker_size(&self, props: &Props) -> String {
+        props.size.clone().unwrap_or_else(|| "medium".into())
+    }
+    fn provide_picker_appearance(&self, props: &Props) -> String {
+        props.appearance.clone().unwrap_or_else(|| "outline".into())
+    }
+    fn provide_picker_width(&self) -> String { self.popup_width.clone() }
+    fn provide_picker_query(&self) -> String { self.query.clone() }
+    fn typed(&mut self, event: InputEvent, tasks: &mut Tasks<Self>) -> Vec<Emit> {
+        let next = event.target().value.clone().unwrap_or_default();
+        // Replacing selected text with itself must preserve keyboard navigation.
+        if self.query == next { return vec![]; }
+        self.query = next;
+        self.match_query(tasks);
+        vec![]
+    }
+    fn match_query(&mut self, tasks: &mut Tasks<Self>) {
+        let prefix = self.query.trim().to_lowercase();
+        if prefix.is_empty() { self.active = None; return; }
+        if let Some(list) = tasks.host().document().get_element_by_id(&self.box_id) {
+            if let Ok(rows) = list.query_selector_all(".boxOption") {
+                self.active = rows.iter().find(|el| {
+                    el.query_selector(".pickerCaption").ok().flatten()
+                        .is_some_and(|caption| caption.text_content().to_lowercase().starts_with(&prefix))
+                }).map(|el|el.id());
+            }
+        }
+    }
+    fn provide_box_owner(&self) -> String { self.box_id.clone() }
+    fn provide_box_active(&self) -> Option<String> { self.active.clone() }
+    fn provide_picker_editor(&self) -> String { format!("{}-editor",self.box_id) }
+    fn provide_picker_list(&self) -> Option<String> { self.shown.then(||self.box_id.clone()) }
+    fn provide_picker_open(&self) -> bool { self.shown }
+    fn provide_box_selection(&self, props: &Props) -> Vec<String> {
+        props.selected_options.as_ref().unwrap_or(&self.local).clone()
+    }
+    fn hold(&self, _event: MouseEvent) {}
+    fn change_open(&mut self, next: bool) -> Vec<Emit> {
+        if self.shown == next { return vec![]; }
+        if !next { self.query.clear(); self.active = None; }
+        self.shown = next;
+        vec![Emit::OpenChange(next)]
+    }
+    fn leave(&mut self, event: FocusEvent) -> Vec<Emit> {
+        if let Some(root) = event.current_target().and_then(|t| t.as_element()) {
+            if event.related_target().and_then(|t| t.as_element()).is_some_and(|node| root.contains(&node)) { return vec![]; }
+        }
+        self.focused = false;
+        self.query.clear();
+        self.active = None;
+        self.change_open(false)
+    }
+    fn opened(&mut self, phase: String, tasks: &mut Tasks<Self>) {
+        if phase != "open" || !self.shown { return; }
+        if !self.query.is_empty() { self.match_query(tasks); }
+        if self.active.is_none() && (self.query.is_empty() || !self.typing) {
+            if let Some(list) = tasks.host().document().get_element_by_id(&self.box_id) {
+                self.active = list.query_selector_all(".boxOption").ok().and_then(|rows| rows.first().map(|el|el.id()));
+            }
+        }
+    }
+    fn choose(&mut self, value: String, props: &Props, close: bool) -> Vec<Emit> {
+        self.query.clear();
+        self.active = None;
+        let mut next = self.provide_box_selection(props);
+        if let Some(index) = next.iter().position(|s| s == &value) { next.remove(index); }
+        else { next.push(value.clone()); }
+        if props.selected_options.is_none() { self.local = next.clone(); }
+        let mut events = vec![Emit::UpdateSelectedOptions(next.clone()), Emit::OptionSelect(value,next)];
+        if close { events.extend(self.change_open(false)); }
+        events
+    }
+    fn press_arrow(&mut self, event: MouseEvent, tasks: &mut Tasks<Self>) -> Vec<Emit> {
+        if event.default_prevented() || !event.composed_path().iter().any(|part| {
+            part.as_element().is_some_and(|el| el.matches(".pickerArrow").unwrap_or(false))
+        }) { return vec![]; }
+        event.prevent_default();
+        let next = !self.shown;
+        if let Some(input) = tasks.host().document().get_element_by_id(&self.provide_picker_editor()) { input.focus(); }
+        self.change_open(next)
+    }
+    fn activate(&mut self, event: PointerEvent, props: &Props, tasks: &mut Tasks<Self>) -> Vec<Emit> {
+        if event.default_prevented() { return vec![]; }
+        for part in event.composed_path() {
+            let Some(el) = part.as_element() else { continue; };
+            if el.matches(".tagCommand").unwrap_or(false) {
+                let Some(value) = el.get_attribute("value") else { break; };
+                return self.dismiss(value, props, tasks);
+            }
+            if el.matches(".boxOption").unwrap_or(false) {
+                if el.get_attribute("aria-disabled").as_deref() == Some("true") { break; }
+                if let Some(value) = el.id().strip_prefix(&format!("{}-", self.box_id)) {
+                    return self.choose(value.to_owned(),props,true);
+                }
+            }
+            if el.matches(".pickerArrow").unwrap_or(false) { return vec![]; }
+            if el.matches(".field").unwrap_or(false) {
+                if let Some(input) = tasks.host().document().get_element_by_id(&self.provide_picker_editor()) { input.focus(); }
+                return self.change_open(!self.shown);
+            }
+        }
+        vec![]
+    }
+    fn dismiss(&mut self, value: String, props: &Props, tasks: &mut Tasks<Self>) -> Vec<Emit> {
+        self.move_tag("Dismiss", tasks);
+        self.choose(value, props, true)
+    }
+    fn move_tag(&self, key: &str, tasks: &mut Tasks<Self>) -> bool {
+        let doc = tasks.host().document();
+        let Some(input) = doc.get_element_by_id(&self.provide_picker_editor()) else { return false; };
+        let Some(active) = doc.active_element() else { return false; };
+        let Ok(Some(root)) = input.closest(".field") else { return false; };
+        let Ok(tags) = root.query_selector_all(".tagCommand") else { return false; };
+        let items: Vec<_> = tags.iter().filter(|el| !el.disabled()).collect();
+        let i = items.iter().position(|el| el.id()==active.id()).unwrap_or(items.len());
+        if i==items.len() && input.selection()!=Some([0,0]) { return false; }
+        if key == "Dismiss" {
+            if i + 1 < items.len() { items[i + 1].focus(); }
+            else if i > 0 && i < items.len() { items[i - 1].focus(); }
+            else { input.focus(); }
+            return true;
+        }
+        let back = key=="Backspace" || ((key=="ArrowLeft") != root.matches(":dir(rtl)").unwrap_or(false));
+        if back && i>0 { items[i-1].focus(); }
+        else if !back && i+1==items.len() { input.focus(); }
+        else if !back && i+1<items.len() { items[i+1].focus(); }
+        else { return false; }
+        true
+    }
+    fn navigate(&mut self, event: KeyboardEvent, props: &Props, tasks: &mut Tasks<Self>) -> Vec<Emit> {
+        if event.default_prevented() { return vec![]; }
+        let key = event.keyboard().key.as_str();
+        let Some(node) = event.target().as_element() else { return vec![]; };
+        if node.matches(".tagCommand").unwrap_or(false) && matches!(key,"Delete"|"Backspace") {
+            let Some(value) = node.get_attribute("value") else { return vec![]; };
+            return self.dismiss(value, props, tasks);
+        }
+        let button = node.matches(".pickerButton").unwrap_or(false);
+        if !button && matches!(key,"ArrowLeft"|"ArrowRight"|"Backspace") && self.move_tag(key,tasks) {
+            event.prevent_default();
+            self.query.clear();
+            self.active = None;
+            return self.change_open(false);
+        }
+        if node.id()!=self.provide_picker_editor() { return vec![]; }
+        if !button {
+            // The input closes the popup after a non-character key. List
+            // navigation separately decides whether Space may insert text.
+            let previous_character = self.last_character;
+            let modifiers = event.keyboard().modifiers;
+            self.last_character = key.encode_utf16().count() == 1
+                && !modifiers.alt_key && !modifiers.ctrl_key && !modifiers.meta_key;
+            if let Some(typing) = crate::picker::typing_change(key, modifiers, self.shown) {
+                self.typing = typing;
+                if typing { return self.change_open(true); }
+            }
+            if self.shown && key == " " && self.typing {
+                if !previous_character { return self.change_open(false); }
+                return vec![];
+            }
+        }
+        if !self.shown {
+            if !button && key=="Enter" {
+                // Both the input and its combobox trigger request opening on Enter.
+                event.prevent_default();
+                let mut result = self.change_open(true);
+                result.push(Emit::OpenChange(true));
+                return result;
+            }
+            if matches!(key,"ArrowDown"|"ArrowUp") { event.prevent_default(); return self.change_open(true); }
+            return vec![];
+        }
+        if key=="Escape" { event.prevent_default(); event.stop_propagation(); return self.change_open(false); }
+        let Some(root) = tasks.host().document().get_element_by_id(&self.box_id) else { return vec![]; };
+        let Ok(rows) = root.query_selector_all(".boxOption") else { return vec![]; };
+        let current = rows.iter().position(|el| Some(el.id()) == self.active);
+        if !button && matches!(key, "Enter" | " ") && current.is_none_or(|i| {
+            rows[i].get_attribute("aria-disabled").as_deref() == Some("true")
+        }) {
+            event.prevent_default();
+            self.query.clear();
+            self.active = None;
+            return self.change_open(false);
+        }
+        if rows.is_empty() { return vec![]; }
+        let i = current.unwrap_or(0);
+        match key {
+            "ArrowDown" => self.active = Some(rows[current.map_or(0, |i| (i+1).min(rows.len()-1))].id()),
+            "ArrowUp" => self.active = Some(rows[i.saturating_sub(1)].id()),
+            "Enter" | " " => {
+                event.prevent_default();
+                if rows[i].get_attribute("aria-disabled").as_deref()!=Some("true") {
+                    if let Some(value) = rows[i].id().strip_prefix(&format!("{}-",self.box_id)) {
+                        let events = self.choose(value.to_owned(),props,!button);
+                        if button {
+                            // A controlled owner may keep the requested option in the list.
+                            // Resolve the next active descendant against the updated children.
+                            let requested = rows[i].id();
+                            let doc = tasks.host().document();
+                            tasks.after_frame("selection", move |state| {
+                                if !state.shown || state.active.is_some() { return; }
+                                let Some(list) = doc.get_element_by_id(&state.box_id) else { return; };
+                                let Ok(options) = list.query_selector_all(".boxOption") else { return; };
+                                state.active = options.iter().find(|el| el.id() == requested)
+                                    .or_else(|| options.first()).map(|el| el.id());
+                            }).unwrap();
+                        }
+                        return events;
+                    }
+                }
+                return vec![];
+            }
+            _ => return vec![],
+        }
+        event.prevent_default();
+        vec![]
+    }
+}
+</script>
+<style scoped src="./combobox.css"></style>
+<style scoped>
+.dropdown { width: 100%; }
+.outlet { display: contents; }
+</style>

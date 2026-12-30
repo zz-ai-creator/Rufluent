@@ -1,0 +1,33 @@
+<template>
+  <window title="Split button names" width="320px" height="200px">
+    <div class="stack">
+      <RSplitButton @primary-click="publish" @menu-click="options">Publish</RSplitButton>
+      <RSplitButton>Download</RSplitButton>
+      <RSplitButton aria-label="Upload" menu-label="Upload choices">
+        <template #icon><svg class="glyph" viewBox="0 0 20 20"><path fill="currentColor" d="M4 4H16V16H4Z"/></svg></template>
+      </RSplitButton>
+      <span>Source {{ history }}.</span>
+    </div>
+  </window>
+</template>
+<script lang="rust">
+use rufluent::views::RSplitButton;
+#[derive(Default)]
+struct State { history: String }
+impl State {
+    fn publish(&mut self, event: PointerEvent) { self.record(event, true); }
+    fn options(&mut self, event: PointerEvent) { self.record(event, false); }
+    fn record(&mut self, event: PointerEvent, primary: bool) {
+        let current = event.current_target().unwrap();
+        if event.event_type() != "click" || !event.bubbles() || !event.cancelable()
+            || current.id.is_empty() == primary {
+            self.history.push_str("invalid");
+        }
+        self.history.push(if primary { 'P' } else { 'M' });
+    }
+}
+</script>
+<style scoped>
+.stack { display: flex; flex-direction: column; align-items: flex-start; gap: 16px; }
+.glyph { width: 1em; height: 1em; }
+</style>

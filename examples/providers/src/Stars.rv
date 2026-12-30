@@ -1,0 +1,36 @@
+<template>
+  <window title="Star contexts" width="580px" height="360px">
+    <RFluentProvider>
+      <div class="demo">
+        <RButton @click="toggle()">Change mode</RButton>
+        <div class="line" id="display">
+          <RRatingItemProvider :value="1.5" :compact="compact" :size="display_size" color="marigold">
+            <RRatingItem :value="1"/><RRatingItem :value="2"/><RRatingItem :value="3"/>
+          </RRatingItemProvider>
+        </div>
+        <div class="line" id="edit">
+          <RRatingItemProvider interactive :value="score" :step="step" name="score" :size="edit_size" color="brand">
+            <RRatingItem :value="1"/><RRatingItem :value="2"/><RRatingItem :value="3"/>
+          </RRatingItemProvider>
+        </div>
+        <RButton>After</RButton>
+      </div>
+    </RFluentProvider>
+  </window>
+</template>
+<script lang="rust">
+use rufluent::views::{RFluentProvider,RRatingItem,RRatingItemProvider,RButton};
+#[derive(Default)]
+struct State { compact: bool }
+impl State {
+    fn toggle(&mut self) { self.compact = !self.compact; }
+    fn score(&self) -> f64 { if self.compact {2.0} else {1.5} }
+    fn step(&self) -> f64 { if self.compact {1.0} else {0.5} }
+    fn display_size(&self) -> String { if self.compact {"small"} else {"large"}.into() }
+    fn edit_size(&self) -> String { if self.compact {"medium"} else {"extra-large"}.into() }
+}
+</script>
+<style scoped>
+.demo { padding:20px; display:flex; flex-direction:column; align-items:flex-start; gap:12px; }
+.line { display:flex; }
+</style>

@@ -1,0 +1,75 @@
+<template>
+  <span>
+    <a v-if="anchor" class="link" :class="{ subtle: subtle, inline: inline, locked: locked }"
+      :id="control_id" :href="destination" role="link" :tabindex="order" :aria-disabled="locked"
+      @keydown="guard" @click="forward"><slot/></a>
+    <button v-if="!anchor" class="link action" type="button" :id="control_id"
+      :class="{ subtle: subtle, inline: inline, locked: locked }"
+      :disabled="unavailable" :aria-disabled="locked"
+      @keydown="guard" @click="forward"><slot/></button>
+  </span>
+</template>
+<script lang="rust">
+struct Props {
+    control_id: Option<String>,
+    href: Option<String>,
+    appearance: Option<String>,
+    inline: Option<bool>,
+    disabled: Option<bool>,
+    disabled_focusable: Option<bool>,
+}
+fn anchor(props: &Props) -> bool { props.href.as_deref().is_some_and(|v| !v.is_empty()) }
+fn subtle(props: &Props) -> bool { props.appearance.as_deref() == Some("subtle") }
+fn locked(props: &Props) -> bool { props.disabled.unwrap_or(false) || props.disabled_focusable.unwrap_or(false) }
+fn unavailable(props: &Props) -> bool { props.disabled.unwrap_or(false) && !props.disabled_focusable.unwrap_or(false) }
+fn order(props: &Props) -> Option<i32> { if unavailable(props) { None } else { Some(0) } }
+fn destination(props: &Props) -> Option<String> {
+    if props.disabled.unwrap_or(false) { None } else { props.href.clone() }
+}
+enum Emit { Click(PointerEvent) }
+fn guard(event: KeyboardEvent, props: &Props) {
+    if locked(props) && matches!(event.keyboard().key.as_str(), "Enter" | " ") {
+        event.prevent_default();
+        event.stop_propagation();
+    }
+}
+fn forward(event: PointerEvent, props: &Props) -> Vec<Emit> {
+    if locked(props) {
+        event.prevent_default();
+        return vec![];
+    }
+    vec![Emit::Click(event)]
+}
+</script>
+<style scoped>
+.link {
+  background: transparent;
+  border: 0;
+  padding: 0;
+  margin: 0;
+  font-family: "Segoe UI";
+  font-weight: 400;
+  font-size: 14px;
+  line-height: 20px;
+  color: light-dark(#115ea3,#479ef5);
+  text-decoration-line: none;
+  cursor: pointer;
+}
+.action { line-height: 19px; }
+.link:hover { color: light-dark(#0f548c,#62abf5); text-decoration-line: underline; }
+.link:active { color: light-dark(#0c3b5e,#2886de); text-decoration-line: underline; }
+.subtle { color: light-dark(#424242,#d6d6d6); }
+.subtle:hover, .subtle:active { color: light-dark(#242424,#ffffff); }
+.inline { text-decoration-line: underline; }
+.link.locked, .locked:hover, .locked:active {
+  text-decoration-line: none;
+  color: light-dark(#bdbdbd,#5c5c5c);
+  cursor: not-allowed;
+}
+.link:focus-visible { outline: none; }
+.link:focus:input-modality(keyboard) {
+  text-decoration-line: underline;
+  text-decoration-style: double;
+  text-decoration-color: light-dark(#000000,#ffffff);
+}
+</style>

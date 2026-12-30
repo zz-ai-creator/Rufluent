@@ -1,0 +1,58 @@
+<template>
+  <window title="Personas" width="1100px" height="768px">
+    <div class="page">
+      <div class="row">
+        <div class="cell"><RPersona name="Ada Lovelace" avatar-label="Person 1" size="extra-small"/></div>
+        <div class="cell"><RPersona name="Ada Lovelace" avatar-label="Person 2" size="extra-small" secondary-text="Engineering" tertiary-text="London" quaternary-text="Research"/></div>
+        <div class="cell"><RPersona name="Ada Lovelace" avatar-label="Person 3" size="extra-small" secondary-text="Engineering" text-position="before" text-alignment="center"/></div>
+        <div class="cell"><RPersona name="Ada Lovelace" avatar-label="Person 4" size="extra-small" secondary-text="Engineering" text-position="below"/></div>
+        <div class="cell"><RPersona name="Ada Lovelace" avatar-label="Person 5" size="extra-small" secondary-text="Engineering" presence-only status="available"/></div>
+      </div>
+      <div class="row">
+        <div class="cell"><RPersona name="Ada Lovelace" avatar-label="Person 6" size="small"/></div>
+        <div class="cell"><RPersona name="Ada Lovelace" avatar-label="Person 7" size="small" secondary-text="Engineering" tertiary-text="London" quaternary-text="Research"/></div>
+        <div class="cell"><RPersona name="Ada Lovelace" avatar-label="Person 8" size="small" secondary-text="Engineering" text-position="before" text-alignment="center"/></div>
+        <div class="cell"><RPersona name="Ada Lovelace" avatar-label="Person 9" size="small" secondary-text="Engineering" text-position="below"/></div>
+        <div class="cell"><RPersona name="Ada Lovelace" avatar-label="Person 10" size="small" secondary-text="Engineering" presence-only status="available"/></div>
+      </div>
+      <div class="row">
+        <div class="cell"><RPersona name="Ada Lovelace" avatar-label="Person 11"/></div>
+        <div class="cell"><RPersona name="Ada Lovelace" avatar-label="Person 12" secondary-text="Engineering" tertiary-text="London" quaternary-text="Research"/></div>
+        <div class="cell"><RPersona name="Ada Lovelace" avatar-label="Person 13" secondary-text="Engineering" text-position="before" text-alignment="center"/></div>
+        <div class="cell"><RPersona name="Ada Lovelace" avatar-label="Person 14" secondary-text="Engineering" text-position="below"/></div>
+        <div class="cell"><RPersona name="Ada Lovelace" avatar-label="Person 15" secondary-text="Engineering" presence-only status="available"/></div>
+      </div>
+      <div class="row">
+        <div class="cell"><RPersona name="Ada Lovelace" avatar-label="Person 16" size="large"/></div>
+        <div class="cell"><RPersona name="Ada Lovelace" avatar-label="Person 17" size="large" secondary-text="Engineering" tertiary-text="London" quaternary-text="Research"/></div>
+        <div class="cell"><RPersona name="Ada Lovelace" avatar-label="Person 18" size="large" secondary-text="Engineering" text-position="before" text-alignment="center"/></div>
+        <div class="cell"><RPersona name="Ada Lovelace" avatar-label="Person 19" size="large" secondary-text="Engineering" text-position="below"/></div>
+        <div class="cell"><RPersona name="Ada Lovelace" avatar-label="Person 20" size="large" secondary-text="Engineering" presence-only status="available"/></div>
+      </div>
+      <div class="row">
+        <div class="cell"><RPersona name="Ada Lovelace" avatar-label="Person 21" size="extra-large"/></div>
+        <div class="cell"><RPersona name="Ada Lovelace" avatar-label="Person 22" size="extra-large" secondary-text="Engineering" tertiary-text="London" quaternary-text="Research"/></div>
+        <div class="cell"><RPersona name="Ada Lovelace" avatar-label="Person 23" size="extra-large" secondary-text="Engineering" text-position="before" text-alignment="center"/></div>
+        <div class="cell"><RPersona name="Ada Lovelace" avatar-label="Person 24" size="extra-large" secondary-text="Engineering" text-position="below"/></div>
+        <div class="cell"><RPersona name="Ada Lovelace" avatar-label="Person 25" size="extra-large" secondary-text="Engineering" presence-only status="available"/></div>
+      </div>
+      <div class="row">
+        <div class="cell"><RPersona name="Ada Lovelace" avatar-label="Person 26" size="huge"/></div>
+        <div class="cell"><RPersona name="Ada Lovelace" avatar-label="Person 27" size="huge" secondary-text="Engineering" tertiary-text="London" quaternary-text="Research"/></div>
+        <div class="cell"><RPersona name="Ada Lovelace" avatar-label="Person 28" size="huge" secondary-text="Engineering" text-position="before" text-alignment="center"/></div>
+        <div class="cell"><RPersona name="Ada Lovelace" avatar-label="Person 29" size="huge" secondary-text="Engineering" text-position="below"/></div>
+        <div class="cell"><RPersona name="Ada Lovelace" avatar-label="Person 30" size="huge" secondary-text="Engineering" presence-only status="available"/></div>
+      </div>
+    </div>
+  </window>
+</template>
+<script lang="rust">
+use rufluent::views::RPersona;
+#[derive(Default)]
+struct State {}
+</script>
+<style scoped>
+.page { display: flex; flex-direction: column; background: light-dark(#ffffff,#292929); color-scheme: light dark; }
+.row { display: flex; }
+.cell { display: flex; align-items: flex-start; box-sizing: border-box; width: 220px; height: 128px; padding: 8px; }
+</style>

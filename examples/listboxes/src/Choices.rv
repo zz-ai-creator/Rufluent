@@ -1,0 +1,36 @@
+<template>
+  <div class="choices" :dir="local_dir">
+    <RListbox aria-label="Projects" :default-selected-options="project">
+      <ROptionGroup label="Active projects">
+        <ROption value="A">Design plan</ROption>
+        <ROption value="B">Quarterly planning and implementation notes</ROption>
+      </ROptionGroup>
+      <ROptionGroup label="Archive (2025)">
+        <ROption value="C">Release 3 (עברית)</ROption>
+        <ROption value="D" disabled>Private</ROption>
+      </ROptionGroup>
+    </RListbox>
+    <RListbox aria-label="Notifications" multiselect :default-selected-options="notifications">
+      <ROptionGroup label="Inbox">
+        <ROption value="I">Important</ROption>
+        <ROption value="S" disabled>System updates</ROption>
+      </ROptionGroup>
+      <ROption value="R">Review pending changes and new requests</ROption>
+      <ROption value="L">Local (2026)</ROption>
+    </RListbox>
+  </div>
+</template>
+<script lang="rust">
+use rufluent::views::{RListbox, ROption, ROptionGroup};
+struct Props { mode: String }
+#[derive(Default)]
+struct State {}
+fn local_dir(props: &Props) -> Option<String> {
+    (props.mode != "inherit").then(|| props.mode.clone())
+}
+fn project() -> Vec<String> { vec!["B".into()] }
+fn notifications() -> Vec<String> { vec!["I".into(), "S".into()] }
+</script>
+<style scoped>
+.choices { display: flex; flex-direction: column; gap: 16px; width: 312px; }
+</style>

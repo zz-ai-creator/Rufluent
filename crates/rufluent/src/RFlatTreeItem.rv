@@ -1,0 +1,19 @@
+<template>
+  <RTreeItem :value="value" :parent-value="parent_value" :item-type="item_type"
+             :aria-level="aria_level" :aria-posinset="aria_posinset" :aria-setsize="aria_setsize">
+    <slot/>
+  </RTreeItem>
+</template>
+<script lang="rust">
+use crate::views::RTreeItem;
+struct Props {
+    value: String,
+    item_type: Option<String>,
+    parent_value: Option<String>,
+    aria_level: i32,
+    aria_posinset: i32,
+    aria_setsize: i32,
+}
+#[derive(Default)]
+struct State {}
+</script>

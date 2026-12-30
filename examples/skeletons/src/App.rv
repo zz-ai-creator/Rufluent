@@ -1,0 +1,30 @@
+<template>
+  <window title="Skeletons" width="256px" height="320px">
+    <div class="page">
+      <RSkeletonItem/>
+      <RSkeleton aria-label="Profile" shape="circle" :size="40">
+        <RSkeletonItem/>
+        <RSkeletonItem shape="square" :size="32"/>
+      </RSkeleton>
+      <RSkeleton aria-label="Details" animation="pulse" :size="24">
+        <RSkeletonItem/>
+        <RSkeletonItem shape="circle"/>
+      </RSkeleton>
+      <RSkeleton aria-label="Preview" appearance="translucent" shape="square" :size="48">
+        <RSkeletonItem/>
+        <RSkeleton aria-label="Nested">
+          <RSkeletonItem/>
+        </RSkeleton>
+        <RSkeletonItem animation="pulse" shape="rectangle" :size="28"/>
+      </RSkeleton>
+    </div>
+  </window>
+</template>
+<script lang="rust">
+use rufluent::views::{RSkeleton, RSkeletonItem};
+#[derive(Default)]
+struct State {}
+</script>
+<style scoped>
+.page { display: flex; flex-direction: column; height: 100%; padding: 16px; gap: 12px; color-scheme: light dark; background: light-dark(#ffffff,#292929); }
+</style>

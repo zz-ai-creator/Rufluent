@@ -1,0 +1,69 @@
+<template>
+  <div class="tagHost">
+    <button v-if="can_dismiss" class="tag tagCommand" :role="tag_role" type="button" :value="item" :id="item_id"
+      :disabled="inactive" :aria-label="aria_label" :aria-pressed="tag_pressed" :tabindex="order"
+      :data-size="dimension" :data-appearance="look" :class="{ reverse: fluent_dir === 'rtl', round: circular, chosen: chosen, pickerTag: in_picker }">
+      <slot name="media"/><slot name="icon"/>
+      <div class="labels" :class="{ pair: !!$slots.secondaryText }">
+        <span class="title"><slot/></span>
+        <span class="detail" v-if="!!$slots.secondaryText"><slot name="secondaryText"/></span>
+      </div>
+      <div class="dismiss"><slot name="dismissIcon"><TagDismissIcon :size="dimension"/></slot></div>
+    </button>
+    <span v-if="!can_dismiss" class="tag" :data-size="dimension" :data-appearance="look"
+      :class="{ round: circular, inactive: inactive, chosen: chosen }">
+      <slot name="media"/><slot name="icon"/>
+      <span class="labels" :class="{ pair: !!$slots.secondaryText }">
+        <span class="title"><slot/></span>
+        <span class="detail" v-if="!!$slots.secondaryText"><slot name="secondaryText"/></span>
+      </span>
+    </span>
+  </div>
+</template>
+<script lang="rust">
+use crate::views::TagDismissIcon;
+struct Props {
+    value: Option<String>, aria_label: Option<String>, disabled: Option<bool>, selected: Option<bool>,
+    size: Option<String>, appearance: Option<String>, shape: Option<String>, dismissible: Option<bool>,
+}
+struct Inject {
+    fluent_dir: Option<String>,
+    tag_picker: Option<bool>, tag_size: Option<String>, tag_appearance: Option<String>, tag_disabled: Option<bool>,
+    tag_dismissible: Option<bool>, tag_stop: Option<String>,
+}
+struct State { item_id: String }
+impl Default for State {
+    fn default() -> Self {
+        use std::sync::atomic::{AtomicU64, Ordering};
+        static NEXT: AtomicU64 = AtomicU64::new(1);
+        Self { item_id: format!("tag-{}", NEXT.fetch_add(1, Ordering::Relaxed)) }
+    }
+}
+impl State {
+    fn item(&self, props: &Props) -> String { props.value.clone().unwrap_or_else(|| self.item_id.clone()) }
+    fn order(&self, ctx: &Inject) -> i32 {
+        if ctx.tag_stop.as_ref().is_some_and(|id| id != &self.item_id) { -1 } else { 0 }
+    }
+}
+fn in_picker(ctx: &Inject) -> bool { ctx.tag_picker.unwrap_or(false) }
+fn tag_role(ctx: &Inject) -> String { if ctx.tag_picker.unwrap_or(false) { "option" } else { "button" }.into() }
+fn tag_pressed(props: &Props) -> Option<bool> { props.selected }
+fn chosen(props: &Props) -> bool { props.selected.unwrap_or(false) }
+fn inactive(props: &Props, ctx: &Inject) -> bool { props.disabled.unwrap_or(false) || ctx.tag_disabled.unwrap_or(false) }
+fn circular(props: &Props) -> bool { props.shape.as_deref() == Some("circular") }
+fn can_dismiss(props: &Props, ctx: &Inject) -> bool { props.dismissible.or(ctx.tag_dismissible).unwrap_or(false) }
+fn dimension(props: &Props, ctx: &Inject) -> String {
+    props.size.clone().or_else(|| ctx.tag_size.clone()).unwrap_or_else(|| "medium".into())
+}
+fn look(props: &Props, ctx: &Inject) -> String {
+    props.appearance.clone().or_else(|| ctx.tag_appearance.clone()).unwrap_or_else(|| "filled".into())
+}
+</script>
+<style scoped src="./tag.css"></style>
+<style scoped>
+button.tagCommand:not(.reverse) { padding-right: 0; }
+button.tagCommand.reverse { padding-left: 0; }
+button.pickerTag { position: relative; }
+button.tagCommand:not(.chosen):not(:disabled) .dismiss:hover { color: var(--colorCompoundBrandForeground1Hover, light-dark(#115ea3,#62abf5)); }
+button.tagCommand:not(.chosen):not(:disabled) .dismiss:active { color: var(--colorCompoundBrandForeground1Pressed, light-dark(#0f548c,#2886de)); }
+</style>

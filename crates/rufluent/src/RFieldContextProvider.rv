@@ -1,0 +1,21 @@
+<template>
+  <slot/>
+</template>
+<script lang="rust">
+#[derive(Default)]
+struct State {}
+struct Props {
+    generated_control_id: Option<String>, label_id: Option<String>, hint_id: Option<String>,
+    validation_message_id: Option<String>, validation_state: Option<String>,
+    size: Option<String>, required: Option<bool>,
+}
+fn provide_field_id(props: &Props) -> String { props.generated_control_id.clone().unwrap_or_default() }
+fn provide_field_labelled_by(props: &Props) -> String { props.label_id.clone().unwrap_or_default() }
+fn provide_field_described_by(props: &Props) -> String {
+    [props.validation_message_id.as_deref(), props.hint_id.as_deref()]
+        .into_iter().flatten().filter(|id| !id.is_empty()).collect::<Vec<_>>().join(" ")
+}
+fn provide_field_size(props: &Props) -> String { props.size.clone().unwrap_or_default() }
+fn provide_field_required(props: &Props) -> bool { props.required.unwrap_or(false) }
+fn provide_field_invalid(props: &Props) -> bool { props.validation_state.as_deref()==Some("error") }
+</script>

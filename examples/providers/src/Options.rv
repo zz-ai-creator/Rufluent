@@ -1,0 +1,45 @@
+<template>
+  <window title="Choice contexts" width="580px" height="360px">
+    <RFluentProvider>
+      <div class="demo">
+        <RButton @click="toggle()">Change mode</RButton>
+        <div class="line" role="tablist" aria-label="Pages" id="tabs">
+          <RTabListProvider :size="size" :selected-value="page">
+            <RTab value="home">Home</RTab>
+            <RTab value="notes">Notes</RTab>
+          </RTabListProvider>
+        </div>
+        <div class="line" role="radiogroup" aria-label="Colors" id="colors">
+          <RSwatchPickerProvider :shape="shape" :size="size" :selected-value="color">
+            <RColorSwatch aria-label="Red" value="red" color="#c4314b"/>
+            <RColorSwatch aria-label="Mint" value="mint" color="#20b2aa" disabled/>
+            <RColorSwatch aria-label="Blue" value="blue" color="#0f6cbd"/>
+          </RSwatchPickerProvider>
+        </div>
+        <RButton>After</RButton>
+      </div>
+    </RFluentProvider>
+  </window>
+</template>
+<script lang="rust">
+use rufluent::views::{RFluentProvider, RTabListProvider, RTab, RSwatchPickerProvider, RColorSwatch, RButton};
+#[derive(Default)]
+struct State { dense: bool }
+impl State {
+    fn toggle(&mut self, tasks: &mut Tasks<Self>) {
+        let doc = tasks.host().document();
+        for (id,count) in [("tabs",2),("colors",3)] {
+            assert_eq!(doc.get_element_by_id(id).unwrap().children().iter().count(), count);
+        }
+        self.dense = !self.dense;
+    }
+    fn page(&self) -> String { if self.dense {"notes"} else {"home"}.into() }
+    fn color(&self) -> String { if self.dense {"red"} else {"blue"}.into() }
+    fn shape(&self) -> String { if self.dense {"square"} else {"circular"}.into() }
+    fn size(&self) -> String { if self.dense {"small"} else {"medium"}.into() }
+}
+</script>
+<style scoped>
+.demo { padding:20px; display:flex; flex-direction:column; align-items:flex-start; gap:12px; }
+.line { display:flex; gap:8px; }
+</style>

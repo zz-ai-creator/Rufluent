@@ -1,0 +1,79 @@
+<template>
+  <div class="split" :class="{ reverse: fluent_dir === 'rtl' }">
+    <RButton class="mainAction" :id="primary_id" :aria-label="aria_label" :disabled="disabled"
+      :appearance="appearance" :size="effective_size" :shape="shape" :icon-position="icon_position" @click="primary">
+      <template v-if="!!$slots.icon" #icon><slot name="icon"/></template>
+      <template v-if="!!$slots.default" #default><slot/></template>
+    </RButton>
+    <RMenuButton class="menuAction" :aria-label="menu_label" :aria-labelledby="labelled_by"
+      :disabled="disabled" :expanded="expanded" :appearance="appearance" :size="effective_size" :shape="shape" @click="menu">
+      <template v-if="!!$slots.menuIcon" #menuIcon><slot name="menuIcon"/></template>
+    </RMenuButton>
+  </div>
+</template>
+<script lang="rust">
+use crate::views::{RButton, RMenuButton};
+struct Inject { fluent_dir: Option<String> }
+struct Props {
+    appearance: Option<String>,
+    size: Option<String>,
+    shape: Option<String>,
+    icon_position: Option<String>,
+    disabled: Option<bool>,
+    aria_label: Option<String>,
+    menu_label: Option<String>,
+    expanded: Option<bool>,
+}
+// SplitButton supplies one size to both halves, even inside a small button context.
+fn effective_size(props: &Props) -> String {
+    props.size.clone().unwrap_or_else(|| "medium".into())
+}
+struct State { primary_id: String }
+impl Default for State {
+    fn default() -> Self {
+        use std::sync::atomic::{AtomicU64, Ordering};
+        static NEXT: AtomicU64 = AtomicU64::new(1);
+        Self { primary_id: format!("split-action-{}", NEXT.fetch_add(1, Ordering::Relaxed)) }
+    }
+}
+fn labelled_by(state: &State, props: &Props) -> String {
+    if props.menu_label.as_deref().unwrap_or_default().is_empty() {
+        state.primary_id.clone()
+    } else {
+        String::new()
+    }
+}
+enum Emit { PrimaryClick(PointerEvent), MenuClick(PointerEvent) }
+fn primary(event: PointerEvent) -> Emit { Emit::PrimaryClick(event) }
+fn menu(event: PointerEvent) -> Emit { Emit::MenuClick(event) }
+</script>
+<style scoped>
+.split { display: flex; position: relative; align-items: stretch; max-width: 100%; }
+.split:not(.reverse) .mainAction {
+  border-top-right-radius: 0;
+  border-bottom-right-radius: 0;
+}
+.split.reverse .mainAction {
+  border-top-left-radius: 0;
+  border-bottom-left-radius: 0;
+}
+.split .mainAction[data-appearance="primary"] {
+  --splitStroke: var(--colorNeutralStrokeOnBrand, light-dark(#ffffff,#292929));
+}
+.split .mainAction[data-appearance="primary"]:disabled {
+  --splitStroke: var(--colorNeutralStrokeDisabled, light-dark(#e0e0e0,#424242));
+}
+.split:not(.reverse) .mainAction[data-appearance="primary"] { border-right-color: var(--splitStroke); }
+.split.reverse .mainAction[data-appearance="primary"] { border-left-color: var(--splitStroke); }
+.split .menuAction { --iconButtonMinWidth: 24px; }
+.split .menuAction:not(.reverse) {
+  border-left-width: 0;
+  border-top-left-radius: 0;
+  border-bottom-left-radius: 0;
+}
+.split .menuAction.reverse {
+  border-right-width: 0;
+  border-top-right-radius: 0;
+  border-bottom-right-radius: 0;
+}
+</style>

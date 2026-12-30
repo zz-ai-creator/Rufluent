@@ -1,0 +1,21 @@
+<template>
+  <RMenuItem :switch-indicator="true" choice-role="menuitemcheckbox" :name="name" :value="value" :checked="checked" :persist-on-click="persist_on_click" :disabled="disabled" :aria-label="aria_label">
+    <template v-if="!!$slots.icon" #icon><slot name="icon"/></template>
+    <template v-if="!!$slots.content" #content><slot name="content"/></template>
+    <slot/>
+    <template v-if="!!$slots.subText" #subText><slot name="subText"/></template>
+    <template v-if="!!$slots.secondaryContent" #secondaryContent><slot name="secondaryContent"/></template>
+    <template v-if="!!$slots.switchIndicator" #switchIndicator><slot name="switchIndicator"/></template>
+  </RMenuItem>
+</template>
+<script lang="rust">
+use crate::views::RMenuItem;
+struct Props {
+    name: String,
+    value: String,
+    checked: Option<bool>,
+    disabled: Option<bool>,
+    persist_on_click: Option<bool>,
+    aria_label: Option<String>,
+}
+</script>

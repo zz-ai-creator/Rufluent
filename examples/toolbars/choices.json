@@ -1,0 +1,164 @@
+[
+  {
+    "key": "Tab"
+  },
+  {
+    "assertFocused": "Bold"
+  },
+  {
+    "assertVisible": "History ."
+  },
+  {
+    "key": "ArrowRight"
+  },
+  {
+    "assertFocused": "Italic"
+  },
+  {
+    "assertVisible": "History ."
+  },
+  {
+    "key": "Space"
+  },
+  {
+    "assertFocused": "Italic"
+  },
+  {
+    "assertVisible": "History f:B,I;."
+  },
+  {
+    "key": "Home"
+  },
+  {
+    "assertFocused": "Bold"
+  },
+  {
+    "assertVisible": "History f:B,I;."
+  },
+  {
+    "key": "Enter"
+  },
+  {
+    "assertFocused": "Bold"
+  },
+  {
+    "assertVisible": "History f:B,I;f:I;."
+  },
+  {
+    "key": "End"
+  },
+  {
+    "assertFocused": "Right"
+  },
+  {
+    "assertVisible": "History f:B,I;f:I;."
+  },
+  {
+    "key": "Space"
+  },
+  {
+    "assertFocused": "Right"
+  },
+  {
+    "assertVisible": "History f:B,I;f:I;a:R;."
+  },
+  {
+    "key": "Enter"
+  },
+  {
+    "assertFocused": "Right"
+  },
+  {
+    "assertVisible": "History f:B,I;f:I;a:R;a:R;."
+  },
+  {
+    "key": "ArrowLeft"
+  },
+  {
+    "assertFocused": "Left"
+  },
+  {
+    "assertVisible": "History f:B,I;f:I;a:R;a:R;."
+  },
+  {
+    "key": "Enter"
+  },
+  {
+    "assertFocused": "Left"
+  },
+  {
+    "assertVisible": "History f:B,I;f:I;a:R;a:R;a:L;."
+  },
+  {
+    "key": "Tab"
+  },
+  {
+    "assertFocused": "Draft"
+  },
+  {
+    "assertVisible": "History f:B,I;f:I;a:R;a:R;a:L;."
+  },
+  {
+    "key": "Space"
+  },
+  {
+    "assertFocused": "Draft"
+  },
+  {
+    "assertVisible": "History f:B,I;f:I;a:R;a:R;a:L;x:D;."
+  },
+  {
+    "key": "Enter"
+  },
+  {
+    "assertFocused": "Draft"
+  },
+  {
+    "assertVisible": "History f:B,I;f:I;a:R;a:R;a:L;x:D;x:D;."
+  },
+  {
+    "key": "Shift+Tab"
+  },
+  {
+    "assertFocused": "Left"
+  },
+  {
+    "assertVisible": "History f:B,I;f:I;a:R;a:R;a:L;x:D;x:D;."
+  },
+  {
+    "pointerMove": [
+      72,
+      36
+    ]
+  },
+  {
+    "assertFocused": "Left"
+  },
+  {
+    "assertVisible": "History f:B,I;f:I;a:R;a:R;a:L;x:D;x:D;."
+  },
+  {
+    "pointerDown": [
+      72,
+      36
+    ]
+  },
+  {
+    "assertFocused": "Bold"
+  },
+  {
+    "assertVisible": "History f:B,I;f:I;a:R;a:R;a:L;x:D;x:D;."
+  },
+  {
+    "pointerUp": [
+      72,
+      36
+    ]
+  },
+  {
+    "assertFocused": "Bold"
+  },
+  {
+    "assertVisible": "History f:B,I;f:I;a:R;a:R;a:L;x:D;x:D;f:I,B;."
+  }
+]

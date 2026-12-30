@@ -1,0 +1,112 @@
+<template>
+  <div class="spinner" role="progressbar" :data-size="size" :data-appearance="appearance"
+    :class="{ vertical: vertical }" :aria-labelledby="has_label ? label_id : ''">
+    <span v-if="show_before" class="caption" :id="label_id">{{ label }}</span>
+    <div v-if="visible" class="ring"><div class="tail"><div class="leading"/><div class="trailing"/></div></div>
+    <span v-if="show_after" class="caption" :id="label_id">{{ label }}</span>
+  </div>
+</template>
+<script lang="rust">
+struct Props {
+    label: Option<String>,
+    label_position: Option<String>,
+    size: Option<String>,
+    appearance: Option<String>,
+    delay: Option<i32>,
+}
+struct State { label_id: String, delay_ms: u64, elapsed: bool }
+impl Default for State {
+    fn default() -> Self {
+        use std::sync::atomic::{AtomicU64, Ordering};
+        static NEXT: AtomicU64 = AtomicU64::new(1);
+        Self { delay_ms: 0, elapsed: false, label_id: format!("spinner-{}", NEXT.fetch_add(1, Ordering::Relaxed)) }
+    }
+}
+fn vertical(props: &Props) -> bool {
+    matches!(props.label_position.as_deref(), Some("above" | "below"))
+}
+fn before(props: &Props) -> bool {
+    matches!(props.label_position.as_deref(), Some("above" | "before"))
+}
+impl State {
+    fn visible(&self) -> bool { self.delay_ms == 0 || self.elapsed }
+    fn has_label(&self, props: &Props) -> bool {
+        self.visible() && props.label.as_ref().is_some_and(|s| !s.is_empty())
+    }
+    fn show_before(&self, props: &Props) -> bool { before(props) && self.has_label(props) }
+    fn show_after(&self, props: &Props) -> bool { !before(props) && self.has_label(props) }
+}
+fn mounted(state: &mut State, props: &Props, tasks: &mut Tasks<State>) {
+    props_changed(state, props, tasks);
+}
+fn props_changed(state: &mut State, props: &Props, tasks: &mut Tasks<State>) {
+    let delay = props.delay.unwrap_or_default().max(0) as u64;
+    if state.delay_ms == delay { return; }
+    tasks.cancel("reveal");
+    state.delay_ms = delay;
+    if delay > 0 && !state.elapsed {
+        tasks.after("reveal", delay, |s| s.elapsed = true).unwrap();
+    }
+}
+</script>
+<style scoped>
+.spinner {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  overflow: hidden;
+  --diameter: 32px;
+  --stroke: 3px;
+  --captionSize: 16px;
+  --captionHeight: 22px;
+  --captionWeight: 600;
+  --track: light-dark(#b4d6fa,#0e4775);
+  --ink: light-dark(#0f6cbd,#479ef5);
+  --labelInk: light-dark(#242424,#ffffff);
+}
+.vertical { flex-direction: column; }
+.spinner[data-size="extra-tiny"] { --diameter: 16px; --stroke: 2px; --captionSize: 14px; --captionHeight: 20px; --captionWeight: 400; }
+.spinner[data-size="tiny"] { --diameter: 20px; --stroke: 2px; --captionSize: 14px; --captionHeight: 20px; --captionWeight: 400; }
+.spinner[data-size="extra-small"] { --diameter: 24px; --stroke: 2px; --captionSize: 14px; --captionHeight: 20px; --captionWeight: 400; }
+.spinner[data-size="small"] { --diameter: 28px; --stroke: 2px; --captionSize: 14px; --captionHeight: 20px; --captionWeight: 400; }
+.spinner[data-size="medium"] { --diameter: 32px; }
+.spinner[data-size="large"] { --diameter: 36px; }
+.spinner[data-size="extra-large"] { --diameter: 40px; }
+.spinner[data-size="huge"] { --diameter: 44px; --stroke: 4px; --captionSize: 20px; --captionHeight: 28px; }
+.spinner[data-appearance="inverted"] { --track: rgba(255,255,255,0.2); --ink: #ffffff; --labelInk: #ffffff; }
+.caption {
+  font-family: "Segoe UI";
+  font-size: var(--captionSize);
+  line-height: var(--captionHeight);
+  font-weight: var(--captionWeight);
+  color: var(--labelInk);
+}
+.ring {
+  position: relative;
+  flex-shrink: 0;
+  width: var(--diameter);
+  height: var(--diameter);
+  mask-image: radial-gradient(closest-side, transparent calc(100% - var(--stroke) - 1px), white calc(100% - var(--stroke)) calc(100% - 1px), transparent 100%);
+  background-color: var(--track);
+  color: var(--ink);
+  animation: rotateRing 1500ms linear infinite;
+}
+.tail, .leading, .trailing { position: absolute; inset: 0; width: var(--diameter); height: var(--diameter); }
+.tail {
+  mask-image: conic-gradient(transparent 105deg, white 105deg);
+  animation: sweep 1500ms cubic-bezier(0.33,0,0.67,1) infinite;
+}
+.leading, .trailing { background-image: conic-gradient(currentColor 135deg, transparent 135deg); }
+.leading { animation: grow 1500ms cubic-bezier(0.33,0,0.67,1) infinite; }
+.trailing { animation: shrink 1500ms cubic-bezier(0.33,0,0.67,1) infinite; }
+@keyframes rotateRing { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+@keyframes sweep { 0% { transform: rotate(-135deg); } 50% { transform: rotate(0deg); } 100% { transform: rotate(225deg); } }
+@keyframes grow { 0% { transform: rotate(0deg); } 50% { transform: rotate(105deg); } 100% { transform: rotate(0deg); } }
+@keyframes shrink { 0% { transform: rotate(0deg); } 50% { transform: rotate(225deg); } 100% { transform: rotate(0deg); } }
+@media (prefers-reduced-motion: reduce) {
+  .ring { animation: rotateRing 1800ms linear infinite; }
+  .tail { animation: none; background-image: conic-gradient(transparent 120deg, currentColor 360deg); }
+  .leading, .trailing { display: none; animation: none; }
+}
+</style>

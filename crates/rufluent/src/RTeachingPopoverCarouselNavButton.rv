@@ -1,0 +1,17 @@
+<template>
+  <button type="button" class="tourDot tourCommand" role="tab" :id="dot_id" :aria-label="aria_label"
+    :value="value" :aria-selected="selection" :tabindex="order" :class="{ current: current }"/>
+</template>
+<script lang="rust">
+struct Props { aria_label: String, value: String }
+struct Inject { tour_id: String, tour_value: String }
+fn dot_id(props: &Props, ctx: &Inject) -> String { format!("{}-{}",ctx.tour_id,props.value) }
+fn current(props: &Props, ctx: &Inject) -> bool { props.value == ctx.tour_value }
+fn selection(props: &Props, ctx: &Inject) -> Option<bool> { Some(current(props,ctx)) }
+fn order(props: &Props, ctx: &Inject) -> i32 { if current(props,ctx) { 0 } else { -1 } }
+</script>
+<style scoped>
+.tourDot { width: 8px; height: 8px; padding: 0; border: none; background: light-dark(#0f6cbd4d,#115ea34d); border-radius: 4px; }
+.tourDot.current { width: 16px; background: light-dark(#0f6cbd,#115ea3); }
+.tourDot:focus-visible { outline: 2px solid light-dark(#000000,#ffffff); outline-offset: 0; }
+</style>

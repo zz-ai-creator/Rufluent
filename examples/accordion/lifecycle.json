@@ -1,0 +1,116 @@
+[
+  {
+    "assertHidden": "Flag"
+  },
+  {
+    "click": "Options"
+  },
+  {
+    "assertVisible": "Cancelled true."
+  },
+  {
+    "assertSemantics": {
+      "label": "Options",
+      "role": "Button",
+      "expanded": false
+    }
+  },
+  {
+    "assertHidden": "Flag"
+  },
+  {
+    "click": "Options"
+  },
+  {
+    "advanceMs": 300
+  },
+  {
+    "assertSemantics": {
+      "label": "Flag",
+      "role": "Button",
+      "ariaPressed": false
+    }
+  },
+  {
+    "click": "Flag"
+  },
+  {
+    "assertSemantics": {
+      "label": "Flag",
+      "role": "Button",
+      "ariaPressed": true
+    }
+  },
+  {
+    "click": "Advanced"
+  },
+  {
+    "advanceMs": 300
+  },
+  {
+    "assertVisible": "More options"
+  },
+  {
+    "assertSemantics": {
+      "label": "Options",
+      "role": "Button",
+      "expanded": true
+    }
+  },
+  {
+    "click": "Options"
+  },
+  {
+    "key": "Tab"
+  },
+  {
+    "assertFocused": "After"
+  },
+  {
+    "advanceMs": 300
+  },
+  {
+    "assertHidden": "Flag"
+  },
+  {
+    "click": "Options"
+  },
+  {
+    "advanceMs": 300
+  },
+  {
+    "assertSemantics": {
+      "label": "Flag",
+      "role": "Button",
+      "ariaPressed": false
+    }
+  },
+  {
+    "assertVisible": "Advanced"
+  },
+  {
+    "assertHidden": "More options"
+  },
+  {
+    "click": "Options"
+  },
+  {
+    "advanceMs": 50
+  },
+  {
+    "click": "Options"
+  },
+  {
+    "advanceMs": 300
+  },
+  {
+    "assertVisible": "Flag"
+  },
+  {
+    "assertSemantics": {
+      "role": "Button",
+      "label": "Options",
+      "expanded": true
+    }
+  }
+]

@@ -1,0 +1,25 @@
+<template>
+  <window title="Breadcrumbs" width="360px" height="180px">
+    <div class="page" dir="rtl">
+      <button>Before</button>
+      <RBreadcrumb focus-mode="arrow">
+        <RBreadcrumbItem><RBreadcrumbButton>Root</RBreadcrumbButton></RBreadcrumbItem>
+        <RBreadcrumbDivider/>
+        <RBreadcrumbItem><RBreadcrumbButton :disabled="true">Locked</RBreadcrumbButton></RBreadcrumbItem>
+        <RBreadcrumbDivider/>
+        <RBreadcrumbItem><RBreadcrumbButton>Folder</RBreadcrumbButton></RBreadcrumbItem>
+        <RBreadcrumbDivider/>
+        <RBreadcrumbItem><RBreadcrumbButton :current="true">Page</RBreadcrumbButton></RBreadcrumbItem>
+      </RBreadcrumb>
+      <button>After</button>
+    </div>
+  </window>
+</template>
+<script lang="rust">
+use rufluent::views::{RBreadcrumb, RBreadcrumbItem, RBreadcrumbDivider, RBreadcrumbButton};
+#[derive(Default)]
+struct State {}
+</script>
+<style scoped>
+.page { display: flex; flex-direction: column; gap: 8px; padding: 16px; height: 100%; color-scheme: light dark; background: light-dark(#ffffff,#292929); color: light-dark(#242424,#ffffff); font-family: "Segoe UI"; font-size: 14px; line-height: 20px; }
+</style>

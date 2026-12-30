@@ -1,0 +1,9 @@
+<template>
+  <slot/>
+</template>
+<script lang="rust">
+#[derive(Default)]
+struct State {}
+struct Props { value: String }
+fn provide_table_row_id(props: &Props) -> String { props.value.clone() }
+</script>

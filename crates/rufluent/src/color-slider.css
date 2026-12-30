@@ -1,0 +1,13 @@
+.slider { display: flex; position: relative; align-items: center; min-width: 200px; min-height: 32px; }
+.range { box-sizing: border-box; border: 0; padding: 0; margin: 0; width: 100%; height: 20px; opacity: 0; cursor: pointer; }
+.rail { position: absolute; width: 100%; height: 20px; border-radius: 4px; pointer-events: none; }
+.vertical { width: 20px; min-width: 0; min-height: 280px; height: 100%; }
+.vertical .range { width: 20px; height: 100%; writing-mode: vertical-lr; direction: rtl; }
+.vertical .rail { width: 20px; height: 100%; }
+.square { border-radius: 0; }
+.thumb {
+  position: absolute; box-sizing: content-box; width: 20px; height: 20px;
+  transform: translate(-50%, -50%); border: 1px solid light-dark(#707070,#999999);
+  border-radius: 10000px; box-shadow: var(--shadow4); pointer-events: none;
+}
+.range:focus-visible ~ .thumb { border: 2px solid light-dark(#000000,#ffffff); outline: 2px solid transparent; }

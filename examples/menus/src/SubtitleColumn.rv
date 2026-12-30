@@ -1,0 +1,47 @@
+<template>
+  <div class="column">
+    <RMenuList aria-label="Workspace actions">
+      <RMenuItem>
+        فتح
+        <template #subText>عرض الملفات التي شاركها أعضاء الفريق هذا الأسبوع</template>
+        <template #secondaryContent>Ctrl+O</template>
+      </RMenuItem>
+      <RMenuItem>
+        דוחות
+        <template #subText>פתיחת דוח הפעילות של כל חברי הצוות לשנת 2026 (PDF), כולל פירוט שעות העבודה של כל פרויקט לפי חודשים</template>
+        <template #secondaryContent>F1</template>
+      </RMenuItem>
+      <RMenuItem :has-submenu="true">
+        مشاركة
+        <template #subText>حدد الأشخاص الذين يمكنهم عرض هذا الملف أو تحريره في مساحة العمل المشتركة</template>
+      </RMenuItem>
+      <RMenuItem>
+        Project settings
+        <template #subText>These settings apply to everyone in the current workspace.</template>
+        <template #secondaryContent>Ctrl+K Ctrl+S</template>
+      </RMenuItem>
+      <RMenuItem :has-submenu="true">
+        העברה לתיקיית הפרויקט המשותפת
+        <template #subText>בחרו תיקייה חדשה מתוך תיקיות הצוות הזמינות בחשבון זה</template>
+      </RMenuItem>
+      <RMenuItem :disabled="true">
+        حذف النسخة المحلية
+        <template #subText>تبقى النسخة الأصلية متاحة لجميع أعضاء الفريق على الخادم</template>
+        <template #secondaryContent>Del</template>
+      </RMenuItem>
+      <RMenuItem>
+        Save
+        <template #subText>Local copy</template>
+        <template #secondaryContent>Ctrl+S</template>
+      </RMenuItem>
+    </RMenuList>
+  </div>
+</template>
+<script lang="rust">
+use rufluent::views::{RMenuList, RMenuItem};
+#[derive(Default)]
+struct State {}
+</script>
+<style scoped>
+.column { display: flex; flex-direction: column; width: 226px; }
+</style>

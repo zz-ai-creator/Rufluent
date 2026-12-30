@@ -1,0 +1,125 @@
+<template>
+  <div class="choice switch" :class="{ reverse: fluent_dir === 'rtl', on: selected, compact: compact, locked: locked, before: before, above: above }">
+    <input class="hit" type="checkbox" role="switch" :checked="selected" :id="control_id"
+      :aria-label="accessible_name" :aria-labelledby="labelled_by" :aria-describedby="described_by"
+      :required="effective_required" :disabled="native_disabled" :aria-disabled="disabled_focusable"
+      @click="guard" @keydown="guard_key" @change="changed"/>
+    <div class="track" aria-hidden="true">
+      <slot name="indicator">
+        <svg class="thumb" viewBox="0 0 20 20"><path fill="currentColor" d="M10 2a8 8 0 1 0 0 16 8 8 0 0 0 0-16"/></svg>
+      </slot>
+    </div>
+    <RLabel v-if="has_label" :html-for="control_id" :disabled="locked" :required="effective_required" :size="size">{{ label }}</RLabel>
+  </div>
+</template>
+<script lang="rust">
+use crate::views::RLabel;
+struct Props {
+    label: Option<String>,
+    aria_label: Option<String>,
+    input_id: Option<String>,
+    size: Option<String>,
+    label_position: Option<String>,
+    disabled: Option<bool>,
+    disabled_focusable: Option<bool>,
+    required: Option<bool>,
+    checked: Option<bool>,
+    default_checked: Option<bool>,
+}
+struct Inject {
+    fluent_dir: Option<String>,
+    field_id: Option<String>,
+    field_labelled_by: Option<String>,
+    field_described_by: Option<String>,
+    field_required: Option<bool>,
+}
+enum Emit { UpdateChecked(bool) }
+#[derive(Default)]
+struct State { id: String, local: Option<bool> }
+fn mounted(state: &mut State, props: &Props) {
+    use std::sync::atomic::{AtomicU64, Ordering};
+    static NEXT: AtomicU64 = AtomicU64::new(1);
+    state.id = format!("switch-{}", NEXT.fetch_add(1, Ordering::Relaxed));
+    state.local = Some(props.default_checked.unwrap_or(false));
+}
+fn control_id(state: &State, props: &Props, ctx: &Inject) -> String {
+    props.input_id.clone().or_else(|| ctx.field_id.clone()).unwrap_or_else(|| state.id.clone())
+}
+fn effective_required(props: &Props, ctx: &Inject) -> bool { props.required.or(ctx.field_required).unwrap_or(false) }
+fn labelled_by(ctx: &Inject) -> String { ctx.field_labelled_by.clone().unwrap_or_default() }
+fn described_by(ctx: &Inject) -> String { ctx.field_described_by.clone().unwrap_or_default() }
+fn accessible_name(props: &Props) -> String { props.aria_label.clone().or_else(|| props.label.clone()).unwrap_or_default() }
+fn has_label(props: &Props) -> bool { props.label.as_deref().is_some_and(|s| !s.is_empty()) }
+fn compact(props: &Props) -> bool { props.size.as_deref() == Some("small") }
+fn before(props: &Props) -> bool { has_label(props) && props.label_position.as_deref() == Some("before") }
+fn above(props: &Props) -> bool { has_label(props) && props.label_position.as_deref() == Some("above") }
+fn selected(state: &State, props: &Props) -> bool { props.checked.or(state.local).or(props.default_checked).unwrap_or(false) }
+fn locked(props: &Props) -> bool { props.disabled.unwrap_or(false) || props.disabled_focusable.unwrap_or(false) }
+fn native_disabled(props: &Props) -> bool { props.disabled.unwrap_or(false) && !props.disabled_focusable.unwrap_or(false) }
+fn guard(event: PointerEvent, props: &Props) {
+    if props.disabled_focusable.unwrap_or(false) { event.prevent_default(); }
+}
+fn guard_key(event: KeyboardEvent, props: &Props) {
+    if props.disabled_focusable.unwrap_or(false) && matches!(event.keyboard().key.as_str(), " " | "Enter") {
+        event.prevent_default();
+    }
+}
+impl State {
+    fn changed(&mut self, event: Event, props: &Props) -> Emit {
+        let next = event.target().checked.unwrap_or(false);
+        if props.checked.is_none() { self.local = Some(next); }
+        Emit::UpdateChecked(next)
+    }
+}
+</script>
+<style scoped src="./choice.css"></style>
+<style scoped>
+.choice.switch { align-items: flex-start; color: var(--colorNeutralForeground1, light-dark(#242424,#ffffff)); }
+.switch.locked { color: var(--colorNeutralForegroundDisabled, light-dark(#bdbdbd,#5c5c5c)); }
+.before { flex-direction: row-reverse; justify-content: flex-end; }
+.above { flex-direction: column-reverse; }
+.switch .hit { width: 56px; }
+.above .hit { left: 0; right: auto; top: auto; bottom: 0; height: 28px; width: 100%; }
+.above:dir(rtl) .hit { left: auto; right: 0; }
+.compact .hit { width: 48px; }
+.switch > :deep(label) { margin: 0; }
+.above > :deep(label), .above.reverse > :deep(label) { width: 100%; box-sizing: content-box; padding: 4px 8px; }
+.track {
+  display: flex;
+  flex-shrink: 0;
+  box-sizing: border-box;
+  width: 40px;
+  height: 20px;
+  margin: 8px;
+  border-radius: 10000px;
+  border: 1px solid var(--stroke);
+  color: var(--stroke);
+  background-color: transparent;
+  pointer-events: none;
+  transition: background-color 200ms cubic-bezier(.33,0,.67,1), border-color 200ms cubic-bezier(.33,0,.67,1), color 200ms cubic-bezier(.33,0,.67,1);
+}
+.above .track { margin-top: 0; }
+.compact .track { width: 32px; height: 16px; }
+.on .track { border-color: var(--colorTransparentStroke, transparent); color: var(--colorNeutralForegroundInverted, light-dark(#ffffff,#242424)); background-color: var(--accent); }
+.on:hover .track, .on:active .track { border-color: var(--colorTransparentStrokeInteractive, transparent); }
+.locked .track { border-color: var(--colorNeutralStrokeDisabled, light-dark(#e0e0e0,#424242)); color: var(--colorNeutralForegroundDisabled, light-dark(#bdbdbd,#5c5c5c)); }
+.locked.on .track { border-color: var(--colorTransparentStrokeDisabled, transparent); background-color: var(--colorNeutralBackgroundDisabled, light-dark(#f0f0f0,#141414)); }
+.thumb {
+  width: 18px;
+  height: 18px;
+  transform: translateX(0px);
+  transition: transform 200ms cubic-bezier(.33,0,.67,1);
+}
+.compact .thumb { width: 14px; height: 14px; }
+.on .thumb { transform: translateX(20px); }
+.on.compact .thumb { transform: translateX(16px); }
+/* Keep the knob inside its track when a local dir overrides the provider. */
+.track:dir(rtl), .reverse .track { flex-direction: row-reverse; }
+.reverse .track:dir(rtl) { flex-direction: row; }
+.on.reverse .thumb { transform: translateX(-20px); }
+.on.compact.reverse .thumb { transform: translateX(-16px); }
+@media (prefers-reduced-motion: reduce) {
+  .track { transition: background-color 0.01ms cubic-bezier(.33,0,.67,1), border-color 0.01ms cubic-bezier(.33,0,.67,1), color 0.01ms cubic-bezier(.33,0,.67,1); }
+  .thumb { transition: transform 0.01ms cubic-bezier(.33,0,.67,1); }
+}
+</style>

@@ -1,0 +1,45 @@
+<template>
+  <div class="column">
+    <RCard aria-label="Project">
+      <template #floatingAction><RButton>Pin</RButton></template>
+      <RCardPreview>
+        <template #logo><div class="logoTile"/></template>
+        <div class="cover"/>
+      </RCardPreview>
+      <div>Project</div>
+    </RCard>
+    <RCard aria-label="Review" orientation="horizontal" size="small" appearance="outline">
+      <RCardPreview class="side">
+        <template #logo><div class="logoTile"/></template>
+        <div class="landscape"/>
+      </RCardPreview>
+      <div>Review</div>
+    </RCard>
+    <RCard aria-label="Plan" size="large" appearance="filled-alternative">
+      <div>Plan</div>
+      <RCardPreview>
+        <template #logo><div class="logoTile"/></template>
+        <div class="landscape"/>
+      </RCardPreview>
+    </RCard>
+    <RCard aria-label="Map" size="small">
+      <template #floatingAction><RButton>View</RButton></template>
+      <RCardPreview>
+        <template #logo><div class="logoTile"/></template>
+        <div class="cover"/>
+      </RCardPreview>
+    </RCard>
+  </div>
+</template>
+<script lang="rust">
+use rufluent::views::{RButton, RCard, RCardPreview};
+#[derive(Default)]
+struct State {}
+</script>
+<style scoped>
+.column { display: flex; flex-direction: column; gap: 16px; width: 280px; }
+.logoTile { width: 32px; height: 32px; background: #ffb900; }
+.cover { height: 88px; background: #005a9e; }
+.side { width: 96px; }
+.landscape { height: 72px; background: #038387; }
+</style>

@@ -1,0 +1,115 @@
+<template>
+  <div role="toolbar" :id="bar_id" class="toolbar" :class="{ column: vertical }" :data-size="size"
+    :aria-label="aria_label" :aria-orientation="orientation"
+    @focusin="entered" @keydown="navigate" @click="pick"><slot/></div>
+</template>
+<script lang="rust">
+struct Props { aria_label: Option<String>, vertical: Option<bool>, size: Option<String>,
+    checked_values: Option<Vec<(String,String)>>,
+    default_checked_values: Option<Vec<(String,String)>>,
+}
+struct State { bar_id: String, current: Option<String>, local: Vec<(String,String)> }
+impl Default for State {
+    fn default() -> Self {
+        use std::sync::atomic::{AtomicU64, Ordering};
+        static NEXT: AtomicU64 = AtomicU64::new(1);
+        Self {
+            bar_id: format!("toolbar-{}", NEXT.fetch_add(1, Ordering::Relaxed)),
+            current: None,
+            local: Vec::new(),
+        }
+    }
+}
+enum Emit { CheckedValueChange(String, Vec<String>) }
+fn mounted(state: &mut State, props: &Props, tasks: &mut Tasks<State>) {
+    state.local = props.default_checked_values.clone().unwrap_or_default();
+    // Slot content can change while focus is outside the toolbar.
+    let doc = tasks.host().document();
+    let watch = std::rc::Rc::new(std::cell::RefCell::new(None));
+    let subscription = watch.clone();
+    tasks.after_frame("observe", move |st| {
+        if let Some(bar) = doc.get_element_by_id(&st.bar_id) {
+            *subscription.borrow_mut() = bar.observe(ruvue_runtime::app::ObservationKind::Subtree {
+                attribute_filter: vec!["disabled".into()],
+            });
+        }
+    }).unwrap();
+    let doc = tasks.host().document();
+    tasks.on_web_ready("commands", &[ruvue_runtime::tasks::WebSource::Layout], move |st| {
+        if !watch.borrow().as_ref().is_some_and(|observer| observer.take_record().is_some()) { return; }
+        let Some(id) = st.current.as_deref() else { return; };
+        let Some(bar) = doc.get_element_by_id(&st.bar_id) else { return; };
+        if doc.get_element_by_id(id).is_none_or(|item| item.disabled() || !bar.contains(&item)) {
+            st.current = None;
+        }
+    }).unwrap();
+}
+fn provide_toolbar_size(props: &Props) -> Option<String> { props.size.clone() }
+fn provide_toolbar_vertical(props: &Props) -> bool { props.vertical.unwrap_or(false) }
+fn orientation(props: &Props) -> String {
+    if provide_toolbar_vertical(props) { "vertical" } else { "horizontal" }.into()
+}
+impl State {
+    fn provide_toolbar_stop(&self) -> Option<String> { self.current.clone() }
+    fn provide_toolbar_values(&self, props: &Props) -> Option<Vec<(String,String)>> {
+        Some(props.checked_values.as_ref().unwrap_or(&self.local).clone())
+    }
+    fn pick(&mut self, event: PointerEvent, props: &Props) -> Vec<Emit> {
+        for target in event.composed_path() {
+            let Some(node) = target.as_element() else { continue; };
+            if node.matches(".toolbar").unwrap_or(false) { break; }
+            if node.disabled() || !node.matches(".commandStop").unwrap_or(false) { continue; }
+            let (Some(name), Some(value)) = (node.get_attribute("name"),node.get_attribute("value")) else { break; };
+            if name.is_empty() || value.is_empty() { break; }
+            let mut next = props.checked_values.as_ref().unwrap_or(&self.local).clone();
+            if node.get_attribute("role").as_deref() == Some("radio") {
+                next.retain(|(group,_)| group != &name);
+                next.push((name.clone(),value));
+            } else if let Some(i) = next.iter().position(|(group,v)| group == &name && v == &value) {
+                next.remove(i);
+            } else {
+                next.push((name.clone(),value));
+            }
+            let values = next.iter().filter(|(group,_)| group == &name).map(|(_,v)|v.clone()).collect();
+            if props.checked_values.is_none() { self.local = next; }
+            return vec![Emit::CheckedValueChange(name, values)];
+        }
+        vec![]
+    }
+    fn entered(&mut self, _event: FocusEvent, tasks: &mut Tasks<Self>) {
+        self.current = tasks.host().document().active_element()
+            .filter(|node| node.matches(".commandStop").unwrap_or(false))
+            .map(|node| node.id().to_string());
+    }
+    fn navigate(&mut self, event: KeyboardEvent, tasks: &mut Tasks<Self>) {
+        if event.default_prevented() { return; }
+        let key = event.keyboard().key.as_str();
+        let Some(active) = tasks.host().document().active_element() else { return; };
+        let Ok(Some(bar)) = active.closest(".toolbar") else { return; };
+        let Ok(items) = bar.query_selector_all(".commandStop") else { return; };
+        let items: Vec<_> = items.iter().filter(|item| !item.disabled()).collect();
+        let Some(i) = items.iter().position(|item| item.id() == active.id()) else { return; };
+        let n = items.len();
+        let next = match key {
+            "Home" => 0,
+            "End" => n - 1,
+            "ArrowUp" => (i + n - 1) % n,
+            "ArrowDown" => (i + 1) % n,
+            "ArrowLeft" | "ArrowRight" => {
+                if (key == "ArrowLeft") != bar.matches(":dir(rtl)").unwrap_or(false) {
+                    (i + n - 1) % n
+                } else { (i + 1) % n }
+            }
+            _ => return,
+        };
+        event.prevent_default();
+        items[next].focus();
+    }
+}
+</script>
+<style scoped>
+.toolbar { display: flex; align-items: center; padding: 4px 8px; }
+[data-size="small"] { padding: 0 4px; }
+[data-size="large"] { padding: 4px 20px; }
+.toolbar.column { align-self: flex-start; flex-direction: column; padding: 4px 8px; }
+</style>

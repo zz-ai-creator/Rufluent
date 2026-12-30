@@ -1,0 +1,43 @@
+<template>
+  <img class="image" :src="src" :alt="alt" :data-fit="fit" :data-shape="shape"
+    :class="{ full: full, block: block, bordered: bordered, shadow: shadow }"
+    :style="{ width: image_width, height: image_height }"/>
+</template>
+<script lang="rust">
+struct Props {
+    src: String,
+    alt: String,
+    width: Option<i32>,
+    height: Option<i32>,
+    fit: Option<String>,
+    shape: Option<String>,
+    block: Option<bool>,
+    bordered: Option<bool>,
+    shadow: Option<bool>,
+}
+fn full(props: &Props) -> bool {
+    props.width.is_none() && props.height.is_none()
+        && !matches!(props.fit.as_deref(), None | Some("default" | ""))
+}
+fn image_width(props: &Props) -> String {
+    props.width.map(|n| format!("{n}px")).unwrap_or_default()
+}
+fn image_height(props: &Props) -> String {
+    props.height.map(|n| format!("{n}px")).unwrap_or_default()
+}
+</script>
+<style scoped>
+.image { display: inline-block; box-sizing: border-box; border-radius: 0; }
+.block { width: 100%; }
+.full { width: 100%; height: 100%; }
+.bordered { border: 1px solid light-dark(#d1d1d1,#666666); }
+.shadow {
+  box-shadow: 0 0 2px light-dark(#0000001f,#0000003d), 0 2px 4px light-dark(#00000024,#00000047);
+}
+[data-shape="circular"] { border-radius: 10000px; }
+[data-shape="rounded"] { border-radius: 4px; }
+[data-fit="center"] { object-fit: none; object-position: center; }
+[data-fit="none"] { object-fit: none; object-position: left top; }
+[data-fit="contain"] { object-fit: contain; object-position: center; }
+[data-fit="cover"] { object-fit: cover; object-position: center; }
+</style>

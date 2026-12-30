@@ -1,0 +1,15 @@
+<template>
+  <RMenu>
+    <template #trigger>Actions</template>
+    <RMenuList aria-label="File actions">
+      <RMenuItem>مشاركة</RMenuItem>
+      <RMenuItem>שינוי שם<template #secondaryContent>F2</template></RMenuItem>
+      <RMenuItem :disabled="true">Delete</RMenuItem>
+    </RMenuList>
+  </RMenu>
+</template>
+<script lang="rust">
+use rufluent::views::{RMenu, RMenuList, RMenuItem};
+#[derive(Default)]
+struct State {}
+</script>

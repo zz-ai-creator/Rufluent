@@ -1,0 +1,64 @@
+<template>
+  <window width="480px" height="520px" title="Combobox interleaving">
+    <RFluentProvider>
+      <div class="page" @click.capture="clicked">
+        <RButton>Before</RButton>
+        <RCombobox :disabled="locked" aria-label="Colors" placeholder="Choose a color" @input.capture="track" @open-change="opened" @option-select="record">
+          <ROption value="A">Amber</ROption>
+          <ROption value="B">Blue</ROption>
+          <ROption value="C" disabled>Coral</ROption>
+          <ROption value="D">Denim</ROption>
+        </RCombobox>
+        <RButton>After</RButton>
+        <span>History {{ history }}.</span>
+        <span>Clicks {{ clicks }}.</span>
+      </div>
+    </RFluentProvider>
+  </window>
+</template>
+<script lang="rust">
+use rufluent::views::{RButton,RFluentProvider,RCombobox,ROption};
+#[derive(Default)]
+struct State {
+    locked: bool,
+    history: String,
+    clicks: i32,
+}
+fn mounted(_state: &mut State, tasks: &mut Tasks<State>) {
+    tasks.listen_document("activate", "keydown", true, "activate").unwrap();
+}
+impl State {
+    // Drive DOM click without a pointer press or an implicit focus change.
+    fn activate(&mut self, event: KeyboardEvent, tasks: &mut Tasks<Self>) {
+        if !event.keyboard().modifiers.ctrl_key { return; }
+        let selector = match event.keyboard().key.as_str() {
+            "g" => { event.prevent_default(); self.locked = !self.locked; return; }
+            "j" => "button.arrow",
+            _ => return,
+        };
+        event.prevent_default();
+        let element = tasks.host().document().query_selector(selector).unwrap().unwrap();
+        element.click();
+    }
+
+    fn clicked(&mut self, event: PointerEvent) {
+        for part in event.composed_path() {
+            let Some(node) = part.as_element() else { continue; };
+            if node.matches("button.arrow").unwrap_or(false) {
+                self.clicks += 1;
+                break;
+            }
+        }
+    }
+    fn track(&mut self, event: InputEvent) {
+        self.history.push_str(&format!("({})", event.target().value.as_deref().unwrap_or_default()));
+    }
+    fn opened(&mut self, open: bool) { self.history.push(if open { '+' } else { '-' }); }
+    fn record(&mut self, _value: String, items: Vec<String>) {
+        self.history.push_str(&format!("[{}]",items.concat()));
+    }
+}
+</script>
+<style scoped>
+.page { display: flex; flex-direction: column; align-items: flex-start; padding: 24px; gap: 16px; }
+</style>

@@ -1,0 +1,346 @@
+<template>
+  <div class="treeHost">
+    <div v-if="visible" :id="tree_id" :role="tree_role" :aria-label="aria_label"
+         class="tree" :class="{ subtree: nested }" :aria-multiselectable="multi"
+         @change="changed" @focusin="entered" @keydown="navigate" @click="clicked">
+      <slot/>
+    </div>
+  </div>
+</template>
+<script lang="rust">
+struct Props {
+    selection_mode: Option<String>,
+    checked_items: Option<Vec<String>>,
+    aria_label: Option<String>,
+    size: Option<String>,
+    open_items: Option<Vec<String>>,
+    default_open_items: Option<Vec<String>>,
+}
+struct Inject {
+    parent_mode: Option<String>,
+    parent_checked: Option<Vec<String>>,
+    parent_level: Option<i32>,
+    parent_open: Option<bool>,
+    parent_size: Option<String>,
+    parent_items: Option<Vec<String>>,
+    parent_delegated: Option<bool>,
+    parent_stop: Option<String>,
+}
+struct State {
+    tree_id: String,
+    local: Option<Vec<String>>,
+    delegated: bool,
+    current: Option<String>,
+}
+impl Default for State {
+    fn default() -> Self {
+        use std::sync::atomic::{AtomicU64, Ordering};
+        static NEXT: AtomicU64 = AtomicU64::new(1);
+        Self {
+            tree_id: format!("tree-{}", NEXT.fetch_add(1, Ordering::Relaxed)),
+            local: None,
+            delegated: false,
+            current: None,
+        }
+    }
+}
+fn mounted(state: &mut State, props: &Props, tasks: &mut Tasks<State>) {
+    state.local = Some(props.default_open_items.clone().unwrap_or_default());
+    let doc = tasks.host().document();
+    tasks
+        .after_frame("initial", move |state| {
+            let Some(root) = doc.get_element_by_id(&state.tree_id) else {
+                return;
+            };
+            if root.matches(".subtree").unwrap_or(false) || state.current.is_some() {
+                return;
+            }
+            if root.query_selector(".treeReset").ok().flatten()
+                .is_some_and(|reset| reset.query_selector(".treeItem").ok().flatten().is_some())
+            {
+                state.delegated = true;
+            } else if let Ok(Some(first)) = root.query_selector(".treeItem") {
+                state.current = first.get_attribute("data-value");
+            }
+        })
+        .expect("initial tree focus");
+}
+enum Emit {
+    CheckedChange(String, bool),
+    UpdateCheckedItems(Vec<String>),
+    OpenChange(String, bool),
+    UpdateOpenItems(Vec<String>),
+}
+fn nested(ctx: &Inject) -> bool {
+    ctx.parent_level.is_some()
+}
+fn visible(ctx: &Inject) -> bool {
+    ctx.parent_open.unwrap_or(true)
+}
+fn tree_role(ctx: &Inject) -> String {
+    if nested(ctx) { "group" } else { "tree" }.into()
+}
+fn provide_tree_mode(props: &Props, ctx: &Inject) -> Option<String> {
+    ctx.parent_mode
+        .clone()
+        .or_else(|| props.selection_mode.clone())
+}
+fn provide_tree_checked(props: &Props, ctx: &Inject) -> Option<Vec<String>> {
+    ctx.parent_checked
+        .clone()
+        .or_else(|| props.checked_items.clone())
+}
+fn multi(props: &Props, ctx: &Inject) -> Option<bool> {
+    (!nested(ctx) && props.selection_mode.as_deref() == Some("multiselect")).then_some(true)
+}
+fn provide_tree_level(ctx: &Inject) -> i32 {
+    ctx.parent_level.unwrap_or(0) + 1
+}
+fn provide_tree_size(props: &Props, ctx: &Inject) -> Option<String> {
+    ctx.parent_size.clone().or_else(|| props.size.clone())
+}
+impl State {
+    fn provide_tree_items(&self, props: &Props, ctx: &Inject) -> Option<Vec<String>> {
+        ctx.parent_items
+            .clone()
+            .or_else(|| props.open_items.clone())
+            .or_else(|| self.local.clone())
+            .or_else(|| props.default_open_items.clone())
+            .or_else(|| Some(Vec::new()))
+    }
+    fn provide_tree_delegated(&self, ctx: &Inject) -> bool {
+        ctx.parent_delegated.unwrap_or(self.delegated)
+    }
+    fn provide_tree_stop(&self, ctx: &Inject) -> Option<String> {
+        if nested(ctx) {
+            ctx.parent_stop.clone()
+        } else {
+            self.current.clone()
+        }
+    }
+    fn entered(&mut self, _event: FocusEvent, ctx: &Inject, tasks: &mut Tasks<Self>) {
+        if nested(ctx) {
+            return;
+        }
+        if let Some(active) = tasks.host().document().active_element() {
+            if active.matches(".treeItem").unwrap_or(false) {
+                let root = tasks.host().document().get_element_by_id(&self.tree_id);
+                self.delegated = active.closest(".treeReset").ok().flatten()
+                    .is_some_and(|reset| root.is_some_and(|tree| tree.contains(&reset)));
+                self.current = active.get_attribute("data-value");
+            }
+        }
+    }
+    fn toggle(&mut self, value: String, props: &Props, ctx: &Inject) -> Vec<Emit> {
+        let mut items = self.provide_tree_items(props, ctx).unwrap_or_default();
+        let open = !items.contains(&value);
+        if open {
+            items.push(value.clone());
+        } else {
+            items.retain(|v| v != &value);
+        }
+        if props.open_items.is_none() {
+            self.local = Some(items.clone());
+        }
+        vec![Emit::OpenChange(value, open), Emit::UpdateOpenItems(items)]
+    }
+    fn request_check(&self, props: &Props, value: String, checked: bool) -> Vec<Emit> {
+        let mut items = props.checked_items.clone().unwrap_or_default();
+        if props.selection_mode.as_deref() == Some("single") {
+            if items.contains(&value) {
+                return vec![];
+            }
+            items.clear();
+        }
+        items.retain(|x| x != &value);
+        if checked {
+            items.push(value.clone());
+        }
+        vec![
+            Emit::CheckedChange(value, checked),
+            Emit::UpdateCheckedItems(items),
+        ]
+    }
+    fn changed(&mut self, event: Event, props: &Props, ctx: &Inject) -> Vec<Emit> {
+        if nested(ctx) {
+            return vec![];
+        }
+        let Some(node) = event.target().as_element() else {
+            return vec![];
+        };
+        let Ok(Some(selector)) = node.closest(".selector") else {
+            return vec![];
+        };
+        let Ok(Some(item)) = selector.closest(".treeItem") else {
+            return vec![];
+        };
+        let Some(value) = item.get_attribute("data-value") else {
+            return vec![];
+        };
+        self.request_check(props, value, event.target().checked.unwrap_or(false))
+    }
+    fn clicked(&mut self, event: PointerEvent, props: &Props, ctx: &Inject) -> Vec<Emit> {
+        if nested(ctx) || event.default_prevented() {
+            return vec![];
+        }
+        let outer = event.composed_path().iter().any(|part| {
+            part.as_element().is_some_and(|el| el.matches(".treeReset").unwrap_or(false)
+                && el.closest(".tree").ok().flatten().is_some_and(|tree| tree.id() == self.tree_id))
+        });
+        let mut reset = outer;
+        for part in event.composed_path() {
+            let Some(item) = part.as_element() else {
+                continue;
+            };
+            if reset {
+                if item.matches(".treeReset").unwrap_or(false) {
+                    reset = false;
+                }
+                continue;
+            }
+            if item.matches(".selector").unwrap_or(false) {
+                break;
+            }
+            if item.matches(".treeItem").unwrap_or(false) {
+                if outer {
+                    item.focus();
+                }
+                if item.get_attribute("aria-expanded").is_none() {
+                    break;
+                }
+                if let Some(value) = item.get_attribute("data-value") {
+                    return self.toggle(value, props, ctx);
+                }
+                break;
+            }
+        }
+        vec![]
+    }
+    fn navigate(
+        &mut self,
+        event: KeyboardEvent,
+        props: &Props,
+        ctx: &Inject,
+        tasks: &mut Tasks<Self>,
+    ) -> Vec<Emit> {
+        if nested(ctx) || event.default_prevented() {
+            return vec![];
+        }
+        let Some(item) = tasks.host().document().active_element() else {
+            return vec![];
+        };
+        if !item.matches(".treeItem").unwrap_or(false) {
+            return vec![];
+        }
+        let Some(value) = item.get_attribute("data-value") else {
+            return vec![];
+        };
+        let Some(root) = tasks.host().document().get_element_by_id(&self.tree_id) else {
+            return vec![];
+        };
+        let Ok(rows) = root.query_selector_all(".treeItem") else {
+            return vec![];
+        };
+        let Some(i) = rows
+            .iter()
+            .position(|el| el.is_same_node(&item))
+        else {
+            return vec![];
+        };
+        let key = event.keyboard().key.as_str();
+        let modifiers = event.keyboard().modifiers;
+        if modifiers.alt_key && matches!(key, "ArrowLeft" | "ArrowRight") {
+            return vec![];
+        }
+        if key.len() == 1
+            && (key.as_bytes()[0].is_ascii_alphanumeric() || key == "_")
+            && !modifiers.alt_key
+            && !modifiers.ctrl_key
+            && !modifiers.meta_key
+        {
+            let needle = key.to_ascii_lowercase();
+            for row in rows[i + 1..].iter().chain(&rows[..=i]) {
+                if row
+                    .text_content()
+                    .trim_start()
+                    .to_ascii_lowercase()
+                    .starts_with(&needle)
+                {
+                    row.focus();
+                    break;
+                }
+            }
+            return vec![];
+        }
+        if key == " "
+            && matches!(
+                props.selection_mode.as_deref(),
+                Some("single" | "multiselect")
+            )
+        {
+            event.prevent_default();
+            if let Ok(Some(input)) = item.query_selector(".selector input") {
+                input.click();
+            }
+            return vec![];
+        }
+        let expanded = item.get_attribute("aria-expanded");
+        let next = match key {
+            "Home" => Some(0),
+            "End" => Some(rows.len() - 1),
+            "ArrowUp" => i.checked_sub(1),
+            "ArrowDown" => Some(i + 1),
+            "Enter" => {
+                event.prevent_default();
+                item.click();
+                return vec![];
+            }
+            "ArrowRight" | "ArrowLeft" => {
+                let forward = (key == "ArrowRight") != root.matches(":dir(rtl)").unwrap_or(false);
+                if expanded.as_deref() == Some(if forward { "false" } else { "true" }) {
+                    event.prevent_default();
+                    return self.toggle(value, props, ctx);
+                }
+                if forward {
+                    if item
+                        .get_attribute("aria-posinset")
+                        .is_some_and(|p| !p.is_empty())
+                    {
+                        let level = item
+                            .get_attribute("aria-level")
+                            .and_then(|s| s.parse::<i32>().ok());
+                        let child = rows.get(i + 1).is_some_and(|row| {
+                            row.get_attribute("aria-posinset").as_deref() == Some("1")
+                                && row
+                                    .get_attribute("aria-level")
+                                    .and_then(|s| s.parse::<i32>().ok())
+                                    == level.map(|n| n + 1)
+                        });
+                        (expanded.is_some() && child).then_some(i + 1)
+                    } else {
+                        expanded.is_some().then_some(i + 1)
+                    }
+                } else if let Some(parent) =
+                    item.get_attribute("data-parent").filter(|v| !v.is_empty())
+                {
+                    rows.iter()
+                        .position(|row| row.get_attribute("data-value").as_ref() == Some(&parent))
+                } else {
+                    (0..i).rev().find(|&j| rows[j].contains(&item))
+                }
+            }
+            _ => return vec![],
+        };
+        event.prevent_default();
+        if let Some(node) = next.and_then(|j| rows.get(j)) {
+            node.focus();
+        }
+        vec![]
+    }
+}
+</script>
+<style scoped>
+.treeHost { display: flex; flex-direction: column; }
+.tree { display: flex; flex-direction: column; row-gap: 2px; }
+.subtree { padding-top: 2px; will-change: transform; }
+</style>

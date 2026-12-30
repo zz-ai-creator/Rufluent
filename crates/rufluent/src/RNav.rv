@@ -1,0 +1,66 @@
+<template>
+  <div class="nav" @click="select"><slot/></div>
+</template>
+<script lang="rust">
+struct Props {
+    multiple: Option<bool>, default_open_categories: Option<Vec<String>>, open_categories: Option<Vec<String>>,
+    selected_category_value: Option<String>, default_selected_category_value: Option<String>,
+    density: Option<String>, selected_value: Option<String>, default_selected_value: Option<String> }
+enum Emit { UpdateOpenCategories(Vec<String>), NavCategoryItemToggle(String), UpdateSelectedCategoryValue(String), UpdateSelectedValue(String), NavItemSelect(String) }
+#[derive(Default)]
+struct State { local: Option<String>, category: Option<String>, opened: Option<Vec<String>> }
+fn mounted(state: &mut State, props: &Props) { state.local = props.default_selected_value.clone();
+    state.category = props.default_selected_category_value.clone();
+    state.opened = Some(initial(props)); }
+fn initial(props: &Props) -> Vec<String> {
+    let mut values = props.default_open_categories.clone().unwrap_or_default();
+    if props.multiple == Some(false) { values.truncate(1); }
+    values
+}
+fn provide_nav_density(props: &Props) -> Option<String> { props.density.clone() }
+impl State {
+    fn provide_nav_category(&self, props: &Props) -> Option<String> {
+        props.selected_category_value.clone().or_else(|| self.category.clone())
+    }
+    fn provide_nav_open(&self, props: &Props) -> Option<Vec<String>> {
+        props.open_categories.clone().or_else(|| self.opened.clone()).or_else(|| Some(initial(props)))
+    }
+    fn toggle_category(&mut self, props: &Props, id: String) -> Vec<Emit> {
+        let mut next = self.provide_nav_open(props).unwrap_or_default();
+        if let Some(i) = next.iter().position(|v| v == &id) {
+            next.remove(i);
+        } else {
+            if props.multiple == Some(false) { next.clear(); }
+            next.push(id.clone());
+        }
+        if props.open_categories.is_none() { self.opened = Some(next.clone()); }
+        vec![Emit::NavCategoryItemToggle(id), Emit::UpdateOpenCategories(next)]
+    }
+    fn provide_nav_selected(&self, props: &Props) -> Option<String> {
+        props.selected_value.clone().or_else(|| self.local.clone())
+    }
+    fn select(&mut self, event: PointerEvent, props: &Props) -> Vec<Emit> {
+        if event.default_prevented() { return vec![]; }
+        for target in event.composed_path() {
+            let Some(node) = target.as_element() else { continue; };
+            if node.matches(".nav").unwrap_or(false) { break; }
+            if node.matches(".navItem").unwrap_or(false) {
+                if let Some(id) = node.get_attribute("data-value") {
+                    if node.matches(".categoryToggle").unwrap_or(false) {
+                        return self.toggle_category(props, id);
+                    }
+                    let category = node.closest(".navCategory").ok().flatten()
+                        .and_then(|parent| parent.get_attribute("data-value")).unwrap_or_default();
+                    if props.selected_category_value.is_none() { self.category = Some(category.clone()); }
+                    if props.selected_value.is_none() { self.local = Some(id.clone()); }
+                    return vec![Emit::UpdateSelectedCategoryValue(category), Emit::UpdateSelectedValue(id.clone()), Emit::NavItemSelect(id)];
+                }
+            }
+        }
+        vec![]
+    }
+}
+</script>
+<style scoped>
+.nav { display: flex; flex-direction: column; }
+</style>

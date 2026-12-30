@@ -1,0 +1,19 @@
+<template>
+  <slot/>
+</template>
+<script lang="rust">
+#[derive(Default)]
+struct State {}
+struct Props {
+    selected_value: Option<String>, size: Option<String>, appearance: Option<String>,
+    disabled: Option<bool>, vertical: Option<bool>,
+}
+fn provide_tab_appearance(props: &Props) -> String { props.appearance.clone().unwrap_or_else(|| "transparent".into()) }
+fn provide_tab_vertical(props: &Props) -> bool { props.vertical.unwrap_or(false) }
+fn provide_tab_size(props: &Props) -> String { props.size.clone().unwrap_or_else(|| "medium".into()) }
+fn provide_tab_disabled(props: &Props) -> bool { props.disabled.unwrap_or(false) }
+fn provide_tab_value(props: &Props) -> Option<String> { props.selected_value.clone() }
+fn provide_tab_stop() -> String { String::new() }
+fn provide_tab_start() -> String { String::new() }
+fn provide_tab_managed() -> bool { false }
+</script>

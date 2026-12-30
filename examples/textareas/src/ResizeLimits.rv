@@ -1,0 +1,34 @@
+<template>
+  <window title="Textarea resize" width="1016px" height="1080px">
+    <div class="stack">
+      <div class="row">
+        <div class="item"><RTextarea size="small" label="small-none" resize="none"/></div>
+        <div class="item"><RTextarea size="small" label="small-horizontal" resize="horizontal"/></div>
+        <div class="item"><RTextarea size="small" label="small-vertical" resize="vertical"/></div>
+        <div class="item"><RTextarea size="small" label="small-both" resize="both"/></div>
+      </div>
+      <div class="row">
+        <div class="item"><RTextarea size="medium" label="medium-none" resize="none"/></div>
+        <div class="item"><RTextarea size="medium" label="medium-horizontal" resize="horizontal"/></div>
+        <div class="item"><RTextarea size="medium" label="medium-vertical" resize="vertical"/></div>
+        <div class="item"><RTextarea size="medium" label="medium-both" resize="both"/></div>
+      </div>
+      <div class="row">
+        <div class="item"><RTextarea size="large" label="large-none" resize="none"/></div>
+        <div class="item"><RTextarea size="large" label="large-horizontal" resize="horizontal"/></div>
+        <div class="item"><RTextarea size="large" label="large-vertical" resize="vertical"/></div>
+        <div class="item"><RTextarea size="large" label="large-both" resize="both"/></div>
+      </div>
+    </div>
+  </window>
+</template>
+<script lang="rust">
+use rufluent::views::RTextarea;
+#[derive(Default)]
+struct State {}
+</script>
+<style scoped>
+.stack { display: flex; flex-direction: column; height: 100%; color-scheme: light dark; background: light-dark(#ffffff,#292929); }
+.row { display: flex; gap: 40px; padding: 16px; height: 360px; box-sizing: border-box; }
+.item { min-width: 200px; }
+</style>

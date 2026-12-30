@@ -1,0 +1,12 @@
+<template>
+  <h3 class="section" :class="{ reverse: fluent_dir === 'rtl' }"><slot/></h3>
+</template>
+<script lang="rust">
+struct Inject { fluent_dir: Option<String> }
+#[derive(Default)]
+struct State {}
+</script>
+<style scoped>
+.section { margin: 8px 0; margin-inline-start: 10px; text-align: left; font-family: "Segoe UI"; font-weight: 600; font-size: 12px; line-height: 16px; }
+.section.reverse { text-align: right; }
+</style>

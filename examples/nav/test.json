@@ -1,0 +1,11 @@
+[
+  {"key":"Tab"}, {"assertFocused":"Before"},
+  {"key":"Tab"}, {"assertFocused":"Home"},
+  {"key":"ArrowDown"}, {"assertFocused":"Home"},
+  {"key":"Tab"}, {"assertFocused":"Reports"},
+  {"key":"Enter"}, {"assertVisible":"Requests R."},
+  {"key":"Space"}, {"assertVisible":"Requests RR."},
+  {"key":"Tab"}, {"assertFocused":"Settings"},
+  {"key":"Enter"}, {"assertVisible":"Requests RRS."},
+  {"key":"Tab"}, {"assertFocused":"After"}
+]

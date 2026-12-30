@@ -1,0 +1,47 @@
+[
+  {
+    "assertVisible": "Quarterly report"
+  },
+  {
+    "key": "Tab"
+  },
+  {
+    "assertFocused": "Pin"
+  },
+  {
+    "key": "Tab"
+  },
+  {
+    "assertFocused": "Open"
+  },
+  {
+    "key": "Enter"
+  },
+  {
+    "assertVisible": "History O."
+  },
+  {
+    "key": "Tab"
+  },
+  {
+    "assertFocused": "Save"
+  },
+  {
+    "key": "Tab"
+  },
+  {
+    "assertFocused": "Edit"
+  },
+  {
+    "key": "Tab"
+  },
+  {
+    "assertFocused": "Share"
+  },
+  {
+    "key": "Tab"
+  },
+  {
+    "assertFocused": "Read"
+  }
+]

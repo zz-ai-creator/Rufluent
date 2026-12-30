@@ -1,0 +1,11 @@
+<template>
+  <RDivider class="navDivider" appearance="strong"/>
+</template>
+<script lang="rust">
+use crate::views::RDivider;
+#[derive(Default)]
+struct State {}
+</script>
+<style scoped>
+.navDivider { flex-grow: 0; margin: 4px 0; }
+</style>

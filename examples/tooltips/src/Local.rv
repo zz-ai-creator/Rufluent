@@ -1,0 +1,28 @@
+<template>
+  <window title="Local" width="480px" height="320px">
+    <div class="page">
+      <div class="row">
+        <RTooltip relationship="description" content="Save changes" :show-delay="80" :hide-delay="120"
+          @visible-change="request">
+          <template #default="trigger"><RButton v-bind="trigger" @click="allow()">Save</RButton></template>
+        </RTooltip>
+        <RButton @click="external()">External</RButton>
+      </div>
+      <span>Log {{ log }}.</span>
+    </div>
+  </window>
+</template>
+<script lang="rust">
+use rufluent::views::{RButton, RTooltip};
+#[derive(Default)]
+struct State { log: String, shown: bool, accept: bool }
+impl State {
+    fn allow(&mut self) { self.log.push('A'); self.accept = !self.accept; }
+    fn external(&mut self) { self.log.push('X'); self.shown = !self.shown; }
+    fn request(&mut self, next: bool) { self.log.push(if next { 'O' } else { 'C' }); }
+}
+</script>
+<style scoped>
+.page { display: flex; flex-direction: column; padding: 150px 40px 0; }
+.row { display: flex; flex-direction: row; gap: 20px; }
+</style>

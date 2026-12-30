@@ -1,0 +1,49 @@
+<template>
+  <window title="Cards" width="400px" height="380px">
+    <div class="page">
+      <RCard aria-label="Local" :default-selected="false" @selection-change="local">
+        <RCardHeader>
+          <template #header><span>Local</span></template>
+          <template #action><RButton @click="open()">Open</RButton></template>
+        </RCardHeader>
+      </RCard>
+      <RCard aria-label="Archive" appearance="outline" :default-selected="true" @selection-change="archive">
+        <RCardHeader>
+          <template #header><span>Archive</span></template>
+        </RCardHeader>
+      </RCard>
+      <RCard aria-label="Rejected" appearance="filled-alternative" :selected="false" @selection-change="rejected">
+        <RCardHeader>
+          <template #header><span>Rejected</span></template>
+        </RCardHeader>
+      </RCard>
+      <RCard aria-label="Locked" appearance="subtle" :default-selected="false" :disabled="true" @selection-change="locked">
+        <RCardHeader>
+          <template #header><span>Locked</span></template>
+        </RCardHeader>
+      </RCard>
+      <RButton @click="done()">Done</RButton>
+      <span>History {{ history }}.</span>
+    </div>
+  </window>
+</template>
+<script lang="rust">
+use rufluent::views::{RCard, RCardHeader, RButton};
+#[derive(Default)]
+struct State { history: String }
+impl State {
+    fn local(&mut self, value: bool) { self.history.push('L'); self.history.push(if value { '1' } else { '0' }); }
+    fn archive(&mut self, value: bool) { self.history.push('A'); self.history.push(if value { '1' } else { '0' }); }
+    fn rejected(&mut self, value: bool) { self.history.push('R'); self.history.push(if value { '1' } else { '0' }); }
+    fn locked(&mut self, value: bool) { self.history.push('L'); self.history.push(if value { '1' } else { '0' }); }
+    fn open(&mut self) { self.history.push('O'); }
+    fn done(&mut self) { self.history.push('D'); }
+}
+</script>
+<style scoped>
+.page {
+  display: flex; flex-direction: column; height: 100%; padding: 20px; gap: 20px; color-scheme: light dark;
+  font-family: "Segoe UI"; font-size: 14px; line-height: 20px;
+  color: light-dark(#242424,#ffffff); background: light-dark(#fafafa,#1f1f1f);
+}
+</style>

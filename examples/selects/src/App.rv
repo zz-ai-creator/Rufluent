@@ -1,0 +1,99 @@
+<template>
+  <window title="Select" width="272px" height="540px">
+    <RFluentProvider class="selects">
+      <RSelect label="Local" :required="true">
+        <option value="a">Alpha</option>
+        <option value="b" disabled>Beta</option>
+        <option value="c">Charlie</option>
+        <option value="">Automatic</option>
+      </RSelect>
+      <RSelect label="Locked" :disabled="true" default-value="c">
+        <option value="a">Alpha</option>
+        <option value="b" disabled>Beta</option>
+        <option value="c">Charlie</option>
+        <option value="">Automatic</option>
+      </RSelect>
+      <RSelect label="Bound" v-model:value="format">
+        <option value="a">Alpha</option>
+        <option value="b" disabled>Beta</option>
+        <option value="c">Charlie</option>
+        <option value="">Automatic</option>
+      </RSelect>
+      <RSelect @input="observe_input" @change="observe_change" label="Rejected" :value="fixed" @update:value="reject">
+        <option value="a">Alpha</option>
+        <option value="b" disabled>Beta</option>
+        <option value="c">Charlie</option>
+        <option value="">Automatic</option>
+      </RSelect>
+      <RSelect label="Empty" default-value="">
+        <option value="a">Alpha</option>
+        <option value="b" disabled>Beta</option>
+        <option value="c">Charlie</option>
+        <option value="">Automatic</option>
+      </RSelect>
+      <RSelect label="Small" size="small">
+        <option value="a">Alpha</option>
+        <option value="b" disabled>Beta</option>
+        <option value="c">Charlie</option>
+        <option value="">Automatic</option>
+      </RSelect>
+      <RSelect label="Large" size="large">
+        <option value="a">Alpha</option>
+        <option value="b" disabled>Beta</option>
+        <option value="c">Charlie</option>
+        <option value="">Automatic</option>
+      </RSelect>
+      <RSelect label="Underline" appearance="underline">
+        <option value="a">Alpha</option>
+        <option value="b" disabled>Beta</option>
+        <option value="c">Charlie</option>
+        <option value="">Automatic</option>
+      </RSelect>
+      <RSelect label="Light" appearance="filled-lighter">
+        <option value="a">Alpha</option>
+        <option value="b" disabled>Beta</option>
+        <option value="c">Charlie</option>
+        <option value="">Automatic</option>
+      </RSelect>
+      <RSelect label="Dark" appearance="filled-darker">
+        <option value="a">Alpha</option>
+        <option value="b" disabled>Beta</option>
+        <option value="c">Charlie</option>
+        <option value="">Automatic</option>
+      </RSelect>
+      <RSelect label="Invalid" :invalid="true">
+        <option value="a">Alpha</option>
+        <option value="b" disabled>Beta</option>
+        <option value="c">Charlie</option>
+        <option value="">Automatic</option>
+      </RSelect>
+      <span>Trace {{ requests }}|end</span>
+    </RFluentProvider>
+  </window>
+</template>
+<script lang="rust">
+use rufluent::views::{RFluentProvider, RSelect};
+struct State { format: String, fixed: String, requests: String }
+impl Default for State {
+    fn default() -> Self { Self { format: "a".into(), fixed: "a".into(), requests: String::new() } }
+}
+impl State {
+    fn observe_input(&mut self, event: Event) {
+        if event.bubbles() { self.requests.push('I'); }
+    }
+    fn observe_change(&mut self, event: Event) {
+        if event.bubbles() { self.requests.push('C'); }
+    }
+    fn reject(&mut self, value: String) { self.requests.push_str(&value); }
+}
+</script>
+<style scoped>
+.selects {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 16px;
+  height: 100%;
+  box-sizing: border-box;
+}
+</style>

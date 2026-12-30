@@ -1,0 +1,56 @@
+[
+  {
+    "key": "Tab"
+  },
+  {
+    "key": "ArrowUp"
+  },
+  {
+    "key": "PageDown"
+  },
+  {
+    "key": "Home"
+  },
+  {
+    "key": "End"
+  },
+  {
+    "key": "ArrowUp"
+  },
+  {
+    "key": "Tab"
+  },
+  {
+    "key": "ArrowDown"
+  },
+  {
+    "focus": "Quantity"
+  },
+  {
+    "key": "Control+a"
+  },
+  {
+    "type": "1.75"
+  },
+  {
+    "key": "Enter"
+  },
+  {
+    "key": "Control+a"
+  },
+  {
+    "type": "9"
+  },
+  {
+    "key": "Escape"
+  },
+  {
+    "focus": "Rejected"
+  },
+  {
+    "key": "ArrowUp"
+  },
+  {
+    "key": "ArrowUp"
+  }
+]

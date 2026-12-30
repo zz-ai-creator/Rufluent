@@ -1,0 +1,52 @@
+<template>
+  <window title="Tag picker variants" width="932px" height="400px">
+    <RFluentProvider>
+      <div class="page">
+        <div class="line">
+          <RButton @click="toggle()">Toggle tags</RButton>
+          <RButton @click="switch_mode()">Switch editor</RButton>
+        </div>
+        <div class="line">
+          <div class="column">
+            <PickerSample size="medium" appearance="outline" :people="people" :button="button"/>
+            <PickerSample size="medium" appearance="underline" :people="people" :button="button"/>
+            <PickerSample size="medium" appearance="filled-lighter" :people="people" :button="button"/>
+            <PickerSample size="medium" appearance="filled-darker" :people="people" :button="button"/>
+          </div>
+          <div class="column">
+            <PickerSample size="large" appearance="outline" :people="people" :button="button"/>
+            <PickerSample size="large" appearance="underline" :people="people" :button="button"/>
+            <PickerSample size="large" appearance="filled-lighter" :people="people" :button="button"/>
+            <PickerSample size="large" appearance="filled-darker" :people="people" :button="button"/>
+          </div>
+          <div class="column">
+            <PickerSample size="extra-large" appearance="outline" :people="people" :button="button"/>
+            <PickerSample size="extra-large" appearance="underline" :people="people" :button="button"/>
+            <PickerSample size="extra-large" appearance="filled-lighter" :people="people" :button="button"/>
+            <PickerSample size="extra-large" appearance="filled-darker" :people="people" :button="button"/>
+          </div>
+        </div>
+      </div>
+    </RFluentProvider>
+  </window>
+</template>
+<script lang="rust">
+use rufluent::views::{RButton, RFluentProvider};
+use crate::views::PickerSample;
+
+#[derive(Default)]
+struct State { people: Vec<String>, button: bool }
+impl State {
+    fn toggle(&mut self) {
+        if self.people.is_empty() { self.people = vec!["Ada".into(), "Ben".into()]; }
+        else { self.people.clear(); }
+    }
+    fn switch_mode(&mut self) { self.button = !self.button; }
+}
+</script>
+<style scoped>
+.page, .line, .column { display: flex; gap: 16px; }
+.page, .column { flex-direction: column; }
+.page { background: light-dark(#f5f5f5,#1f1f1f); padding: 24px; }
+.column { width: 284px; }
+</style>

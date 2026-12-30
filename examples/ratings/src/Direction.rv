@@ -1,0 +1,26 @@
+<template>
+  <window title="Rating direction" width="320px" height="260px">
+    <RFluentProvider class="page">
+      <div class="toolbar"><RButton @click="reverse()">Reverse</RButton></div>
+      <RFluentProvider class="samples" :dir="rtl ? 'rtl' : 'ltr'">
+        <RRating name="service" aria-label="Service" color="brand" :step="0.5" :default-value="2.5"/>
+        <div dir="ltr"><RRating name="speed" aria-label="Speed" size="large" :step="0.5" :default-value="1.5"/></div>
+        <div dir="rtl"><RRating name="quality" aria-label="Quality" size="medium" color="marigold" :step="0.5" :default-value="3.5"/></div>
+        <RRating name="support" aria-label="Support" :default-value="3.0"/>
+      </RFluentProvider>
+    </RFluentProvider>
+  </window>
+</template>
+<script lang="rust">
+use rufluent::views::{RButton, RFluentProvider, RRating};
+#[derive(Default)]
+struct State { rtl: bool }
+impl State {
+    fn reverse(&mut self) { self.rtl = !self.rtl; }
+}
+</script>
+<style scoped>
+.page, .samples { display: flex; flex-direction: column; gap: 20px; }
+.page { box-sizing: border-box; padding: 20px; height: 100%; }
+.toolbar { display: flex; }
+</style>

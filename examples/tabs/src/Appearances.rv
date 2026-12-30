@@ -1,0 +1,60 @@
+<template>
+  <window title="Tab appearances" width="400px" height="320px">
+    <div class="page">
+      <RTabList appearance="subtle-circular" aria-label="Workspace" size="small" default-selected-value="Home" @tab-select="record">
+        <RTab value="Home">
+          <template #icon><svg class="tile" viewBox="0 0 20 20"><path fill="currentColor" d="M4 4H16V16H4Z"/></svg></template>
+          Home
+        </RTab>
+        <RTab value="Locked" :disabled="true" aria-label="Locked">
+          <template #icon><svg class="tile" viewBox="0 0 20 20"><path fill="currentColor" d="M4 4H16V16H4Z"/></svg></template>
+        </RTab>
+        <RTab value="Files">
+          <template #icon><svg class="tile" viewBox="0 0 20 20"><path fill="currentColor" d="M4 4H16V16H4Z"/></svg></template>
+          Files
+        </RTab>
+      </RTabList>
+      <RTabList appearance="filled-circular" aria-label="Sections" default-selected-value="News" :select-tab-on-focus="true" @tab-select="record">
+        <RTab value="News">
+          <template #icon><svg class="tile" viewBox="0 0 20 20"><path fill="currentColor" d="M4 4H16V16H4Z"/></svg></template>
+          News
+        </RTab>
+        <RTab value="Tasks" aria-label="Tasks">
+          <template #icon><svg class="tile" viewBox="0 0 20 20"><path fill="currentColor" d="M4 4H16V16H4Z"/></svg></template>
+        </RTab>
+        <RTab value="Plans">
+          <template #icon><svg class="tile" viewBox="0 0 20 20"><path fill="currentColor" d="M4 4H16V16H4Z"/></svg></template>
+          Plans
+        </RTab>
+      </RTabList>
+      <RTabList appearance="subtle" aria-label="Interval" size="large" selected-value="Daily" :vertical="true" @tab-select="record">
+        <RTab value="Daily">
+          <template #icon><svg class="tile" viewBox="0 0 20 20"><path fill="currentColor" d="M4 4H16V16H4Z"/></svg></template>
+          Daily
+        </RTab>
+        <RTab value="Weekly" aria-label="Weekly">
+          <template #icon><svg class="tile" viewBox="0 0 20 20"><path fill="currentColor" d="M4 4H16V16H4Z"/></svg></template>
+        </RTab>
+        <RTab value="Monthly">
+          <template #icon><svg class="tile" viewBox="0 0 20 20"><path fill="currentColor" d="M4 4H16V16H4Z"/></svg></template>
+          Monthly
+        </RTab>
+      </RTabList>
+      <span>History {{ history }}.</span>
+    </div>
+  </window>
+</template>
+<script lang="rust">
+use rufluent::views::{RTabList, RTab};
+#[derive(Default)]
+struct State { history: String }
+impl State {
+    fn record(&mut self, value: String) {
+        if let Some(c) = value.chars().next() { self.history.push(c); }
+    }
+}
+</script>
+<style scoped>
+.page { display: flex; flex-direction: column; gap: 12px; padding: 16px; height: 100%; color-scheme: light dark; background: light-dark(#ffffff,#292929); color: light-dark(#242424,#ffffff); font-family: "Segoe UI"; font-size: 14px; line-height: 20px; }
+.tile { width: 1em; height: 1em; }
+</style>

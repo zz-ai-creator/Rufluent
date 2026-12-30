@@ -1,0 +1,21 @@
+<template>
+  <window title="Delayed spinner" width="320px" height="240px">
+    <div class="stack">
+      <button @click="toggle()">Toggle</button>
+      <RSpinner v-if="shown" label="Saving" :delay="250"/>
+      <RSpinner aria-label="Checking"/>
+      <button @click="toggle()">After</button>
+    </div>
+  </window>
+</template>
+<script lang="rust">
+use rufluent::views::RSpinner;
+#[derive(Default)]
+struct State { shown: bool }
+impl State {
+    fn toggle(&mut self) { self.shown = !self.shown; }
+}
+</script>
+<style scoped>
+.stack { display: flex; flex-direction: column; }
+</style>

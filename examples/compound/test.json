@@ -1,0 +1,15 @@
+[
+  {"key":"Tab"},
+  {"assertFocused":"Create New file"},
+  {"key":"Space"},
+  {"key":"Tab"},
+  {"assertFocused":"Send By email"},
+  {"key":"Enter"},
+  {"key":"Tab"},
+  {"assertFocused":"Review Read only"},
+  {"key":"Space"},
+  {"key":"Enter"},
+  {"assertVisible":"Events 01."},
+  {"key":"Tab"},
+  {"assertFocused":"Save Draft"}
+]

@@ -1,0 +1,35 @@
+<template>
+  <th :style="{ width: column_width }" scope="col" :aria-sort="direction" :class="{ sortable: enabled }">
+    <div v-if="!enabled"><slot/></div>
+    <button v-if="enabled" type="button" class="sortControl">
+      <span class="caption"><slot/></span>
+      <span class="sortIcon" v-if="ordered" aria-hidden="true">
+        <slot name="sortIcon"><svg viewBox="0 0 20 20"><path fill="currentColor" :d="arrow"/></svg></slot>
+      </span>
+    </button>
+    <slot name="aside"/>
+  </th>
+</template>
+<script lang="rust">
+fn column_width(props: &Props) -> Option<String> { props.width.map(|w| format!("{w}px")) }
+struct Props { width: Option<i32>, sortable: Option<bool>, sort_direction: Option<String> }
+struct Inject { table_sortable: Option<bool> }
+#[derive(Default)]
+struct State {}
+fn enabled(props: &Props, ctx: &Inject) -> bool {
+    props.sortable.or(ctx.table_sortable).unwrap_or(false)
+}
+fn ordered(props: &Props) -> bool {
+    matches!(props.sort_direction.as_deref(), Some("ascending" | "descending"))
+}
+fn direction(props: &Props, ctx: &Inject) -> Option<String> {
+    enabled(props, ctx).then(|| props.sort_direction.clone().unwrap_or_else(|| "none".into()))
+}
+fn arrow(props: &Props) -> String { crate::table_sort_icon(props.sort_direction.as_deref()) }
+</script>
+<style scoped>
+th { position: relative; box-sizing: border-box; display: table-cell; vertical-align: middle; text-align: start; font-weight: 400; padding: 0 8px; }
+div { line-height: normal; display: flex; align-items: center; min-height: 32px; gap: 4px; }
+th:focus-within:input-modality(keyboard) { outline: 2px solid var(--colorStrokeFocus2); border-radius: 4px; }
+</style>
+<style scoped src="./table-sort.css"></style>

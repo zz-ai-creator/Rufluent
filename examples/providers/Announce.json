@@ -1,0 +1,89 @@
+[
+  {
+    "announcement": true
+  },
+  {
+    "key": "Tab"
+  },
+  {
+    "key": "Enter"
+  },
+  {
+    "announcement": true
+  },
+  {
+    "assertFocused": "First"
+  },
+  {
+    "advanceMs": 1
+  },
+  {
+    "announcement": true
+  },
+  {
+    "click": "Nested"
+  },
+  {
+    "assertVisible": "Private"
+  },
+  {
+    "announcement": true
+  },
+  {
+    "click": "Last"
+  },
+  {
+    "announcement": true
+  },
+  {
+    "advanceMs": 498
+  },
+  {
+    "announcement": true
+  },
+  {
+    "advanceMs": 1
+  },
+  {
+    "announcement": true
+  },
+  {
+    "advanceMs": 1
+  },
+  {
+    "announcement": true
+  },
+  {
+    "advanceMs": 500
+  },
+  {
+    "announcement": true
+  },
+  {
+    "click": "First"
+  },
+  {
+    "announcement": true
+  },
+  {
+    "click": "Last"
+  },
+  {
+    "click": "Toggle scope"
+  },
+  {
+    "advanceMs": 501
+  },
+  {
+    "announcement": true
+  },
+  {
+    "click": "Toggle scope"
+  },
+  {
+    "click": "Last"
+  },
+  {
+    "announcement": true
+  }
+]

@@ -1,0 +1,22 @@
+<template>
+  <span class="media" :class="{ primary: primary }" :data-size="density"><slot/></span>
+</template>
+<script lang="rust">
+struct Props { primary: Option<bool> }
+struct Inject { table_size: Option<String> }
+#[derive(Default)]
+struct State {}
+fn density(ctx: &Inject) -> String { ctx.table_size.clone().unwrap_or_default() }
+fn provide_avatar_size(ctx: &Inject) -> Option<i32> {
+    Some(match ctx.table_size.as_deref() {
+        Some("extra-small") => 20,
+        Some("small") => 24,
+        _ => 32,
+    })
+}
+</script>
+<style scoped>
+.media { display: flex; align-items: center; font-size: 20px; }
+[data-size="extra-small"] { font-size: 16px; }
+.media.primary { font-size: 24px; }
+</style>

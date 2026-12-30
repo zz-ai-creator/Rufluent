@@ -1,0 +1,47 @@
+<template>
+  <window title="Menu trigger details" width="900px" height="360px">
+    <RFluentProvider class="page">
+      <RButton @click="next()">Next</RButton>
+      <RFluentProvider :dir="rtl ? 'rtl' : 'ltr'">
+        <div :dir="local_rtl ? 'rtl' : 'ltr'">
+          <RMenu>
+            <template #icon><svg class="tile" viewBox="0 0 20 20"><path fill="currentColor" d="M4 4H16V16H4Z"/></svg></template>
+            <template #trigger>Actions</template>
+            <template #menuIcon><svg class="marker" viewBox="0 0 12 12"><path fill="currentColor" d="M2 2H6V8H10V10H2Z"/></svg></template>
+            <RMenuList aria-label="Commands">
+              <RMenu>
+                <template #checkmark><svg class="marker" viewBox="0 0 12 12"><path fill="currentColor" d="M2 2H6V8H10V10H2Z"/></svg></template>
+                <template #icon><svg class="tile" viewBox="0 0 20 20"><path fill="currentColor" d="M4 4H16V16H4Z"/></svg></template>
+                <template #trigger>إعادة تسمية ملف المشروع في مساحة العمل المشتركة (2026)</template>
+                <template #subText>דוח שנתי (PDF 12)</template>
+                <template #secondaryContent>F2</template>
+                <RMenuList aria-label="Rename options">
+                  <RMenuItem>Mail</RMenuItem>
+                  <RMenuItem>Link</RMenuItem>
+                </RMenuList>
+              </RMenu>
+              <RMenuItem>Rename</RMenuItem>
+              <RMenuItem :disabled="true">Delete</RMenuItem>
+            </RMenuList>
+          </RMenu>
+        </div>
+      </RFluentProvider>
+    </RFluentProvider>
+  </window>
+</template>
+<script lang="rust">
+use rufluent::views::{RButton, RFluentProvider, RMenu, RMenuList, RMenuItem};
+#[derive(Default)]
+struct State { mode: i32 }
+impl State {
+    fn next(&mut self) { self.mode = (self.mode + 1) % 4; }
+    fn rtl(&self) -> bool { matches!(self.mode, 1 | 2) }
+    fn local_rtl(&self) -> bool { matches!(self.mode, 1 | 3) }
+}
+</script>
+<style scoped>
+.page { display: flex; flex-direction: column; align-items: center; gap: 16px;
+  padding: 24px; height: 100%; box-sizing: border-box; }
+.tile { width: 1em; height: 1em; }
+.marker { width: 12px; height: 12px; }
+</style>

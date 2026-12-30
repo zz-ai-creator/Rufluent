@@ -1,0 +1,10 @@
+<template>
+  <div class="toastTrigger"><slot/></div>
+</template>
+<script lang="rust">
+#[derive(Default)]
+struct State {}
+</script>
+<style scoped>
+.toastTrigger { display: flex; }
+</style>

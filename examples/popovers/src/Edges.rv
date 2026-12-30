@@ -1,0 +1,41 @@
+<template>
+  <window title="Popover edges" width="600px" height="400px">
+    <RFluentProvider class="page">
+      <RFluentProvider class="column start" dir="ltr">
+        <RPopover with-arrow aria-label="Details panel">
+          <template #trigger>Details</template>
+          <RButton>Review</RButton>
+        </RPopover>
+      </RFluentProvider>
+      <RFluentProvider class="column end" dir="rtl">
+        <RPopover with-arrow aria-label="Status panel" positioning="below-start" size="small" appearance="inverted">
+          <template #trigger>Status</template>
+          <RButton>Review</RButton>
+        </RPopover>
+      </RFluentProvider>
+      <RFluentProvider class="column" dir="rtl">
+        <RPopover with-arrow aria-label="Share panel" positioning="after-top" size="large" appearance="brand">
+          <template #trigger>Share</template>
+          <RButton>Review</RButton>
+        </RPopover>
+      </RFluentProvider>
+      <RFluentProvider class="column" dir="ltr">
+        <RPopover with-arrow aria-label="Options panel" positioning="after-top">
+          <template #trigger>Options</template>
+          <RButton>Review</RButton>
+        </RPopover>
+      </RFluentProvider>
+    </RFluentProvider>
+  </window>
+</template>
+<script lang="rust">
+use rufluent::views::{RButton, RFluentProvider, RPopover};
+#[derive(Default)]
+struct State {}
+</script>
+<style scoped>
+.page { display: flex; height: 100%; box-sizing: border-box; padding: 12px; }
+.column { display: flex; flex-direction: column; align-items: center; justify-content: center; width: 144px; }
+.start { justify-content: flex-start; }
+.end { justify-content: flex-end; }
+</style>

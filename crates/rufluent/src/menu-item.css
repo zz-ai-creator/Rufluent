@@ -1,0 +1,98 @@
+/* Declare the divider and its markers even in menus without a split group. */
+.splitDivider, .splitTrigger, .splitCaption { display: none; }
+.menuItem {
+  display: flex;
+  position: relative;
+  box-sizing: border-box;
+  align-items: flex-start;
+  justify-content: flex-start;
+  flex-shrink: 0;
+  gap: 4px;
+  min-height: 32px;
+  max-width: 290px;
+  border: 0;
+  /* The keyboard ring is drawn by .focusRing. */
+  outline: none;
+  border-radius: 4px;
+  padding: 6px;
+  text-align: left;
+  font-family: "Segoe UI";
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 20px;
+  background: light-dark(#ffffff,#292929);
+  color: light-dark(#424242,#d6d6d6);
+}
+.caption.reverse, .detail.reverse { text-align: right; }
+.mark { width: 16px; height: 16px; margin-top: 2px; flex-shrink: 0; }
+.customMark { display: block; text-align: left; }
+.customMark.reverse { text-align: right; }
+.check.unchecked, .mark.unchecked { visibility: hidden; }
+.check { width: 16px; height: 16px; }
+.itemIcon, .indicator { display: flex; align-items: center; justify-content: center; width: 20px; height: 20px; font-size: 20px; }
+.itemIcon { flex-shrink: 0; }
+.menuItem:hover .itemIcon, .menuItem.openSubmenu .itemIcon { color: light-dark(#0f6cbd,#479ef5); }
+.subText { font-size: 10px; line-height: 14px; color: light-dark(#616161,#adadad); }
+.menuItem:hover .subText, .menuItem.openSubmenu .subText, .detail:hover { color: light-dark(#424242,#d6d6d6); }
+.menuItem.unavailable .detail, .menuItem.unavailable .subText, .menuItem.unavailable .itemIcon { color: light-dark(#bdbdbd,#5c5c5c); }
+.caption { white-space: normal; display: flex; flex-direction: column; padding: 0 2px; flex-grow: 1; }
+.detail { overflow-wrap: normal; white-space: normal; padding: 0 2px; font-size: 12px; color: light-dark(#616161,#adadad); }
+.menuItem.openSubmenu, .menuItem:hover { background: light-dark(#f5f5f5,#3d3d3d); color: light-dark(#242424,#ffffff); }
+.menuItem:active { background: light-dark(#e0e0e0,#1f1f1f); }
+.focusRing { display: none; }
+.menuItem.standalone:focus:input-modality(keyboard) .focusRing,
+.menuItem:focus:input-modality(keyboard) .focusRing {
+  display: flex;
+  position: absolute;
+  z-index: 1;
+  inset: -2px;
+  border: 2px solid light-dark(#000000,#ffffff);
+  border-radius: 4px;
+  pointer-events: none;
+}
+.menuItem.unavailable { color: light-dark(#bdbdbd,#5c5c5c); background: light-dark(#ffffff,#292929); }
+.switchTrack {
+  display: flex;
+  font-size: 18px;
+  line-height: 0;
+  flex-shrink: 0;
+  box-sizing: border-box;
+  width: 40px;
+  height: 20px;
+  margin-right: 4px;
+  border-radius: 10000px;
+  border: 1px solid light-dark(#616161,#adadad);
+  color: light-dark(#616161,#adadad);
+  background-color: transparent;
+  transition: background-color 200ms cubic-bezier(.33,0,.67,1), border-color 200ms cubic-bezier(.33,0,.67,1), color 200ms cubic-bezier(.33,0,.67,1);
+}
+.switchTrack.reverse { margin-right: 0; margin-left: 4px; }
+/* Keep the thumb anchored to the provider when local direction differs. */
+.switchTrack:dir(rtl), .switchTrack.reverse { flex-direction: row-reverse; }
+.switchTrack.reverse:dir(rtl) { flex-direction: row; }
+/* A wrapped title alone keeps trailing content on its first line. */
+.detail.multiline, .chevron.multiline, .indicator.multiline, .switchTrack.multiline { align-self: center; }
+.switchTrack:hover { border-color: light-dark(#575757,#bdbdbd); color: light-dark(#575757,#bdbdbd); }
+.switchTrack:hover:active { border-color: light-dark(#4d4d4d,#b3b3b3); color: light-dark(#4d4d4d,#b3b3b3); }
+.switchTrack.on, .switchTrack.on:hover, .switchTrack.on:hover:active {
+  border-color: transparent;
+  color: light-dark(#ffffff,#242424);
+  background-color: light-dark(#0f6cbd,#479ef5);
+}
+.switchTrack.on:hover { background-color: light-dark(#115ea3,#62abf5); }
+.switchTrack.on:hover:active { background-color: light-dark(#0f548c,#2886de); }
+.switchThumb {
+  width: 18px;
+  height: 18px;
+  transform: translateX(0px);
+  transition: transform 200ms cubic-bezier(.33,0,.67,1);
+}
+.on .switchThumb { transform: translateX(20px); }
+.switchTrack.reverse.on .switchThumb { transform: translateX(-20px); }
+@media (prefers-reduced-motion: reduce) {
+  .switchTrack { transition: background-color 0.01ms cubic-bezier(.33,0,.67,1), border-color 0.01ms cubic-bezier(.33,0,.67,1), color 0.01ms cubic-bezier(.33,0,.67,1); }
+  .switchThumb { transition: transform 0.01ms cubic-bezier(.33,0,.67,1); }
+}
+
+.chevron { width:20px; height:20px; }
+.chevron.reverse { transform: scaleX(-1); }

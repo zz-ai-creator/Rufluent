@@ -1,0 +1,7 @@
+<template>
+  <RFluentProvider :theme="theme"><slot/></RFluentProvider>
+</template>
+<script lang="rust">
+use crate::views::RFluentProvider;
+struct Props { theme: Option<String> }
+</script>

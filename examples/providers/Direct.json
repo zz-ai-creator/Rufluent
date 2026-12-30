@@ -1,0 +1,86 @@
+[
+  {
+    "announcement": true
+  },
+  {
+    "click": "Item 0"
+  },
+  {
+    "announcement": true
+  },
+  {
+    "click": "Item 1"
+  },
+  {
+    "announcement": true
+  },
+  {
+    "click": "Item 2"
+  },
+  {
+    "announcement": true
+  },
+  {
+    "click": "Item 3"
+  },
+  {
+    "announcement": true
+  },
+  {
+    "click": "Item 4"
+  },
+  {
+    "announcement": true
+  },
+  {
+    "click": "Item 5"
+  },
+  {
+    "announcement": true
+  },
+  {
+    "click": "Item 6"
+  },
+  {
+    "announcement": true
+  },
+  {
+    "click": "Item 7"
+  },
+  {
+    "announcement": true
+  },
+  {
+    "click": "Item 8"
+  },
+  {
+    "announcement": true
+  },
+  {
+    "click": "Item 9"
+  },
+  {
+    "announcement": true
+  },
+  {
+    "click": "Nested"
+  },
+  {
+    "assertVisible": "Private"
+  },
+  {
+    "announcement": true
+  },
+  {
+    "click": "First"
+  },
+  {
+    "announcement": true
+  },
+  {
+    "click": "Last"
+  },
+  {
+    "announcement": true
+  }
+]

@@ -1,0 +1,26 @@
+<template>
+  <window title="Controlled tabs" width="360px" height="200px">
+    <div class="page">
+      <RTabList aria-label="Display" v-model:selected-value="view" @tab-select="record">
+        <RTab value="List">List</RTab>
+        <RTab value="Grid">Grid</RTab>
+      </RTabList>
+      <span>View {{ view }}.</span>
+      <span>Requests {{ log }}.</span>
+      <button @click="reset()">Reset</button>
+    </div>
+  </window>
+</template>
+<script lang="rust">
+use rufluent::views::{RTab, RTabList};
+#[derive(Default)]
+struct State { view: String, log: String }
+fn mounted(state: &mut State) { state.reset(); }
+impl State {
+    fn reset(&mut self) { self.view = "List".into(); }
+    fn record(&mut self, value: String) { self.log.push_str(&value); }
+}
+</script>
+<style scoped>
+.page { display: flex; flex-direction: column; padding: 16px; gap: 8px; }
+</style>

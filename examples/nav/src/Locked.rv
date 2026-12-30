@@ -1,0 +1,40 @@
+<template>
+  <window width="640px" height="420px" title="Navigation">
+    <RFluentProvider>
+      <div class="page">
+        <RButton>Before</RButton>
+        <nav class="workspace" aria-label="Workspace">
+          <RNav :multiple="true" :open-categories="fixed" selected-category-value="T" selected-value="A" @nav-item-select="record" @nav-category-item-toggle="record">
+            <RNavItem value="H">Home</RNavItem>
+            <RNavCategory value="F">
+              <RNavCategoryItem>Files</RNavCategoryItem>
+              <RNavSubItemGroup>
+                <RNavSubItem value="D">Drafts</RNavSubItem>
+                <RNavSubItem value="P">Published</RNavSubItem>
+              </RNavSubItemGroup>
+            </RNavCategory>
+            <RNavCategory value="T">
+              <RNavCategoryItem>Teams</RNavCategoryItem>
+              <RNavSubItemGroup><RNavSubItem value="A">All teams</RNavSubItem></RNavSubItemGroup>
+            </RNavCategory>
+          </RNav>
+        </nav>
+        <RButton>After</RButton>
+        <span>Requests {{ history }}.</span>
+      </div>
+    </RFluentProvider>
+  </window>
+</template>
+<script lang="rust">
+use rufluent::views::{RFluentProvider, RButton, RNav, RNavItem, RNavCategory, RNavCategoryItem, RNavSubItem, RNavSubItemGroup};
+#[derive(Default)]
+struct State { history: String }
+impl State {
+    fn fixed(&self) -> Vec<String> { vec!["F".to_string()] }
+    fn record(&mut self, value: String) { self.history.push_str(&value); }
+}
+</script>
+<style scoped>
+.page { box-sizing: border-box; height: 100vh; display: flex; flex-direction: column; align-items: flex-start; padding: 20px; gap: 16px; }
+.workspace { display: flex; flex-direction: column; width: 240px; }
+</style>

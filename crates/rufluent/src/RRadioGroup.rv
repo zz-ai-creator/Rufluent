@@ -1,0 +1,67 @@
+<template>
+  <div role="radiogroup" class="radioGroup" :class="{ vertical: vertical }"
+    :id="group_id" :aria-label="aria_label" :aria-labelledby="labelled_by"
+    :aria-describedby="described_by" :aria-invalid="invalid" @change="changed">
+    <slot/>
+  </div>
+</template>
+<script lang="rust">
+struct Props {
+    name: Option<String>,
+    aria_label: Option<String>,
+    layout: Option<String>,
+    value: Option<String>,
+    default_value: Option<String>,
+    disabled: Option<bool>,
+    required: Option<bool>,
+}
+struct Inject {
+    field_id: Option<String>,
+    field_required: Option<bool>,
+    field_invalid: Option<bool>,
+    field_labelled_by: Option<String>,
+    field_described_by: Option<String>,
+}
+#[derive(Default)]
+struct State { generated: String, local: Option<String> }
+fn mounted(state: &mut State, props: &Props) {
+    use std::sync::atomic::{AtomicU64, Ordering};
+    static NEXT: AtomicU64 = AtomicU64::new(1);
+    state.generated = format!("radio-group-{}", NEXT.fetch_add(1, Ordering::Relaxed));
+    state.local = props.default_value.clone();
+}
+enum Emit { UpdateValue(String) }
+impl State {
+    fn provide_radio_name(&self, props: &Props) -> String {
+        props.name.clone().unwrap_or_else(|| self.generated.clone())
+    }
+    fn provide_radio_has_value(&self, props: &Props) -> bool {
+        props.value.is_some() || self.local.is_some()
+    }
+    fn provide_radio_value(&self, props: &Props) -> String {
+        props.value.clone().or_else(|| self.local.clone()).unwrap_or_default()
+    }
+    fn changed(&mut self, event: Event, props: &Props) -> Vec<Emit> {
+        let target = event.target();
+        if target.r#type != Some("radio") || target.checked != Some(true) { return vec![]; }
+        let Some(value) = target.value.clone() else { return vec![]; };
+        if props.value.is_none() { self.local = Some(value.clone()); }
+        vec![Emit::UpdateValue(value)]
+    }
+}
+fn group_id(ctx: &Inject) -> String { ctx.field_id.clone().unwrap_or_default() }
+fn invalid(ctx: &Inject) -> bool { ctx.field_invalid.unwrap_or(false) }
+fn labelled_by(ctx: &Inject) -> String { ctx.field_labelled_by.clone().unwrap_or_default() }
+fn described_by(ctx: &Inject) -> String { ctx.field_described_by.clone().unwrap_or_default() }
+fn provide_radio_required(props: &Props, ctx: &Inject) -> bool {
+    props.required.or(ctx.field_required).unwrap_or(false)
+}
+fn provide_radio_provider() -> String { String::new() }
+fn provide_radio_disabled(props: &Props) -> bool { props.disabled.unwrap_or(false) }
+fn provide_radio_stacked(props: &Props) -> bool { props.layout.as_deref() == Some("horizontal-stacked") }
+fn vertical(props: &Props) -> bool { props.layout.as_deref().unwrap_or("vertical") == "vertical" }
+</script>
+<style scoped>
+.radioGroup { display: flex; align-items: flex-start; }
+.vertical { flex-direction: column; }
+</style>

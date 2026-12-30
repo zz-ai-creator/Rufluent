@@ -1,0 +1,29 @@
+<template>
+  <div class="appEntry">
+    <a v-if="anchor" class="appItem" :href="destination" :aria-disabled="disabled" :aria-label="aria_label"
+      @keydown.space="prevent" @keyup.space="!$event.defaultPrevented && $event.currentTarget.click()" @click="guard" :class="{ reverse: fluent_dir === 'rtl', withIcon: !!$slots.icon, small: small }">
+      <span v-if="!!$slots.icon" class="appIcon" aria-hidden="true"><slot name="icon"/></span>
+      <span><slot/></span>
+    </a>
+    <button v-if="!anchor" type="button" class="appItem" :disabled="disabled" :aria-label="aria_label" :class="{ reverse: fluent_dir === 'rtl', withIcon: !!$slots.icon, small: small }">
+      <span v-if="!!$slots.icon" class="appIcon" aria-hidden="true"><slot name="icon"/></span>
+      <span><slot/></span>
+    </button>
+  </div>
+</template>
+<script lang="rust">
+struct Inject { fluent_dir: Option<String>, nav_density: Option<String> }
+#[derive(Default)]
+struct State {}
+fn small(ctx: &Inject) -> bool { ctx.nav_density.as_deref() == Some("small") }
+struct Props { href: Option<String>, disabled: Option<bool>, aria_label: Option<String> }
+fn anchor(props: &Props) -> bool { props.href.as_deref().is_some_and(|s| !s.is_empty()) }
+fn destination(props: &Props) -> Option<String> {
+    if props.disabled.unwrap_or(false) { None } else { props.href.clone() }
+}
+fn guard(event: PointerEvent, props: &Props) {
+    if props.disabled.unwrap_or(false) { event.prevent_default(); event.stop_propagation(); }
+}
+fn prevent(event: KeyboardEvent) { event.prevent_default(); }
+</script>
+<style scoped src="./app-item.css"></style>

@@ -1,0 +1,68 @@
+[
+  {
+    "assertVisible": "Events L"
+  },
+  {
+    "inspect": "Stretched"
+  },
+  {
+    "inspect": "Center"
+  },
+  {
+    "inspect": "None"
+  },
+  {
+    "inspect": "Contain"
+  },
+  {
+    "inspect": "Cover"
+  },
+  {
+    "inspect": "Border"
+  },
+  {
+    "inspect": "Intrinsic"
+  },
+  {
+    "inspect": "Width"
+  },
+  {
+    "inspect": "Round"
+  },
+  {
+    "inspect": "Circle"
+  },
+  {
+    "inspect": "Shadow"
+  },
+  {
+    "inspect": "Fill"
+  },
+  {
+    "inspect": "Preview"
+  },
+  {
+    "key": "Tab"
+  },
+  {
+    "assertFocused": "Switch"
+  },
+  {
+    "key": "Enter"
+  },
+  {
+    "assertVisible": "Events LE"
+  },
+  {
+    "inspect": "Preview"
+  },
+  {
+    "key": "Space"
+  },
+  {
+    "assertVisible": "Events LEL"
+  },
+  {
+    "inspect": "Preview"
+  }
+]

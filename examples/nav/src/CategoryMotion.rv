@@ -1,0 +1,43 @@
+<template>
+  <window title="Navigation categories" width="540px" height="212px">
+    <RFluentProvider class="page">
+      <div class="section">
+        <RNav density="medium">
+          <RNavCategory value="files">
+            <RNavCategoryItem>Files</RNavCategoryItem>
+            <RNavSubItemGroup>
+              <RNavSubItem value="drafts">Drafts</RNavSubItem>
+              <RNavSubItem value="published">Published</RNavSubItem>
+            </RNavSubItemGroup>
+          </RNavCategory>
+        </RNav>
+        <div id="files-end" class="tail"/>
+      </div>
+      <RFluentProvider dir="rtl">
+        <div class="section">
+          <RNav density="small">
+            <RNavCategory value="projects">
+              <RNavCategoryItem>Projects</RNavCategoryItem>
+              <RNavSubItemGroup>
+                <RNavSubItem value="current">Current</RNavSubItem>
+                <RNavSubItem value="shared">Shared</RNavSubItem>
+                <RNavSubItem value="archive">Archive</RNavSubItem>
+              </RNavSubItemGroup>
+            </RNavCategory>
+          </RNav>
+          <div id="projects-end" class="tail"/>
+        </div>
+      </RFluentProvider>
+    </RFluentProvider>
+  </window>
+</template>
+<script lang="rust">
+use rufluent::views::{RFluentProvider, RNav, RNavCategory, RNavCategoryItem, RNavSubItem, RNavSubItemGroup};
+#[derive(Default)]
+struct State {}
+</script>
+<style scoped>
+.page { display: flex; align-items: flex-start; box-sizing: border-box; height: 100%; padding: 20px; gap: 20px; }
+.section { display: flex; flex-direction: column; width: 240px; background: light-dark(#f0f0f0,#0a0a0a); }
+.tail { height: 12px; background: #4984c7; }
+</style>

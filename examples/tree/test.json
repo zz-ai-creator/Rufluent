@@ -1,0 +1,65 @@
+[
+  {
+    "key": "Tab"
+  },
+  {
+    "assertFocused": "Before"
+  },
+  {
+    "key": "Tab"
+  },
+  {
+    "assertFocused": "Projects"
+  },
+  {
+    "assertHidden": "Finance"
+  },
+  {
+    "key": "ArrowRight"
+  },
+  {
+    "assertVisible": "Requests P+."
+  },
+  {
+    "key": "ArrowRight"
+  },
+  {
+    "assertFocused": "Finance"
+  },
+  {
+    "key": "ArrowDown"
+  },
+  {
+    "assertFocused": "Design"
+  },
+  {
+    "key": "Enter"
+  },
+  {
+    "assertVisible": "Requests P+D+."
+  },
+  {
+    "key": "ArrowRight"
+  },
+  {
+    "assertFocused": "Icons"
+  },
+  {
+    "key": "End"
+  },
+  {
+    "assertFocused": "Archive"
+  },
+  {
+    "key": "Tab"
+  },
+  {
+    "assertFocused": "After"
+  },
+  {
+    "key": "Shift+Tab"
+  },
+  {
+    "assertFocused": "Archive"
+  }
+]

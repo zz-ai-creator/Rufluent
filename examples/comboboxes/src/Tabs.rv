@@ -1,0 +1,28 @@
+<template>
+  <window title="Picker tab order" width="360px" height="480px">
+    <RFluentProvider class="panel">
+      <RButton aria-label="Toggle" @click="toggle()">Toggle</RButton>
+      <RCombobox aria-label="Color" :input-tab-index="editor" :expand-icon-tab-index="icon">
+        <ROption value="A">Amber</ROption><ROption value="B">Blue</ROption>
+      </RCombobox>
+      <RDropdown aria-label="City" :button-tab-index="editor">
+        <ROption value="L">London</ROption><ROption value="R">Rome</ROption>
+      </RDropdown>
+      <RCombobox aria-label="Locked" :disabled="true" :expand-icon-tab-index="0"><ROption value="X">X</ROption></RCombobox>
+      <RButton aria-label="After">After</RButton>
+    </RFluentProvider>
+  </window>
+</template>
+<script lang="rust">
+use rufluent::views::{RButton, RFluentProvider, RCombobox, RDropdown, ROption};
+#[derive(Default)]
+struct State { stage: i32 }
+impl State {
+    fn editor(&self) -> i32 { if self.stage == 1 || self.stage == 2 { 0 } else { -1 } }
+    fn icon(&self) -> i32 { if self.stage >= 2 { 0 } else { -1 } }
+    fn toggle(&mut self) { self.stage = (self.stage + 1) % 4; }
+}
+</script>
+<style scoped>
+.panel { display: flex; flex-direction: column; gap: 12px; padding: 16px; }
+</style>

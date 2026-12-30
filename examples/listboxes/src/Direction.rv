@@ -1,0 +1,27 @@
+<template>
+  <window title="Listbox direction" width="1024px" height="560px">
+    <RFluentProvider class="page">
+      <div class="toolbar"><RButton @click="reverse()">Reverse</RButton></div>
+      <RFluentProvider class="lists" :dir="rtl ? 'rtl' : 'ltr'">
+        <Choices v-for="mode in columns" :key="mode" :mode="mode"/>
+      </RFluentProvider>
+    </RFluentProvider>
+  </window>
+</template>
+<script lang="rust">
+use rufluent::views::{RButton, RFluentProvider};
+use crate::views::Choices;
+struct State { rtl: bool, columns: Vec<String> }
+impl Default for State {
+    fn default() -> Self {
+        Self { rtl: false, columns: vec!["inherit".into(), "ltr".into(), "rtl".into()] }
+    }
+}
+impl State {
+    fn reverse(&mut self) { self.rtl = !self.rtl; }
+}
+</script>
+<style scoped>
+.page { height: 100%; box-sizing: border-box; padding: 20px; display: flex; flex-direction: column; gap: 16px; }
+.toolbar, .lists { display: flex; gap: 24px; align-items: flex-start; }
+</style>

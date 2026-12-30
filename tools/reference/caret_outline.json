@@ -1,0 +1,7 @@
+{
+  "columns": {"Normal": 16, "Disabled": 192, "Locked": 368, "Invalid": 544},
+  "width": 160,
+  "radius": 4,
+  "inputs": [[16, 24], [52, 32], [96, 40]],
+  "textareas": [[16, 44], [72, 56], [140, 68]]
+}

@@ -1,0 +1,11 @@
+<template>
+  <span>{{ summary }}</span>
+</template>
+<script lang="rust">
+struct Inject { nav_category_item_open: bool }
+#[derive(Default)]
+struct State {}
+fn summary(ctx: &Inject) -> String {
+    if ctx.nav_category_item_open { "Files expanded" } else { "Files collapsed" }.into()
+}
+</script>

@@ -1,0 +1,46 @@
+<template>
+  <window title="Breadcrumbs" width="360px" height="180px">
+    <div class="page">
+      <RBreadcrumb size="small" aria-label="Path">
+        <RBreadcrumbItem><RBreadcrumbButton href="#Home" @click.prevent="visit(0)">
+          <template #icon><svg class="tile" viewBox="0 0 20 20"><path fill="currentColor" d="M4 4H16V16H4Z"/></svg></template>
+          Home</RBreadcrumbButton></RBreadcrumbItem>
+        <RBreadcrumbDivider/>
+        <RBreadcrumbItem><RBreadcrumbButton @click="visit(1)">Files</RBreadcrumbButton></RBreadcrumbItem>
+        <RBreadcrumbDivider/>
+        <RBreadcrumbItem><RBreadcrumbButton :current="true" @click="visit(2)">Notes</RBreadcrumbButton></RBreadcrumbItem>
+      </RBreadcrumb>
+      <RBreadcrumb aria-label="Location">
+        <RBreadcrumbItem><RBreadcrumbButton href="#Start" @click.prevent="visit(3)">
+          <template #icon><svg class="tile" viewBox="0 0 20 20"><path fill="currentColor" d="M4 4H16V16H4Z"/></svg></template>
+          Start</RBreadcrumbButton></RBreadcrumbItem>
+        <RBreadcrumbDivider/>
+        <RBreadcrumbItem><RBreadcrumbButton @click="visit(4)">Folder</RBreadcrumbButton></RBreadcrumbItem>
+        <RBreadcrumbDivider/>
+        <RBreadcrumbItem><RBreadcrumbButton :current="true" @click="visit(5)">Article</RBreadcrumbButton></RBreadcrumbItem>
+      </RBreadcrumb>
+      <RBreadcrumb size="large" aria-label="History">
+        <RBreadcrumbItem><RBreadcrumbButton href="#Root" @click.prevent="visit(6)">
+          <template #icon><svg class="tile" viewBox="0 0 20 20"><path fill="currentColor" d="M4 4H16V16H4Z"/></svg></template>
+          Root</RBreadcrumbButton></RBreadcrumbItem>
+        <RBreadcrumbDivider/>
+        <RBreadcrumbItem><RBreadcrumbButton :disabled="true" @click="visit(7)">Locked</RBreadcrumbButton></RBreadcrumbItem>
+        <RBreadcrumbDivider/>
+        <RBreadcrumbItem><RBreadcrumbButton :current="true" @click="visit(8)">Report</RBreadcrumbButton></RBreadcrumbItem>
+      </RBreadcrumb>
+      <span>Visited {{ history }}.</span>
+    </div>
+  </window>
+</template>
+<script lang="rust">
+use rufluent::views::{RBreadcrumb, RBreadcrumbItem, RBreadcrumbDivider, RBreadcrumbButton};
+#[derive(Default)]
+struct State { history: String }
+impl State {
+    fn visit(&mut self, index: i32) { self.history.push_str(&index.to_string()); }
+}
+</script>
+<style scoped>
+.tile { width: 1em; height: 1em; }
+.page { display: flex; flex-direction: column; gap: 8px; padding: 16px; height: 100%; color-scheme: light dark; background: light-dark(#ffffff,#292929); color: light-dark(#242424,#ffffff); font-family: "Segoe UI"; font-size: 14px; line-height: 20px; }
+</style>

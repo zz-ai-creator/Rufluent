@@ -1,0 +1,102 @@
+<template>
+  <window title="Badge direction" width="340px" height="580px">
+    <RFluentProvider class="page">
+      <div class="toolbar"><RButton @click="reverse()">Reverse</RButton></div>
+      <RFluentProvider class="samples" :dir="rtl ? 'rtl' : 'ltr'">
+        <div class="group">
+          <div class="row">
+            <RBadge size="small"><template #icon><span class="mark" aria-hidden="true"/></template>A1</RBadge>
+            <RBadge size="small" appearance="outline" icon-position="after"><template #icon><span class="mark" aria-hidden="true"/></template>A5</RBadge>
+            <RBadge size="small"><template #icon><span class="mark" aria-hidden="true"/></template></RBadge>
+          </div>
+          <div class="row">
+            <RBadge size="medium"><template #icon><span class="mark" aria-hidden="true"/></template>A2</RBadge>
+            <RBadge size="medium" appearance="outline" icon-position="after"><template #icon><span class="mark" aria-hidden="true"/></template>A6</RBadge>
+            <RBadge size="medium"><template #icon><span class="mark" aria-hidden="true"/></template></RBadge>
+          </div>
+          <div class="row">
+            <RBadge size="large"><template #icon><span class="mark" aria-hidden="true"/></template>A3</RBadge>
+            <RBadge size="large" appearance="outline" icon-position="after"><template #icon><span class="mark" aria-hidden="true"/></template>A7</RBadge>
+            <RBadge size="large"><template #icon><span class="mark" aria-hidden="true"/></template></RBadge>
+          </div>
+          <div class="row">
+            <RBadge size="extra-large"><template #icon><span class="mark" aria-hidden="true"/></template>A4</RBadge>
+            <RBadge size="extra-large" appearance="outline" icon-position="after"><template #icon><span class="mark" aria-hidden="true"/></template>A8</RBadge>
+            <RBadge size="extra-large"><template #icon><span class="mark" aria-hidden="true"/></template></RBadge>
+          </div>
+          <div class="row">
+            <RBadge size="tiny"><template #icon><span class="mark" aria-hidden="true"/></template></RBadge>
+            <RBadge size="extra-small"><template #icon><span class="mark" aria-hidden="true"/></template></RBadge>
+          </div>
+        </div>
+        <div class="group" dir="ltr">
+          <div class="row">
+            <RBadge size="small"><template #icon><span class="mark" aria-hidden="true"/></template>B1</RBadge>
+            <RBadge size="small" appearance="outline" icon-position="after"><template #icon><span class="mark" aria-hidden="true"/></template>B5</RBadge>
+            <RBadge size="small"><template #icon><span class="mark" aria-hidden="true"/></template></RBadge>
+          </div>
+          <div class="row">
+            <RBadge size="medium"><template #icon><span class="mark" aria-hidden="true"/></template>B2</RBadge>
+            <RBadge size="medium" appearance="outline" icon-position="after"><template #icon><span class="mark" aria-hidden="true"/></template>B6</RBadge>
+            <RBadge size="medium"><template #icon><span class="mark" aria-hidden="true"/></template></RBadge>
+          </div>
+          <div class="row">
+            <RBadge size="large"><template #icon><span class="mark" aria-hidden="true"/></template>B3</RBadge>
+            <RBadge size="large" appearance="outline" icon-position="after"><template #icon><span class="mark" aria-hidden="true"/></template>B7</RBadge>
+            <RBadge size="large"><template #icon><span class="mark" aria-hidden="true"/></template></RBadge>
+          </div>
+          <div class="row">
+            <RBadge size="extra-large"><template #icon><span class="mark" aria-hidden="true"/></template>B4</RBadge>
+            <RBadge size="extra-large" appearance="outline" icon-position="after"><template #icon><span class="mark" aria-hidden="true"/></template>B8</RBadge>
+            <RBadge size="extra-large"><template #icon><span class="mark" aria-hidden="true"/></template></RBadge>
+          </div>
+          <div class="row">
+            <RBadge size="tiny"><template #icon><span class="mark" aria-hidden="true"/></template></RBadge>
+            <RBadge size="extra-small"><template #icon><span class="mark" aria-hidden="true"/></template></RBadge>
+          </div>
+        </div>
+        <div class="group" dir="rtl">
+          <div class="row">
+            <RBadge size="small"><template #icon><span class="mark" aria-hidden="true"/></template>C1</RBadge>
+            <RBadge size="small" appearance="outline" icon-position="after"><template #icon><span class="mark" aria-hidden="true"/></template>C5</RBadge>
+            <RBadge size="small"><template #icon><span class="mark" aria-hidden="true"/></template></RBadge>
+          </div>
+          <div class="row">
+            <RBadge size="medium"><template #icon><span class="mark" aria-hidden="true"/></template>C2</RBadge>
+            <RBadge size="medium" appearance="outline" icon-position="after"><template #icon><span class="mark" aria-hidden="true"/></template>C6</RBadge>
+            <RBadge size="medium"><template #icon><span class="mark" aria-hidden="true"/></template></RBadge>
+          </div>
+          <div class="row">
+            <RBadge size="large"><template #icon><span class="mark" aria-hidden="true"/></template>C3</RBadge>
+            <RBadge size="large" appearance="outline" icon-position="after"><template #icon><span class="mark" aria-hidden="true"/></template>C7</RBadge>
+            <RBadge size="large"><template #icon><span class="mark" aria-hidden="true"/></template></RBadge>
+          </div>
+          <div class="row">
+            <RBadge size="extra-large"><template #icon><span class="mark" aria-hidden="true"/></template>C4</RBadge>
+            <RBadge size="extra-large" appearance="outline" icon-position="after"><template #icon><span class="mark" aria-hidden="true"/></template>C8</RBadge>
+            <RBadge size="extra-large"><template #icon><span class="mark" aria-hidden="true"/></template></RBadge>
+          </div>
+          <div class="row">
+            <RBadge size="tiny"><template #icon><span class="mark" aria-hidden="true"/></template></RBadge>
+            <RBadge size="extra-small"><template #icon><span class="mark" aria-hidden="true"/></template></RBadge>
+          </div>
+        </div>
+      </RFluentProvider>
+    </RFluentProvider>
+  </window>
+</template>
+<script lang="rust">
+use rufluent::views::{RBadge, RButton, RFluentProvider};
+#[derive(Default)]
+struct State { rtl: bool }
+impl State {
+    fn reverse(&mut self) { self.rtl = !self.rtl; }
+}
+</script>
+<style scoped>
+.page, .samples, .group { display: flex; flex-direction: column; gap: 16px; }
+.page { box-sizing: border-box; height: 100%; padding: 16px; }
+.group { gap: 10px; }
+.toolbar, .row { display: flex; align-items: center; gap: 16px; }
+.mark { width: 1em; height: 1em; background: currentColor; }
+</style>

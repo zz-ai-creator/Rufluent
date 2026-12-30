@@ -1,0 +1,134 @@
+<template>
+  <div class="anchor" :id="anchor_id">
+    <RPopoverTrigger :expanded="shown" :disabled="disabled" @click="toggle">
+      <slot name="trigger"/>
+    </RPopoverTrigger>
+    <dialog class="layer" :dir="fluent_dir" popover="manual" :placement="placement" width="auto" height="auto" :gap="gap" v-model="shown" autofocus @toggle="toggled($event.newState)">
+      <RPopoverSurface :with-arrow="with_arrow" :id="surface_id" :arrow-side="side" :arrow-x="arrow_x" :arrow-y="arrow_y"
+        @keydown.escape="escape" :positioning="surface_position" :aria-label="aria_label" :appearance="appearance" :size="size"><slot/></RPopoverSurface>
+    </dialog>
+  </div>
+</template>
+<script lang="rust">
+use crate::views::{RPopoverTrigger, RPopoverSurface};
+struct Props {
+    aria_label: Option<String>,
+    disabled: Option<bool>,
+    size: Option<String>,
+    appearance: Option<String>,
+    positioning: Option<String>,
+    open: Option<bool>,
+    default_open: Option<bool>,
+    with_arrow: Option<bool>,
+}
+#[derive(Default)]
+struct State {
+    shown: bool,
+    anchor_id: String,
+    pressed_inside: bool,
+    surface_id: String,
+    entrance: String,
+    side: String,
+    arrow_x: String,
+    arrow_y: String,
+}
+enum Emit { UpdateOpen(bool), OpenChange(bool) }
+fn mounted(state: &mut State, props: &Props, ctx: &Inject, tasks: &mut Tasks<State>) {
+    use std::sync::atomic::{AtomicU64, Ordering};
+    static NEXT: AtomicU64 = AtomicU64::new(1);
+    state.anchor_id = format!("popover-anchor-{}", NEXT.fetch_add(1, Ordering::Relaxed));
+    state.surface_id = format!("{}-surface", state.anchor_id);
+    state.shown = props.open.or(props.default_open).unwrap_or(false);
+    if state.shown { state.align(props, ctx, tasks); }
+    tasks.listen_document("press", "mousedown", true, "press").unwrap();
+    tasks.listen_document("outside", "click", true, "outside").unwrap();
+}
+fn props_changed(state: &mut State, props: &Props, ctx: &Inject, tasks: &mut Tasks<State>) {
+    if let Some(value) = props.open { state.shown = value; }
+    if state.shown { state.align(props, ctx, tasks); }
+}
+fn request(state: &mut State, props: &Props, next: bool) -> Vec<Emit> {
+    if props.open.is_none() { state.shown = next; }
+    vec![Emit::UpdateOpen(next), Emit::OpenChange(next)]
+}
+fn gap(props: &Props) -> String {
+    if props.with_arrow != Some(true) { return "0px".into(); }
+    if props.size.as_deref() == Some("small") { "6px" } else { "8px" }.into()
+}
+struct Inject { fluent_dir: Option<String>, positioning_override: Option<String> }
+fn effective_position(props: &Props, ctx: &Inject) -> Option<String> {
+    ctx.positioning_override.clone().or_else(||props.positioning.clone())
+}
+fn placement(props: &Props, ctx: &Inject) -> String {
+    match effective_position(props,ctx).as_deref() {
+        Some("above-start") => "above-start",
+        Some("below-start") => "below-start",
+        Some("after-top") if ctx.fluent_dir.as_deref() == Some("rtl") => "left-start",
+        Some("before-top") if ctx.fluent_dir.as_deref() == Some("rtl") => "right-start",
+        Some("after-top") => "right-start",
+        Some("before-top" | "left-start") => "left-start",
+        Some("right-start") => "right-start",
+        _ => "above-center",
+    }.to_owned()
+}
+impl State {
+    fn press(&mut self, event: MouseEvent) {
+        self.pressed_inside = self.shown && event.composed_path().iter().any(|node| node.id == self.anchor_id);
+    }
+    fn outside(&mut self, event: PointerEvent, props: &Props) -> Vec<Emit> {
+        let started_inside = std::mem::take(&mut self.pressed_inside);
+        if !self.shown || started_inside || event.composed_path().iter().any(|node| node.id == self.anchor_id) {
+            return vec![];
+        }
+        request(self, props, false)
+    }
+    fn surface_position(&self, props: &Props, ctx: &Inject) -> String {
+        match self.entrance.as_str() {
+            "above" => "above-center".into(),
+            "below" => "below-start".into(),
+            "left" => "left-start".into(),
+            "right" => "right-start".into(),
+            _ => placement(props, ctx),
+        }
+    }
+    fn toggled(&mut self, phase: String, props: &Props, ctx: &Inject, tasks: &mut Tasks<Self>) {
+        if phase == "open" {
+            self.align(props, ctx, tasks);
+        } else {
+            crate::arrow::stop(tasks);
+            self.entrance.clear();
+            self.side.clear();
+            self.arrow_x.clear();
+            self.arrow_y.clear();
+        }
+    }
+    fn align(&mut self, props: &Props, ctx: &Inject, tasks: &mut Tasks<Self>) {
+        let align = placement(props, ctx);
+        let rtl = ctx.fluent_dir.as_deref() == Some("rtl");
+        let small = props.size.as_deref() == Some("small");
+        crate::arrow::watch(tasks, |s| s.shown.then_some(s.surface_id.as_str()), props.with_arrow == Some(true), move |s, a, b| {
+            let Some((side, x, y)) = crate::arrow::position(a, b, &align, rtl, small) else { return; };
+            // A resize can flip the arrow without restarting the entrance animation.
+            if s.entrance.is_empty() { s.entrance = side.into(); }
+            s.side = side.into();
+            s.arrow_x = format!("{x}px");
+            s.arrow_y = format!("{y}px");
+        });
+    }
+    fn toggle(&mut self, event: PointerEvent, props: &Props) -> Vec<Emit> {
+        if event.default_prevented() || props.disabled.unwrap_or(false) { return vec![]; }
+        let next = !self.shown;
+        request(self, props, next)
+    }
+    fn escape(&mut self, event: KeyboardEvent, props: &Props) -> Vec<Emit> {
+        if !self.shown || event.default_prevented() { return vec![]; }
+        event.prevent_default();
+        event.stop_propagation();
+        request(self, props, false)
+    }
+}
+</script>
+<style scoped>
+.anchor { display: flex; flex-direction: column; position: relative; }
+.layer { overflow: visible; }
+</style>

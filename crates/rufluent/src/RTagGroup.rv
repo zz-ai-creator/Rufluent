@@ -1,0 +1,106 @@
+<template>
+  <div role="toolbar" :aria-disabled="disabled" class="tagGroup" :data-size="size" :aria-label="aria_label"
+    @focusin="entered" @keydown="navigate" @click="clicked"><slot/></div>
+</template>
+<script lang="rust">
+struct Props {
+    size: Option<String>, appearance: Option<String>, aria_label: Option<String>,
+    disabled: Option<bool>, dismissible: Option<bool>, selectable: Option<bool>,
+    selected_values: Option<Vec<String>>, default_selected_values: Option<Vec<String>>,
+}
+#[derive(Default)]
+struct State { current: Option<String>, local: Vec<String> }
+enum Emit { Dismiss(String), TagSelect(String) }
+fn mounted(state: &mut State, props: &Props) {
+    state.local = props.default_selected_values.clone().unwrap_or_default();
+}
+fn provide_tag_disabled(props: &Props) -> Option<bool> { props.disabled }
+fn provide_tag_dismissible(props: &Props) -> Option<bool> { props.dismissible }
+fn provide_tag_size(props: &Props) -> Option<String> { props.size.clone() }
+fn provide_tag_appearance(props: &Props) -> Option<String> { props.appearance.clone() }
+impl State {
+    fn provide_tag_stop(&self) -> Option<String> { self.current.clone() }
+    fn provide_tag_values(&self, props: &Props) -> Option<Vec<String>> {
+        props.selectable.unwrap_or(false).then(|| props.selected_values.as_ref().unwrap_or(&self.local).clone())
+    }
+    fn entered(&mut self, _event: FocusEvent, tasks: &mut Tasks<Self>) {
+        self.current = tasks.host().document().active_element().map(|el| el.id().to_string());
+    }
+    fn clicked(&mut self, event: PointerEvent, props: &Props, tasks: &mut Tasks<Self>) -> Vec<Emit> {
+        if event.default_prevented() { return vec![]; }
+        for target in event.composed_path() {
+            let Some(node) = target.as_element() else { continue; };
+            if node.matches(".tagGroup").unwrap_or(false) { break; }
+            if node.matches(".tagCommand").unwrap_or(false) && !node.disabled() {
+                let Some(value) = node.get_attribute("value") else { break; };
+                if node.matches(".primary").unwrap_or(false) {
+                    if !props.selectable.unwrap_or(false) { break; }
+                    if props.selected_values.is_none() {
+                        if let Some(i) = self.local.iter().position(|v| v == &value) { self.local.remove(i); }
+                        else { self.local.push(value.clone()); }
+                    }
+                    return vec![Emit::TagSelect(value)];
+                }
+                self.move_focus("Dismiss", tasks);
+                return vec![Emit::Dismiss(value)];
+            }
+        }
+        vec![]
+    }
+    fn navigate(&mut self, event: KeyboardEvent, tasks: &mut Tasks<Self>) -> Vec<Emit> {
+        if event.default_prevented() { return vec![]; }
+        let key = event.keyboard().key.as_str();
+        if matches!(key, "Delete" | "Backspace") {
+            let Some(active) = tasks.host().document().active_element() else { return vec![]; };
+            if active.matches(".tagCommand").unwrap_or(false) && !active.matches(".primary").unwrap_or(false) {
+                if let Some(value) = active.get_attribute("value") {
+                    self.move_focus("Dismiss", tasks);
+                    return vec![Emit::Dismiss(value)];
+                }
+            }
+        } else if matches!(key, "Home"|"End"|"ArrowUp"|"ArrowDown"|"ArrowLeft"|"ArrowRight") {
+            event.prevent_default();
+            self.move_focus(key, tasks);
+        }
+        vec![]
+    }
+    fn move_focus(&self, key: &str, tasks: &mut Tasks<Self>) {
+        let Some(active) = tasks.host().document().active_element() else { return; };
+        let Ok(Some(group)) = active.closest(".tagGroup") else { return; };
+        let Ok(nodes) = group.query_selector_all(".tagCommand") else { return; };
+        let items: Vec<_> = nodes.iter().filter(|el| !el.disabled()).collect();
+        let Some(i) = items.iter().position(|el| el.id() == active.id()) else { return; };
+        let n = items.len();
+        let next = match key {
+            "Home" => 0,
+            "End" => n - 1,
+            "ArrowUp" => (i + n - 1) % n,
+            "ArrowDown" => (i + 1) % n,
+            "ArrowLeft" | "ArrowRight" => {
+                if (key == "ArrowLeft") != group.matches(":dir(rtl)").unwrap_or(false) {
+                    (i + n - 1) % n
+                } else { (i + 1) % n }
+            }
+            "Dismiss" if i + 1 < n => i + 1,
+            "Dismiss" => {
+                // The primary action can be disabled independently of its sibling.
+                let interaction = active.closest(".interaction").ok().flatten();
+                let Some(prev) = items[..i].iter().rposition(|item| {
+                    !interaction.as_ref().is_some_and(|owner| {
+                        item.closest(".interaction").ok().flatten()
+                            .is_some_and(|other| owner.is_same_node(&other))
+                    })
+                }) else { return; };
+                prev
+            }
+            _ => return,
+        };
+        items[next].focus();
+    }
+}
+</script>
+<style scoped>
+.tagGroup { display: flex; gap: 8px; }
+[data-size="small"] { gap: 6px; }
+[data-size="extra-small"] { gap: 4px; }
+</style>

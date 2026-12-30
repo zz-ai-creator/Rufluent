@@ -1,0 +1,54 @@
+<template>
+  <div class="dataCell" role="columnheader" :id="item_id" :tabindex="order"
+    :class="{ sortable: enabled }" :data-sort-column="sort_key" :aria-sort="direction">
+    <span v-if="!enabled"><slot/></span>
+    <button v-if="enabled" class="sortControl" type="button" :id="button_id" :tabindex="button_order">
+      <span><slot/></span>
+      <span class="sortIcon" v-if="ordered" aria-hidden="true">
+        <slot name="sortIcon"><svg viewBox="0 0 20 20"><path fill="currentColor" :d="arrow"/></svg></slot>
+      </span>
+    </button>
+  </div>
+</template>
+<script lang="rust">
+struct Props { column: Option<String>, sortable: Option<bool> }
+struct Inject {
+    grid_stop: Option<String>, column_id: Option<String>, grid_sortable: Option<bool>,
+    grid_sort_column: Option<String>, grid_sort_direction: Option<String>,
+}
+fn sort_key(props: &Props, ctx: &Inject) -> Option<String> {
+    if !ctx.grid_sortable.unwrap_or(false) || !props.sortable.unwrap_or(true) { return None; }
+    props.column.as_ref().or(ctx.column_id.as_ref()).cloned()
+}
+fn enabled(props: &Props, ctx: &Inject) -> bool { sort_key(props, ctx).is_some() }
+fn ordered(props: &Props, ctx: &Inject) -> bool {
+    sort_key(props, ctx).is_some_and(|id| Some(&id) == ctx.grid_sort_column.as_ref())
+}
+fn direction(props: &Props, ctx: &Inject) -> Option<String> {
+    if !enabled(props, ctx) { return None; }
+    Some(if !ordered(props, ctx) { "none" }
+        else if ctx.grid_sort_direction.as_deref() == Some("descending") { "descending" }
+        else { "ascending" }.into())
+}
+fn arrow(ctx: &Inject) -> String { crate::table_sort_icon(ctx.grid_sort_direction.as_deref()) }
+struct State { item_id: String }
+impl Default for State {
+    fn default() -> Self {
+        use std::sync::atomic::{AtomicU64, Ordering};
+        static NEXT: AtomicU64 = AtomicU64::new(1);
+        Self { item_id: format!("columnheader-{}", NEXT.fetch_add(1, Ordering::Relaxed)) }
+    }
+}
+impl State {
+    fn button_id(&self) -> String { format!("{}-button", self.item_id) }
+    fn button_order(&self, ctx: &Inject) -> i32 {
+        if ctx.grid_stop.as_ref().is_some_and(|id| id != &self.button_id()) { -1 } else { 0 }
+    }
+    fn order(&self, props: &Props, ctx: &Inject) -> Option<i32> {
+        if enabled(props, ctx) { return None; }
+        Some(if ctx.grid_stop.as_ref().is_some_and(|id| id != &self.item_id) { -1 } else { 0 })
+    }
+}
+</script>
+<style scoped src="./data-cell.css"></style>
+<style scoped src="./table-sort.css"></style>

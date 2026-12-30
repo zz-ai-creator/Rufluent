@@ -1,0 +1,63 @@
+<template>
+  <li class="listRow" :class="{ navigable: navigable, locked: disabled_selection }"
+    :id="item_id" :role="item_role" :tabindex="tab" :aria-selected="selected"
+    :aria-disabled="locked" @click="clicked" @keydown="activate">
+    <RCheckbox v-if="show_check" :input-tab-index="-1" :checked="checked" :disabled="disabled_selection"/>
+    <span><slot/></span>
+  </li>
+</template>
+<script lang="rust">
+use crate::views::RCheckbox;
+struct Props { value: Option<String>, disabled_selection: Option<bool>, checkmark: Option<bool> }
+struct Inject { list_navigation: bool, list_selected: Option<Vec<String>>, list_current: Option<String> }
+struct State { generated: String }
+impl Default for State {
+    fn default() -> Self {
+        use std::sync::atomic::{AtomicU64, Ordering};
+        static NEXT: AtomicU64 = AtomicU64::new(1);
+        Self { generated: format!("list-item-{}", NEXT.fetch_add(1,Ordering::Relaxed)) }
+    }
+}
+enum Emit { Action(String) }
+fn item_id(state: &State, props: &Props) -> String {
+    props.value.clone().unwrap_or_else(|| state.generated.clone())
+}
+fn item_role(ctx: &Inject) -> String {
+    if ctx.list_selected.is_some() { "option" } else { "listitem" }.into()
+}
+fn navigable(ctx: &Inject) -> bool { ctx.list_navigation }
+fn tab(state: &State, props: &Props, ctx: &Inject) -> Option<i32> {
+    ctx.list_navigation.then(|| if ctx.list_current.as_ref().is_some_and(|v| v!=&item_id(state,props)) { -1 } else { 0 })
+}
+fn locked(props: &Props, ctx: &Inject) -> Option<bool> {
+    (ctx.list_selected.is_some() && props.disabled_selection.unwrap_or(false)).then_some(true)
+}
+fn selected(state: &State, props: &Props, ctx: &Inject) -> Option<bool> {
+    ctx.list_selected.as_ref().map(|items| items.contains(&item_id(state,props)))
+}
+fn checked(state: &State, props: &Props, ctx: &Inject) -> bool { selected(state,props,ctx).unwrap_or(false) }
+fn show_check(props: &Props, ctx: &Inject) -> bool { ctx.list_selected.is_some() && props.checkmark.unwrap_or(true) }
+impl State {
+    fn clicked(&mut self, event: PointerEvent, props: &Props) -> Vec<Emit> {
+        if event.default_prevented() || event.target().r#type == Some("checkbox") { return vec![]; }
+        vec![Emit::Action(item_id(self,props))]
+    }
+    fn activate(&mut self, event: KeyboardEvent, props: &Props, ctx: &Inject) -> Vec<Emit> {
+        if event.default_prevented() || event.target().id != item_id(self,props) { return vec![]; }
+        match event.keyboard().key.as_str() {
+            " " if ctx.list_selected.is_none() => event.prevent_default(),
+            "Enter" => {},
+            _ => return vec![],
+        }
+        vec![Emit::Action(item_id(self,props))]
+    }
+}
+</script>
+<style scoped>
+.listRow { margin: 0; padding: 0; list-style: none; }
+.navigable { display: flex; cursor: pointer; }
+.locked { cursor: default; }
+.listRow:focus-visible { outline: 2px solid light-dark(#000000,#ffffff); border-radius: 4px; }
+.listRow :deep(.indicator) { margin: 4px; }
+.listRow :deep(.hit) { width: 24px; }
+</style>

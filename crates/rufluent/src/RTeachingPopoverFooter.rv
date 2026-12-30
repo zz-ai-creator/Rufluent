@@ -1,0 +1,16 @@
+<template>
+  <div class="teachFooter">
+    <RButton class="teachPrimary" :appearance="main_style">{{ primary }}</RButton>
+    <RButton class="teachSecondary" :appearance="other_style">{{ secondary }}</RButton>
+  </div>
+</template>
+<script lang="rust">
+use crate::views::RButton;
+struct Props { primary: String, secondary: String }
+struct Inject { teach_brand: Option<bool> }
+fn main_style(ctx: &Inject) -> String { if ctx.teach_brand == Some(true) { "secondary" } else { "primary" }.into() }
+fn other_style(ctx: &Inject) -> String { if ctx.teach_brand == Some(true) { "primary" } else { "secondary" }.into() }
+</script>
+<style scoped>
+.teachFooter { display: flex; justify-content: flex-end; padding-top: 12px; gap: 8px; }
+</style>

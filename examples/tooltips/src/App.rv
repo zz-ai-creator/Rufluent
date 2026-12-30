@@ -1,0 +1,18 @@
+<template>
+  <window title="Tooltips" width="600px" height="260px">
+    <div class="page">
+      <RTooltip content="Save changes" relationship="description"><template #default="trigger"><RButton v-bind="trigger">Save</RButton></template></RTooltip>
+      <RTooltip content="Copy link" relationship="label" appearance="inverted" positioning="below-start"><template #default="trigger"><RButton v-bind="trigger">Copy</RButton></template></RTooltip>
+      <RTooltip content="More information" relationship="inaccessible"><template #default="trigger"><RButton v-bind="trigger">Info</RButton></template></RTooltip>
+      <RButton>After</RButton>
+    </div>
+  </window>
+</template>
+<script lang="rust">
+use rufluent::views::{RButton, RTooltip};
+#[derive(Default)]
+struct State {}
+</script>
+<style>
+.page { display: flex; flex-direction: row; align-items: flex-start; gap: 24px; padding: 110px 64px 0; height: 260px; background: light-dark(#fafafa,#1f1f1f); }
+</style>

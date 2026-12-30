@@ -1,0 +1,62 @@
+<template>
+  <window title="Compound button direction" width="448px" height="464px">
+    <div class="columns">
+      <RFluentProvider dir="ltr" class="column">
+        <RCompoundButton appearance="primary" secondary-content="By email" @click="record(0)">
+          <template #icon><svg class="mark" viewBox="0 0 40 40"><path fill="currentColor" d="M8 8H32V32H8Z"/></svg></template>
+          Send
+        </RCompoundButton>
+        <RCompoundButton size="large" icon-position="after" secondary-content="Edit a copy" @click="record(1)">
+          <template #icon><svg class="mark" viewBox="0 0 40 40"><path fill="currentColor" d="M8 8H32V32H8Z"/></svg></template>
+          Review
+        </RCompoundButton>
+        <RCompoundButton size="small" shape="square" secondary-content="Recent documents" @click="record(2)">
+          Open the shared project folder
+        </RCompoundButton>
+        <RCompoundButton secondary-content="Keep a copy for the rest of the team" @click="record(3)">
+          <template #icon><svg class="mark" viewBox="0 0 40 40"><path fill="currentColor" d="M8 8H32V32H8Z"/></svg></template>
+          Save
+        </RCompoundButton>
+      </RFluentProvider>
+      <RFluentProvider dir="rtl" class="column">
+        <RCompoundButton appearance="primary" secondary-content="By message" @click="record(4)">
+          <template #icon><svg class="mark" viewBox="0 0 40 40"><path fill="currentColor" d="M8 8H32V32H8Z"/></svg></template>
+          Share
+        </RCompoundButton>
+        <RCompoundButton size="large" icon-position="after" secondary-content="Save as PDF" @click="record(5)">
+          <template #icon><svg class="mark" viewBox="0 0 40 40"><path fill="currentColor" d="M8 8H32V32H8Z"/></svg></template>
+          Export
+        </RCompoundButton>
+        <RCompoundButton size="small" shape="square" secondary-content="Saved documents" @click="record(6)">
+          Find the shared project folder
+        </RCompoundButton>
+        <RCompoundButton secondary-content="Make a copy for the rest of the team" @click="record(7)">
+          <template #icon><svg class="mark" viewBox="0 0 40 40"><path fill="currentColor" d="M8 8H32V32H8Z"/></svg></template>
+          Print
+        </RCompoundButton>
+      </RFluentProvider>
+    </div>
+    <span>Events {{ history }}.</span>
+  </window>
+</template>
+<script lang="rust">
+use rufluent::views::{RFluentProvider, RCompoundButton};
+#[derive(Default)]
+struct State { history: String }
+impl State {
+    fn record(&mut self, index: i32) { self.history.push_str(&index.to_string()); }
+}
+</script>
+<style scoped>
+.columns { display: flex; flex-direction: row; }
+.column {
+  display: flex;
+  flex-direction: column;
+  width: 224px;
+  height: 432px;
+  box-sizing: border-box;
+  padding: 16px;
+  gap: 16px;
+}
+.mark { width: 40px; height: 40px; }
+</style>

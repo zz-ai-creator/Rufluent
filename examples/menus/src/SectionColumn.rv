@@ -1,0 +1,42 @@
+<template>
+  <div class="column">
+    <RMenuList aria-label="Document" :has-icons="true" :has-checkmarks="true">
+      <RMenuGroup>
+        <RMenuGroupHeader>File actions</RMenuGroupHeader>
+        <RMenuItem>
+          <template #icon><svg class="tile" viewBox="0 0 20 20"><path fill="currentColor" d="M4 4H16V16H4Z"/></svg></template>
+          Copy<template #subText>To clipboard</template><template #secondaryContent>Ctrl+C</template>
+        </RMenuItem>
+        <RMenuItemLink href="#guide">Deployment guide<template #secondaryContent>F1</template></RMenuItemLink>
+        <RMenuItem :has-submenu="true">Access permissions</RMenuItem>
+        <RMenuItem :disabled="true">Rename<template #secondaryContent>F2</template></RMenuItem>
+      </RMenuGroup>
+      <RMenuDivider/>
+      <RMenuGroup>
+        <RMenuGroupHeader>View preferences</RMenuGroupHeader>
+        <RMenuItemCheckbox name="extras" value="dates" :checked="true">
+          <template #icon><svg class="tile" viewBox="0 0 20 20"><path fill="currentColor" d="M4 4H16V16H4Z"/></svg></template>
+          Dates<template #subText>Show last modified</template><template #secondaryContent>D</template>
+        </RMenuItemCheckbox>
+        <RMenuItemCheckbox name="extras" value="authors" :checked="false">Authors</RMenuItemCheckbox>
+        <RMenuItemRadio name="layout" value="grid" :checked="true">Grid<template #secondaryContent>Ctrl+1</template></RMenuItemRadio>
+        <RMenuItemRadio name="layout" value="list" :checked="false">List<template #secondaryContent>Ctrl+2</template></RMenuItemRadio>
+        <RMenuItemSwitch name="sync" value="local" :checked="true">Sync<template #subText>Keep a copy</template></RMenuItemSwitch>
+        <RMenuItemSwitch name="sync" value="cloud" :checked="false">
+          <template #icon><svg class="tile" viewBox="0 0 20 20"><path fill="currentColor" d="M4 4H16V16H4Z"/></svg></template>
+          Backup
+        </RMenuItemSwitch>
+      </RMenuGroup>
+    </RMenuList>
+  </div>
+</template>
+<script lang="rust">
+use rufluent::views::{RMenuList, RMenuGroup, RMenuGroupHeader, RMenuDivider,
+    RMenuItem, RMenuItemLink, RMenuItemCheckbox, RMenuItemRadio, RMenuItemSwitch};
+#[derive(Default)]
+struct State {}
+</script>
+<style scoped>
+.column { display: flex; flex-direction: column; width: 260px; }
+.tile { width: 1em; height: 1em; }
+</style>

@@ -1,0 +1,56 @@
+<template>
+  <div class="column">
+    <RMenuList aria-label="Destinations">
+      <RMenuSplitGroup aria-label="Help">
+        <RMenuItemLink href="#guide">دليل<template #secondaryContent>F1</template></RMenuItemLink>
+        <RMenuItemLink href="#help">Help</RMenuItemLink>
+      </RMenuSplitGroup>
+      <RMenuSplitGroup aria-label="Reports">
+        <RMenuItemLink href="#reports">
+          <template #icon><svg class="glyph" viewBox="0 0 20 20"><path fill="currentColor" d="M4 4H16V16H4Z"/></svg></template>
+          Shared project reports and charts
+        </RMenuItemLink>
+        <RMenuItemLink href="#charts">דוחות</RMenuItemLink>
+      </RMenuSplitGroup>
+      <RMenuSplitGroup aria-label="Documents">
+        <RMenuItem>Open</RMenuItem>
+        <RMenuItemLink href="#docs" disabled>מסמכים</RMenuItemLink>
+      </RMenuSplitGroup>
+      <RMenuSplitGroup aria-label="Folder">
+        <RMenuItemLink href="#files">ملفات</RMenuItemLink>
+        <RMenuItem>Rename<template #secondaryContent>F2</template></RMenuItem>
+      </RMenuSplitGroup>
+      <RMenuSplitGroup aria-label="Account">
+        <RMenuItemLink href="#profile">Account settings</RMenuItemLink>
+        <RMenu>
+          <template #trigger>Options</template>
+          <RMenuList aria-label="Options"><RMenuItem>View</RMenuItem></RMenuList>
+        </RMenu>
+      </RMenuSplitGroup>
+      <RMenuSplitGroup aria-label="Project">
+        <RMenuItemLink href="#share">Share this project</RMenuItemLink>
+        <RMenuItem :has-submenu="true">שיתוף</RMenuItem>
+      </RMenuSplitGroup>
+      <RMenuSplitGroup aria-label="Publish">
+        <RMenuItem>Publish<template #subText>To workspace</template></RMenuItem>
+        <RMenu>
+          <template #trigger>More</template>
+          <RMenuList aria-label="More"><RMenuItem>View</RMenuItem></RMenuList>
+        </RMenu>
+      </RMenuSplitGroup>
+      <RMenuSplitGroup aria-label="Access">
+        <RMenuItem>גישה לקבצים ולתיקיות משותפים</RMenuItem>
+        <RMenuItem :has-submenu="true">More</RMenuItem>
+      </RMenuSplitGroup>
+    </RMenuList>
+  </div>
+</template>
+<script lang="rust">
+use rufluent::views::{RMenu, RMenuItem, RMenuItemLink, RMenuList, RMenuSplitGroup};
+#[derive(Default)]
+struct State {}
+</script>
+<style scoped>
+.column { display: flex; flex-direction: column; width: 260px; }
+.glyph { width: 1em; height: 1em; }
+</style>

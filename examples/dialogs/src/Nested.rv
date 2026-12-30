@@ -1,0 +1,46 @@
+<template>
+  <window title="Nested" width="800px" height="520px">
+    <div class="page">
+      <RDialog @open-change="record">
+        <template #trigger>Open</template>
+        <RDialogSurface>
+          <RDialogBody>
+            <RDialogTitle>Outer</RDialogTitle>
+            <RDialogActions>
+              <RDialog @open-change="inner">
+                <template #trigger>More</template>
+                <RDialogSurface>
+                  <RDialogBody>
+                    <RDialogTitle>Inner</RDialogTitle>
+                    <RDialogActions>
+                      <RDialogTrigger>Back</RDialogTrigger>
+                      <RDialogTrigger>Finish</RDialogTrigger>
+                    </RDialogActions>
+                  </RDialogBody>
+                </RDialogSurface>
+              </RDialog>
+              <RDialogTrigger>Close</RDialogTrigger>
+            </RDialogActions>
+          </RDialogBody>
+        </RDialogSurface>
+      </RDialog>
+      <RButton @click="allow()">Allow</RButton>
+      <span>Log {{ log }}.</span>
+    </div>
+  </window>
+</template>
+<script lang="rust">
+use rufluent::views::{RButton, RDialog, RDialogSurface, RDialogBody, RDialogTitle, RDialogActions, RDialogTrigger};
+#[derive(Default)]
+struct State { log: String }
+impl State {
+    fn inner(&mut self, open: bool, _reason: String) { self.log.push(if open { 'I' } else { 'X' }); }
+    fn allow(&mut self) { self.log.push('A'); }
+    fn record(&mut self, open: bool, reason: String) {
+        self.log.push(if open { 'O' } else if reason == "escapeKeyDown" { 'E' } else if reason == "backdropClick" { 'B' } else { 'C' });
+    }
+}
+</script>
+<style>
+.page { display: flex; flex-direction: row; align-items: flex-start; gap: 24px; padding: 40px; font-family: "Segoe UI"; font-size: 14px; line-height: 20px; color: light-dark(#242424,#ffffff); height: 520px; background: light-dark(#fafafa,#1f1f1f); }
+</style>

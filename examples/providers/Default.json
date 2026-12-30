@@ -1,0 +1,35 @@
+[
+  {
+    "tree": true
+  },
+  {
+    "click": "HTML"
+  },
+  {
+    "tree": true
+  },
+  {
+    "click": "Preview HTML"
+  },
+  {
+    "tree": true
+  },
+  {
+    "click": "PDF"
+  },
+  {
+    "tree": true
+  },
+  {
+    "click": "Export HTML"
+  },
+  {
+    "tree": true
+  },
+  {
+    "click": "Preview PDF"
+  },
+  {
+    "tree": true
+  }
+]

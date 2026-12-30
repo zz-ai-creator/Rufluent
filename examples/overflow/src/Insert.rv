@@ -1,0 +1,30 @@
+<template>
+  <window title="Insert" width="580px" height="280px">
+    <RFluentProvider>
+      <RButton @click="toggle()">Insert</RButton>
+      <RButton @click="grow()">Resize item</RButton>
+      <div class="holder">
+        <ROverflow more-label="More">
+          <ROverflowReorderObserver/>
+          <ROverflowItem item-id="save" pinned><RButton>Save</RButton></ROverflowItem>
+          <ROverflowItem v-if="present" item-id="review"><div :style="{width: extent}">Review</div></ROverflowItem>
+          <ROverflowItem item-id="copy"><RButton>Copy</RButton></ROverflowItem>
+          <ROverflowItem item-id="send"><RButton>Send</RButton></ROverflowItem>
+        </ROverflow>
+      </div>
+    </RFluentProvider>
+  </window>
+</template>
+<script lang="rust">
+use rufluent::views::{RFluentProvider, RButton, ROverflow, ROverflowItem, ROverflowReorderObserver};
+#[derive(Default)]
+struct State { present: bool, large: bool }
+impl State {
+    fn toggle(&mut self) { self.present = !self.present; }
+    fn grow(&mut self) { self.large = !self.large; }
+    fn extent(&self) -> String { if self.large {"200px"} else {"60px"}.into() }
+}
+</script>
+<style scoped>
+.holder { width: 420px; }
+</style>

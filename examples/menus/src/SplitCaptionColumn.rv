@@ -1,0 +1,59 @@
+<template>
+  <div class="column">
+    <RMenuList aria-label="Project files">
+      <RMenuSplitGroup aria-label="Access">
+        <RMenuItem>גישה לקבצים ולתיקיות משותפים</RMenuItem>
+        <RMenuItem>Share<template #subText>View only</template></RMenuItem>
+      </RMenuSplitGroup>
+      <RMenuSplitGroup aria-label="Move">
+        <RMenuItem>
+          Move documents to another project folder
+          <template #subText>Choose a destination</template>
+        </RMenuItem>
+        <RMenuItem>Copy<template #subText>محلي</template></RMenuItem>
+      </RMenuSplitGroup>
+      <RMenuSplitGroup aria-label="Restore">
+        <RMenuItem>Restore</RMenuItem>
+        <RMenuItem disabled>שחזור<template #subText>Last week</template></RMenuItem>
+      </RMenuSplitGroup>
+      <RMenuSplitGroup aria-label="Archive">
+        <RMenuItem>Archive completed project documents</RMenuItem>
+        <RMenuItem :has-submenu="true">More<template #subText>Old files</template></RMenuItem>
+      </RMenuSplitGroup>
+      <RMenuSplitGroup aria-label="Download">
+        <RMenuItem>
+          Download all available translations
+          <template #subText>All languages</template>
+        </RMenuItem>
+        <RMenu>
+          <template #trigger>تنزيل</template>
+          <template #subText>PDF</template>
+          <RMenuList aria-label="تنزيل"><RMenuItem>View</RMenuItem></RMenuList>
+        </RMenu>
+      </RMenuSplitGroup>
+      <RMenuSplitGroup aria-label="Publish">
+        <RMenuItem>Publish<template #subText>Team only</template></RMenuItem>
+        <RMenu>
+          <template #trigger>Options</template>
+          <RMenuList aria-label="Options"><RMenuItem>View</RMenuItem></RMenuList>
+        </RMenu>
+      </RMenuSplitGroup>
+      <RMenuSplitGroup aria-label="Guide">
+        <RMenuItemLink href="#guide">Project handbook and release notes</RMenuItemLink>
+        <RMenuItem>Help<template #subText>دليل</template></RMenuItem>
+      </RMenuSplitGroup>
+      <RMenuSplitGroup aria-label="Print">
+        <RMenuItem>Print<template #subText>Printer settings</template></RMenuItem>
+        <RMenuItem>Edit<template #secondaryContent>F2</template></RMenuItem>
+      </RMenuSplitGroup>
+    </RMenuList>
+  </div>
+</template>
+<script lang="rust">
+use rufluent::views::{RMenu, RMenuItem, RMenuItemLink, RMenuList, RMenuSplitGroup};
+#[derive(Default)]
+struct State {}
+</script>
+<style scoped>
+.column { display: flex; flex-direction: column; width: 260px; }
+</style>

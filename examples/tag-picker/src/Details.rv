@@ -1,0 +1,17 @@
+<template>
+  <window title="Tag picker details" width="728px" height="472px">
+    <RFluentProvider class="page">
+      <Directory name="People" flow="ltr" tags="People tags"/>
+      <Directory name="People RTL" flow="rtl" tags="People RTL tags"/>
+    </RFluentProvider>
+  </window>
+</template>
+<script lang="rust">
+use rufluent::views::RFluentProvider;
+use crate::views::Directory;
+#[derive(Default)]
+struct State {}
+</script>
+<style scoped>
+.page { display: flex; align-items: flex-start; gap: 40px; padding: 24px; height: 100%; box-sizing: border-box; }
+</style>

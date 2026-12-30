@@ -1,0 +1,236 @@
+<template>
+  <div class="area" :id="area_id" :class="{ square: square }" :style="{ backgroundColor: primary }"
+       @pointerdown.prevent.stop="pressed" @keydown="navigate">
+    <div class="white" aria-hidden="true"/>
+    <div class="black" aria-hidden="true"/>
+    <div class="thumb" :style="{ left: x_position, top: y_position, backgroundColor: fill }">
+      <input type="range" min="0" max="100" step="1" :aria-label="saturation_label"
+        :tabindex="x_order" :value="saturation_percent" @input="change_x"/>
+      <input type="range" min="0" max="100" step="1" :aria-label="value_label"
+        aria-orientation="vertical" :tabindex="y_order" :value="value_percent" @input="change_y"/>
+    </div>
+  </div>
+</template>
+<script lang="rust">
+struct Props {
+    saturation_label: String,
+    value_label: String,
+    shape: Option<String>,
+    hue: Option<f64>,
+    saturation: Option<f64>,
+    value: Option<f64>,
+    default_hue: Option<f64>,
+    default_saturation: Option<f64>,
+    default_value: Option<f64>,
+}
+struct Inject {
+    picker_hue: Option<f64>,
+    picker_saturation: Option<f64>,
+    picker_value: Option<f64>,
+    picker_shape: Option<String>,
+}
+#[derive(Default)]
+struct State {
+    area_id: String,
+    h: f64,
+    s: f64,
+    v: f64,
+    y_axis: bool,
+    dragging: bool,
+}
+enum Emit {
+    ColorChange(f64, f64, f64),
+}
+fn mounted(state: &mut State, props: &Props, tasks: &mut Tasks<State>) {
+    use std::sync::atomic::{AtomicU64, Ordering};
+    static NEXT: AtomicU64 = AtomicU64::new(1);
+    state.area_id = format!("color-area-{}", NEXT.fetch_add(1, Ordering::Relaxed));
+    state.h = props.default_hue.unwrap_or(0.0);
+    state.s = props.default_saturation.unwrap_or(0.0);
+    state.v = props.default_value.unwrap_or(1.0);
+    tasks
+        .listen_document("move", "pointermove", false, "drag")
+        .unwrap();
+    tasks
+        .listen_document("release", "pointerup", false, "release")
+        .unwrap();
+    tasks
+        .listen_document("cancel", "pointercancel", false, "release")
+        .unwrap();
+}
+fn x_order(state: &State) -> i32 {
+    if state.y_axis { -1 } else { 0 }
+}
+fn y_order(state: &State) -> i32 {
+    if state.y_axis { 0 } else { -1 }
+}
+fn primary(state: &State, props: &Props, ctx: &Inject) -> String {
+    crate::hsv_rgb(active_hue(state, props, ctx), 1.0, 1.0)
+}
+fn fill(state: &State, props: &Props, ctx: &Inject) -> String {
+    crate::hsv_rgb(
+        active_hue(state, props, ctx),
+        active_saturation(state, props, ctx),
+        active_value(state, props, ctx),
+    )
+}
+fn saturation_percent(state: &State, props: &Props, ctx: &Inject) -> f64 {
+    (100.0 * active_saturation(state, props, ctx)).round()
+}
+fn value_percent(state: &State, props: &Props, ctx: &Inject) -> f64 {
+    (100.0 * active_value(state, props, ctx)).round()
+}
+fn x_position(state: &State, props: &Props, ctx: &Inject) -> String {
+    format!("{}%", saturation_percent(state, props, ctx))
+}
+fn y_position(state: &State, props: &Props, ctx: &Inject) -> String {
+    format!("{}%", 100.0 - value_percent(state, props, ctx))
+}
+fn square(props: &Props, ctx: &Inject) -> bool {
+    props
+        .shape
+        .as_ref()
+        .or(ctx.picker_shape.as_ref())
+        .is_some_and(|v| v == "square")
+}
+fn active_hue(state: &State, props: &Props, ctx: &Inject) -> f64 {
+    props
+        .hue
+        .or(ctx.picker_hue)
+        .unwrap_or(state.h)
+        .clamp(0.0, 360.0)
+}
+fn active_saturation(state: &State, props: &Props, ctx: &Inject) -> f64 {
+    props
+        .saturation
+        .or(ctx.picker_saturation)
+        .unwrap_or(state.s)
+        .clamp(0.0, 1.0)
+}
+fn active_value(state: &State, props: &Props, ctx: &Inject) -> f64 {
+    props
+        .value
+        .or(ctx.picker_value)
+        .unwrap_or(state.v)
+        .clamp(0.0, 1.0)
+}
+
+impl State {
+    fn commit(&mut self, props: &Props, ctx: &Inject, x: f64, y: f64) -> Vec<Emit> {
+        let s = x.clamp(0.0, 1.0);
+        let v = y.clamp(0.0, 1.0);
+        if props.saturation.or(ctx.picker_saturation).is_none() {
+            self.s = s;
+        }
+        if props.value.or(ctx.picker_value).is_none() {
+            self.v = v;
+        }
+        vec![Emit::ColorChange(active_hue(self, props, ctx), s, v)]
+    }
+    fn navigate(&mut self, event: KeyboardEvent, props: &Props, ctx: &Inject) -> Vec<Emit> {
+        let (dx, dy) = match event.keyboard().key.as_str() {
+            "ArrowRight" => (1.0, 0.0),
+            "ArrowLeft" => (-1.0, 0.0),
+            "ArrowUp" => (0.0, 1.0),
+            "ArrowDown" => (0.0, -1.0),
+            _ => return vec![],
+        };
+        event.prevent_default();
+        self.y_axis = dy != 0.0;
+        self.commit(
+            props,
+            ctx,
+            active_saturation(self, props, ctx) + dx / 100.0,
+            active_value(self, props, ctx) + dy / 100.0,
+        )
+    }
+    fn change_x(&mut self, event: Event, props: &Props, ctx: &Inject) -> Vec<Emit> {
+        let Some(n) = event
+            .target()
+            .value
+            .as_deref()
+            .and_then(|s| s.parse::<f64>().ok())
+        else {
+            return vec![];
+        };
+        self.commit(props, ctx, n / 100.0, active_value(self, props, ctx))
+    }
+    fn change_y(&mut self, event: Event, props: &Props, ctx: &Inject) -> Vec<Emit> {
+        let Some(n) = event
+            .target()
+            .value
+            .as_deref()
+            .and_then(|s| s.parse::<f64>().ok())
+        else {
+            return vec![];
+        };
+        self.commit(props, ctx, active_saturation(self, props, ctx), n / 100.0)
+    }
+    fn pressed(
+        &mut self,
+        event: PointerEvent,
+        props: &Props,
+        ctx: &Inject,
+        tasks: &mut Tasks<Self>,
+    ) -> Vec<Emit> {
+        self.dragging = true;
+        self.point(event, props, ctx, tasks)
+    }
+    fn drag(
+        &mut self,
+        event: PointerEvent,
+        props: &Props,
+        ctx: &Inject,
+        tasks: &mut Tasks<Self>,
+    ) -> Vec<Emit> {
+        if event.pointer().buttons == 0 {
+            self.dragging = false;
+        }
+        if !self.dragging {
+            return vec![];
+        }
+        self.point(event, props, ctx, tasks)
+    }
+    fn release(&mut self, _event: PointerEvent) {
+        self.dragging = false;
+    }
+    fn point(
+        &mut self,
+        event: PointerEvent,
+        props: &Props,
+        ctx: &Inject,
+        tasks: &mut Tasks<Self>,
+    ) -> Vec<Emit> {
+        let Some(rect) = tasks
+            .host()
+            .document()
+            .get_element_by_id(&self.area_id)
+            .and_then(|el| el.get_bounding_client_rect())
+        else {
+            return vec![];
+        };
+        if rect.width <= 0.0 || rect.height <= 0.0 {
+            return vec![];
+        }
+        let x = (event.pointer().client_x - rect.x as f64) / rect.width as f64;
+        let y = 1.0 - (event.pointer().client_y - rect.y as f64) / rect.height as f64;
+        self.commit(
+            props,
+            ctx,
+            (100.0 * x).round() / 100.0,
+            (100.0 * y).round() / 100.0,
+        )
+    }
+}
+</script>
+<style scoped>
+.area { position: relative; min-width: 300px; min-height: 300px; box-sizing: border-box; border: 1px solid light-dark(#d1d1d1,#666666); border-radius: 4px; margin-bottom: 6px; }
+.white, .black { position: absolute; inset: 0; pointer-events: none; border-radius: 3px; }
+.white { background-image: linear-gradient(to right, #ffffff, transparent); }
+.black { background-image: linear-gradient(to bottom, transparent, #000000); }
+.square, .square .white, .square .black { border-radius: 0; }
+.thumb { position: absolute; box-sizing: content-box; width: 20px; height: 20px; pointer-events: none; border: 1px solid light-dark(#707070,#999999); border-radius: 10000px; box-shadow: var(--shadow4); transform: translate(-50%, -50%); }
+.thumb::before { position: absolute; content: ""; inset: 0; border-radius: 10000px; border: 2px solid var(--colorNeutralBackground1); box-sizing: border-box; }
+.thumb:focus-within { border-color: transparent; outline: 2px solid light-dark(#000000,#ffffff); outline-offset: -1px; }
+input { position: absolute; top: 0; left: 0; width: 100%; height: 100%; margin: 0; padding: 0; opacity: 0; pointer-events: none; }
+</style>

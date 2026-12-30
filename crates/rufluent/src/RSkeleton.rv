@@ -1,0 +1,26 @@
+<template>
+  <div role="progressbar" :aria-label="aria_label" aria-busy="true"><slot/></div>
+</template>
+<script lang="rust">
+struct Props {
+    animation: Option<String>,
+    appearance: Option<String>,
+    shape: Option<String>,
+    size: Option<i32>,
+    aria_label: String,
+}
+struct Inject {
+    skeleton_animation: Option<String>,
+    skeleton_appearance: Option<String>,
+}
+#[derive(Default)]
+struct State {}
+fn provide_skeleton_animation(props: &Props, ctx: &Inject) -> Option<String> {
+    props.animation.clone().or_else(|| ctx.skeleton_animation.clone())
+}
+fn provide_skeleton_appearance(props: &Props, ctx: &Inject) -> Option<String> {
+    props.appearance.clone().or_else(|| ctx.skeleton_appearance.clone())
+}
+fn provide_skeleton_size(props: &Props) -> Option<i32> { props.size }
+fn provide_skeleton_shape(props: &Props) -> Option<String> { props.shape.clone() }
+</script>

@@ -1,0 +1,10 @@
+<template>
+  <slot/>
+</template>
+<script lang="rust">
+#[derive(Default)]
+struct State {}
+struct Props { open_items: Option<Vec<String>>, collapsible: Option<bool> }
+fn provide_accordion_open(props: &Props) -> Option<Vec<String>> { props.open_items.clone() }
+fn provide_accordion_collapsible(props: &Props) -> bool { props.collapsible.unwrap_or(false) }
+</script>

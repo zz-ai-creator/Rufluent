@@ -1,0 +1,35 @@
+<template>
+  <window title="Command contexts" width="580px" height="360px">
+    <RFluentProvider>
+      <div class="demo">
+        <RButton @click="toggle()">Toggle commands</RButton>
+        <RMenuProvider request-target="actions" :persist-on-item-click="compact">
+          <div id="actions" role="menu" class="actions" aria-label="Actions" @menudismiss="close">
+            <RMenuListProvider :has-icons="reserve" :has-checkmarks="reserve">
+              <RMenuItem>Rename</RMenuItem>
+              <RMenuTriggerContextProvider :value="true"><RMenuItem>Export</RMenuItem></RMenuTriggerContextProvider>
+              <RMenuItem disabled>Archive</RMenuItem>
+            </RMenuListProvider>
+          </div>
+        </RMenuProvider>
+        <RButton>History {{ history }}.</RButton>
+      </div>
+    </RFluentProvider>
+  </window>
+</template>
+<script lang="rust">
+use rufluent::views::{RMenuProvider,RMenuListProvider,RMenuItem,RMenuTriggerContextProvider,RFluentProvider,RButton};
+#[derive(Default)]
+struct State { compact: bool, history: String }
+impl State {
+    fn toggle(&mut self) { self.compact = !self.compact; }
+    fn reserve(&self) -> bool { !self.compact }
+    fn close(&mut self, event: Event) {
+        if event.detail()=="menuItemClick" { self.history.push('C'); }
+    }
+}
+</script>
+<style scoped>
+.demo { padding:20px; display:flex; flex-direction:column; align-items:flex-start; gap:12px; }
+.actions { display:flex; flex-direction:column; width:240px; }
+</style>

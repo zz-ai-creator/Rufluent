@@ -1,0 +1,21 @@
+<template>
+  <div class="anchor" :class="{ reverse: fluent_dir === 'rtl' }">
+    <div class="cellActions" :class="{ visible: visible }"><slot/></div>
+  </div>
+</template>
+<script lang="rust">
+struct Inject { fluent_dir: Option<String> }
+struct Props { visible: Option<bool> }
+#[derive(Default)]
+struct State {}
+</script>
+<style scoped>
+/* Center the actions without making the full cell height a click target. */
+.anchor {
+  position: absolute; top: 0; bottom: 0; right: 0; margin-left: auto;
+  display: flex; align-items: center; pointer-events: none;
+}
+.anchor.reverse { left: 0; right: auto; margin-left: 0; margin-right: auto; }
+.cellActions { background-color: inherit; opacity: 0; pointer-events: auto; }
+.cellActions.visible { opacity: 1; }
+</style>

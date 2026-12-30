@@ -1,0 +1,473 @@
+<template>
+  <div class="dropdown" :class="{ keyboardOptions: keyboard_options }" @focusout="leave" @pointerdown="pressed">
+    <div class="field" :data-size="size" :class="{ reverse: fluent_dir === 'rtl', disabled: disabled, darker: appearance === 'filled-darker', lighter: appearance === 'filled-lighter', underline: appearance === 'underline' }">
+      <input type="text" role="combobox" class="editor" :tabindex="input_order" :id="editor_id" :disabled="disabled"
+        :aria-label="aria_label" :aria-expanded="shown" :placeholder="placeholder" :value="caption"
+        :aria-controls="controls" :aria-activedescendant="provide_box_active"
+        @focus="enter" @blur="blur_editor" @beforeinput="prepare_edit" @input="edit" @click="toggle" @keydown="navigate"/>
+      <button class="arrow" type="button" :aria-label="open_label" :aria-expanded="shown"
+        :aria-disabled="disabled" :tabindex="arrow_order" @mousedown="press_arrow" @keydown="arrow_key" @click="click_arrow">
+          <!-- Microsoft Fluent System Icons, MIT. See licenses/fluent-icons.txt. -->
+          <svg class="chevron" viewBox="0 0 20 20"><path fill="currentColor" d="M15.85 7.65c.2.2.2.5 0 .7l-5.46 5.49a.55.55 0 0 1-.78 0L4.15 8.35a.5.5 0 1 1 .7-.7L10 12.8l5.15-5.16c.2-.2.5-.2.7 0"/></svg>
+        <div class="ringOuter" aria-hidden="true"/>
+        <div class="ring" aria-hidden="true"/>
+      </button>
+      <div class="focus-line" aria-hidden="true"/>
+    </div>
+    <dialog class="layer" popover="manual" placement="below-start" width="auto" height="auto" gap="2px"
+      v-model="shown" @toggle="opened($event.newState)">
+      <div :id="outlet_id" class="outlet"/>
+    </dialog>
+    <!-- Keep the focused editor options mounted while the popup is hidden. -->
+    <Teleport :to="destination" :disabled="!shown" defer>
+      <div v-if="has_options" v-show="shown" :role="box_role" class="box" :id="box_id"
+        @mousedown.prevent="hold" @click="pick"><slot/></div>
+    </Teleport>
+  </div>
+</template>
+<script lang="rust">
+struct Inject { fluent_dir: Option<String> }
+struct Props {
+    size: Option<String>, appearance: Option<String>,
+    aria_label: String, placeholder: Option<String>, disabled: Option<bool>, disable_auto_focus: Option<bool>,
+    input_tab_index: Option<i32>, expand_icon_tab_index: Option<i32>,
+    options_revision: Option<i32>, freeform: Option<bool>, multiselect: Option<bool>,
+    selection_revision: Option<i32>,
+    selected_options: Option<Vec<String>>, default_selected_options: Option<Vec<String>>,
+    value: Option<String>, default_value: Option<String>,
+}
+enum OpeningSearch { Idle, Pending, Applied }
+struct State {
+    initial_range: Option<[usize; 2]>,
+    seen_revision: Option<i32>,
+    multiple: bool,
+    seen_selection_revision: Option<i32>,
+    seen_selection: Option<Vec<String>>,
+    activation_pending: bool,
+    opening_search: OpeningSearch,
+    keyboard_options: bool,
+    box_id: String, active: Option<String>, auto_focus: bool, typing: bool, focused: bool, shown: bool, local: Vec<String>, display: String, draft: Option<String>,
+}
+impl Default for State {
+    fn default() -> Self {
+        use std::sync::atomic::{AtomicU64, Ordering};
+        static NEXT: AtomicU64 = AtomicU64::new(1);
+        Self { multiple: false, seen_selection_revision: None, seen_selection: None, initial_range: None, seen_revision: None, activation_pending: false, opening_search: OpeningSearch::Idle, keyboard_options: false, box_id: format!("combobox-{}",NEXT.fetch_add(1,Ordering::Relaxed)), active: None,
+            auto_focus: true, typing: false, focused: false, shown: false, local: vec![], display: String::new(), draft: None }
+    }
+}
+enum Emit { OpenChange(bool), UpdateSelectedOptions(Vec<String>), OptionSelect(String, Vec<String>) }
+fn provide_box_multiple(props: &Props) -> bool { props.multiselect.unwrap_or(false) }
+fn box_role(props: &Props) -> String {
+    if provide_box_multiple(props) { "menu" } else { "listbox" }.into()
+}
+fn mounted(state: &mut State, props: &Props) {
+    state.seen_revision = props.options_revision;
+    state.multiple = provide_box_multiple(props);
+    state.seen_selection_revision = props.selection_revision;
+    state.seen_selection = props.selected_options.clone();
+    state.auto_focus = !props.disable_auto_focus.unwrap_or(false);
+    state.local = props.default_selected_options.clone().unwrap_or_default();
+    state.display = props.default_value.clone().unwrap_or_default();
+}
+fn selected_label(owner: &str, keys: &[String], rows: &[ruvue_runtime::app::WebElement]) -> String {
+    let prefix = format!("{owner}-");
+    rows.iter().find(|row| {
+        row.id().strip_prefix(&prefix).is_some_and(|id| keys.iter().any(|v| v == id))
+    }).map(|row| row.text_content()).unwrap_or_default()
+}
+fn props_changed(state: &mut State, props: &Props, tasks: &mut Tasks<State>) {
+    let multiple = provide_box_multiple(props);
+    // Replacing a controlled selection can preserve all keys. Rejection keeps the old revision.
+    let renewed = props.selected_options.is_some() && state.seen_selection_revision != props.selection_revision;
+    state.seen_selection_revision = props.selection_revision;
+    if renewed || state.multiple != multiple || state.seen_selection != props.selected_options {
+        state.multiple = multiple;
+        state.seen_selection.clone_from(&props.selected_options);
+        // Resolve selected text in option order. The controlled value and any
+        // draft keep precedence over this caption while editing.
+        state.display.clear();
+        if !multiple && let Some(root) = tasks.host().document().get_element_by_id(&state.box_id)
+            && let Ok(rows) = root.query_selector_all(".boxOption") {
+            let keys = props.selected_options.as_ref().unwrap_or(&state.local);
+            state.display = selected_label(&state.box_id, keys, &rows);
+        }
+    }
+    let auto = !props.disable_auto_focus.unwrap_or(false);
+    // A parent may replace a collection without changing any rendered option.
+    if auto == state.auto_focus && props.options_revision == state.seen_revision { return; }
+    state.seen_revision = props.options_revision;
+    state.auto_focus = auto;
+    state.activation_pending = auto && state.shown && state.active.is_none();
+    if state.activation_pending {
+        let doc = tasks.host().document();
+        let _ = tasks.after_frame("activate", move |st| {
+            if !std::mem::take(&mut st.activation_pending) || !st.auto_focus || !st.shown || st.active.is_some() { return; }
+            if let Some(root) = doc.get_element_by_id(&st.box_id)
+                && let Ok(rows) = root.query_selector_all(".boxOption") {
+                st.active = rows.first().map(|row|row.id());
+            }
+        });
+    }
+}
+impl State {
+    fn provide_box_owner(&self) -> String { self.box_id.clone() }
+    fn provide_box_active(&self) -> Option<String> { self.active.clone().filter(|_| self.has_options()) }
+    fn provide_box_selection(&self, props: &Props) -> Vec<String> {
+        props.selected_options.as_ref().unwrap_or(&self.local).clone()
+    }
+    fn outlet_id(&self) -> String { format!("popup-{}", self.box_id) }
+    fn destination(&self) -> String { format!("#{}", self.outlet_id()) }
+    fn has_options(&self) -> bool { self.shown || self.focused }
+    fn enter(&mut self, _event: FocusEvent) { self.focused = true; }
+    fn controls(&self) -> Option<String> { self.shown.then(||self.box_id.clone()) }
+    fn editor_id(&self) -> String { format!("input-{}", self.box_id) }
+    fn input_order(&self, props: &Props) -> Option<i32> { props.input_tab_index }
+    fn arrow_order(&self, props: &Props) -> i32 {
+        if props.disabled.unwrap_or(false) { -1 } else { props.expand_icon_tab_index.unwrap_or(0) }
+    }
+    fn open_label(&self, props: &Props) -> String { format!("Open {}",props.aria_label) }
+    fn caption(&self, props: &Props) -> String {
+        props.value.as_ref().or(self.draft.as_ref()).unwrap_or(&self.display).clone()
+    }
+    fn toggle_popup(&mut self, props: &Props, tasks: &mut Tasks<Self>, focus_editor: bool) -> Vec<Emit> {
+        if props.disabled.unwrap_or(false) { return vec![]; }
+        let discard = self.shown && self.draft.is_some() && props.value.is_none() && !props.freeform.unwrap_or(false);
+        let changes = self.change_open(!self.shown, props, tasks);
+        if self.shown {
+            // Focused editors keep their options mounted while the popup is hidden.
+            self.activate_initial(props, tasks);
+        }
+        if let Some(node) = tasks.host().document().get_element_by_id(&self.editor_id()) {
+            // The live editor may contain preedit text even when its committed
+            // value still equals the selected caption. Avoid replacing an echo.
+            if discard && node.value().is_some_and(|text| text != self.display) {
+                let _ = node.set_value(&self.display);
+            }
+            if focus_editor { let _ = node.focus(); }
+        }
+        changes
+    }
+    fn press_arrow(&mut self, event: MouseEvent, props: &Props, tasks: &mut Tasks<Self>) -> Vec<Emit> {
+        event.prevent_default();
+        self.toggle_popup(props, tasks, true)
+    }
+    fn click_arrow(&mut self, event: PointerEvent, props: &Props, tasks: &mut Tasks<Self>) -> Vec<Emit> {
+        // Pointer activation already toggled on mousedown.
+        if event.pointer().detail != 0 { return vec![]; }
+        event.prevent_default();
+        self.toggle_popup(props, tasks, true)
+    }
+    fn arrow_key(&mut self, event: KeyboardEvent, props: &Props, tasks: &mut Tasks<Self>) -> Vec<Emit> {
+        match event.keyboard().key.as_str() {
+            "Escape" if self.shown => event.stop_propagation(),
+            "Enter" | " " => {}
+            _ => return vec![],
+        }
+        event.prevent_default();
+        self.toggle_popup(props, tasks, true)
+    }
+    fn clear_selection(&mut self, props: &Props) -> Vec<Emit> {
+        if provide_box_multiple(props) || self.provide_box_selection(props).len() != 1 { return vec![]; }
+        if props.selected_options.is_none() {
+            self.local.clear();
+            self.display.clear();
+        }
+        vec![Emit::UpdateSelectedOptions(vec![]), Emit::OptionSelect(String::new(),vec![])]
+    }
+    fn cancel_selection(&mut self, tasks: &mut Tasks<Self>) {
+        tasks.cancel("combobox-selection");
+        self.initial_range = None;
+    }
+    fn pressed(&mut self, _event: PointerEvent, tasks: &mut Tasks<Self>) {
+        self.keyboard_options = false;
+        self.cancel_selection(tasks);
+    }
+    fn prepare_edit(&mut self, event: InputEvent, props: &Props, tasks: &mut Tasks<Self>) {
+        self.cancel_selection(tasks);
+        if props.value.is_some() && !event.default_prevented() && !event.is_composing() {
+            self.initial_range = event.target().as_element().and_then(|field| field.selection());
+        }
+    }
+    fn edit(&mut self, event: InputEvent, props: &Props, tasks: &mut Tasks<Self>) -> Vec<Emit> {
+        let original = self.initial_range.take();
+        let Some(text) = event.target().value.clone() else { return vec![]; };
+        // Input still bubbles when replacing a range with exactly the same text.
+        if text == self.caption(props) { return vec![]; }
+        if !event.is_composing() && let (Some(previous), Some(range), Some(field)) =
+            (props.value.clone(), original, event.target().as_element()) {
+            // Only after the parent render can we tell a refused edit from an accepted one.
+            let document = tasks.host().document();
+            let _ = tasks.after_frame("combobox-selection", move |_| {
+                if document.active_element().is_some_and(|current| current.is_same_node(&field))
+                    && field.value().as_ref() == Some(&previous)
+                    && field.selection() == Some(range) {
+                    let end = previous.encode_utf16().count();
+                    if range != [end, end] {
+                        let _ = field.set_selection_range(end, end, ruvue_runtime::app::SelectionDirection::None);
+                    }
+                }
+            });
+        }
+        let prefix = text.trim().to_lowercase();
+        // The initial search text only lasts until the first edit.
+        if provide_box_multiple(props) && props.value.is_none() { self.display.clear(); }
+        self.draft = Some(text);
+        // The opening key can deliver input before the options are available.
+        self.opening_search = if self.shown { OpeningSearch::Pending } else { OpeningSearch::Idle };
+        let Some(root) = tasks.host().document().get_element_by_id(&self.box_id) else { return vec![]; };
+        let Ok(rows) = root.query_selector_all(".boxOption") else { return vec![]; };
+        if self.shown { self.opening_search = OpeningSearch::Applied; }
+        let matched = rows.iter().find(|row| !prefix.is_empty()
+            && row.text_content().to_lowercase().starts_with(&prefix));
+        self.active = matched.map(|row| row.id());
+        if matched.is_none() { return self.clear_selection(props); }
+        vec![]
+    }
+    fn hold(&mut self, _event: MouseEvent) { self.keyboard_options = false; }
+    fn end_edit(&mut self, props: &Props, tasks: &mut Tasks<Self>) {
+        if self.draft.take().is_none() || provide_box_multiple(props) || props.value.is_some() { return; }
+        // Resolve the committed keys when the draft ends. Options may have
+        // changed since the last input, even if the parent refuses the edit.
+        if let Some(root) = tasks.host().document().get_element_by_id(&self.box_id)
+            && let Ok(rows) = root.query_selector_all(".boxOption") {
+            let keys = props.selected_options.as_ref().unwrap_or(&self.local);
+            self.display = selected_label(&self.box_id, keys, &rows);
+        }
+    }
+    fn change_open(&mut self, next: bool, props: &Props, tasks: &mut Tasks<Self>) -> Vec<Emit> {
+        // A freeform value survives dismissal without becoming a selected option.
+        if !next && !props.freeform.unwrap_or(false) { self.end_edit(props, tasks); }
+        if self.shown == next { return vec![]; }
+        self.activation_pending = false;
+        self.opening_search = OpeningSearch::Idle;
+        self.shown = next;
+        // Input can find an option before a key opens the popup.
+        if !next { self.active = None; }
+        vec![Emit::OpenChange(next)]
+    }
+    fn toggle(&mut self, _event: PointerEvent, props: &Props, tasks: &mut Tasks<Self>) -> Vec<Emit> {
+        self.toggle_popup(props, tasks, false)
+    }
+    fn blur_editor(&mut self, _event: FocusEvent, props: &Props, tasks: &mut Tasks<Self>) -> Vec<Emit> {
+        // An input event without a key can fill a closed combobox. Resolve an
+        // exact match before focus moves, including moves to the expand button.
+        if self.shown || props.freeform.unwrap_or(false) || self.draft.is_none() { return vec![]; }
+        let text = self.caption(props);
+        self.end_edit(props, tasks);
+        if !text.is_empty() && let Some(id) = &self.active
+            && let Some(row) = tasks.host().document().get_element_by_id(id)
+            && row.get_attribute("aria-disabled").as_deref() != Some("true")
+            && row.text_content().to_lowercase() == text.trim().to_lowercase() {
+            return self.select(id.clone(), row.text_content(), false, false, props, tasks);
+        }
+        vec![]
+    }
+    fn leave(&mut self, event: FocusEvent, props: &Props, tasks: &mut Tasks<Self>) -> Vec<Emit> {
+        self.cancel_selection(tasks);
+        if let Some(root) = event.current_target().and_then(|t| t.as_element()) {
+            if event.related_target().and_then(|t|t.as_element()).is_some_and(|node| root.contains(&node)) { return vec![]; }
+        }
+        self.focused = false;
+        self.keyboard_options = false;
+        self.active = None;
+        self.change_open(false, props, tasks)
+    }
+    fn opened(&mut self, phase: String, props: &Props, tasks: &mut Tasks<Self>) -> Vec<Emit> {
+        tasks.cancel("options");
+        if phase != "open" || !self.shown { return vec![]; }
+        let document = tasks.host().document();
+        if let Some(list) = document.get_element_by_id(&self.box_id)
+            && let Some(observer) = list.observe(ruvue_runtime::app::ObservationKind::Subtree { attribute_filter: vec![] }) {
+            let mut previous = list.query_selector_all(".boxOption").unwrap_or_default();
+            tasks.on_web_ready("options", &[ruvue_runtime::tasks::WebSource::Layout], move |st| {
+                if observer.take_record().is_none() || !st.shown { return; }
+                let Some(root) = document.get_element_by_id(&st.box_id) else { return; };
+                let Ok(rows) = root.query_selector_all(".boxOption") else { return; };
+                // A check mark or focus ring can change without replacing an option.
+                let same = previous.len() == rows.len() && previous.iter().zip(&rows)
+                    .all(|(old, row)| old.is_same_node(row));
+                if !std::mem::take(&mut st.activation_pending) && same { return; }
+                previous = rows;
+                if !previous.iter().any(|row| Some(row.id()) == st.active) {
+                    st.active = previous.first().filter(|_| st.auto_focus).map(|row|row.id());
+                }
+            }).unwrap();
+        }
+        // Reopening a retained value by pointer must use the initial active option.
+        let search = std::mem::replace(&mut self.opening_search, OpeningSearch::Idle);
+        if !matches!(search, OpeningSearch::Idle) && self.typing && let Some(draft) = &self.draft {
+            let Some(root) = tasks.host().document().get_element_by_id(&self.box_id) else { return vec![]; };
+            let Ok(rows) = root.query_selector_all(".boxOption") else { return vec![]; };
+            let prefix = draft.trim().to_lowercase();
+            self.active = rows.iter().find(|row| !prefix.is_empty() && row.text_content().to_lowercase().starts_with(&prefix)).map(|row|row.id());
+            if self.active.is_none() && !provide_box_multiple(props) {
+                // A versioned collection requests automatic focus on replacement.
+                // An ordinary render with the same revision keeps the query unmatched.
+                if props.options_revision.is_none() && self.auto_focus {
+                    self.active = rows.first().map(|row|row.id());
+                }
+                // The input handler already notified the parent if it found the list.
+                if matches!(search, OpeningSearch::Pending) { return self.clear_selection(props); }
+            }
+            return vec![];
+        }
+        self.activate_initial(props, tasks);
+        vec![]
+    }
+    fn activate_initial(&mut self, props: &Props, tasks: &mut Tasks<Self>) {
+        let Some(root) = tasks.host().document().get_element_by_id(&self.box_id) else { return; };
+        let Ok(rows) = root.query_selector_all(".boxOption") else { return; };
+        let selected = self.provide_box_selection(props);
+        let target = selected.first().filter(|_| !provide_box_multiple(props)).map(|v| format!("{}-{}",self.box_id,v));
+        // A single selection takes precedence over a prefix matched while closed.
+        self.active = rows.iter().find(|node| Some(node.id()) == target)
+            .or_else(|| rows.iter().find(|row| Some(row.id()) == self.active))
+            .or_else(|| rows.first().filter(|_| !props.disable_auto_focus.unwrap_or(false))).map(|node| node.id());
+    }
+    fn select(&mut self, id: String, title: String, keyboard: bool, close_popup: bool, props: &Props, tasks: &mut Tasks<Self>) -> Vec<Emit> {
+        let Some(value) = id.strip_prefix(&format!("{}-",self.box_id)).map(str::to_owned) else { return vec![]; };
+        self.end_edit(props, tasks);
+        let multiple = provide_box_multiple(props);
+        let next = if multiple {
+            // The input holds the search text while the rows show the selection.
+            self.active = Some(id);
+            self.display.clear();
+            crate::picker::toggle_option(self.provide_box_selection(props), &value)
+        } else { vec![value.clone()] };
+        if props.selected_options.is_none() {
+            self.local = next.clone();
+            if !multiple { self.display = title; }
+        }
+        let mut result = vec![Emit::UpdateSelectedOptions(next.clone()), Emit::OptionSelect(value,next)];
+        if multiple || !close_popup { return result; }
+        let mut close = self.change_open(false, props, tasks);
+        if keyboard { close.extend(result); close } else { result.extend(close); result }
+    }
+    fn pick(&mut self, event: PointerEvent, props: &Props, tasks: &mut Tasks<Self>) -> Vec<Emit> {
+        if event.default_prevented() { return vec![]; }
+        event.prevent_default();
+        // A click anywhere in the popup restores focus after Tab to the arrow.
+        let doc = tasks.host().document();
+        if let Some(editor) = doc.get_element_by_id(&self.editor_id())
+            && !doc.active_element().is_some_and(|current| current.is_same_node(&editor)) {
+            let _ = editor.focus();
+        }
+        for part in event.composed_path() {
+            let Some(el) = part.as_element() else { continue; };
+            if el.id() == self.box_id { break; }
+            if !el.matches(".boxOption").unwrap_or(false) { continue; }
+            if el.get_attribute("aria-disabled").as_deref() == Some("true") { break; }
+            return self.select(el.id(),el.text_content(),false,true,props, tasks);
+        }
+        vec![]
+    }
+    fn navigate(&mut self, event: KeyboardEvent, props: &Props, tasks: &mut Tasks<Self>) -> Vec<Emit> {
+        self.cancel_selection(tasks);
+        // A canceled default edit still reaches this listener unless propagation stopped.
+        let key = event.keyboard().key.as_str();
+        // Option focus belongs to the trigger, even for modified shortcuts.
+        // Space used for text entry bypasses navigation.
+        if key != " " || (self.shown && !self.typing) {
+            self.keyboard_options = true;
+        }
+        let close_select = self.shown && key == "ArrowUp" && event.keyboard().modifiers.alt_key;
+        if !close_select && let Some(typing) = crate::picker::typing_change(key, event.keyboard().modifiers, self.shown) {
+            self.typing = typing;
+            if typing { return self.change_open(true, props, tasks); }
+        }
+        if !self.shown {
+            if matches!(key,"ArrowDown" | "ArrowUp" | "Enter") {
+                event.prevent_default();
+                return self.change_open(true, props, tasks);
+            }
+            return vec![];
+        }
+        if key == "Escape" {
+            event.prevent_default();
+            event.stop_propagation();
+            return self.toggle_popup(props, tasks, false);
+        }
+        let Some(root) = tasks.host().document().get_element_by_id(&self.box_id) else { return vec![]; };
+        let Ok(rows) = root.query_selector_all(".boxOption") else { return vec![]; };
+        let current = rows.iter().position(|row| Some(row.id()) == self.active);
+        if (key == " " && self.typing) || (key == "Tab" && provide_box_multiple(props)) { return vec![]; }
+        if close_select || matches!(key, "Enter" | " " | "Tab") {
+            if key != "Tab" { event.prevent_default(); }
+            let Some(i) = current else {
+                // Tab may move to the expand button inside this same control.
+                if key == "Tab" || provide_box_multiple(props) { return vec![]; }
+                // With no active option, Enter ends the draft. The editor may
+                // still show a preedit over an unchanged committed caption.
+                if key == "Enter" && event.keyboard().is_composing && props.selected_options.is_none()
+                    && props.value.is_none() && !props.freeform.unwrap_or(false) && !props.disabled.unwrap_or(false) {
+                    return self.toggle_popup(props, tasks, false);
+                }
+                return self.change_open(false, props, tasks);
+            };
+            if rows[i].get_attribute("aria-disabled").as_deref() == Some("true") {
+                self.end_edit(props, tasks);
+                return vec![];
+            }
+            return self.select(rows[i].id(),rows[i].text_content(),true,key != "Tab",props, tasks);
+        }
+        if !matches!(key, "Home" | "End" | "PageUp" | "PageDown" | "ArrowUp" | "ArrowDown") {
+            return vec![];
+        }
+        event.prevent_default();
+        let Some(last) = rows.len().checked_sub(1) else { return vec![]; };
+        let next = match key {
+            "Home" => 0,
+            "End" => last,
+            "PageUp" | "PageDown" => {
+                let Some(i) = current else { return vec![]; };
+                if key == "PageUp" { i.saturating_sub(10) } else { (i + 10).min(last) }
+            }
+            "ArrowUp" => current.map_or(0, |i| i.saturating_sub(1)),
+            _ => current.map_or(0, |i| (i+1).min(last)),
+        };
+        self.active = Some(rows[next].id());
+        vec![]
+    }
+}
+</script>
+<style scoped src="./editor.css"></style>
+<style scoped src="./listbox.css"></style>
+<style scoped src="./combobox.css"></style>
+<style scoped>
+.outlet { display: contents; }
+.field:focus-within:active {
+  border-color: var(--colorNeutralStroke1Pressed, light-dark(#b3b3b3,#6b6b6b));
+  border-bottom-color: var(--colorCompoundBrandStrokePressed, light-dark(#0f548c,#2886de));
+}
+.field.darker:focus-within:active, .field.lighter:focus-within:active { border-color: transparent; }
+.field:focus-within:active .focus-line {
+  border-bottom-color: var(--colorCompoundBrandStrokePressed, light-dark(#0f548c,#2886de));
+}
+.field { --endInset: 10px; --startInset: 12px; --arrowGap: 2px; padding-right: var(--endInset); column-gap: var(--arrowGap); height: 32px; }
+.editor { padding: 0 0 0 var(--startInset); height: auto; min-height: 0; align-self: stretch; }
+.arrow { margin-left: var(--arrowGap); position: relative; display: flex; align-self: center; width: 20px; height: 20px; color: light-dark(#616161,#adadad);
+  outline: none; background: transparent; border: none; padding: 0; cursor: pointer; }
+.ringOuter, .ring {
+  position: absolute; display: none; pointer-events: none; border-radius: 4px;
+}
+.ringOuter { inset: -2px; border: 2px solid #ffffff; }
+.ring { inset: -1px; border: 2px solid #101010; }
+.arrow:focus-visible .ringOuter, .arrow:focus-visible .ring { display: block; }
+.dropdown.keyboardOptions:focus-within :deep(.optionRing) {
+  border-color: light-dark(#000000,#ffffff);
+}
+.field[data-size="small"] { height: 24px; --startInset: 8px; --endInset: 6px; }
+.field[data-size="large"] { height: 40px; --startInset: 18px; --endInset: 12px; --arrowGap: 6px; }
+.field[data-size="small"] .editor { font-size: 12px; line-height: 16px; }
+.field[data-size="large"] .editor { font-size: 16px; line-height: 22px; }
+.field[data-size="small"] .arrow { width: 16px; height: 16px; }
+.field[data-size="large"] .arrow { width: 24px; height: 24px; }
+.field.reverse { padding-right: 0; padding-left: var(--endInset); }
+.reverse .editor { padding: 0 var(--startInset) 0 0; }
+.reverse .arrow { margin-left: 0; margin-right: var(--arrowGap); }
+.disabled .arrow { color: light-dark(#bdbdbd,#5c5c5c); cursor: default; }
+@media (resolution > 1dppx) {
+  .box { will-change: transform; }
+}
+</style>

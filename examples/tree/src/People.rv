@@ -1,0 +1,65 @@
+<template>
+  <div class="people" :dir="local_dir">
+    <RTree aria-label="People" :size="size" :default-open-items="expanded">
+      <RTreeItem item-type="branch" value="A">
+        <RTreeItemPersonaLayout>
+          <template #media><RAvatar name="Ada Lovelace"/></template>
+          Ada Lovelace
+          <template #description>Director</template>
+        </RTreeItemPersonaLayout>
+        <RTree>
+          <RTreeItem item-type="branch" value="B">
+            <RTreeItemPersonaLayout>
+              <template #media><RAvatar name="Alan Turing"/></template>
+              Alan Turing
+              <template #description>Research (UK)</template>
+            </RTreeItemPersonaLayout>
+            <RTree>
+              <RTreeItem value="C">
+                <RTreeItemPersonaLayout>
+                  <template #media><RAvatar name="Katherine Coleman Goble Johnson"/></template>
+                  Katherine Coleman Goble Johnson
+                  <template #description>Flight team</template>
+                </RTreeItemPersonaLayout>
+              </RTreeItem>
+              <RTreeItem value="D">
+                <RTreeItemPersonaLayout>
+                  <template #media><RAvatar name="Grace Hopper"/></template>
+                  Grace Hopper
+                </RTreeItemPersonaLayout>
+              </RTreeItem>
+            </RTree>
+          </RTreeItem>
+          <RTreeItem item-type="branch" value="E">
+            <RTreeItemPersonaLayout>
+              <template #media><RAvatar name="Mary Jackson"/></template>
+              Mary Jackson
+              <template #description>Engineering</template>
+            </RTreeItemPersonaLayout>
+            <RTree><RTreeItem value="F"><RTreeItemLayout>Flight</RTreeItemLayout></RTreeItem></RTree>
+          </RTreeItem>
+        </RTree>
+      </RTreeItem>
+      <RTreeItem item-type="branch" value="G">
+        <RTreeItemLayout>Archive</RTreeItemLayout>
+        <RTree><RTreeItem value="H"><RTreeItemLayout>Records</RTreeItemLayout></RTreeItem></RTree>
+      </RTreeItem>
+    </RTree>
+  </div>
+</template>
+<script lang="rust">
+use rufluent::views::{RAvatar, RTree, RTreeItem, RTreeItemLayout, RTreeItemPersonaLayout};
+struct Props { mode: String }
+#[derive(Default)]
+struct State {}
+fn local_dir(props: &Props) -> Option<String> {
+    (props.mode != "inherit").then(|| props.mode.clone())
+}
+fn size(props: &Props) -> Option<String> {
+    (props.mode == "ltr").then(|| "small".into())
+}
+fn expanded() -> Vec<String> { vec!["A".into(), "B".into()] }
+</script>
+<style scoped>
+.people { display: flex; flex-direction: column; width: 312px; }
+</style>

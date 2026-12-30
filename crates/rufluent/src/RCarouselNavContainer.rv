@@ -1,0 +1,14 @@
+<template>
+  <div class="commands">
+    <RCarouselButton :aria-label="prev" previous/>
+    <slot/>
+    <RCarouselButton :aria-label="next"/>
+  </div>
+</template>
+<script lang="rust">
+use crate::views::RCarouselButton;
+struct Props { prev: String, next: String }
+</script>
+<style scoped>
+.commands { display: flex; justify-content: center; align-items: center; gap: 0; margin-top: 12px; }
+</style>

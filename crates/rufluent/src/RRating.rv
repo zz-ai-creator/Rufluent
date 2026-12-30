@@ -1,0 +1,46 @@
+<template>
+  <div role="radiogroup" :aria-label="aria_label" class="rating" @change="changed" @mouseover="preview" @mouseleave="leave()">
+    <RRatingItem v-for="n in stars" :key="n" :value="n" :rating="displayed" :selected="selected"
+      :name="group" :step="step" :size="extent" :color="color"/>
+  </div>
+</template>
+<script lang="rust">
+use crate::views::RRatingItem;
+struct Props {
+    value: Option<f64>, default_value: Option<f64>, max: Option<i32>, step: Option<f64>,
+    color: Option<String>, size: Option<String>, aria_label: String, name: Option<String>,
+}
+#[derive(Default)]
+struct State { generated: String, local: f64, hovered: Option<f64> }
+enum Emit { UpdateValue(f64) }
+fn mounted(state: &mut State, props: &Props) {
+    use std::sync::atomic::{AtomicU64, Ordering};
+    static NEXT: AtomicU64 = AtomicU64::new(1);
+    state.generated = format!("rating-{}", NEXT.fetch_add(1, Ordering::Relaxed));
+    state.local = props.default_value.unwrap_or_default();
+}
+fn stars(props: &Props) -> i32 { props.max.unwrap_or(5).max(0) }
+fn extent(props: &Props) -> String { props.size.clone().unwrap_or_else(|| "extra-large".into()) }
+fn group(state: &State, props: &Props) -> String { props.name.clone().unwrap_or_else(|| state.generated.clone()) }
+fn selected(state: &State, props: &Props) -> f64 { props.value.unwrap_or(state.local) }
+fn displayed(state: &State, props: &Props) -> f64 { state.hovered.unwrap_or_else(|| selected(state,props)) }
+impl State {
+    fn changed(&mut self, event: Event, props: &Props) -> Vec<Emit> {
+        let target = event.target();
+        if target.r#type != Some("radio") || target.checked != Some(true) { return vec![]; }
+        let Some(value) = target.value.as_ref().and_then(|v| v.parse::<f64>().ok()) else { return vec![]; };
+        if props.value.is_none() { self.local = value; }
+        vec![Emit::UpdateValue(value)]
+    }
+    fn preview(&mut self, event: MouseEvent) {
+        let target = event.target();
+        if target.r#type == Some("radio") {
+            self.hovered = target.value.as_ref().and_then(|v| v.parse().ok());
+        }
+    }
+    fn leave(&mut self) { self.hovered = None; }
+}
+</script>
+<style scoped>
+.rating { display: flex; flex-wrap: wrap; }
+</style>

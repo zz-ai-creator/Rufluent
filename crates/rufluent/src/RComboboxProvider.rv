@@ -1,0 +1,13 @@
+<template>
+  <slot/>
+</template>
+<script lang="rust">
+#[derive(Default)]
+struct State {}
+struct Props { open: Option<bool>, size: Option<String>, appearance: Option<String>, selected_options: Option<Vec<String>>, focus_visible: Option<bool> }
+fn provide_combobox_open(props: &Props) -> bool { props.open.unwrap_or(false) }
+fn provide_combobox_size(props: &Props) -> String { props.size.clone().unwrap_or_else(|| "medium".into()) }
+fn provide_combobox_appearance(props: &Props) -> String { props.appearance.clone().unwrap_or_else(|| "outline".into()) }
+fn provide_combobox_selected(props: &Props) -> Vec<String> { props.selected_options.clone().unwrap_or_default() }
+fn provide_combobox_focus_visible(props: &Props) -> bool { props.focus_visible.unwrap_or(false) }
+</script>

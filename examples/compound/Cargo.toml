@@ -1,0 +1,17 @@
+[package]
+name = "rufluent-compound"
+version.workspace = true
+edition.workspace = true
+license-file.workspace = true
+publish = false
+
+[lints]
+workspace = true
+
+[dependencies]
+rufluent = { path = "../../crates/rufluent" }
+ruvue.workspace = true
+
+[package.metadata.ruvue]
+entry = "src/App.rv"
+scenario = "test.json"

@@ -1,0 +1,218 @@
+[
+  {
+    "key": "Tab"
+  },
+  {
+    "assertFocused": "Copy"
+  },
+  {
+    "assertVisible": "History ."
+  },
+  {
+    "key": "ArrowRight"
+  },
+  {
+    "assertFocused": "Paste"
+  },
+  {
+    "assertVisible": "History ."
+  },
+  {
+    "key": "Enter"
+  },
+  {
+    "assertFocused": "Paste"
+  },
+  {
+    "assertVisible": "History P."
+  },
+  {
+    "key": "ArrowDown"
+  },
+  {
+    "assertFocused": "Undo"
+  },
+  {
+    "assertVisible": "History P."
+  },
+  {
+    "key": "Space"
+  },
+  {
+    "assertFocused": "Undo"
+  },
+  {
+    "assertVisible": "History PU."
+  },
+  {
+    "key": "ArrowRight"
+  },
+  {
+    "assertFocused": "Copy"
+  },
+  {
+    "assertVisible": "History PU."
+  },
+  {
+    "key": "ArrowUp"
+  },
+  {
+    "assertFocused": "Undo"
+  },
+  {
+    "assertVisible": "History PU."
+  },
+  {
+    "key": "Home"
+  },
+  {
+    "assertFocused": "Copy"
+  },
+  {
+    "assertVisible": "History PU."
+  },
+  {
+    "key": "End"
+  },
+  {
+    "assertFocused": "Undo"
+  },
+  {
+    "assertVisible": "History PU."
+  },
+  {
+    "key": "Tab"
+  },
+  {
+    "assertFocused": "Zoom"
+  },
+  {
+    "assertVisible": "History PU."
+  },
+  {
+    "key": "ArrowLeft"
+  },
+  {
+    "assertFocused": "Reset"
+  },
+  {
+    "assertVisible": "History PU."
+  },
+  {
+    "key": "Tab"
+  },
+  {
+    "assertFocused": "Send"
+  },
+  {
+    "assertVisible": "History PU."
+  },
+  {
+    "key": "Tab"
+  },
+  {
+    "assertFocused": "Raise"
+  },
+  {
+    "assertVisible": "History PU."
+  },
+  {
+    "key": "ArrowDown"
+  },
+  {
+    "assertFocused": "Lower"
+  },
+  {
+    "assertVisible": "History PU."
+  },
+  {
+    "key": "ArrowRight"
+  },
+  {
+    "assertFocused": "Move"
+  },
+  {
+    "assertVisible": "History PU."
+  },
+  {
+    "key": "Enter"
+  },
+  {
+    "assertFocused": "Move"
+  },
+  {
+    "assertVisible": "History PUM."
+  },
+  {
+    "key": "ArrowDown"
+  },
+  {
+    "assertFocused": "Raise"
+  },
+  {
+    "assertVisible": "History PUM."
+  },
+  {
+    "key": "Shift+Tab"
+  },
+  {
+    "assertFocused": "Send"
+  },
+  {
+    "assertVisible": "History PUM."
+  },
+  {
+    "key": "Shift+Tab"
+  },
+  {
+    "assertFocused": "Reset"
+  },
+  {
+    "assertVisible": "History PUM."
+  },
+  {
+    "key": "Shift+Tab"
+  },
+  {
+    "assertFocused": "Undo"
+  },
+  {
+    "assertVisible": "History PUM."
+  },
+  {
+    "pointerMove": [
+      72,
+      36
+    ]
+  },
+  {
+    "assertFocused": "Undo"
+  },
+  {
+    "assertVisible": "History PUM."
+  },
+  {
+    "pointerDown": [
+      72,
+      36
+    ]
+  },
+  {
+    "assertFocused": "Copy"
+  },
+  {
+    "assertVisible": "History PUM."
+  },
+  {
+    "pointerUp": [
+      72,
+      36
+    ]
+  },
+  {
+    "assertFocused": "Copy"
+  },
+  {
+    "assertVisible": "History PUMC."
+  }
+]

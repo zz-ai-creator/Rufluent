@@ -1,0 +1,27 @@
+<template>
+  <window title="Button labels" width="760px" height="620px">
+    <RFluentProvider class="page">
+      <div class="toolbar"><RButton @click="reverse()">Reverse</RButton></div>
+      <RFluentProvider class="samples" :dir="rtl ? 'rtl' : 'ltr'">
+        <WrappedColumn/>
+        <div dir="ltr"><WrappedColumn/></div>
+        <div dir="rtl"><WrappedColumn/></div>
+      </RFluentProvider>
+    </RFluentProvider>
+  </window>
+</template>
+<script lang="rust">
+use rufluent::views::{RButton, RFluentProvider};
+use crate::views::WrappedColumn;
+#[derive(Default)]
+struct State { rtl: bool }
+impl State {
+    fn reverse(&mut self) { self.rtl = !self.rtl; }
+}
+</script>
+<style scoped>
+.page { display: flex; flex-direction: column; gap: 16px; }
+.page { box-sizing: border-box; height: 100%; padding: 20px; }
+.toolbar, .samples { display: flex; gap: 24px; align-items: center; }
+.samples { align-items: flex-start; }
+</style>

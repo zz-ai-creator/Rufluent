@@ -1,0 +1,54 @@
+<template>
+  <window width="1008px" height="480px" title="Inline notification positions">
+    <RFluentProvider class="page">
+      <div class="toolbar"><RButton @click="advance()">Next</RButton></div>
+      <RFluentProvider class="page" :dir="rtl ? 'rtl' : 'ltr'">
+        <div class="board" :dir="local_rtl ? 'rtl' : 'ltr'">
+          <RToaster v-if="shown" position="bottom" :items="exports" :timeout="-1">
+            <Notice item="export" title="Export ready" body="Download the report."/>
+          </RToaster>
+          <RToaster v-if="shown" position="bottom-start" :items="shared" :timeout="-1">
+            <Notice item="folder" title="Folder shared" body="Three people have access."/>
+          </RToaster>
+          <RToaster v-if="shown" :items="messages" :timeout="-1">
+            <Notice item="inbox" title="Inbox" body="New messages"/>
+            <Notice item="upload" title="Upload" body="Try again"/>
+          </RToaster>
+          <RToaster v-if="shown" position="top-start" :items="updates" :timeout="-1">
+            <Notice item="sync" title="Connected" body="Sync resumed."/>
+            <Notice item="draft" title="Draft saved" body="Changes saved locally."/>
+          </RToaster>
+          <RToaster v-if="shown" position="top-end" :items="calendar" :timeout="-1">
+            <Notice item="event" title="Event created" body="Review your calendar."/>
+          </RToaster>
+          <RToaster v-if="shown" position="top" :items="releases" :timeout="-1">
+            <Notice item="update" title="Update ready" body="Restart to install."/>
+          </RToaster>
+        </div>
+      </RFluentProvider>
+    </RFluentProvider>
+  </window>
+</template>
+<script lang="rust">
+use rufluent::views::{RButton, RFluentProvider, RToaster};
+use crate::views::Notice;
+#[derive(Default)]
+struct State { step: i32 }
+impl State {
+    fn advance(&mut self) { self.step = self.step % 4 + 1; }
+    fn shown(&self) -> bool { self.step > 0 }
+    fn rtl(&self) -> bool { matches!(self.step, 2 | 3) }
+    fn local_rtl(&self) -> bool { matches!(self.step, 2 | 4) }
+    fn exports(&self) -> Vec<String> { vec!["export".into()] }
+    fn shared(&self) -> Vec<String> { vec!["folder".into()] }
+    fn messages(&self) -> Vec<String> { vec!["inbox".into(), "upload".into()] }
+    fn updates(&self) -> Vec<String> { vec!["sync".into(), "draft".into()] }
+    fn calendar(&self) -> Vec<String> { vec!["event".into()] }
+    fn releases(&self) -> Vec<String> { vec!["update".into()] }
+}
+</script>
+<style scoped>
+.page { height: 100%; }
+.board { position: relative; height: 100%; }
+.toolbar { position: absolute; z-index: 1; top: 224px; left: 20px; }
+</style>

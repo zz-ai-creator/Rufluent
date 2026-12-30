@@ -1,0 +1,11 @@
+<template>
+  <RDrawerHeader class="navHeader"><slot/></RDrawerHeader>
+</template>
+<script lang="rust">
+use crate::views::RDrawerHeader;
+#[derive(Default)]
+struct State {}
+</script>
+<style scoped>
+div.navHeader { padding-block: 5px; padding-inline: 14px 24px; }
+</style>

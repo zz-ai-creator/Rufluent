@@ -1,0 +1,34 @@
+<template>
+  <window title="Grid contexts" width="580px" height="360px">
+    <RFluentProvider>
+      <div class="demo">
+        <RButton @click="toggle()">Toggle cells</RButton>
+        <div role="grid" aria-label="Files">
+          <div role="row" class="row">
+            <RTableContextProvider size="medium">
+              <RDataGridContextProvider :focus-mode="mode">
+                <RDataGridCell>Draft</RDataGridCell>
+                <RDataGridContextProvider focus-mode="cell"><RDataGridCell>Ada</RDataGridCell></RDataGridContextProvider>
+                <RDataGridCell>Today</RDataGridCell>
+              </RDataGridContextProvider>
+            </RTableContextProvider>
+          </div>
+        </div>
+        <RButton>After</RButton>
+      </div>
+    </RFluentProvider>
+  </window>
+</template>
+<script lang="rust">
+use rufluent::views::{RFluentProvider,RButton,RDataGridContextProvider,RTableContextProvider,RDataGridCell};
+#[derive(Default)]
+struct State { rows: bool }
+impl State {
+    fn toggle(&mut self) { self.rows = !self.rows; }
+    fn mode(&self) -> String { if self.rows { "row" } else { "cell" }.into() }
+}
+</script>
+<style scoped>
+.demo { padding:20px; display:flex; flex-direction:column; align-items:flex-start; gap:12px; }
+.row { display:flex; width:360px; }
+</style>

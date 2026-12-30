@@ -1,0 +1,51 @@
+<template>
+  <window title="Presence" width="580px" height="360px">
+    <RFluentProvider>
+      <div class="demo">
+        <RButton @click="next()">Advance</RButton>
+        <RPresenceGroup :visible="visible" :appearing="appearing">
+          <PresenceItem v-for="item in items" :key="item" :name="item"/>
+        </RPresenceGroup>
+      </div>
+    </RFluentProvider>
+  </window>
+</template>
+<script lang="rust">
+use crate::views::PresenceItem;
+use rufluent::views::{RButton,RPresenceGroup,RFluentProvider};
+use rufluent::presence::{Exit,PresenceGroup};
+struct State { index: usize, group: PresenceGroup<()>, pending: Vec<Exit>, items: Vec<String> }
+impl Default for State {
+    fn default() -> Self {
+        let mut state=Self { index:0, group:PresenceGroup::default(), pending:vec![], items:vec![] };
+        state.change("ABC");
+        state
+    }
+}
+impl State {
+    fn visible(&self) -> Vec<String> { self.group.visible() }
+    fn appearing(&self) -> Vec<String> { self.group.appearing() }
+    fn change(&mut self, keys: &str) {
+        self.group.update(keys.chars().map(|k|(k.to_string(),())).collect()).unwrap();
+        for exit in self.group.rows().iter().filter_map(|r|r.exit.clone()) {
+            self.pending.retain(|old|old.key()!=exit.key());
+            self.pending.push(exit);
+        }
+        self.items=self.group.keys();
+    }
+    fn next(&mut self) {
+        let commands=["DCA","ABD","-B","-C","D","-A","-B","DE","E","-D"];
+        let Some(command)=commands.get(self.index) else { return; };
+        self.index+=1;
+        if let Some(name)=command.strip_prefix('-') {
+            if let Some(i)=self.pending.iter().position(|old|old.key()==name) {
+                self.group.finish(&self.pending.remove(i));
+                self.items=self.group.keys();
+            }
+        } else { self.change(command); }
+    }
+}
+</script>
+<style scoped>
+.demo { padding:20px; display:flex; flex-direction:column; align-items:flex-start; gap:8px; }
+</style>

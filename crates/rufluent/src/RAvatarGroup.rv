@@ -1,0 +1,16 @@
+<template>
+  <div role="group" :aria-label="aria_label" class="group"><slot/></div>
+</template>
+<script lang="rust">
+struct Props { aria_label: Option<String>, size: Option<i32>, layout: Option<String> }
+#[derive(Default)]
+struct State {}
+impl State {
+    fn provide_avatar_overflow(&self) -> bool { false }
+    fn provide_avatar_size(&self, props: &Props) -> Option<i32> { Some(props.size.unwrap_or(32)) }
+    fn provide_avatar_stack(&self, props: &Props) -> bool { props.layout.as_deref() == Some("stack") }
+}
+</script>
+<style scoped>
+.group { display: flex; align-items: center; }
+</style>

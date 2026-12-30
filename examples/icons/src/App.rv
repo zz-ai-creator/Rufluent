@@ -1,0 +1,42 @@
+<template>
+  <window title="Icons" width="288px" height="144px">
+    <div class="sample">
+      <!-- Microsoft Fluent System Icons, MIT. See crates/rufluent/licenses/fluent-icons.txt. -->
+      <div class="icons">
+        <RIcon :font-size="16"><svg class="glyph" viewBox="0 0 20 20"><path fill="currentColor" d="M15.85 7.65c.2.2.2.5 0 .7l-5.46 5.49a.55.55 0 0 1-.78 0L4.15 8.35a.5.5 0 1 1 .7-.7L10 12.8l5.15-5.16c.2-.2.5-.2.7 0"/></svg></RIcon>
+        <RIcon title="More" aria-label="Fallback" :font-size="20"><svg class="glyph" viewBox="0 0 20 20"><path fill="currentColor" d="M15.85 7.65c.2.2.2.5 0 .7l-5.46 5.49a.55.55 0 0 1-.78 0L4.15 8.35a.5.5 0 1 1 .7-.7L10 12.8l5.15-5.16c.2-.2.5-.2.7 0"/></svg></RIcon>
+        <RIcon aria-label="Expand" :font-size="24" primary-fill="#0f6cbd"><svg class="glyph" viewBox="0 0 20 20"><path fill="currentColor" d="M15.85 7.65c.2.2.2.5 0 .7l-5.46 5.49a.55.55 0 0 1-.78 0L4.15 8.35a.5.5 0 1 1 .7-.7L10 12.8l5.15-5.16c.2-.2.5-.2.7 0"/></svg></RIcon>
+        <RIcon :font-size="32"><svg class="glyph" viewBox="0 0 20 20"><path fill="currentColor" d="M15.85 7.65c.2.2.2.5 0 .7l-5.46 5.49a.55.55 0 0 1-.78 0L4.15 8.35a.5.5 0 1 1 .7-.7L10 12.8l5.15-5.16c.2-.2.5-.2.7 0"/></svg></RIcon>
+        <RIcon title="Default"><svg class="glyph" viewBox="0 0 20 20"><path fill="currentColor" d="M15.85 7.65c.2.2.2.5 0 .7l-5.46 5.49a.55.55 0 0 1-.78 0L4.15 8.35a.5.5 0 1 1 .7-.7L10 12.8l5.15-5.16c.2-.2.5-.2.7 0"/></svg></RIcon>
+        <RIcon :title="name" :primary-fill="paint" :font-size="size"><svg class="glyph" viewBox="0 0 20 20"><path fill="currentColor" d="M15.85 7.65c.2.2.2.5 0 .7l-5.46 5.49a.55.55 0 0 1-.78 0L4.15 8.35a.5.5 0 1 1 .7-.7L10 12.8l5.15-5.16c.2-.2.5-.2.7 0"/></svg></RIcon>
+      </div>
+      <button @click="toggle()">Change icon</button>
+    </div>
+  </window>
+</template>
+<script lang="rust">
+use rufluent::views::RIcon;
+#[derive(Default)]
+struct State { changed: bool }
+impl State {
+    fn toggle(&mut self) { self.changed = !self.changed; }
+    fn name(&self) -> String { if self.changed { "" } else { "Dynamic" }.into() }
+    fn paint(&self) -> String { if self.changed { "" } else { "#c50f1f" }.into() }
+    fn size(&self) -> f64 { if self.changed { 32.0 } else { 20.0 } }
+}
+</script>
+<style scoped>
+.sample {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  height: 100%;
+  padding: 16px;
+  font-size: 14px;
+  color-scheme: light dark;
+  color: light-dark(#242424,#ffffff);
+  background: light-dark(#ffffff,#292929);
+}
+.icons { display: flex; gap: 12px; align-items: flex-start; height: 60px; }
+.glyph { width: 100%; height: 100%; }
+</style>

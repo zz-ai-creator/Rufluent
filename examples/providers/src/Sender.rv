@@ -1,0 +1,31 @@
+<template>
+  <RButton @click="send">{{ label }}</RButton>
+</template>
+<script lang="rust">
+use rufluent::views::RButton;
+use rufluent::announcement::Announcement;
+struct Props { label: String, messages: Vec<String> }
+struct Inject { announce_target: String }
+#[derive(Default)]
+struct State {}
+impl State {
+    fn send(&mut self, event: PointerEvent, props: &Props, ctx: &Inject, tasks: &mut Tasks<Self>) {
+        let _ = event;
+        let doc = tasks.host().document();
+        let target = doc.get_element_by_id(&ctx.announce_target).unwrap();
+        for message in &props.messages {
+            let item = Announcement {
+                message:message.clone(),
+                alert:matches!(message.as_str(), "Retry" | "Both"),
+                polite:matches!(message.as_str(), "Urgent" | "Both"),
+                priority:match message.as_str() {
+                    "Urgent" => Some(3), "Done" => Some(2), "Export" | "Share" => Some(1), _ => None,
+                },
+                batch_id:matches!(message.as_str(), "Expired" | "Done").then(|| "save".into()),
+            };
+            let result = target.dispatch_event(CustomEvent::new("announce", item.detail(), EventInit { bubbles: true, ..Default::default() }));
+            assert_eq!(result, Ok(true));
+        }
+    }
+}
+</script>

@@ -1,0 +1,47 @@
+.choice {
+  position: relative;
+  display: flex;
+  align-items: center;
+  cursor: pointer;
+  --accent: var(--colorCompoundBrandBackground, light-dark(#0f6cbd,#479ef5));
+  --choiceMark: var(--colorCompoundBrandForeground1, light-dark(#0f6cbd,#479ef5));
+  --choiceBorder: var(--colorCompoundBrandStroke, light-dark(#0f6cbd,#479ef5));
+  --stroke: var(--colorNeutralStrokeAccessible, light-dark(#616161,#adadad));
+  color: var(--colorNeutralForeground3, light-dark(#616161,#adadad));
+}
+.choice:hover {
+  --accent: var(--colorCompoundBrandBackgroundHover, light-dark(#115ea3,#62abf5));
+  --choiceMark: var(--colorCompoundBrandForeground1Hover, light-dark(#115ea3,#62abf5));
+  --choiceBorder: var(--colorCompoundBrandStrokeHover, light-dark(#115ea3,#62abf5));
+  --stroke: var(--colorNeutralStrokeAccessibleHover, light-dark(#575757,#bdbdbd));
+  color: var(--colorNeutralForeground2, light-dark(#424242,#d6d6d6));
+}
+.choice:active {
+  --accent: var(--colorCompoundBrandBackgroundPressed, light-dark(#0f548c,#2886de));
+  --choiceMark: var(--colorCompoundBrandForeground1Pressed, light-dark(#0f548c,#2886de));
+  --choiceBorder: var(--colorCompoundBrandStrokePressed, light-dark(#0f548c,#2886de));
+  --stroke: var(--colorNeutralStrokeAccessiblePressed, light-dark(#4d4d4d,#b3b3b3));
+}
+.choice:active, .choice.on, .choice.partial { color: var(--colorNeutralForeground1, light-dark(#242424,#ffffff)); }
+.choice.locked { color: var(--colorNeutralForegroundDisabled, light-dark(#bdbdbd,#5c5c5c)); cursor: default; }
+.choice:focus-within:input-modality(keyboard) { outline: 2px solid var(--colorStrokeFocus2, light-dark(#000000,#ffffff)); border-radius: 2px; }
+.hit { position: absolute; top: 0; left: 0; margin: 0; height: 100%; width: 32px; opacity: 0; }
+.indicator {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  flex-shrink: 0;
+  width: 16px;
+  height: 16px;
+  margin: 8px;
+  border: 1px solid var(--stroke);
+  border-radius: 2px;
+  pointer-events: none;
+}
+.circular { border-radius: 10000px; }
+.choice > :deep(label) { color: inherit; padding: 8px 8px 8px 4px; margin: -2px 0; }
+.before .hit, .reverse .hit { left: auto; right: 0; }
+.before.reverse .hit { left: 0; right: auto; }
+.before > :deep(label), .reverse > :deep(label) { padding: 8px 4px 8px 8px; }
+.before.reverse > :deep(label) { padding: 8px 8px 8px 4px; }

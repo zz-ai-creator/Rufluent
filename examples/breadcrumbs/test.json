@@ -1,0 +1,62 @@
+[
+  {
+    "inspect": "Path"
+  },
+  {
+    "inspect": "Location"
+  },
+  {
+    "inspect": "History"
+  },
+  {
+    "inspect": "Home"
+  },
+  {
+    "inspect": "Files"
+  },
+  {
+    "inspect": "Notes"
+  },
+  {
+    "inspect": "Start"
+  },
+  {
+    "inspect": "Folder"
+  },
+  {
+    "inspect": "Article"
+  },
+  {
+    "inspect": "Root"
+  },
+  {
+    "inspect": "Locked"
+  },
+  {
+    "inspect": "Report"
+  },
+  {
+    "key": "Tab"
+  },
+  {
+    "assertFocused": "Home"
+  },
+  {
+    "key": "Enter"
+  },
+  {
+    "key": "Tab"
+  },
+  {
+    "key": "Tab"
+  },
+  {
+    "assertFocused": "Notes"
+  },
+  {
+    "key": "Space"
+  },
+  {
+    "assertVisible": "Visited 0."
+  }
+]

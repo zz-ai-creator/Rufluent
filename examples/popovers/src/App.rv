@@ -1,0 +1,49 @@
+<template>
+  <window title="Popovers" width="600px" height="400px">
+    <div class="page">
+      <div class="row">
+        <RPopover aria-label="Details panel">
+          <template #trigger>Details</template>
+          <div class="actions">
+            <RButton :disabled="true">Skip</RButton>
+            <RButton @click="record('R')">Review</RButton>
+            <RButton @click="record('K')">Keep</RButton>
+          </div>
+        </RPopover>
+        <RPopover aria-label="Status panel" size="small" appearance="inverted" positioning="below-start">
+          <template #trigger>Status</template>
+          <div class="actions">
+            <RButton @click="record('R')">Review</RButton>
+            <RButton @click="record('K')">Keep</RButton>
+          </div>
+        </RPopover>
+        <RPopover aria-label="Options panel" size="large" appearance="brand">
+          <template #trigger>Options</template>
+          <div class="actions">
+            <RButton @click="record('R')">Review</RButton>
+            <RButton @click="record('K')">Keep</RButton>
+          </div>
+        </RPopover>
+        <RButton @click="record('A')">After</RButton>
+      </div>
+      <span>History {{ history }}.</span>
+    </div>
+  </window>
+</template>
+<script lang="rust">
+use rufluent::views::{RButton, RPopover};
+#[derive(Default)]
+struct State { history: String }
+impl State {
+    fn record(&mut self, value: String) { self.history.push_str(&value); }
+}
+</script>
+<style scoped>
+.page {
+  display: flex; flex-direction: column; box-sizing: border-box; height: 100%; padding: 180px 64px 0;
+  color-scheme: light dark; font-family: "Segoe UI"; font-size: 14px; line-height: 20px;
+  color: light-dark(#242424,#ffffff); background: light-dark(#fafafa,#1f1f1f);
+}
+.row { display: flex; flex-direction: row; gap: 24px; }
+.actions { display: flex; flex-direction: column; gap: 8px; }
+</style>
