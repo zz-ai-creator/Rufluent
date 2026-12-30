@@ -9,5 +9,5 @@ fn suffix(ctx: &Inject) -> String {
 fn title_id(ctx: &Inject) -> String { ctx.message_title_id.clone().unwrap_or_default() }
 </script>
 <style scoped>
-.messageTitle { font-weight: 600; }
+.messageTitle { font-weight: var(--fontWeightSemibold, 600); }
 </style>

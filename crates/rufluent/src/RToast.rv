@@ -75,7 +75,7 @@ fn provide_toast_inverted(props: &Props) -> bool { props.appearance.as_deref() =
   box-sizing: border-box; display: grid; grid-template-columns: auto 1fr auto;
   padding: 12px; border: 1px solid transparent; border-radius: 4px;
   box-shadow: 0 0 2px light-dark(rgba(0,0,0,.12),rgba(0,0,0,.24)), 0 4px 8px light-dark(rgba(0,0,0,.14),rgba(0,0,0,.28));
-  font-family: "Segoe UI"; font-size: 14px; line-height: 20px; font-weight: 600;
+  font-size: var(--fontSizeBase300, 14px); line-height: 20px; font-weight: var(--fontWeightSemibold, 600);
   color: light-dark(#242424,#ffffff); background-color: light-dark(#ffffff,#292929);
 }
 .inverted { color: light-dark(#ffffff,#242424); background-color: light-dark(#292929,#ffffff); }

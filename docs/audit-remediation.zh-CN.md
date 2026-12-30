@@ -134,6 +134,13 @@ Ruvis 最后一轮全特性定向测试 645 过、26 忽略，ui-core 111 过。
 - 对照为 Fluent 9.75.0，标准与自定义 Provider 并排，浅暗各 1×、2×。原 88 条区域及视口像素超限、补查的 60 条布局超限均清零。中间版另查到 2 个区域共 4 点平色差异，最终 104 区和 4 个视口全部通过，参考图 3×3 同色邻域覆盖的 1,266,129 个区域内像素逐点相同。全图仍有 38 个超 8 点，单独保留。范围为闭合态与静态排版。
 - 在 tools/reference 运行 `node form_type.cjs` 后，根目录执行 `python -B tools/form_type.py "$CLI" git "$REFERENCE"`。本机 `target/rust/integration932/type1392/form-receipt.json` 记载 1 个宿主、4 路 8 步、离线复算与实链，Ruvue `7af239e` 和 Ruvis `3714621` 均未变。
 
+### 1392 反馈组件排版
+
+- 反馈 3 份已处理。剩余固定字体 10 份，包括导航和菜单 4 份及弹层和侧栏 6 份。其他专项未重复执行。
+- 归属 Rufluent。消息栏正文应用 body1，标题使用半粗字重。Toast 继承字体，标题保留 Fluent 的 20px 行高，正文采用 Base300 字号和行高，副标题的字号和行高均取 fontSizeBase200。Spinner 按 body1、subtitle2、subtitle1 三档取令牌。
+- 浅暗各 1×、2×，标准和自定义 Provider 同屏。浏览器五连稳定，加载环固定为 0ms。首次采集保留原树，补齐选择器后离线计分，布局 40、平色 48、区域 48、视口 4 条超限。修复后 96 区及 4 个视口通过。全图超 8 点分别为 31、48、27、48，峰值 70、69、53、53。未据此判定整段动画。
+- 在 tools/reference 运行 `node feedback_type.cjs`，根目录执行 `python -B tools/feedback_type.py "$CLI" git "$REFERENCE"`。两组共用评分逻辑，表单仅离线复算。实链、原图哈希、分阶段记录见 `target/rust/integration932/type1392/feedback-receipt.json`。工具 319 项、库 28 项、格式、严格 Clippy 与设计审计通过。
+
 ## 核对资料
 
 - 本地审计底稿在 `target/rust/integration932/audit1387/`。定向复验的 `archive/receipt.json`、`gallery/receipt.json`、`picker/`、`widgets/`、`drawer/`、`disclosure/` 和各轮日志均在 `fix1388/`。早期失败保留，未用诊断回算代替首次结果。

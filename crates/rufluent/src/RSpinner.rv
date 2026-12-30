@@ -58,25 +58,34 @@ fn props_changed(state: &mut State, props: &Props, tasks: &mut Tasks<State>) {
   overflow: hidden;
   --diameter: 32px;
   --stroke: 3px;
-  --captionSize: 16px;
-  --captionHeight: 22px;
-  --captionWeight: 600;
+  --captionSize: var(--fontSizeBase400, 16px);
+  --captionHeight: var(--lineHeightBase400, 22px);
+  --captionWeight: var(--fontWeightSemibold, 600);
   --track: light-dark(#b4d6fa,#0e4775);
   --ink: light-dark(#0f6cbd,#479ef5);
   --labelInk: light-dark(#242424,#ffffff);
 }
 .vertical { flex-direction: column; }
-.spinner[data-size="extra-tiny"] { --diameter: 16px; --stroke: 2px; --captionSize: 14px; --captionHeight: 20px; --captionWeight: 400; }
-.spinner[data-size="tiny"] { --diameter: 20px; --stroke: 2px; --captionSize: 14px; --captionHeight: 20px; --captionWeight: 400; }
-.spinner[data-size="extra-small"] { --diameter: 24px; --stroke: 2px; --captionSize: 14px; --captionHeight: 20px; --captionWeight: 400; }
-.spinner[data-size="small"] { --diameter: 28px; --stroke: 2px; --captionSize: 14px; --captionHeight: 20px; --captionWeight: 400; }
+.spinner[data-size="extra-tiny"] { --diameter: 16px; }
+.spinner[data-size="tiny"] { --diameter: 20px; }
+.spinner[data-size="extra-small"] { --diameter: 24px; }
+.spinner[data-size="small"] { --diameter: 28px; }
+.spinner[data-size="extra-tiny"],
+.spinner[data-size="tiny"],
+.spinner[data-size="extra-small"],
+.spinner[data-size="small"] {
+  --stroke: 2px;
+  --captionSize: var(--fontSizeBase300, 14px);
+  --captionHeight: var(--lineHeightBase300, 20px);
+  --captionWeight: var(--fontWeightRegular, 400);
+}
 .spinner[data-size="medium"] { --diameter: 32px; }
 .spinner[data-size="large"] { --diameter: 36px; }
 .spinner[data-size="extra-large"] { --diameter: 40px; }
-.spinner[data-size="huge"] { --diameter: 44px; --stroke: 4px; --captionSize: 20px; --captionHeight: 28px; }
+.spinner[data-size="huge"] { --diameter: 44px; --stroke: 4px; --captionSize: var(--fontSizeBase500, 20px); --captionHeight: var(--lineHeightBase500, 28px); }
 .spinner[data-appearance="inverted"] { --track: rgba(255,255,255,0.2); --ink: #ffffff; --labelInk: #ffffff; }
 .caption {
-  font-family: "Segoe UI";
+  font-family: var(--fontFamilyBase, "Segoe UI");
   font-size: var(--captionSize);
   line-height: var(--captionHeight);
   font-weight: var(--captionWeight);

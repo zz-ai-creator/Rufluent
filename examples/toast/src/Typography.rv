@@ -1,0 +1,47 @@
+<template>
+  <window title="Feedback typography" width="692px" height="392px">
+    <RFluentProvider class="page">
+      <RFluentProvider class="column">
+        <RMessageBar :hide-icon="true">
+          <RMessageBarBody><RMessageBarTitle>Sync</RMessageBarTitle>Ready</RMessageBarBody>
+        </RMessageBar>
+        <RToast>
+          <RToastTitle>Connected</RToastTitle>
+          <RToastBody>Files saved<template #subtitle>Just now</template></RToastBody>
+        </RToast>
+        <RSpinner size="small" label="Reading"/>
+        <RSpinner size="medium" label="Loading"/>
+        <RSpinner size="huge" label="Checking"/>
+      </RFluentProvider>
+      <RFluentProvider class="column custom">
+        <RMessageBar :hide-icon="true">
+          <RMessageBarBody><RMessageBarTitle>Sync</RMessageBarTitle>Ready</RMessageBarBody>
+        </RMessageBar>
+        <RToast>
+          <RToastTitle>Connected</RToastTitle>
+          <RToastBody>Files saved<template #subtitle>Just now</template></RToastBody>
+        </RToast>
+        <RSpinner size="small" label="Reading"/>
+        <RSpinner size="medium" label="Loading"/>
+        <RSpinner size="huge" label="Checking"/>
+      </RFluentProvider>
+    </RFluentProvider>
+  </window>
+</template>
+<script lang="rust">
+use rufluent::views::{RFluentProvider, RMessageBar, RMessageBarBody, RMessageBarTitle,
+    RToast, RToastTitle, RToastBody, RSpinner};
+#[derive(Default)]
+struct State {}
+</script>
+<style scoped>
+.page { display: flex; flex-direction: row; gap: 36px; padding: 16px; height: 100%; box-sizing: border-box; }
+.column { display: flex; flex-direction: column; width: 312px; gap: 24px; }
+.column.custom {
+  --fontFamilyBase: Arial;
+  --fontSizeBase200: 14px; --lineHeightBase200: 18px;
+  --fontSizeBase300: 16px; --lineHeightBase300: 24px;
+  --fontSizeBase400: 18px; --lineHeightBase400: 26px;
+  --fontSizeBase500: 22px; --lineHeightBase500: 30px;
+}
+</style>
