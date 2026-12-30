@@ -17,6 +17,6 @@ fn provide_avatar_size(ctx: &Inject) -> Option<i32> {
 }
 </script>
 <style scoped>
-.media { font-size: 14px; line-height: 20px; color: light-dark(#424242,#d6d6d6); display: flex; text-align: center; align-items: center; align-self: center; width: 32px; height: 32px; padding: 0 4px 0 2px; }
+.media { display: flex; align-items: center; align-self: center; width: 32px; height: 32px; padding: 0 4px 0 2px; }
 .media.reverse { padding: 0 2px 0 4px; }
 </style>

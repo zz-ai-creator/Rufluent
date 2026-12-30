@@ -64,7 +64,7 @@ fn indent(ctx: &Inject) -> String {
 <style scoped>
 .treeLayout { display: flex; align-items: center; min-height: 32px; box-sizing: border-box; font-size: 14px; line-height: 20px; }
 .small { min-height: 24px; font-size: 12px; line-height: 16px; }
-.selector { display: flex; text-align: center; font-size: 14px; line-height: 20px; color: light-dark(#616161,#adadad); }
+.selector { display: flex; }
 /* The item owns the keyboard ring. Pointer-focused selectors stay outside the Tab order. */
 .treeLayout .selector :deep(.choice:focus-within:input-modality(keyboard)) { outline: none; border-radius: 0; }
 /* Indentation follows the provider even when the row has a local direction. */
