@@ -8747,6 +8747,8 @@ This result covers single selection and an uncontrolled, unfiltered ASCII draft.
 
 The same component on the earlier Ruvis revision `2fa49aa` also ran eight existing interaction suites through four native entry points. Across 268 cases and 5,088 steps, the initial, intermediate and final observations matched the archived CLI 894 run. The original strict result still has 284 field differences on 192 paths, with no final-state failures. These include input method comparisons that remain open.
 
+With Ruvue `1d30a799` and Ruvis `9fa8a06`, we replayed 36 of those cases using the original inputs and references. Moving focus from a composing editor to another control now commits the draft once. The eight unexpected input events and eight associated history differences disappeared. Of the original 92 differences on these paths, 76 remain across 768 steps. They concern click trust (44), early active-option observations (28) and option lists (4). The settled active options match in all 260 observations. See [audit group 1405](audit-remediation.zh-CN.md) for the evidence and scope.
+
 The follow-up mouse checks used the three primary-button actions in Dropdown and TagPicker after keyboard navigation. All 12 cases reused the two hosts from the 24-case replay. The 48 frames, 412 regions and 232 steps passed with their separate React references. The previous Dropdown archive has a different option implementation, so we checked the new run against the browser directly.
 
 ## Single selection and option changes

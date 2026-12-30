@@ -281,6 +281,13 @@ Ruvis 最后一轮全特性定向测试 645 过、26 忽略，ui-core 111 过。
 - 新增独立样例 `HoldPrecision.rv`。用真实 Fluent 在 150ms 将步长从 0.25 改为 1，或保留 0.25 并将精度从 2 改为 0。按下、更新、两次重复、松开、等待与再按共 96 个观测，逐一检查显示、原始 aria-valuenow 和完整请求序列。Rufluent 原先把重渲染后的显示精度用于正在执行的回调。修正后每轮长按保留初始请求精度。底层版本沿用 1402。
 - Chrome 159 `spin-precision-web-yzHhnJ`，修前 `spin-precision-n85iy_m0`、修后 `spin-precision-1w3g9zt1`，每轮四档 288 步。64 条请求、28 条显示、28 条原始属性差异全部清零。离线 `spin-hold-precision-d6nbtsk_` 一致，七库实链，工具测试 338 项通过。原指数边界探针独立保留。证据 `type1392/hold43.json`，SHA256 `5aa6519f87d8c028a5908dd77a8835c4f4f0c442bf0d73a3c05e73ef13f7324c`。
 
+### 1405 组合框预编辑转焦
+
+- 对历史八组 284 条逐字段归类。176 条为自动化点击的信任标记，28 条为较早读取的活动项，4 条为选项列表，60 条在输入法事件明细组，另 16 条在预编辑转焦路径。保留旧八组统计，只重验 general 与 compose 中含非点击差异的 36 路。未将自动化事件伪造成受信事件。
+- Ruvis `9fa8a06` 已提供显式转焦提交语义，原生专项 9 项通过。Chrome 159 实测普通输入、Vue 3.5.22 即时及延迟绑定共 30 例，含原位聚焦、不可用目标、值未变和替换。Ruvue `1d30a799` 接入已有通知，在 blur 前结束预编辑并按实际变更触发 change。即时模型在 compositionend 后收到 input。预编辑文本只提交一次。显式取消、指针默认动作及 Tab 沿用各自语义，未改组件。
+- 生成器与契约测试 8 项通过，格式及严格 Clippy 通过。开发和静态宿主对两份用例合计 104 步通过，四份实际链接各核五库和 ICU。Rufluent 同步依赖后，组合框实宿主 `af374d02…` 复用原动作、主题、倍率及参考，768 步、260 个观测。空值与有值两类各四档共 8 条多余 input 及 8 条历史差异全部消除，新增 0。选中路径的严格差异 92 → 76，余点击 44、活动项 28、选项 4，仍返回 1。末态活动项全部吻合。未复跑另外六组。
+- `combo-temporal-pdc8290f` 与离线 `combo-temporal-s0ji439b` 逐字段一致。证据 `type1392/{source44,mini44,combo44}.json`，最后一份 SHA256 `69c9eda9a245a775814c4b9ba1180cc1e2549cafb1df501bfafc2422f3413840`。
+
 ## 核对资料
 
 - 本地审计底稿在 `target/rust/integration932/audit1387/`。定向复验的 `archive/receipt.json`、`gallery/receipt.json`、`picker/`、`widgets/`、`drawer/`、`disclosure/` 和各轮日志均在 `fix1388/`。早期失败保留，未用诊断回算代替首次结果。
