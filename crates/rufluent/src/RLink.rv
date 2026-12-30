@@ -47,15 +47,15 @@ fn forward(event: PointerEvent, props: &Props) -> Vec<Emit> {
   border: 0;
   padding: 0;
   margin: 0;
-  font-family: "Segoe UI";
-  font-weight: 400;
-  font-size: 14px;
-  line-height: 20px;
+  font-family: var(--fontFamilyBase, "Segoe UI");
+  font-weight: var(--fontWeightRegular, 400);
+  font-size: var(--fontSizeBase300, 14px);
   color: light-dark(#115ea3,#479ef5);
   text-decoration-line: none;
   cursor: pointer;
 }
-.action { line-height: 19px; }
+a.link { font-size: inherit; }
+.action { line-height: normal; }
 .link:hover { color: light-dark(#0f548c,#62abf5); text-decoration-line: underline; }
 .link:active { color: light-dark(#0c3b5e,#2886de); text-decoration-line: underline; }
 .subtle { color: light-dark(#424242,#d6d6d6); }

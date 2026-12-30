@@ -127,6 +127,13 @@ Ruvis 最后一轮全特性定向测试 645 过、26 忽略，ui-core 111 过。
 - Gallery 仅离线复核旧记录。54 区包括 `view` 和 `share` 各 16、`color` 6、`saveName`、`summary`、`outline`、`contrast` 各 4。Rufluent 保留原输入和分组。仅凭旧截图无法判定当前版本责任层。没有重新编译 Gallery，也未将这些区域计入本轮通过数。
 - 本轮本机资料在 `target/rust/integration932/ledger1391/`。由 `receipt.json` 可定位实际链接、各阶段评分及门禁记录。`gallery.json`、`flats.json` 保存离线分组和采样。通知组使用第十二轮独立版本，第十三轮不重复执行。
 
+### 1392 表单排版
+
+- 从 17 份固定字体声明中处理 4 份，剩余 13 份为反馈 3、导航和菜单 4、弹层和侧栏 6。Gallery 历史 54 区及其他未结项沿用前表，未复跑。
+- 归属 Rufluent。Field 提示、Select、TagPickerButton 和 Link 接入公开排版令牌。链接按角色继承字号或使用正常行高。Chrome 中同一个中号选择器在宽松和受限纵向空间分别为 34 和 32 CSS px。弹层锚点容器与实际控件共享最小高度，保留自然扩高。Select 图标按 Fluent 设为块布局，消除行内基线对小号箭头的位置影响。
+- 对照为 Fluent 9.75.0，标准与自定义 Provider 并排，浅暗各 1×、2×。原 88 条区域及视口像素超限、补查的 60 条布局超限均清零。中间版另查到 2 个区域共 4 点平色差异，最终 104 区和 4 个视口全部通过，参考图 3×3 同色邻域覆盖的 1,266,129 个区域内像素逐点相同。全图仍有 38 个超 8 点，单独保留。范围为闭合态与静态排版。
+- 在 tools/reference 运行 `node form_type.cjs` 后，根目录执行 `python -B tools/form_type.py "$CLI" git "$REFERENCE"`。本机 `target/rust/integration932/type1392/form-receipt.json` 记载 1 个宿主、4 路 8 步、离线复算与实链，Ruvue `7af239e` 和 Ruvis `3714621` 均未变。
+
 ## 核对资料
 
 - 本地审计底稿在 `target/rust/integration932/audit1387/`。定向复验的 `archive/receipt.json`、`gallery/receipt.json`、`picker/`、`widgets/`、`drawer/`、`disclosure/` 和各轮日志均在 `fix1388/`。早期失败保留，未用诊断回算代替首次结果。

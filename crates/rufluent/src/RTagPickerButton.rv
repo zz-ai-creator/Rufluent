@@ -12,12 +12,12 @@ fn minimized(ctx: &Inject) -> bool { !ctx.box_selection.is_empty() }
 .pickerButton {
   display: flex; justify-content: flex-start; text-align: left; flex-grow: 1; min-width: 0; max-width: 100%; align-items: center; min-height: 32px; box-sizing: border-box;
   background: transparent; border: none; color: var(--colorNeutralForeground1);
-  font-family: "Segoe UI"; font-size: 12px; line-height: 16px;
+  font-family: var(--fontFamilyBase, "Segoe UI"); font-size: var(--fontSizeBase200, 12px); line-height: var(--lineHeightBase200, 16px);
   padding: 3px 6px 3px 8px; cursor: pointer; outline: none;
 }
 .pickerButton span { flex-grow: 1; min-width: 0; white-space: normal; }
-.pickerButton[data-size="large"] { font-size: 14px; line-height: 20px; padding: 5px 10px 5px 12px; }
-.pickerButton[data-size="extra-large"] { font-size: 16px; line-height: 22px; padding: 7px 12px 7px 18px; }
+.pickerButton[data-size="large"] { font-size: var(--fontSizeBase300, 14px); line-height: var(--lineHeightBase300, 20px); padding: 5px 10px 5px 12px; }
+.pickerButton[data-size="extra-large"] { font-size: var(--fontSizeBase400, 16px); line-height: var(--lineHeightBase400, 22px); padding: 7px 12px 7px 18px; }
 .pickerButton.reverse { text-align: right; padding: 3px 8px 3px 6px; }
 .pickerButton.reverse[data-size="large"] { padding: 5px 12px 5px 10px; }
 .pickerButton.reverse[data-size="extra-large"] { padding: 7px 18px 7px 12px; }

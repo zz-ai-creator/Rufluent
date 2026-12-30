@@ -1,0 +1,83 @@
+<template>
+  <window title="Form typography" width="628px" height="430px">
+    <RFluentProvider class="page">
+      <RFluentProvider class="column">
+        <RField label="Format" hint="Choose one">
+          <RSelect label="Format" default-value="pdf"><option value="pdf">Document</option></RSelect>
+        </RField>
+        <RSelect label="Small" size="small" default-value="pdf"><option value="pdf">Preview</option></RSelect>
+        <RSelect label="Large" size="large" default-value="pdf"><option value="pdf">Report</option></RSelect>
+        <RTagPicker size="medium">
+          <RTagPickerControl aria-label="People 0">
+            <RTagPickerGroup aria-label="Chosen"/>
+            <RTagPickerButton aria-label="People 0" placeholder="Invite"/>
+          </RTagPickerControl>
+          <template #list><RTagPickerList><RTagPickerOption value="A">Amber</RTagPickerOption></RTagPickerList></template>
+        </RTagPicker>
+        <RTagPicker size="large">
+          <RTagPickerControl aria-label="People 1">
+            <RTagPickerGroup aria-label="Chosen"/>
+            <RTagPickerButton aria-label="People 1" placeholder="Search"/>
+          </RTagPickerControl>
+          <template #list><RTagPickerList><RTagPickerOption value="A">Amber</RTagPickerOption></RTagPickerList></template>
+        </RTagPicker>
+        <RTagPicker size="extra-large">
+          <RTagPickerControl aria-label="People 2">
+            <RTagPickerGroup aria-label="Chosen"/>
+            <RTagPickerButton aria-label="People 2" placeholder="Assign"/>
+          </RTagPickerControl>
+          <template #list><RTagPickerList><RTagPickerOption value="A">Amber</RTagPickerOption></RTagPickerList></template>
+        </RTagPicker>
+        <div class="row"><RLink href="#help">Help</RLink></div>
+        <div class="row"><RLink>Details</RLink></div>
+      </RFluentProvider>
+      <RFluentProvider class="column custom">
+        <RField label="Format" hint="Choose one">
+          <RSelect label="Format" default-value="pdf"><option value="pdf">Document</option></RSelect>
+        </RField>
+        <RSelect label="Small" size="small" default-value="pdf"><option value="pdf">Preview</option></RSelect>
+        <RSelect label="Large" size="large" default-value="pdf"><option value="pdf">Report</option></RSelect>
+        <RTagPicker size="medium">
+          <RTagPickerControl aria-label="People 0">
+            <RTagPickerGroup aria-label="Chosen"/>
+            <RTagPickerButton aria-label="People 0" placeholder="Invite"/>
+          </RTagPickerControl>
+          <template #list><RTagPickerList><RTagPickerOption value="A">Amber</RTagPickerOption></RTagPickerList></template>
+        </RTagPicker>
+        <RTagPicker size="large">
+          <RTagPickerControl aria-label="People 1">
+            <RTagPickerGroup aria-label="Chosen"/>
+            <RTagPickerButton aria-label="People 1" placeholder="Search"/>
+          </RTagPickerControl>
+          <template #list><RTagPickerList><RTagPickerOption value="A">Amber</RTagPickerOption></RTagPickerList></template>
+        </RTagPicker>
+        <RTagPicker size="extra-large">
+          <RTagPickerControl aria-label="People 2">
+            <RTagPickerGroup aria-label="Chosen"/>
+            <RTagPickerButton aria-label="People 2" placeholder="Assign"/>
+          </RTagPickerControl>
+          <template #list><RTagPickerList><RTagPickerOption value="A">Amber</RTagPickerOption></RTagPickerList></template>
+        </RTagPicker>
+        <div class="row"><RLink href="#help">Help</RLink></div>
+        <div class="row"><RLink>Details</RLink></div>
+      </RFluentProvider>
+    </RFluentProvider>
+  </window>
+</template>
+<script lang="rust">
+use rufluent::views::{RFluentProvider, RField, RSelect, RLink, RTagPicker,
+    RTagPickerControl, RTagPickerGroup, RTagPickerButton, RTagPickerList, RTagPickerOption};
+#[derive(Default)]
+struct State {}
+</script>
+<style scoped>
+.page { display: flex; flex-direction: row; gap: 36px; padding: 16px; height: 100%; box-sizing: border-box; }
+.column { display: flex; flex-direction: column; width: 280px; gap: 12px; }
+.column.custom {
+  --fontFamilyBase: Arial;
+  --fontSizeBase200: 14px; --lineHeightBase200: 18px;
+  --fontSizeBase300: 16px; --lineHeightBase300: 24px;
+  --fontSizeBase400: 18px; --lineHeightBase400: 26px;
+}
+.row { display: flex; align-items: flex-start; height: 32px; }
+</style>

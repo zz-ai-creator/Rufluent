@@ -25,10 +25,10 @@ impl State {
 <style scoped src="./editor.css"></style>
 <style scoped src="./combobox.css"></style>
 <style scoped>
-.field { min-width: 250px; min-height: 32px; align-items: center; flex-wrap: wrap; column-gap: 2px; --arrowInset: 30px; padding: 0 var(--arrowInset) 0 12px; }
+.field { min-width: 250px; min-height: var(--pickerMinHeight, 32px); align-items: center; flex-wrap: wrap; column-gap: 2px; --arrowInset: 30px; padding: 0 var(--arrowInset) 0 12px; }
 /* Reserve the icon width and its start margin in addition to the control padding. */
-.field[data-size="large"] { min-height: 40px; --arrowInset: 34px; }
-.field[data-size="extra-large"] { min-height: 44px; --arrowInset: 42px; }
+.field[data-size="large"] { --arrowInset: 34px; }
+.field[data-size="extra-large"] { --arrowInset: 42px; }
 .field:focus-within {
   border-bottom-color: var(--colorNeutralStrokeAccessiblePressed, light-dark(#4d4d4d,#b3b3b3));
 }

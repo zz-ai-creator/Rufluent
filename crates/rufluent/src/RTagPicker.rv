@@ -1,5 +1,5 @@
 <template>
-  <div class="dropdown" :id="control_id" @focusin="enter" @focusout="leave" @input="typed" @keydown="navigate" @mousedown="press_arrow" @click="activate">
+  <div class="dropdown" :id="control_id" :data-size="size" @focusin="enter" @focusout="leave" @input="typed" @keydown="navigate" @mousedown="press_arrow" @click="activate">
     <slot/>
     <dialog class="layer" popover="manual" placement="below-start" pixel-snap width="auto" height="auto" gap="2px"
       v-model="shown" @toggle="opened($event.newState)">
@@ -274,6 +274,8 @@ impl State {
 </script>
 <style scoped src="./combobox.css"></style>
 <style scoped>
-.dropdown { width: 100%; }
+.dropdown { width: 100%; --pickerMinHeight: 32px; min-height: var(--pickerMinHeight); }
+.dropdown[data-size="large"] { --pickerMinHeight: 40px; }
+.dropdown[data-size="extra-large"] { --pickerMinHeight: 44px; }
 .outlet { display: contents; }
 </style>

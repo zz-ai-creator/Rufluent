@@ -86,9 +86,9 @@ fn plain_message(props: &Props) -> bool { has_message(props) && !alert(props) }
   display: flex;
   margin-top: 2px;
   color: light-dark(#616161,#adadad);
-  font-family: "Segoe UI";
-  font-size: 12px;
-  line-height: 16px;
+  font-family: var(--fontFamilyBase, "Segoe UI");
+  font-size: var(--fontSizeBase200, 12px);
+  line-height: var(--lineHeightBase200, 16px);
 }
 .withIcon { padding-left: 16px; }
 .reverse .withIcon { padding-left: 0; padding-right: 16px; }
