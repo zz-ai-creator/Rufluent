@@ -315,6 +315,12 @@ Ruvis 最后一轮全特性定向测试 645 过、26 忽略，ui-core 111 过。
 - 先增加 `tab_space` 对照及离线复算入口。真实 Fluent React 9.75.0 与 Chrome 159 在浅暗 1×、2× 下记录默认列表、切换预留的列表和单独的 Provider，逐帧检查是否有预留内容与焦点、选择、名称。RTabList 和 RTabListProvider 增加 `reserveSelectedTabSpace`，缺省开启。RTab 仅在允许预留且未选中时显示隐藏占位内容，图标模式仍不预留。更新接口目录、用法和独立示例。
 - `tab-space-web-AwqSp2` 36 帧五连稳定。原生 `tab-space-c4ndzbab` 共 4 路 140 步，396 框全同，432 区通过，平色峰 1。整窗超 8 点合计 456，峰 41，未超过原面积门槛。两次离线评分通过。实际宿主 `22cffaed…` 七库和 ICU 已核。工具 341 项通过。证据 `type1392/tabs48.json`，SHA256 `af360647ef0beef2768d3a9a10a6e52b3a4db8ce8871f806422f8d7528047345`。
 
+### 1410 数字输入框受控接受后的选区
+
+- 旧文档保留了 CLI 894 的八条记录。逐一核对 `project1250` 两份原始报告，四档第 18、19 次操作 ArrowUp、Home 后，受控接受项的选区从 [1,1] 变为 [0,0]。CLI 908 的存档已与 Chrome 一致。上层直接写值已于此前审计移除，现需核查默认按键与父项回写次序的实际结果。
+- 仅复验 Bindings。原 `spin-bindings-web-TxRDO4` 的脚本、动作和参考哈希相同。当前 Ruvis `9fa8a06`、Ruvue `c8cc5684`，原生 `spin-bindings-p3ih6lch` 四档 508 步、228 次观察，九个编辑器、84 次请求及所有选区均同，差异 0。离线 `spin-bindings-zvf0dytb` 复算一致。宿主 `db1c5f72…` 实链七库与 ICU 已核。未修改产品代码，未扩大至 Precision 和长按组。
+- 证据 `type1392/bindings49.json`，SHA256 `b266e2dacf3ba3186d3322d15e8ce7fd3a1a93298896d42a30e631624648dd95`。
+
 ## 核对资料
 
 - 本地审计底稿在 `target/rust/integration932/audit1387/`。定向复验的 `archive/receipt.json`、`gallery/receipt.json`、`picker/`、`widgets/`、`drawer/`、`disclosure/` 和各轮日志均在 `fix1388/`。早期失败保留，未用诊断回算代替首次结果。

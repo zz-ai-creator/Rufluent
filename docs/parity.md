@@ -8785,6 +8785,12 @@ The Bindings example compares nine editors together in four theme and scale prof
 
 On Chrome 159 and CLI 894 with Ruvis at `2fa49aa`, the two Bindings runs had 244 and 8 field differences respectively. The eight remaining differences were present in both runs. After ArrowUp and Home in the accepting controlled editor, the caret was at the end of the value in the native editor and at the start in Chrome. The corresponding local editor matched Chrome. Both Precision runs passed all 84 observations each.
 
+An additional Bindings run on Ruvue `c8cc5684` and Ruvis `9fa8a06` matched
+all 228 observations against the same Chrome data. The accepting editor's
+caret was at the start after ArrowUp and Home in all four profiles. The
+archived CLI 908 capture had already matched these observations. This
+check covered Bindings only. See [the audit log](audit-remediation.zh-CN.md).
+
 Eleven earlier SpinButton comparisons shared four native entry points. Both versions produced identical reports for 178 cases and 3,622 steps, retaining 578 differences across 41 cases. These results and the four-profile Bindings results remain separate. Recheck both Bindings and Precision recordings together using the [developer guide](development.md).
 
 ## SpinButton repeat with a changing owner
