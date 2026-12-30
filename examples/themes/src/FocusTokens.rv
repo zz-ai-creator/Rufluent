@@ -1,0 +1,68 @@
+<template>
+  <window width="1000px" height="540px" title="Focus token">
+    <RFluentProvider>
+      <div class="panel" :class="{ custom: custom }">
+        <div class="column">
+          <button class="change" @click="toggle()">Theme</button>
+          <RNav default-selected-value="Files">
+            <RAppItem>Calendar</RAppItem>
+            <RNavItem value="Files">Files</RNavItem>
+          </RNav>
+          <RColorSlider aria-label="Hue"/>
+          <RColorArea saturation-label="Saturation" value-label="Brightness"/>
+        </div>
+        <div class="column">
+          <RAvatarGroup><RAvatarGroupPopover :count="2"><li>Alex</li></RAvatarGroupPopover></RAvatarGroup>
+          <RCard aria-label="Card" :default-selected="false">Card</RCard>
+          <RInfoButton info="Details" aria-label="Help"/>
+          <RList aria-label="Colors" navigation-mode="items">
+            <RListItem value="Amber">Amber</RListItem>
+          </RList>
+          <RRating aria-label="Stars" :value="3.0"/>
+          <RTeachingPopoverCarousel :values="pages">
+            <RTeachingPopoverCarouselNav aria-label="Steps">
+              <RTeachingPopoverCarouselNavButton aria-label="First" value="A"/>
+            </RTeachingPopoverCarouselNav>
+          </RTeachingPopoverCarousel>
+          <RTeachingPopoverSurface aria-label="Help">
+            <RTeachingPopoverHeader dismiss-label="Dismiss">Guide</RTeachingPopoverHeader>
+          </RTeachingPopoverSurface>
+        </div>
+        <div class="column">
+          <RTree aria-label="Workspace">
+            <RTreeItem value="Design"><RTreeItemLayout>Design</RTreeItemLayout></RTreeItem>
+          </RTree>
+          <RTag dismissible>Remove</RTag>
+        </div>
+        <RToaster :items="notices" :timeout="-1">
+          <li id="note" tabindex="0" aria-label="Notification">
+            <RToast><RToastTitle>Saved</RToastTitle></RToast>
+          </li>
+        </RToaster>
+      </div>
+    </RFluentProvider>
+  </window>
+</template>
+<script lang="rust">
+use rufluent::views::{
+    RAppItem, RAvatarGroup, RAvatarGroupPopover, RCard, RColorArea, RColorSlider, RFluentProvider,
+    RInfoButton, RList, RListItem, RNav, RNavItem, RRating, RTag, RTeachingPopoverCarousel,
+    RTeachingPopoverCarouselNav, RTeachingPopoverCarouselNavButton, RTeachingPopoverHeader,
+    RTeachingPopoverSurface, RToast, RToaster, RToastTitle, RTree, RTreeItem, RTreeItemLayout,
+};
+struct State { custom: bool, pages: Vec<String>, notices: Vec<String> }
+impl Default for State {
+    fn default() -> Self {
+        Self { custom: true, pages: vec!["A".into()], notices: vec!["note".into()] }
+    }
+}
+impl State {
+    fn toggle(&mut self) { self.custom = !self.custom; }
+}
+</script>
+<style scoped>
+.panel { position: relative; box-sizing: border-box; padding: 24px; display: flex; gap: 32px; width: 1000px; height: 540px; }
+.column { display: flex; flex-direction: column; gap: 20px; width: 280px; align-items: flex-start; }
+.custom { --colorStrokeFocus2: #cd136f; }
+.change { width: 100px; height: 32px; }
+</style>

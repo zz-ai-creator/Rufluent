@@ -131,7 +131,7 @@ impl State {
 .info:hover, .info[aria-expanded="true"] { color: light-dark(#0f6cbd,#479ef5); }
 .info:active { color: light-dark(#115ea3,#2886de); }
 .surface:focus-visible { outline: 1px auto #101010; }
-.info:focus-visible { border-radius: 2px; outline: 2px solid light-dark(#000000,#ffffff); outline-offset: 0px; }
+.info:focus-visible { border-radius: 2px; outline: 2px solid var(--colorStrokeFocus2, light-dark(#000000,#ffffff)); outline-offset: 0px; }
 .symbol { width: 16px; height: 16px; }
 .anchor[data-size="small"] .symbol { width: 12px; height: 12px; }
 .anchor[data-size="large"] .symbol { width: 20px; height: 20px; }

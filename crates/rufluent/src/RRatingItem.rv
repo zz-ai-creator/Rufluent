@@ -52,5 +52,5 @@ fn filled(props: &Props, ctx: &Inject) -> bool { remaining(props,ctx)<=1.0 }
 .upper { left: 50%; }
 .reverse > .lower { left: 50%; }
 .reverse > .upper { left: 0; }
-.item:focus-within:input-modality(keyboard) { outline: 2px solid light-dark(#000000,#ffffff); border-radius: 2px; }
+.item:focus-within:input-modality(keyboard) { outline: 2px solid var(--colorStrokeFocus2, light-dark(#000000,#ffffff)); border-radius: 2px; }
 </style>

@@ -211,6 +211,6 @@ impl State {
                toastCollapseSpace 1ms cubic-bezier(.33,0,.67,1) 400ms both;
   }
 }
-.toaster > :deep(li:focus-visible) { outline: 2px solid light-dark(#000000,#ffffff); }
+.toaster > :deep(li:focus-visible) { outline: 2px solid var(--colorStrokeFocus2, light-dark(#000000,#ffffff)); }
 .toaster > :deep(li:hover .toastTimer), .toaster > :deep(li:focus-within .toastTimer) { animation-play-state: paused; }
 </style>

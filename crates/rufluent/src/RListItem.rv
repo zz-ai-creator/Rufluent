@@ -57,7 +57,7 @@ impl State {
 .listRow { margin: 0; padding: 0; list-style: none; }
 .navigable { display: flex; cursor: pointer; }
 .locked { cursor: default; }
-.listRow:focus-visible { outline: 2px solid light-dark(#000000,#ffffff); border-radius: 4px; }
+.listRow:focus-visible { outline: 2px solid var(--colorStrokeFocus2, light-dark(#000000,#ffffff)); border-radius: 4px; }
 .listRow :deep(.indicator) { margin: 4px; }
 .listRow :deep(.hit) { width: 24px; }
 </style>

@@ -11,7 +11,7 @@
 .small { padding-top: 4px; padding-bottom: 4px; }
 .chosen { font-weight: var(--fontWeightSemibold, 600); }
 .entry:hover .navItem { background-color: light-dark(#fafafa,#1f1f1f); }
-.navItem:focus-visible { outline: 2px solid light-dark(#000000,#ffffff); outline-offset: -2px; }
+.navItem:focus-visible { outline: 2px solid var(--colorStrokeFocus2, light-dark(#000000,#ffffff)); outline-offset: -2px; }
 .indicator { position: absolute; inset-inline-start: -6px; top: 10px; width: 4px; height: 20px; border-radius: 10000px; background-color: light-dark(#0f6cbd,#479ef5); }
 .navItem:not(.reverse):dir(rtl) .indicator, .navItem.reverse:dir(ltr) .indicator { inset-inline-start: -8px; }
 .small .indicator { top: 4px; }

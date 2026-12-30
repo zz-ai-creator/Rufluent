@@ -481,6 +481,8 @@ python tools/inputs.py ../Ruvue/target/debug/ruvue.exe git <reference> --textare
 
 在 `tools/reference` 运行 `node status_themes.cjs`，保留输出的参考目录。在根目录运行 `python -B tools/status_themes.py <cli> git <参考目录>`。[状态示例](../examples/themes/src/Status.rv) 对照状态徽章、人员信息、评分、消息条及通知。父级文字色与局部覆盖的前景令牌取不同颜色，分别核对继承与显式用色。
 
+在 `tools/reference` 运行 `node focus_tokens.cjs`，用输出目录在仓库根目录运行 `python -B tools/focus_tokens.py <cli> git <参考目录>`。[焦点示例](../examples/themes/src/FocusTokens.rv) 对照 React 计算样式核对 `--colorStrokeFocus2`，再通过 Tab 检查原生端恢复默认主题前后的焦点目标、颜色和几何。临时节点的编号变化单列。组件整体视觉仍须另行比对。
+
 ### RBadge
 
 使用 `<RBadge appearance="tint" color="success">Ready</RBadge>` 展示非交互状态。默认使用品牌色、中等尺寸、实心和圆形。[独立示例](../examples/badges/src/App.rv)覆盖 32 个外观与颜色组合、6 种尺寸与 3 种形状的组合，以及默认值。使用 `#icon` 插槽添加前置图标，设置 `icon-position="after"` 可后置。另有 16 个样本覆盖前后位置、仅图标及图文组合。系统强制颜色仍待验证。

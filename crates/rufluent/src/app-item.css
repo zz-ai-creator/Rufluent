@@ -16,4 +16,4 @@
 .appItem:hover { background-color: light-dark(#fafafa,#1f1f1f); }
 .staticItem { cursor: default; }
 .staticItem:hover { background-color: transparent; }
-.appItem:focus-visible { outline: 2px solid light-dark(#000000,#ffffff); outline-offset: -2px; }
+.appItem:focus-visible { outline: 2px solid var(--colorStrokeFocus2, light-dark(#000000,#ffffff)); outline-offset: -2px; }

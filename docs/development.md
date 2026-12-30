@@ -521,6 +521,8 @@ For surface shadows and keyboard focus, run `node elevation.cjs` in `tools/refer
 
 In `tools/reference`, run `node status_themes.cjs` and keep the printed reference directory. From the root run `python -B tools/status_themes.py <cli> git <reference-directory>`. The [status example](../examples/themes/src/Status.rv) checks presence, persona, ratings, message bars and toasts. The parent text color differs from the overridden foreground tokens so inheritance and explicit token use can be checked separately.
 
+In `tools/reference`, run `node focus_tokens.cjs`. From the repository root run `python -B tools/focus_tokens.py <cli> git <reference-directory>` using the printed directory. The [focus example](../examples/themes/src/FocusTokens.rv) checks `--colorStrokeFocus2` against computed React focus styles, then uses Tab to check the native focus target, color and geometry before and after restoring the default theme. Transient node IDs are recorded separately. Full visual parity requires a separate comparison.
+
 ### RBadge
 
 Use `<RBadge appearance="tint" color="success">Ready</RBadge>` for noninteractive status text. The default is filled, brand, medium and circular. The [consumer](../examples/badges/src/App.rv) covers the 32 appearance and color pairs, all six sizes in three shapes and the default. Use the `#icon` slot for an optional leading icon, or set `icon-position="after"` for a trailing icon. The 16 additional samples cover both orders, an icon alone and text alongside an icon. Forced colors remain unverified.

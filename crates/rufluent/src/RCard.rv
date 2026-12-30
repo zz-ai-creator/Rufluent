@@ -124,5 +124,5 @@ fn row(props: &Props) -> bool { props.orientation.as_deref() == Some("horizontal
 .card.selectable[data-appearance="outline"]:hover .rim { border: 1px solid light-dark(#c7c7c7,#757575); }
 .card.locked { cursor: default; box-shadow: var(--shadow2, 0 0 2px light-dark(rgba(0,0,0,.12),rgba(0,0,0,.24)), 0 1px 2px light-dark(rgba(0,0,0,.14),rgba(0,0,0,.28))); }
 .card.locked .rim { border: 1px solid light-dark(#e0e0e0,#424242); }
-.card.selectable .rim.focused { border: 2px solid light-dark(#000000,#ffffff); }
+.card.selectable .rim.focused { border: 2px solid var(--colorStrokeFocus2, light-dark(#000000,#ffffff)); }
 </style>
