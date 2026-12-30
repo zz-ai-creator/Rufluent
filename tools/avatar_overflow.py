@@ -125,9 +125,19 @@ def compare(key, scale, steps):
             r,g,b = ImageChops.difference(a.convert("RGB"), b.convert("RGB")).split()
         diff = ImageChops.lighter(ImageChops.lighter(r,g),b)
         regions = frame_regions(out, shot, diff)
+        # In this fixed fixture each GroupItem div immediately precedes
+        # its Avatar in the template. Positioned images may paint much later.
+        # Keep the original image order and never pair by visual proximity.
+        items = []
+        for k in avatars:
+            avatar = nodes[k]
+            item, = [n for n in nodes if n["template"] == avatar["template"] - 1]
+            assert item["type"] == "div" and item["role"] is None
+            assert item["id"] + 1 == avatar["id"]
+            items.append(item)
         mapping = {"fui-AvatarGroup":by_role("Group"),"fui-AvatarGroupPopover__triggerButton":buttons,
                    "fui-PopoverSurface":by_role("Dialog"),"fui-AvatarGroupPopover__content":by_role("List"),
-                   "fui-AvatarGroupItem":[nodes[k-1] for k in avatars], "fui-Avatar":[nodes[k] for k in avatars]}
+                   "fui-AvatarGroupItem":items, "fui-Avatar":[nodes[k] for k in avatars]}
         for j,box in enumerate(state["boxes"]):
             cls = box["cls"]
             if cls not in mapping:
