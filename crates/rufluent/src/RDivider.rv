@@ -34,10 +34,10 @@ fn orientation(props: &Props) -> String {
   flex-grow: 1;
   position: relative;
   width: 100%;
-  font-family: "Segoe UI";
-  font-size: 12px;
-  font-weight: 400;
-  line-height: 16px;
+  font-family: var(--fontFamilyBase, "Segoe UI");
+  font-size: var(--fontSizeBase200, 12px);
+  font-weight: var(--fontWeightRegular, 400);
+  line-height: var(--lineHeightBase200, 16px);
   text-align: center;
   color: light-dark(#424242,#d6d6d6);
   --dividerStroke: light-dark(#e0e0e0,#525252);

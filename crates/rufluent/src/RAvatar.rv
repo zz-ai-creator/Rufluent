@@ -122,16 +122,16 @@ fn tone(props: &Props) -> String {
   display: inline-block;
   position: relative;
   flex-shrink: 0;
-  font-family: "Segoe UI";
-  font-weight: 600;
-  font-size: 14px;
+  font-family: var(--fontFamilyBase, "Segoe UI");
+  font-weight: var(--fontWeightSemibold, 600);
+  font-size: var(--fontSizeBase300, 14px);
   --avatarRadius: 10000px;
 }
-[data-scale="caption2"] { font-size: 10px; }
-[data-scale="caption1"] { font-size: 12px; }
-[data-scale="subtitle2"] { font-size: 16px; }
-[data-scale="subtitle1"] { font-size: 20px; }
-[data-scale="title3"] { font-size: 24px; }
+[data-scale="caption2"] { font-size: var(--fontSizeBase100, 10px); }
+[data-scale="caption1"] { font-size: var(--fontSizeBase200, 12px); }
+[data-scale="subtitle2"] { font-size: var(--fontSizeBase400, 16px); }
+[data-scale="subtitle1"] { font-size: var(--fontSizeBase500, 20px); }
+[data-scale="title3"] { font-size: var(--fontSizeBase600, 24px); }
 [data-corner="small"] { --avatarRadius: 2px; }
 [data-corner="medium"] { --avatarRadius: 4px; }
 [data-corner="large"] { --avatarRadius: 6px; }

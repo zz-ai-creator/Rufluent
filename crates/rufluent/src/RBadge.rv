@@ -51,10 +51,10 @@ fn variant(props: &Props) -> String {
   align-items: center;
   justify-content: center;
   position: relative;
-  font-family: "Segoe UI";
-  font-size: 12px;
-  font-weight: 600;
-  line-height: 16px;
+  font-family: var(--fontFamilyBase, "Segoe UI");
+  font-size: var(--fontSizeBase200, 12px);
+  font-weight: var(--fontWeightSemibold, 600);
+  line-height: var(--lineHeightBase200, 16px);
   min-width: 20px;
   height: 20px;
   padding: 0 6px;
@@ -62,7 +62,7 @@ fn variant(props: &Props) -> String {
 }
 [data-size="tiny"] { min-width: 0; width: 6px; height: 6px; padding: 0; font-size: 4px; line-height: 4px; }
 [data-size="extra-small"] { min-width: 0; width: 10px; height: 10px; padding: 0; font-size: 6px; line-height: 6px; }
-[data-size="small"] { min-width: 16px; height: 16px; padding: 0 4px; font-size: 10px; line-height: 14px; }
+[data-size="small"] { min-width: 16px; height: 16px; padding: 0 4px; font-size: var(--fontSizeBase100, 10px); line-height: var(--lineHeightBase100, 14px); }
 [data-size="large"] { min-width: 24px; height: 24px; }
 [data-size="extra-large"] { min-width: 32px; height: 32px; padding: 0 8px; }
 [data-shape="square"], [data-shape="square"] .stroke { border-radius: 0; }

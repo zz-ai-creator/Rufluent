@@ -9,6 +9,8 @@ from PIL import Image, ImageChops
 
 import tomllib
 
+import ruvis_pin
+
 kit = Path("crates/rufluent")
 exports = tomllib.loads((kit / "Cargo.toml").read_text())["package"]["metadata"]["ruvue"]["components"]
 labels = sys.argv[-1] == "--labels"
@@ -31,6 +33,7 @@ else:
 
 
 cli, renderer, reference = sys.argv[1:]
+env = ruvis_pin.environment(renderer)
 reference = Path(reference)
 root = Path(tempfile.mkdtemp(dir="target/rust", prefix=suite+"-native-")).resolve()
 print(root, flush=True)
@@ -50,16 +53,17 @@ for key in ("light-1", "light-2", "dark-1", "dark-2"):
     scenario = root / f"{key}.json"
     scenario.write_text(json.dumps(steps))
     result = subprocess.run([cli, "test", "-p", f"rufluent-{suite}", "--engine", "native",
-                             "--ruvis-path", renderer, "--theme", theme, "--scale", ratio,
-                             "--scenario", str(scenario), "--json"], capture_output=True)
+                             *ruvis_pin.renderer_args(renderer), "--theme", theme, "--scale", ratio,
+                             "--scenario", str(scenario), "--json"], capture_output=True, env=env)
     (root / f"{key}.trace.json").write_bytes(result.stdout)
     data = json.loads(result.stdout)
     assert data["ok"], str(data["diagnostics"])[:500]
     assert data["behavior"] == "rust" and not data["requiresVm"]
     assert len(data["steps"]) == len(steps) and all(s["ok"] for s in data["steps"])
+    ruvis_pin.record_hosts(data, renderer, env, root / f"{key}.pin.json", root / f"{key}.trace.json")
     if labels:
         tree = subprocess.check_output([cli, "tree", "-p", "rufluent-labels", "--engine", "native",
-                                        "--ruvis-path", renderer, "--theme", theme, "--scale", ratio, "--json"])
+                                        *ruvis_pin.renderer_args(renderer), "--theme", theme, "--scale", ratio, "--json"], env=env)
         (root / f"{key}.tree.json").write_bytes(tree)
         elements = json.loads(tree)["elements"]
         markers = [e for e in elements if e["label"] in ("*", "+", "!")]

@@ -1,0 +1,36 @@
+<template>
+  <window title="Typography" width="540px" height="244px">
+    <RFluentProvider class="page">
+      <RFluentProvider class="column">
+        <RLabel size="small">Secondary</RLabel>
+        <RLabel>Account</RLabel>
+        <RLabel size="large">Settings</RLabel>
+        <RDivider>Options</RDivider>
+        <RNavSectionHeader>Shortcuts</RNavSectionHeader>
+      </RFluentProvider>
+      <RFluentProvider class="column custom">
+        <RLabel size="small">Secondary</RLabel>
+        <RLabel>Account</RLabel>
+        <RLabel size="large">Settings</RLabel>
+        <RDivider>Options</RDivider>
+        <RNavSectionHeader>Shortcuts</RNavSectionHeader>
+        <RFluentProvider><RLabel>Restored</RLabel></RFluentProvider>
+      </RFluentProvider>
+    </RFluentProvider>
+  </window>
+</template>
+<script lang="rust">
+use rufluent::views::{RFluentProvider, RLabel, RDivider, RNavSectionHeader};
+#[derive(Default)]
+struct State {}
+</script>
+<style scoped>
+.page { display: flex; flex-direction: row; gap: 32px; padding: 16px; align-items: flex-start; height: 100%; box-sizing: border-box; }
+.column { display: flex; flex-direction: column; align-items: flex-start; width: 238px; gap: 10px; }
+.column.custom {
+  --fontFamilyBase: Arial;
+  --fontSizeBase200: 14px; --lineHeightBase200: 20px;
+  --fontSizeBase300: 16px; --lineHeightBase300: 24px;
+  --fontSizeBase400: 18px; --lineHeightBase400: 26px;
+}
+</style>

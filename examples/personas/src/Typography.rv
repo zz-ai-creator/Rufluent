@@ -1,0 +1,42 @@
+<template>
+  <window title="Identity typography" width="540px" height="364px">
+    <RFluentProvider class="page">
+      <RFluentProvider class="column">
+        <RBadge size="small">New</RBadge>
+        <RBadge>Active</RBadge>
+        <RTag size="extra-small">Red</RTag>
+        <RTag size="small">Green</RTag>
+        <RTag>Blue</RTag>
+        <RTag>Berlin<template #secondaryText>City</template></RTag>
+        <RPersona name="Ada Cole" secondary-text="Account"/>
+        <RPersona name="Emily Roe" size="large" secondary-text="Reports"/>
+      </RFluentProvider>
+      <RFluentProvider class="column custom">
+        <RBadge size="small">New</RBadge>
+        <RBadge>Active</RBadge>
+        <RTag size="extra-small">Red</RTag>
+        <RTag size="small">Green</RTag>
+        <RTag>Blue</RTag>
+        <RTag>Berlin<template #secondaryText>City</template></RTag>
+        <RPersona name="Ada Cole" secondary-text="Account"/>
+        <RPersona name="Emily Roe" size="large" secondary-text="Reports"/>
+      </RFluentProvider>
+    </RFluentProvider>
+  </window>
+</template>
+<script lang="rust">
+use rufluent::views::{RFluentProvider, RBadge, RTag, RPersona};
+#[derive(Default)]
+struct State {}
+</script>
+<style scoped>
+.page { display: flex; flex-direction: row; gap: 32px; padding: 16px; align-items: flex-start; height: 100%; box-sizing: border-box; }
+.column { display: flex; flex-direction: column; align-items: flex-start; width: 238px; gap: 10px; }
+.column.custom {
+  --fontFamilyBase: Arial;
+  --fontSizeBase100: 11px; --lineHeightBase100: 14px;
+  --fontSizeBase200: 13px; --lineHeightBase200: 16px;
+  --fontSizeBase300: 15px; --lineHeightBase300: 22px;
+  --fontSizeBase400: 17px; --lineHeightBase400: 24px;
+}
+</style>

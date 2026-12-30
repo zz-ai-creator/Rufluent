@@ -7,6 +7,6 @@ struct Inject { fluent_dir: Option<String> }
 struct State {}
 </script>
 <style scoped>
-.section { margin: 8px 0; margin-inline-start: 10px; text-align: left; font-family: "Segoe UI"; font-weight: 600; font-size: 12px; line-height: 16px; }
+.section { margin: 8px 0; margin-inline-start: 10px; text-align: left; font-family: var(--fontFamilyBase, "Segoe UI"); font-weight: var(--fontWeightSemibold, 600); font-size: var(--fontSizeBase200, 12px); line-height: var(--lineHeightBase200, 16px); }
 .section.reverse { text-align: right; }
 </style>
