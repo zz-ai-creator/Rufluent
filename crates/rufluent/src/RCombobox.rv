@@ -69,12 +69,6 @@ fn mounted(state: &mut State, props: &Props) {
     state.local = props.default_selected_options.clone().unwrap_or_default();
     state.display = props.default_value.clone().unwrap_or_default();
 }
-fn selected_label(owner: &str, keys: &[String], rows: &[ruvue_runtime::app::WebElement]) -> String {
-    let prefix = format!("{owner}-");
-    rows.iter().find(|row| {
-        row.id().strip_prefix(&prefix).is_some_and(|id| keys.iter().any(|v| v == id))
-    }).map(|row| row.text_content()).unwrap_or_default()
-}
 fn props_changed(state: &mut State, props: &Props, tasks: &mut Tasks<State>) {
     let multiple = provide_box_multiple(props);
     // Replacing a controlled selection can preserve all keys. Rejection keeps the old revision.
@@ -89,7 +83,7 @@ fn props_changed(state: &mut State, props: &Props, tasks: &mut Tasks<State>) {
         if !multiple && let Some(root) = tasks.host().document().get_element_by_id(&state.box_id)
             && let Ok(rows) = root.query_selector_all(".boxOption") {
             let keys = props.selected_options.as_ref().unwrap_or(&state.local);
-            state.display = selected_label(&state.box_id, keys, &rows);
+            state.display = crate::picker::selected_label(&state.box_id, keys, &rows);
         }
     }
     let auto = !props.disable_auto_focus.unwrap_or(false);
@@ -204,7 +198,7 @@ impl State {
         if let Some(root) = tasks.host().document().get_element_by_id(&self.box_id)
             && let Ok(rows) = root.query_selector_all(".boxOption") {
             let keys = props.selected_options.as_ref().unwrap_or(&self.local);
-            self.display = selected_label(&self.box_id, keys, &rows);
+            self.display = crate::picker::selected_label(&self.box_id, keys, &rows);
         }
     }
     fn change_open(&mut self, next: bool, props: &Props, tasks: &mut Tasks<Self>) -> Vec<Emit> {
@@ -405,7 +399,6 @@ impl State {
 <style scoped src="./listbox.css"></style>
 <style scoped src="./combobox.css"></style>
 <style scoped>
-.outlet { display: contents; }
 .field:focus-within:active {
   border-color: var(--colorNeutralStroke1Pressed, light-dark(#b3b3b3,#6b6b6b));
   border-bottom-color: var(--colorCompoundBrandStrokePressed, light-dark(#0f548c,#2886de));

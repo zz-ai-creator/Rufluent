@@ -1221,6 +1221,13 @@ ROption 的值应非空、唯一且不含空格。展开后焦点保留在按钮
 接收当前操作的值和请求选中的值列表。实测键盘选择先关闭后发请求，
 指针选择先发请求后关闭。另见[尺寸与外观](../examples/dropdowns/src/Styles.rv)。
 
+[从选项派生文案](../examples/dropdowns/src/Selection.rv)时可省略 `value`。
+在列表展开或按钮持焦时，更新选中键会读取匹配项的文字。父级接受新集合时，
+若键可能与原值相同，递增 `:selection-revision`。拒绝请求时保持原值。
+初次挂载可用 `default-value` 指定文字。失焦且列表关闭后，选项已卸载，
+此时再更换选中集合会显示占位符。需要随改名、移除或外部更新同步文案时，
+由父级绑定 `value`，其优先级高于派生文案。
+
 默认最小宽度为 250px。在[窄设置栏](../examples/dropdowns/src/Narrow.rv)中，给外层容器设置宽度，给下拉框根元素设置 `min-width: 0` 和 `width: 100%`。例如将带有 `class="fit"` 和 `aria-label="语言"` 的 RDropdown 放入 `<div class="cell">`，配合下列局部样式。
 
 ```css

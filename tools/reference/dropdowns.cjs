@@ -7,9 +7,11 @@ assert.equal(version,'9.75.0')
 const code=require('esbuild').buildSync({entryPoints:['dropdowns.jsx'],bundle:true,write:false}).outputFiles[0].text
 const styles=process.argv.includes('--styles')
 const controlled=process.argv.includes('--controlled')
-assert(!(controlled && styles))
+const selection=process.argv.includes('--selection')
+assert([controlled,styles,selection].filter(Boolean).length<=1)
 async function run(){
-  const root=fs.mkdtempSync(controlled?'../../target/rust/dropdown-control-web-':styles?'../../target/rust/dropdown-styles-web-':'../../target/rust/dropdowns-web-')
+  const prefix=selection?'dropdown-selection':controlled?'dropdown-control':styles?'dropdown-styles':'dropdowns'
+  const root=fs.mkdtempSync('../../target/rust/'+prefix+'-web-')
   console.log(root)
   const browser=await chromium.launch({channel:'chrome',headless:true})
   try{
@@ -20,11 +22,13 @@ async function run(){
       await page.evaluate(dark=>window.dark=dark,theme==="dark")
       await page.evaluate(mode=>window.styles=mode,styles)
       await page.evaluate(mode=>window.controlled=mode,controlled)
+      await page.evaluate(mode=>window.selection=mode,selection)
       await page.addScriptTag({content:code})
       await page.waitForSelector('.fui-Dropdown')
       const cdp=await page.context().newCDPSession(page)
       const actions=styles?['start','Tab','Tab','Tab','Tab','Tab','Tab','Tab','Tab','Tab','Tab','Tab','Tab','Shift+Tab']:["start","Tab","Tab","Enter","ArrowDown","ArrowDown","Enter","ArrowDown","Enter","Space","Home","Escape","ArrowUp","Home","Space","Tab","Shift+Tab",[110,88],"pick",[98,160],"pick",[110,88],"pick",[76,40],"pick"]
-      for(const [i,action] of actions.entries()){
+      const plan=selection?["start","Tab","Tab","Enter","Enter","ArrowDown","ArrowDown","Enter","ArrowDown","End","Enter","Tab","Enter","Shift+Tab","Enter","Escape","Space","Home","Enter",[110,88],"pick",[98,160],"pick","Tab","Enter"]:actions
+      for(const [i,action] of plan.entries()){
         if(Array.isArray(action))await page.mouse.move(...action)
         else if(action==='pick'){await page.mouse.down();await page.mouse.up()}
         else if(i)await page.keyboard.press(action)

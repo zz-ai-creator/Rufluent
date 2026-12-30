@@ -2164,6 +2164,10 @@
           "type": "Vec<String>",
           "required": false
         },
+        "selectionRevision": {
+          "type": "i32",
+          "required": false
+        },
         "size": {
           "type": "String",
           "required": false
@@ -2212,15 +2216,23 @@
         ],
         "focus": "Focus stays on the trigger as aria-activedescendant tracks the active option. Blur closes the popup. button-tab-index defaults to 0.",
         "binding": [
-          "For controlled selection, bind selected-options to a Vec<String> containing at most one option ID and value to the display text. Update both when accepting a selection.",
+          "Bind selected-options to a Vec<String> containing at most one option ID. An accepted change while open or focused derives the caption from the matching option. Increment selection-revision for a replacement that may repeat the same ID. Keep it unchanged when rejecting a selection.",
+          "Set value to control the caption explicitly, including updates outside the focused list. An explicit empty string shows the placeholder.",
           "For local state, use default-selected-options and default-value for the initial ID and caption. Picking an option then uses its text content.",
           "@option-select receives the option ID as String and the next selection as Vec<String>. The separate UpdateSelectedOptions request carries the list. @open-change carries a bool."
         ],
         "pitfalls": [
-          "An option ID alone does not supply the caption. Reconcile the ID and caption when options change. An empty caption shows the placeholder.",
+          "Before the list has focus or opens, supply default-value for an initial caption. The list is unmounted after blur and a new selection then has no option text to resolve. Renaming or removing an option alone does not replace the current caption.",
           "Changing the width of the parent alone leaves the root minimum in place."
         ],
-        "tokens": [],
+        "tokens": [
+          "--colorNeutralStroke1Hover",
+          "--colorNeutralStrokeAccessibleHover",
+          "--colorNeutralStroke1Pressed",
+          "--colorNeutralStrokeAccessiblePressed",
+          "--colorCompoundBrandStroke",
+          "--colorCompoundBrandStrokePressed"
+        ],
         "composition": [
           "Put ROption children in the default slot. Use their values as IDs and their default slots for visible text."
         ]

@@ -24,19 +24,23 @@ function Styles(){
 
 function Page(){
   const [log,append]=React.useReducer((s,x)=>s+x,'')
+  const [keys,setKeys]=React.useState(['A'])
   return <FluentProvider theme={window.dark?webDarkTheme:webLightTheme}>
     <div style={{padding:24,display:'flex',flexDirection:'column',alignItems:'flex-start',gap:16}}>
       <Button>Before</Button>
       <Dropdown aria-label="Colors" placeholder="Choose a color"
-        {...(window.controlled?{selectedOptions:['A'],value:'Amber'}:{})}
+        {...(window.controlled?{selectedOptions:['A'],value:'Amber'}:window.selection?{selectedOptions:keys}:{})}
         onOpenChange={(_,d)=>append(d.open?'+':'-')}
-        onOptionSelect={(_,d)=>append('['+d.selectedOptions.join('')+']')}>
+        onOptionSelect={(_,d)=>{
+          append('['+d.selectedOptions.join('')+']')
+          if(window.selection && d.optionValue!=='D')setKeys(d.selectedOptions)
+        }}>
         <Option value="A">Amber</Option>
         <Option value="B">Blue</Option>
         <Option value="C" disabled>Coral</Option>
         <Option value="D">Denim</Option>
       </Dropdown>
-      <Button>After</Button>
+      <Button onClick={window.selection?()=>setKeys(['A']):undefined}>After</Button>
       <span id="log">History {log}.</span>
     </div>
   </FluentProvider>

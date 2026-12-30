@@ -5,6 +5,7 @@ from pathlib import Path
 import argparse
 import sys
 from gallery_regions import collect
+from gallery_pixels import regions as expanded_regions
 from visual_matrix import VisualMatrix, digest
 
 from PIL import Image, ImageChops
@@ -20,11 +21,14 @@ parser.add_argument("--recheck", type=Path, help="Verify an existing native capt
 mode = parser.add_mutually_exclusive_group()
 mode.add_argument("--styles", action="store_true")
 mode.add_argument("--controlled", action="store_true")
+mode.add_argument("--selection", action="store_true")
 args = parser.parse_args()
 styles, controlled = args.styles, args.controlled
 source = None
-if styles or controlled:
-    source = Path("examples/dropdowns/src") / ("Styles.rv" if styles else "Controlled.rv")
+if styles or controlled or args.selection:
+    source = Path("examples/dropdowns/src") / (
+        "Styles.rv" if styles else "Controlled.rv" if controlled else "Selection.rv"
+    )
 prefix = "dropdowns"
 argv = [args.cli, args.renderer, args.reference]
 if args.recheck:
@@ -39,6 +43,12 @@ if args.recheck:
     assert original["reference"] == report["reference"], "Browser reference changed"
 actions = ["start","Tab","Tab","Enter","ArrowDown","ArrowDown","Enter","ArrowDown","Enter","Space","Home","Escape","ArrowUp","Home","Space","Tab","Shift+Tab",[110,88],"pick",[98,160],"pick",[110,88],"pick",[76,40],"pick"]
 if styles: actions = ["start"] + ["Tab"]*12 + ["Shift+Tab"]
+if args.selection:
+    actions = [
+        "start", "Tab", "Tab", "Enter", "Enter", "ArrowDown", "ArrowDown", "Enter",
+        "ArrowDown", "End", "Enter", "Tab", "Enter", "Shift+Tab", "Enter", "Escape",
+        "Space", "Home", "Enter", [110, 88], "pick", [98, 160], "pick", "Tab", "Enter",
+    ]
 references = {}
 
 
@@ -73,6 +83,8 @@ def compare(key, scale, steps):
 
     def geometry(index, name, actual, expected):
         error = max(abs(a-b) for a,b in zip(edges(actual), edges(expected)))
+        error = max(error, abs(actual["width"] - expected["width"]),
+                    abs(actual["height"] - expected["height"]))
         metrics["maxEdge"] = max(metrics["maxEdge"], error)
         metrics["boxes"] += 1
         if error > 1:
@@ -89,7 +101,17 @@ def compare(key, scale, steps):
         recorded, skipped = collect(state, *diff.size, scale)
         assert recorded and not (skipped.keys() - {"empty"}), (key, i, skipped)
         report.setdefault("emptyRegions", {})[shot] = skipped["empty"]
+        if not styles:
+            root, = [b for b in state["boxes"] if b["cls"] == "fui-Dropdown"]
+            outline, = [r for r in recorded if r["box"] == [root[k] for k in ("x", "y", "width", "height")]]
+            outline["probes"] = [[root["x"] + root["width"]/2, root["y"]],
+                                 [root["x"], root["y"] + root["height"]/2]]
         zones.extend(recorded)
+        scores = expanded_regions(dict(regions=zones, scale=scale), diff)
+        metrics.setdefault("expanded", []).append(scores)
+        for zone in scores:
+            if zone["flagged"]:
+                report["issues"].append([key, i, zone["name"], "expanded", zone["over8"], zone["flatPeak"]])
         matrix.pairs[-1]["id"] = f"{matrix.package}/{scenario_name}/{shot}"
         regions = {"viewport": diff}
         frame = {}
@@ -117,6 +139,8 @@ def compare(key, scale, steps):
                 check("controls",[bool(n["controls"]) for n in native],[bool(n["attrs"].get("controls")) for n in web])
         combos = by_role("ComboBox")
         options = by_role("Option")
+        check("caption", [nodes[nodes.index(n)+1]["label"] for n in combos],
+              [b["text"] for b in state["boxes"] if b["cls"] == "fui-Dropdown__button"])
         check("active descendant",[n["activeDescendant"] for n in combos],
               [n["controls"]+"-"+label[0] if label and n["controls"] else label for n,label in zip(combos,state["desc"])])
         # When the trigger stays focused, React retains a hidden subtree.

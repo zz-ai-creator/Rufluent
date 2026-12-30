@@ -51,6 +51,7 @@ SUITES.update({
     "textareas_history": ("inputs", "--textarea", "--history"),
     "dropdowns_styles": ("dropdowns", "--styles"),
     "dropdowns_controlled": ("dropdowns", "--controlled"),
+    "dropdowns_selection": ("dropdowns", "--selection"),
     "button_icons": ("compound", "--icons"),
     "menu_popup_wrapped": ("menu_popup_direction", "--wrapped"),
     "menu_popup_trigger_details": ("menu_popup_direction", "--trigger-details"),

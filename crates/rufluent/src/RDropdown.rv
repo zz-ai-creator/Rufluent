@@ -4,7 +4,7 @@
       <button type="button" role="combobox" class="trigger" :tabindex="button_order" :disabled="disabled"
         :class="{ empty: empty }" :aria-label="aria_label" :aria-expanded="shown"
         :aria-controls="controls" :aria-activedescendant="provide_box_active" :aria-valuetext="caption"
-        @click="toggle" @keydown="navigate" @blur="leave">
+        @click="toggle" @keydown="navigate" @focus="enter" @blur="leave">
         <span class="caption">{{ caption }}</span>
         <span class="arrow" aria-hidden="true">
           <!-- Microsoft Fluent System Icons, MIT. See licenses/fluent-icons.txt. -->
@@ -15,8 +15,12 @@
     </div>
     <dialog class="layer" popover="manual" placement="below-start" pixel-snap width="auto" height="auto" gap="2px"
       v-model="shown" @toggle="opened($event.newState)">
-      <div role="listbox" class="box" :id="box_id" @mousedown.prevent="hold" @click="pick"><slot/></div>
+      <div :id="outlet_id" class="outlet"/>
     </dialog>
+    <Teleport :to="destination" :disabled="!shown" defer>
+      <div v-if="has_options" v-show="shown" role="listbox" class="box" :id="box_id"
+        @mousedown.prevent="hold" @click="pick"><slot/></div>
+    </Teleport>
   </div>
 </template>
 <script lang="rust">
@@ -26,26 +30,48 @@ struct Props {
     size: Option<String>, appearance: Option<String>,
     aria_label: String, placeholder: Option<String>, disabled: Option<bool>,
     selected_options: Option<Vec<String>>, default_selected_options: Option<Vec<String>>,
+    selection_revision: Option<i32>,
     value: Option<String>, default_value: Option<String>,
 }
 struct State {
     box_id: String, active: Option<String>, shown: bool, local: Vec<String>, display: String,
+    focused: bool, seen_selection: Option<Vec<String>>, seen_revision: Option<i32>,
 }
 impl Default for State {
     fn default() -> Self {
         use std::sync::atomic::{AtomicU64, Ordering};
         static NEXT: AtomicU64 = AtomicU64::new(1);
         Self { box_id: format!("dropdown-{}",NEXT.fetch_add(1,Ordering::Relaxed)), active: None,
-            shown: false, local: vec![], display: String::new() }
+            shown: false, local: vec![], display: String::new(),
+            focused: false, seen_selection: None, seen_revision: None }
     }
 }
 enum Emit { OpenChange(bool), UpdateSelectedOptions(Vec<String>), OptionSelect(String, Vec<String>) }
 fn button_order(props: &Props) -> i32 { props.button_tab_index.unwrap_or(0) }
 fn mounted(state: &mut State, props: &Props) {
+    state.seen_selection.clone_from(&props.selected_options);
+    state.seen_revision = props.selection_revision;
     state.local = props.default_selected_options.clone().unwrap_or_default();
     state.display = props.default_value.clone().unwrap_or_default();
 }
+fn props_changed(state: &mut State, props: &Props, tasks: &mut Tasks<State>) {
+    let renewed = props.selected_options.is_some() && state.seen_revision != props.selection_revision;
+    state.seen_revision = props.selection_revision;
+    if !renewed && state.seen_selection == props.selected_options { return; }
+    state.seen_selection.clone_from(&props.selected_options);
+    // Fluent registers options only while the list is open or the trigger has focus.
+    state.display.clear();
+    if state.has_options()
+        && let Some(root) = tasks.host().document().get_element_by_id(&state.box_id)
+        && let Ok(rows) = root.query_selector_all(".boxOption") {
+        let keys = props.selected_options.as_ref().unwrap_or(&state.local);
+        state.display = crate::picker::selected_label(&state.box_id, keys, &rows);
+    }
+}
 impl State {
+    fn outlet_id(&self) -> String { format!("popup-{}", self.box_id) }
+    fn destination(&self) -> String { format!("#{}", self.outlet_id()) }
+    fn has_options(&self) -> bool { self.shown || self.focused }
     fn provide_box_owner(&self) -> String { self.box_id.clone() }
     fn provide_box_active(&self) -> Option<String> { self.active.clone() }
     fn provide_box_multiple(&self) -> bool { false }
@@ -69,7 +95,11 @@ impl State {
         if event.default_prevented() { return vec![]; }
         self.change_open(!self.shown)
     }
-    fn leave(&mut self, _event: FocusEvent) -> Vec<Emit> { self.change_open(false) }
+    fn enter(&mut self, _event: FocusEvent) { self.focused = true; }
+    fn leave(&mut self, _event: FocusEvent) -> Vec<Emit> {
+        self.focused = false;
+        self.change_open(false)
+    }
     fn opened(&mut self, phase: String, props: &Props, tasks: &mut Tasks<Self>) {
         if phase != "open" || !self.shown { return; }
         let Some(root) = tasks.host().document().get_element_by_id(&self.box_id) else { return; };
@@ -187,9 +217,14 @@ impl State {
   cursor: default;
 }
 
-.field:not(.darker):not(.lighter):not(.underline):focus-within {
+.field:not(.darker):not(.lighter):not(.underline):focus-within,
+.field:not(.darker):not(.lighter):not(.underline):active {
   border-color: var(--colorNeutralStroke1Pressed, light-dark(#b3b3b3,#6b6b6b));
   border-bottom-color: var(--colorNeutralStrokeAccessiblePressed, light-dark(#4d4d4d,#b3b3b3));
+}
+.field:not(.disabled):not(.darker):not(.lighter):not(.underline):hover:not(:active) {
+  border-color: var(--colorNeutralStroke1Hover, light-dark(#c7c7c7,#757575));
+  border-bottom-color: var(--colorNeutralStrokeAccessibleHover, light-dark(#575757,#bdbdbd));
 }
 /* Only the bottom two pixels of the four-pixel rounded focus indicator are visible. */
 .focus-line {

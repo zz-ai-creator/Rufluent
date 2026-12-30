@@ -1366,6 +1366,15 @@ value and proposed vector. In the measured sequence keyboard selection
 closes before the request, pointer selection closes afterwards.
 See the [size and appearance matrix](../examples/dropdowns/src/Styles.rv).
 
+To [derive the caption from the selected option](../examples/dropdowns/src/Selection.rv),
+omit `value`. Changing the selected key reads the matching label while the
+list is open or the button has focus. Increment `:selection-revision` on
+accepted replacements that might repeat the same key. Leave it unchanged
+when rejecting a request. Use `default-value` for the initial caption.
+Replacing the selection after the list closes and loses focus shows the
+placeholder because the options have unmounted. Bind `value` to take
+precedence over the derived label when options change or disappear.
+
 The default minimum width is 250px. In a [narrow settings column](../examples/dropdowns/src/Narrow.rv),
 set the root's minimum width to zero and its width to the column width.
 For example, pair `<RDropdown class="fit" aria-label="Language">` inside

@@ -1,5 +1,22 @@
 use ruvue_runtime::events::Modifiers;
 
+/// Resolve the first matching registered option in list order.
+pub(crate) fn selected_label(
+    owner: &str,
+    keys: &[String],
+    rows: &[ruvue_runtime::app::WebElement],
+) -> String {
+    let prefix = format!("{owner}-");
+    rows.iter()
+        .find(|row| {
+            row.id()
+                .strip_prefix(&prefix)
+                .is_some_and(|id| keys.iter().any(|v| v == id))
+        })
+        .map(|row| row.text_content())
+        .unwrap_or_default()
+}
+
 /// A multiselect request toggles one value, preserving the order of the others.
 /// The owner decides whether to accept the resulting selection.
 pub(crate) fn toggle_option(mut values: Vec<String>, value: &str) -> Vec<String> {
