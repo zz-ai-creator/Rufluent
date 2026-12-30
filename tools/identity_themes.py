@@ -1,10 +1,7 @@
 """Check the Fluent identity palettes and their consumers across provider changes."""
 import json
 
-from PIL import Image, ImageChops
-
-from gallery_pixels import regions
-from helper_controls import shot_trees
+from theme_regions import score
 from visual_matrix import VisualMatrix, digest, static_template_order
 
 
@@ -51,53 +48,13 @@ def find_parts(tree):
     return dict(zip(NAMES, [button, *avatars[:4], *badges, *avatars[4:]], strict=True))
 
 
-def edges(box):
-    x, y, w, h = box
-    assert w > 0 and h > 0
-    return x, y, x + w, y + h, w, h
-
-
-def score(matrix, result, key, scale, source, actions, frames):
-    steps = result["steps"]
-    assert result["behavior"] == "rust" and not result["requiresVm"]
-    assert len(steps) == len(actions) and all(s["ok"] for s in steps)
-    trees = shot_trees(actions, steps)
-    issues = matrix.report["issues"]
-    case = matrix.report["cases"][key] = {}
-    for i, (web, rows) in enumerate(frames):
-        with Image.open(web) as a, Image.open(matrix.root / web.name) as b:
-            assert a.size == b.size == (360 * scale, 248 * scale)
-            r, g, b = ImageChops.difference(a.convert("RGB"), b.convert("RGB")).split()
-        diff = ImageChops.lighter(r, ImageChops.lighter(g, b))
-        zones = matrix.regions(web, scale, source, f"/states/{i}")
-        zones.append(dict(name="viewport", box=[0, 0, 360, 248]))
-        metrics = case[web.name] = dict(layout={}, exact={})
-        parts = find_parts(trees[web.name])
-        for row in rows:
-            name = row["name"]
-            x, y, w, h = row["box"]
-            actual = parts[name]["layoutBounds"]
-            native = edges([actual[k] for k in ("x", "y", "width", "height")])
-            dx = max(abs(a-b) for a, b in zip(native, edges(row["box"])))
-            metrics["layout"][name] = dx
-            if dx > 1:
-                issues.append([web.stem, name, "layout", dx])
-            probes = []
-            if name in AVATARS:
-                probes.append([x + w / 2, y + 4])
-            if name in BADGES:
-                probes.append([x + w / 2, y + 3])
-            zones.append(dict(name=name, box=row["box"], probes=probes))
-            rect = tuple(round(v * scale) for v in (x, y, x+w, y+h))
-            crop = diff.crop(rect)
-            over = sum(crop.histogram()[9:])
-            metrics["exact"][name] = [over, crop.getextrema()[1]]
-            if over * 100 > crop.width * crop.height:
-                issues.append([web.stem, name, "pixels", over])
-        metrics["expanded"] = regions(dict(regions=zones, scale=scale), diff)
-        for area in metrics["expanded"]:
-            if area["flagged"]:
-                issues.append([web.stem, area["name"], "expanded", area["over8"], area["flatPeak"]])
+def probes(row):
+    x, y, width, _ = row["box"]
+    if row["name"] in AVATARS:
+        return [[x + width / 2, y + 4]]
+    if row["name"] in BADGES:
+        return [[x + width / 2, y + 3]]
+    return []
 
 
 if __name__ == "__main__":
@@ -107,7 +64,7 @@ if __name__ == "__main__":
     jobs = [plan(matrix, theme, scale) for theme in ("light", "dark") for scale in (1, 2)]
     results = matrix.run(source="examples/themes/src/Identity.rv")
     for job in jobs:
-        score(matrix, results[job[0]], *job)
+        score(matrix, results[job[0]], *job, size=(360, 248), find_parts=find_parts, probes=probes)
     matrix.finish()
     print("Issues", len(matrix.report["issues"]), matrix.report["issues"][:2])
     raise SystemExit(int(bool(matrix.report["issues"])))

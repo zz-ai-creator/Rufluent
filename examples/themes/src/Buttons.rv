@@ -1,0 +1,106 @@
+<template>
+  <window title="Button colors" width="560px" height="152px">
+    <RFluentProvider class="surface">
+      <div class="stack custom">
+        <div class="row">
+          <RButton appearance="secondary">
+            <template #icon><svg class="tile" viewBox="0 0 20 20"><path fill="currentColor" d="M4 4H16V16H4Z"/></svg></template>
+            <span>Plain</span><span>0</span>
+          </RButton>
+          <RButton appearance="primary">
+            <template #icon><svg class="tile" viewBox="0 0 20 20"><path fill="currentColor" d="M4 4H16V16H4Z"/></svg></template>
+            <span>Plain</span><span>1</span>
+          </RButton>
+          <RButton appearance="outline">
+            <template #icon><svg class="tile" viewBox="0 0 20 20"><path fill="currentColor" d="M4 4H16V16H4Z"/></svg></template>
+            <span>Plain</span><span>2</span>
+          </RButton>
+          <RButton appearance="subtle">
+            <template #icon><svg class="tile" viewBox="0 0 20 20"><path fill="currentColor" d="M4 4H16V16H4Z"/></svg></template>
+            <span>Plain</span><span>3</span>
+          </RButton>
+          <RButton appearance="transparent">
+            <template #icon><svg class="tile" viewBox="0 0 20 20"><path fill="currentColor" d="M4 4H16V16H4Z"/></svg></template>
+            <span>Plain</span><span>4</span>
+          </RButton>
+        </div>
+        <div class="row">
+          <RToggleButton appearance="secondary" :checked="true">
+            <template #icon><svg class="tile" viewBox="0 0 20 20"><path fill="currentColor" d="M4 4H16V16H4Z"/></svg></template>
+            <span>On</span><span>0</span>
+          </RToggleButton>
+          <RToggleButton appearance="primary" :checked="true">
+            <template #icon><svg class="tile" viewBox="0 0 20 20"><path fill="currentColor" d="M4 4H16V16H4Z"/></svg></template>
+            <span>On</span><span>1</span>
+          </RToggleButton>
+          <RToggleButton appearance="outline" :checked="true">
+            <template #icon><svg class="tile" viewBox="0 0 20 20"><path fill="currentColor" d="M4 4H16V16H4Z"/></svg></template>
+            <span>On</span><span>2</span>
+          </RToggleButton>
+          <RToggleButton appearance="subtle" :checked="true">
+            <template #icon><svg class="tile" viewBox="0 0 20 20"><path fill="currentColor" d="M4 4H16V16H4Z"/></svg></template>
+            <span>On</span><span>3</span>
+          </RToggleButton>
+          <RToggleButton appearance="transparent" :checked="true">
+            <template #icon><svg class="tile" viewBox="0 0 20 20"><path fill="currentColor" d="M4 4H16V16H4Z"/></svg></template>
+            <span>On</span><span>4</span>
+          </RToggleButton>
+        </div>
+        <div class="row">
+          <RButton appearance="secondary" :disabled="true">
+            <template #icon><svg class="tile" viewBox="0 0 20 20"><path fill="currentColor" d="M4 4H16V16H4Z"/></svg></template>
+            <span>Off</span><span>0</span>
+          </RButton>
+          <RButton appearance="primary" :disabled="true">
+            <template #icon><svg class="tile" viewBox="0 0 20 20"><path fill="currentColor" d="M4 4H16V16H4Z"/></svg></template>
+            <span>Off</span><span>1</span>
+          </RButton>
+          <RButton appearance="outline" :disabled="true">
+            <template #icon><svg class="tile" viewBox="0 0 20 20"><path fill="currentColor" d="M4 4H16V16H4Z"/></svg></template>
+            <span>Off</span><span>2</span>
+          </RButton>
+          <RButton appearance="subtle" :disabled="true">
+            <template #icon><svg class="tile" viewBox="0 0 20 20"><path fill="currentColor" d="M4 4H16V16H4Z"/></svg></template>
+            <span>Off</span><span>3</span>
+          </RButton>
+          <RButton appearance="transparent" :disabled="true">
+            <template #icon><svg class="tile" viewBox="0 0 20 20"><path fill="currentColor" d="M4 4H16V16H4Z"/></svg></template>
+            <span>Off</span><span>4</span>
+          </RButton>
+        </div>
+      </div>
+    </RFluentProvider>
+  </window>
+</template>
+<script lang="rust">
+use rufluent::views::{RButton, RFluentProvider, RToggleButton};
+type State = ();
+</script>
+<style scoped>
+.surface { height: 100%; }
+.stack { display: flex; flex-direction: column; padding: 16px; gap: 12px; }
+.row { display: flex; gap: 12px; }
+.tile { width: 1em; height: 1em; }
+.custom {
+  --colorNeutralForeground1Hover: #6e2347;
+  --colorNeutralForeground1Pressed: #68135b;
+  --colorNeutralForeground1Selected: #45234a;
+  --colorNeutralBackground1Selected: #f7ccf2;
+  --colorBrandBackgroundSelected: #792db0;
+  --colorNeutralForeground2: #bb578b;
+  --colorNeutralForeground2Selected: #550044;
+  --colorNeutralForeground2Hover: #081673;
+  --colorNeutralForeground2Pressed: #5b0768;
+  --colorNeutralForeground2BrandSelected: #a53102;
+  --colorNeutralForeground2BrandHover: #156023;
+  --colorNeutralForeground2BrandPressed: #624f07;
+  --colorSubtleBackground: #fee0a5;
+  --colorSubtleBackgroundSelected: #e0fab3;
+  --colorSubtleBackgroundHover: #79efaa;
+  --colorSubtleBackgroundPressed: #dec1f1;
+  --colorTransparentBackground: #b3e3fc;
+  --colorTransparentBackgroundSelected: #fec1ce;
+  --colorTransparentBackgroundHover: #c9c0fe;
+  --colorTransparentBackgroundPressed: #e6f4c1;
+}
+</style>

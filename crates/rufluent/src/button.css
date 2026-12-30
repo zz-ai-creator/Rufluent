@@ -16,10 +16,10 @@ button, .crumb {
   background: var(--colorNeutralBackground1, light-dark(#ffffff,#292929));
   color: var(--colorNeutralForeground1, light-dark(#242424,#ffffff));
 }
-.checked { background: light-dark(#ebebeb,#383838); }
+.checked { background: var(--colorNeutralBackground1Selected, light-dark(#ebebeb,#383838)); color: var(--colorNeutralForeground1Selected, light-dark(#242424,#ffffff)); }
 .menuTrigger.checked { --buttonStroke: var(--colorNeutralStroke1Selected, light-dark(#bdbdbd,#707070)); }
-button:hover { background: var(--colorNeutralBackground1Hover, light-dark(#f5f5f5,#3d3d3d)); border-color: var(--colorNeutralStroke1Hover, light-dark(#c7c7c7,#757575)); }
-button:active { background: var(--colorNeutralBackground1Pressed, light-dark(#e0e0e0,#1f1f1f)); border-color: var(--colorNeutralStroke1Pressed, light-dark(#b3b3b3,#6b6b6b)); }
+button:hover { background: var(--colorNeutralBackground1Hover, light-dark(#f5f5f5,#3d3d3d)); border-color: var(--colorNeutralStroke1Hover, light-dark(#c7c7c7,#757575)); color: var(--colorNeutralForeground1Hover, light-dark(#242424,#ffffff)); }
+button:active { background: var(--colorNeutralBackground1Pressed, light-dark(#e0e0e0,#1f1f1f)); border-color: var(--colorNeutralStroke1Pressed, light-dark(#b3b3b3,#6b6b6b)); color: var(--colorNeutralForeground1Pressed, light-dark(#242424,#ffffff)); }
 [data-size="small"] {
   min-width: 64px;
   padding: 3px 8px;
@@ -31,18 +31,22 @@ button:active { background: var(--colorNeutralBackground1Pressed, light-dark(#e0
 [data-shape="square"] { border-radius: 0; }
 [data-shape="circular"] { border-radius: 10000px; }
 [data-appearance="primary"] { background: var(--colorBrandBackground, light-dark(#0f6cbd,#115ea3)); color: var(--colorNeutralForegroundOnBrand, #ffffff); border-color: transparent; }
-[data-appearance="primary"].checked { background: #0f548c; }
-[data-appearance="primary"]:hover { background: var(--colorBrandBackgroundHover, light-dark(#115ea3,#0f6cbd)); border-color: transparent; }
-[data-appearance="primary"]:active { background: var(--colorBrandBackgroundPressed, #0c3b5e); border-color: transparent; }
-[data-appearance="outline"], [data-appearance="outline"]:hover, [data-appearance="outline"]:active { background: transparent; }
-[data-appearance="subtle"], [data-appearance="transparent"] { background: transparent; border-color: transparent; color: light-dark(#424242,#d6d6d6); }
+[data-appearance="primary"].checked { background: var(--colorBrandBackgroundSelected, #0f548c); }
+[data-appearance="primary"]:hover { background: var(--colorBrandBackgroundHover, light-dark(#115ea3,#0f6cbd)); border-color: transparent; color: var(--colorNeutralForegroundOnBrand, #ffffff); }
+[data-appearance="primary"]:active { background: var(--colorBrandBackgroundPressed, #0c3b5e); border-color: transparent; color: var(--colorNeutralForegroundOnBrand, #ffffff); }
+[data-appearance="outline"], [data-appearance="transparent"] { background: var(--colorTransparentBackground, transparent); }
+[data-appearance="subtle"] { background: var(--colorSubtleBackground, transparent); }
+[data-appearance="subtle"], [data-appearance="transparent"] { border-color: transparent; color: var(--colorNeutralForeground2, light-dark(#424242,#d6d6d6)); }
 [data-appearance="outline"].checked { border-width: 3px; }
-[data-appearance="subtle"].checked { background: light-dark(#ebebeb,#333333); color: var(--colorNeutralForeground1, light-dark(#242424,#ffffff)); }
-[data-appearance="transparent"].checked { color: light-dark(#0f6cbd,#479ef5); }
-[data-appearance="subtle"]:hover { background: light-dark(#f5f5f5,#383838); border-color: transparent; color: var(--colorNeutralForeground1, light-dark(#242424,#ffffff)); }
-[data-appearance="subtle"]:active { background: light-dark(#e0e0e0,#2e2e2e); border-color: transparent; color: var(--colorNeutralForeground1, light-dark(#242424,#ffffff)); }
-[data-appearance="transparent"]:hover { background: transparent; border-color: transparent; color: light-dark(#0f6cbd,#479ef5); }
-[data-appearance="transparent"]:active { background: transparent; border-color: transparent; color: light-dark(#115ea3,#2886de); }
+[data-appearance="outline"].checked, [data-appearance="transparent"].checked { background: var(--colorTransparentBackgroundSelected, transparent); }
+[data-appearance="subtle"].checked { background: var(--colorSubtleBackgroundSelected, light-dark(#ebebeb,#333333)); color: var(--colorNeutralForeground2Selected, light-dark(#242424,#ffffff)); }
+[data-appearance="transparent"].checked { color: var(--colorNeutralForeground2BrandSelected, light-dark(#0f6cbd,#479ef5)); }
+[data-appearance="subtle"]:hover { background: var(--colorSubtleBackgroundHover, light-dark(#f5f5f5,#383838)); border-color: transparent; color: var(--colorNeutralForeground2Hover, light-dark(#242424,#ffffff)); }
+[data-appearance="subtle"]:active { background: var(--colorSubtleBackgroundPressed, light-dark(#e0e0e0,#2e2e2e)); border-color: transparent; color: var(--colorNeutralForeground2Pressed, light-dark(#242424,#ffffff)); }
+[data-appearance="outline"]:hover, [data-appearance="transparent"]:hover { background: var(--colorTransparentBackgroundHover, transparent); }
+[data-appearance="transparent"]:hover { border-color: transparent; color: var(--colorNeutralForeground2BrandHover, light-dark(#0f6cbd,#479ef5)); }
+[data-appearance="outline"]:active, [data-appearance="transparent"]:active { background: var(--colorTransparentBackgroundPressed, transparent); }
+[data-appearance="transparent"]:active { border-color: transparent; color: var(--colorNeutralForeground2BrandPressed, light-dark(#115ea3,#2886de)); }
 /* Focusable disabled buttons opt in to Fluent disabled colors. */
 button:disabled, button.locked {
   background: var(--colorNeutralBackgroundDisabled, light-dark(#f0f0f0,#141414));
@@ -50,10 +54,10 @@ button:disabled, button.locked {
   color: var(--colorNeutralForegroundDisabled, light-dark(#bdbdbd,#5c5c5c));
 }
 [data-appearance="primary"]:disabled, [data-appearance="primary"].locked { background: var(--colorNeutralBackgroundDisabled, light-dark(#f0f0f0,#141414)); border-color: transparent; }
-[data-appearance="outline"]:disabled, [data-appearance="outline"].locked { background: transparent; }
+[data-appearance="outline"]:disabled, [data-appearance="outline"].locked { background: var(--colorTransparentBackground, transparent); }
 [data-appearance="outline"].checked:disabled { background: var(--colorNeutralBackgroundDisabled, light-dark(#f0f0f0,#141414)); }
 [data-appearance="subtle"]:disabled, [data-appearance="transparent"]:disabled,
-[data-appearance="subtle"].locked, [data-appearance="transparent"].locked { background: transparent; border-color: transparent; color: var(--colorNeutralForegroundDisabled, light-dark(#bdbdbd,#5c5c5c)); }
+[data-appearance="subtle"].locked, [data-appearance="transparent"].locked { background: var(--colorTransparentBackground, transparent); border-color: transparent; color: var(--colorNeutralForegroundDisabled, light-dark(#bdbdbd,#5c5c5c)); }
 /* Fluent tracks keyboard input separately from DOM focus visibility. */
 a.crumb { text-decoration: none; }
 button:focus-visible, a.crumb:focus-visible { outline: none; }
@@ -76,9 +80,11 @@ button:focus:input-modality(keyboard), a.crumb:focus:input-modality(keyboard) {
 [data-icon-position="after"] { flex-direction: row-reverse; }
 .caption { min-width: 0; white-space: normal; text-align: center; }
 .glyph { display: flex; width: 20px; height: 20px; font-size: 20px; flex: none; color: var(--glyph, currentColor); }
-[data-appearance="subtle"]:hover { --glyph: light-dark(#0f6cbd,#479ef5); }
-[data-appearance="subtle"]:active { --glyph: light-dark(#115ea3,#2886de); }
-[data-appearance="subtle"].checked:not(.menuTrigger), [data-appearance="transparent"].checked:not(.menuTrigger) { --glyph: light-dark(#0f6cbd,#479ef5); }
+[data-appearance="subtle"]:hover { --glyph: var(--colorNeutralForeground2BrandHover, light-dark(#0f6cbd,#479ef5)); }
+[data-appearance="subtle"]:active { --glyph: var(--colorNeutralForeground2BrandPressed, light-dark(#115ea3,#2886de)); }
+[data-appearance="subtle"].checked:not(.menuTrigger), [data-appearance="transparent"].checked:not(.menuTrigger) { --glyph: var(--colorNeutralForeground2BrandSelected, light-dark(#0f6cbd,#479ef5)); }
+[data-appearance="subtle"].checked:not(.menuTrigger):hover { --glyph: var(--colorNeutralForeground2BrandHover, light-dark(#0f6cbd,#479ef5)); }
+[data-appearance="subtle"].checked:not(.menuTrigger):active { --glyph: var(--colorNeutralForeground2BrandPressed, light-dark(#115ea3,#2886de)); }
 button:disabled, .locked, .locked:hover, .locked:active { --glyph: var(--colorNeutralForegroundDisabled, light-dark(#bdbdbd,#5c5c5c)); }
 .withIcon[data-size="small"] { padding: 1px 8px; }
 /* Local direction orders the flex items. The provider determines the icon margin. */

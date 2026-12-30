@@ -717,6 +717,14 @@ Ruvis 最后一轮全特性定向测试 645 过、26 忽略，ui-core 111 过。
 
 台账快照存于 `target/rust/integration932/type1392/component-progress-1458.csv` 和同名 HTML。与 1106 的引用范围变化见 `coverage215.json`，候选分组见 `themes215.json`。
 
+### 1459 按钮共享样式的状态令牌
+
+- 对应 1458 队列第一组。以 React 9.75.0 的 Button、ToggleButton 及其图标样式为准，使用 20 个区分度高的令牌值。Rufluent 的 button.css 在多处写入默认色或沿用另一状态的令牌。已让普通、主要、轮廓、低强调、透明五种外观按选中、悬停、按下和禁用分别继承，明确选中图标与标题在按下时的不同来源。未改动画，未修改底层。
+- 固定 Chrome 159 参考 `button-themes-web-KnwkwL`，88 帧分别五连稳定。初测 `button-themes-hwojji6y` 原区和外扩共 2104 条，计入重叠。保持输入只改共享 CSS 后，`button-themes-5jcrf7kh` 的平色失败区 968 → 0，剩余原区 131、扩区 111。三次均保留全窗。
+- 剩余 242 条只发生在 1× 的 Plain0、Plain2、Plain3。React 标签由文字、数字两个相邻子节点组成，原生样例用一个字符串。独立 Chrome 最小对照测得 Plain0 整串宽 38.75，两段宽 38.765625，图标起始横坐标相差 1/64 CSS px。相邻文本、两段无样式行内容器结果一致。仅把定向示例全部 15 个标签对齐为相同分段，不改参考、组件或评分规则。此项属于输入核对，未记作产品修复。
+- `button-themes-edxa54iw` 4 路 388 步，1320 框全同，原区 1320、含整窗的外扩 1408 全过。原区超 8 像素 7157878 → 24837 → 0，末次峰 2。默认主题另用原 yNTzoa 和 Bb2PcD，`buttons-63lw9fat` 与 `toggles-t35hhgag` 共 8 路 4548 步、120 帧、7200 区通过。结论仅限两类按钮，不推广到全部 22 个引用入口。
+- 3 个宿主各自核实七库与 ICU，Ruvis bd56eac、Ruvue bceb9d05。全部复算一致。提取共用评分函数后，1458 原始采集也按原规则复算一致。见 `target/rust/integration932/type1392` 下 Buttons-single218.rv、split220.json、buttons220.json、proof220.json 和 proof221.json。目录、接口、设计审计和 368 项工具测试通过。
+
 ## 核对资料
 
 - 本地审计底稿在 `target/rust/integration932/audit1387/`。定向复验的 `archive/receipt.json`、`gallery/receipt.json`、`picker/`、`widgets/`、`drawer/`、`disclosure/` 和各轮日志均在 `fix1388/`。早期失败保留，未用诊断回算代替首次结果。

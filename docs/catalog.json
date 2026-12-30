@@ -827,6 +827,7 @@
         "examples/teaching/src/Count.rv",
         "examples/teaching/src/Steps.rv",
         "examples/themes/src/App.rv",
+        "examples/themes/src/Buttons.rv",
         "examples/themes/src/Choices.rv",
         "examples/themes/src/Feedback.rv",
         "examples/themes/src/Identity.rv",
@@ -1913,6 +1914,7 @@
         "examples/teaching/src/Count.rv",
         "examples/teaching/src/Steps.rv",
         "examples/themes/src/App.rv",
+        "examples/themes/src/Buttons.rv",
         "examples/themes/src/Choices.rv",
         "examples/themes/src/Feedback.rv",
         "examples/themes/src/Identity.rv",
@@ -4001,6 +4003,7 @@
         "examples/accordion/src/Lifecycle.rv",
         "examples/button-icons/src/App.rv",
         "examples/drawers/src/Lifecycle.rv",
+        "examples/themes/src/Buttons.rv",
         "examples/toggles/src/App.rv"
       ],
       "gallery": [

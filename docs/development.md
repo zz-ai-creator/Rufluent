@@ -509,6 +509,8 @@ python tools/inputs.py ../Ruvue/target/debug/ruvue.exe git <reference> --textare
 
 From `tools/reference`, run `node buttons.cjs --toggle`. From the workspace root, run `python -B tools/buttons.py <cli> git <reference-directory> --toggle`. Each of the 15 frames checks 60 logical boxes and selection states, including the layout changes caused by the thicker selected outline.
 
+For custom state colors, run `node button_themes.cjs` in `tools/reference` and `python -B tools/button_themes.py <cli> git <reference-directory>` at the root. The [example](../examples/themes/src/Buttons.rv) sets distinct colors for selected, hovered and pressed controls. The text and number remain separate children on both sides to preserve inline measurements.
+
 ### RBadge
 
 Use `<RBadge appearance="tint" color="success">Ready</RBadge>` for noninteractive status text. The default is filled, brand, medium and circular. The [consumer](../examples/badges/src/App.rv) covers the 32 appearance and color pairs, all six sizes in three shapes and the default. Use the `#icon` slot for an optional leading icon, or set `icon-position="after"` for a trailing icon. The 16 additional samples cover both orders, an icon alone and text alongside an icon. Forced colors remain unverified.
