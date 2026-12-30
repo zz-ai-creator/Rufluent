@@ -863,6 +863,14 @@ d693937 复核后，50 份文件 233 处降至 46 份 208 处。文字与图标 
 - 导航的普通、悬停、按下及选中指示条合计 10 处，覆盖 7 个入口。源码指向 `colorNeutralBackground4` 系列及 `colorCompoundBrandForeground1`，还需核对静态应用项透明悬停和分拆操作两侧的遮盖关系。本轮未记通过。
 - `target/rust/integration932/type1392` 下留存 `component-progress-1468.csv`、`component-progress-1468.html`、`coverage367.json`、`theme-groups-1468.csv`、`candidates368.json`、`batches368.json`、`nav369.json` 和 `theme-priorities-1468.csv`。明细 260 行，已在 1180 和 375 两档核对筛选、重置与展开。
 
+### 1469 导航表面与选中指示条
+
+- 从 1468 后的候选中按 React 导航规则合并 10 处。Rufluent 的 `app-item.css`、`nav-item.css`、`RNavDrawer.rv`、`RSplitNavItem.rv` 改读 `colorNeutralBackground4`、`colorNeutralBackground4Hover`、`colorNeutralBackground4Pressed` 和 `colorCompoundBrandForeground1`，各自保留标准浅深色回退。静态项悬停保持不变。按主项时主项显示悬停色、下层显示按下色，按副项时主项透明。Ruvis 3bb762f 和 Ruvue f1d3098f 已能传递主题与状态，未改下层、动效和参考。
+- 先核实抽屉的选中条完全处于裁剪边界外。两端在该位置均无可见条，原生没有可见节点。评分器保留该位置外扩区、平色和整窗对照。抽屉外可见条单独比布局、像素和中心色。新增命名状态路径及额外探针回归，确保仅平色偏差也会报错。保留首次错误查找第二个可见节点的记录。
+- `NavTokens.rv` 对照 React 9.75.0 与 Chrome 159，浅暗各 1× 和 2×，自定义、标准、再切回各 9 个稳定状态，4 路 480 步 108 帧。原输入重评分与修后评分沿用同一参考、区域和门槛。712 条原框与 864 条外扩记录均清零，区域有重叠。1,080 个可见框与参考全同，改前后 3,564 个节点的抽查字段按顺序相同。标准主题改前后 36 对、切回自定义 36 对图均逐字节一致。
+- 1,296 个评分区含 108 个整窗。11 种导航局部区域超过 8 的像素均为 0，平色峰 0。整窗累计 2,808 个超 8 点，峰 57，全部在测试页原生 Theme 按钮范围，保留原分数。该按钮的通用绘制细节另核。未作组件整体验收。未编译 Gallery。
+- 实际宿主 `29b1ec1cc4d6923084b0331dd9eaf9f2`，程序 SHA256 前缀 `14e905dc80f3`，7 库链接及 ICU 已核对，离线复算同首评。376 项工具测试、目录、接口、文本与设计检查通过。参考、原采集、改前评分、修后采集及复算位于 `target/rust/nav-tokens-` 前缀下的 `web-oH8T2N`、`b4r2y680`、`6_xaq1x0`、`6jkqap8i`、`uh1d1d_o`。证据位于 `target/rust/integration932/type1392/{nav369.json,verify374.json,navdelta375.json,tool376.log}`，差量摘要 SHA256 `6bf8f900499087c4a0f672c33599adc3dcdc50c82939dd01e5551c11409772a3`。
+
 ## 核对资料
 
 - 本地审计底稿在 `target/rust/integration932/audit1387/`。定向复验的 `archive/receipt.json`、`gallery/receipt.json`、`picker/`、`widgets/`、`drawer/`、`disclosure/` 和各轮日志均在 `fix1388/`。早期失败保留，未用诊断回算代替首次结果。

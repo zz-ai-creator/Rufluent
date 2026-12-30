@@ -360,7 +360,8 @@
         "examples/nav/src/NavLinks.rv",
         "examples/nav/src/Typography.rv",
         "examples/themes/src/FocusTokens.rv",
-        "examples/themes/src/Foregrounds.rv"
+        "examples/themes/src/Foregrounds.rv",
+        "examples/themes/src/NavTokens.rv"
       ],
       "gallery": [
         "apps/gallery/src/App.rv"
@@ -372,7 +373,8 @@
         "examples/nav/src/Apps.rv",
         "examples/nav/src/NavLinks.rv",
         "examples/nav/src/Typography.rv",
-        "examples/themes/src/Foregrounds.rv"
+        "examples/themes/src/Foregrounds.rv",
+        "examples/themes/src/NavTokens.rv"
       ],
       "gallery": [
         "apps/gallery/src/App.rv"
@@ -1952,6 +1954,7 @@
         "examples/themes/src/Foregrounds.rv",
         "examples/themes/src/Identity.rv",
         "examples/themes/src/Menus.rv",
+        "examples/themes/src/NavTokens.rv",
         "examples/themes/src/Status.rv",
         "examples/themes/src/Surfaces.rv",
         "examples/toast/src/App.rv",
@@ -2692,7 +2695,8 @@
         "examples/nav/src/SplitToggle.rv",
         "examples/nav/src/Typography.rv",
         "examples/themes/src/FocusTokens.rv",
-        "examples/themes/src/Foregrounds.rv"
+        "examples/themes/src/Foregrounds.rv",
+        "examples/themes/src/NavTokens.rv"
       ],
       "gallery": [
         "apps/gallery/src/App.rv"
@@ -2762,7 +2766,8 @@
       "examples": [
         "examples/nav/src/Drawer.rv",
         "examples/nav/src/DrawerDirection.rv",
-        "examples/nav/src/Tabbable.rv"
+        "examples/nav/src/Tabbable.rv",
+        "examples/themes/src/NavTokens.rv"
       ],
       "gallery": [
         "apps/gallery/src/App.rv"
@@ -2823,7 +2828,8 @@
         "examples/providers/src/Gap.rv",
         "examples/providers/src/Navigation.rv",
         "examples/themes/src/FocusTokens.rv",
-        "examples/themes/src/Foregrounds.rv"
+        "examples/themes/src/Foregrounds.rv",
+        "examples/themes/src/NavTokens.rv"
       ],
       "gallery": [
         "apps/gallery/src/App.rv"
@@ -3318,7 +3324,8 @@
         "examples/nav/src/Split.rv",
         "examples/nav/src/SplitLife.rv",
         "examples/nav/src/SplitMotion.rv",
-        "examples/nav/src/SplitToggle.rv"
+        "examples/nav/src/SplitToggle.rv",
+        "examples/themes/src/NavTokens.rv"
       ],
       "gallery": [
         "apps/gallery/src/App.rv"

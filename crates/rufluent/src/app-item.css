@@ -3,7 +3,7 @@
   position: relative; display: flex; align-items: center; justify-content: flex-start; gap: 10px;
   padding: 8px 8px 8px 10px; box-sizing: border-box; border: none; border-radius: 4px;
   transition: background-color 100ms linear;
-  background-color: light-dark(#f0f0f0,#0a0a0a); color: var(--colorNeutralForeground2, light-dark(#424242,#d6d6d6));
+  background-color: var(--colorNeutralBackground4, light-dark(#f0f0f0,#0a0a0a)); color: var(--colorNeutralForeground2, light-dark(#424242,#d6d6d6));
   font-family: var(--fontFamilyBase, "Segoe UI"); font-size: var(--fontSizeBase400, 16px); font-weight: var(--fontWeightSemibold, 600); line-height: var(--lineHeightBase400, 22px);
   text-align: left; text-decoration: none; cursor: pointer;
 }
@@ -13,7 +13,7 @@
 /* Provider spacing is physical. The text-only inset follows the local direction. */
 .appItem:not(.withIcon) { padding-inline-start: 16px; }
 .appIcon { display: flex; justify-content: center; min-width: 20px; min-height: 20px; overflow: hidden; }
-.appItem:hover { background-color: light-dark(#fafafa,#1f1f1f); }
+.appItem:hover { background-color: var(--colorNeutralBackground4Hover, light-dark(#fafafa,#1f1f1f)); }
 .staticItem { cursor: default; }
 .staticItem:hover { background-color: transparent; }
 .appItem:focus-visible { outline: 2px solid var(--colorStrokeFocus2, light-dark(#000000,#ffffff)); outline-offset: -2px; }

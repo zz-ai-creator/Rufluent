@@ -11,14 +11,15 @@ def edges(box):
     return x, y, x + w, y + h, w, h
 
 
-def score(matrix, result, key, scale, source, actions, frames, *, size, find_parts, probes):
+def score(matrix, result, key, scale, source, actions, frames, *, size, find_parts, probes,
+          extra_regions=None):
     steps = result["steps"]
     assert result["behavior"] == "rust" and not result["requiresVm"]
     assert len(steps) == len(actions) and all(s["ok"] for s in steps)
     trees = shot_trees(actions, steps)
     issues = matrix.report["issues"]
     case = matrix.report["cases"][key] = {}
-    for i, (web, rows) in enumerate(frames):
+    for i, (web, rows) in (frames.items() if isinstance(frames, dict) else enumerate(frames)):
         with Image.open(web) as a, Image.open(matrix.root / web.name) as b:
             assert a.size == b.size == tuple(v * scale for v in size)
             r, g, b = ImageChops.difference(a.convert("RGB"), b.convert("RGB")).split()
@@ -43,6 +44,8 @@ def score(matrix, result, key, scale, source, actions, frames, *, size, find_par
             metrics["exact"][name] = [over, crop.getextrema()[1]]
             if over * 100 > crop.width * crop.height:
                 issues.append([web.stem, name, "pixels", over])
+        if extra_regions:
+            zones.extend(extra_regions(rows))
         metrics["expanded"] = regions(dict(regions=zones, scale=scale), diff)
         for area in metrics["expanded"]:
             if area["flagged"]:

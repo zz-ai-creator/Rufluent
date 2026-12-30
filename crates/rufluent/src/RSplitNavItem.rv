@@ -63,13 +63,13 @@ fn pin() -> String {
 }
 </script>
 <style scoped>
-.splitEntry { display: flex; align-items: stretch; transition: background-color 100ms linear; border-radius: 4px; background-color: light-dark(#f0f0f0,#0a0a0a); }
-.splitEntry:hover { background-color: light-dark(#fafafa,#1f1f1f); }
-.splitEntry:active { background-color: light-dark(#f5f5f5,#000000); }
+.splitEntry { display: flex; align-items: stretch; transition: background-color 100ms linear; border-radius: 4px; background-color: var(--colorNeutralBackground4, light-dark(#f0f0f0,#0a0a0a)); }
+.splitEntry:hover { background-color: var(--colorNeutralBackground4Hover, light-dark(#fafafa,#1f1f1f)); }
+.splitEntry:active { background-color: var(--colorNeutralBackground4Pressed, light-dark(#f5f5f5,#000000)); }
 .primary { flex: 1; min-width: 0; }
 .splitEntry.nested .primary :deep(.navItem) { padding-inline-start: 46px; }
 .splitEntry .primary :deep(.navItem) { background-color: transparent; }
-.splitEntry .primary:hover :deep(.navItem) { background-color: light-dark(#fafafa,#1f1f1f); }
+.splitEntry .primary:hover :deep(.navItem) { background-color: var(--colorNeutralBackground4Hover, light-dark(#fafafa,#1f1f1f)); }
 .splitEntry button.secondary[data-size="small"] {
   min-width: 28px; max-width: 28px; padding-block: 9px 1px; padding-inline: 5px 12px; align-items: flex-start;
   opacity: 0; pointer-events: none; will-change: opacity;

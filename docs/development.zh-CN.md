@@ -487,6 +487,8 @@ python tools/inputs.py ../Ruvue/target/debug/ruvue.exe git <reference> --textare
 
 在 `tools/reference` 运行 `node foreground_themes.cjs`，用输出目录在仓库根目录运行 `python -B tools/foreground_themes.py <cli> git <参考目录>`。[前景色示例](../examples/themes/src/Foregrounds.rv) 给默认颜色相同的令牌设置不同值，覆盖导航、选项卡、标签、信息按钮、教学浮层标题和树项。分别核对树项行和展开图标的静止、悬停及按下状态。React 通过门户挂载教学浮层，标题内各插槽按标题局部坐标核对，弹出位置另验。
 
+在 `tools/reference` 运行 `node nav_tokens.cjs`，用输出目录在仓库根目录运行 `python -B tools/nav_tokens.py <cli> git <参考目录>`。[导航示例](../examples/themes/src/NavTokens.rv) 从自定义颜色切到标准颜色再切回，分别核对分拆项两侧按下、静态项悬停、选中指示条和抽屉裁剪区，保留整窗评分。
+
 ### RBadge
 
 使用 `<RBadge appearance="tint" color="success">Ready</RBadge>` 展示非交互状态。默认使用品牌色、中等尺寸、实心和圆形。[独立示例](../examples/badges/src/App.rv)覆盖 32 个外观与颜色组合、6 种尺寸与 3 种形状的组合，以及默认值。使用 `#icon` 插槽添加前置图标，设置 `icon-position="after"` 可后置。另有 16 个样本覆盖前后位置、仅图标及图文组合。系统强制颜色仍待验证。

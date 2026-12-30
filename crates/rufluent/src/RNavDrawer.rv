@@ -26,6 +26,6 @@ impl State {
 }
 </script>
 <style scoped>
-div.navigation { align-items: stretch; background-color: light-dark(#f0f0f0,#0a0a0a); }
+div.navigation { align-items: stretch; background-color: var(--colorNeutralBackground4, light-dark(#f0f0f0,#0a0a0a)); }
 .navigation.defaultWidth { width: 260px; }
 </style>
