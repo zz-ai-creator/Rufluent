@@ -48,5 +48,5 @@ impl State {
 <style scoped src="./swatch.css"></style>
 <style scoped src="./swatch-size.css"></style>
 <style scoped>
-.swatch { background-color: #f0f0f0; background-size: cover; background-repeat: no-repeat; }
+.swatch { background-size: cover; background-repeat: no-repeat; }
 </style>

@@ -799,6 +799,7 @@
         "examples/split-buttons/src/MessageActions.rv",
         "examples/split-buttons/src/Wrapping.rv",
         "examples/swatches/src/App.rv",
+        "examples/swatches/src/Brand.rv",
         "examples/swatches/src/Grid.rv",
         "examples/swatches/src/Media.rv",
         "examples/swatches/src/Sizes.rv",
@@ -1156,6 +1157,7 @@
       "examples": [
         "examples/providers/src/Options.rv",
         "examples/swatches/src/App.rv",
+        "examples/swatches/src/Brand.rv",
         "examples/swatches/src/Grid.rv",
         "examples/swatches/src/Media.rv",
         "examples/swatches/src/Sizes.rv",
@@ -1627,6 +1629,7 @@
     },
     "REmptySwatch": {
       "examples": [
+        "examples/swatches/src/Brand.rv",
         "examples/swatches/src/Media.rv"
       ],
       "gallery": [
@@ -1863,6 +1866,7 @@
         "examples/split-buttons/src/MessageActions.rv",
         "examples/split-buttons/src/Wrapping.rv",
         "examples/swatches/src/App.rv",
+        "examples/swatches/src/Brand.rv",
         "examples/swatches/src/Grid.rv",
         "examples/swatches/src/Media.rv",
         "examples/swatches/src/Sizes.rv",
@@ -1986,6 +1990,7 @@
     },
     "RImageSwatch": {
       "examples": [
+        "examples/swatches/src/Brand.rv",
         "examples/swatches/src/Media.rv"
       ],
       "gallery": [
@@ -3256,6 +3261,7 @@
     "RSwatchPicker": {
       "examples": [
         "examples/swatches/src/App.rv",
+        "examples/swatches/src/Brand.rv",
         "examples/swatches/src/Grid.rv",
         "examples/swatches/src/Media.rv",
         "examples/swatches/src/Sizes.rv",

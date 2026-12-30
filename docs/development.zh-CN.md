@@ -1471,6 +1471,13 @@ Gallery 中依次进入 Tabs、Lists and options、Color choices，选择强调�
 使用随示例打包的本地图片，背景按 `cover` 等比裁切且不重复。
 REmptySwatch 使用虚线边框，接收原生点击，保留当前选择。每个按钮都要有可访问名称。
 
+[自定义主题示例](../examples/swatches/src/Brand.rv) 只在一个 RSwatchPicker 上设置 CSS 变量。
+选中时和未选中悬停时使用 `--colorBrandStroke1`，已选中悬停时使用
+`--colorCompoundBrandStrokeHover`，按下时使用 `--colorCompoundBrandStrokePressed`。
+键盘焦点环使用 `--colorStrokeFocus2`，间隔使用 `--colorStrokeFocus1`。
+禁用图标继承 `--colorNeutralForegroundInverted`，圆角形状读取 `--borderRadiusMedium`。
+这些变量不改变选项的颜色值和图片来源。
+
 已测含禁用按钮的单行导航和矩形受控网格。尚未验收不等长行、运行时移除
 上次焦点项、强制颜色、自定义图标或边框色覆盖。
 

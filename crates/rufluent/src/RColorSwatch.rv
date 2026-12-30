@@ -50,19 +50,19 @@ impl State {
 <style scoped src="./swatch-size.css"></style>
 <style scoped>
 .chosen[data-size="small"], .chosen[data-size="extra-small"] {
-  box-shadow: inset 0 0 0 2px var(--primary), inset 0 0 0 3px var(--gap);
+  box-shadow: inset 0 0 0 var(--strokeWidthThick, 2px) var(--primary), inset 0 0 0 var(--strokeWidthThicker, 3px) var(--gap);
 }
-[data-size="extra-small"]:hover { box-shadow: inset 0 0 0 1px var(--primary), inset 0 0 0 2px var(--gap); }
+[data-size="extra-small"]:hover { box-shadow: inset 0 0 0 var(--strokeWidthThin, 1px) var(--primary), inset 0 0 0 var(--strokeWidthThick, 2px) var(--gap); }
 [data-size="small"]:hover:active, [data-size="extra-small"]:hover:active {
-  box-shadow: inset 0 0 0 2px var(--press), inset 0 0 0 3px var(--gap);
+  box-shadow: inset 0 0 0 var(--strokeWidthThick, 2px) var(--press), inset 0 0 0 var(--strokeWidthThicker, 3px) var(--gap);
 }
 .chosen[data-size="small"]:hover, .chosen[data-size="extra-small"]:hover {
-  box-shadow: inset 0 0 0 2px var(--hover), inset 0 0 0 3px var(--gap);
+  box-shadow: inset 0 0 0 var(--strokeWidthThick, 2px) var(--hover), inset 0 0 0 var(--strokeWidthThicker, 3px) var(--gap);
 }
 .chosen[data-size="small"]:hover:active, .chosen[data-size="extra-small"]:hover:active {
-  box-shadow: inset 0 0 0 3px var(--press), inset 0 0 0 4px var(--gap);
+  box-shadow: inset 0 0 0 var(--strokeWidthThicker, 3px) var(--press), inset 0 0 0 var(--strokeWidthThickest, 4px) var(--gap);
 }
 [data-size="small"] .blocked, [data-size="extra-small"] .blocked { width: 16px; height: 16px; }
 [data-size="large"] .blocked { width: 24px; height: 24px; }
-.blocked { width: 20px; height: 20px; color: light-dark(#ffffff,#242424); filter: drop-shadow(0 1px 1px #000000); }
+.blocked { width: 20px; height: 20px; color: var(--colorNeutralForegroundInverted, light-dark(#ffffff,#242424)); filter: drop-shadow(0 1px 1px #000000); }
 </style>

@@ -39,8 +39,8 @@ impl State {
 </script>
 <style scoped>
 .swatch {
-  background-color: transparent; box-sizing: border-box; width: 28px; height: 28px;
-  padding: 0; border-radius: 0; border: 1px dashed var(--colorNeutralForeground4, light-dark(#707070,#999999));
+  background-color: var(--colorTransparentBackground, transparent); box-sizing: border-box; width: 28px; height: 28px;
+  padding: 0; border: 1px dashed var(--colorNeutralForeground4, light-dark(#707070,#999999));
 }
 .swatch:focus-visible { outline: 1px auto #101010; }
 </style>

@@ -1688,6 +1688,15 @@ the value and image source. The background fills the button using
 fires a native click without changing the selection. Supply a label for
 each button. Use an image packaged with the example.
 
+The [themed picker](../examples/swatches/src/Brand.rv) sets CSS variables
+on one RSwatchPicker. `--colorBrandStroke1` colors the selection and
+unselected hover rings. A selected swatch uses
+`--colorCompoundBrandStrokeHover` on hover. Pressing uses
+`--colorCompoundBrandStrokePressed`. The keyboard ring uses
+`--colorStrokeFocus2` with a `--colorStrokeFocus1` gap. The disabled
+icon inherits `--colorNeutralForegroundInverted` and rounded corners
+use `--borderRadiusMedium`. The color and image values stay unchanged.
+
 Coverage here is for enabled row navigation with disabled options and
 a rectangular controlled grid. Uneven rows, runtime removal of the
 remembered item, forced colors, custom icons and border color overrides
