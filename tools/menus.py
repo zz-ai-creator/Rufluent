@@ -4,10 +4,16 @@ import json
 from pathlib import Path
 import sys
 from menu_matrix import capture, capture_folder, capture_options, capture_tree, fixture_file, scenario_file
+from menu_matrix import switch_history
 
 from PIL import Image, ImageChops
 
 args, source = capture_options(sys.argv)
+reuse = None
+if "--reuse-fixture" in args:
+    i = args.index("--reuse-fixture")
+    reuse = Path(args[i + 1]).resolve(strict=True)
+    del args[i:i + 2]
 if not __debug__:
     raise RuntimeError("Assertions required")
 variants = {
@@ -37,6 +43,8 @@ motion = variant == "--switch-motion"
 switches = motion or variant in ("--switches", "--switch-details")
 persist_choices = variant == "--persist-choices"
 choices = persist_choices or switches or variant in ("--choices", "--choice-details")
+if reuse and not (variant == "--split" or nested or (choices and not motion and not persist_choices)):
+    raise ValueError("This variant has no auxiliary fixture")
 cli, renderer, reference = map(Path, args[1:4])
 folder, out = capture_folder(source, prefix)
 report = {"cli": hashlib.sha256(cli.read_bytes()).hexdigest(), "cases": {}, "issues": []}
@@ -132,6 +140,11 @@ def plan(theme, scale):
             with Image.open(reference / f"{key}-{settled}.png") as a, Image.open(reference / f"{key}-{start}.png") as b:
                 assert a.crop(box).convert("RGB").tobytes() == b.crop(box).convert("RGB").tobytes(), (key, start)
     actions, starts = [], {}
+    # Earlier recordings checked an on-screen event log. Rebuild that exact
+    # scenario on offline replay only. The capture checksum is still required.
+    check_events = example == "Switches"
+    if check_events and source:
+        check_events = any("assertEvents" in step for step in json.loads((source / f"{key}.json").read_bytes()))
     for state in web["states"]:
         phase = state["name"]
         shot = f"{key}-{phase}.png"
@@ -176,7 +189,8 @@ def plan(theme, scale):
             assert len(state["rows"]) == (9 if groups and opened else 8 if variant in ("--split", "--split-multiline") and opened else 7 if opened else 1 if choices else 2)
         if not opened:
             actions.append({"assertHidden": {"label": "View" if choices else "Actions", "role": "Menu"}})
-        actions.append({"assertVisible": "Events " + "".join(state["events"]) + "."})
+        actions.append(switch_history(state["events"]) if check_events else
+                       {"assertVisible": "Events " + "".join(state["events"]) + "."})
         starts[phase] = len(actions)
         actions.extend({"inspect": selector(row)} for row in state["rows"])
         actions.append({"screenshot": (folder/shot).as_posix()})
@@ -210,6 +224,11 @@ def compare(job, web, starts, steps, extra):
         assert actual.size == expected.size == (400*scale, 320*scale)
         red, green, blue = ImageChops.difference(actual, expected).split()
         diff = ImageChops.lighter(ImageChops.lighter(red, green), blue)
+        if example == "Switches":
+            over = sum(diff.histogram()[9:])
+            case.setdefault("viewport", {})[phase] = [over, diff.getextrema()[1]]
+            if over > diff.width * diff.height * .01:
+                report["issues"].append([key, phase, "viewport", "pixels", over])
         regions = case["regions"][phase] = {}
         if "relations" in state:
             labels = [r["name"] for r in state["rows"] if r["role"] == "menu"]
@@ -354,9 +373,13 @@ elif nested:
 elif choices and not motion and not persist_choices:
     fixture, suffix = ("ControlledSwitches" if switches else "Controlled"), "controlled"
 if fixture:
-    scenario = fixture_file(folder, out, Path(f"examples/menus/{suffix}.json"))
+    auxiliary = reuse or folder
+    scenario = fixture_file(auxiliary, out, Path(f"examples/menus/{suffix}.json"))
     extra_jobs = [dict(j, id=f"{j['id']}-{suffix}", scenario=str(scenario)) for j in jobs]
-    extras = replay([f"examples/menus/src/{fixture}.rv"], extra_jobs, "-" + suffix)
+    extras = capture(cli, renderer, ["rufluent-menus", f"examples/menus/src/{fixture}.rv"],
+                     extra_jobs, auxiliary, out, "-" + suffix)
+    if reuse:
+        report["reusedFixture"] = str(reuse)
 for job, web, starts in plans:
     key = job["id"]
     compare(job, web, starts, results[key], extras[f"{key}-{suffix}"] if fixture else None)

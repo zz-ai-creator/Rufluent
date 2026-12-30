@@ -2488,7 +2488,16 @@ the existing flat color, stable capture, and geometry checks.
 
 Run `node menus.cjs --switches` from tools/reference and
 `python -B tools/menus.py <cli> <ruvis-crate> <capture-directory> --switches`
-from the repository root. XkFrZq with CLI 267 and Ruvis 6f051e1 passed
+from the repository root. For Switches.rv, check the complete ordered
+`checkedValueChange` arguments after every action against the browser event
+history. Keep the history in `data-history` so it does not add a visible
+footer. Apply the same 1% pixel limit to the whole frame in addition to
+the individual rows, panel, and indicator regions. Use `--reuse-fixture DIR`
+to verify an unchanged controlled capture from the same CLI and renderer
+instead of running those steps again. Supply the same directory when
+rechecking a split capture. The report records that directory separately.
+
+XkFrZq with CLI 267 and Ruvis 6f051e1 passed
 the 277-step replay and 28 controlled steps per configuration. The initial
 640 measured boxes matched exactly. The strict comparison failed for
 262 indicator regions and 88 enclosing regions. Those overlapping regions

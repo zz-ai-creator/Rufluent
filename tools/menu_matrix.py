@@ -2,10 +2,23 @@
 import hashlib
 import json
 from pathlib import Path
+import re
 import subprocess
 import tempfile
 
 import ruvis_pin
+
+
+def switch_history(events):
+    """React records each name and ordered selection as a separate string."""
+    expected = []
+    for event in events:
+        match = re.fullmatch(r"([^=;,]+)=((?:[^=;,]+(?:,[^=;,]+)*)?);", event)
+        if not match:
+            raise ValueError(f"Invalid menu selection {event!r}")
+        name, items = match.groups()
+        expected.append({"name": "checkedValueChange", "args": [name, items.split(",") if items else []]})
+    return {"assertEvents": expected}
 
 
 def capture_options(argv):

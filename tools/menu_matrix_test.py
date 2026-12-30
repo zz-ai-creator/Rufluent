@@ -7,11 +7,24 @@ import unittest
 from unittest.mock import patch
 
 from overlay_history import read_profiles
-from menu_matrix import capture, capture_tree, fixture_file, scenario_file
+from menu_matrix import capture, capture_tree, fixture_file, scenario_file, switch_history
 from visual_matrix_test import stub_host
 
 
 class MenuMatrixTest(unittest.TestCase):
+    def test_switch_events_keep_empty_selections_and_repeated_values(self):
+        self.assertEqual(switch_history([]), {"assertEvents": []})
+        self.assertEqual(switch_history(["extras=;", "extras=icons,tags;", "extras=icons,tags;"]), {
+            "assertEvents": [
+                {"name": "checkedValueChange", "args": ["extras", []]},
+                {"name": "checkedValueChange", "args": ["extras", ["icons", "tags"]]},
+                {"name": "checkedValueChange", "args": ["extras", ["icons", "tags"]]},
+            ]
+        })
+        for bad in ["extras", "extras=tags", "=tags;", "extras=tags,;", "extras=tags;layout=list;"]:
+            with self.assertRaises(ValueError):
+                switch_history([bad])
+
     def setUp(self):
         base = Path("target/rust")
         base.mkdir(parents=True, exist_ok=True)
