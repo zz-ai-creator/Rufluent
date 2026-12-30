@@ -7,6 +7,7 @@ import tempfile
 
 from PIL import Image, ImageChops
 
+from context_regions import add_context_box, frame_regions
 from ruvis_pin import run_matrix
 
 if not __debug__:
@@ -86,20 +87,25 @@ def compare(key, scale, steps):
             assert a.size == b.size == (360*scale, 520*scale)
             r,g,b = ImageChops.difference(a.convert("RGB"), b.convert("RGB")).split()
         diff = ImageChops.lighter(ImageChops.lighter(r,g),b)
-        regions = {"viewport": diff}
+        regions = frame_regions(out, shot, diff)
         frame = {}
         metrics["frames"].append(frame)
         snapshot = steps[4*i+1]
         assert snapshot["action"] == "tree"
         nodes = snapshot["elements"]
-        groups = [j for j,node in enumerate(nodes) if node["role"]=="Group"]
-        assert len(groups)==len(state["groups"])==7
         assert [n["label"] for n in nodes if n["focused"]]==[a["name"] for a in state["ax"] if a["focused"]]
         assert [n["label"] for n in nodes if n["role"]=="Image"]==[a["name"] for a in state["ax"] if a["role"]=="image"]
 
+        # The fixed fixture has no repeated templates. Positioned descendants
+        # can paint after subsequent groups. Recover declaration order for
+        # container membership, keeping the original AX order check above.
+        assert len({n["template"] for n in nodes}) == len(nodes)
+        nodes = sorted(nodes, key=lambda n: n["template"])
+        groups = [j for j,node in enumerate(nodes) if node["role"]=="Group"]
+        assert len(groups)==len(state["groups"])==7
+
         def region(name, box):
-            x,y,right,bottom = edges(box)
-            regions[name] = diff.crop(tuple(round(n*scale) for n in (x-3,y-3,right+3,bottom+3)))
+            add_context_box(regions, name, scale, edges(box))
 
         for j,group in enumerate(state["groups"]):
             root = groups[j]
@@ -113,6 +119,8 @@ def compare(key, scale, steps):
             for k,item in zip(avatars,group["items"]):
                 label = name+"/"+item["name"]
                 assert nodes[k]["label"] == item["name"]
+                assert nodes[k-1]["type"] == "div" and nodes[k-1]["role"] is None
+                assert nodes[k-1]["id"] + 1 == nodes[k]["id"]
                 assert nodes[k+2]["label"] == item["initials"], (key,i,label,nodes[k+2]["label"],item["initials"])
                 geometry(i,label+"/item",nodes[k-1]["layoutBounds"],item["box"])
                 geometry(i,label,nodes[k]["layoutBounds"],item["avatar"])
