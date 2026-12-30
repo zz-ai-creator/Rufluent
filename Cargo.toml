@@ -17,6 +17,6 @@ ruvue = { path = "../Ruvue/crates/ruvue" }
 ruvue-runtime = { path = "../Ruvue/crates/ruvue-runtime" }
 
 [workspace.metadata.rufluent]
-ruvue-rev = "202df5240f387688ccfa62e3cdb04885741b8134"
-ruvis-rev = "f0039be9a07c5d83e34a9d88127e702428909a6b"
-ruvis-snapshot = "9d06f98c1f5ab51a651335ee79fa08229fbb69cadbeb6a9c456119b16551bbb2"
+ruvue-rev = "3af5cb77b38fde822c6e9591b82409be4ac3ca76"
+ruvis-rev = "233150861bbac3b354e14c7218542c85740050ec"
+ruvis-snapshot = "f76f6f606094d8b19526693881db69a1e00570ced4f6388b81216fb3cae7ba61"

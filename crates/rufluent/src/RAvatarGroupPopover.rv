@@ -3,12 +3,12 @@
     <RTooltip content="View more people." relationship="label" :visible="hint" @update:visible="show_hint">
       <template #default="tip">
         <button v-bind="tip" type="button" class="trigger" :style="{ width: extent, height: extent }"
-          :data-stroke="stroke" :aria-expanded="shown"
+          :data-stroke="stroke" :data-size="type_size" :aria-expanded="shown"
           :class="{ opened: shown, returned: outside_close }"
           @click="toggle" @blur="reset_return()" @pointerenter="reset_return()">
           <!-- Fluent UI System Icons, MIT. See licenses/fluent-icons.txt. -->
           <svg v-if="use_icon" aria-hidden="true" :style="{ width: icon_size, height: icon_size }" viewBox="0 0 20 20"><path d="M6.25 10a1.25 1.25 0 1 1-2.5 0 1.25 1.25 0 0 1 2.5 0m5 0a1.25 1.25 0 1 1-2.5 0 1.25 1.25 0 0 1 2.5 0M15 11.25a1.25 1.25 0 1 0 0-2.5 1.25 1.25 0 0 0 0 2.5" fill="currentColor"></path></svg>
-          <span v-if="!use_icon" class="count" :data-size="type_size">{{ count_label }}</span>
+          <span v-if="!use_icon">{{ count_label }}</span>
         </button>
       </template>
     </RTooltip>
@@ -38,7 +38,8 @@ fn stroke(ctx: &Inject) -> String {
         ..=35 => "thin", 36..=55 => "medium", 56..=71 => "thick", _ => "heavy",
     }.into()
 }
-fn type_size(ctx: &Inject) -> String {
+fn type_size(props: &Props, ctx: &Inject) -> String {
+    if use_icon(props, ctx) { return "icon".into() }
     match ctx.avatar_size.unwrap_or(32) {
         ..=24 => "caption2", 25..=28 => "caption1", 29..=40 => "body",
         41..=56 => "subtitle2", 57..=96 => "subtitle1", _ => "title",
@@ -112,7 +113,7 @@ impl State {
 <style scoped>
 .layer { overflow: visible; }
 .overflowAnchor { display: flex; border-radius: 10000px; }
-.trigger { display: flex; justify-content: center; align-items: center;
+.trigger { position: relative; display: inline-flex; flex-shrink: 0; justify-content: center; align-items: center;
   box-shadow: var(--groupRing, none);
   padding: 0; border: 1px solid light-dark(#d1d1d1,#666666); box-sizing: border-box;
   color: light-dark(#242424,#ffffff); background: light-dark(#ffffff,#292929);
@@ -121,11 +122,11 @@ impl State {
 .trigger[data-stroke="medium"] { border-width: 2px; }
 .trigger[data-stroke="thick"] { border-width: 3px; }
 .trigger[data-stroke="heavy"] { border-width: 4px; }
-.count[data-size="caption2"] { font-size: var(--fontSizeBase100, 10px); line-height: var(--lineHeightBase100, 14px); }
-.count[data-size="caption1"] { font-size: var(--fontSizeBase200, 12px); line-height: var(--lineHeightBase200, 16px); }
-.count[data-size="subtitle2"] { font-size: var(--fontSizeBase400, 16px); line-height: var(--lineHeightBase400, 22px); }
-.count[data-size="subtitle1"] { font-size: var(--fontSizeBase500, 20px); line-height: var(--lineHeightBase500, 28px); }
-.count[data-size="title"] { font-size: var(--fontSizeBase600, 24px); line-height: var(--lineHeightBase600, 32px); }
+.trigger[data-size="caption2"] { font-size: var(--fontSizeBase100, 10px); line-height: var(--lineHeightBase100, 14px); }
+.trigger[data-size="caption1"] { font-size: var(--fontSizeBase200, 12px); line-height: var(--lineHeightBase200, 16px); }
+.trigger[data-size="subtitle2"] { font-size: var(--fontSizeBase400, 16px); line-height: var(--lineHeightBase400, 22px); }
+.trigger[data-size="subtitle1"] { font-size: var(--fontSizeBase500, 20px); line-height: var(--lineHeightBase500, 28px); }
+.trigger[data-size="title"] { font-size: var(--fontSizeBase600, 24px); line-height: var(--lineHeightBase600, 32px); }
 .opened { background: light-dark(#ebebeb,#383838); border-color: light-dark(#bdbdbd,#707070); }
 .trigger:hover { background: light-dark(#f5f5f5,#3d3d3d); border-color: light-dark(#c7c7c7,#757575); }
 .trigger:focus-visible { outline: none; border: 2px solid light-dark(#000000,#ffffff); }
