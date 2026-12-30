@@ -30,6 +30,15 @@ class SliderGeometryTest(unittest.TestCase):
         with self.assertRaises(KeyError):
             self.issues()
 
+    def test_root_precedes_input_with_or_without_legacy_decoration(self):
+        self.tree.append(dict(self.tree[0], template=1, accessibilityHidden=True))
+        self.assertEqual(self.issues(), [])
+        self.tree.pop()
+        self.tree[0]["template"] = 1
+        self.assertEqual(self.issues(), [])
+        self.tree[0]["layoutBounds"] = dict(x=14, y=12, width=16, height=16)
+        self.assertEqual(self.issues(), ["Gain.root"])
+
     def test_dimensions_are_checked_even_when_edges_pass(self):
         self.tree[2]["layoutBounds"].update(x=11, width=18)
         self.assertEqual(self.issues(), ["Gain.rail"])

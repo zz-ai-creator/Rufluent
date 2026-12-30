@@ -4,20 +4,20 @@ import json
 from pathlib import Path
 import ruvis_pin
 import sys
-import tempfile
 
 from PIL import Image, ImageChops
+from context_regions import visible_crop
+from gallery_pixels import regions
+from visual_matrix import VisualMatrix
 
 if not __debug__:
     raise RuntimeError("Assertions required")
-cli, renderer, reference = map(Path, sys.argv[1:])
-root = Path(tempfile.mkdtemp(dir="target/rust", prefix="accordion-")).resolve()
-print(root, flush=True)
-report = {"cli": hashlib.sha256(cli.read_bytes()).hexdigest(), "cases": {}, "issues": []}
+matrix = VisualMatrix("accordion")
+root, reference, report = matrix.root, matrix.args.reference, matrix.report
 issues = report["issues"]
 
 
-def compare(key, scale):
+def prepare(key, scale):
     meta = json.loads((reference / (key + ".json")).read_bytes())
     states = meta["states"]
     assert meta["version"] == "9.75.0" and len(states) == 13
@@ -41,14 +41,11 @@ def compare(key, scale):
         indexes.append(len(actions))
         actions.extend({"inspect": item["name"]} for item in state["buttons"] + state["panels"])
         actions.append({"screenshot": (root / f"{key}-{i}.png").as_posix()})
-    scenario = root / (key+".json")
-    scenario.write_text(json.dumps(actions))
-    proc = ruvis_pin.run_native(renderer, root / (key + ".trace.json"), [
-        cli, "test", "-p", "rufluent-accordion", "--scenario", scenario, "--theme", key.split("-")[0],
-        "--scale", str(scale), "--motion", "reduce",
-    ])
-    result = json.loads(proc.stdout)
-    assert proc.returncode == 0 and result["ok"], str(result["diagnostics"])[:400]
+    matrix.add(key, key.split("-")[0], scale, actions, motion="reduce")
+    return key, scale, actions, indexes, states
+
+
+def compare(result, key, scale, actions, indexes, states):
     assert result["behavior"] == "rust" and not result["requiresVm"]
     steps = result["steps"]
     assert len(steps) == len(actions) and all(step["ok"] for step in steps)
@@ -61,9 +58,12 @@ def compare(key, scale):
         r,g,b = ImageChops.difference(web,native).split()
         diff = ImageChops.lighter(ImageChops.lighter(r,g),b)
         rows = report["cases"][sample] = []
+        zones = matrix.regions(source, scale, reference / (key + ".json"), f"/states/{i}")
+        zones.append(dict(name="viewport", box=[0, 0, 360, 480]))
         for j, row in enumerate(state["buttons"] + state["panels"]):
             step = steps[indexes[i]+j]
             name = row["name"]
+            zones.append(dict(name=name, box=row["bounds"]))
             if "expanded" in row:
                 sem = step["semantics"]
                 assert sem["role"] == "Button" and sem["name"] == name
@@ -79,27 +79,42 @@ def compare(key, scale):
             metrics = {"name":name,"maxEdge":error}
             if "icon" in row:
                 left,top,width,height = row["icon"]
-                icon = diff.crop(tuple(round(v*scale) for v in (left,top,left+width,top+height)))
+                zones.append(dict(name=name + ".arrow", box=row["icon"]))
+                icon = visible_crop(diff, tuple(round(v*scale) for v in (left,top,left+width,top+height)))
                 metrics["arrow"] = [sum(icon.histogram()[9:]),icon.getextrema()[1]]
+                if metrics["arrow"][0] * 100 > icon.width * icon.height:
+                    issues.append([sample, name, "arrow", metrics["arrow"][0]])
             rows.append(metrics)
             for pad in ([0,4] if row.get("focused") else [0]):
-                crop = diff.crop(tuple(round(v*scale) for v in (x-pad,y-pad,x+w+pad,y+h+pad)))
+                crop = visible_crop(diff, tuple(round(v*scale) for v in (x-pad,y-pad,x+w+pad,y+h+pad)))
                 over = sum(crop.histogram()[9:])
                 field = "focus" if pad else "pixels"
                 metrics[field] = [over,crop.getextrema()[1]]
                 if over > crop.width*crop.height*.01:
                     issues.append([sample,name,field,over])
-    (root/"report.json").write_text(json.dumps(report,indent=2))
+        areas = regions(dict(regions=zones, scale=scale), diff)
+        report.setdefault("regions", {})[sample] = areas
+        for area in areas:
+            if area["flagged"]:
+                issues.append([sample, area["name"], "context", area["over8"]])
     print(key,len(steps),len(issues),issues[:2],flush=True)
 
 
 def check_lifecycle():
     scenario = Path("examples/accordion/lifecycle.json")
-    proc = ruvis_pin.run_native(renderer, root / "lifecycle.trace.json", [
-        cli, "test", "examples/accordion/src/Lifecycle.rv", "--scenario", scenario, "--motion", "no-preference",
-    ])
-    result = json.loads(proc.stdout)
-    assert proc.returncode == 0 and result["ok"], str(result["diagnostics"])[:400]
+    source = Path("examples/accordion/src/Lifecycle.rv")
+    trace = root / "lifecycle.trace.json"
+    pin = trace.with_suffix(".pin.json")
+    if matrix.args.recheck:
+        ruvis_pin.check_record(pin, trace)
+    else:
+        proc = ruvis_pin.run_native(matrix.args.renderer, trace, [
+            matrix.args.cli, "test", source, "--scenario", scenario, "--motion", "no-preference",
+        ])
+        assert proc.returncode == 0, proc.stderr[:400]
+    matrix.files.extend([scenario, source, trace, pin])
+    result = json.loads(trace.read_bytes())
+    assert result["ok"], str(result["diagnostics"])[:400]
     assert result["behavior"] == "rust" and not result["requiresVm"]
     assert len(result["steps"]) == len(json.loads(scenario.read_bytes())) == 30
     assert all(step["ok"] for step in result["steps"])
@@ -107,7 +122,9 @@ def check_lifecycle():
 
 
 check_lifecycle()
-for theme in ("light","dark"):
-    for scale in (1,2):
-        compare(f"{theme}-{scale}",scale)
+plans = [prepare(f"{theme}-{scale}", scale) for theme in ("light", "dark") for scale in (1, 2)]
+results = matrix.run()
+for plan in plans:
+    compare(results[plan[0]], *plan)
+matrix.finish()
 sys.exit(int(bool(issues)))

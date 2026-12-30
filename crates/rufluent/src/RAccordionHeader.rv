@@ -9,7 +9,6 @@
       <span v-if="!!$slots.icon" class="icon" :dir="fluent_dir" aria-hidden="true"><slot name="icon"/></span>
       <span class="caption"><slot/></span>
     </span>
-    <span class="ring" aria-hidden="true"/>
   </button>
 </template>
 <script lang="rust">
@@ -50,9 +49,9 @@ fn trailing(props: &Props) -> bool { props.expand_icon_position.as_deref() == So
 .accordionTrigger.expanded .arrow, .accordionTrigger.end .arrow { transform: rotate(90deg); }
 .accordionTrigger.end.expanded .arrow { transform: rotate(-90deg); }
 .accordionTrigger:focus-visible { outline: none; }
-.ring { display: none; }
-.accordionTrigger:focus:input-modality(keyboard) .ring {
-  display: flex; position: absolute; inset: -2px; border: 2px solid light-dark(#000000,#ffffff);
-  border-radius: 4px; pointer-events: none;
+.accordionTrigger:focus:input-modality(keyboard)::after {
+  content: ""; position: absolute; inset: -2px; z-index: 1; pointer-events: none;
+  border: 2px solid var(--colorStrokeFocus2, light-dark(#000000,#ffffff));
+  border-radius: var(--borderRadiusMedium, 4px);
 }
 </style>

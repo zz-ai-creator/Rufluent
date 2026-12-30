@@ -1,6 +1,8 @@
 """Score auxiliary controls from the same screenshot and tree as the primary controls."""
 from pathlib import Path
 
+from context_regions import visible_crop
+
 
 def compare_helpers(report, source, state, trees, scale, diff, zones):
     fields = {"helper", "visible", "focused", "domEvents", "background"}
@@ -33,7 +35,7 @@ def compare_helpers(report, source, state, trees, scale, diff, zones):
             report["issues"].append([frame, key, "content or focus", text, node["focused"]])
         edge = max(abs(a-b) for a, b in zip(edges(node["layoutBounds"]), edges(web)))
         x, y, r, end = edges(web)
-        tile = diff.crop(tuple(round(v*scale) for v in (x-4, y-4, r+4, end+4)))
+        tile = visible_crop(diff, tuple(round(v*scale) for v in (x-4, y-4, r+4, end+4)))
         count = sum(tile.histogram()[9:])
         probes = []
         if key == "helper":

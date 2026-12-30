@@ -13,8 +13,8 @@ def edges(box):
 
 
 def slider_parts(tree, labels):
-    # Each RSlider in the fixture is a distinct static template. The focus
-    # decoration preceding the input is conditional, but has a reserved slot.
+    # The earlier fixture reserved a conditional, aria-hidden decoration
+    # between the root and input. Generated ::after follows the rail.
     ordered = static_template_order(n for n in tree if n.get("template") is not None)
     nodes = {n["template"]: n for n in ordered}
     sliders = [n for n in ordered if n["role"] == "Slider"]
@@ -23,10 +23,12 @@ def slider_parts(tree, labels):
     result = {}
     for node in sliders:
         index = node["template"]
-        root = nodes[index - 2]
+        root = nodes.get(index - 1)
+        if root is None or root["accessibilityHidden"]:
+            root = nodes[index - 2]
         # Rail, segments, end, fill, ticks, tail, position, knob and rim.
         rail = [nodes[index + i] for i in range(1, 10)]
-        if (root["type"] != "div" or node["type"] != "input" or
+        if (root["type"] != "div" or root["accessibilityHidden"] or node["type"] != "input" or
                 any(n["type"] != "div" or not n["accessibilityHidden"] for n in rail)):
             raise ValueError("Unexpected slider template")
         result[node["label"]] = dict(root=root, input=node, rail=rail[0], thumb=rail[7])

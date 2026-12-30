@@ -1,6 +1,5 @@
 <template>
-  <div class="slider" :class="{ small: compact, vertical: vertical, locked: disabled }">
-    <div v-if="keyboard_focus" class="focus" aria-hidden="true"/>
+  <div class="slider" :class="{ small: compact, vertical: vertical, locked: disabled, keyboard: keyboard_focus }">
     <input type="range" class="range" :aria-label="label" :id="editor_id"
       :aria-labelledby="labelled_by" :aria-describedby="described_by"
       :min="minimum" :max="maximum" :step="increment" :value="current"
@@ -150,19 +149,13 @@ impl State {
   --track: light-dark(#f0f0f0,#141414);
   --rim: light-dark(#bdbdbd,#5c5c5c);
 }
-.focus {
-  position: absolute;
-  top: 0;
-  bottom: 0;
-  left: 2px;
-  right: 2px;
-  pointer-events: none;
+.slider.keyboard:focus-within:input-modality(keyboard)::after {
+  content: ""; position: absolute; inset: 0 2px; z-index: 1; pointer-events: none;
+  border: 2px solid var(--colorStrokeFocus2, light-dark(#000000,#ffffff));
+  border-radius: var(--borderRadiusMedium, 4px);
 }
-.vertical .focus { left: -6px; right: -6px; }
-.slider:focus-within:input-modality(keyboard) .focus {
-  outline: 2px solid light-dark(#000000,#ffffff);
-  outline-offset: -2px;
-  border-radius: 4px;
+.slider.vertical.keyboard:focus-within:input-modality(keyboard)::after {
+  left: -6px; right: -6px;
 }
 .range { box-sizing: border-box; border: 0; width: 100%; height: var(--diameter); margin: 0; padding: 0; opacity: 0; cursor: pointer; }
 .locked .range { cursor: default; }

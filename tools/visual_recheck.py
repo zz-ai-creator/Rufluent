@@ -33,7 +33,7 @@ DIRECT = (
     "tag_picker_details", "picker_palette",
     "tooltip_arrow", "tooltip_direction", "tooltip_reflow", "tooltips",
     "edge_direction", "badge_direction", "compound_direction", "split_direction", "icon_direction",
-    "fields", "images", "links", "listboxes", "selects", "sliders", "switches",
+    "accordion", "fields", "images", "links", "listboxes", "selects", "sliders", "switches",
     "checkboxes", "compound", "dropdowns", "inputs",
     "editor_tabs", "picker_tabs", "select_tabs", "textarea_drag", "textarea_resize",
     "comboboxes", "combobox_multiple", "combobox_revision", "combobox_selection_changes",
@@ -131,6 +131,8 @@ def fixtures(workspace, folder, suite, capture):
         files.add(example / "test.json")
     if suite == "selects":
         files.add(example / "popup.json")
+    if suite == "accordion":
+        files.update((example / "lifecycle.json", example / "src/Lifecycle.rv"))
     if suite in {"caret_inputs", "caret_textareas"}:
         files.add(example / "src/App.rv")
     if suite in {"editor_tabs", "picker_tabs", "select_tabs", "combobox_revision", "spin_precision"}:

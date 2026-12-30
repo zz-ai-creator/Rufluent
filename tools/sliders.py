@@ -7,6 +7,7 @@ import sys
 from PIL import Image, ImageChops
 
 from visual_matrix import VisualMatrix
+from context_regions import visible_crop
 from helper_controls import compare_helpers, shot_trees
 from slider_geometry import compare_parts, edges
 
@@ -89,7 +90,7 @@ def compare(data, key, scale, actions, samples, frames):
         for row in state["rows"]:
             x, y, r, end, width, height = edges(row["root"])
             zones.append(dict(name=row["label"], box=[x, y, width, height]))
-            region = diff.crop(tuple(round(v*scale) for v in (x-4,y-4,r+4,end+4)))
+            region = visible_crop(diff, tuple(round(v*scale) for v in (x-4,y-4,r+4,end+4)))
             count = sum(region.histogram()[9:])
             regions[row["label"]] = [sum(region.histogram()[1:]), count, region.getextrema()[1]]
             if count > region.width * region.height * .01:
