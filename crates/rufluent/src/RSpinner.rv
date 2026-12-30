@@ -57,13 +57,13 @@ fn props_changed(state: &mut State, props: &Props, tasks: &mut Tasks<State>) {
   gap: 8px;
   overflow: hidden;
   --diameter: 32px;
-  --stroke: 3px;
+  --stroke: var(--strokeWidthThicker, 3px);
   --captionSize: var(--fontSizeBase400, 16px);
   --captionHeight: var(--lineHeightBase400, 22px);
   --captionWeight: var(--fontWeightSemibold, 600);
-  --track: light-dark(#b4d6fa,#0e4775);
-  --ink: light-dark(#0f6cbd,#479ef5);
-  --labelInk: light-dark(#242424,#ffffff);
+  --track: var(--colorBrandStroke2Contrast, light-dark(#b4d6fa,#0e4775));
+  --ink: var(--colorBrandStroke1, light-dark(#0f6cbd,#479ef5));
+  --labelInk: var(--colorNeutralForeground1, light-dark(#242424,#ffffff));
 }
 .vertical { flex-direction: column; }
 .spinner[data-size="extra-tiny"] { --diameter: 16px; }
@@ -74,7 +74,7 @@ fn props_changed(state: &mut State, props: &Props, tasks: &mut Tasks<State>) {
 .spinner[data-size="tiny"],
 .spinner[data-size="extra-small"],
 .spinner[data-size="small"] {
-  --stroke: 2px;
+  --stroke: var(--strokeWidthThick, 2px);
   --captionSize: var(--fontSizeBase300, 14px);
   --captionHeight: var(--lineHeightBase300, 20px);
   --captionWeight: var(--fontWeightRegular, 400);
@@ -82,8 +82,12 @@ fn props_changed(state: &mut State, props: &Props, tasks: &mut Tasks<State>) {
 .spinner[data-size="medium"] { --diameter: 32px; }
 .spinner[data-size="large"] { --diameter: 36px; }
 .spinner[data-size="extra-large"] { --diameter: 40px; }
-.spinner[data-size="huge"] { --diameter: 44px; --stroke: 4px; --captionSize: var(--fontSizeBase500, 20px); --captionHeight: var(--lineHeightBase500, 28px); }
-.spinner[data-appearance="inverted"] { --track: rgba(255,255,255,0.2); --ink: #ffffff; --labelInk: #ffffff; }
+.spinner[data-size="huge"] { --diameter: 44px; --stroke: var(--strokeWidthThickest, 4px); --captionSize: var(--fontSizeBase500, 20px); --captionHeight: var(--lineHeightBase500, 28px); }
+.spinner[data-appearance="inverted"] {
+  --track: var(--colorNeutralStrokeAlpha2, rgba(255,255,255,0.2));
+  --ink: var(--colorNeutralStrokeOnBrand2, #ffffff);
+  --labelInk: var(--colorNeutralForegroundStaticInverted, #ffffff);
+}
 .caption {
   font-family: var(--fontFamilyBase, "Segoe UI");
   font-size: var(--captionSize);

@@ -2,57 +2,62 @@
 import hashlib
 import json
 from pathlib import Path
-import ruvis_pin
-import sys
-import tempfile
 
 from PIL import Image, ImageChops
 
-if not __debug__:
-    raise RuntimeError("Assertions required")
-cli, renderer, reference = map(Path, sys.argv[1:4])
-root = Path(tempfile.mkdtemp(dir="target/rust", prefix="skeletons-")).resolve()
-print(root, flush=True)
-report = {"cli": hashlib.sha256(cli.read_bytes()).hexdigest(), "cases": {}, "issues": []}
+from gallery_pixels import regions
+from visual_matrix import VisualMatrix, static_template_order
 
 
 def edges(b):
     return b["x"], b["y"], b["x"] + b["width"], b["y"] + b["height"]
 
 
-def compare(theme, scale, motion):
+def item_boxes(tree):
+    # Each placeholder owns one effect. The effect can be entirely clipped.
+    nodes = {n["template"]: n for n in static_template_order(tree)}
+    headers = [n for n in nodes.values() if n["role"] == "ProgressBar"]
+    assert [n["label"] for n in headers] == ["Profile", "Details", "Preview", "Nested"]
+    template = 2  # window, page, then the ungrouped first item
+    boxes = []
+    for count in (1, 2, 2, 1, 2):
+        if boxes:
+            assert nodes[template]["role"] == "ProgressBar"
+            template += 1
+        for _ in range(count):
+            item = nodes[template]
+            assert item["type"] == "div" and item["role"] is None and item["busy"] is None
+            boxes.append(item)
+            template += 2
+    assert max(nodes) < template and len(boxes) == 8
+    return boxes
+
+
+def plan(matrix, theme, scale, motion):
+    root = matrix.root
     key = f"{theme}-{scale}-{motion}"
     times = [1, 3000] if motion == "reduce" else [0, 250, 500, 750, 1500, 2250, 3000]
     actions = json.loads(Path("examples/skeletons/test.json").read_bytes())
-    tree = ruvis_pin.run_native(renderer, root / (key + ".tree.json"), [
-        cli, "tree", "-p", "rufluent-skeletons", "--theme", theme, "--scale", str(scale), "--motion", motion,
-    ])
-    ui = json.loads(tree.stdout)
-    assert tree.returncode == 0 and ui["ok"], ui["diagnostics"]
-    # Each item wraps one leaf effect. Tree element IDs start at one.
-    parents = {node["parent"] for node in ui["structure"]}
-    items = {node["parent"] + 1 for node in ui["structure"] if node["id"] not in parents}
-    boxes = [el for el in ui["elements"] if el["id"] in items]
-    assert len(boxes) == 8 and all(el["role"] is None and el["busy"] is None for el in boxes)
     previous = 0
     for time in times:
         if time:
             actions.append({"advanceMs": time - previous})
         previous = time
+        actions.append({"tree": True})
         actions.append({"screenshot": (root / f"{key}-{time}.png").as_posix()})
-    scenario = root / (key + ".json")
-    scenario.write_text(json.dumps(actions))
-    result = ruvis_pin.run_native(renderer, root / (key + ".trace.json"), [
-        cli, "test", "-p", "rufluent-skeletons", "--theme", theme, "--scale", str(scale), "--motion", motion,
-        "--scenario", scenario,
-    ])
-    data = json.loads(result.stdout)
-    assert result.returncode == 0 and data["ok"], str(data["diagnostics"])[:500]
+    matrix.add(key, theme, scale, actions, motion)
+    return key, scale, times, actions
+
+
+def compare(matrix, data, key, scale, times, actions):
+    root, reference, report = matrix.root, matrix.args.reference, matrix.report
     assert not data["requiresVm"] and data["behavior"] == "rust"
     assert len(actions) == len(data["steps"]) and all(s["ok"] for s in data["steps"])
     steps = [s for s in data["steps"] if s["action"] == "inspect"]
     assert len(steps) == 4
-    for time in times:
+    trees = [s["elements"] for s in data["steps"] if s["action"] == "tree"]
+    for time, tree in zip(times, trees, strict=True):
+        boxes = item_boxes(tree)
         sample = f"{key}-{time}"
         meta = json.loads((reference / (sample + ".json")).read_bytes())
         source = reference / (sample + ".png")
@@ -61,10 +66,12 @@ def compare(theme, scale, motion):
         web, native = [Image.open(p).convert("RGB") for p in (source, root / source.name)]
         assert web.size == native.size == (256 * scale, 320 * scale)
         diff = ImageChops.difference(web, native)
-        diff.save(root / (sample + ".diff.png"))
+        diff.save(matrix.out / (sample + ".diff.png"))
         r, g, b = diff.split()
         maximum = ImageChops.lighter(ImageChops.lighter(r, g), b)
         outside = maximum.copy()
+        zones = matrix.regions(source, scale, reference / (sample + ".json"), "/frames")
+        zones.append(dict(name="viewport", box=[0, 0, web.width / scale, web.height / scale]))
         rows = report["cases"][sample] = []
         for step, row in zip(steps, meta["rows"], strict=True):
             sem = step["semantics"]
@@ -81,6 +88,7 @@ def compare(theme, scale, motion):
             error = max(abs(a-b) for a, b in zip(edges(boxes[i]["layoutBounds"]), edges(item["box"])))
             if error > 1:
                 report["issues"].append([sample, i, "layout", error])
+            zones.append(dict(name=f"item-{i}", box=[item["box"][k] for k in ("x", "y", "width", "height")]))
             rect = tuple(round(n * scale) for n in edges(item["box"]))
             region = maximum.crop(rect)
             assert region.width > 0 and region.height > 0
@@ -92,14 +100,23 @@ def compare(theme, scale, motion):
                 report["issues"].append([sample, i, "pixels", over])
         if outside.getextrema()[1] > 1:
             report["issues"].append([sample, "outside", sum(outside.histogram()[2:])])
-    (root / "report.json").write_text(json.dumps(report,indent=2))
-    print(key,len(actions),len(report["issues"]),flush=True)
+        areas = regions(dict(regions=zones, scale=scale), maximum)
+        report.setdefault("regions", {})[sample] = areas
+        for area in areas:
+            if area["flagged"]:
+                report["issues"].append([sample, area["name"], "expanded", area["over8"]])
+    print(key, len(actions), len(report["issues"]), flush=True)
 
 
-for theme in ("light","dark"):
-    for scale in (1,2):
-        for motion in ("no-preference","reduce"):
-            compare(theme,scale,motion)
-if report["issues"]:
-    print(report["issues"][:3])
-    sys.exit(1)
+if __name__ == "__main__":
+    if not __debug__:
+        raise RuntimeError("Assertions required")
+    matrix = VisualMatrix("skeletons")
+    jobs = [plan(matrix, theme, scale, motion) for theme in ("light", "dark")
+            for scale in (1, 2) for motion in ("no-preference", "reduce")]
+    results = matrix.run()
+    for job in jobs:
+        compare(matrix, results[job[0]], *job)
+    matrix.finish()
+    print(matrix.report["issues"][:3])
+    raise SystemExit(int(bool(matrix.report["issues"])))

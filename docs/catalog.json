@@ -824,6 +824,7 @@
         "examples/teaching/src/Steps.rv",
         "examples/themes/src/App.rv",
         "examples/themes/src/Choices.rv",
+        "examples/themes/src/Feedback.rv",
         "examples/themes/src/ThemeRow.rv",
         "examples/toast/src/App.rv",
         "examples/toast/src/Direction.rv",
@@ -1907,6 +1908,7 @@
         "examples/teaching/src/Steps.rv",
         "examples/themes/src/App.rv",
         "examples/themes/src/Choices.rv",
+        "examples/themes/src/Feedback.rv",
         "examples/toast/src/App.rv",
         "examples/toast/src/Direction.rv",
         "examples/toast/src/Durations.rv",
@@ -3016,7 +3018,8 @@
     },
     "RProgressBar": {
       "examples": [
-        "examples/progress/src/App.rv"
+        "examples/progress/src/App.rv",
+        "examples/themes/src/Feedback.rv"
       ],
       "gallery": [
         "apps/gallery/src/App.rv"
@@ -3156,7 +3159,8 @@
     "RSkeletonItem": {
       "examples": [
         "examples/providers/src/App.rv",
-        "examples/skeletons/src/App.rv"
+        "examples/skeletons/src/App.rv",
+        "examples/themes/src/Feedback.rv"
       ],
       "gallery": [
         "apps/gallery/src/App.rv",
@@ -3202,6 +3206,7 @@
       "examples": [
         "examples/spinners/src/App.rv",
         "examples/spinners/src/Delay.rv",
+        "examples/themes/src/Feedback.rv",
         "examples/toast/src/Typography.rv"
       ],
       "gallery": [

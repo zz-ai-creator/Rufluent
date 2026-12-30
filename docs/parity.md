@@ -278,6 +278,12 @@ For nested keyboard navigation, add `--nested` to both menu commands. Compare th
 
 Run `node menu_search.cjs` in `tools/reference`, then `python -B tools/menu_search.py "$CLI" "$RENDERER" "$REFERENCE"` with its output directory. Require exact focus, open state and command history after each of 16 keys in all four configurations. Cover repeated letters, case, wrap, unmatched keys, disabled commands and a caption distinct from its accessible name.
 
+## Feedback themes
+
+From `tools/reference`, run `node feedback_themes.cjs` with Fluent React 9.75.0 and Chrome 159. Use the printed directory for `python -B tools/feedback_themes.py CLI RENDERER REFERENCE` from the repository root. The Rust entry is `examples/themes/src/Feedback.rv`. A nested light provider keeps the button and one progress bar on the standard palette throughout both live switches. The other bars, skeletons and spinners use the enclosing palette. The final capture samples the moving wave at 1500 ms.
+
+Verify five matching browser captures per state. Check geometry within 1 CSS px and compare each component, its 4 CSS px margin and the full window. At most 1% of each area may differ by more than 8 in any RGB channel. Flat samples allow 1 level. Keep the original spinner, skeleton and progress clocks as separate checks. Each tool accepts `--recheck DIRECTORY` for offline scoring of its own matrix.
+
 ## Spinner
 
 Capture `node spinners.cjs` in the reference directory and run `python -B tools/spinners.py CLI RENDERER REFERENCE`. Freeze five stable frames per timestamp at quarter turns including wraparound (1500ms normal and 1800ms reduced). For diagonal rotations pass `--intermediate` to both scripts. Sample odd eighths of the cycle rounded to the nearest millisecond and retain the same crop limits. Check both themes and scales, all eight sizes, primary and inverted. Require indeterminate progress semantics and the visible label as the accessible name. Limit root edge error to 1 CSS px. Test the unrotated ring square and label rectangle separately. At most 1% of each crop may exceed 8 RGB levels per channel. Outside those crops permit a maximum difference of 1 level. Keep per-frame failures. Run `node spinner_delay.cjs` to verify the 249/250ms boundary, cancellation, remount and Tab order with the Chrome clock. Replay `examples/spinners/delay.json` against `Delay.rv` for the same interactions.

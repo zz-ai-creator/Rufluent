@@ -42,13 +42,13 @@ fn translucent(props: &Props, ctx: &Inject) -> bool {
 .placeholder {
   position: relative;
   overflow: hidden;
-  --base: light-dark(#e6e6e6,#575757);
-  --peak: light-dark(#fafafa,#333333);
+  --base: var(--colorNeutralStencil1, light-dark(#e6e6e6,#575757));
+  --peak: var(--colorNeutralStencil2, light-dark(#fafafa,#333333));
   background-color: var(--base);
 }
 .rectangle { border-radius: 4px; }
 .circle { border-radius: 10000px; }
-.translucent { --base: light-dark(rgba(0,0,0,0.1),rgba(255,255,255,0.1)); }
+.translucent { --base: var(--colorNeutralStencil1Alpha, light-dark(rgba(0,0,0,0.1),rgba(255,255,255,0.1))); }
 .effect {
   position: absolute;
   inset: 0;

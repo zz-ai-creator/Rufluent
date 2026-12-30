@@ -35,22 +35,26 @@ fn tone(props: &Props) -> String {
   display: block;
   width: 100%;
   height: 2px;
-  border-radius: 4px;
+  border-radius: var(--borderRadiusMedium, 4px);
   overflow: hidden;
-  --railColor: light-dark(#e6e6e6,#333333);
+  --railColor: var(--colorNeutralBackground6, light-dark(#e6e6e6,#333333));
   background: var(--railColor);
 }
 .large { height: 4px; }
-.bar { height: 100%; border-radius: 4px; background: light-dark(#0f6cbd,#479ef5); }
-.square, .square .bar { border-radius: 0; }
-[data-color="success"] { background: #107c10; }
-[data-color="warning"] { background: #da3b01; }
-[data-color="error"] { background: #d13438; }
+.bar {
+  height: 100%;
+  border-radius: var(--borderRadiusMedium, 4px);
+  background: var(--colorCompoundBrandBackground, light-dark(#0f6cbd,#479ef5));
+}
+.square, .square .bar { border-radius: var(--borderRadiusNone, 0); }
+[data-color="success"] { background: var(--colorPaletteGreenBackground3, #107c10); }
+[data-color="warning"] { background: var(--colorPaletteDarkOrangeBackground3, #da3b01); }
+[data-color="error"] { background: var(--colorPaletteRedBackground3, #d13438); }
 .changing { transition: width 300ms ease; }
 .pending {
   position: relative;
   max-width: 33%;
-  background-image: linear-gradient(to right, var(--railColor) 0%, transparent 50%, var(--railColor) 100%);
+  background-image: linear-gradient(to right, var(--railColor) 0%, var(--colorTransparentBackground, transparent) 50%, var(--railColor) 100%);
   animation: slide 3000ms linear infinite;
 }
 @keyframes slide {

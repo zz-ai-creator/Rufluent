@@ -1,0 +1,52 @@
+<template>
+  <window title="Feedback palette" width="272px" height="320px">
+    <RFluentProvider class="surface">
+      <div class="column palette" :class="{ custom: active }">
+        <RFluentProvider class="column" theme="webLight">
+          <RButton @click="toggle()">Change palette</RButton>
+          <RProgressBar aria-label="Nested" :value="0.5" thickness="large"/>
+        </RFluentProvider>
+        <RProgressBar aria-label="Upload" :value="0.5" thickness="large"/>
+        <RProgressBar aria-label="Saved" :value="0.25" color="success" thickness="large"/>
+        <RProgressBar aria-label="Space" :value="0.75" color="warning" thickness="large"/>
+        <RProgressBar aria-label="Retry" :value="0.5" color="error" shape="square" thickness="large"/>
+        <RSkeletonItem/>
+        <RSkeletonItem appearance="translucent"/>
+        <RSpinner label="Loading"/>
+        <div class="contrast">
+          <RSpinner appearance="inverted" size="small" label="Saving"/>
+        </div>
+      </div>
+    </RFluentProvider>
+  </window>
+</template>
+<script lang="rust">
+use rufluent::views::{RButton, RFluentProvider, RProgressBar, RSkeletonItem, RSpinner};
+struct State { active: bool }
+fn init() -> State { State { active: true } }
+impl State {
+    fn toggle(&mut self) { self.active = !self.active; }
+}
+</script>
+<style scoped>
+.surface { height: 100%; }
+.column { display: flex; flex-direction: column; gap: 12px; }
+.palette { padding: 16px; }
+.contrast { background: #183043; padding: 8px; }
+.custom {
+  --colorCompoundBrandBackground: #a64210;
+  --colorNeutralBackground6: #b0e6dd;
+  --colorPaletteGreenBackground3: #0b7377;
+  --colorPaletteDarkOrangeBackground3: #e56717;
+  --colorPaletteRedBackground3: #9e3175;
+  --colorNeutralStencil1: #98acb7;
+  --colorNeutralStencil2: #fce0b8;
+  --colorNeutralStencil1Alpha: rgba(126,68,184,0.4);
+  --colorBrandStroke1: #7a3db8;
+  --colorBrandStroke2Contrast: #e3ba97;
+  --colorNeutralStrokeOnBrand2: #8df7ce;
+  --colorNeutralStrokeAlpha2: rgba(255,194,50,0.5);
+  --colorNeutralForegroundStaticInverted: #ffe07d;
+  --strokeWidthThicker: 4px;
+}
+</style>
