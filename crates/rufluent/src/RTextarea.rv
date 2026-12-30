@@ -49,6 +49,7 @@ struct Models { model_value: Option<String> }
 <style scoped src="./editor.css"></style>
 <style scoped>
 .field { padding-bottom: 2px; }
+.field:focus-within { border-bottom-color: var(--brand); }
 .focus-line {
   height: max(var(--strokeWidthThick, 2px), var(--borderRadiusMedium, 4px));
   clip-path: inset(calc(100% - var(--strokeWidthThick, 2px)) 0 0 0);

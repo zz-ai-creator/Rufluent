@@ -93,8 +93,6 @@ select.invalid:focus-within { border-color: light-dark(#d13438,#e37d80); }
   box-sizing: border-box;
   height: var(--borderRadiusMedium, 4px);
   border-radius: 0 0 var(--borderRadiusMedium, 4px) var(--borderRadiusMedium, 4px);
-}
-.selectBox:focus-within .selectIndicator {
   --stroke: var(--colorCompoundBrandStroke, light-dark(#0f6cbd,#479ef5));
   background-image: linear-gradient(0deg, var(--stroke) 0%, var(--stroke) 50%, transparent 50%, transparent 100%);
 }

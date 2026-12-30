@@ -12,6 +12,14 @@ if not __debug__:
     raise RuntimeError("Assertions required")
 matrix = VisualMatrix("selects")
 root, reference, report = matrix.root, matrix.args.reference, matrix.report
+# The browser waits for finite transitions before every capture (stable.cjs).
+# Keep pre-transition traces replayable at their original timestamps.
+settle_ms = 200
+if matrix.args.recheck and not any(
+    "advanceMs" in action for action in json.loads((root / "light-1.json").read_bytes())
+):
+    settle_ms = 0
+report["settleMs"] = settle_ms
 
 
 def edges(box):
@@ -29,6 +37,8 @@ def prepare(theme, scale):
     for index, (name, state) in enumerate(states.items()):
         if index:
             actions.extend(fixture[2*index-2:2*index])
+            if settle_ms:
+                actions.append({"advanceMs": settle_ms})
         assert len(state["rows"]) == 11
         for row in state["rows"]:
             samples.append((name, row, len(actions)))

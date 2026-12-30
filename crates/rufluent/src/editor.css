@@ -28,7 +28,11 @@
 .invalid { border-color: light-dark(#d13438,#e37d80); }
 .disabled { background: transparent; border-color: light-dark(#e0e0e0,#424242); }
 .editor:focus-visible { outline: none; }
-.field:focus-within { outline: 2px solid transparent; border-color: light-dark(#b3b3b3,#6b6b6b); border-bottom-color: light-dark(#0f6cbd,#479ef5); }
+.field:focus-within {
+  outline: 2px solid transparent;
+  border-color: var(--colorNeutralStroke1Pressed, light-dark(#b3b3b3,#6b6b6b));
+  border-bottom-color: var(--colorNeutralStrokeAccessiblePressed, light-dark(#4d4d4d,#b3b3b3));
+}
 .darker:focus-within, .lighter:focus-within,
 [data-appearance="filled-darker"]:focus-within, [data-appearance="filled-lighter"]:focus-within { border-color: transparent; }
 .focus-line {
@@ -41,7 +45,24 @@
   height: max(2px, var(--borderRadiusMedium, 4px));
   border-radius: 0 0 var(--borderRadiusMedium, 4px) var(--borderRadiusMedium, 4px);
   clip-path: inset(calc(100% - 2px) 0 0 0);
+  border-bottom: var(--strokeWidthThick, 2px) solid var(--colorCompoundBrandStroke, light-dark(#0f6cbd,#479ef5));
 }
-.field:focus-within .focus-line { border-bottom: var(--strokeWidthThick, 2px) solid var(--brand); }
+.focus-line, .selectIndicator {
+  transform: scaleX(0);
+  transition-property: transform;
+  transition-duration: var(--durationUltraFast, 50ms);
+  transition-timing-function: ease;
+}
+.field:focus-within .focus-line, .spin:focus-within .focus-line, .selectBox:focus-within .selectIndicator {
+  transform: scaleX(1);
+  transition-duration: var(--durationNormal, 200ms);
+}
+@media (prefers-reduced-motion: reduce) {
+  .focus-line, .selectIndicator,
+  .field:focus-within .focus-line, .spin:focus-within .focus-line, .selectBox:focus-within .selectIndicator {
+    transition-duration: 0.01ms;
+    transition-delay: 0.01ms;
+  }
+}
 .editor::placeholder { color: light-dark(#707070,#999999); }
 .disabled .editor, .disabled .editor::placeholder { color: light-dark(#bdbdbd,#5c5c5c); }
