@@ -4,11 +4,11 @@
   display: flex;
   box-sizing: border-box;
   width: 100%;
-  background: light-dark(#ffffff,#292929);
+  background: var(--colorNeutralBackground1, light-dark(#ffffff,#292929));
   border-width: 1px;
   border-style: solid;
-  border-color: light-dark(#d1d1d1,#666666);
-  border-bottom-color: light-dark(#616161,#adadad);
+  border-color: var(--colorNeutralStroke1, light-dark(#d1d1d1,#666666));
+  border-bottom-color: var(--colorNeutralStrokeAccessible, light-dark(#616161,#adadad));
   border-radius: var(--borderRadiusMedium, 4px);
 }
 .editor {
@@ -21,12 +21,12 @@
   font-family: var(--fontFamilyBase, "Segoe UI");
   font-size: var(--fontSizeBase300, 14px);
   line-height: var(--lineHeightBase300, 20px);
-  color: light-dark(#242424,#ffffff);
+  color: var(--colorNeutralForeground1, light-dark(#242424,#ffffff));
 }
-.darker, [data-appearance="filled-darker"] { background: light-dark(#f5f5f5,#141414); }
+.darker, [data-appearance="filled-darker"] { background: var(--colorNeutralBackground3, light-dark(#f5f5f5,#141414)); }
 .lighter, .darker, [data-appearance="filled-lighter"], [data-appearance="filled-darker"] { border-color: transparent; }
-.invalid { border-color: light-dark(#d13438,#e37d80); }
-.disabled { background: transparent; border-color: light-dark(#e0e0e0,#424242); }
+.invalid { border-color: var(--colorPaletteRedBorder2, light-dark(#d13438,#e37d80)); }
+.disabled { background: transparent; border-color: var(--colorNeutralStrokeDisabled, light-dark(#e0e0e0,#424242)); }
 .editor:focus-visible { outline: none; }
 .field:focus-within {
   outline: 2px solid transparent;
@@ -67,5 +67,5 @@
     transition-delay: 0.01ms;
   }
 }
-.editor::placeholder { color: light-dark(#707070,#999999); }
-.disabled .editor, .disabled .editor::placeholder { color: light-dark(#bdbdbd,#5c5c5c); }
+.editor::placeholder { color: var(--colorNeutralForeground4, light-dark(#707070,#999999)); }
+.disabled .editor, .disabled .editor::placeholder { color: var(--colorNeutralForegroundDisabled, light-dark(#bdbdbd,#5c5c5c)); }

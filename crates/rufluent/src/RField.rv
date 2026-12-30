@@ -85,7 +85,7 @@ fn plain_message(props: &Props) -> bool { has_message(props) && !alert(props) }
 .secondary {
   display: flex;
   margin-top: 2px;
-  color: light-dark(#616161,#adadad);
+  color: var(--colorNeutralForeground3, light-dark(#616161,#adadad));
   font-family: var(--fontFamilyBase, "Segoe UI");
   font-size: var(--fontSizeBase200, 12px);
   line-height: var(--lineHeightBase200, 16px);
@@ -95,7 +95,7 @@ fn plain_message(props: &Props) -> bool { has_message(props) && !alert(props) }
 .formField:not(.reverse):dir(rtl) .withIcon, .reverse:dir(ltr) .withIcon { justify-content: flex-end; }
 .reverse .symbol { margin-left: 4px; margin-right: -16px; }
 .symbol { margin-left: -16px; width: 12px; height: 12px; margin-right: 4px; margin-top: 2px; flex-shrink: 0; }
-.error { color: light-dark(#bc2f32,#e37d80); }
-.warning { color: light-dark(#c43501,#e9835e); }
-.success { color: light-dark(#0e700e,#54b054); }
+.error { color: var(--colorPaletteRedForeground1, light-dark(#bc2f32,#e37d80)); }
+.warning { color: var(--colorPaletteDarkOrangeForeground1, light-dark(#c43501,#e9835e)); }
+.success { color: var(--colorPaletteGreenForeground1, light-dark(#0e700e,#54b054)); }
 </style>

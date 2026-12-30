@@ -404,7 +404,7 @@ impl State {
 .field.darker:focus-within:active, .field.lighter:focus-within:active { border-color: transparent; }
 .field { --endInset: 10px; --startInset: 12px; --arrowGap: 2px; padding-right: var(--endInset); column-gap: var(--arrowGap); height: 32px; }
 .editor { padding: 0 0 0 var(--startInset); height: auto; min-height: 0; align-self: stretch; }
-.arrow { margin-left: var(--arrowGap); position: relative; display: flex; align-self: center; width: 20px; height: 20px; color: light-dark(#616161,#adadad);
+.arrow { margin-left: var(--arrowGap); position: relative; display: flex; align-self: center; width: 20px; height: 20px; color: var(--colorNeutralStrokeAccessible, light-dark(#616161,#adadad));
   outline: none; background: transparent; border: none; padding: 0; cursor: pointer; }
 .arrow:focus-visible { outline: 1px auto #101010; }
 .dropdown.keyboardOptions:focus-within :deep(.optionRing) {
@@ -419,5 +419,5 @@ impl State {
 .field.reverse { padding-right: 0; padding-left: var(--endInset); }
 .reverse .editor { padding: 0 var(--startInset) 0 0; }
 .reverse .arrow { margin-left: 0; margin-right: var(--arrowGap); }
-.disabled .arrow { color: light-dark(#bdbdbd,#5c5c5c); cursor: default; }
+.disabled .arrow { color: var(--colorNeutralForegroundDisabled, light-dark(#bdbdbd,#5c5c5c)); cursor: default; }
 </style>
