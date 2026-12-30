@@ -1,7 +1,9 @@
 <template>
-  <div class="surface" :class="{ reverse: fluent_dir === 'rtl' }" :role="surface_role" aria-modal="true" :aria-labelledby="title_id"><slot/></div>
+  <div class="surface" :class="{ reverse: fluent_dir === 'rtl' }" :role="surface_role"
+    aria-modal="true" :aria-labelledby="title_id" :aria-label="aria_label"><slot/></div>
 </template>
 <script lang="rust">
+struct Props { aria_label: Option<String> }
 struct Inject { dialog_alert: Option<bool>, fluent_dir: Option<String> }
 struct State { title_id: String }
 impl Default for State {
@@ -25,7 +27,6 @@ impl State {
   width: 100%; max-width: 600px; max-height: 100%; box-sizing: border-box;
   padding: 24px; border: 1px solid transparent; border-radius: 8px;
   background: light-dark(#ffffff,#292929); color: light-dark(#242424,#ffffff);
-  font-family: "Segoe UI"; font-size: 14px; line-height: 20px;
   box-shadow: 0 0 8px #0000001f, 0 32px 64px #00000024;
 }
 @media (prefers-color-scheme: dark) {

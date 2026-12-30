@@ -52,35 +52,42 @@ def compare(example, prefix, size, roles, boxes):
     issues = matrix.report["issues"]
     for key, (source, scale, rows) in refs.items():
         assert len(results[key]["steps"]) == 2 and all(s["ok"] for s in results[key]["steps"])
-        png = source.with_suffix(".png")
-        with Image.open(png) as web, Image.open(matrix.root / png.name) as native:
-            assert web.size == native.size == tuple(v * scale for v in size)
-            reference = web.convert("RGB")
-            diff = peak_channel(ImageChops.difference(reference, native.convert("RGB")))
-        flat = flat_errors(reference, diff)
-        regions = matrix.regions(png,scale,source,"/rows")
         layout = boxes(results[key]["steps"][0]["elements"])
-        assert len(layout) == len(rows)
-        samples = matrix.report["cases"][key] = []
-        for i,row in enumerate(rows):
-            x,y,w,h = box = [row[k] for k in ("x","y","width","height")]
-            a = layout[i]
-            dx, dy = x - a["x"], y - a["y"]
-            delta = max(abs(dx), abs(dy), abs(dx+w-a["width"]), abs(dy+h-a["height"]))
-            if delta > 1:
-                issues.append([key,i,"geometry",delta])
-            regions.append(dict(name=str(i)+"-"+row["role"],box=box,probes=[]))
-            crop = diff.crop(tuple(round(n*scale) for n in (x-4,y-4,x+w+4,y+h+4)))
-            over = sum(crop.histogram()[9:])
-            fill = flat.crop(tuple(round(n*scale) for n in (x,y,x+w,y+h)))
-            flat_count = sum(fill.histogram()[2:])
-            samples.append([over,crop.width*crop.height,crop.getextrema()[1],flat_count,fill.getextrema()[1]])
-            if flat_count:
-                issues.append([key,i,"flat",flat_count,fill.getextrema()[1]])
-            if over*100 > crop.width*crop.height:
-                issues.append([key,i,row["label"],over])
-        if sum(diff.histogram()[9:])*100 > diff.width*diff.height:
-            issues.append([key,"viewport",sum(diff.histogram()[9:])])
+        score_frame(matrix, key, source, scale, size, rows, layout)
     matrix.finish()
     print(len(issues), "issues")
     return int(bool(issues))
+
+
+def score_frame(matrix, key, source, scale, size, rows, layout):
+    issues = matrix.report["issues"]
+    png = source.with_suffix(".png")
+    with Image.open(png) as web, Image.open(matrix.root / png.name) as native:
+        assert web.size == native.size == tuple(v * scale for v in size)
+        reference = web.convert("RGB")
+        diff = peak_channel(ImageChops.difference(reference, native.convert("RGB")))
+    flat = flat_errors(reference, diff)
+    regions = matrix.regions(png,scale,source,"/rows")
+    assert len(layout) == len(rows)
+    samples = matrix.report["cases"][key] = []
+    for i,row in enumerate(rows):
+        x,y,w,h = box = [row[k] for k in ("x","y","width","height")]
+        a = layout[i]
+        dx, dy = x - a["x"], y - a["y"]
+        delta = max(abs(dx), abs(dy), abs(dx+w-a["width"]), abs(dy+h-a["height"]))
+        if delta > 1:
+            issues.append([key,i,"geometry",delta])
+        regions.append(dict(name=str(i)+"-"+row.get("role", source.stem),box=box,probes=[]))
+        area = (max(0, round((x-4)*scale)), max(0, round((y-4)*scale)),
+                min(diff.width, round((x+w+4)*scale)), min(diff.height, round((y+h+4)*scale)))
+        crop = diff.crop(area)
+        over = sum(crop.histogram()[9:])
+        fill = flat.crop(tuple(round(n*scale) for n in (x,y,x+w,y+h)))
+        flat_count = sum(fill.histogram()[2:])
+        samples.append([over,crop.width*crop.height,crop.getextrema()[1],flat_count,fill.getextrema()[1]])
+        if flat_count:
+            issues.append([key,i,"flat",flat_count,fill.getextrema()[1]])
+        if over*100 > crop.width*crop.height:
+            issues.append([key,i,row["label"],over])
+    if sum(diff.histogram()[9:])*100 > diff.width*diff.height:
+        issues.append([key,"viewport",sum(diff.histogram()[9:])])

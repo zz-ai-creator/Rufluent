@@ -126,9 +126,9 @@ impl State {
   box-sizing: border-box;
   max-width: 240px;
   cursor: default;
-  font-family: "Segoe UI";
-  font-size: 12px;
-  line-height: 16px;
+  font-family: var(--fontFamilyBase, "Segoe UI");
+  font-size: var(--fontSizeBase200, 12px);
+  line-height: var(--lineHeightBase200, 16px);
   border-radius: 4px;
   border: 1px solid transparent;
   padding: 4px 11px 6px 11px;

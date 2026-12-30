@@ -1,0 +1,69 @@
+<template>
+  <RFluentProvider class="column" :class="{ custom: custom }">
+    <div class="row">
+      <RAvatarGroup :size="24" aria-label="Readers 24">
+        <RAvatarGroupPopover :count="2"><li><RAvatarGroupItem name="Alex"/></li></RAvatarGroupPopover>
+      </RAvatarGroup>
+      <RAvatarGroup :size="28" aria-label="Readers 28">
+        <RAvatarGroupPopover :count="3"><li><RAvatarGroupItem name="Alex"/></li></RAvatarGroupPopover>
+      </RAvatarGroup>
+      <RAvatarGroup :size="32" aria-label="Readers 32">
+        <RAvatarGroupPopover :count="4"><li><RAvatarGroupItem name="Alex"/></li></RAvatarGroupPopover>
+      </RAvatarGroup>
+      <RAvatarGroup :size="48" aria-label="Readers 48">
+        <RAvatarGroupPopover :count="5"><li><RAvatarGroupItem name="Alex"/></li></RAvatarGroupPopover>
+      </RAvatarGroup>
+      <RAvatarGroup :size="72" aria-label="Readers 72">
+        <RAvatarGroupPopover :count="6"><li><RAvatarGroupItem name="Alex"/></li></RAvatarGroupPopover>
+      </RAvatarGroup>
+      <RAvatarGroup :size="120" aria-label="Readers 120">
+        <RAvatarGroupPopover :count="7"><li><RAvatarGroupItem name="Alex"/></li></RAvatarGroupPopover>
+      </RAvatarGroup>
+    </div>
+    <div class="row">
+      <RMenu>
+        <template #trigger>Menu</template>
+        <div>File actions</div>
+      </RMenu>
+      <RPopover aria-label="Status" positioning="below-start">
+        <template #trigger>Status</template>
+        <div>File details</div>
+      </RPopover>
+      <RTooltip relationship="description" content="Save a copy">
+        <template #default="tip"><RButton v-bind="tip">Save</RButton></template>
+      </RTooltip>
+      <RButton @click="show_dialog()">Dialog</RButton>
+      <RButton @click="show_drawer()">Drawer</RButton>
+    </div>
+    <RDialog v-model:open="dialog">
+      <RDialogSurface aria-label="Report"><div>Report ready</div></RDialogSurface>
+    </RDialog>
+    <ROverlayDrawer v-model:open="drawer" aria-label="Files">
+      <div>Project files</div>
+    </ROverlayDrawer>
+  </RFluentProvider>
+</template>
+<script lang="rust">
+use rufluent::views::{RFluentProvider, RAvatarGroup, RAvatarGroupPopover, RAvatarGroupItem,
+    RMenu, RPopover, RTooltip, RButton, RDialog, RDialogSurface, ROverlayDrawer};
+struct Props { custom: Option<bool> }
+#[derive(Default)]
+struct State { dialog: bool, drawer: bool }
+impl State {
+    fn show_dialog(&mut self) { self.dialog = true; }
+    fn show_drawer(&mut self) { self.drawer = true; }
+}
+</script>
+<style scoped>
+.column { display: flex; flex-direction: column; gap: 24px; height: 208px; }
+.row { display: flex; align-items: center; gap: 16px; }
+.column.custom {
+  --fontFamilyBase: Arial;
+  --fontSizeBase100: 11px; --lineHeightBase100: 16px;
+  --fontSizeBase200: 14px; --lineHeightBase200: 18px;
+  --fontSizeBase300: 16px; --lineHeightBase300: 24px;
+  --fontSizeBase400: 18px; --lineHeightBase400: 26px;
+  --fontSizeBase500: 22px; --lineHeightBase500: 30px;
+  --fontSizeBase600: 26px; --lineHeightBase600: 34px;
+}
+</style>

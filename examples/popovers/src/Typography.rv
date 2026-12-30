@@ -1,0 +1,17 @@
+<template>
+  <window title="Overlay typography" width="680px" height="520px">
+    <RFluentProvider class="page">
+      <TypeRow/>
+      <TypeRow :custom="true"/>
+    </RFluentProvider>
+  </window>
+</template>
+<script lang="rust">
+use rufluent::views::RFluentProvider;
+use crate::views::TypeRow;
+#[derive(Default)]
+struct State {}
+</script>
+<style scoped>
+.page { display: flex; flex-direction: column; height: 100%; gap: 40px; padding: 32px; box-sizing: border-box; }
+</style>

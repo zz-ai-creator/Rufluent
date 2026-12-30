@@ -21,10 +21,6 @@ struct State {}
   border: 1px solid transparent;
   border-radius: 4px;
   padding: 4px;
-  font-family: "Segoe UI";
-  font-size: 14px;
-  font-weight: 400;
-  line-height: 20px;
   background: light-dark(#ffffff,#292929);
   color: light-dark(#242424,#ffffff);
   --key: light-dark(#0000001f,#0000003d);

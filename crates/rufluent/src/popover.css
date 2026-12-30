@@ -13,10 +13,6 @@
   border-radius: 4px;
   color: light-dark(#242424,#ffffff);
   background: var(--fill);
-  font-family: "Segoe UI";
-  font-size: 14px;
-  line-height: 20px;
-  font-weight: 400;
   filter: drop-shadow(0 0 2px #0000001f) drop-shadow(0 8px 16px #00000024);
 }
 .surface[data-size="small"] { padding: 12px; --edge: 8.46875px; --half: -4.242px; }

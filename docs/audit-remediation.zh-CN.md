@@ -148,6 +148,13 @@ Ruvis 最后一轮全特性定向测试 645 过、26 忽略，ui-core 111 过。
 - 在 tools/reference 运行 `node nav_type.cjs` 后，根目录执行 `python -B tools/nav_type.py "$CLI" git "$REFERENCE"`。见 `target/rust/integration932/type1392/nav-receipt.json`。实链核实及离线复算通过，工具 319 项、库 28 项、格式、严格 Clippy 与设计审计通过。
 - 剩余 6 份固定字体均在弹层和侧栏组，Gallery 历史 54 区尚未按新宿主复验。
 
+### 1392 弹层及头像计数
+
+- 此前剩余 6 份组件固定字体声明已移除。头像计数和提示文字取排版令牌，菜单、气泡、对话框、抽屉按 Fluent 继承上文。17 份声明均已处理，验收仍保留下面的阴影差异。
+- 初版无标题的示例未提供可访问名称，模态打开报 RV9401。原 44 场中 28 张出图，调试开关 RUVUE_CAPTURE_OFFLINE 逐场复制视图，汇总时达到约 17 GB，手动停止并保留残件。单场原诊断在 type1392/dialog1。补齐标准 aria-label 和内层模态名称传递后，复查 Chrome 44 张图与原图 SHA256 均相同。取消额外调试数据复制，使用原图完整计分，保留标题引用优先。
+- 原图为 Fluent 9.75.0，浅暗和两倍率、标准和自定义主题。44 场 204 步、1 个实链宿主，88 区布局均通过，区域外扩 4px 后峰值 3。严格报告及复算均有 **1 条平色失败**。dark-2-DialogSurface-0 的 (81,586)、(1278,586) 在圆角外的阴影带，Chrome 灰度 17，原生 15。暂归 Ruvis 栅格待查，不减小计分范围。另记录 Ruvue 拒绝菜单开关的 line-height 为 0，Ruvis 文字样式同样拒绝，需先处理底层。未将这两项归为通过。
+- 在 tools/reference 运行 `node overlay_type.cjs`，根目录运行 `python -B tools/overlay_type.py "$CLI" git "$REFERENCE"`。本机 `target/rust/integration932/type1392/overlay-receipt.json` 关联原输入、重新采集的哈希、失败明细和实链。门禁 319 项工具、28 项库、格式、严格 Clippy 与设计审计通过。
+
 ## 核对资料
 
 - 本地审计底稿在 `target/rust/integration932/audit1387/`。定向复验的 `archive/receipt.json`、`gallery/receipt.json`、`picker/`、`widgets/`、`drawer/`、`disclosure/` 和各轮日志均在 `fix1388/`。早期失败保留，未用诊断回算代替首次结果。
