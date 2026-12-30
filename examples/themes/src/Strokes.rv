@@ -1,0 +1,67 @@
+<template>
+  <window title="Shared strokes" width="688px" height="480px">
+    <RFluentProvider>
+      <div class="board" :class="{ custom: custom }">
+        <button class="switch" @click="toggle()">Theme</button>
+        <div class="colors">
+          <RColorArea saturation-label="Saturation" value-label="Brightness"/>
+          <RAlphaSlider aria-label="Opacity"/>
+          <RColorSlider aria-label="Hue"/>
+        </div>
+        <div class="tags">
+          <RImage src="./tile.svg" alt="Tile" :width="48" :height="40" :bordered="true"/>
+          <RTag appearance="outline">Paper</RTag>
+          <RTag appearance="outline" disabled>Locked</RTag>
+          <RInteractionTag>
+            <RInteractionTagPrimary has-secondary-action>Open</RInteractionTagPrimary>
+            <RInteractionTagSecondary aria-label="Remove open"/>
+          </RInteractionTag>
+          <RInteractionTag appearance="outline">
+            <RInteractionTagPrimary has-secondary-action>Print</RInteractionTagPrimary>
+            <RInteractionTagSecondary aria-label="Remove print"/>
+          </RInteractionTag>
+          <RInteractionTag appearance="brand">
+            <RInteractionTagPrimary has-secondary-action>Plan</RInteractionTagPrimary>
+            <RInteractionTagSecondary aria-label="Remove plan"/>
+          </RInteractionTag>
+          <RInteractionTag appearance="outline" disabled>
+            <RInteractionTagPrimary has-secondary-action>Read</RInteractionTagPrimary>
+            <RInteractionTagSecondary aria-label="Remove read"/>
+          </RInteractionTag>
+        </div>
+        <RFluentProvider class="mirror" dir="rtl">
+          <div :class="{ custom: custom }">
+            <RInteractionTag>
+              <RInteractionTagPrimary has-secondary-action>Save</RInteractionTagPrimary>
+              <RInteractionTagSecondary aria-label="Remove save"/>
+            </RInteractionTag>
+          </div>
+        </RFluentProvider>
+      </div>
+    </RFluentProvider>
+  </window>
+</template>
+<script lang="rust">
+use rufluent::views::{RAlphaSlider, RColorArea, RColorSlider, RFluentProvider, RImage,
+    RInteractionTag, RInteractionTagPrimary, RInteractionTagSecondary, RTag};
+struct State { custom: bool }
+impl Default for State {
+    fn default() -> Self { Self { custom: true } }
+}
+impl State {
+    fn toggle(&mut self) { self.custom = !self.custom; }
+}
+</script>
+<style scoped>
+.board { position: relative; height: 480px; }
+.custom {
+  --colorNeutralStroke1: #c81483;
+  --colorNeutralForeground4: #16835f;
+  --colorNeutralStrokeDisabled: #ab6720;
+  --colorBrandStroke2: #006ac8;
+}
+.switch { position: absolute; top: 16px; left: 32px; width: 112px; height: 32px; }
+.colors { position: absolute; left: 32px; top: 80px; width: 300px; display: flex; flex-direction: column; gap: 8px; }
+.tags { position: absolute; left: 400px; top: 48px; display: flex; flex-direction: column; align-items: flex-start; gap: 16px; }
+.mirror { position: absolute; left: 400px; top: 392px; width: 240px; display: flex; }
+</style>

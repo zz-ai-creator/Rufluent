@@ -12,7 +12,7 @@ def edges(box):
 
 
 def score(matrix, result, key, scale, source, actions, frames, *, size, find_parts, probes,
-          extra_regions=None):
+          extra_regions=None, transformed=()):
     steps = result["steps"]
     assert result["behavior"] == "rust" and not result["requiresVm"]
     assert len(steps) == len(actions) and all(s["ok"] for s in steps)
@@ -31,12 +31,15 @@ def score(matrix, result, key, scale, source, actions, frames, *, size, find_par
         for row in rows:
             name = row["name"]
             x, y, w, h = row["box"]
-            actual = parts[name]["layoutBounds"]
+            # getBoundingClientRect includes CSS transforms, layoutBounds does not.
+            field = "bounds" if name in transformed else "layoutBounds"
+            actual = parts[name][field]
             native = edges([actual[k] for k in ("x", "y", "width", "height")])
             dx = max(abs(a-b) for a, b in zip(native, edges(row["box"])))
-            metrics["layout"][name] = dx
+            metric = "draw" if field == "bounds" else "layout"
+            metrics.setdefault(metric, {})[name] = dx
             if dx > 1:
-                issues.append([web.stem, name, "layout", dx])
+                issues.append([web.stem, name, metric, dx])
             zones.append(dict(name=name, box=row["box"], probes=probes(row)))
             rect = tuple(round(v * scale) for v in (x, y, x+w, y+h))
             crop = diff.crop(rect)

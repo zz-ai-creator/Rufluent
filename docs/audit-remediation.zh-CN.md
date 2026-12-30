@@ -877,6 +877,14 @@ d693937 复核后，50 份文件 233 处降至 46 份 208 处。文字与图标 
 - 首组为 4 个文件的 6 处中性描边，涉及 6 个入口。先区分滑块、色区、图像与标签各自的边框语义和触发条件，再按相同用途验证。组件整体验收计数未改变。
 - `target/rust/integration932/type1392` 内的 `component-progress-1469.csv` 和同名 HTML 支持按入口查进度。另存 `coverage378.json`、`theme-groups-1469.csv`、`candidates379.json`、`batches379.json`、`theme-priorities-1469.csv`。排序表 SHA256 `0a1e7fae61d8b7b8799ef1055c40006c89ea2a92c58dc9c02edb454fea0d9d63`。
 
+### 1470 中性描边、滑块手柄及相邻标签边界
+
+- **Rufluent**　React 的 `colorNeutralStroke1` 对应 6 处中性边框与分隔线。色区与共用滑块的手柄外圈使用 `colorNeutralForeground4`。品牌交互标签的分隔线使用 `colorBrandStroke2`，禁用描边标签保留细框和透明背景。独立 AlphaSlider 未提供颜色时按 React `createHsvColor({})` 取明度 0，保留显式值和上下文优先级。外部透明纹理未加载，验收范围为离线模式。
+- **工具**　用同一 React 9.75.0 页面覆盖默认、禁用、品牌和左右方向，4 路 72 步 12 帧。参考采集等待 AlphaSlider 两个插槽均挂载，避免把复用 ColorSlider 样式的节点计两次。依照原滑块验收，平移手柄按绘制框对照浏览器外接矩形，其余按布局框，报告分列，新增两类定位均故意偏移的测试。保留原框、外扩、平色、整窗与切回判定。377 项工具测试通过，接口、设计、文字和目录检查通过。
+- **真实复验**　335 → 13 条，原框 151 → 9，外扩与整窗 184 → 4，无新增失败区域。192 个布局框、36 个手柄绘制框和 144 个带平色采样的区域全部精确相同，整窗累计超 8 点 364460 → 838。原树与新树 900 个节点按序核对，4 对切回图逐字节相同。剩余 13 条均在 1× 下的 Print、Read 副按钮，涉及 5 帧，区域有重叠。标准暗色 1× 的 Print 原框仍有 12 点，组仍为失败。
+- **Ruvis 未结**　同源 `libruvis-4192b781a33b125e.rlib` 在纯 Scene 中绘制 128 个独立盒，Chrome 159 同几何 CSS 板五连稳定。1× 的 48 个混合圆角盒均有超 8 点，峰 63，16 个方角或统一圆角盒峰至多 1。2× 全 64 个盒峰至多 1。按真实小数起点及相邻上下边线对照，普通盒外围 4 CSS px 在各自组件图上峰至多 1。原始整区继续评分。重点核对 `skia_cpu/retained.rs` 的 `solid_border`，当前一物理像素的混合半径边框走距离场，较厚时走弦网格。未加上层几何补偿，未改 Skia。后续按通用细边机制验证各半径、镜像与相邻边反例。
+- **证据**　`target/rust/strokes-` 下参考后缀 `web-JE9wfw`，原采集 `1d405qva`、改前评分 `wsslzjhm`、改后 `94la_idp`、离线复算 `ccp68pxi`。主线依赖与 1469 相同，宿主 `d056c481969c1e0530897af9213f91da`，7 库链接及 ICU 已核。材料在 `target/rust/integration932/type1392/{verify386.json,geometry391.cjs,geometry392.rs,geometry393.json,tool394.log,delta395.json}`，摘要 SHA256 `f6b7f64260599f889f0a78573e966d4c9f3277b80619ef7e875030fc6f5eb0f4`。
+
 ## 核对资料
 
 - 本地审计底稿在 `target/rust/integration932/audit1387/`。定向复验的 `archive/receipt.json`、`gallery/receipt.json`、`picker/`、`widgets/`、`drawer/`、`disclosure/` 和各轮日志均在 `fix1388/`。早期失败保留，未用诊断回算代替首次结果。

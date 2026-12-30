@@ -115,7 +115,7 @@ fn color(props: &Props, ctx: &Inject) -> String {
         props
             .value
             .or(ctx.picker_value)
-            .unwrap_or(1.0)
+            .unwrap_or(0.0)
             .clamp(0.0, 1.0),
     )
 }
@@ -143,7 +143,7 @@ fn gradient(props: &Props, ctx: &Inject) -> String {
 </script>
 <style scoped src="./color-slider.css"></style>
 <style scoped>
-.rail { box-sizing: content-box; left: -1px; border: 1px solid light-dark(#d1d1d1,#666666); }
+.rail { box-sizing: content-box; left: -1px; border: 1px solid var(--colorNeutralStroke1, light-dark(#d1d1d1,#666666)); }
 .vertical .rail { top: -1px; }
 .thumb { background-color: var(--colorNeutralBackground1); }
 .rim { position: absolute; inset: 0; box-sizing: border-box; border: 2px solid var(--colorNeutralBackground1); border-radius: 10000px; }

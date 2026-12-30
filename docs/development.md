@@ -529,6 +529,8 @@ Run `node foreground_themes.cjs` in `tools/reference`, then `python -B tools/for
 
 Run `node nav_tokens.cjs` in `tools/reference`, then `python -B tools/nav_tokens.py <cli> git <reference-directory>` at the repository root. The [navigation example](../examples/themes/src/NavTokens.rv) switches from custom colors to standard colors and back. Check both halves of the split item while pressed, the static item on hover, the visible selection stripe and its clipped counterpart in the drawer. Each run also scores the full viewport.
 
+Run `node strokes.cjs` in `tools/reference`, then `python -B tools/strokes.py <cli> git <reference-directory>` at the repository root. The [border example](../examples/themes/src/Strokes.rv) checks slider rails and thumbs, a color area, a bordered image, and tags with neutral, disabled and brand strokes. The page runs offline. The remote transparency texture is unavailable. Compare translated thumbs by their painted bounds and keep layout bounds for the other slots.
+
 ### RBadge
 
 Use `<RBadge appearance="tint" color="success">Ready</RBadge>` for noninteractive status text. The default is filled, brand, medium and circular. The [consumer](../examples/badges/src/App.rv) covers the 32 appearance and color pairs, all six sizes in three shapes and the default. Use the `#icon` slot for an optional leading icon, or set `icon-position="after"` for a trailing icon. The 16 additional samples cover both orders, an icon alone and text alongside an icon. Forced colors remain unverified.

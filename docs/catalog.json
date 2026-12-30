@@ -338,7 +338,8 @@
     },
     "RAlphaSlider": {
       "examples": [
-        "examples/color-sliders/src/Alpha.rv"
+        "examples/color-sliders/src/Alpha.rv",
+        "examples/themes/src/Strokes.rv"
       ],
       "gallery": [
         "apps/gallery/src/App.rv"
@@ -1147,7 +1148,8 @@
       "examples": [
         "examples/color-sliders/src/Area.rv",
         "examples/color-sliders/src/AreaLocked.rv",
-        "examples/themes/src/FocusTokens.rv"
+        "examples/themes/src/FocusTokens.rv",
+        "examples/themes/src/Strokes.rv"
       ],
       "gallery": [
         "apps/gallery/src/App.rv"
@@ -1176,7 +1178,8 @@
         "examples/color-sliders/src/Locked.rv",
         "examples/color-sliders/src/Standalone.rv",
         "examples/color-sliders/src/Vertical.rv",
-        "examples/themes/src/FocusTokens.rv"
+        "examples/themes/src/FocusTokens.rv",
+        "examples/themes/src/Strokes.rv"
       ],
       "gallery": [
         "apps/gallery/src/App.rv"
@@ -1956,6 +1959,7 @@
         "examples/themes/src/Menus.rv",
         "examples/themes/src/NavTokens.rv",
         "examples/themes/src/Status.rv",
+        "examples/themes/src/Strokes.rv",
         "examples/themes/src/Surfaces.rv",
         "examples/toast/src/App.rv",
         "examples/toast/src/Direction.rv",
@@ -2033,7 +2037,8 @@
     "RImage": {
       "examples": [
         "examples/images/src/App.rv",
-        "examples/themes/src/Elevation.rv"
+        "examples/themes/src/Elevation.rv",
+        "examples/themes/src/Strokes.rv"
       ],
       "gallery": [
         "apps/gallery/src/App.rv"
@@ -2120,7 +2125,8 @@
         "examples/tags/src/Compact.rv",
         "examples/tags/src/Controlled.rv",
         "examples/tags/src/Removal.rv",
-        "examples/tags/src/TagColumn.rv"
+        "examples/tags/src/TagColumn.rv",
+        "examples/themes/src/Strokes.rv"
       ],
       "gallery": [
         "apps/gallery/src/App.rv"
@@ -2134,7 +2140,8 @@
         "examples/tags/src/Compact.rv",
         "examples/tags/src/Controlled.rv",
         "examples/tags/src/Removal.rv",
-        "examples/tags/src/TagColumn.rv"
+        "examples/tags/src/TagColumn.rv",
+        "examples/themes/src/Strokes.rv"
       ],
       "gallery": [
         "apps/gallery/src/App.rv"
@@ -2147,7 +2154,8 @@
         "examples/tags/src/App.rv",
         "examples/tags/src/Compact.rv",
         "examples/tags/src/Removal.rv",
-        "examples/tags/src/TagColumn.rv"
+        "examples/tags/src/TagColumn.rv",
+        "examples/themes/src/Strokes.rv"
       ],
       "gallery": [
         "apps/gallery/src/App.rv"
@@ -3634,7 +3642,8 @@
         "examples/tags/src/Removal.rv",
         "examples/tags/src/TagColumn.rv",
         "examples/themes/src/FocusTokens.rv",
-        "examples/themes/src/Foregrounds.rv"
+        "examples/themes/src/Foregrounds.rv",
+        "examples/themes/src/Strokes.rv"
       ],
       "gallery": [
         "apps/gallery/src/App.rv"

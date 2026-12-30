@@ -30,7 +30,7 @@ fn image_height(props: &Props) -> String {
 .image { display: inline-block; box-sizing: border-box; border-radius: 0; }
 .block { width: 100%; }
 .full { width: 100%; height: 100%; }
-.bordered { border: 1px solid light-dark(#d1d1d1,#666666); }
+.bordered { border: 1px solid var(--colorNeutralStroke1, light-dark(#d1d1d1,#666666)); }
 .shadow {
   box-shadow: var(--shadow4, 0 0 2px light-dark(#0000001f,#0000003d), 0 2px 4px light-dark(#00000024,#00000047));
 }

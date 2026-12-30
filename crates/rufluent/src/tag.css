@@ -17,11 +17,15 @@
 }
 .tag[data-size="small"], .tag[data-size="extra-small"] { height: 24px; padding: 0 5px; font-size: var(--fontSizeBase200, 12px); line-height: var(--lineHeightBase200, 16px); }
 .tag[data-size="extra-small"] { height: 20px; }
-[data-appearance="outline"] { background: transparent; border-color: light-dark(#d1d1d1,#666666); }
+[data-appearance="outline"] { background: transparent; border-color: var(--colorNeutralStroke1, light-dark(#d1d1d1,#666666)); }
 [data-appearance="brand"] { background: light-dark(#ebf3fc,#082338); color: light-dark(#115ea3,#62abf5); }
 .round { border-radius: 10000px; }
 .chosen { color: white; background: light-dark(#0f6cbd,#115ea3); border-color: light-dark(#0f6cbd,#479ef5); }
-.tag:disabled, .tag.inactive { color: light-dark(#bdbdbd,#5c5c5c); background: light-dark(#f0f0f0,#141414); }
+.tag:disabled, .tag.inactive { color: var(--colorNeutralForegroundDisabled, light-dark(#bdbdbd,#5c5c5c)); background: var(--colorNeutralBackgroundDisabled, light-dark(#f0f0f0,#141414)); }
+.tag[data-appearance="outline"]:disabled, .tag[data-appearance="outline"].inactive {
+  background: var(--colorSubtleBackground, transparent);
+  border-color: var(--colorNeutralStrokeDisabled, light-dark(#e0e0e0,#424242));
+}
 .labels { display: flex; flex-direction: column; padding: 0 2px 2px; }
 .pair { padding-bottom: 2px; gap: 1px; flex-shrink: 0; }
 .title { white-space: nowrap; }
@@ -41,8 +45,10 @@ button.primary.split.reverse { border-left-width: 0; border-top-left-radius: 0; 
 button.primary.split:not(.reverse)[data-size="small"], button.primary.split:not(.reverse)[data-size="extra-small"] { padding-right: 6px; }
 button.primary.split.reverse[data-size="small"], button.primary.split.reverse[data-size="extra-small"] { padding-left: 6px; }
 button.tag.secondary { padding: 0; width: 32px; border-top-width: 0; border-bottom-width: 0; }
-button.secondary:not(.reverse) { border-top-left-radius: 0; border-bottom-left-radius: 0; border-left-color: light-dark(#d1d1d1,#666666); }
-button.secondary.reverse { border-top-right-radius: 0; border-bottom-right-radius: 0; border-right-color: light-dark(#d1d1d1,#666666); }
+button.secondary:not(.reverse) { border-top-left-radius: 0; border-bottom-left-radius: 0; border-left-color: var(--colorNeutralStroke1, light-dark(#d1d1d1,#666666)); }
+button.secondary.reverse { border-top-right-radius: 0; border-bottom-right-radius: 0; border-right-color: var(--colorNeutralStroke1, light-dark(#d1d1d1,#666666)); }
+button.secondary[data-appearance="brand"]:not(.reverse) { border-left-color: var(--colorBrandStroke2, light-dark(#b4d6fa,#0e4775)); }
+button.secondary[data-appearance="brand"].reverse { border-right-color: var(--colorBrandStroke2, light-dark(#b4d6fa,#0e4775)); }
 button.tag.secondary[data-appearance="outline"] { border-top-width: 1px; border-bottom-width: 1px; }
 button.secondary.chosen:not(.reverse) { border-left-color: white; }
 button.secondary.chosen.reverse { border-right-color: white; }

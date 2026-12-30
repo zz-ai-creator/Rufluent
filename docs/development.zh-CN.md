@@ -489,6 +489,8 @@ python tools/inputs.py ../Ruvue/target/debug/ruvue.exe git <reference> --textare
 
 在 `tools/reference` 运行 `node nav_tokens.cjs`，用输出目录在仓库根目录运行 `python -B tools/nav_tokens.py <cli> git <参考目录>`。[导航示例](../examples/themes/src/NavTokens.rv) 从自定义颜色切到标准颜色再切回，分别核对分拆项两侧按下、静态项悬停、选中指示条和抽屉裁剪区，保留整窗评分。
 
+在 `tools/reference` 运行 `node strokes.cjs`，用输出目录在仓库根目录运行 `python -B tools/strokes.py <cli> git <参考目录>`。[描边示例](../examples/themes/src/Strokes.rv) 核对滑块轨道、手柄、色区、带框图像、标签外框和左右两侧的分隔线。浏览器离线运行，未加载远程透明度纹理。平移后的手柄对照绘制框，其余插槽对照布局框。
+
 ### RBadge
 
 使用 `<RBadge appearance="tint" color="success">Ready</RBadge>` 展示非交互状态。默认使用品牌色、中等尺寸、实心和圆形。[独立示例](../examples/badges/src/App.rv)覆盖 32 个外观与颜色组合、6 种尺寸与 3 种形状的组合，以及默认值。使用 `#icon` 插槽添加前置图标，设置 `icon-position="after"` 可后置。另有 16 个样本覆盖前后位置、仅图标及图文组合。系统强制颜色仍待验证。

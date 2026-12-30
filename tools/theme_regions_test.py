@@ -9,6 +9,24 @@ from theme_regions import score
 
 
 class ThemeRegionsTest(unittest.TestCase):
+    def test_transformed_and_untransformed_boxes_are_checked_separately(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            web = root / "rest.png"
+            Image.new("RGB", (20, 20)).save(web)
+            matrix = SimpleNamespace(root=root, report=dict(issues=[], cases={}),
+                                     regions=lambda *args: [])
+            box = dict(x=2, y=0, width=10, height=10)
+            node = {"layoutBounds": box, "bounds": dict(box, x=5)}
+            rows = [dict(name=name, box=[0, 0, 10, 10]) for name in ("rail", "thumb")]
+            score(matrix, dict(behavior="rust", requiresVm=False,
+                               steps=[dict(ok=True, elements=[]), dict(ok=True)]),
+                  "test", 1, root / "ref.json", [{"tree": True}, {"screenshot": web.name}],
+                  [(web, rows)], size=(20, 20), find_parts=lambda _: dict(rail=node, thumb=node),
+                  probes=lambda _: [], transformed=("thumb",))
+            self.assertEqual(matrix.report["issues"], [
+                ["rest", "rail", "layout", 2], ["rest", "thumb", "draw", 5]])
+
     def test_state_pointers_and_clipped_probe(self):
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)

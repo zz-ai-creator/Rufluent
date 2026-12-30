@@ -224,12 +224,12 @@ impl State {
 }
 </script>
 <style scoped>
-.area { position: relative; min-width: 300px; min-height: 300px; box-sizing: border-box; border: 1px solid light-dark(#d1d1d1,#666666); border-radius: 4px; margin-bottom: 6px; }
+.area { position: relative; min-width: 300px; min-height: 300px; box-sizing: border-box; border: 1px solid var(--colorNeutralStroke1, light-dark(#d1d1d1,#666666)); border-radius: 4px; margin-bottom: 6px; }
 .white, .black { position: absolute; inset: 0; pointer-events: none; border-radius: 3px; }
 .white { background-image: linear-gradient(to right, #ffffff, transparent); }
 .black { background-image: linear-gradient(to bottom, transparent, #000000); }
 .square, .square .white, .square .black { border-radius: 0; }
-.thumb { position: absolute; box-sizing: content-box; width: 20px; height: 20px; pointer-events: none; border: 1px solid light-dark(#707070,#999999); border-radius: 10000px; box-shadow: var(--shadow4); transform: translate(-50%, -50%); }
+.thumb { position: absolute; box-sizing: content-box; width: 20px; height: 20px; pointer-events: none; border: 1px solid var(--colorNeutralForeground4, light-dark(#707070,#999999)); border-radius: 10000px; box-shadow: var(--shadow4); transform: translate(-50%, -50%); }
 .thumb::before { position: absolute; content: ""; inset: 0; border-radius: 10000px; border: 2px solid var(--colorNeutralBackground1); box-sizing: border-box; }
 .thumb:focus-within { border-color: transparent; outline: 2px solid var(--colorStrokeFocus2, light-dark(#000000,#ffffff)); outline-offset: -1px; }
 input { position: absolute; top: 0; left: 0; width: 100%; height: 100%; margin: 0; padding: 0; opacity: 0; pointer-events: none; }

@@ -7,7 +7,7 @@
 .square { border-radius: 0; }
 .thumb {
   position: absolute; box-sizing: content-box; width: 20px; height: 20px;
-  transform: translate(-50%, -50%); border: 1px solid light-dark(#707070,#999999);
+  transform: translate(-50%, -50%); border: 1px solid var(--colorNeutralForeground4, light-dark(#707070,#999999));
   border-radius: 10000px; box-shadow: var(--shadow4); pointer-events: none;
 }
 .range:focus-visible ~ .thumb { border: 2px solid var(--colorStrokeFocus2, light-dark(#000000,#ffffff)); outline: 2px solid transparent; }
