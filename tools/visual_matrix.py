@@ -30,6 +30,8 @@ class VisualMatrix:
         parser.add_argument("cli", type=Path)
         parser.add_argument("renderer", type=Path)
         parser.add_argument("reference", type=Path)
+        parser.add_argument("--pixel-grid", choices=("logical", "device"),
+                            help="Match page-only DPR emulation or a scaled display")
         parser.add_argument("--recheck", type=Path, help="Check existing evidence without running the CLI")
         self.args = parser.parse_args(argv)
         self.package = "rufluent-" + example
@@ -65,6 +67,8 @@ class VisualMatrix:
         else:
             scenario.write_text(json.dumps(actions), encoding="utf-8")
         job = dict(id=key, theme=theme, scale=scale, scenario=str(scenario))
+        if self.args.pixel_grid:
+            job["pixelGrid"] = self.args.pixel_grid
         if motion:
             job["motion"] = motion
         self.jobs.append(job)

@@ -51,13 +51,29 @@ async function run() {
   fs.mkdirSync('../../target/rust', {recursive:true})
   const root = fs.mkdtempSync('../../target/rust/dropdown-narrow-web-')
   console.log(root)
-  const browser = await chromium.launch({channel:'chrome', headless:true})
+  const scales = [1, 1.25, 1.5]
+  if (process.argv.includes('--device-grid')) {
+    let expectedBrowser
+    for (const scale of scales) expectedBrowser = await collect(root, [scale], 'device', expectedBrowser)
+  } else {
+    await collect(root, scales, 'logical')
+  }
+}
+
+async function collect(root, scales, pixelGrid, expectedBrowser) {
+  const processScale = pixelGrid === 'device' ? scales[0] : 1
+  const args = ['--force-device-scale-factor=' + processScale]
+  const browser = await chromium.launch({channel:'chrome', headless:true, args})
   try {
-    for (const theme of ['light','dark']) for (const scale of [1, 1.25, 1.5]) {
+    const browserVersion = browser.version()
+    assert(browserVersion)
+    if (expectedBrowser !== undefined) assert.equal(browserVersion, expectedBrowser)
+    for (const theme of ['light','dark']) for (const scale of scales) {
       const key = theme + '-' + scale
       const page = await browser.newPage({
         locale:'en-US', viewport:{width:736, height:336}, deviceScaleFactor:scale, reducedMotion:'reduce',
       })
+      assert.equal(await page.evaluate(() => window.devicePixelRatio), scale)
       await page.setContent('<!doctype html><body style="margin:0"><div id="app"></div></body>')
       await page.evaluate(dark => window.dark = dark, theme === 'dark')
       await page.addScriptTag({content:code})
@@ -95,10 +111,11 @@ async function run() {
         if (index >= 14) assert(state.controls.every(control => control.value === 'Auto'))
         states.push({action, hashes, ...state})
       }
-      fs.writeFileSync(root+'/'+key+'.json', JSON.stringify({version, browser:browser.version(), states}))
+      fs.writeFileSync(root+'/'+key+'.json', JSON.stringify({version, browser:browserVersion, pixelGrid, states}))
       console.log(key, states.length)
       await page.close()
     }
+    return browserVersion
   } finally {
     await browser.close()
   }

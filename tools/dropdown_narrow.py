@@ -1,4 +1,5 @@
 """Compare public width overrides and a keyboard-operated dropdown inside a scroller."""
+import hashlib
 import json
 
 from PIL import Image, ImageChops
@@ -8,6 +9,7 @@ from visual_matrix import VisualMatrix, digest
 
 
 WIDTHS = (250, 180, 108, 96)
+PROFILES = [(theme, scale) for theme in ("light", "dark") for scale in (1, 1.25, 1.5)]
 ACTIONS = ["start", "Tab", *(["Enter"]*5), "wheel", *(["Tab"]*4),
            "Enter", "ArrowDown", "Enter", "Enter", "ArrowUp", "Escape"]
 TITLES = ["English (system language)", "简体中文（使用系统语言）", "繁體中文（使用系統語言）",
@@ -42,11 +44,49 @@ def verify_reference(states):
             assert [o["selected"] for o in popup["options"]] == [i < 14, i >= 14]
 
 
-def collect(matrix, theme, scale):
+def read_references(matrix):
+    """Keep unmarked archives intact. A marked capture identifies the entire batch."""
+    profiles = {}
+    hashes = {}
+    browser = None
+    for theme, scale in PROFILES:
+        key = f"{theme}-{scale}"
+        source = matrix.args.reference / f"{key}.json"
+        raw = source.read_bytes()
+        reference = json.loads(raw)
+        assert reference["version"] == "9.75.0"
+        profiles[key] = reference
+        if "pixelGrid" not in reference:
+            continue
+        grid = reference["pixelGrid"]
+        if grid not in ("logical", "device") or grid != matrix.args.pixel_grid:
+            raise ValueError(f"Reference grid mismatch in {key}. Set --pixel-grid to match the capture")
+        version = reference.get("browser")
+        if not isinstance(version, str) or not version.strip() or (browser is not None and version != browser):
+            raise ValueError(f"Missing or inconsistent browser version in {key}")
+        browser = version
+        hashes[source.name] = hashlib.sha256(raw).hexdigest()
+    if hashes:
+        if len(hashes) != len(PROFILES):
+            raise ValueError("Cannot mix marked and unmarked dropdown references")
+        matrix.report["reference"] = dict(pixelGrid=matrix.args.pixel_grid, browser=browser, hashes=hashes)
+    previous = matrix.root / "report.json"
+    if matrix.args.recheck and (hashes or previous.exists()):
+        if json.loads(previous.read_bytes()).get("reference") != matrix.report.get("reference"):
+            raise ValueError("Dropdown reference changed since capture")
+    return profiles
+
+
+def check_reference_files(matrix):
+    for name, expected in matrix.report.get("reference", {}).get("hashes", {}).items():
+        if digest(matrix.args.reference / name) != expected:
+            raise ValueError(f"Dropdown reference changed during scoring: {name}")
+
+
+def collect(matrix, theme, scale, profiles=None):
     key = f"{theme}-{scale}"
     source = matrix.args.reference / f"{key}.json"
-    reference = json.loads(source.read_bytes())
-    assert reference["version"] == "9.75.0"
+    reference = (profiles if profiles is not None else read_references(matrix))[key]
     states = reference["states"]
     verify_reference(states)
     actions = []
@@ -167,10 +207,12 @@ def compare(matrix, results, key, scale, source, states, actions):
 
 def run():
     matrix = VisualMatrix("dropdowns", prefix="dropdown-narrow")
-    jobs = [collect(matrix, theme, scale) for theme in ("light", "dark") for scale in (1, 1.25, 1.5)]
+    profiles = read_references(matrix)
+    jobs = [collect(matrix, theme, scale, profiles) for theme, scale in PROFILES]
     results = matrix.run(source="examples/dropdowns/src/Narrow.rv")
     for job in jobs:
         compare(matrix, results, *job)
+    check_reference_files(matrix)
     matrix.finish()
     print("Profiles", len(jobs), "issues", len(matrix.report["issues"]))
     return int(bool(matrix.report["issues"]))

@@ -45,7 +45,10 @@ class MatrixTest(unittest.TestCase):
         self.source.write_bytes(b"empty")
         self.result = stub_host(self, self.folder)
         self.args = [str(self.cli), "git", str(self.folder)]
-        self.capture = VisualMatrix("spins", self.args, prefix="spin-empty")
+        self.start_capture()
+
+    def start_capture(self, *options):
+        self.capture = VisualMatrix("spins", [*self.args, *options], prefix="spin-empty")
         self.shot = self.capture.root / "light-1.png"
         self.shot.write_bytes(b"frame")
         self.steps = [{"tree": True}, {"screenshot": str(self.shot)}]
@@ -66,8 +69,9 @@ class MatrixTest(unittest.TestCase):
             self.assertEqual(command.count("--release"), int(release))
             self.assertEqual(command[4:command.index("--engine")], [] if source is None else [source])
 
-    def replay(self, source=None, scale=1, release=False):
-        matrix = VisualMatrix("spins", [*self.args, "--recheck", str(self.capture.root)])
+    def replay(self, source=None, scale=1, release=False, grid=None):
+        options = ["--pixel-grid", grid] if grid else []
+        matrix = VisualMatrix("spins", [*self.args, *options, "--recheck", str(self.capture.root)])
         with patch("visual_matrix.subprocess.run", side_effect=AssertionError("unexpected build")):
             matrix.add("light-1", "light", scale, self.steps)
             self.assertEqual(matrix.run(source=source, release=release), {"light-1": self.result})
@@ -98,6 +102,20 @@ class MatrixTest(unittest.TestCase):
         self.steps.append({"key": "Tab"})
         with self.assertRaisesRegex(ValueError, "Scenario"):
             self.replay()
+
+    def test_pixel_grid_is_part_of_matrix_identity(self):
+        self.record()
+        self.assertNotIn("pixelGrid", json.loads((self.capture.root / "matrix.json").read_bytes())[0])
+        with self.assertRaisesRegex(ValueError, "Variant"):
+            self.replay(grid="logical")
+        for grid, other in (("logical", "device"), ("device", "logical")):
+            self.start_capture("--pixel-grid=" + grid)
+            self.record()
+            self.assertEqual(json.loads((self.capture.root / "matrix.json").read_bytes())[0]["pixelGrid"], grid)
+            self.replay(grid=grid)
+            for mismatch in (None, other):
+                with self.assertRaisesRegex(ValueError, "Variant"):
+                    self.replay(grid=mismatch)
 
     def test_mismatched_revision_and_host_are_rejected(self):
         self.record()

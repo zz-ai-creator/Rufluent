@@ -153,23 +153,55 @@ impl State {
   background-color: transparent;
   border: none;
   outline: none;
-  font-family: "Segoe UI";
-  font-size: 14px;
-  line-height: 20px;
-  color: light-dark(#242424,#ffffff);
+  font-family: var(--fontFamilyBase, "Segoe UI");
+  font-size: var(--fontSizeBase300, 14px);
+  font-weight: var(--fontWeightRegular, 400);
+  line-height: var(--lineHeightBase300, 20px);
+  color: var(--colorNeutralForeground1, light-dark(#242424,#ffffff));
   cursor: pointer;
 }
 .reverse .trigger { padding-left: 10px; padding-right: 12px; }
-.empty { color: light-dark(#707070,#999999); }
-.arrow { width: 20px; height: 20px; color: light-dark(#616161,#adadad); }
-.arrow { display: flex; }
-.field[data-size="small"] .trigger { padding: 3px 6px 3px 8px; font-size: 12px; line-height: 16px; }
-.field[data-size="large"] .trigger { padding: 7px 12px 7px 18px; font-size: 16px; line-height: 22px; }
+.empty { color: var(--colorNeutralForeground4, light-dark(#707070,#999999)); }
+.arrow {
+  display: flex;
+  width: 20px;
+  height: 20px;
+  color: var(--colorNeutralStrokeAccessible, light-dark(#616161,#adadad));
+}
+.field[data-size="small"] .trigger {
+  padding: 3px 6px 3px 8px;
+  font-size: var(--fontSizeBase200, 12px);
+  line-height: var(--lineHeightBase200, 16px);
+}
+.field[data-size="large"] .trigger {
+  padding: 7px 12px 7px 18px;
+  font-size: var(--fontSizeBase400, 16px);
+  line-height: var(--lineHeightBase400, 22px);
+}
 .field[data-size="small"] .arrow { width: 16px; height: 16px; }
 .field[data-size="large"] .arrow { width: 24px; height: 24px; }
 .field.reverse[data-size="small"] .trigger { padding-left: 6px; padding-right: 8px; }
 .field.reverse[data-size="large"] .trigger { padding-left: 12px; padding-right: 18px; }
-.disabled .arrow, .disabled .trigger { color: light-dark(#bdbdbd,#5c5c5c); cursor: default; }
+.disabled .arrow, .disabled .trigger {
+  color: var(--colorNeutralForegroundDisabled, light-dark(#bdbdbd,#5c5c5c));
+  cursor: default;
+}
+
+.field:not(.darker):not(.lighter):not(.underline):focus-within {
+  border-color: var(--colorNeutralStroke1Pressed, light-dark(#b3b3b3,#6b6b6b));
+  border-bottom-color: var(--colorNeutralStrokeAccessiblePressed, light-dark(#4d4d4d,#b3b3b3));
+}
+/* Only the bottom two pixels of the four-pixel rounded focus indicator are visible. */
+.focus-line {
+  box-sizing: border-box;
+  clip-path: inset(50% 0 0);
+}
+.field:focus-within .focus-line {
+  border-bottom-color: var(--colorCompoundBrandStroke, var(--brand));
+}
+.field:focus-within:active .focus-line {
+  border-bottom-color: var(--colorCompoundBrandStrokePressed, light-dark(#0f548c,#2886de));
+}
 
 .caption {
   flex-grow: 1;

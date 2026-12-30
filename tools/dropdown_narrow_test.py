@@ -1,7 +1,74 @@
 """Exercise the narrow dropdown checks without starting a host."""
+import json
+from pathlib import Path
+import tempfile
+from types import SimpleNamespace
 import unittest
 
-from dropdown_narrow import compare_tree
+from dropdown_narrow import PROFILES, check_reference_files, compare_tree, read_references
+from visual_matrix import digest
+
+
+class ReferenceTest(unittest.TestCase):
+    def setUp(self):
+        base = Path("target/rust")
+        base.mkdir(exist_ok=True, parents=True)
+        self.root = Path(self.enterContext(tempfile.TemporaryDirectory(dir=base)))
+        self.sources = [self.root / f"{theme}-{scale}.json" for theme, scale in PROFILES]
+
+    def write_profiles(self, **fields):
+        for path in self.sources:
+            path.write_text(json.dumps(dict(version="9.75.0", browser="159", states=[], **fields)))
+
+    def matrix(self, grid=None, recheck=False):
+        args = SimpleNamespace(reference=self.root, pixel_grid=grid, recheck=recheck)
+        return SimpleNamespace(args=args, root=self.root, report={})
+
+    def test_unmarked_archives_keep_the_original_report(self):
+        self.write_profiles()
+        (self.root / "report.json").write_text('{"cases": {}}')
+        for grid in (None, "logical", "device"):
+            matrix = self.matrix(grid, recheck=True)
+            self.assertEqual(len(read_references(matrix)), 6)
+            self.assertEqual(matrix.report, {})
+
+    def test_marked_profiles_require_explicit_matching_grid(self):
+        for grid, other in (("logical", "device"), ("device", "logical")):
+            self.write_profiles(pixelGrid=grid)
+            matrix = self.matrix(grid)
+            self.assertEqual(len(read_references(matrix)), 6)
+            self.assertEqual(matrix.report["reference"], {
+                "pixelGrid": grid, "browser": "159", "hashes": {p.name: digest(p) for p in self.sources}})
+            for mismatch in (None, other):
+                with self.assertRaisesRegex(ValueError, "grid mismatch"):
+                    read_references(self.matrix(mismatch))
+
+    def test_no_mixed_or_missing_declarations(self):
+        self.write_profiles(pixelGrid="logical")
+        for fields, reason in [({}, "mix"), ({"pixelGrid": None}, "grid mismatch"),
+                               ({"pixelGrid": "device"}, "grid mismatch"),
+                               ({"pixelGrid": "logical", "browser": "160"}, "browser version"),
+                               ({"pixelGrid": "logical", "browser": ""}, "browser version")]:
+            self.sources[-1].write_text(json.dumps({"version": "9.75.0", **fields}))
+            with self.assertRaisesRegex(ValueError, reason):
+                read_references(self.matrix("logical"))
+
+    def test_reference_bytes_pinned_across_capture_and_replay(self):
+        self.write_profiles(pixelGrid="device")
+        matrix = self.matrix("device")
+        read_references(matrix)
+        check_reference_files(matrix)
+        (self.root / "report.json").write_text(json.dumps(matrix.report))
+        read_references(self.matrix("device", recheck=True))
+        path = self.sources[1]
+        path.write_bytes(path.read_bytes() + b" ")
+        with self.assertRaisesRegex(ValueError, "during scoring"):
+            check_reference_files(matrix)
+        with self.assertRaisesRegex(ValueError, "since capture"):
+            read_references(self.matrix("device", recheck=True))
+        self.write_profiles()
+        with self.assertRaisesRegex(ValueError, "since capture"):
+            read_references(self.matrix("device", recheck=True))
 
 
 def fixture():

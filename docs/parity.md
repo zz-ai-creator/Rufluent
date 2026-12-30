@@ -8970,8 +8970,21 @@ high contrast palette is separate from OS forced colors.
 
 ### Narrow dropdowns (RF-01)
 
-Capture `node dropdown_narrow.cjs` in `tools/reference`. Run
-`python -B tools/dropdown_narrow.py CLI git REFERENCE` from the repository root.
+Run the browser command in `tools/reference` and the matching native command
+from the repository root. Keep the two sets of references in separate folders.
+
+| Browser setup | Browser command | Native command |
+| --- | --- | --- |
+| Page DPR with a 100% process scale | `node dropdown_narrow.cjs` | `python -B tools/dropdown_narrow.py CLI git REFERENCE --pixel-grid logical` |
+| Process scale and page DPR set together | `node dropdown_narrow.cjs --device-grid` | `python -B tools/dropdown_narrow.py CLI git REFERENCE --pixel-grid device` |
+
+New references must declare the same grid and Chrome version in all six
+profiles. Keep the JSON hashes in the report alongside the image pairs.
+For offline review use `dropdown_narrow_logical` or `dropdown_narrow_device`
+with `visual_recheck.py`. Reserve the original `dropdown_narrow` suite for
+captures without a matrix grid setting and unmarked references. Check the
+source of unmarked files independently before comparing them.
+
 Use React 9.75.0, 736 × 336, light and dark, 1×, 1.25× and 1.5×, reduced
 motion and five stable frames. Compare the default 250px field with 180px,
 108px and 96px fields. The reference sets an ellipsizing caption through

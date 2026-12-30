@@ -92,6 +92,8 @@ SUITES.update({
     "toolbar_wrapping": ("split_direction", "--toolbar"),
     "caret_inputs": ("caret_order", "inputs"),
     "caret_textareas": ("caret_order", "textareas"),
+    "dropdown_narrow_logical": ("dropdown_narrow", "--pixel-grid=logical"),
+    "dropdown_narrow_device": ("dropdown_narrow", "--pixel-grid=device"),
 })
 
 
