@@ -3,6 +3,7 @@ import json
 from PIL import Image, ImageChops, ImageDraw
 
 from visual_matrix import VisualMatrix, digest, region_from_crop
+from context_regions import visible_crop
 
 ENTRY = "examples/tooltips/src/Direction.rv"
 KEYS = ("rest", *("Tab",)*8, "Escape", "Shift+Tab", "Tab", "Escape")
@@ -98,7 +99,7 @@ def compare(matrix, result, key, source, states, actions, scale, *, viewport=(80
                 if pad == 0:
                     l, t, r, b = rect
                     ImageDraw.Draw(mask).rectangle((l, t, r-1, b-1), fill=0)
-                crop = diff.crop(rect)
+                crop = visible_crop(diff, rect)
                 stats[prefix+"area"] = crop.width*crop.height
                 stats[prefix+"over8"] = sum(crop.histogram()[9:])
             stats["peak"] = crop.getextrema()[1]
@@ -130,6 +131,8 @@ def compare(matrix, result, key, source, states, actions, scale, *, viewport=(80
                 else:
                     check(f"block-{j}", part["box"], matches[0])
         exterior = ImageChops.multiply(diff, mask)
+        if frame["viewport"]*100 > diff.width*diff.height:
+            issues.append([key, i, "viewport", frame["viewport"]])
         frame["outside"] = sum(exterior.histogram()[9:])
         if frame["outside"]*100 > mask.histogram()[255]:
             issues.append([key, i, "exterior", frame["outside"]])

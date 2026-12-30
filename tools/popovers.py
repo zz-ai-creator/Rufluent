@@ -4,7 +4,7 @@ import json
 from pathlib import Path
 import sys
 from menu_matrix import capture, capture_folder, capture_options, scenario_file
-from context_regions import add_context_margin, frame_regions
+from context_regions import add_context_margin, frame_regions, visible_crop
 from PIL import Image, ImageChops, ImageDraw
 
 if "--legacy" in sys.argv:
@@ -218,7 +218,7 @@ def compare(steps, key, scale, states, index):
             left,top,right,bottom = rect
             ImageDraw.Draw(mask).rectangle((left,top,right-1,bottom-1),fill=0)
             add_context_margin(regions, label, scale, (x,y,x+w,y+h))
-            crop = diff.crop(rect)
+            crop = visible_crop(diff, rect)
             over = sum(crop.histogram()[9:])
             rows[label] = {"maxEdge":delta,"over":over,"peak":crop.getextrema()[1]}
             if over>crop.width*crop.height*.01:
@@ -236,7 +236,7 @@ def compare(steps, key, scale, states, index):
             assert 11 < w < 17 and abs(w-h)<.01
             region = tuple(round(v*scale) for v in (x-2,y-2,x+w+2,y+h+2))
             add_context_margin(regions, "arrow", scale, (x,y,x+w,y+h))
-            crop = diff.crop(region)
+            crop = visible_crop(diff, region)
             over = sum(crop.histogram()[9:])
             rows["arrow"] = {"over":over,"peak":crop.getextrema()[1]}
             if over > .01*crop.width*crop.height:

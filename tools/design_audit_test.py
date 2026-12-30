@@ -17,6 +17,17 @@ class PickerContracts(unittest.TestCase):
             audit.inspect(source, name)
             return audit.errors
 
+    def test_popup_arrows_use_the_measured_edge(self):
+        source = (audit.kit / "src/arrow.rs").read_text(encoding="utf-8")
+        self.assertTrue(audit.measured_arrow(source))
+        for old in ("tip.computed_style()?.width?", "client, edge", "offset_width()?, edge"):
+            with self.subTest(old=old):
+                self.assertFalse(audit.measured_arrow(source.replace(old, "8.46875")))
+        for name in ("RPopover", "RTooltip", "RInfoButton"):
+            with self.subTest(name=name):
+                self.assertEqual(self.inspect(name), [])
+                self.assertTrue(self.inspect(name, [("crate::arrow::watch(", "local(")]))
+
     def test_native_roots(self):
         for name in ("RTagPickerInput", "RCombobox"):
             with self.subTest(name=name):

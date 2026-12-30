@@ -63,8 +63,8 @@ impl State {
             crate::arrow::stop(tasks);
             return;
         }
-        crate::arrow::watch(tasks, |s| s.shown.then_some(s.surface_id.as_str()), true, move |s, placed, client| {
-            let Some((side, x, y)) = crate::arrow::position(placed, client, true) else { return; };
+        crate::arrow::watch(tasks, |s| s.shown.then_some(s.surface_id.as_str()), crate::arrow::Alignment::Center, |s, side, arrow, _| {
+            let Some([x, y]) = arrow else { return; };
             s.side = side.into();
             s.arrow_x = format!("{x}px");
             s.arrow_y = format!("{y}px");
@@ -118,7 +118,7 @@ impl State {
 .rfTooltip.reverse { text-align: right; }
 .rfTooltip {
   position: relative;
-  --edge: 8.46875px;
+  --edge: 8.484px;
   text-align: left;
   white-space: normal;
   overflow-wrap: break-word;

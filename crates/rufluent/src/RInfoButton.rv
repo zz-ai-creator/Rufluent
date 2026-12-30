@@ -10,7 +10,7 @@
     </button>
     <dialog class="layer" popover="manual" placement="above-start" tab-order="anchor" :cross-offset="offset" pixel-snap :gap="gap" width="auto" height="auto" v-model="shown" autofocus @toggle="toggled($event.newState)">
       <div role="note" :id="surface_id" autofocus tabindex="-1" :aria-label="note_name" class="surface" :data-size="surface_size" :data-positioning="entrance" @focusout="left" @keydown.escape="escape()">
-        <div class="diamond" :class="{ below: below }" :style="{ left: arrow_x, top: arrow_y }" aria-hidden="true"><div class="edge"/></div>
+        <div class="tip" :class="{ below: below }" :style="{ left: arrow_x, top: arrow_y }" aria-hidden="true"><div class="edge"/></div>
         <span>{{ info }}</span>
       </div>
     </dialog>
@@ -42,13 +42,13 @@ fn mounted(state: &mut State, props: &Props, ctx: &Inject, tasks: &mut Tasks<Sta
     state.surface_id = format!("{}-surface", state.trigger);
     state.offset = "0px".into();
     state.shown = props.open.or(props.default_open).unwrap_or(false);
-    if state.shown { state.align(props, ctx, tasks); }
+    if state.shown { state.align(ctx, tasks); }
     tasks.listen_document("press", "mousedown", true, "press").unwrap();
     tasks.listen_document("outside", "click", true, "outside").unwrap();
 }
 fn props_changed(state: &mut State, props: &Props, ctx: &Inject, tasks: &mut Tasks<State>) {
     if let Some(value) = props.open { state.shown = value; }
-    if state.shown { state.align(props, ctx, tasks); }
+    if state.shown { state.align(ctx, tasks); }
 }
 fn request(state: &mut State, props: &Props, next: bool) -> Vec<Emit> {
     if props.open.is_none() { state.shown = next; }
@@ -71,21 +71,19 @@ fn escape(state: &mut State, props: &Props) -> Vec<Emit> {
     request(state, props, false)
 }
 impl State {
-    fn toggled(&mut self, phase: String, props: &Props, ctx: &Inject, tasks: &mut Tasks<Self>) {
+    fn toggled(&mut self, phase: String, ctx: &Inject, tasks: &mut Tasks<Self>) {
         if phase == "open" {
-            self.align(props, ctx, tasks);
+            self.align(ctx, tasks);
         } else {
             crate::arrow::stop(tasks);
             self.entrance.clear();
             self.offset = "0px".into();
         }
     }
-    fn align(&mut self, props: &Props, ctx: &Inject, tasks: &mut Tasks<Self>) {
-        let small = props.size.as_deref() != Some("large");
+    fn align(&mut self, ctx: &Inject, tasks: &mut Tasks<Self>) {
         let rtl = ctx.fluent_dir.as_deref() == Some("rtl");
-        crate::arrow::watch_dimensions(tasks, |s| s.shown.then_some(s.surface_id.as_str()), true, move |s, placed, client, width| {
-            let shift = crate::arrow::start_offset(&placed, client[0], width, small, rtl);
-            let Some((side, x, y)) = crate::arrow::position(placed, client, small) else { return; };
+        crate::arrow::watch(tasks, |s| s.shown.then_some(s.surface_id.as_str()), crate::arrow::Alignment::Start { rtl }, |s, side, arrow, shift| {
+            let Some([x, y]) = arrow else { return; };
             s.offset = format!("{shift}px");
             s.below = side == "below";
             if s.entrance.is_empty() {
@@ -142,10 +140,10 @@ impl State {
 
 
 .surface[data-size="small"] { font-size: 12px; line-height: 16px; }
-.diamond {
+.tip {
   position: absolute;
   width: var(--edge); height: var(--edge); background-color: var(--fill);
   border-bottom-left-radius: 2px; transform: rotate(-45deg);
 }
-.diamond.below { transform: rotate(135deg); }
+.tip.below { transform: rotate(135deg); }
 </style>

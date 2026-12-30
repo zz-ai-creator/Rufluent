@@ -5938,11 +5938,16 @@ the ordinary component or native renderer.
 ### Shared rotated edge on CLI710 and Ruvis 4a19665
 
 Fluent's createArrowHeightStyles uses an edge of 1.414 times the arrow
-height. The shared CSS stores its used layout length in units of 1/64 CSS
-pixel, consistent with the positioning calculation in RInfoButton.
+height. At this revision the shared CSS stored its used layout length in
+units of 1/64 CSS pixel, as did the positioning calculation in RInfoButton.
 The 6 and 8 px heights yield 8.46875 and 11.296875 px after truncation.
 Offsets retain the original authored half lengths. Neither Taffy layout
-nor unrelated CSS lengths are rounded globally.
+nor unrelated CSS lengths were rounded globally.
+
+Audit 1445 supersedes this workaround. The CSS declares the original
+8.484 and 11.312 px edges. Ruvis resolves fixed web sizes before box
+sizing and Ruvue exposes the used width to Rust. The three anchored
+components measure that width before rotation for each placement.
 
 Before the CSS change, edge736 with the new renderer passed all brand
 states and retained four pixels above eight in light 1x Popover frame 7.

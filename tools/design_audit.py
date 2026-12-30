@@ -100,6 +100,14 @@ def check(condition, source, message):
         errors.append(f"{source.relative_to(root)}: {message}")
 
 
+def measured_arrow(source):
+    watch = source.split("fn watch<", 1)[-1].split("fn side(", 1)[0]
+    return all(part in watch for part in (
+        'panel.query_selector(".tip")', 'tip.computed_style()?.width?',
+        'position(placed, client, edge)?', 'start_offset(&placed, client[0], panel.offset_width()?, edge, rtl)',
+    ))
+
+
 def picker_editor(template):
     """Require the labelled editor itself to own the flex slot and the list relationship."""
     tag = re.fullmatch(r'\s*<template>\s*<input((?:\s+[^\s=<>]+="[^"]*")+?)\s*/>\s*', template)
@@ -226,8 +234,10 @@ def inspect(source, name=None):
             check('src="./overlay-arrow.css"' in body and all(part in template for part in (
                 'class="tip"', 'class="tipEdge"', ':data-side="side"', 'left: arrow_x', 'top: arrow_y')),
                 source, "share the measured arrow and its clipped edge")
-        if name in ("RPopover", "RTooltip"):
-            check('crate::arrow::position(' in script, source, "share resolved arrow placement")
+        if name in ("RPopover", "RTooltip", "RInfoButton"):
+            align = "Start" if name == "RInfoButton" else "Center"
+            check(f'Alignment::{align}' in script and 'Some([x, y]) = arrow' in script,
+                  source, "consume the shared arrow placement")
             check('crate::arrow::watch(' in script and 'crate::arrow::stop(' in script,
                   source, "track overlay placement and release subscriptions on close")
         if name == "RInfoButton":
@@ -650,6 +660,9 @@ def inspect(source, name=None):
 
 
 if __name__ == "__main__":
+    arrow = kit / "src/arrow.rs"
+    check(measured_arrow(arrow.read_text(encoding="utf-8")), arrow,
+          "use the untransformed CSS edge for both arrow and surface placement")
     for name, relative in exports.items():
         inspect(kit / relative, name)
     consumers = [root / m / "src" / "App.rv" for m in members if m.startswith(("apps/", "examples/"))]

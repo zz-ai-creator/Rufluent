@@ -103,12 +103,13 @@ impl State {
         }
     }
     fn align(&mut self, props: &Props, tasks: &mut Tasks<Self>) {
-        let small = props.size.as_deref() == Some("small");
-        crate::arrow::watch(tasks, |s| s.shown.then_some(s.surface_id.as_str()), props.with_arrow == Some(true), move |s, placed, client| {
-            let Some((side, x, y)) = crate::arrow::position(placed, client, small) else { return; };
+        use crate::arrow::Alignment;
+        let alignment = if props.with_arrow == Some(true) { Alignment::Center } else { Alignment::Plain };
+        crate::arrow::watch(tasks, |s| s.shown.then_some(s.surface_id.as_str()), alignment, |s, side, arrow, _| {
             // A resize can flip the arrow without restarting the entrance animation.
             if s.entrance.is_empty() { s.entrance = side.into(); }
             s.side = side.into();
+            let Some([x, y]) = arrow else { return; };
             s.arrow_x = format!("{x}px");
             s.arrow_y = format!("{y}px");
         });

@@ -8,6 +8,7 @@ from copy import deepcopy
 from PIL import Image
 
 from tooltip_direction import compare, validate
+from context_regions import visible_crop
 from tooltip_arrow import validate as validate_arrow
 from tooltip_reflow import arrow_center_error, validate as validate_reflow
 
@@ -96,6 +97,16 @@ class TooltipDirectionTests(unittest.TestCase):
     def test_arrow_cannot_hide_in_the_exterior_or_padded_crop(self):
         self.assertEqual(self.score(arrow_ink=1), [])
         self.assertEqual(self.score(arrow_ink=2), ["arrow"])
+
+    def test_offscreen_padding_does_not_increase_the_arrow_budget(self):
+        diff = Image.new("L", (20, 20))
+        diff.paste(9, (0, 0, 3, 1))
+        crop = visible_crop(diff, (-4, -4, 16, 16))
+        self.assertEqual(crop.size, (16, 16))
+        self.assertGreater(sum(crop.histogram()[9:])*100, crop.width*crop.height)
+        self.assertEqual(visible_crop(diff, (4, 4, 24, 24)).size, (16, 16))
+        with self.assertRaises(ValueError):
+            visible_crop(diff, (20, 1, 24, 8))
 
 
 class ArrowTests(unittest.TestCase):

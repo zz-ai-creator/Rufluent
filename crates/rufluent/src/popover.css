@@ -1,6 +1,6 @@
 .surface {
   --fill: light-dark(#ffffff,#292929);
-  --edge: 11.296875px;
+  --edge: 11.312px;
   --half: -5.656px;
   position: relative;
   animation: fromBelow 400ms cubic-bezier(0,0,0,1);
@@ -15,7 +15,7 @@
   background: var(--fill);
   filter: drop-shadow(0 0 2px #0000001f) drop-shadow(0 8px 16px #00000024);
 }
-.surface[data-size="small"] { padding: 12px; --edge: 8.46875px; --half: -4.242px; }
+.surface[data-size="small"] { padding: 12px; --edge: 8.484px; --half: -4.242px; }
 .surface[data-size="large"] { padding: 20px; }
 .surface[data-appearance="inverted"] { --fill: light-dark(#333333,#3d3d3d); color: #ffffff; }
 .surface[data-appearance="brand"] { --fill: light-dark(#0f6cbd,#115ea3); color: #ffffff; }

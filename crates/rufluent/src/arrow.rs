@@ -8,28 +8,22 @@ pub(crate) fn stop<S>(tasks: &mut Tasks<S>) {
     tasks.cancel("ancestor-scroll");
 }
 
-/// Re-read both rectangles after placement. Only ancestors of this anchor
-/// can move it by scrolling. Dropping the tasks also drops their listeners.
+#[derive(Clone, Copy)]
+pub(crate) enum Alignment {
+    Plain,
+    Center,
+    Start { rtl: bool },
+}
+
+/// Read the placed surface and its arrow before changing the insets.
+/// A rotated arrow's client rectangle includes the transform.
 pub(crate) fn watch<S: 'static>(
     tasks: &mut Tasks<S>,
     surface: fn(&S) -> Option<&str>,
-    watch_scroll: bool,
-    update: impl Fn(&mut S, OverlayGeometry, [u32; 2]) + Clone + 'static,
+    alignment: Alignment,
+    update: impl Fn(&mut S, &'static str, Option<[f64; 2]>, f64) + Clone + 'static,
 ) {
-    watch_dimensions(
-        tasks,
-        surface,
-        watch_scroll,
-        move |state, placed, client, _| update(state, placed, client),
-    );
-}
-
-pub(crate) fn watch_dimensions<S: 'static>(
-    tasks: &mut Tasks<S>,
-    surface: fn(&S) -> Option<&str>,
-    watch_scroll: bool,
-    update: impl Fn(&mut S, OverlayGeometry, [u32; 2], u32) + Clone + 'static,
-) {
+    let watch_scroll = !matches!(alignment, Alignment::Plain);
     stop(tasks);
     let doc = tasks.host().document();
     let measure = move |s: &mut S| {
@@ -38,7 +32,20 @@ pub(crate) fn watch_dimensions<S: 'static>(
         let anchor = layer.parent_element()?;
         let placed = layer.overlay_geometry()?;
         let client = [panel.client_width()?, panel.client_height()?];
-        update(s, placed, client, panel.offset_width()?);
+        if matches!(alignment, Alignment::Plain) {
+            update(s, side(&placed)?, None, 0.);
+        } else {
+            let tip = panel.query_selector(".tip").ok()??;
+            let edge = f64::from(tip.computed_style()?.width?);
+            let shift = match alignment {
+                Alignment::Start { rtl } => {
+                    start_offset(&placed, client[0], panel.offset_width()?, edge, rtl)
+                }
+                _ => 0.,
+            };
+            let (side, x, y) = position(placed, client, edge)?;
+            update(s, side, Some([x, y]), shift);
+        }
         Some(anchor)
     };
     let first = measure.clone();
@@ -84,22 +91,26 @@ pub(crate) fn watch_dimensions<S: 'static>(
         .expect("valid overlay viewport subscription");
 }
 
-fn half_edge(small: bool) -> f64 {
-    // Half the layout edge of the rotated 6px or 8px square.
-    if small { 4.234375 } else { 5.6484375 }
+fn side(placed: &OverlayGeometry) -> Option<&'static str> {
+    match placed.side {
+        "top" => Some("above"),
+        "bottom" => Some("below"),
+        "right" | "left" => Some(placed.side),
+        _ => None,
+    }
 }
 
 /// For a start-aligned popup, move the surface only when the anchor
 /// cannot contain the padded arrow. The arrow itself can move on wide anchors.
-pub(crate) fn start_offset(
+fn start_offset(
     placed: &OverlayGeometry,
     client_width: u32,
     offset_width: u32,
-    small: bool,
+    edge: f64,
     rtl: bool,
 ) -> f64 {
     let client = f64::from(client_width);
-    let half = half_edge(small);
+    let half = edge / 2.;
     let padding = 8f64.min(client / 2. - half - 1.);
     let available = placed.anchor.width / 2. - half - padding;
     // Floating UI aligns the border box by offsetWidth, then fits the arrow
@@ -118,10 +129,10 @@ pub(crate) fn start_offset(
 }
 
 /// CSS insets relative to the padding box of the settled overlay.
-pub(crate) fn position(
+fn position(
     placed: OverlayGeometry,
     client: [u32; 2],
-    small: bool,
+    edge: f64,
 ) -> Option<(&'static str, f64, f64)> {
     let a = placed.anchor;
     let b = placed.bounds;
@@ -130,19 +141,14 @@ pub(crate) fn position(
     }
     // Floating UI shifts before snapping. A real shift can be smaller than
     // half a pixel, and an anchor can overlap the popup after clamping.
-    let side = match placed.side {
-        "top" => "above",
-        "bottom" => "below",
-        "right" | "left" => placed.side,
-        _ => return None,
-    };
+    let side = side(&placed)?;
     let [width, height] = client.map(f64::from);
     let (center, client) = if matches!(side, "above" | "below") {
         (a.x - b.x + (a.width - b.width) / 2., width)
     } else {
         (a.y - b.y + (a.height - b.height) / 2., height)
     };
-    let half = half_edge(small);
+    let half = edge / 2.;
     let limit = (client / 2.0 - 8.0 - half).max(1.0);
     let offset = client / 2.0 - half + center.clamp(-limit, limit);
     let (x, y) = match side {
@@ -168,14 +174,22 @@ mod tests {
     }
 
     #[test]
+    fn a_custom_arrow_uses_its_own_edge() {
+        let anchor = DomRect::new(0., 80., 50., 24.);
+        let panel = DomRect::new(0., 0., 50., 42.);
+        let (_, x, y) = position(placed(anchor, panel, "top"), [48, 40], 10.5).unwrap();
+        assert_eq!([x, y], [18.75, 34.75]);
+    }
+
+    #[test]
     fn start_alignment_uses_the_measured_border_box_in_both_directions() {
         let popup = DomRect::new(0., 0., 61.765625, 42.);
         for (width, left) in [(16., -5.234375), (24., -1.234375), (48., 0.)] {
             let anchor = DomRect::new(0., 80., width, 24.);
             let p = placed(anchor, popup, "top");
-            assert_eq!(start_offset(&p, 60, 62, true, false), left);
+            assert_eq!(start_offset(&p, 60, 62, 8.46875, false), left);
             assert_eq!(
-                start_offset(&p, 60, 62, true, true),
+                start_offset(&p, 60, 62, 8.46875, true),
                 popup.width - 62. - left
             );
         }
@@ -185,7 +199,7 @@ mod tests {
     fn vertical_flips_preserve_the_inline_anchor() {
         let trigger = DomRect::new(180., 356., 96., 32.);
         let panel = DomRect::new(154., 292., 122., 58.);
-        let (side, x, y) = position(placed(trigger, panel, "top"), [120, 56], true).unwrap();
+        let (side, x, y) = position(placed(trigger, panel, "top"), [120, 56], 8.46875).unwrap();
         assert_eq!(side, "above");
         assert_eq!(x + 4.234375 + 1., 74.);
         assert_eq!(y + 4.234375 + 1., 57.);
@@ -195,12 +209,12 @@ mod tests {
     fn horizontal_flips_use_actual_edge_and_clamp_at_corners() {
         let trigger = DomRect::new(500., 10., 80., 32.);
         let panel = DomRect::new(392., 10., 100., 80.);
-        let (side, x, y) = position(placed(trigger, panel, "left"), [98, 78], false).unwrap();
+        let (side, x, y) = position(placed(trigger, panel, "left"), [98, 78], 11.296875).unwrap();
         assert_eq!(side, "left");
         assert_eq!(x + 5.6484375, 98.);
         assert_eq!(y + 5.6484375, 15.);
         let panel = DomRect::new(588., 10., 100., 28.);
-        let (side, x, y) = position(placed(trigger, panel, "right"), [98, 26], true).unwrap();
+        let (side, x, y) = position(placed(trigger, panel, "right"), [98, 26], 8.46875).unwrap();
         assert_eq!(side, "right");
         assert_eq!(x + 4.234375, 0.);
         assert_eq!(y + 4.234375, 14.);
@@ -210,7 +224,7 @@ mod tests {
     fn center_uses_client_width_before_final_snap() {
         let trigger = DomRect::new(212., 12., 96., 32.);
         let panel = DomRect::new(211.2421875, 54., 97.515625, 28.);
-        let (side, x, _) = position(placed(trigger, panel, "bottom"), [96, 26], true).unwrap();
+        let (side, x, _) = position(placed(trigger, panel, "bottom"), [96, 26], 8.46875).unwrap();
         assert_eq!(side, "below");
         assert_eq!(x + 4.234375, 48.);
     }
@@ -219,11 +233,11 @@ mod tests {
     fn empty_boxes_or_unknown_side_provide_no_geometry() {
         let trigger = DomRect::new(100., 100., 100., 32.);
         let empty = DomRect::new(130., 140., 0., 56.);
-        assert!(position(placed(trigger, empty, "top"), [88, 54], true).is_none());
+        assert!(position(placed(trigger, empty, "top"), [88, 54], 8.46875).is_none());
         let overlap = DomRect::new(130., 90., 90., 56.);
-        assert!(position(placed(trigger, overlap, ""), [88, 54], true).is_none());
+        assert!(position(placed(trigger, overlap, ""), [88, 54], 8.46875).is_none());
         assert_eq!(
-            position(placed(trigger, overlap, "left"), [88, 54], true)
+            position(placed(trigger, overlap, "left"), [88, 54], 8.46875)
                 .unwrap()
                 .0,
             "left"
@@ -251,7 +265,8 @@ mod tests {
         ] {
             let trigger = DomRect::new(x, 80., 96., 32.);
             let shifted = DomRect::new(origin, panel.y, panel.width, panel.height);
-            let (_, left, _) = position(placed(trigger, shifted, "top"), [98, 26], true).unwrap();
+            let (_, left, _) =
+                position(placed(trigger, shifted, "top"), [98, 26], 8.46875).unwrap();
             assert_eq!(left, expected);
         }
     }

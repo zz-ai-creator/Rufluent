@@ -1,6 +1,16 @@
 """Shared pixel regions for pinned context comparisons."""
 
 
+def visible_crop(diff, rect):
+    """Only pixels present in the screenshot contribute to a region's budget."""
+    l, t, r, b = rect
+    left, top = max(0, l), max(0, t)
+    right, bottom = min(diff.width, r), min(diff.height, b)
+    if left >= right or top >= bottom:
+        raise ValueError(f"No visible pixels in {rect}")
+    return diff.crop((left, top, right, bottom))
+
+
 def frame_regions(out, shot, diff):
     folder = out / "diff"
     folder.mkdir(exist_ok=True)

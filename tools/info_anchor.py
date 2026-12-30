@@ -3,6 +3,7 @@ import json
 import math
 from PIL import Image, ImageChops
 from visual_matrix import VisualMatrix, digest
+from context_regions import visible_crop
 
 
 def edges(box):
@@ -71,7 +72,7 @@ def run():
                     if error > 1:
                         issues.append([key,i,name,"flat",error])
                 regions.append(dict(name=name, box=[box[k] for k in ("x","y","width","height")], probes=probes))
-                crop = diff.crop(tuple(round(a*scale) for a in (x-4,y-4,X+4,Y+4)))
+                crop = visible_crop(diff, tuple(round(a*scale) for a in (x-4,y-4,X+4,Y+4)))
                 over = sum(crop.histogram()[9:])
                 row[name] = [over, crop.width*crop.height, crop.getextrema()[1]]
                 if over*100 > crop.width*crop.height:
