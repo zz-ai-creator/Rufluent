@@ -8,16 +8,12 @@ from PIL import Image, ImageChops
 
 from visual_matrix import VisualMatrix
 from helper_controls import compare_helpers, shot_trees
+from slider_geometry import compare_parts, edges
 
 if not __debug__:
     raise RuntimeError("Assertions required")
 matrix = VisualMatrix("sliders")
 root, reference, report = matrix.root, matrix.args.reference, matrix.report
-
-
-def edges(box):
-    x, y = box["x"], box["y"]
-    return x, y, x + box["width"], y + box["height"]
 
 
 def prepare(theme, scale):
@@ -87,10 +83,12 @@ def compare(data, key, scale, actions, samples, frames):
         diff = ImageChops.lighter(ImageChops.lighter(red, green), blue)
         zones = matrix.regions(source, scale, reference / (key + ".json"), f"/steps/{index}/frames")
         compare_helpers(report, source, state, trees, scale, diff, zones)
+        case.setdefault("parts", {})[name] = compare_parts(
+            trees[source.name], state["rows"], scale, diff, zones, report["issues"], source.stem)
         regions = case["regions"][name] = {}
         for row in state["rows"]:
-            x, y, r, end = edges(row["root"])
-            zones.append(dict(name=row["label"], box=[x, y, r - x, end - y]))
+            x, y, r, end, width, height = edges(row["root"])
+            zones.append(dict(name=row["label"], box=[x, y, width, height]))
             region = diff.crop(tuple(round(v*scale) for v in (x-4,y-4,r+4,end+4)))
             count = sum(region.histogram()[9:])
             regions[row["label"]] = [sum(region.histogram()[1:]), count, region.getextrema()[1]]

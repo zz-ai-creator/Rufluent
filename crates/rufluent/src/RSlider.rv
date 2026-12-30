@@ -78,12 +78,14 @@ fn mounted(state: &mut State, props: &Props, tasks: &mut Tasks<State>) {
 }
 impl State {
     // Editing a value with arrows does not start keyboard navigation.
-    fn origin(&mut self, event: KeyboardEvent) {
-        let editing = event.target().as_element().is_some_and(|node| {
-            node.matches("input").unwrap_or(false) || node.matches("textarea").unwrap_or(false)
-                || node.get_attribute("contenteditable").is_some_and(|v| v != "false")
-        });
-        if event.keyboard().key == "Tab" || !editing { self.navigating = true; }
+    fn origin(&mut self, event: KeyboardEvent, tasks: &mut Tasks<Self>) {
+        if self.navigating { return; }
+        if event.keyboard().key == "Tab" {
+            self.navigating = true;
+            return;
+        }
+        let active = tasks.host().document().active_element().and_then(|node| node.local_name());
+        self.navigating = !matches!(active.as_deref(), Some("input" | "textarea"));
     }
     fn pointer(&mut self, _event: MouseEvent) {
         self.navigating = false;

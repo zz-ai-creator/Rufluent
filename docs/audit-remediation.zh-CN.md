@@ -321,6 +321,13 @@ Ruvis 最后一轮全特性定向测试 645 过、26 忽略，ui-core 111 过。
 - 仅复验 Bindings。原 `spin-bindings-web-TxRDO4` 的脚本、动作和参考哈希相同。当前 Ruvis `9fa8a06`、Ruvue `c8cc5684`，原生 `spin-bindings-p3ih6lch` 四档 508 步、228 次观察，九个编辑器、84 次请求及所有选区均同，差异 0。离线 `spin-bindings-zvf0dytb` 复算一致。宿主 `db1c5f72…` 实链七库与 ICU 已核。未修改产品代码，未扩大至 Precision 和长按组。
 - 证据 `type1392/bindings49.json`，SHA256 `b266e2dacf3ba3186d3322d15e8ce7fd3a1a93298896d42a30e631624648dd95`。
 
+### 1411 滑块键盘焦点与局部布局
+
+- 未结项按层拆分。普通输入和文本域的按键来源归 Rufluent。Ruvue `c8cc5684` 的独立模板对含 span 或 button 的 contenteditable 容器均返回 RV9001。现有标准输入行为可独立核查，富文本编辑、继承和可编辑祖先仍是下层缺口，本组不代表其通过。下一组 RF-02 保留 915 条历史记录，按倍率和部位另查。
+- 评分器原有辅助按钮整窗检查和滑块根区域。现额外核对根、输入、轨道及滑块的四边与宽高，检查轨道和滑块外扩区域、滑块中心平色，并为无辅助按钮的路径补齐整窗。用原 `sliders-ij59v8o9` 离线核对 40 帧新增项目，另测缺件、重复模板、尺寸和小面积超限。
+- RSlider 与 keyborg 相同，在按键捕获时读取活动元素。Tab 开启键盘导航，焦点位于 input 或 textarea 时的其他键保留原导航状态。去掉对不支持的 contenteditable 属性值的猜测。保留组件级判断，避免将数值箭头操作当作第一次键盘导航。
+- Chrome 159 参考 `sliders-fluent-web-4pZGHJ`。实链 `40ff22f2…` 七库与 ICU 已核。四档 1280 步、40 帧首次采集 `sliders-hvpgw0sk` 后，评分器仍按旧四项解包导致中断，保留原异常和采集。修正解包后复用原图和跟踪，`sliders-q24d7gdz` 仅为离线评分。1120 个框最大误差 0.013 CSS px 以内，960 区均过，滑块中心平色峰 0，整窗超 8 共 2 点。工具 344 项通过。证据 `type1392/sliders50.json`，SHA256 `89b835ae27b57f2e6dcd2728f0aa886bc02746371951e97ec1c8b4cc48b0a526`。
+
 ## 核对资料
 
 - 本地审计底稿在 `target/rust/integration932/audit1387/`。定向复验的 `archive/receipt.json`、`gallery/receipt.json`、`picker/`、`widgets/`、`drawer/`、`disclosure/` 和各轮日志均在 `fix1388/`。早期失败保留，未用诊断回算代替首次结果。
