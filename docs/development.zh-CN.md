@@ -743,6 +743,10 @@ python -B tools/parity_totals.py --spin-only --spin $index $replay --spin-ax $ad
 
 ### RSlider
 
+通过 `--colorCompoundBrandBackground`、`--colorCompoundBrandBackgroundHover` 和 `--colorCompoundBrandBackgroundPressed` 设置进度和滑块的颜色。未填充的轨道使用 `--colorNeutralStrokeAccessible`，刻度与滑块内圈使用 `--colorNeutralBackground1`。禁用时沿用中性禁用色。在 `examples/sliders/src/Palette.rv` 中用 Tab 聚焦第一个滑块，按 Enter 切换示例主题。内层 Provider 保留浅色。这个快捷键由示例绑定。
+
+在 `tools/reference` 运行 `node slider_themes.cjs`。回到仓库根目录，运行 `python -B tools/slider_themes.py <CLI> git <参考目录>`，一次核对两种主题及两种倍率。加 `--recheck <原生目录>` 可离线复算。
+
 通过 `<RSlider label="Volume" :min="0" :max="10" :step="0.5" v-model:value="volume"/>` 绑定 Rust 的 `volume: f64` 字段。使用 `default-value` 设置本地初值。默认范围为 0 到 100，初值为零并限制在有效范围内。`size="small"` 使用紧凑样式，`:vertical="true"` 使数值向上递增。用 CSS 设置水平宽度或垂直高度。提供可访问名称，或放进带标签的 RField。
 
 键盘操作和拖动由原生范围输入处理。`@input` 和 `@change` 接收原始 DOM Event，可用 `event.target().value.as_deref()` 读取字符串。组件在输入阶段通过 `@update:value` 请求更新数值。Gallery 的 Numbers 页让滑块和数字输入框共用一个值。显式正步长会显示重复刻度，验收脚本核对动态步长变化前后的物理像素位置。强制颜色仍未验收。

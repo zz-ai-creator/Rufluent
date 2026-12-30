@@ -12,7 +12,7 @@
       <div class="ticks" :style="{ backgroundImage: ticks }"/>
       <div class="tail"/>
       <div class="position" :style="{ width: fill_width, height: fill_height }">
-        <div class="knob"><div class="rim"/></div>
+        <div class="knob"/>
       </div>
     </div>
   </div>
@@ -63,8 +63,7 @@ fn ticks(props: &Props, ctx: &Inject) -> String {
     };
     let period = step / span * 100.0;
     let start = format!("calc({period}% - 1px)");
-    let color = "light-dark(#ffffff,#292929)";
-    format!("repeating-linear-gradient(to {direction}, transparent 0%, transparent {start}, {color} {start}, {color} {period}%)")
+    format!("repeating-linear-gradient(to {direction}, transparent 0%, transparent {start}, currentColor {start}, currentColor {period}%)")
 }
 
 enum Emit { UpdateValue(f64) }
@@ -128,9 +127,9 @@ impl State {
   --cross: -8px;
   --limit: 6px;
   --thickness: 4px;
-  --color: light-dark(#0f6cbd,#479ef5);
-  --track: light-dark(#616161,#adadad);
-  --rim: light-dark(#d1d1d1,#666666);
+  --color: var(--colorCompoundBrandBackground, light-dark(#0f6cbd,#479ef5));
+  --track: var(--colorNeutralStrokeAccessible, light-dark(#616161,#adadad));
+  --rim: var(--colorNeutralStroke1, light-dark(#d1d1d1,#666666));
 }
 .small {
   min-height: 24px;
@@ -142,12 +141,12 @@ impl State {
   --thickness: 2px;
 }
 .vertical { min-height: 120px; min-width: 0; width: var(--diameter); }
-.slider:hover { --color: light-dark(#115ea3,#62abf5); }
-.slider:active { --color: light-dark(#0f548c,#2886de); }
+.slider:hover { --color: var(--colorCompoundBrandBackgroundHover, light-dark(#115ea3,#62abf5)); }
+.slider:active { --color: var(--colorCompoundBrandBackgroundPressed, light-dark(#0f548c,#2886de)); }
 .slider.locked {
-  --color: light-dark(#bdbdbd,#5c5c5c);
-  --track: light-dark(#f0f0f0,#141414);
-  --rim: light-dark(#bdbdbd,#5c5c5c);
+  --color: var(--colorNeutralForegroundDisabled, light-dark(#bdbdbd,#5c5c5c));
+  --track: var(--colorNeutralBackgroundDisabled, light-dark(#f0f0f0,#141414));
+  --rim: var(--color);
 }
 .slider.keyboard:focus-within:input-modality(keyboard)::after {
   content: ""; position: absolute; inset: 0 2px; z-index: 1; pointer-events: none;
@@ -187,7 +186,10 @@ impl State {
 .tail, .end { flex-grow: 1; flex-shrink: 0; }
 .position, .tail, .fill, .end { min-width: var(--limit); }
 .vertical .position, .vertical .tail, .vertical .fill, .vertical .end { min-width: 0; min-height: var(--limit); }
-.ticks { position: absolute; top: 0; bottom: 0; left: -1px; right: -1px; }
+.ticks {
+  position: absolute; top: 0; bottom: 0; left: -1px; right: -1px;
+  color: var(--colorNeutralBackground1, light-dark(#ffffff,#292929));
+}
 .vertical .ticks { top: -1px; bottom: -1px; left: 0; right: 0; }
 .knob {
   position: absolute;
@@ -196,12 +198,15 @@ impl State {
   width: var(--diameter);
   height: var(--diameter);
   background: var(--color);
-  border-radius: 10000px;
-  box-shadow: 0 0 0 4px light-dark(#ffffff,#292929) inset;
+  border-radius: var(--borderRadiusCircular, 10000px);
+  box-shadow: 0 0 0 4px var(--colorNeutralBackground1, light-dark(#ffffff,#292929)) inset;
 }
-.small .knob { box-shadow: 0 0 0 3.2px light-dark(#ffffff,#292929) inset; }
+.small .knob { box-shadow: 0 0 0 3.2px var(--colorNeutralBackground1, light-dark(#ffffff,#292929)) inset; }
 .rail:dir(rtl) .knob { left: var(--offset); right: auto; }
 .vertical .rail .knob { top: var(--offset); left: auto; right: var(--cross); }
-.rim { box-sizing: border-box; width: 100%; height: 100%; border: 1px solid var(--rim); border-radius: 10000px; }
-.small .rim { border-width: 0.8px; }
+.knob::before {
+  content: ""; position: absolute; inset: 0; box-sizing: border-box;
+  border: 1px solid var(--rim); border-radius: var(--borderRadiusCircular, 10000px);
+}
+.small .knob::before { border-width: 0.8px; }
 </style>

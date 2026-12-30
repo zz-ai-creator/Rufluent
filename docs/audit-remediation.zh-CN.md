@@ -567,6 +567,12 @@ Ruvis 最后一轮全特性定向测试 645 过、26 忽略，ui-core 111 过。
 - Ruvue `6af3ea97` 在 `a` 上保留生成盒。独立缩进链接从 `pseudo162` 的跳过警告到 `pseudo163` 两倍率键盘和点击通过，名称不变，后端 168 项、严格 Clippy 和格式通过。Rufluent 删除菜单按钮及链接的额外 span，统一为键盘聚焦的 `::after`，仅提升装饰，沿用焦点色和圆角令牌。独立菜单的制表键逻辑保留。
 - 三个实链宿主 `menu-keyboard-pj_jbmrq`、`menu-popup-edges-os5qjd2c`、`menu-popup-child-wrap-bsopkh5i`，52 路 1856 步 404 帧。键盘及嵌套项零超限。主菜单原始报告仍有 64 条 F2 绘制框差异，与 `menu1330` 逐条相同，未改阈值或按新通过统计。24 帧上下沿 5952 点峰 1，三组整图超 8 各 510、2640、92 点。无新增超限。见 `type1392/audit163.json` 与 `checkroot163.py`。设计、目录和接口通过。下一组为滑块颜色语义与动态刻度。
 
+### 1449 滑块主题与动态渐变
+
+- 进度、滑块、轨道与刻度原用固定色，普通主题截图无法覆盖自定义色。Ruvis 已能接收带透明度的渐变色标。Ruvue 在 `grad164` 拒绝 `repeating-linear-gradient` 的 `currentColor`，`7ba7cc52` 按元素当前颜色求值。静态和绑定渐变随父级红→蓝→红，局部指定色和透明间隙保持，双倍率实测。含透明度、明暗、无效颜色的专项 2 项及 CSS、后端 63+168 项，格式和严格 Clippy 通过。
+- Rufluent 改用复合品牌色、轨道和禁用态令牌，滑块边线回到 `::before`，刻度从 CSS 读取中性底色。新增 `examples/sliders/src/Palette.rv`、中英文说明和独立对照。Chrome 159、React 9.75.0，`slider-themes-web-Zb95eS` 含聚焦、换色、恢复、悬停、按下、释放、移出，每态 5 次稳定。
+- `slider-themes-6xvqvgyb` 四档 220 步 32 帧 416 区，原位离线复算一致，平色峰 0，嵌套浅色区不变。`sliders-gopk4_83` 四档 1280 步 40 帧与 1447 版 40 份 PNG 逐字节一致。两套整图各 2 点超 8，均无区域或行为超限。`type1392/audit165.json` SHA256 前缀 4c9fff71，两个真实宿主分别核对七库和 ICU。目录、设计、接口及工具 353 项通过。
+
 ## 核对资料
 
 - 本地审计底稿在 `target/rust/integration932/audit1387/`。定向复验的 `archive/receipt.json`、`gallery/receipt.json`、`picker/`、`widgets/`、`drawer/`、`disclosure/` 和各轮日志均在 `fix1388/`。早期失败保留，未用诊断回算代替首次结果。

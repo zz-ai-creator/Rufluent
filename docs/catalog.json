@@ -1856,6 +1856,7 @@
         "examples/selects/src/App.rv",
         "examples/selects/src/Tabs.rv",
         "examples/sliders/src/App.rv",
+        "examples/sliders/src/Palette.rv",
         "examples/spins/src/App.rv",
         "examples/spins/src/Bindings.rv",
         "examples/spins/src/HoldModel.rv",
@@ -3165,7 +3166,8 @@
     },
     "RSlider": {
       "examples": [
-        "examples/sliders/src/App.rv"
+        "examples/sliders/src/App.rv",
+        "examples/sliders/src/Palette.rv"
       ],
       "gallery": [
         "apps/gallery/src/App.rv"

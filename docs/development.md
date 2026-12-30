@@ -806,6 +806,10 @@ python -B tools/parity_totals.py --spin-only --spin $index $replay --spin-ax $ad
 
 ### RSlider
 
+Use `--colorCompoundBrandBackground`, `--colorCompoundBrandBackgroundHover` and `--colorCompoundBrandBackgroundPressed` for the progress and thumb colors. The unfilled rail uses `--colorNeutralStrokeAccessible`. Ticks and the inner ring use `--colorNeutralBackground1`. Disabled sliders use neutral disabled colors. In `examples/sliders/src/Palette.rv`, Tab to the first slider and press Enter to switch the palette. The nested provider stays light. The example binds this shortcut.
+
+Run `node slider_themes.cjs` in `tools/reference`. From the repository root, run `python -B tools/slider_themes.py <CLI> git <reference-directory>` to check both themes and scales in one host. Add `--recheck <native-directory>` for offline scoring.
+
 Use `<RSlider label="Volume" :min="0" :max="10" :step="0.5" v-model:value="volume"/>` with a Rust `volume: f64`. For local state use `default-value`. The component starts at zero and clamps to the range, which defaults to 0 through 100. Set `size="small"` for the compact style or `:vertical="true"` to increase upwards. Set the horizontal width or vertical height using CSS. Supply an accessible label or place the slider inside a labelled RField.
 
 The native range input owns keyboard and drag behavior. `@input` and `@change` receive the original DOM Event. Read its string value from `event.target().value.as_deref()`. The component sends the proposed number through `@update:value` during input. The Numbers page shares one value between a slider and a spin button. An explicit positive step draws repeating marks. The parity suite checks their physical positions before and after step changes. Forced colors remain unverified.

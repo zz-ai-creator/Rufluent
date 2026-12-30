@@ -1,0 +1,38 @@
+<template>
+  <window title="Slider palette" width="272px" height="224px">
+    <RFluentProvider class="surface">
+      <div class="palette" :class="{ copper: custom }" @keydown.enter="toggle()">
+        <RSlider label="Level" :step="10" :default-value="50"/>
+        <RSlider label="Small" size="small" :default-value="25"/>
+        <RSlider label="Locked" :disabled="true" :default-value="75"/>
+        <RFluentProvider class="nested" theme="webLight">
+          <RSlider label="Nested" :step="10" :default-value="50"/>
+        </RFluentProvider>
+      </div>
+    </RFluentProvider>
+  </window>
+</template>
+<script lang="rust">
+use rufluent::views::{RFluentProvider, RSlider};
+struct State { custom: bool }
+fn init() -> State { State { custom: true } }
+impl State {
+    fn toggle(&mut self) { self.custom = !self.custom; }
+}
+</script>
+<style scoped>
+.surface { height: 100%; }
+.palette { display: flex; flex-direction: column; gap: 16px; padding: 16px; }
+.nested { display: flex; flex-direction: column; }
+.copper {
+  --colorCompoundBrandBackground: #a64210;
+  --colorCompoundBrandBackgroundHover: #227456;
+  --colorCompoundBrandBackgroundPressed: #7135ae;
+  --colorNeutralStrokeAccessible: #918060;
+  --colorNeutralForegroundDisabled: #836b75;
+  --colorNeutralBackgroundDisabled: #dbc2a6;
+  --colorNeutralStroke1: #2979ac;
+  --colorNeutralBackground1: #ffe8c4;
+  --colorStrokeFocus2: #ad1457;
+}
+</style>
