@@ -561,6 +561,12 @@ Ruvis 最后一轮全特性定向测试 645 过、26 忽略，ui-core 111 过。
 - Ruvis `a5c82db`，Ruvue 首版实链滑块 `sliders-c5agic52` 四档 1280 步 40 帧零超限，整图超 8 共 2 点。手风琴首轮 `accordion-_fcinzu2` 因缩进仍有焦点 16、本体 20、外扩 36 条。更换编译器时校验拒绝旧宿主，未采信。独立缓存实链第二版 `accordion-xmjxzno_` 四档 1052 步及生命周期 30 步，52 帧 900 区、原布局与可访问语义均过，箭头内超 8 为 0，整图仍 4901 点，区域最大占比 0.55%。离线复算逐项相同。滑块未作为第二版通过。
 - `target/rust/integration932/type1392` 下 `audit157.json`、`audit161.json`（SHA256 前缀 5f85d4b1、bde67cb0）归档三宿主七库链接、ICU、输入与报告。设计、目录、260 接口与本地主线来源核对通过。链接独立例 `pseudo162` 仍拒绝生成焦点装饰，留下一组。
 
+### 1448 菜单按钮和链接的焦点装饰
+
+- Ruvue 对链接跳过生成装饰。先让键盘组外扩区仅计视口内像素，旧 `menu1300/stage` 的 `menu-keyboard-rehcayts` 复算后序列化结果相同。Ruvis 现有定位装饰接口已经满足要求。
+- Ruvue `6af3ea97` 在 `a` 上保留生成盒。独立缩进链接从 `pseudo162` 的跳过警告到 `pseudo163` 两倍率键盘和点击通过，名称不变，后端 168 项、严格 Clippy 和格式通过。Rufluent 删除菜单按钮及链接的额外 span，统一为键盘聚焦的 `::after`，仅提升装饰，沿用焦点色和圆角令牌。独立菜单的制表键逻辑保留。
+- 三个实链宿主 `menu-keyboard-pj_jbmrq`、`menu-popup-edges-os5qjd2c`、`menu-popup-child-wrap-bsopkh5i`，52 路 1856 步 404 帧。键盘及嵌套项零超限。主菜单原始报告仍有 64 条 F2 绘制框差异，与 `menu1330` 逐条相同，未改阈值或按新通过统计。24 帧上下沿 5952 点峰 1，三组整图超 8 各 510、2640、92 点。无新增超限。见 `type1392/audit163.json` 与 `checkroot163.py`。设计、目录和接口通过。下一组为滑块颜色语义与动态刻度。
+
 ## 核对资料
 
 - 本地审计底稿在 `target/rust/integration932/audit1387/`。定向复验的 `archive/receipt.json`、`gallery/receipt.json`、`picker/`、`widgets/`、`drawer/`、`disclosure/` 和各轮日志均在 `fix1388/`。早期失败保留，未用诊断回算代替首次结果。

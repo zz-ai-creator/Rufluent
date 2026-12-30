@@ -2,6 +2,7 @@
 import argparse
 import json
 from PIL import Image, ImageChops
+from context_regions import visible_crop
 from visual_matrix import VisualMatrix, digest, region_from_crop
 
 
@@ -880,7 +881,7 @@ def compare(matrix, result, key, source, states, scale, actions, *, parts, keybo
                 for region, rect, checks in regions:
                     x, y, right, bottom = edges(rect)
                     box = [x - 4, y - 4, right + 4, bottom + 4]
-                    crop = diff.crop(tuple(round(v * scale) for v in box))
+                    crop = visible_crop(diff, tuple(round(v * scale) for v in box))
                     count, area = sum(crop.histogram()[9:]), crop.width * crop.height
                     divider = parts is SECTION_PARTS and k == 5
                     probes = [[(x + right) / 2, y if divider else y + 2]]

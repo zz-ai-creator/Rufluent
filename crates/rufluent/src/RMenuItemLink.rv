@@ -8,7 +8,6 @@
     <span v-if="!!$slots.icon || reserve_icon" class="itemIcon"><slot name="icon"/></span>
     <span v-if="!!$slots.default || !!$slots.content" class="caption" :class="{ reverse: fluent_dir === 'rtl' }"><span v-if="!!$slots.content" class="headline"><slot name="content"/></span><span v-else class="headline"><slot/></span><span v-if="!!$slots.subText" class="subText"><slot name="subText"/></span></span>
     <span v-if="!!$slots.secondaryContent" class="detail" :class="{ multiline: !!$slots.subText, reverse: fluent_dir === 'rtl' }"><slot name="secondaryContent"/></span>
-    <span class="focusRing" aria-hidden="true"/>
   </a>
 </template>
 <script lang="rust">
