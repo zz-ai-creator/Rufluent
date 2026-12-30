@@ -515,6 +515,8 @@ Use `<RBadge appearance="tint" color="success">Ready</RBadge>` for noninteractiv
 
 From `tools/reference`, run `node badge-css.cjs --check` to verify the palette against the installed React styles and theme tokens. Omit `--check` to regenerate it. Run `node badges.cjs`, then `python tools/badges.py <cli> <ruvis> <reference>` from the workspace root. The comparison reports pixels outside the badge regions separately and requires them to match exactly.
 
+Avatar and badge palettes use the original Fluent token names. A nested provider supplies its own values. Without a token, the palette uses its web default. From `tools/reference`, run `node avatar-css.cjs --check`, `node badge-css.cjs --check` and `node identity_themes.cjs`. From the workspace root, run `python -B tools/identity_themes.py <cli> <ruvis> <reference>` using the directory printed by the last command. The [theme example](../examples/themes/src/Identity.rv) switches from custom to standard colors and back.
+
 ### RCounterBadge
 
 Use `<RCounterBadge :count="unread"/>` to display an integer count. Zero hides the badge unless `show-zero` is true. Counts above `overflow-count` (default 99) display the limit followed by a plus sign. Default slot content takes precedence over the count. Set `dot` for a 6px indicator. The counter shares its appearance, color, size and shape with RBadge.

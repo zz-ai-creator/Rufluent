@@ -1,14 +1,9 @@
 // Resolve the upstream token names in both themes without sampling screenshots.
 const fs = require('node:fs')
 const assert = require('node:assert/strict')
-const {webLightTheme,webDarkTheme} = require('@fluentui/react-components')
+const resolve = require('./palette-token.cjs')
 assert.equal(require('./node_modules/@fluentui/react-components/package.json').version,'9.75.0')
 const source = fs.readFileSync('node_modules/@fluentui/react-badge/lib/components/Badge/useBadgeStyles.styles.raw.js','utf8')
-function resolve(token){
-  const a=webLightTheme[token], b=webDarkTheme[token]
-  assert(a && b,token)
-  return a===b ? a : 'light-dark('+a+','+b+')'
-}
 const rules=[]
 for(const [,appearance,color,body] of source.matchAll(/'(filled|ghost|outline|tint)-(\w+)': \{([^}]+)\}/g)){
   const fg=body.match(/color: tokens\.(\w+)/)[1]

@@ -475,6 +475,8 @@ python tools/inputs.py ../Ruvue/target/debug/ruvue.exe git <reference> --textare
 
 在 `tools/reference` 执行 `node badge-css.cjs --check`，依据安装的 React 样式与主题令牌校验配色表。省略 `--check` 可重新生成。运行 `node badges.cjs` 后，在根目录执行 `python tools/badges.py <cli> <ruvis> <reference>`。徽章区域以外的差异独立统计，要求为零。
 
+头像和徽章调色板使用 Fluent 原始令牌名，嵌套 Provider 使用自己的值，缺少令牌时沿用网页默认色。在 `tools/reference` 依次运行 `node avatar-css.cjs --check`、`node badge-css.cjs --check` 和 `node identity_themes.cjs`，用最后一条命令输出的目录作为 `<reference>`，在仓库根目录运行 `python -B tools/identity_themes.py <cli> <ruvis> <reference>`。[主题示例](../examples/themes/src/Identity.rv) 从自定义色切到标准色再切回。
+
 ### RCounterBadge
 
 使用 `<RCounterBadge :count="unread"/>` 显示整数计数。默认隐藏零值，设置 `show-zero` 后显示。超过 `overflow-count`（默认 99）时显示上限和加号。默认插槽内容优先于计数。使用 `dot` 显示 6px 圆点。外观、颜色、尺寸和形状复用 RBadge。

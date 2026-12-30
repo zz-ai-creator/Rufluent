@@ -1,0 +1,62 @@
+<template>
+  <window title="Identity colors" width="360px" height="248px">
+    <RFluentProvider class="surface">
+      <div class="column" :class="{ custom: active }">
+        <RButton @click="toggle()">Change palette</RButton>
+        <div class="row">
+          <RAvatar name="Ada Lovelace"/>
+          <RAvatar name="Bob King" color="brand"/>
+          <RAvatar name="Ella Webb" color="blue"/>
+          <RFluentProvider class="row" theme="webLight">
+            <RAvatar name="Jan Liu" color="brand"/>
+            <RBadge>Nested</RBadge>
+          </RFluentProvider>
+        </div>
+        <div class="row">
+          <RBadge>Brand</RBadge>
+          <RCounterBadge :count="7" color="danger"/>
+          <RBadge appearance="outline" color="success">Ready</RBadge>
+          <RBadge appearance="tint" color="danger">Alert</RBadge>
+          <RBadge appearance="ghost" color="warning">Wait</RBadge>
+        </div>
+        <div class="row">
+          <RAvatarGroup aria-label="Readers">
+            <RAvatarGroupItem name="Chris Park" color="blue"/>
+            <RAvatarGroupItem name="Joe Lake" color="brand"/>
+          </RAvatarGroup>
+          <RPersona name="Joy Lane" avatar-label="Joy Lane"/>
+        </div>
+      </div>
+    </RFluentProvider>
+  </window>
+</template>
+<script lang="rust">
+use rufluent::views::{RAvatar, RAvatarGroup, RAvatarGroupItem, RBadge, RButton, RCounterBadge, RFluentProvider, RPersona};
+struct State { active: bool }
+fn init() -> State { State { active: true } }
+impl State {
+    fn toggle(&mut self) { self.active = !self.active; }
+}
+</script>
+<style scoped>
+.surface { height: 100%; }
+.column { display: flex; flex-direction: column; gap: 20px; padding: 16px; }
+.row { display: flex; align-items: center; gap: 12px; }
+.custom {
+  --colorNeutralForeground3: #24104c;
+  --colorNeutralBackground6: #d5ecfd;
+  --colorNeutralForegroundStaticInverted: #ecfbd3;
+  --colorBrandBackgroundStatic: #7c2434;
+  --colorPaletteBlueForeground2: #552048;
+  --colorPaletteBlueBackground2: #f3bcdf;
+  --colorBrandBackground: #994a00;
+  --colorNeutralForegroundOnBrand: #ffffc4;
+  --colorPaletteRedBackground3: #383487;
+  --colorPaletteGreenForeground3: #296e43;
+  --colorPaletteGreenBorder2: #7827a1;
+  --colorPaletteRedForeground1: #652345;
+  --colorPaletteRedBackground1: #f9d29d;
+  --colorPaletteRedBorder1: #953220;
+  --colorPaletteYellowForeground2: #9450ba;
+}
+</style>

@@ -1,15 +1,11 @@
 const fs=require('node:fs')
 const assert=require('node:assert/strict')
-const {webLightTheme:light,webDarkTheme:dark}=require('@fluentui/react-components')
+const token=require('./palette-token.cjs')
 assert.equal(require('./node_modules/@fluentui/react-components/package.json').version,'9.75.0')
 const read=name=>fs.readFileSync('node_modules/@fluentui/react-avatar/lib/components/Avatar/'+name+'.js','utf8')
 const colors=read('useAvatarStyles.styles.raw').split('const useColorStyles =')[1].split('const useRingColorStyles =')[0]
 const palette=[...read('useAvatar').split('const avatarColors = [')[1].split(']')[0].matchAll(/'([\w-]+)'/g)].map(m=>m[1])
 assert.equal(palette.length,30)
-function token(key){
-  assert(light[key]&&dark[key],key)
-  return light[key]===dark[key]?light[key]:'light-dark('+light[key]+','+dark[key]+')'
-}
 const rules=new Map()
 for(const [,name,fg,bg] of colors.matchAll(/'?([\w-]+)'?: \{\s*color: tokens\.(\w+),\s*backgroundColor: tokens\.(\w+)/g)){
   rules.set(name,'.avatarPaint[data-tone="'+name+'"] { color: '+token(fg)+'; background: '+token(bg)+'; }')

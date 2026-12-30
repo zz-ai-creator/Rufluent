@@ -695,6 +695,14 @@ Ruvis 最后一轮全特性定向测试 645 过、26 忽略，ui-core 111 过。
 - 只读复算 1437 和 1444 存档。头像组 24 帧 1368 区、色板尺寸 88 帧 1496 区。32 个严格失败区域逐项吻合，分布于 11 帧。常规与全绘两份浏览器图互比有 29 区本身已超限。另 3 区仅原生对常规超限，均为扩区，头像组深色 1× 第 2 帧和色板浅色 1× 第 4、5 帧。原生对全绘未超限。未据此消除原差异，批次退出 1。工具测试 365 项通过。见 `type1392/{red209.log,pair210.log,tri210.py,unit210.log}` 及 `target/rust/raster-batch-l9elkb_q/report.json`。
 - 静态主题。基于 1455 的模板和样式引用关系扫描未直接位于令牌回退中的 light-dark 写法，59 份文件 406 处，关联 100 个入口。此为检查线索，既不证明每处均错，也未涵盖全部十六进制常量。先核对直接取自上游语义令牌却在生成时被转成固定色的两套调色板，涉及 RAvatar、RAvatarGroupItem、RPersona、RBadge、RCounterBadge 五个入口。通用按钮、表单、弹层等共享文件分组核对，不按颜色值反猜令牌名称。清单见 `type1392/themes210.json`。
 
+### 1458 生成调色板丢失主题令牌
+
+- 先按生成机制归类。初扫 59 份文件的 406 处浅深色表达式，共涉及 100 个导出。它们是待核线索，不能直接计为缺陷。首组聚焦两套生成器，它们已读到 Fluent 令牌名，却只输出两套默认值。归属 Rufluent，无需改 Ruvis、Ruvue。
+- 头像和徽章共用令牌生成函数。32 和 48 条规则内的 128 个声明引用 100 个不同的 Provider 令牌。剥除变量引用后，逐行核同原始默认值，包括透明边。选择器未改。验收同时覆盖组合使用头像和徽章的 AvatarGroupItem、Persona、CounterBadge。
+- 参考取自 React 9.75.0 和 Chrome 159，`identity-themes-web-UFjhhr` 的 12 帧分别五连稳定。按唯一标签及同框描边识别徽章，避免误取 Persona 外壳。旧采集 `identity-themes-mymbqltl` 经同一评分器复算，原区 94、外扩 102 条，共 196 条。自定义及恢复阶段 192 条，深色下的嵌套浅色徽章 4 条。原区和外扩存在重叠。
+- 新宿主 `identity-themes-v_y1vtr2` 用 Ruvis bd56eac、Ruvue bceb9d05，已核七库实链与 ICU。浅深两主题、1× 和 2× 共 4 路 64 步，168 框、168 原区、含整窗的 180 个扩区通过，布局与平色峰 0。全帧超 8 像素 157544 → 52，余点峰 10，维持原区门槛，未计为逐像素相同。复算逐项一致。
+- `target/rust/integration932/type1392` 下保留 themes210.json、before212.log、defaults214.json、proof213.json 和两次评分路径。生成器检查、目录、接口、设计审计和 368 项工具测试通过。动画另记，未复验 Gallery、AvatarGroup 的圆周重绘或其他无关项目。
+
 ## 核对资料
 
 - 本地审计底稿在 `target/rust/integration932/audit1387/`。定向复验的 `archive/receipt.json`、`gallery/receipt.json`、`picker/`、`widgets/`、`drawer/`、`disclosure/` 和各轮日志均在 `fix1388/`。早期失败保留，未用诊断回算代替首次结果。
