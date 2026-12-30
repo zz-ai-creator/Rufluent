@@ -832,6 +832,7 @@
         "examples/themes/src/Feedback.rv",
         "examples/themes/src/Fields.rv",
         "examples/themes/src/Identity.rv",
+        "examples/themes/src/Menus.rv",
         "examples/themes/src/ThemeRow.rv",
         "examples/toast/src/App.rv",
         "examples/toast/src/Direction.rv",
@@ -1923,6 +1924,7 @@
         "examples/themes/src/Feedback.rv",
         "examples/themes/src/Fields.rv",
         "examples/themes/src/Identity.rv",
+        "examples/themes/src/Menus.rv",
         "examples/toast/src/App.rv",
         "examples/toast/src/Direction.rv",
         "examples/toast/src/Durations.rv",
@@ -2267,7 +2269,8 @@
         "examples/menus/src/SplitMultiline.rv",
         "examples/menus/src/SplitNested.rv",
         "examples/menus/src/SwitchDetails.rv",
-        "examples/menus/src/Switches.rv"
+        "examples/menus/src/Switches.rv",
+        "examples/themes/src/Menus.rv"
       ],
       "gallery": [
         "apps/gallery/src/App.rv"
@@ -2281,7 +2284,8 @@
         "examples/menus/src/HeadingColumn.rv",
         "examples/menus/src/PopupGroup.rv",
         "examples/menus/src/PopupHeading.rv",
-        "examples/menus/src/SectionColumn.rv"
+        "examples/menus/src/SectionColumn.rv",
+        "examples/themes/src/Menus.rv"
       ],
       "gallery": [
         "apps/gallery/src/App.rv"
@@ -2302,7 +2306,8 @@
         "examples/menus/src/HeadingColumn.rv",
         "examples/menus/src/PopupHeading.rv",
         "examples/menus/src/SectionColumn.rv",
-        "examples/providers/src/Labels.rv"
+        "examples/providers/src/Labels.rv",
+        "examples/themes/src/Menus.rv"
       ],
       "gallery": [
         "apps/gallery/src/App.rv"
@@ -2347,7 +2352,8 @@
         "examples/menus/src/WrappedColumn.rv",
         "examples/nav/src/Typography.rv",
         "examples/providers/src/MenuScopes.rv",
-        "examples/providers/src/ReviewPages.rv"
+        "examples/providers/src/ReviewPages.rv",
+        "examples/themes/src/Menus.rv"
       ],
       "gallery": [
         "apps/gallery/src/App.rv"
@@ -2370,7 +2376,8 @@
         "examples/menus/src/MenuColumn.rv",
         "examples/menus/src/PersistChoices.rv",
         "examples/menus/src/SectionColumn.rv",
-        "examples/menus/src/SelectableColumn.rv"
+        "examples/menus/src/SelectableColumn.rv",
+        "examples/themes/src/Menus.rv"
       ],
       "gallery": [
         "apps/gallery/src/App.rv"
@@ -2391,7 +2398,8 @@
         "examples/menus/src/ShortcutColumn.rv",
         "examples/menus/src/SplitCaptionColumn.rv",
         "examples/menus/src/SplitLinkColumn.rv",
-        "examples/menus/src/WrappedColumn.rv"
+        "examples/menus/src/WrappedColumn.rv",
+        "examples/themes/src/Menus.rv"
       ],
       "gallery": [
         "apps/gallery/src/App.rv"
@@ -2411,7 +2419,8 @@
         "examples/menus/src/SectionColumn.rv",
         "examples/menus/src/SelectableColumn.rv",
         "examples/menus/src/SwitchDetails.rv",
-        "examples/menus/src/Switches.rv"
+        "examples/menus/src/Switches.rv",
+        "examples/themes/src/Menus.rv"
       ],
       "gallery": [
         "apps/gallery/src/App.rv"
@@ -2427,7 +2436,8 @@
         "examples/menus/src/SectionColumn.rv",
         "examples/menus/src/SelectableColumn.rv",
         "examples/menus/src/SwitchDetails.rv",
-        "examples/menus/src/Switches.rv"
+        "examples/menus/src/Switches.rv",
+        "examples/themes/src/Menus.rv"
       ],
       "gallery": [
         "apps/gallery/src/App.rv"
@@ -2482,7 +2492,8 @@
         "examples/menus/src/TriggerPairColumn.rv",
         "examples/menus/src/WrappedColumn.rv",
         "examples/nav/src/Typography.rv",
-        "examples/providers/src/ReviewPages.rv"
+        "examples/providers/src/ReviewPages.rv",
+        "examples/themes/src/Menus.rv"
       ],
       "gallery": [
         "apps/gallery/src/App.rv"
@@ -2521,7 +2532,8 @@
         "examples/menus/src/SplitLinkColumn.rv",
         "examples/menus/src/SplitMultiline.rv",
         "examples/menus/src/SplitNested.rv",
-        "examples/menus/src/TriggerPairColumn.rv"
+        "examples/menus/src/TriggerPairColumn.rv",
+        "examples/themes/src/Menus.rv"
       ],
       "gallery": [
         "apps/gallery/src/App.rv"

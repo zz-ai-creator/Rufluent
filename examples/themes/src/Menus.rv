@@ -1,0 +1,84 @@
+<template>
+  <window title="Menu colors" width="576px" height="300px">
+    <RFluentProvider class="surface">
+      <RButton @click="toggle()">Change palette</RButton>
+      <div class="menus" :class="{ custom: custom }">
+        <RMenuList class="column" aria-label="Actions" :has-icons="true">
+          <RMenuGroup>
+            <RMenuGroupHeader>Document</RMenuGroupHeader>
+            <RMenuItem aria-label="Print">
+              Print
+              <template #icon><svg class="glyph" viewBox="0 0 20 20"><path fill="currentColor" d="M4 4H16V16H4Z"/></svg></template>
+              <template #subText>Print a copy</template>
+              <template #secondaryContent>Ctrl+P</template>
+            </RMenuItem>
+            <RMenuItemLink href="#help" aria-label="Help">
+              Help
+              <template #secondaryContent>F1</template>
+            </RMenuItemLink>
+            <RMenuItem aria-label="Locked" :disabled="true">
+              Locked
+              <template #icon><svg class="glyph" viewBox="0 0 20 20"><path fill="currentColor" d="M4 4H16V16H4Z"/></svg></template>
+              <template #subText>No permission</template>
+              <template #secondaryContent>F2</template>
+            </RMenuItem>
+          </RMenuGroup>
+          <RMenuDivider/>
+          <RMenuSplitGroup aria-label="Forward options">
+            <RMenuItem aria-label="Forward">Forward</RMenuItem>
+            <RMenuItem aria-label="More" :has-submenu="true">More</RMenuItem>
+          </RMenuSplitGroup>
+        </RMenuList>
+        <RMenuList class="column" aria-label="Preferences" :has-checkmarks="true">
+          <RMenuItemCheckbox aria-label="Details" name="extra" value="details" :checked="true">Details</RMenuItemCheckbox>
+          <RMenuItemRadio aria-label="Grid" name="mode" value="grid" :checked="true">Grid</RMenuItemRadio>
+          <RMenuItemRadio aria-label="List" name="mode" value="list">List</RMenuItemRadio>
+          <RMenuItemSwitch aria-label="Sync" name="sync" value="send" :checked="true">Sync</RMenuItemSwitch>
+          <RMenuItemSwitch aria-label="Notify" name="sync" value="notify">Notify</RMenuItemSwitch>
+          <RMenuItemSwitch aria-label="Paused" name="sync" value="paused" :disabled="true">Paused</RMenuItemSwitch>
+        </RMenuList>
+      </div>
+    </RFluentProvider>
+  </window>
+</template>
+<script lang="rust">
+use rufluent::views::{
+    RButton, RFluentProvider, RMenuDivider, RMenuGroup, RMenuGroupHeader, RMenuItem,
+    RMenuItemCheckbox, RMenuItemLink, RMenuItemRadio, RMenuItemSwitch, RMenuList, RMenuSplitGroup,
+};
+struct State { custom: bool }
+impl Default for State {
+    fn default() -> Self { Self { custom: true } }
+}
+impl State {
+    fn toggle(&mut self) { self.custom = !self.custom; }
+}
+</script>
+<style scoped>
+.surface { height: 100%; box-sizing: border-box; padding: 16px; display: flex; flex-direction: column; align-items: flex-start; }
+.menus { display: flex; gap: 16px; margin-top: 16px; align-items: flex-start; }
+.column { width: 264px; }
+.glyph { width: 1em; height: 1em; }
+.custom {
+  --colorNeutralForeground2: #52307d;
+  --colorNeutralForeground2Hover: #71252b;
+  --colorNeutralForeground2Pressed: #006147;
+  --colorNeutralForeground2BrandSelected: #972c67;
+  --colorNeutralForeground3: #245371;
+  --colorNeutralForeground3Hover: #864308;
+  --colorNeutralForeground3Pressed: #182194;
+  --colorNeutralForegroundDisabled: #745661;
+  --colorNeutralBackground1: #f1f7e1;
+  --colorNeutralBackground1Hover: #bacefa;
+  --colorNeutralBackground1Pressed: #f7ceb2;
+  --colorNeutralStroke1: #002f49;
+  --colorNeutralStroke2: #a93574;
+  --colorNeutralStrokeAccessible: #892085;
+  --colorNeutralStrokeAccessibleHover: #377422;
+  --colorNeutralStrokeAccessiblePressed: #3522b9;
+  --colorNeutralForegroundInverted: #fff588;
+  --colorCompoundBrandBackground: #20668e;
+  --colorCompoundBrandBackgroundHover: #825192;
+  --colorCompoundBrandBackgroundPressed: #913244;
+}
+</style>

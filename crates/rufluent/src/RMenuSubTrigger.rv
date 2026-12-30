@@ -7,17 +7,11 @@
     <slot>{{ label }}</slot>
     <template v-if="!!$slots.subText" #subText><slot name="subText"/></template>
     <template v-if="!!$slots.secondaryContent" #secondaryContent><slot name="secondaryContent"/></template>
-    <template #submenuIndicator>
-      <slot name="submenuIndicator">
-        <!-- Microsoft Fluent System Icons, MIT. See licenses/fluent-icons.txt. -->
-        <svg class="arrow" :class="{ reverse: fluent_dir === 'rtl' }" aria-hidden="true" viewBox="0 0 20 20"><path fill="currentColor" :d="indicator"/></svg>
-      </slot>
-    </template>
+    <template v-if="!!$slots.submenuIndicator" #submenuIndicator><slot name="submenuIndicator"/></template>
   </RMenuItem>
 </template>
 <script lang="rust">
 use crate::views::RMenuItem;
-struct Inject { fluent_dir: Option<String> }
 struct Props {
     trigger_id: Option<String>,
     label: Option<String>,
@@ -38,17 +32,4 @@ fn request(state: &mut State, props: &Props, event: PointerEvent) -> Vec<Emit> {
     if props.model_value.is_none() { state.local = true; }
     vec![Emit::UpdateModelValue(true)]
 }
-impl State {
-    fn indicator(&self, props: &Props) -> String {
-        if expanded(self, props) {
-            "M7.73 4.2a.75.75 0 0 1 1.06.03l5 5.25c.28.3.28.75 0 1.04l-5 5.25a.75.75 0 1 1-1.08-1.04L12.2 10l-4.5-4.73a.75.75 0 0 1 .02-1.06"
-        } else {
-            "M7.65 4.15c.2-.2.5-.2.7 0l5.49 5.46c.21.22.21.57 0 .78l-5.49 5.47a.5.5 0 0 1-.7-.71L12.8 10 7.65 4.85a.5.5 0 0 1 0-.7"
-        }.to_owned()
-    }
-}
 </script>
-<style scoped>
-.arrow { width: 20px; height: 20px; }
-.arrow.reverse { transform: scaleX(-1); }
-</style>

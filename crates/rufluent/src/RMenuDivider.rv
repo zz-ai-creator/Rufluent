@@ -6,5 +6,5 @@
 struct State {}
 </script>
 <style scoped>
-.menuDivider { margin: 4px -5px; border-bottom: 1px solid light-dark(#e0e0e0,#525252); }
+.menuDivider { margin: 4px -5px; border-bottom: 1px solid var(--colorNeutralStroke2, light-dark(#e0e0e0,#525252)); }
 </style>

@@ -55,6 +55,7 @@
 | Avatar、AvatarGroupItem、Persona、Badge、CounterBadge | 调色板主题继承、嵌套与切换 196 → 0，168 框精确对齐 | 1458 |
 | ToggleButton、Button | 自定义状态色 88 帧，标准主题 120 帧。原区、扩区及平色均通过 | 1459 |
 | Label、Field、SearchBox 及上述表单、下拉和数字输入 | 16 个主题令牌联动，4 路 44 帧，836 个布局框一致，1480 条超限清零 | 1460、1461 |
+| MenuList、MenuGroup、MenuGroupHeader、MenuDivider、MenuSplitGroup、MenuItem、MenuItemLink、MenuItemCheckbox、MenuItemRadio、MenuItemSwitch、MenuSubTrigger | 菜单共用颜色与默认箭头 2160 → 12 → 0。方向、插槽和嵌套开关另验 60 帧 | 1462 |
 
 17 份固定字体声明已处理。已核专项以对应记录中的提交、宿主、动作和门槛为准。未列的变体与组件不据此判定通过。
 
@@ -754,6 +755,14 @@ Ruvis 最后一轮全特性定向测试 645 过、26 忽略，ui-core 111 过。
 | 描边与分隔线 | 34 | 14 | 23 | 19 | 边框、分隔和选中状态 |
 
 处理单位为同一语义及状态下的共用规则。先对照 Fluent 令牌和实际计算值，检查底层传递，再统一改动归属层，按受影响范围成组验证。相同默认颜色不能证明令牌相同。证据目录同 1460，`component-progress-1461.csv`、`component-progress-1461.html`、`coverage236.json`、`themes236.json` 和 `theme-groups-1461.csv`。按 1180 和 375 宽度复核索引筛选、展开和重置。
+
+### 1462 菜单共用文字、图标和状态色
+
+- **分层**。Ruvis bd56eac 和 Ruvue 92a2e605 保持不变。原来菜单行、标题、分隔线和开关使用固定配色。Fluent 的常态、悬停、按下、禁用以及标题、副标题、快捷键、图标分别取色，默认值偶有相同。Rufluent 在 4 份样式来源统一按用途取值，保留原标准色。默认指示器由 MenuItem 和 MenuSubTrigger 共用，按 Provider 方向选用 Fluent System Icons 左右图标，悬停或展开用实心，禁用悬停保留常规，自定义插槽优先。第三方许可沿用原文件。无底层或动画修改。
+- **工具**。React 9.75.0、Chrome 159 的 `menu-themes-web-ie546Z` 参考，20 个自定义令牌，浅暗及 1×/2×，每帧五次哈希全同。首次采集后评分遇到空角色，改为显式匹配菜单、菜单项、复选、单选四类角色并按唯一名称核对，沿用首次 capture 离线评分。断言每帧禁用与勾选集合不变。未更改区域、参考或门槛。
+- **拆分**。4 路 428 步 84 帧。原 2160 条（原框 1040、外扩及整图 1120）均在定制主题。取色修正后仅 More 悬停和按下的 8 帧 12 条。2× 悬停箭头实色像素原生 22 个、Chrome 51 个，实色相同，源代码确认图标变体不同。切换变体后 1092 个布局框精确一致，1176 区通过，平色峰 0。整图超 8 点 18453545 → 553 → 3，新增位置 0。保留深色 1× 三帧同坐标 (276,232) 差异，峰 10。4 张默认主题截图三轮逐字节同。标题、分隔线、分拆命令竖线、默认箭头、三个开关另取 588 个小区，560 → 8 → 0，末轮峰 2。
+- **同源反例**。原 `menu-indicators-web-mcgcNk` 对照 4 路 40 步 12 帧，360 行和 324 个指示区通过，后者无超 8 点。原 `menu-popup-direction-web-pWrIhf` 嵌套开关与方向 16 路 248 步 48 帧 560 区通过，只核稳定状态。原菜单的其他留档差异不在这轮结案。
+- **来源**。三份最终采集在 `target/rust` 的 `menu-themes-qbp71fbf`、`menu-indicators-22_dg0sl` 和 `menu-popup-direction-nwb5_dt3`，宿主分别为 5729a817、5a2fde89、c3b94368，实链、七库、ICU 和离线重评已核。证据在 `target/rust/integration932/type1392` 的 mbase239、re-mbase239、mafter240、mboth241、mind242、mop243 日志及 proofstates243.json、proofmind242.json、proofmop243.json、mdelta242.json、detail243.json、indicators242.json。目录、公开接口、设计检查和 368 项工具测试通过。
 
 ## 核对资料
 

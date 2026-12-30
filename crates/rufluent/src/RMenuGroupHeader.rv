@@ -16,6 +16,6 @@ fn header_id(ctx: &Inject) -> String { ctx.menu_header_id.clone().unwrap_or_defa
   white-space: normal;
   font-size: 12px;
   font-weight: 600;
-  color: light-dark(#616161, #adadad);
+  color: var(--colorNeutralForeground3, light-dark(#616161, #adadad));
 }
 </style>

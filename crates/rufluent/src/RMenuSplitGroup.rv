@@ -42,7 +42,7 @@ impl State {
 :global(.splitGroup.reverse:has(> button.menuItem) > .anchor > .menuItem) { border-radius: 4px 0 0 4px; padding-left: 6px; padding-right: 0; }
 .splitGroup > :deep(.menuItem:nth-of-type(2) > .splitDivider),
 :global(.splitGroup:has(> button.menuItem) > .anchor > .menuItem > .splitDivider) {
-  display: block; width: 1px; height: 20px; background-color: light-dark(#d1d1d1,#666666);
+  display: block; width: 1px; height: 20px; background-color: var(--colorNeutralStroke1, light-dark(#d1d1d1,#666666));
 }
 /* In a nested RMenu the anchor shares the row with the primary action.
    Stretch its trigger with the anchor, leaving the popup independent. */
