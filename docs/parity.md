@@ -2488,7 +2488,8 @@ the existing flat color, stable capture, and geometry checks.
 
 Run `node menus.cjs --switches` from tools/reference and
 `python -B tools/menus.py <cli> <ruvis-crate> <capture-directory> --switches`
-from the repository root. For Switches.rv, check the complete ordered
+from the repository root. For Switches.rv, SwitchDetails.rv, Choices.rv
+and ChoiceDetails.rv, check the complete ordered
 `checkedValueChange` arguments after every action against the browser event
 history. Keep the history in `data-history` so it does not add a visible
 footer. Apply the same 1% pixel limit to the whole frame in addition to

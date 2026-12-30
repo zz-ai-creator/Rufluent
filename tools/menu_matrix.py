@@ -9,7 +9,7 @@ import tempfile
 import ruvis_pin
 
 
-def switch_history(events):
+def selection_history(events):
     """React records each name and ordered selection as a separate string."""
     expected = []
     for event in events:

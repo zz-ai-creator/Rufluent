@@ -187,6 +187,12 @@ Ruvis 最后一轮全特性定向测试 645 过、26 忽略，ui-core 111 过。
 - Ruvis `bc48f74` 的全特性定向 648 过、26 忽略，ui-core 112 过。Ruvue `850edaa3` 同步 242 份文件，三库 186、样式契约和 CLI 各 1 通过。宿主 `ac9a0034…` 核对可执行文件、7 个链接指纹、锁及 ICU。仅重新生成菜单开关入口，未复跑静态组或编译 Gallery。
 - 沿用 `mSoBMZ` 的 52 张原图。新记录 `menu-switch-motion-jw149c7_` 4 路 480 步、316 个布局框、132 个指示器区域。边界差 0，事件和焦点相同，36 条超限清零。整图超 8 点 3289 → 266，移除 3039，新增 16，新增点峰值 14。24 帧未变，其余变动均在 Tags 指示器内部，未放宽区域或整窗门槛。逐点证据在 `type1392/track26m-delta.json`，链接证据在 `type1392/track26m.json`。
 
+### 1392 选择菜单的观测方式
+
+- 复核同源示例。历史 `menu-choices-_011ngpn`、`menu-choice-details-lg3onlm4` 和 `menu-switch-details-co4lft_l` 中，单独计算底部 20 CSS px 事件日志带的超 8 点，已经超过整窗预算的帧分别有 44、44、88。全窗失败集合与之相同。历史宿主与本轮分列，不能据此认定旧版本的其他区域都已对齐。
+- 三个示例保留同一回调，历史写入数据属性，改由工具按 React 每步事件记录核对选择组、空值、重复操作和选中项顺序。沿用 `cJmXMF`、`OxvUq6`、`dr4fRP`，不裁去底部。Ruvue `850edaa3`、Ruvis `bc48f74`，核实 6 个宿主，包括名称树与两份受控样例。主入口 12 路 2284 步，加两份受控各 112 步，共 2508 步。两个选择菜单共用同一份受控记录。
+- 新记录 `menu-choices-q4pp99m7`、`menu-choice-details-jvi1gbiq`、`menu-switch-details-qztm7ryw`。248 帧、1352 框，边界差 0，平色、局部与整窗均通过，整窗仍有 920 个超 8 点，峰 41。离线复算逐项相同。证据 `type1392/aux26.json`、`type1392/record27.json`。工具测试 320 过。普通点击菜单和带持久打开策略的混合事件另核。
+
 ## 核对资料
 
 - 本地审计底稿在 `target/rust/integration932/audit1387/`。定向复验的 `archive/receipt.json`、`gallery/receipt.json`、`picker/`、`widgets/`、`drawer/`、`disclosure/` 和各轮日志均在 `fix1388/`。早期失败保留，未用诊断回算代替首次结果。

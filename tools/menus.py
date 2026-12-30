@@ -4,7 +4,7 @@ import json
 from pathlib import Path
 import sys
 from menu_matrix import capture, capture_folder, capture_options, capture_tree, fixture_file, scenario_file
-from menu_matrix import switch_history
+from menu_matrix import selection_history
 
 from PIL import Image, ImageChops
 
@@ -43,6 +43,7 @@ motion = variant == "--switch-motion"
 switches = motion or variant in ("--switches", "--switch-details")
 persist_choices = variant == "--persist-choices"
 choices = persist_choices or switches or variant in ("--choices", "--choice-details")
+selection_only = choices and not persist_choices
 if reuse and not (variant == "--split" or nested or (choices and not motion and not persist_choices)):
     raise ValueError("This variant has no auxiliary fixture")
 cli, renderer, reference = map(Path, args[1:4])
@@ -142,7 +143,7 @@ def plan(theme, scale):
     actions, starts = [], {}
     # Earlier recordings checked an on-screen event log. Rebuild that exact
     # scenario on offline replay only. The capture checksum is still required.
-    check_events = example == "Switches"
+    check_events = selection_only
     if check_events and source:
         check_events = any("assertEvents" in step for step in json.loads((source / f"{key}.json").read_bytes()))
     for state in web["states"]:
@@ -189,7 +190,7 @@ def plan(theme, scale):
             assert len(state["rows"]) == (9 if groups and opened else 8 if variant in ("--split", "--split-multiline") and opened else 7 if opened else 1 if choices else 2)
         if not opened:
             actions.append({"assertHidden": {"label": "View" if choices else "Actions", "role": "Menu"}})
-        actions.append(switch_history(state["events"]) if check_events else
+        actions.append(selection_history(state["events"]) if check_events else
                        {"assertVisible": "Events " + "".join(state["events"]) + "."})
         starts[phase] = len(actions)
         actions.extend({"inspect": selector(row)} for row in state["rows"])
@@ -224,7 +225,7 @@ def compare(job, web, starts, steps, extra):
         assert actual.size == expected.size == (400*scale, 320*scale)
         red, green, blue = ImageChops.difference(actual, expected).split()
         diff = ImageChops.lighter(ImageChops.lighter(red, green), blue)
-        if example == "Switches":
+        if selection_only:
             over = sum(diff.histogram()[9:])
             case.setdefault("viewport", {})[phase] = [over, diff.getextrema()[1]]
             if over > diff.width * diff.height * .01:

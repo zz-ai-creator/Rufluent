@@ -1,6 +1,6 @@
 <template>
   <window title="View options" width="400px" height="320px">
-    <div class="page">
+    <div class="page" :data-history="history">
       <div class="row">
         <RMenu :default-checked-values="defaults" @checked-value-change="record">
           <template #trigger>View</template>
@@ -24,7 +24,6 @@
           </RMenuList>
         </RMenu>
       </div>
-      <span>Events {{ history }}.</span>
     </div>
   </window>
 </template>
@@ -43,7 +42,7 @@ impl State {
 </script>
 <style scoped>
 .symbol { width: 20px; height: 20px; }
-.page { display: flex; flex-direction: column; height: 100%; justify-content: space-between;
+.page { display: flex; flex-direction: column; height: 100%;
   color-scheme: light dark; color: light-dark(#242424,#ffffff); background: light-dark(#ffffff,#292929); }
 .row { display: flex; align-items: flex-start; padding: 32px; }
 </style>
