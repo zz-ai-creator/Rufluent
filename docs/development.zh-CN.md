@@ -1927,6 +1927,19 @@ python -B tools/dismissal_suite.py $cli $renderer --case avatar-reverse --case c
 python -B tools/dismissal_suite.py $cli $renderer --replay $report
 ```
 
+## 表单边框与键盘焦点线
+
+`examples/fields/src/FocusLines.rv` 在同一个宿主中展示输入框、搜索框、数字输入框、单选框、组合框和文本域。先在 `tools/reference` 运行所选行的浏览器命令。已有同版本参考时直接复用，保留每帧连续五次采样的摘要。在仓库根目录把 `$cli` 指向匹配的 Ruvue 可执行文件，`$ref` 指向该组参考目录。
+
+| 场景 | Chromium 对照 | Rust 消费验证 |
+| --- | --- | --- |
+| 键盘移动后的静止状态 | `node focus_lines.cjs` | `python -B tools/focus_lines.py $cli git $ref` |
+| 焦点线进出 | `node focus_lines.cjs --motion` | `python -B tools/focus_motion.py $cli git $ref` |
+| 持焦后悬停、按下、释放并移出 | `node focus_lines.cjs --pointer` | `python -B tools/focus_pointer.py $cli git $ref` |
+| 无焦点悬停、移出 | `node focus_lines.cjs --hover` | `python -B tools/focus_pointer.py $cli git $ref --hover` |
+
+指针两组分别核对焦点与字段边界，在每个字段的上沿和最下两行取平色样本。区域像素同时覆盖字段、底边及整个视口。持焦组跳过系统选择弹窗和同一组合框第二次按下。追加 `--recheck $capture` 可使用首次输出目录离线复算，保留原始跟踪和截图。
+
 ## 输入法预编辑期间的键盘事件
 
 先准备 rufluent 和 rufluent-events 两个包，再从工作区根目录执行。

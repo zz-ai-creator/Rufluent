@@ -14,7 +14,7 @@ ORDER = (*FIELDS[:5], "Open Color", "Notes")
 
 def frame_name(state):
     if "phase" in state:
-        return state["active"] + "-" + state["phase"]
+        return state.get("target", state["active"]) + "-" + state["phase"]
     return state["active"] + (f"-{state['time']}" if "time" in state else "")
 
 
@@ -63,7 +63,7 @@ def compare(matrix, key, source, states, scale, actions, result):
         zones.append(dict(name="window", box=[0, 0, 368, 408], probes=[[4, 4]]))
         issues, errors = [], {}
         focus = [n["label"] for n in tree if n["focused"]]
-        if focus != [active]:
+        if focus != ([] if active is None else [active]):
             issues.append(["focus", focus, active])
         for row in state["fields"]:
             name = row["label"]

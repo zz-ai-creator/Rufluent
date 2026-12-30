@@ -9,7 +9,8 @@ const viewport = {width:368, height:408}
 const names = ['Name','Files','Count','Format','Color','Notes']
 const motion = process.argv.includes('--motion')
 const pointer = process.argv.includes('--pointer')
-assert(!(motion && pointer))
+const hover = process.argv.includes('--hover')
+assert([motion,pointer,hover].filter(Boolean).length <= 1)
 
 async function sample(page, root, key, name, time, phase) {
   const data = await page.evaluate(({names, time}) => {
@@ -31,8 +32,12 @@ async function sample(page, root, key, name, time, phase) {
     })
     return {fields,active:document.activeElement.getAttribute('aria-label')}
   }, {names, time})
-  assert.equal(data.active,name)
-  assert.deepEqual(data.fields.filter(f=>f.focused).map(f=>f.label),[name === 'Open Color' ? 'Color' : name])
+  assert.equal(data.active,hover ? null : name)
+  assert.deepEqual(data.fields.filter(f=>f.focused).map(f=>f.label),hover ? [] : [name === 'Open Color' ? 'Color' : name])
+  if (hover) {
+    assert.equal(await page.evaluate(label => document.querySelector('[aria-label="'+label+'"]').matches(':hover'),name),phase === 'hover')
+    data.target = name
+  }
   const suffix = phase ? name+'-'+phase : time === null ? name : name+'-'+time
   const hashes = await capture(page,root+'/'+key+'-'+suffix+'.png',{store:root+'/frames',frozen:time !== null})
   return time === null ? {...data,hashes,phase} : {...data,hashes,time}
@@ -50,7 +55,7 @@ async function pointerStates(page, root, key, name, states) {
   await settle(page)
   states.push(await sample(page,root,key,name,null,'hover'))
   // Skip the OS picker and avoid pressing the same combobox twice.
-  if (name !== 'Format' && name !== 'Open Color') {
+  if (!hover && name !== 'Format' && name !== 'Open Color') {
     await page.mouse.down()
     await settle(page)
     states.push(await sample(page,root,key,name,null,'down'))
@@ -63,7 +68,8 @@ async function pointerStates(page, root, key, name, states) {
 }
 
 async function run() {
-  const root = fs.mkdtempSync('../../target/rust/'+(motion?'focus-motion':pointer?'focus-pointer':'focus-lines')+'-web-')
+  const prefix = motion ? 'focus-motion' : pointer ? 'focus-pointer' : hover ? 'field-hover' : 'focus-lines'
+  const root = fs.mkdtempSync('../../target/rust/'+prefix+'-web-')
   console.log(root)
   const browser = await chromium.launch({channel:'chrome'})
   try {
@@ -84,9 +90,9 @@ async function run() {
           })
         })
       }
-      for (const name of [...names.slice(0,5),'Open Color','Notes']) {
-        await page.keyboard.press('Tab')
-        if (pointer) {
+      for (const name of hover ? names : [...names.slice(0,5),'Open Color','Notes']) {
+        if (!hover) await page.keyboard.press('Tab')
+        if (pointer || hover) {
           await pointerStates(page,root,key,name,states)
           continue
         }
