@@ -5,11 +5,11 @@
   transition: background-color 100ms linear;
   background-color: light-dark(#f0f0f0,#0a0a0a); color: light-dark(#424242,#d6d6d6);
   border: 0; border-radius: 4px; cursor: pointer; text-decoration: none; text-align: left;
-  font-family: "Segoe UI"; font-size: 14px; font-weight: 400; line-height: 20px;
+  font-family: var(--fontFamilyBase, "Segoe UI"); font-size: var(--fontSizeBase300, 14px); font-weight: var(--fontWeightRegular, 400); line-height: var(--lineHeightBase300, 20px);
 }
 .reverse { padding: 10px 10px 10px 8px; text-align: right; }
 .small { padding-top: 4px; padding-bottom: 4px; }
-.chosen { font-weight: 600; }
+.chosen { font-weight: var(--fontWeightSemibold, 600); }
 .entry:hover .navItem { background-color: light-dark(#fafafa,#1f1f1f); }
 .navItem:focus-visible { outline: 2px solid light-dark(#000000,#ffffff); outline-offset: -2px; }
 .indicator { position: absolute; inset-inline-start: -6px; top: 10px; width: 4px; height: 20px; border-radius: 10000px; background-color: light-dark(#0f6cbd,#479ef5); }

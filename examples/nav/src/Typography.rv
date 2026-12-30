@@ -1,0 +1,60 @@
+<template>
+  <window title="Navigation typography" width="692px" height="508px">
+    <RFluentProvider class="page">
+      <RFluentProvider class="column">
+        <RNav default-selected-value="home">
+          <RAppItemStatic>Workspace</RAppItemStatic>
+          <RAppItem>Calendar</RAppItem>
+          <RNavItem value="home">Home</RNavItem>
+          <RNavItem value="files" href="#files">Files</RNavItem>
+        </RNav>
+        <RMenuList aria-label="Actions">
+          <RMenuItem>Share<template #subText>Send a copy</template><template #secondaryContent>Ctrl+S</template></RMenuItem>
+          <RMenuItem>Rename</RMenuItem>
+        </RMenuList>
+        <RAccordion>
+          <RAccordionItem value="Account"><RAccordionHeader size="small">Account</RAccordionHeader></RAccordionItem>
+          <RAccordionItem value="Notifications"><RAccordionHeader size="medium">Notifications</RAccordionHeader></RAccordionItem>
+          <RAccordionItem value="News"><RAccordionHeader size="large">News</RAccordionHeader></RAccordionItem>
+          <RAccordionItem value="Tasks"><RAccordionHeader size="extra-large">Tasks</RAccordionHeader></RAccordionItem>
+        </RAccordion>
+      </RFluentProvider>
+      <RFluentProvider class="column custom">
+        <RNav default-selected-value="home">
+          <RAppItemStatic>Workspace</RAppItemStatic>
+          <RAppItem>Calendar</RAppItem>
+          <RNavItem value="home">Home</RNavItem>
+          <RNavItem value="files" href="#files">Files</RNavItem>
+        </RNav>
+        <RMenuList aria-label="Actions">
+          <RMenuItem>Share<template #subText>Send a copy</template><template #secondaryContent>Ctrl+S</template></RMenuItem>
+          <RMenuItem>Rename</RMenuItem>
+        </RMenuList>
+        <RAccordion>
+          <RAccordionItem value="Account"><RAccordionHeader size="small">Account</RAccordionHeader></RAccordionItem>
+          <RAccordionItem value="Notifications"><RAccordionHeader size="medium">Notifications</RAccordionHeader></RAccordionItem>
+          <RAccordionItem value="News"><RAccordionHeader size="large">News</RAccordionHeader></RAccordionItem>
+          <RAccordionItem value="Tasks"><RAccordionHeader size="extra-large">Tasks</RAccordionHeader></RAccordionItem>
+        </RAccordion>
+      </RFluentProvider>
+    </RFluentProvider>
+  </window>
+</template>
+<script lang="rust">
+use rufluent::views::{RFluentProvider, RNav, RAppItemStatic, RAppItem, RNavItem, RMenuList, RMenuItem,
+    RAccordion, RAccordionItem, RAccordionHeader};
+#[derive(Default)]
+struct State {}
+</script>
+<style scoped>
+.page { display: flex; flex-direction: row; gap: 36px; padding: 16px; height: 100%; box-sizing: border-box; }
+.column { display: flex; flex-direction: column; width: 312px; gap: 24px; }
+.column.custom {
+  --fontFamilyBase: Arial;
+  --fontSizeBase100: 11px; --lineHeightBase100: 16px;
+  --fontSizeBase200: 14px; --lineHeightBase200: 18px;
+  --fontSizeBase300: 16px; --lineHeightBase300: 24px;
+  --fontSizeBase400: 18px; --lineHeightBase400: 26px;
+  --fontSizeBase500: 22px; --lineHeightBase500: 30px;
+}
+</style>

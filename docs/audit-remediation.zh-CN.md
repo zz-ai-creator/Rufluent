@@ -141,6 +141,13 @@ Ruvis 最后一轮全特性定向测试 645 过、26 忽略，ui-core 111 过。
 - 浅暗各 1×、2×，标准和自定义 Provider 同屏。浏览器五连稳定，加载环固定为 0ms。首次采集保留原树，补齐选择器后离线计分，布局 40、平色 48、区域 48、视口 4 条超限。修复后 96 区及 4 个视口通过。全图超 8 点分别为 31、48、27、48，峰值 70、69、53、53。未据此判定整段动画。
 - 在 tools/reference 运行 `node feedback_type.cjs`，根目录执行 `python -B tools/feedback_type.py "$CLI" git "$REFERENCE"`。两组共用评分逻辑，表单仅离线复算。实链、原图哈希、分阶段记录见 `target/rust/integration932/type1392/feedback-receipt.json`。工具 319 项、库 28 项、格式、严格 Clippy 与设计审计通过。
 
+### 1392 导航和菜单排版
+
+- 四份声明归属 Rufluent。应用入口按 subtitle2 排版，导航默认和选中行使用 body1 和 body1Strong，菜单主次与辅助文字分别取 Base300、100、200。折叠标题沿用四种尺寸各自字号和行高，图标按 Base500 和自身 1em 定尺寸。
+- 真实 Fluent 9.75.0 浅暗各 1×、2×，每张标准与自定义 Provider 同屏。采集器按组件类名确定节点，更新元数据前后四张参考 PNG 哈希均一致。48 条布局、48 条区域、40 条平色和 4 条视口超限清零，96 区通过，整图各档峰值为 2、1、1、1。此项仅含静态菜单、导航行和折叠态标题。
+- 在 tools/reference 运行 `node nav_type.cjs` 后，根目录执行 `python -B tools/nav_type.py "$CLI" git "$REFERENCE"`。见 `target/rust/integration932/type1392/nav-receipt.json`。实链核实及离线复算通过，工具 319 项、库 28 项、格式、严格 Clippy 与设计审计通过。
+- 剩余 6 份固定字体均在弹层和侧栏组，Gallery 历史 54 区尚未按新宿主复验。
+
 ## 核对资料
 
 - 本地审计底稿在 `target/rust/integration932/audit1387/`。定向复验的 `archive/receipt.json`、`gallery/receipt.json`、`picker/`、`widgets/`、`drawer/`、`disclosure/` 和各轮日志均在 `fix1388/`。早期失败保留，未用诊断回算代替首次结果。

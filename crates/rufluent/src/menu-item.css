@@ -16,10 +16,10 @@
   border-radius: 4px;
   padding: 6px;
   text-align: left;
-  font-family: "Segoe UI";
-  font-size: 14px;
-  font-weight: 400;
-  line-height: 20px;
+  font-family: var(--fontFamilyBase, "Segoe UI");
+  font-size: var(--fontSizeBase300, 14px);
+  font-weight: var(--fontWeightRegular, 400);
+  line-height: var(--lineHeightBase300, 20px);
   background: light-dark(#ffffff,#292929);
   color: light-dark(#424242,#d6d6d6);
 }
@@ -32,11 +32,11 @@
 .itemIcon, .indicator { display: flex; align-items: center; justify-content: center; width: 20px; height: 20px; font-size: 20px; }
 .itemIcon { flex-shrink: 0; }
 .menuItem:hover .itemIcon, .menuItem.openSubmenu .itemIcon { color: light-dark(#0f6cbd,#479ef5); }
-.subText { font-size: 10px; line-height: 14px; color: light-dark(#616161,#adadad); }
+.subText { font-size: var(--fontSizeBase100, 10px); line-height: var(--lineHeightBase100, 14px); color: light-dark(#616161,#adadad); }
 .menuItem:hover .subText, .menuItem.openSubmenu .subText, .detail:hover { color: light-dark(#424242,#d6d6d6); }
 .menuItem.unavailable .detail, .menuItem.unavailable .subText, .menuItem.unavailable .itemIcon { color: light-dark(#bdbdbd,#5c5c5c); }
 .caption { white-space: normal; display: flex; flex-direction: column; padding: 0 2px; flex-grow: 1; }
-.detail { overflow-wrap: normal; white-space: normal; padding: 0 2px; font-size: 12px; color: light-dark(#616161,#adadad); }
+.detail { overflow-wrap: normal; white-space: normal; padding: 0 2px; font-size: var(--fontSizeBase200, 12px); color: light-dark(#616161,#adadad); }
 .menuItem.openSubmenu, .menuItem:hover { background: light-dark(#f5f5f5,#3d3d3d); color: light-dark(#242424,#ffffff); }
 .menuItem:active { background: light-dark(#e0e0e0,#1f1f1f); }
 .focusRing { display: none; }

@@ -4,7 +4,7 @@
   padding: 8px 8px 8px 10px; box-sizing: border-box; border: none; border-radius: 4px;
   transition: background-color 100ms linear;
   background-color: light-dark(#f0f0f0,#0a0a0a); color: light-dark(#424242,#d6d6d6);
-  font-family: "Segoe UI"; font-size: 16px; font-weight: 600; line-height: 22px;
+  font-family: var(--fontFamilyBase, "Segoe UI"); font-size: var(--fontSizeBase400, 16px); font-weight: var(--fontWeightSemibold, 600); line-height: var(--lineHeightBase400, 22px);
   text-align: left; text-decoration: none; cursor: pointer;
 }
 .appItem.reverse { padding: 8px 10px 8px 8px; text-align: right; }
