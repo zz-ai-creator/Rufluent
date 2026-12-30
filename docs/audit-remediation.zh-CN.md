@@ -498,6 +498,11 @@ Ruvis 最后一轮全特性定向测试 645 过、26 忽略，ui-core 111 过。
 - 局部方向 `egyc0g71` 严格保留 4 条。深色 1× 第 2 帧同一圆周 28→40 点，新增 12 点使组框及扩区也超限。40 点中当前与历史原生逐点差至多 1，Chrome 常规与全绘差至少 8，当前与全绘差至多 1。全绘对照 `p1OIiX` 原有 24 帧逐帧核对非图状态、五连哈希及尺寸，当前对全绘全图峰 6。未替换 `ykvHQ1` 或消除原判定，不为这组修改固定像素。显式自动轮廓和返回焦点的模拟样式仍需单列。
 - 证据见 `integration932/type1392/{verified125.json,shadow126,shadow127,shadow129,spread128.log,phase129.py,reg128-red.log,reg129-check.log,gate128-*,gate129-*,verified128.json,groups128.json,partial132b.py,partial132b.json}`。
 
+### 1438 信息按钮原参考的可见区域
+
+- 信息按钮原工具只查各框外扩 3 CSS px 和整窗。保留两者，另按视口求交检查每个原框外扩 4 CSS px 并保存完整差值图。原有轴向几何、按钮名称、焦点、展开和回调顺序不变。
+- 两份独立 Chrome 参考 `EuREKy`、`OTlhS6` 64 张图哈希一致。用 `n3dir7x6` 的原始树、动作和截图离线复算，1192 个原评分区逐项一致，新增 1128 区无超限。复算 `jx7rkdbg`，回执 `type1392/past136.json`。此步只核评分工具。
+
 ## 核对资料
 
 - 本地审计底稿在 `target/rust/integration932/audit1387/`。定向复验的 `archive/receipt.json`、`gallery/receipt.json`、`picker/`、`widgets/`、`drawer/`、`disclosure/` 和各轮日志均在 `fix1388/`。早期失败保留，未用诊断回算代替首次结果。

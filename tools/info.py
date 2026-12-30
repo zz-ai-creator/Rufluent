@@ -7,6 +7,7 @@ import sys
 import tempfile
 
 import ruvis_pin
+from context_regions import add_context_box, frame_regions
 
 from PIL import Image, ImageChops
 
@@ -87,7 +88,7 @@ def compare(key, scale, steps):
             assert a.size == b.size == (480*scale, 400*scale)
             r,g,b = ImageChops.difference(a.convert("RGB"), b.convert("RGB")).split()
         diff = ImageChops.lighter(ImageChops.lighter(r,g),b)
-        regions = {"viewport": diff}
+        regions = frame_regions(out, shot, diff)
         frame = {}
         metrics["frames"].append(frame)
         snapshot = steps[4*i+1]
@@ -125,8 +126,7 @@ def compare(key, scale, steps):
             name = f"{j}-{kind}"
             if kind != "arrow":
                 geometry(i,name,groups[kind].pop(0)["layoutBounds"],box)
-            x,y,right,bottom = edges(box)
-            regions[name] = diff.crop(tuple(round(n*scale) for n in (x-3,y-3,right+3,bottom+3)))
+            add_context_box(regions, name, scale, edges(box))
         assert not any(groups.values())
         for name, region in regions.items():
             over = sum(region.histogram()[9:])
