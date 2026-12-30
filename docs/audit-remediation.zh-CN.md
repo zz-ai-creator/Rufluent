@@ -309,6 +309,12 @@ Ruvis 最后一轮全特性定向测试 645 过、26 忽略，ui-core 111 过。
 - 桌面验收发现链接工具把所有库目标名按连字符反推包名，导致漏认 `ruvis-accesskit-windows` 的 `accesskit_windows`。现按锁定清单内的 Cargo 库目标名解析，仍逐层核父子指纹、来源、依赖文件及二进制。补错链、重名和生成 API 冲突反例，链接测试 15 项、工具共 341 项通过。原桌面二进制实链 6 库、检查宿主 5 库，均核对 ICU。未进行操作系统 UIA 交互测试。
 - 证据 `type1392/proof47.json`，SHA256 `7ad8d51544fc9ef86a100b603ff663b46397527d53056d0082fa49100dc5adcc`。
 
+### 1409 标签页选中宽度预留
+
+- 未结项分层。Fluent 可关闭标签选中宽度预留，原 Rufluent 对此参数报 RV9001，归组件公开接口。另有数字输入框旧 Bindings 的 8 条选区记录待核，不计入此组。Ruvis `9fa8a06`、Ruvue `c8cc5684` 未改。
+- 先增加 `tab_space` 对照及离线复算入口。真实 Fluent React 9.75.0 与 Chrome 159 在浅暗 1×、2× 下记录默认列表、切换预留的列表和单独的 Provider，逐帧检查是否有预留内容与焦点、选择、名称。RTabList 和 RTabListProvider 增加 `reserveSelectedTabSpace`，缺省开启。RTab 仅在允许预留且未选中时显示隐藏占位内容，图标模式仍不预留。更新接口目录、用法和独立示例。
+- `tab-space-web-AwqSp2` 36 帧五连稳定。原生 `tab-space-c4ndzbab` 共 4 路 140 步，396 框全同，432 区通过，平色峰 1。整窗超 8 点合计 456，峰 41，未超过原面积门槛。两次离线评分通过。实际宿主 `22cffaed…` 七库和 ICU 已核。工具 341 项通过。证据 `type1392/tabs48.json`，SHA256 `af360647ef0beef2768d3a9a10a6e52b3a4db8ce8871f806422f8d7528047345`。
+
 ## 核对资料
 
 - 本地审计底稿在 `target/rust/integration932/audit1387/`。定向复验的 `archive/receipt.json`、`gallery/receipt.json`、`picker/`、`widgets/`、`drawer/`、`disclosure/` 和各轮日志均在 `fix1388/`。早期失败保留，未用诊断回算代替首次结果。

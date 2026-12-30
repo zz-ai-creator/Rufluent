@@ -5651,6 +5651,10 @@
           "type": "bool",
           "required": false
         },
+        "reserveSelectedTabSpace": {
+          "type": "bool",
+          "required": false
+        },
         "selectTabOnFocus": {
           "type": "bool",
           "required": false
@@ -5694,6 +5698,10 @@
           "required": false
         },
         "disabled": {
+          "type": "bool",
+          "required": false
+        },
+        "reserveSelectedTabSpace": {
           "type": "bool",
           "required": false
         },

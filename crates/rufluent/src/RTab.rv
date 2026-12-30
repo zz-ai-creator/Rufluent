@@ -5,7 +5,7 @@
     <span v-if="!!$slots.icon" class="glyph" :class="{ accent: !circular }" aria-hidden="true"><slot name="icon"/></span>
     <span v-if="!!$slots.default" class="caption">
       <span class="visible"><slot/></span>
-      <span v-if="!selected" class="reserve" aria-hidden="true" :inert="true"><slot/></span>
+      <span v-if="!selected && tab_reserve" class="reserve" aria-hidden="true" :inert="true"><slot/></span>
     </span>
     <span v-if="!circular" aria-hidden="true" :dir="fluent_dir" class="indicator pending"/>
     <span v-if="!circular" aria-hidden="true" :dir="fluent_dir" class="indicator marker" :class="{ moving: moving }"
@@ -19,6 +19,7 @@ struct Inject {
     tab_value: Option<String>,
     tab_stop: String,
     tab_managed: Option<bool>,
+    tab_reserve: bool,
     tab_start: String,
     tab_vertical: bool,
     tab_disabled: bool,

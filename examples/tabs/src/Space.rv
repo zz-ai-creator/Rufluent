@@ -1,0 +1,36 @@
+<template>
+  <window title="Tab label sizing" width="400px" height="248px">
+    <RFluentProvider>
+      <div class="page">
+        <RButton @click="toggle()">Toggle reserve</RButton>
+        <RTabList aria-label="Adjustable" default-selected-value="inbox" :reserve-selected-tab-space="reserve">
+          <RTab value="inbox">Inbox</RTab>
+          <RTab value="work">Workspaces</RTab>
+          <RTab value="account">Account</RTab>
+        </RTabList>
+        <RTabList aria-label="Default" default-selected-value="home">
+          <RTab value="home">Home</RTab>
+          <RTab value="subscriptions">Subscriptions</RTab>
+        </RTabList>
+        <div role="tablist" aria-label="Context" class="context">
+          <RTabListProvider selected-value="daily" :reserve-selected-tab-space="reserve">
+            <RTab value="daily">Daily</RTab>
+            <RTab value="announcements">Announcements</RTab>
+          </RTabListProvider>
+        </div>
+      </div>
+    </RFluentProvider>
+  </window>
+</template>
+<script lang="rust">
+use rufluent::views::{RButton, RFluentProvider, RTab, RTabList, RTabListProvider};
+#[derive(Default)]
+struct State { reserve: bool }
+impl State {
+    fn toggle(&mut self) { self.reserve = !self.reserve; }
+}
+</script>
+<style scoped>
+.page { display: flex; flex-direction: column; align-items: flex-start; gap: 12px; padding: 16px; height: 248px; }
+.context { display: flex; }
+</style>

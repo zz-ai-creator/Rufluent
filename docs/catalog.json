@@ -805,6 +805,7 @@
         "examples/tables/src/Resize.rv",
         "examples/tables/src/ResizeDirection.rv",
         "examples/tabs/src/Direction.rv",
+        "examples/tabs/src/Space.rv",
         "examples/tag-picker/src/App.rv",
         "examples/tag-picker/src/Button.rv",
         "examples/tag-picker/src/Dismiss.rv",
@@ -1860,6 +1861,7 @@
         "examples/tables/src/Selection.rv",
         "examples/tables/src/Sort.rv",
         "examples/tabs/src/Direction.rv",
+        "examples/tabs/src/Space.rv",
         "examples/tag-picker/src/App.rv",
         "examples/tag-picker/src/Button.rv",
         "examples/tag-picker/src/Details.rv",
@@ -3266,6 +3268,7 @@
         "examples/tabs/src/Icons.rv",
         "examples/tabs/src/Models.rv",
         "examples/tabs/src/Motion.rv",
+        "examples/tabs/src/Space.rv",
         "examples/tabs/src/WayColumn.rv"
       ],
       "gallery": [
@@ -3280,6 +3283,7 @@
         "examples/tabs/src/Icons.rv",
         "examples/tabs/src/Models.rv",
         "examples/tabs/src/Motion.rv",
+        "examples/tabs/src/Space.rv",
         "examples/tabs/src/WayColumn.rv"
       ],
       "gallery": [
@@ -3289,7 +3293,8 @@
     },
     "RTabListProvider": {
       "examples": [
-        "examples/providers/src/Options.rv"
+        "examples/providers/src/Options.rv",
+        "examples/tabs/src/Space.rv"
       ],
       "gallery": [],
       "composedBy": []

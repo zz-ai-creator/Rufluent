@@ -767,6 +767,8 @@ python -B tools/parity_totals.py --spin-only --spin $index $replay --spin-ax $ad
 
 在 `RTabList` 上设置 `appearance`。默认的 `transparent` 和 `subtle` 均在选中项边缘显示指示线，`subtle` 还会在悬停和按下时改变底色。`subtle-circular` 用描边区分选中项，`filled-circular` 用实色填充。两种圆形外观均省去指示线和滑动动画。用法见 [Appearances.rv](../examples/tabs/src/Appearances.rv)。运行 `node tabs.cjs --appearances` 和 `node tabs.cjs --appearances --pointer` 分别采集键盘与指针对照。
 
+带文字的选项卡默认用隐藏的半粗标签预留选中后的宽度，未选中时会额外渲染一次默认插槽。在 `RTabList` 或 `RTabListProvider` 上设置 `:reserve-selected-tab-space="false"`，可让标签只渲染一次，此时选中项改变可能引起宽度变化。[Space.rv](../examples/tabs/src/Space.rv) 演示动态切换，并保留一组使用默认值的列表作为对照。
+
 通过 `#icon` 具名插槽提供装饰图标。SVG 的宽高设为 `1em`，填充使用 `currentColor`，即可跟随选项卡状态变色。小号和中号使用 20px 图标，大号使用 24px 图标。纯图标选项卡省略默认插槽并提供 `aria-label`。两种布局见 [Icons.rv](../examples/tabs/src/Icons.rv)。
 
 Rust 方法 `fn select_view(&mut self, value: String)` 接收选择请求，包括重复选择。需要双向同步时使用 `v-model:selected-value="view"`，示例见 [Models.rv](../examples/tabs/src/Models.rv)。父组件可传入 `selected-value` 控制选中项，只有父组件更新该值后选中状态才会改变。方向键沿列表方向移动焦点，Enter 或空格确认选择。启用 `:select-tab-on-focus="true"` 后，点击新的选项卡可能先因聚焦、再因激活而收到两次请求。对应内容由父组件管理。

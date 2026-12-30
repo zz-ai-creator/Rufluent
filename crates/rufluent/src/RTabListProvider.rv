@@ -7,7 +7,9 @@ struct State {}
 struct Props {
     selected_value: Option<String>, size: Option<String>, appearance: Option<String>,
     disabled: Option<bool>, vertical: Option<bool>,
+    reserve_selected_tab_space: Option<bool>,
 }
+fn provide_tab_reserve(props: &Props) -> bool { props.reserve_selected_tab_space.unwrap_or(true) }
 fn provide_tab_appearance(props: &Props) -> String { props.appearance.clone().unwrap_or_else(|| "transparent".into()) }
 fn provide_tab_vertical(props: &Props) -> bool { props.vertical.unwrap_or(false) }
 fn provide_tab_size(props: &Props) -> String { props.size.clone().unwrap_or_else(|| "medium".into()) }

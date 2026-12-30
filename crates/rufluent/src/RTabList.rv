@@ -12,6 +12,7 @@ struct Props {
     selected_value: Option<String>,
     default_selected_value: Option<String>,
     select_tab_on_focus: Option<bool>,
+    reserve_selected_tab_space: Option<bool>,
 }
 #[derive(Default)]
 struct State {
@@ -33,6 +34,7 @@ fn orientation(props: &Props) -> String {
     if props.vertical == Some(true) { "vertical" } else { "horizontal" }.into()
 }
 fn provide_tab_managed() -> bool { true }
+fn provide_tab_reserve(props: &Props) -> bool { props.reserve_selected_tab_space.unwrap_or(true) }
 fn provide_tab_appearance(props: &Props) -> String {
     props.appearance.clone().unwrap_or_else(|| "transparent".into())
 }
