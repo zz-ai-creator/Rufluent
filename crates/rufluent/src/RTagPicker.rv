@@ -1,7 +1,7 @@
 <template>
   <div class="dropdown" :id="control_id" @focusin="enter" @focusout="leave" @input="typed" @keydown="navigate" @mousedown="press_arrow" @click="activate">
     <slot/>
-    <dialog class="layer" popover="manual" placement="below-start" width="auto" height="auto" gap="2px"
+    <dialog class="layer" popover="manual" placement="below-start" pixel-snap width="auto" height="auto" gap="2px"
       v-model="shown" @toggle="opened($event.newState)">
       <div :id="outlet_id" class="outlet"/>
     </dialog>

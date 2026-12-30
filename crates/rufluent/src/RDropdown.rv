@@ -13,7 +13,7 @@
       </button>
       <div class="focus-line" aria-hidden="true"/>
     </div>
-    <dialog class="layer" popover="manual" placement="below-start" width="auto" height="auto" gap="2px"
+    <dialog class="layer" popover="manual" placement="below-start" pixel-snap width="auto" height="auto" gap="2px"
       v-model="shown" @toggle="opened($event.newState)">
       <div role="listbox" class="box" :id="box_id" @mousedown.prevent="hold" @click="pick"><slot/></div>
     </dialog>
@@ -186,8 +186,4 @@ impl State {
 .field[data-size="large"] .trigger { column-gap: 6px; }
 .field[data-size="large"] .arrow { margin-left: 6px; }
 .field.reverse[data-size="large"] .arrow { margin-left: 0; margin-right: 6px; }
-/* Fluent positions the popup in a 3D layer above 1dppx. */
-@media (resolution > 1dppx) {
-  .box { will-change: transform; }
-}
 </style>

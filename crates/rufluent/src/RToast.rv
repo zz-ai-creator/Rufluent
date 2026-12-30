@@ -1,26 +1,77 @@
 <template>
-  <div class="toast" :class="{ inverted: appearance === 'inverted', reverse: fluent_dir === 'rtl' }">
-    <div v-if="!!$slots.media" class="toastMedia" aria-hidden="true"><slot name="media"/></div>
-    <div v-if="!!$slots.action" class="toastAction"><slot name="action"/></div>
-    <slot/>
-    <span v-if="timed" class="toastTimer" aria-hidden="true" :style="{ animationDuration: duration }"/>
+  <div class="toastClip" :id="clip_id" :class="{ toastLeaving: leaving, measuring: clipped }"
+    :style="{ maxHeight: limit }" @transitionend.self="finish">
+    <div class="toast" :class="{ inverted: appearance === 'inverted', reverse: fluent_dir === 'rtl' }">
+      <div v-if="!!$slots.media" class="toastMedia" aria-hidden="true"><slot name="media"/></div>
+      <div v-if="!!$slots.action" class="toastAction"><slot name="action"/></div>
+      <slot/>
+      <span v-if="timed" class="toastTimer" aria-hidden="true" :style="{ animationDuration: duration }"/>
+    </div>
   </div>
 </template>
 <script lang="rust">
 struct Props { appearance: Option<String>, timeout: Option<i32> }
-struct Inject { toast_timeout: Option<i32>, fluent_dir: Option<String> }
-fn timed(props: &Props, ctx: &Inject) -> bool {
-    ctx.toast_timeout.is_some() && props.timeout.or(ctx.toast_timeout).unwrap_or(-1) >= 0
+struct Inject { toast_timeout: Option<i32>, toast_running: Option<Vec<String>>, toast_leaving: Option<Vec<String>>, fluent_dir: Option<String> }
+fn timed(state: &State, props: &Props, ctx: &Inject) -> bool {
+    ctx.toast_running.as_ref().is_some_and(|ids| ids.contains(&state.item)) && props.timeout.or(ctx.toast_timeout).unwrap_or(-1) >= 0
 }
 fn duration(props: &Props, ctx: &Inject) -> String {
     format!("{}ms", props.timeout.or(ctx.toast_timeout).unwrap_or(0).max(0))
 }
 #[derive(Default)]
-struct State {}
+struct State { clip_id: String, item: String, clipped: bool, leaving: bool, limit: String }
+fn natural(root: &ruvue_runtime::app::WebElement) -> Option<String> {
+    let rect = root.query_selector(".toast").ok()??.get_bounding_client_rect()?;
+    Some(format!("{}px",rect.height))
+}
+fn mounted(state: &mut State, ctx: &Inject, tasks: &mut Tasks<State>) {
+    state.limit = "none".into();
+    if ctx.toast_timeout.is_none() { return; }
+    use std::sync::atomic::{AtomicU64, Ordering};
+    static NEXT: AtomicU64 = AtomicU64::new(1);
+    state.clip_id = format!("toast-clip-{}",NEXT.fetch_add(1,Ordering::Relaxed));
+    state.limit = "0px".into();
+    state.clipped = true;
+    let doc = tasks.host().document();
+    tasks.after_frame("measure",move |state|{
+        let Some(clip) = doc.get_element_by_id(&state.clip_id) else { return; };
+        if let Ok(Some(item)) = clip.closest("li") { state.item = item.id(); }
+        if let Some(size) = natural(&clip) { state.limit = size; }
+    }).expect("toast measurement");
+}
+fn props_changed(state: &mut State, ctx: &Inject, tasks: &mut Tasks<State>) {
+    let leaving = ctx.toast_leaving.as_ref().is_some_and(|ids| ids.contains(&state.item));
+    if leaving == state.leaving { return; }
+    state.leaving = leaving;
+    tasks.cancel("collapse");
+    if !leaving { state.clipped = false; state.limit = "none".into(); return; }
+    let doc = tasks.host().document();
+    state.clipped = true;
+    if let Some(size) = doc.get_element_by_id(&state.clip_id).as_ref().and_then(natural) { state.limit = size; }
+    tasks.after_frame("collapse",move |state|state.limit = "0px".into()).expect("toast collapse");
+}
+impl State {
+    fn finish(&mut self, event: TransitionEvent) {
+        if event.property_name() == "max-height" && !self.leaving {
+            self.clipped = false;
+            self.limit = "none".into();
+        }
+    }
+}
 fn provide_toast_inverted(props: &Props) -> bool { props.appearance.as_deref() == Some("inverted") }
 </script>
 <style scoped>
+.toastClip { display: flex; flex-direction: column; }
+.toastClip.measuring {
+  overflow: hidden;
+  transition: max-height 200ms cubic-bezier(.33,0,.67,1);
+}
+.toastClip.toastLeaving { transition-delay: 400ms; }
+@media (prefers-reduced-motion: reduce) {
+  .toastClip.measuring { transition-duration: 1ms; }
+}
 .toast {
+  flex-shrink: 0;
   box-sizing: border-box; display: grid; grid-template-columns: auto 1fr auto;
   padding: 12px; border: 1px solid transparent; border-radius: 4px;
   box-shadow: 0 0 2px light-dark(rgba(0,0,0,.12),rgba(0,0,0,.24)), 0 4px 8px light-dark(rgba(0,0,0,.14),rgba(0,0,0,.28));

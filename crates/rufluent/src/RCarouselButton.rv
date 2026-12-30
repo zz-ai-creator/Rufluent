@@ -6,14 +6,14 @@
 </template>
 <script lang="rust">
 struct Props { aria_label: String, previous: Option<bool> }
-struct Inject { slide_index: i32, slide_count: i32, slide_loop: bool, slide_root: String }
+struct Inject { fluent_dir: Option<String>, slide_index: i32, slide_count: i32, slide_loop: bool, slide_root: String }
 fn direction(props: &Props) -> String { if props.previous == Some(true) { "prev" } else { "next" }.into() }
 fn item_id(props: &Props, ctx: &Inject) -> String { format!("{}-{}",ctx.slide_root,direction(props)) }
 fn inactive(props: &Props, ctx: &Inject) -> bool {
     ctx.slide_count < 2 || !ctx.slide_loop && if props.previous == Some(true) { ctx.slide_index == 0 } else { ctx.slide_index >= ctx.slide_count-1 }
 }
-fn path(props: &Props) -> String {
-    if props.previous == Some(true) { "M12.35 15.85a.5.5 0 0 1-.7 0L6.16 10.4a.55.55 0 0 1 0-.78l5.49-5.46a.5.5 0 1 1 .7.7L7.2 10l5.16 5.15c.2.2.2.5 0 .7" } else { "M7.65 4.15c.2-.2.5-.2.7 0l5.49 5.46c.21.22.21.57 0 .78l-5.49 5.47a.5.5 0 0 1-.7-.71L12.8 10 7.65 4.85a.5.5 0 0 1 0-.7" }.into()
+fn path(props: &Props, ctx: &Inject) -> String {
+    if (props.previous == Some(true)) != (ctx.fluent_dir.as_deref() == Some("rtl")) { "M12.35 15.85a.5.5 0 0 1-.7 0L6.16 10.4a.55.55 0 0 1 0-.78l5.49-5.46a.5.5 0 1 1 .7.7L7.2 10l5.16 5.15c.2.2.2.5 0 .7" } else { "M7.65 4.15c.2-.2.5-.2.7 0l5.49 5.46c.21.22.21.57 0 .78l-5.49 5.47a.5.5 0 0 1-.7-.71L12.8 10 7.65 4.85a.5.5 0 0 1 0-.7" }.into()
 }
 </script>
 <style scoped>

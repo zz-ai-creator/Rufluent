@@ -53,6 +53,6 @@ struct Models { model_value: Option<String> }
 .horizontal { resize: horizontal; }
 .vertical { resize: vertical; }
 .both { resize: both; }
-.small .editor { font-size: 12px; line-height: 16px; min-height: 40px; max-height: 200px; padding: 4px 8px; }
-.large .editor { font-size: 16px; line-height: 22px; min-height: 64px; max-height: 320px; padding: 8px 14px; }
+.small .editor { font-size: var(--fontSizeBase200, 12px); line-height: var(--lineHeightBase200, 16px); min-height: 40px; max-height: 200px; padding: 4px 8px; }
+.large .editor { font-size: var(--fontSizeBase400, 16px); line-height: var(--lineHeightBase400, 22px); min-height: 64px; max-height: 320px; padding: 8px 14px; }
 </style>

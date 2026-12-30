@@ -15,10 +15,15 @@
 .focus-line { pointer-events: none; }
 .layer { overflow: visible; }
 .box {
+  /* The anchor supplies the origin. Preserve Fluent's transform on the list itself. */
+  transform: translate(0, 0);
   width: 250px;
   border-radius: 4px;
   box-shadow: 0 0 2px light-dark(#0000001f,#0000003d), 0 8px 16px light-dark(#00000024,#00000047);
 }
 .dropdown:focus-within:input-modality(keyboard) :deep(.optionRing) {
   border-color: light-dark(#000000,#ffffff);
+}
+@media (resolution > 1dppx) {
+  .box { transform: translate3d(0, 0, 0); }
 }

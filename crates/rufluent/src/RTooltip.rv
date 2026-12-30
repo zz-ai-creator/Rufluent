@@ -28,17 +28,17 @@ struct Props {
 #[derive(Default)]
 struct State { shown: bool, requested: bool, description_id: String, surface_id: String, side: String, arrow_x: String, arrow_y: String }
 enum Emit { UpdateVisible(bool), VisibleChange(bool) }
-fn props_changed(state: &mut State, props: &Props, ctx: &Inject, tasks: &mut Tasks<State>) {
+fn props_changed(state: &mut State, props: &Props, tasks: &mut Tasks<State>) {
     if let Some(value) = props.visible { state.shown = value; state.requested = value; }
-    if state.shown { state.align(props, ctx, tasks); }
+    if state.shown { state.align(props, tasks); }
 }
-fn mounted(state: &mut State, props: &Props, ctx: &Inject, tasks: &mut Tasks<State>) {
+fn mounted(state: &mut State, props: &Props, tasks: &mut Tasks<State>) {
     tasks.listen_document("escape", "keydown", true, "escape").unwrap();
     use std::sync::atomic::{AtomicU64, Ordering};
     static NEXT: AtomicU64 = AtomicU64::new(1);
     state.description_id = format!("tooltip-{}", NEXT.fetch_add(1, Ordering::Relaxed));
     state.surface_id = format!("{}-surface", state.description_id);
-    props_changed(state, props, ctx, tasks);
+    props_changed(state, props, tasks);
 }
 fn label(props: &Props) -> Option<String> {
     (props.relationship == "label").then(|| props.content.clone())
@@ -58,22 +58,20 @@ impl State {
         if props.visible.is_none() { self.shown = next; self.requested = next; }
         vec![Emit::UpdateVisible(next), Emit::VisibleChange(next)]
     }
-    fn align(&mut self, props: &Props, ctx: &Inject, tasks: &mut Tasks<Self>) {
+    fn align(&mut self, props: &Props, tasks: &mut Tasks<Self>) {
         if props.with_arrow != Some(true) {
             crate::arrow::stop(tasks);
             return;
         }
-        let align = placement(props);
-        let rtl = ctx.fluent_dir.as_deref() == Some("rtl");
-        crate::arrow::watch(tasks, |s| s.shown.then_some(s.surface_id.as_str()), true, move |s, a, b| {
-            let Some((side, x, y)) = crate::arrow::position(a, b, &align, rtl, true) else { return; };
+        crate::arrow::watch(tasks, |s| s.shown.then_some(s.surface_id.as_str()), true, move |s, placed, client| {
+            let Some((side, x, y)) = crate::arrow::position(placed, client, true) else { return; };
             s.side = side.into();
             s.arrow_x = format!("{x}px");
             s.arrow_y = format!("{y}px");
         });
     }
-    fn toggled(&mut self, phase: String, props: &Props, ctx: &Inject, tasks: &mut Tasks<Self>) -> Vec<Emit> {
-        if phase == "open" { self.align(props, ctx, tasks); }
+    fn toggled(&mut self, phase: String, props: &Props, tasks: &mut Tasks<Self>) -> Vec<Emit> {
+        if phase == "open" { self.align(props, tasks); }
         if phase == "closed" { crate::arrow::stop(tasks); }
         // Another trigger can replace this hint before its leave timer runs.
         if phase != "closed" || !self.requested { return vec![]; }

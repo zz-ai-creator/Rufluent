@@ -2,6 +2,8 @@
 
 The [component design standard](design.md) governs native events, model updates and component-specific behavior.
 
+The [layered audit follow-up](audit-remediation.zh-CN.md) records the renderer and host used for each targeted check, including remaining differences and newly affected pixels.
+
 Use Fluent UI React 9.75.0 in Chrome as the reference. Test light and dark at 1x and 2x. Record five consecutive equal screenshots after fonts and animations settle. An unstable reference blocks comparison. Preserve original images and raw differences.
 
 Before comparing a component, require each box edge to be within 1 CSS pixel, exact font size, weight and line height, and at most one 8-bit level per channel on flat fills and strokes. Within each component plus its 4 CSS pixel focus margin, allow at most 1% of pixels to differ by more than 8 levels in any RGB channel. Record the peak and exact count separately. No exemptions for missing content, focus indicators or incorrect states. Require exact interaction order, values, keyboard focus and accessible names and roles. Report failures separately from untested cases.

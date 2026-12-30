@@ -1,6 +1,6 @@
 <template>
   <div :id="bar_id" class="message" @animationend.self="finished($event.animationName)" role="group" :aria-labelledby="title_id" :data-intent="intent"
-    :class="{ reverse: fluent_dir === 'rtl', local: fluent_dir !== 'ltr', square: shape === 'square', multiline: multiline, exiting: exiting, entering: entering, animated: animated }">
+    :class="{ reverse: fluent_dir === 'rtl', local: fluent_dir !== 'ltr', square: shape === 'square', multiline: multiline, exiting: exiting, entering: entering, initial: initial }">
     <div v-if="!hide_icon" class="symbol" aria-hidden="true">
       <slot name="icon">
         <svg viewBox="0 0 20 20"><path fill="currentColor" :d="glyph"/></svg>
@@ -33,10 +33,10 @@ fn props_changed(state: &mut State, props: &Props, tasks: &mut Tasks<State>) {
     state.schedule_announcement(props, tasks);
     state.configure_layout(props, tasks);
 }
-// In a translated group, rounded bars with a leading icon use grayscale text.
-fn animated(props: &Props, ctx: &Inject) -> bool {
-    ctx.message_animate.as_deref() == Some("both")
-        && props.shape.as_deref() != Some("square") && !props.hide_icon.unwrap_or(false)
+// PresenceGroup finishes the first visible child's entrance immediately.
+// Keep its filled tracks. Later insertions play those same tracks from zero.
+fn initial(props: &Props, ctx: &Inject) -> bool {
+    ctx.message_animate.as_deref() == Some("both") && !props.appearing.unwrap_or(false) && !props.exiting.unwrap_or(false)
 }
 fn entering(props: &Props, ctx: &Inject) -> bool {
     ctx.message_animate.as_deref() == Some("both") && props.appearing.unwrap_or(false) && !props.exiting.unwrap_or(false)
@@ -134,14 +134,23 @@ svg { width: 20px; height: 20px; }
   to { opacity: 0; }
 }
 @keyframes messageEnter {
-  from { opacity: 0; transform: translateY(-100%); }
-  to { opacity: 1; transform: translateY(0px); }
+  from { opacity: 0; }
+  to { opacity: 1; }
 }
-.message.animated { will-change: transform; }
-.message.exiting { will-change: opacity; animation: messageExit 250ms linear both; }
-.message.entering { animation: messageEnter 250ms linear both; }
+@keyframes messageSlide {
+  from { translate: 0 -100%; }
+  to { translate: 0 0; }
+}
+.message.exiting { animation: messageExit 250ms linear both; }
+.message.initial, .message.entering {
+  animation: messageEnter 250ms linear both, messageSlide 250ms linear forwards;
+}
+.message.initial { animation-delay: -250ms, -250ms; }
 @media (prefers-reduced-motion: reduce) {
   .message.exiting { animation: messageExit 1ms linear both; }
-  .message.entering { animation: messageEnter 1ms linear both; }
+  .message.initial, .message.entering {
+    animation: messageEnter 1ms linear both, messageSlide 1ms linear forwards;
+  }
+  .message.initial { animation-delay: -1ms, -1ms; }
 }
 </style>

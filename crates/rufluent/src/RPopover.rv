@@ -33,19 +33,19 @@ struct State {
     arrow_y: String,
 }
 enum Emit { UpdateOpen(bool), OpenChange(bool) }
-fn mounted(state: &mut State, props: &Props, ctx: &Inject, tasks: &mut Tasks<State>) {
+fn mounted(state: &mut State, props: &Props, tasks: &mut Tasks<State>) {
     use std::sync::atomic::{AtomicU64, Ordering};
     static NEXT: AtomicU64 = AtomicU64::new(1);
     state.anchor_id = format!("popover-anchor-{}", NEXT.fetch_add(1, Ordering::Relaxed));
     state.surface_id = format!("{}-surface", state.anchor_id);
     state.shown = props.open.or(props.default_open).unwrap_or(false);
-    if state.shown { state.align(props, ctx, tasks); }
+    if state.shown { state.align(props, tasks); }
     tasks.listen_document("press", "mousedown", true, "press").unwrap();
     tasks.listen_document("outside", "click", true, "outside").unwrap();
 }
-fn props_changed(state: &mut State, props: &Props, ctx: &Inject, tasks: &mut Tasks<State>) {
+fn props_changed(state: &mut State, props: &Props, tasks: &mut Tasks<State>) {
     if let Some(value) = props.open { state.shown = value; }
-    if state.shown { state.align(props, ctx, tasks); }
+    if state.shown { state.align(props, tasks); }
 }
 fn request(state: &mut State, props: &Props, next: bool) -> Vec<Emit> {
     if props.open.is_none() { state.shown = next; }
@@ -91,9 +91,9 @@ impl State {
             _ => placement(props, ctx),
         }
     }
-    fn toggled(&mut self, phase: String, props: &Props, ctx: &Inject, tasks: &mut Tasks<Self>) {
+    fn toggled(&mut self, phase: String, props: &Props, tasks: &mut Tasks<Self>) {
         if phase == "open" {
-            self.align(props, ctx, tasks);
+            self.align(props, tasks);
         } else {
             crate::arrow::stop(tasks);
             self.entrance.clear();
@@ -102,12 +102,10 @@ impl State {
             self.arrow_y.clear();
         }
     }
-    fn align(&mut self, props: &Props, ctx: &Inject, tasks: &mut Tasks<Self>) {
-        let align = placement(props, ctx);
-        let rtl = ctx.fluent_dir.as_deref() == Some("rtl");
+    fn align(&mut self, props: &Props, tasks: &mut Tasks<Self>) {
         let small = props.size.as_deref() == Some("small");
-        crate::arrow::watch(tasks, |s| s.shown.then_some(s.surface_id.as_str()), props.with_arrow == Some(true), move |s, a, b| {
-            let Some((side, x, y)) = crate::arrow::position(a, b, &align, rtl, small) else { return; };
+        crate::arrow::watch(tasks, |s| s.shown.then_some(s.surface_id.as_str()), props.with_arrow == Some(true), move |s, placed, client| {
+            let Some((side, x, y)) = crate::arrow::position(placed, client, small) else { return; };
             // A resize can flip the arrow without restarting the entrance animation.
             if s.entrance.is_empty() { s.entrance = side.into(); }
             s.side = side.into();

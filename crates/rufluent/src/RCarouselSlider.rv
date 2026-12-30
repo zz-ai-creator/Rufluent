@@ -1,11 +1,107 @@
 <template>
-  <div class="slider" role="group" :aria-label="aria_label" :style="{ transform: offset }"><slot/></div>
+  <div class="slider" :id="track_id" role="group" :aria-label="aria_label" :style="{ transform: offset }"><slot/></div>
 </template>
 <script lang="rust">
 struct Props { aria_label: Option<String> }
-struct Inject { visible_slide: i32 }
-fn offset(ctx: &Inject) -> String { format!("translateX({}%)", -100 * ctx.visible_slide) }
+struct Inject { visible_slide: i32, slide_root: String, fluent_dir: Option<String> }
+#[derive(Default)]
+struct State {
+    track_id: String,
+    rtl: bool,
+    width: f64,
+    cards: Vec<(String, f64, f64)>,
+}
+fn mounted(state: &mut State, ctx: &Inject, tasks: &mut Tasks<State>) {
+    use ruvue_runtime::app::ObservationKind;
+    use ruvue_runtime::tasks::WebSource;
+    state.track_id = format!("{}-track", ctx.slide_root);
+    state.rtl = ctx.fluent_dir.as_deref() == Some("rtl");
+    let doc = tasks.host().document();
+    let watchers = std::rc::Rc::new(std::cell::RefCell::new((None, Vec::new())));
+    let pending = watchers.clone();
+    tasks.after_frame("watch", move |st| {
+        let Some(track) = doc.get_element_by_id(&st.track_id) else { return; };
+        let mut watchers = pending.borrow_mut();
+        watchers.0 = track.observe(ObservationKind::Subtree {
+            attribute_filter: vec!["id".into(), "class".into()],
+        });
+        st.measure(&track, Some(&mut watchers.1));
+    }).expect("carousel layout");
+    let doc = tasks.host().document();
+    tasks.on_web_ready("boxes", &[WebSource::Layout], move |st| {
+        let mut watchers = watchers.borrow_mut();
+        let changed = watchers.0.as_ref().is_some_and(|w| w.take_record().is_some());
+        let mut resized = false;
+        for w in &watchers.1 { resized |= w.take_record().is_some(); }
+        if changed || resized {
+            if let Some(track) = doc.get_element_by_id(&st.track_id) {
+                st.measure(&track, changed.then_some(&mut watchers.1));
+            }
+        }
+    }).expect("carousel box changes");
+}
+fn props_changed(state: &mut State, ctx: &Inject, tasks: &mut Tasks<State>) {
+    let rtl = ctx.fluent_dir.as_deref() == Some("rtl");
+    if rtl == state.rtl { return; }
+    state.rtl = rtl;
+    let doc = tasks.host().document();
+    tasks.after_frame("direction", move |st| {
+        if let Some(track) = doc.get_element_by_id(&st.track_id) {
+            st.measure(&track, None);
+        }
+    }).expect("carousel direction");
+}
+impl State {
+    fn measure(&mut self, track: &ruvue_runtime::app::WebElement,
+               mut watches: Option<&mut Vec<ruvue_runtime::app::LayoutObserver>>) {
+        use ruvue_runtime::app::ObservationKind;
+        let Some(band) = track.get_bounding_client_rect() else { return; };
+        if let Some(list) = watches.as_deref_mut() {
+            list.clear();
+            list.extend(track.observe(ObservationKind::BorderBox));
+        }
+        self.width = band.width;
+        self.cards.clear();
+        for child in track.children().iter() {
+            if !child.matches(".carouselCard").unwrap_or(false) { continue; }
+            if let Some(list) = watches.as_deref_mut() {
+                list.extend(child.observe(ObservationKind::BorderBox));
+            }
+            let Some(rect) = child.get_bounding_client_rect() else { continue; };
+            if rect.width <= 0. { continue; }
+            // Comparing both boxes from one layout removes the track's own
+            // translation, while preserving every actual gap and card width.
+            let start = if self.rtl { band.right - rect.right } else { rect.left - band.left };
+            self.cards.push((child.id().to_string(), start, start + rect.width));
+        }
+    }
+    fn distance(&self, ctx: &Inject) -> f64 {
+        let id = format!("{}-{}", ctx.slide_root, ctx.visible_slide);
+        let Some(i) = self.cards.iter().position(|c| c.0 == id) else { return 0. };
+        if i == 0 { return 0.; }
+        let end = (self.cards.last().unwrap().2 - self.width).max(0.);
+        if i + 1 == self.cards.len() { return end; }
+        let (_, start, stop) = &self.cards[i];
+        ((start + stop - self.width) / 2.).clamp(0., end)
+    }
+    fn offset(&self, ctx: &Inject) -> String {
+        let distance = self.distance(ctx);
+        let x = if self.rtl { distance } else { -distance };
+        format!("translate3d({x}px, 0px, 0px)")
+    }
+    fn provide_visible_cards(&self, ctx: &Inject) -> Option<Vec<String>> {
+        if self.width <= 0. || self.cards.is_empty() { return None; }
+        let a = self.distance(ctx);
+        let b = a + self.width;
+        // Fluent's DEFAULT_EMBLA_OPTIONS.inViewThreshold.
+        const IN_VIEW_THRESHOLD: f64 = 0.99;
+        Some(self.cards.iter().filter_map(|(id, start, end)| {
+            let exposed = (end.min(b) - start.max(a)).max(0.);
+            (exposed / (end - start) >= IN_VIEW_THRESHOLD).then(|| id.clone())
+        }).collect())
+    }
+}
 </script>
 <style scoped>
-.slider { display: flex; width: 100%; }
+.slider { display: flex; }
 </style>

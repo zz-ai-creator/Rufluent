@@ -55,7 +55,7 @@ roots = {
          "RCarouselCard": "div", "RCarouselNav": "div", "RCarouselNavContainer": "div",
          "RCarouselButton": "button", "RCarouselNavImageButton": "button",
          "RCarouselNavButton": "button", "RCarouselAutoplayButton": "button",
-         "RTagPicker": "div", "RTagPickerInput": "span", "RTagPickerButton": "button",
+         "RTagPicker": "div", "RTagPickerInput": "input", "RTagPickerButton": "button",
          "RTagPickerControl": "div", "RTagPickerList": "div", "RTagPickerGroup": "div",
          "RTagPickerOptionGroup": "ROptionGroup", "RTagPickerOption": "div", "RTag": "div", "RTagGroup": "div", "RInteractionTag": "div",
          "RInteractionTagPrimary": "button", "RInteractionTagSecondary": "button",
@@ -98,6 +98,27 @@ component_listeners = 0
 def check(condition, source, message):
     if not condition:
         errors.append(f"{source.relative_to(root)}: {message}")
+
+
+def picker_editor(template):
+    """Require the labelled editor itself to own the flex slot and the list relationship."""
+    tag = re.fullmatch(r'\s*<template>\s*<input((?:\s+[^\s=<>]+="[^"]*")+?)\s*/>\s*', template)
+    if not tag:
+        return False
+    attrs = re.findall(r'\s+([^\s=<>]+)="([^"]*)"', tag[1])
+    fields = dict(attrs)
+    expected = {
+        "type": "text", "role": "combobox", ":id": "picker_editor",
+        ":aria-label": "aria_label", ":aria-controls": "picker_list",
+        ":aria-activedescendant": "box_active", ":aria-expanded": "picker_open",
+        ":value": "picker_query",
+    }
+    keys = [name.removeprefix(":").split(".", 1)[0] for name, _ in attrs]
+    # Static class plus :class is a normal combination. A second role, label,
+    # value or input listener on the same editor would be ambiguous.
+    return (len(fields) == len(attrs) and expected.items() <= fields.items()
+            and all(keys.count(key.removeprefix(":")) == 1 for key in (*expected, "@input"))
+            and bool(fields.get("@input", "").strip()))
 
 
 def inspect(source, name=None):
@@ -147,12 +168,7 @@ def inspect(source, name=None):
         if name == "RCarouselAutoplayButton":
             check(':aria-pressed=' in template, source, "expose playback state")
         if name == "RTagPickerInput":
-            # The stretch wrapper owns layout only. The native editor owns the combobox.
-            editor = re.fullmatch(r'\s*<template>\s*<span class="inputSlot">\s*<input\s+([^<>]+)/>\s*</span>\s*',
-                                  template)
-            check(editor and all(attr in editor[1] for attr in
-                                 ('type="text"', ':id="picker_editor"', ':aria-label=', ':value=', '@input=')),
-                  source, "keep a single labelled native editor inside the noninteractive layout span")
+            check(picker_editor(template), source, "use one labelled native editor as the picker root")
         if name in ("RTagPickerInput", "RTagPickerButton"):
             check('role="combobox"' in template and ':aria-activedescendant=' in template
                   and ':aria-controls=' in template and ':aria-expanded=' in template,
@@ -170,9 +186,17 @@ def inspect(source, name=None):
             if name == "RDropdown":
                 check('@blur=' in trigger.group(), source, "dismiss on trigger blur")
             else:
-                check('@beforeinput=' in trigger.group() and '@focusout=' in template
+                check('@focus=' in trigger.group() and '@blur=' in trigger.group() and '@focusout=' in template
                       and 'related_target()' in script and '.contains(' in script,
                       source, "preserve focus inside the editable combobox")
+                # :value.prop delegates rejected edits and selection reconciliation
+                # to the native value setter during the controlled render.
+                values = re.findall(r'\s(:?value(?:\.\w+)?)="([^"]*)"', trigger.group())
+                check(values == [(":value.prop", "caption")] and "event.target().value" in script,
+                      source, "bind the native value property to the current caption")
+                check("combobox-selection" not in script and "initial_range" not in script
+                      and not re.search(r'\.\s*set_selection_range\s*\(', script),
+                      source, "do not move the caret after controlled value reconciliation")
             popup = re.search(r'<div\b[^>]*:id="box_id"[^>]*>', template)
             if name == "RCombobox":
                 roles = popup and ':role="box_role"' in popup.group()
@@ -399,8 +423,9 @@ def inspect(source, name=None):
             editor = re.search(r"<input\b[^>]*>", template)
             check(editor and all(attr in editor.group() for attr in (
                 'type="text"', 'role="spinbutton"', ':aria-valuemin=', ':aria-valuemax=',
-                ':aria-valuenow=', ':value=', '@input=', '@blur=', '@keydown=')),
+                ':aria-valuenow=', ':value.prop="display"', '@input=', '@blur=', '@keydown=')),
                 source, "preserve spin editor, range and native events")
+            check(".set_value(" not in script, source, "publish step changes through the bound editor value")
             check(len(re.findall(r'<button\b[^>]*tabindex="-1"[^>]*@mousedown=', template)) == 2,
                   source, "keep both step buttons out of sequential focus")
         if name == "RAccordionHeader":
@@ -409,9 +434,10 @@ def inspect(source, name=None):
         if name == "RAccordion":
             check("event.default_prevented()" in script and 'node.closest(".accordion")' in script,
                   source, "respect cancellation and nested accordion ownership")
-        if name == "RAccordionPanel":
-            check(':inert=' in template and "@transitionend.self=" in template,
-                  source, "isolate closing content and ignore descendant transitions")
+        if name in ("RAccordionPanel", "RTree"):
+            check(':inert=' in template and '@animationend.self="finish"' in template
+                  and "event.animation_name()" in script and ".scroll_height()" in script,
+                  source, "measure full content and finish only the panel's own animation")
         if name == "RSelect":
             native = re.search(r"<select\b[^>]*>", template)
             check(native and all(field in native.group() for field in (
@@ -623,14 +649,15 @@ def inspect(source, name=None):
                 check(len(args) == 1, source, f"{method} should take one event")
 
 
-for name, relative in exports.items():
-    inspect(kit / relative, name)
-consumers = [root / m / "src" / "App.rv" for m in members if m.startswith(("apps/", "examples/"))]
-for path in consumers:
-    inspect(path)
-    for fixture in sorted(path.parent.rglob("*.rv")):
-        if fixture != path:
-            inspect(fixture)
-if errors:
-    raise SystemExit("\n".join(errors))
-print(f"{len(exports)} exports, {len(consumers)} consumers, {listeners} native listeners, {component_listeners} component listeners")
+if __name__ == "__main__":
+    for name, relative in exports.items():
+        inspect(kit / relative, name)
+    consumers = [root / m / "src" / "App.rv" for m in members if m.startswith(("apps/", "examples/"))]
+    for path in consumers:
+        inspect(path)
+        for fixture in sorted(path.parent.rglob("*.rv")):
+            if fixture != path:
+                inspect(fixture)
+    if errors:
+        raise SystemExit("\n".join(errors))
+    print(f"{len(exports)} exports, {len(consumers)} consumers, {listeners} native listeners, {component_listeners} component listeners")

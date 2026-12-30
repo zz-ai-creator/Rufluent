@@ -1,62 +1,97 @@
 <template>
-  <div class="panel" :class="{ shown: visible }" :inert="!item_open" :style="{ maxHeight: limit }" @transitionend.self="finish">
+  <div class="panel" :class="{ shown: visible, settled: settled, initial: initial_open, leaving: leaving }" :inert="!item_open" :style="{ maxHeight: limit }" @animationend.self="finish">
     <div class="body" :id="body_id" v-if="present"><slot/></div>
   </div>
 </template>
 <script lang="rust">
 struct Inject { item_open: bool }
 #[derive(Default)]
-struct State { body_id: String, visible: bool, present: bool, limit: String }
+struct State {
+    body_id: String,
+    present: bool,
+    requested: bool,
+    visible: bool,
+    initial_open: bool,
+    limit: String,
+}
 fn mounted(state: &mut State, ctx: &Inject) {
     use std::sync::atomic::{AtomicU64, Ordering};
     static NEXT: AtomicU64 = AtomicU64::new(1);
     state.body_id = format!("accordion-body-{}", NEXT.fetch_add(1, Ordering::Relaxed));
-    state.visible = ctx.item_open;
-    state.present = ctx.item_open;
-    state.limit = if ctx.item_open { "none" } else { "0px" }.into();
+    state.requested = ctx.item_open;
+    state.present = state.requested;
+    state.visible = state.requested;
+    // Presence without appear finishes the initial enter effect immediately.
+    state.initial_open = state.requested;
+    state.limit = if state.requested { "none" } else { "0px" }.into();
+}
+fn leaving(state: &State) -> bool {
+    state.present && !state.visible && !state.requested
+}
+fn settled(state: &State) -> bool {
+    state.visible && state.requested && state.limit == "none"
+}
+fn natural_height(body: ruvue_runtime::app::WebElement) -> Option<String> {
+    body.scroll_height().map(|height| format!("{height}px"))
 }
 fn props_changed(state: &mut State, ctx: &Inject, tasks: &mut Tasks<State>) {
+    let open = ctx.item_open;
+    if open == state.requested { return; }
+    state.requested = open;
     tasks.cancel("size");
-    if ctx.item_open == state.visible {
-        state.present = ctx.item_open;
+    if state.visible == open {
+        // A second request arrived before the size frame was applied.
+        state.present = open;
+        state.limit = if open { "none" } else { "0px" }.into();
         return;
     }
     let doc = tasks.host().document();
-    let open = ctx.item_open;
     if open {
         state.present = true;
-    } else if let Some(rect) = doc.get_element_by_id(&state.body_id).and_then(|el| el.get_bounding_client_rect()) {
-        state.limit = format!("{}px", rect.height);
+    } else if let Some(body) = doc.get_element_by_id(&state.body_id) {
+        if let Some(limit) = natural_height(body) { state.limit = limit; }
     }
     if tasks.after_frame("size", move |s| {
+        if s.requested != open { return; }
+        s.initial_open = false;
         s.visible = open;
         s.limit = if open {
-            doc.get_element_by_id(&s.body_id).and_then(|el| el.get_bounding_client_rect())
-                .map_or_else(|| "none".into(), |r| format!("{}px",r.height))
+            doc.get_element_by_id(&s.body_id).and_then(natural_height)
+                .unwrap_or_else(|| "none".into())
         } else { "0px".into() };
     }).is_err() {
+        state.initial_open = false;
         state.visible = open;
         state.present = open;
         state.limit = if open { "none" } else { "0px" }.into();
     }
 }
 impl State {
-    fn finish(&mut self, event: TransitionEvent) {
-        let name = event.property_name();
-        if name == "opacity" && !self.visible { self.present = false; }
-        if name == "max-height" && self.visible { self.limit = "none".into(); }
+    fn finish(&mut self, event: AnimationEvent) {
+        if self.visible != self.requested { return; }
+        match event.animation_name() {
+            "accordionPanelEnter" if self.visible => self.limit = "none".into(),
+            "accordionPanelExit" if !self.visible => self.present = false,
+            _ => {}
+        }
     }
 }
 </script>
 <style scoped>
 .body { display: flex; flex-direction: column; flex-shrink: 0; }
 .panel {
-  margin: 0 12px; overflow: hidden; opacity: 0;
-  will-change: transform, opacity;
-  transition: max-height 200ms cubic-bezier(.8,0,.2,1), opacity 200ms cubic-bezier(.8,0,.2,1);
+  margin: 0 12px; overflow-y: hidden; opacity: 0;
+  transition: max-height 200ms cubic-bezier(.8,0,.2,1);
 }
 .shown { opacity: 1; }
+.panel.settled { overflow-y: visible; }
+@keyframes accordionPanelEnter { from { opacity: 0; } to { opacity: 1; } }
+@keyframes accordionPanelExit { from { opacity: 1; } to { opacity: 0; } }
+.panel.shown { animation: accordionPanelEnter 200ms cubic-bezier(.8,0,.2,1) both; }
+.panel.leaving { animation: accordionPanelExit 200ms cubic-bezier(.8,0,.2,1) both; }
 @media (prefers-reduced-motion: reduce) {
-  .panel { transition: max-height 1ms cubic-bezier(.8,0,.2,1), opacity 1ms cubic-bezier(.8,0,.2,1); }
+  .panel.shown, .panel.leaving { animation-duration: 1ms; }
+  .panel { transition: max-height 1ms cubic-bezier(.8,0,.2,1); }
 }
+.panel.shown.initial { animation-duration: 0ms; }
 </style>

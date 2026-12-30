@@ -1,21 +1,49 @@
 <template>
-  <span class="inputSlot">
-    <input :value="picker_query" @input="edit" type="text" class="editor" :data-size="picker_size" role="combobox" :aria-label="aria_label" :placeholder="placeholder"
-           :id="picker_editor" :aria-expanded="picker_open" :aria-controls="picker_list" :aria-activedescendant="box_active"/>
-  </span>
+  <input :value="picker_query" @input="edit" type="text" class="editor" :class="{ stretch: stretch }"
+         :data-size="picker_size" role="combobox" :aria-label="aria_label" :placeholder="placeholder"
+         :id="picker_editor" :aria-expanded="picker_open" :aria-controls="picker_list" :aria-activedescendant="box_active"/>
 </template>
 <script lang="rust">
 #[derive(Default)]
-struct State {}
-// The bubbling input listener on RTagPicker owns the query and updates the active option.
-impl State { fn edit(&self, _event: InputEvent) {} }
+struct State { stretch: bool, selection: Vec<String> }
 struct Props { aria_label: String, placeholder: Option<String> }
-struct Inject { picker_size: String, picker_query: String, picker_editor: String, picker_list: Option<String>, picker_open: bool, box_active: Option<String> }
+struct Inject {
+    picker_size: String, picker_query: String, picker_editor: String, picker_list: Option<String>,
+    picker_open: bool, box_active: Option<String>, box_selection: Vec<String>,
+}
+fn mounted(state: &mut State, ctx: &Inject, tasks: &mut Tasks<State>) {
+    state.selection.clone_from(&ctx.box_selection);
+    state.measure(ctx, tasks);
+}
+fn props_changed(state: &mut State, ctx: &Inject, tasks: &mut Tasks<State>) {
+    if state.selection != ctx.box_selection {
+        state.selection.clone_from(&ctx.box_selection);
+        state.measure(ctx, tasks);
+    }
+}
+impl State {
+    // Let the original event bubble to the picker for query and option updates.
+    fn edit(&mut self, _event: InputEvent, ctx: &Inject, tasks: &mut Tasks<Self>) {
+        self.measure(ctx, tasks);
+    }
+    fn measure(&mut self, ctx: &Inject, tasks: &mut Tasks<Self>) {
+        // Measure at the natural flex width even when the prior value filled a row.
+        self.stretch = false;
+        let id = ctx.picker_editor.clone();
+        let doc = tasks.host().document();
+        tasks.after_frame("measure", move |state| {
+            let Some(input) = doc.get_element_by_id(&id) else { return };
+            if let (Some(scroll), Some(width)) = (input.scroll_width(), input.offset_width()) {
+                state.stretch = scroll > width.saturating_add(1);
+            }
+        }).unwrap();
+    }
+}
 </script>
 <style scoped src="./editor.css"></style>
 <style scoped>
-.inputSlot { display: flex; flex-grow: 1; width: 0; min-width: 24px; }
-.editor { padding: 6px 0; width: 0; height: auto; min-height: 32px; align-self: stretch; }
+.editor { padding: 6px 0; min-width: 24px; max-width: 100%; height: auto; min-height: 32px; }
+.editor.stretch { width: 100%; }
 .editor[data-size="large"] { padding: 10px 0; min-height: 40px; }
 .editor[data-size="extra-large"] { padding: 12px 0; min-height: 44px; }
 </style>

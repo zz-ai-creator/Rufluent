@@ -5,10 +5,10 @@ button, .crumb {
   justify-content: center;
   min-width: 96px;
   padding: 5px 12px;
-  font-family: "Segoe UI";
-  font-size: 14px;
-  font-weight: 600;
-  line-height: 20px;
+  font-family: var(--fontFamilyBase, "Segoe UI");
+  font-size: var(--fontSizeBase300, 14px);
+  font-weight: var(--fontWeightSemibold, 600);
+  line-height: var(--lineHeightBase300, 20px);
   border-width: 1px;
   border-style: solid;
   border-color: var(--buttonStroke, var(--colorNeutralStroke1, light-dark(#d1d1d1,#666666)));
@@ -23,11 +23,11 @@ button:active { background: var(--colorNeutralBackground1Pressed, light-dark(#e0
 [data-size="small"] {
   min-width: 64px;
   padding: 3px 8px;
-  font-size: 12px;
-  font-weight: 400;
-  line-height: 16px;
+  font-size: var(--fontSizeBase200, 12px);
+  font-weight: var(--fontWeightRegular, 400);
+  line-height: var(--lineHeightBase200, 16px);
 }
-[data-size="large"] { padding: 8px 16px; font-size: 16px; line-height: 22px; }
+[data-size="large"] { padding: 8px 16px; font-size: var(--fontSizeBase400, 16px); line-height: var(--lineHeightBase400, 22px); }
 [data-shape="square"] { border-radius: 0; }
 [data-shape="circular"] { border-radius: 10000px; }
 [data-appearance="primary"] { background: var(--colorBrandBackground, light-dark(#0f6cbd,#115ea3)); color: var(--colorNeutralForegroundOnBrand, #ffffff); border-color: transparent; }

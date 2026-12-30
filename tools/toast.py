@@ -11,7 +11,10 @@ from PIL import Image, ImageChops
 if not __debug__:
     raise RuntimeError("Enable assertions")
 
+import ruvis_pin
+
 cli, renderer, reference = map(Path, sys.argv[1:4])
+env = ruvis_pin.environment(renderer)
 live=sys.argv[4:]==["--live"]
 assert live or len(sys.argv)==4
 out = Path(tempfile.mkdtemp(dir="target/rust",prefix="toaster-" if live else "toast-")).resolve()
@@ -44,6 +47,10 @@ for theme in ("light", "dark"):
                 steps.append({"pointerDown" if action=="down" else "pointerUp":pos})
             elif i: steps.append({"key":action})
             steps.append({"advanceMs": 32})
+            if live:
+                # Web waits 120 ms, awaits finite animations, then awaits 2 rAFs.
+                # Reduced motion leaves the 200 and 400 ms delays intact.
+                steps.append({"advanceMs": (401 if action in ("Enter","Delete","Escape") else 120)})
             steps.append({"tree": True})
             steps.append({"screenshot": (out / f"{key}-{i}.png").as_posix()})
         path = out / f"{key}.json"
@@ -55,12 +62,13 @@ def run(matrix, name, *entry):
     path = out / f"{name}.json"
     path.write_text(json.dumps(matrix, indent=2))
     proc = subprocess.run([cli, "test", "-p", "rufluent-toast", *entry, "--engine", "native",
-                           "--ruvis-path", renderer, "--matrix", path, "--json"], capture_output=True)
+                           *ruvis_pin.renderer_args(renderer), "--matrix", path, "--json"], capture_output=True, env=env)
     (out / f"{name}.trace.json").write_bytes(proc.stdout)
     data = json.loads(proc.stdout)
     assert "cases" in data, data.get("diagnostics",out)
     assert [c["id"] for c in data["cases"]] == [j["id"] for j in matrix]
     assert not proc.returncode, out
+    ruvis_pin.record_hosts(data, renderer, env, out / f"{name}.pin.json", out / f"{name}.trace.json")
     for case in data["cases"]:
         result = case["result"]
         assert case["exitCode"] == 0 and result["ok"] and not result["requiresVm"]
@@ -157,7 +165,8 @@ def compare(key, scale, steps):
 for job, steps in zip(jobs, run(jobs,"matrix",*(["examples/toast/src/Live.rv"] if live else [])), strict=True):
     compare(job["id"], job["scale"], steps)
 def clock_cases():
-    start = [{"key": "Tab"}, {"key": "Enter"}]
+    entered = [{"advanceMs": 200}, {"advanceMs": 1}]
+    start = [{"key": "Tab"}, {"key": "Enter"}] + entered
     enter = [{"key": "Tab"}, {"key": "Tab"}]
     leave = [{"key": "Tab"}, {"assertFocused": "Close Inbox"},
              {"key": "Tab"}, {"assertFocused": "After"}]
@@ -167,7 +176,9 @@ def clock_cases():
 
     def boundary(ms, item="Inbox"):
         return [{"advanceMs": ms - 1}, {"assertVisible": "Close " + item},
-                {"advanceMs": 1}, {"assertHidden": "Close " + item}]
+                {"tree": True}, {"advanceMs": 1}, {"tree": True},
+                {"advanceMs": 1}, {"tree": True}, {"advanceMs": 399}, {"tree": True},
+                {"advanceMs": 1}, {"assertHidden": "Close " + item}, {"tree": True}]
 
     partial = start + [{"advanceMs": 400}]
     return {
@@ -178,8 +189,8 @@ def clock_cases():
             "both": partial + enter + [hover] + wait + [away] + wait + leave + boundary(800),
         },
         "Durations": {
-            "default": [{"click": "Retry"}] + boundary(3000, "Upload"),
-            "override": [{"click": "Notify"}] + boundary(600),
+            "default": [{"click": "Retry"}] + entered + boundary(3000, "Upload"),
+            "override": [{"click": "Notify"}] + entered + boundary(600),
         },
     }
 
@@ -195,7 +206,19 @@ if live:
         traces = run(matrix, entry, f"examples/toast/src/{entry}.rv")
         for (name, sequence), trace in zip(scenarios.items(), traces, strict=True):
             assert len(trace) == len(sequence), name
-            report["clocks"][name] = len(trace)
+            trees = [s["elements"] for s in trace if s["action"]=="tree"]
+            labels = [[n["label"] for n in nodes if n["role"]=="ListItem"] for nodes in trees]
+            assert len(labels)==5 and labels[:4]==[["Upload" if name=="default" else "Inbox"]]*4 and not labels[-1], (name,labels)
+            timer_counts = [
+                sum(n["type"] == "span" and n["role"] is None and not n["label"]
+                    and n["layoutBounds"]["width"] == n["layoutBounds"]["height"] == 1
+                    for n in nodes)
+                for nodes in trees
+            ]
+            # Timer mounted through t-1, removed exactly at timeout. The list item stays
+            # mounted throughout the whole exit before the producer receives dismissal.
+            assert timer_counts == [1,0,0,0,0], (name,timer_counts)
+            report["clocks"][name] = dict(steps=len(trace),times=[-1,0,1,400,401],items=labels,timers=timer_counts)
     (out / "report.json").write_text(json.dumps(report, indent=2))
     print("Clock checks", report["clocks"])
 

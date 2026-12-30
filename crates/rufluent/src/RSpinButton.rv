@@ -4,7 +4,7 @@
       :aria-labelledby="labelled_by" :aria-describedby="described_by" :aria-invalid="effective_invalid"
       :aria-valuemin="minimum" :aria-valuemax="maximum" :aria-valuenow="now" :aria-valuetext="value_text"
       :disabled="disabled" :readonly="read_only" :required="effective_required"
-      :value="display" @input="edit" @keydown="key" @keyup="key_released" @blur="finish"/>
+      :value.prop="display" @input="edit" @keydown="key" @keyup="key_released" @blur="finish"/>
     <div class="buttons" @pointerup="release" @pointercancel="release">
       <button type="button" class="up" :class="{ pressed: stepping_up }" tabindex="-1" :aria-label="up_name" :disabled="upper" @mousedown="increase" @mouseup="stop" @mouseleave="stop">
         <svg viewBox="0 0 16 16"><path fill="currentColor" d="M3.15 10.35c.2.2.5.2.7 0L8 6.21l4.15 4.14a.5.5 0 0 0 .7-.7l-4.5-4.5a.5.5 0 0 0-.7 0l-4.5 4.5a.5.5 0 0 0 0 .7"/></svg>
@@ -253,10 +253,7 @@ impl State {
         if event.default_prevented() || props.read_only.unwrap_or(false) { return vec![]; }
         let keyboard = event.keyboard();
         self.key_direction = 0;
-        let previous = self.current(props);
-        let submitting_text = keyboard.key == "Enter" && self.draft.is_some()
-            && props.text_commit.unwrap_or(false);
-        let updates = match keyboard.key.as_str() {
+        match keyboard.key.as_str() {
             "ArrowUp" | "ArrowDown" | "PageUp" | "PageDown" => {
                 let page = matches!(keyboard.key.as_str(), "PageUp" | "PageDown");
                 if page { event.prevent_default(); }
@@ -272,19 +269,8 @@ impl State {
             }
             "Enter" => self.commit(props),
             "Escape" => { self.draft = None; vec![] }
-            _ => return vec![],
-        };
-        // Expose a local step to bubbling listeners before the editor moves the caret.
-        let local = props.value.is_none() && !props.empty.unwrap_or(false);
-        if (local || submitting_text) && !keyboard.is_composing
-            && let Some(editor) = event.target().as_element()
-        {
-            editor.set_value(&self.display(props));
-            if self.key_direction != 0 && self.current(props) != previous {
-                editor.set_aria_value_now(Some(&self.now(props)));
-            }
+            _ => vec![],
         }
-        updates
     }
 }
 </script>

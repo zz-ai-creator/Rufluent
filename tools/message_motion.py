@@ -116,6 +116,8 @@ def compare(out, reference, job, case, states, report):
 
 
 def main(cli, renderer, reference, extended=False):
+    import ruvis_pin
+    env = ruvis_pin.environment(renderer)
     out = Path(tempfile.mkdtemp(dir="target/rust", prefix="message-motion-")).resolve()
     print(out, flush=True)
     report = {"cli": hashlib.sha256(cli.read_bytes()).hexdigest(), "cases": {}, "issues": []}
@@ -130,11 +132,12 @@ def main(cli, renderer, reference, extended=False):
         matrix = out / (mode + ".json")
         matrix.write_text(json.dumps(jobs))
         proc = subprocess.run([cli, "test", "-p", "rufluent-messages", entry,
-                               "--engine", "native", "--ruvis-path", renderer, "--matrix", matrix, "--json"],
-                              capture_output=True)
+                               "--engine", "native", *ruvis_pin.renderer_args(renderer), "--matrix", matrix, "--json"],
+                              capture_output=True, env=env)
         (out / (mode + ".trace.json")).write_bytes(proc.stdout)
         v = json.loads(proc.stdout)
         assert v["ok"] and not proc.returncode, str(v.get("diagnostics"))[:500]
+        ruvis_pin.record_hosts(v, renderer, env, out / (mode + ".pin.json"), out / (mode + ".trace.json"))
         for job, case in zip(jobs, v["cases"], strict=True):
             compare(out, reference, job, case, records[job["id"]], report)
     (out / "report.json").write_text(json.dumps(report, indent=2))

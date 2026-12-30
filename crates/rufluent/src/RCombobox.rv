@@ -2,9 +2,9 @@
   <div class="dropdown" :class="{ keyboardOptions: keyboard_options }" @focusout="leave" @pointerdown="pressed">
     <div class="field" :data-size="size" :class="{ reverse: fluent_dir === 'rtl', disabled: disabled, darker: appearance === 'filled-darker', lighter: appearance === 'filled-lighter', underline: appearance === 'underline' }">
       <input type="text" role="combobox" class="editor" :tabindex="input_order" :id="editor_id" :disabled="disabled"
-        :aria-label="aria_label" :aria-expanded="shown" :placeholder="placeholder" :value="caption"
+        :aria-label="aria_label" :aria-expanded="shown" :placeholder="placeholder" :value.prop="caption"
         :aria-controls="controls" :aria-activedescendant="provide_box_active"
-        @focus="enter" @blur="blur_editor" @beforeinput="prepare_edit" @input="edit" @click="toggle" @keydown="navigate"/>
+        @focus="enter" @blur="blur_editor" @input="edit" @click="toggle" @keydown="navigate"/>
       <button class="arrow" type="button" :aria-label="open_label" :aria-expanded="shown"
         :aria-disabled="disabled" :tabindex="arrow_order" @mousedown="press_arrow" @keydown="arrow_key" @click="click_arrow">
           <!-- Microsoft Fluent System Icons, MIT. See licenses/fluent-icons.txt. -->
@@ -14,7 +14,7 @@
       </button>
       <div class="focus-line" aria-hidden="true"/>
     </div>
-    <dialog class="layer" popover="manual" placement="below-start" width="auto" height="auto" gap="2px"
+    <dialog class="layer" popover="manual" placement="below-start" pixel-snap width="auto" height="auto" gap="2px"
       v-model="shown" @toggle="opened($event.newState)">
       <div :id="outlet_id" class="outlet"/>
     </dialog>
@@ -38,7 +38,6 @@ struct Props {
 }
 enum OpeningSearch { Idle, Pending, Applied }
 struct State {
-    initial_range: Option<[usize; 2]>,
     seen_revision: Option<i32>,
     multiple: bool,
     seen_selection_revision: Option<i32>,
@@ -52,7 +51,7 @@ impl Default for State {
     fn default() -> Self {
         use std::sync::atomic::{AtomicU64, Ordering};
         static NEXT: AtomicU64 = AtomicU64::new(1);
-        Self { multiple: false, seen_selection_revision: None, seen_selection: None, initial_range: None, seen_revision: None, activation_pending: false, opening_search: OpeningSearch::Idle, keyboard_options: false, box_id: format!("combobox-{}",NEXT.fetch_add(1,Ordering::Relaxed)), active: None,
+        Self { multiple: false, seen_selection_revision: None, seen_selection: None, seen_revision: None, activation_pending: false, opening_search: OpeningSearch::Idle, keyboard_options: false, box_id: format!("combobox-{}",NEXT.fetch_add(1,Ordering::Relaxed)), active: None,
             auto_focus: true, typing: false, focused: false, shown: false, local: vec![], display: String::new(), draft: None }
     }
 }
@@ -175,40 +174,13 @@ impl State {
         }
         vec![Emit::UpdateSelectedOptions(vec![]), Emit::OptionSelect(String::new(),vec![])]
     }
-    fn cancel_selection(&mut self, tasks: &mut Tasks<Self>) {
-        tasks.cancel("combobox-selection");
-        self.initial_range = None;
-    }
-    fn pressed(&mut self, _event: PointerEvent, tasks: &mut Tasks<Self>) {
+    fn pressed(&mut self, _event: PointerEvent) {
         self.keyboard_options = false;
-        self.cancel_selection(tasks);
-    }
-    fn prepare_edit(&mut self, event: InputEvent, props: &Props, tasks: &mut Tasks<Self>) {
-        self.cancel_selection(tasks);
-        if props.value.is_some() && !event.default_prevented() && !event.is_composing() {
-            self.initial_range = event.target().as_element().and_then(|field| field.selection());
-        }
     }
     fn edit(&mut self, event: InputEvent, props: &Props, tasks: &mut Tasks<Self>) -> Vec<Emit> {
-        let original = self.initial_range.take();
         let Some(text) = event.target().value.clone() else { return vec![]; };
         // Input still bubbles when replacing a range with exactly the same text.
         if text == self.caption(props) { return vec![]; }
-        if !event.is_composing() && let (Some(previous), Some(range), Some(field)) =
-            (props.value.clone(), original, event.target().as_element()) {
-            // Only after the parent render can we tell a refused edit from an accepted one.
-            let document = tasks.host().document();
-            let _ = tasks.after_frame("combobox-selection", move |_| {
-                if document.active_element().is_some_and(|current| current.is_same_node(&field))
-                    && field.value().as_ref() == Some(&previous)
-                    && field.selection() == Some(range) {
-                    let end = previous.encode_utf16().count();
-                    if range != [end, end] {
-                        let _ = field.set_selection_range(end, end, ruvue_runtime::app::SelectionDirection::None);
-                    }
-                }
-            });
-        }
         let prefix = text.trim().to_lowercase();
         // The initial search text only lasts until the first edit.
         if provide_box_multiple(props) && props.value.is_none() { self.display.clear(); }
@@ -264,7 +236,6 @@ impl State {
         vec![]
     }
     fn leave(&mut self, event: FocusEvent, props: &Props, tasks: &mut Tasks<Self>) -> Vec<Emit> {
-        self.cancel_selection(tasks);
         if let Some(root) = event.current_target().and_then(|t| t.as_element()) {
             if event.related_target().and_then(|t|t.as_element()).is_some_and(|node| root.contains(&node)) { return vec![]; }
         }
@@ -363,7 +334,6 @@ impl State {
         vec![]
     }
     fn navigate(&mut self, event: KeyboardEvent, props: &Props, tasks: &mut Tasks<Self>) -> Vec<Emit> {
-        self.cancel_selection(tasks);
         // A canceled default edit still reaches this listener unless propagation stopped.
         let key = event.keyboard().key.as_str();
         // Option focus belongs to the trigger, even for modified shortcuts.
@@ -467,7 +437,4 @@ impl State {
 .reverse .editor { padding: 0 var(--startInset) 0 0; }
 .reverse .arrow { margin-left: 0; margin-right: var(--arrowGap); }
 .disabled .arrow { color: light-dark(#bdbdbd,#5c5c5c); cursor: default; }
-@media (resolution > 1dppx) {
-  .box { will-change: transform; }
-}
 </style>

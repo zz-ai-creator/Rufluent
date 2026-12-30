@@ -5,7 +5,7 @@
       :aria-labelledby="labelled_by" :aria-describedby="described_by"
       :min="minimum" :max="maximum" :step="increment" :value="current"
       :disabled="disabled" @focus="entered" @blur="left" @input="slide"/>
-    <div class="rail" aria-hidden="true">
+    <div class="rail" :dir="fluent_dir" aria-hidden="true">
       <div class="segments">
         <div class="end"/>
         <div class="fill" :style="{ width: fill_width, height: fill_height }"/>
@@ -32,6 +32,7 @@ struct Props {
     step: Option<f64>,
 }
 struct Inject {
+    fluent_dir: Option<String>,
     field_id: Option<String>,
     field_size: Option<String>,
     field_labelled_by: Option<String>,
@@ -49,12 +50,18 @@ fn minimum(props: &Props) -> f64 { props.min.unwrap_or(0.0) }
 fn maximum(props: &Props) -> f64 { props.max.unwrap_or(100.0).max(minimum(props)) }
 fn increment(props: &Props) -> f64 { props.step.filter(|v| *v > 0.0).unwrap_or(1.0) }
 
-fn ticks(props: &Props) -> String {
+fn ticks(props: &Props, ctx: &Inject) -> String {
     let span = maximum(props) - minimum(props);
     let Some(step) = props.step.filter(|s| *s > 0.0 && span > 0.0) else {
         return "none".into();
     };
-    let direction = if props.vertical.unwrap_or(false) { "top" } else { "right" };
+    let direction = if props.vertical.unwrap_or(false) {
+        "top"
+    } else if ctx.fluent_dir.as_deref() == Some("rtl") {
+        "left"
+    } else {
+        "right"
+    };
     let period = step / span * 100.0;
     let start = format!("calc({period}% - 1px)");
     let color = "light-dark(#ffffff,#292929)";
@@ -198,6 +205,8 @@ impl State {
   box-shadow: 0 0 0 4px light-dark(#ffffff,#292929) inset;
 }
 .small .knob { box-shadow: 0 0 0 3.2px light-dark(#ffffff,#292929) inset; }
-.vertical .knob { top: var(--offset); right: var(--cross); }
+.rail:dir(rtl) .knob { left: var(--offset); right: auto; }
+.vertical .rail .knob { top: var(--offset); left: auto; right: var(--cross); }
 .rim { box-sizing: border-box; width: 100%; height: 100%; border: 1px solid var(--rim); border-radius: 10000px; }
+.small .rim { border-width: 0.8px; }
 </style>

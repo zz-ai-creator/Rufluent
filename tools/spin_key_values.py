@@ -131,6 +131,8 @@ def compare(profile, trees, reference, issues):
 
 
 def main():
+    import ruvis_pin
+
     if not __debug__:
         raise RuntimeError("Enable assertions")
     parser = argparse.ArgumentParser(description=__doc__)
@@ -152,15 +154,17 @@ def main():
     references = {job["id"]: load_reference(args.reference, job, readings) for job in jobs}
     matrix = root / "matrix.json"
     matrix.write_text(json.dumps(jobs))
+    env = ruvis_pin.environment(args.renderer)
     cmd = [args.cli, "test", "-p", "rufluent-spins", "examples/spins/src/KeyValues.rv",
-           "--engine", "native", "--ruvis-path", args.renderer, "--matrix", matrix, "--json"]
+           "--engine", "native", *ruvis_pin.renderer_args(args.renderer), "--matrix", matrix, "--json"]
     if args.release:
         cmd.append("--release")
-    proc = subprocess.run(cmd, capture_output=True)
+    proc = subprocess.run(cmd, capture_output=True, env=env)
     (root / "trace.json").write_bytes(proc.stdout)
     (root / "stderr.log").write_bytes(proc.stderr)
     data = json.loads(proc.stdout)
     assert proc.returncode == 0 and data["ok"], str(data.get("diagnostics"))[:500]
+    ruvis_pin.record_hosts(data, args.renderer, env, root / "ruvis-pin.json", root / "trace.json")
     mode = "static-rust" if args.release else "rust-view"
     report = dict(cli=hashlib.sha256(args.cli.read_bytes()).hexdigest(), execution=mode, textCommit=args.text_commit, cases={}, issues=[])
     for job, case in zip(jobs, data["cases"], strict=True):

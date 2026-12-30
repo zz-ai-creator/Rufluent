@@ -1,6 +1,7 @@
 <template>
-  <div class="treeHost">
-    <div v-if="visible" :id="tree_id" :role="tree_role" :aria-label="aria_label"
+  <div class="treeHost" :class="{ branch: nested, shown: visible, settled: settled, initial: initial_open, leaving: leaving, closingTree: !expanded }"
+       :inert="!expanded" :style="{ maxHeight: limit }" @animationend.self="finish">
+    <div v-if="expanded || present" :id="tree_id" :role="tree_role" :aria-label="aria_label"
          class="tree" :class="{ subtree: nested }" :aria-multiselectable="multi"
          @change="changed" @focusin="entered" @keydown="navigate" @click="clicked">
       <slot/>
@@ -28,6 +29,11 @@ struct Inject {
 }
 struct State {
     tree_id: String,
+    present: bool,
+    requested: bool,
+    visible: bool,
+    initial_open: bool,
+    limit: String,
     local: Option<Vec<String>>,
     delegated: bool,
     current: Option<String>,
@@ -38,14 +44,27 @@ impl Default for State {
         static NEXT: AtomicU64 = AtomicU64::new(1);
         Self {
             tree_id: format!("tree-{}", NEXT.fetch_add(1, Ordering::Relaxed)),
+            present: false,
+            requested: false,
+            visible: false,
+            initial_open: false,
+            limit: String::new(),
             local: None,
             delegated: false,
             current: None,
         }
     }
 }
-fn mounted(state: &mut State, props: &Props, tasks: &mut Tasks<State>) {
+fn mounted(state: &mut State, props: &Props, ctx: &Inject, tasks: &mut Tasks<State>) {
+    state.requested = expanded(ctx);
+    state.present = state.requested;
+    state.visible = state.requested;
+    // Presence without appear finishes the initial enter effect immediately.
+    state.initial_open = state.requested;
+    state.limit = if state.requested { "none" } else { "0px" }.into();
     state.local = Some(props.default_open_items.clone().unwrap_or_default());
+    if nested(ctx) { return; }
+    state.limit.clear();
     let doc = tasks.host().document();
     tasks
         .after_frame("initial", move |state| {
@@ -74,8 +93,62 @@ enum Emit {
 fn nested(ctx: &Inject) -> bool {
     ctx.parent_level.is_some()
 }
-fn visible(ctx: &Inject) -> bool {
+fn expanded(ctx: &Inject) -> bool {
     ctx.parent_open.unwrap_or(true)
+}
+fn leaving(state: &State) -> bool {
+    state.present && !state.visible && !state.requested
+}
+fn settled(state: &State) -> bool {
+    state.visible && state.requested && state.limit == "none"
+}
+fn natural_height(body: ruvue_runtime::app::WebElement) -> Option<String> {
+    body.scroll_height().map(|height| format!("{height}px"))
+}
+fn props_changed(state: &mut State, ctx: &Inject, tasks: &mut Tasks<State>) {
+    let open = expanded(ctx);
+    if open == state.requested { return; }
+    state.requested = open;
+    tasks.cancel("size");
+    if state.visible == open {
+        // A second request arrived before the size frame was applied.
+        state.present = open;
+        state.limit = if open { "none" } else { "0px" }.into();
+        return;
+    }
+    let doc = tasks.host().document();
+    if open {
+        state.present = true;
+    } else if let Some(body) = doc.get_element_by_id(&state.tree_id) {
+        if doc.active_element().is_some_and(|node| body.contains(&node)) {
+            if let Ok(Some(parent)) = body.closest(".treeItem") { parent.focus(); }
+        }
+        if let Some(limit) = natural_height(body) { state.limit = limit; }
+    }
+    if tasks.after_frame("size", move |s| {
+        if s.requested != open { return; }
+        s.initial_open = false;
+        s.visible = open;
+        s.limit = if open {
+            doc.get_element_by_id(&s.tree_id).and_then(natural_height)
+                .unwrap_or_else(|| "none".into())
+        } else { "0px".into() };
+    }).is_err() {
+        state.initial_open = false;
+        state.visible = open;
+        state.present = open;
+        state.limit = if open { "none" } else { "0px" }.into();
+    }
+}
+impl State {
+    fn finish(&mut self, event: AnimationEvent) {
+        if self.visible != self.requested { return; }
+        match event.animation_name() {
+            "treeBranchEnter" if self.visible => self.limit = "none".into(),
+            "treeBranchExit" if !self.visible => self.present = false,
+            _ => {}
+        }
+    }
 }
 fn tree_role(ctx: &Inject) -> String {
     if nested(ctx) { "group" } else { "tree" }.into()
@@ -238,9 +311,11 @@ impl State {
         let Some(root) = tasks.host().document().get_element_by_id(&self.tree_id) else {
             return vec![];
         };
-        let Ok(rows) = root.query_selector_all(".treeItem") else {
+        let Ok(mut rows) = root.query_selector_all(".treeItem") else {
             return vec![];
         };
+        // Retain the exit pixels without making the leaving rows navigation targets.
+        rows.retain(|row| row.closest(".closingTree").ok().flatten().is_none());
         let Some(i) = rows
             .iter()
             .position(|el| el.is_same_node(&item))
@@ -341,6 +416,22 @@ impl State {
 </script>
 <style scoped>
 .treeHost { display: flex; flex-direction: column; }
+.treeHost.closingTree { pointer-events: none; }
 .tree { display: flex; flex-direction: column; row-gap: 2px; }
-.subtree { padding-top: 2px; will-change: transform; }
+.subtree { flex-shrink: 0; padding-top: 2px; }
+.treeHost.branch {
+  overflow-y: hidden; opacity: 0;
+  transition: max-height 200ms cubic-bezier(.8,0,.2,1);
+}
+.treeHost.branch.shown { opacity: 1; }
+.treeHost.branch.settled { overflow-y: visible; }
+@keyframes treeBranchEnter { from { opacity: 0; } to { opacity: 1; } }
+@keyframes treeBranchExit { from { opacity: 1; } to { opacity: 0; } }
+.treeHost.branch.shown { animation: treeBranchEnter 200ms cubic-bezier(.8,0,.2,1) both; }
+.treeHost.branch.leaving { animation: treeBranchExit 200ms cubic-bezier(.8,0,.2,1) both; }
+@media (prefers-reduced-motion: reduce) {
+  .treeHost.branch.shown, .treeHost.branch.leaving { animation-duration: 1ms; }
+  .treeHost.branch { transition: max-height 1ms cubic-bezier(.8,0,.2,1); }
+}
+.treeHost.branch.shown.initial { animation-duration: 0ms; }
 </style>

@@ -6,5 +6,5 @@
 struct State {}
 </script>
 <style scoped>
-.viewport { overflow: visible; }
+.viewport { max-width: 100%; width: auto; }
 </style>

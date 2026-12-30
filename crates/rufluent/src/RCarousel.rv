@@ -109,5 +109,5 @@ impl State {
 }
 </script>
 <style scoped>
-.carousel { overflow: hidden; display: flex; flex-direction: column; width: 100%; }
+.carousel { overflow-x: hidden; position: relative; display: flex; flex-direction: column; width: 100%; }
 </style>

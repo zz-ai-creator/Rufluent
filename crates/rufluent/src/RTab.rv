@@ -4,8 +4,8 @@
     :class="{ chosen: selected, vertical: column }">
     <span v-if="!!$slots.icon" class="glyph" :class="{ accent: !circular }" aria-hidden="true"><slot name="icon"/></span>
     <span v-if="!!$slots.default" class="caption">
-      <span class="reserve" aria-hidden="true"><slot/></span>
       <span class="visible"><slot/></span>
+      <span v-if="!selected" class="reserve" aria-hidden="true" :inert="true"><slot/></span>
     </span>
     <span v-if="!circular" aria-hidden="true" :dir="fluent_dir" class="indicator pending"/>
     <span v-if="!circular" aria-hidden="true" :dir="fluent_dir" class="indicator marker" :class="{ moving: moving }"
@@ -64,11 +64,11 @@ fn column(ctx: &Inject) -> bool { ctx.tab_vertical }
 .tab {
   display: flex; position: relative; flex-shrink: 0; align-items: center; justify-content: center;
   gap: 6px; padding: 12px 10px; background: transparent; border: none; border-radius: 4px;
-  font-family: "Segoe UI"; font-size: 14px; line-height: 20px; font-weight: 400;
+  font-family: var(--fontFamilyBase, "Segoe UI"); font-size: var(--fontSizeBase300, 14px); line-height: var(--lineHeightBase300, 20px); font-weight: var(--fontWeightRegular, 400);
   color: light-dark(#424242,#d6d6d6); cursor: default;
 }
 .tab[data-size="small"] { gap: 2px; padding: 6px; }
-.tab[data-size="large"] { padding: 16px 10px; font-size: 16px; line-height: 22px; }
+.tab[data-size="large"] { padding: 16px 10px; font-size: var(--fontSizeBase400, 16px); line-height: var(--lineHeightBase400, 22px); }
 .tab.vertical { justify-content: flex-start; padding: 6px 10px; }
 .tab.vertical[data-size="small"] { padding: 2px 6px; }
 .tab.vertical[data-size="large"] { padding: 8px 10px; }
@@ -77,10 +77,10 @@ fn column(ctx: &Inject) -> bool { ctx.tab_vertical }
 .tab:not(:disabled).chosen .accent { color: light-dark(#0f6cbd,#479ef5); }
 .tab:not(:disabled).chosen:hover .accent { color: light-dark(#115ea3,#62abf5); }
 .tab:not(:disabled).chosen:active .accent { color: light-dark(#0f548c,#2886de); }
-.caption { padding: 0 2px; display: flex; position: relative; justify-content: center; }
-.reserve { font-weight: 600; opacity: 0; }
-.visible { position: absolute; }
-.tab.chosen { font-weight: 600; color: light-dark(#242424,#ffffff); }
+.caption { display: grid; grid-template-columns: auto; grid-template-rows: auto; align-items: center; }
+.reserve, .visible { grid-column: 1; grid-row: 1; padding: 0 2px; overflow: hidden; }
+.reserve { font-weight: var(--fontWeightSemibold, 600); visibility: hidden; pointer-events: none; }
+.tab.chosen { font-weight: var(--fontWeightSemibold, 600); color: light-dark(#242424,#ffffff); }
 .tab:not(:disabled) { cursor: pointer; }
 .tab:hover { color: light-dark(#242424,#ffffff); }
 .tab:disabled { color: light-dark(#bdbdbd,#5c5c5c); cursor: default; }

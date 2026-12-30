@@ -1,12 +1,17 @@
 <template>
-  <div class="carouselCard" role="tabpanel" :id="card_id" :aria-label="aria_label" :aria-hidden="inactive"><slot/></div>
+  <div class="carouselCard" role="tabpanel" :id="card_id" :aria-label="aria_label" :aria-hidden="inactive" :inert="inactive"><slot/></div>
 </template>
 <script lang="rust">
 struct Props { index: i32, aria_label: String }
-struct Inject { visible_slide: i32, slide_root: String }
+struct Inject { visible_slide: i32, visible_cards: Option<Vec<String>>, slide_root: String }
 fn card_id(props: &Props, ctx: &Inject) -> String { format!("{}-{}", ctx.slide_root, props.index) }
-fn inactive(props: &Props, ctx: &Inject) -> bool { props.index != ctx.visible_slide }
+fn inactive(props: &Props, ctx: &Inject) -> bool {
+    match &ctx.visible_cards {
+        Some(ids) => !ids.contains(&card_id(props, ctx)),
+        None => props.index != ctx.visible_slide,
+    }
+}
 </script>
 <style scoped>
-.carouselCard { flex: 0 0 100%; min-width: 0; }
+.carouselCard { flex: 0 0 100%; max-width: 100%; }
 </style>
