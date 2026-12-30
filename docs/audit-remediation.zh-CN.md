@@ -328,6 +328,13 @@ Ruvis 最后一轮全特性定向测试 645 过、26 忽略，ui-core 111 过。
 - RSlider 与 keyborg 相同，在按键捕获时读取活动元素。Tab 开启键盘导航，焦点位于 input 或 textarea 时的其他键保留原导航状态。去掉对不支持的 contenteditable 属性值的猜测。保留组件级判断，避免将数值箭头操作当作第一次键盘导航。
 - Chrome 159 参考 `sliders-fluent-web-4pZGHJ`。实链 `40ff22f2…` 七库与 ICU 已核。四档 1280 步、40 帧首次采集 `sliders-hvpgw0sk` 后，评分器仍按旧四项解包导致中断，保留原异常和采集。修正解包后复用原图和跟踪，`sliders-q24d7gdz` 仅为离线评分。1120 个框最大误差 0.013 CSS px 以内，960 区均过，滑块中心平色峰 0，整窗超 8 共 2 点。工具 344 项通过。证据 `type1392/sliders50.json`，SHA256 `89b835ae27b57f2e6dcd2728f0aa886bc02746371951e97ec1c8b4cc48b0a526`。
 
+### 1412 RF-02 图标按钮与图标占位
+
+- 锁定真实 React 9.75.0 / Chrome 159 的 `icon-targets-web-uhePNV` 104 帧，每帧五次稳定。历史 `s5ebtp6q` 的 915 条与 `9fa8a06` / `c8cc5684` 的 `xgnr0w9c` 分列。后者余 74 条，其中 32 条是 1.25×、1.5× 键盘焦点时实色边缘与清晰内阴影未共用分数轮廓，42 条是 1×、2× 冗余的祖先圆角抗锯齿裁剪改变了内部矢量扫描覆盖。
+- Ruvis `1051c74` 仅对清晰内阴影保留分数外缘，对完全包含设备裁切框及 1px 抗锯齿带的无阴影裁剪矢量跳过重复遮罩。相交裁剪仍生效。两项最小用例先失败后通过，Windows 全特性定向 463 过 28 忽略，ui-core 113 过，格式与严格 Clippy 过。Ruvue `1b8e3ac0` 同步 243 份快照，样式契约通过，Rufluent 仅更新基线。未改 Skia 或增加组件补偿。
+- 实链宿主 `6b126040…`、七个库与 ICU 已核。原 8 档 1184 步，2288 框全同，平色峰 1，1560 区原门槛全部通过。整窗超 8 点 196113 → 10453 → 1524，峰 57。对上一版 52 帧逐字节不变，新增 4 点均为浅暗 1.25× 小按钮键盘焦点内角 (32,45)、(57,45)。保留原图和残差。
+- `target/rust/icon-targets-{x0g7poh6,b27012c1}` 首评与离线复算一致。证据 `target/rust/integration932/type1392/{post51-verified,new51}.json`，前者 SHA256 `a0bacad5b49e69c2b0ce110877de7992186bf3a667bc5fa7ffafe06698eb6f50`。导航分隔线单列。
+
 ## 核对资料
 
 - 本地审计底稿在 `target/rust/integration932/audit1387/`。定向复验的 `archive/receipt.json`、`gallery/receipt.json`、`picker/`、`widgets/`、`drawer/`、`disclosure/` 和各轮日志均在 `fix1388/`。早期失败保留，未用诊断回算代替首次结果。

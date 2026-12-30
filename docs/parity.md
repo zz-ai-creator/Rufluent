@@ -9062,6 +9062,14 @@ The 45px example on Ruvue `63b12b80` and Ruvis `883392b8` passed the
 geometry and input checks. The original pixel gates still flagged 915 of
 1,560 overlapping regions across 104 frames.
 
+On the same 104 reference frames, the later baseline (`c8cc5684` and
+`9fa8a06`) flagged 74 regions. Ruvis `1051c74` kept sharp inset shadows
+on the fractional border contour and avoided redundant rounded clips on
+fully enclosed pictures. With Ruvue `1b8e3ac0`, all 2,288 boxes matched
+exactly and all 1,560 regions passed. Across the viewports 1,524 pixels
+still exceeded 8, including four new positions on the focused small button
+at 1.25×. See [the audit log](audit-remediation.zh-CN.md).
+
 ### Ownership and linked dependencies
 
 Reproduce raster and blending differences with direct Skia operations first.
