@@ -276,6 +276,11 @@ Ruvis 最后一轮全特性定向测试 645 过、26 忽略，ui-core 111 过。
 - 严格退出码仍为 1。56 条均为原档与本轮修前的逐字段子集。达限松开 16 条与 1402 同因。父级仅改无关值 36 条，React 重新渲染后将起点复位，Vue 跳过未改输入的子组件。独立四次更新实测 React 19.3.1 渲染计数 1/2/3/4，Vue 3.5.22 为 1/1/2/2。另 4 条为上限变化后第 151 毫秒焦点，Chrome 159 原生按钮禁用实验 16 次均短暂保焦后失焦，Ruvis 按既有禁用契约立即失焦并保留 Tab 起点。均保留原判，不增加父级重渲染监听或延时失焦。
 - 证据 `type1392/{lock42,hold42,retained42,web42}.json`，汇总 SHA256 `b801b77c78cc1a7cbfa9d8e858a7d018a41a53d91f3dd0c959268ef4ed93ad64`。
 
+### 1404 长按时切换显式精度及按步长推导的精度
+
+- 新增独立样例 `HoldPrecision.rv`。用真实 Fluent 在 150ms 将步长从 0.25 改为 1，或保留 0.25 并将精度从 2 改为 0。按下、更新、两次重复、松开、等待与再按共 96 个观测，逐一检查显示、原始 aria-valuenow 和完整请求序列。Rufluent 原先把重渲染后的显示精度用于正在执行的回调。修正后每轮长按保留初始请求精度。底层版本沿用 1402。
+- Chrome 159 `spin-precision-web-yzHhnJ`，修前 `spin-precision-n85iy_m0`、修后 `spin-precision-1w3g9zt1`，每轮四档 288 步。64 条请求、28 条显示、28 条原始属性差异全部清零。离线 `spin-hold-precision-d6nbtsk_` 一致，七库实链，工具测试 338 项通过。原指数边界探针独立保留。证据 `type1392/hold43.json`，SHA256 `5aa6519f87d8c028a5908dd77a8835c4f4f0c442bf0d73a3c05e73ef13f7324c`。
+
 ## 核对资料
 
 - 本地审计底稿在 `target/rust/integration932/audit1387/`。定向复验的 `archive/receipt.json`、`gallery/receipt.json`、`picker/`、`widgets/`、`drawer/`、`disclosure/` 和各轮日志均在 `fix1388/`。早期失败保留，未用诊断回算代替首次结果。

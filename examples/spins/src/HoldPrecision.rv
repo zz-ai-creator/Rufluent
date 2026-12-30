@@ -1,0 +1,40 @@
+<template>
+  <window title="Precision during a press" width="320px" height="240px">
+    <RFluentProvider class="stack">
+      <RSpinButton label="Step" increment-label="Step up" :step="step" :value="amount" @update:value="change_step"/>
+      <span>Step [{{ increments }}]</span>
+      <RSpinButton label="Digits" decrement-label="Digits down" :step="0.25" :precision="digits" :value="quantity" @update:value="change_digits"/>
+      <span>Digits [{{ decrements }}]</span>
+    </RFluentProvider>
+  </window>
+</template>
+<script lang="rust">
+use rufluent::views::{RFluentProvider, RSpinButton};
+struct State {
+    step: f64, amount: f64, increments: String,
+    digits: i32, quantity: f64, decrements: String,
+}
+impl Default for State {
+    fn default() -> Self {
+        Self { step: 0.25, amount: 3.0, increments: String::new(),
+            digits: 2, quantity: 3.0, decrements: String::new() }
+    }
+}
+impl State {
+    fn change_step(&mut self, n: f64, tasks: &mut Tasks<Self>) {
+        if self.increments.is_empty() { tasks.after_action("step", 150, "whole_step").unwrap(); }
+        self.increments.push_str(&format!("{n},"));
+        self.amount = n;
+    }
+    fn change_digits(&mut self, n: f64, tasks: &mut Tasks<Self>) {
+        if self.decrements.is_empty() { tasks.after_action("digits", 150, "whole_digits").unwrap(); }
+        self.decrements.push_str(&format!("{n},"));
+        self.quantity = n;
+    }
+    fn whole_step(&mut self) { self.step = 1.0; }
+    fn whole_digits(&mut self) { self.digits = 0; }
+}
+</script>
+<style scoped>
+.stack { display: flex; flex-direction: column; padding: 16px; gap: 12px; }
+</style>

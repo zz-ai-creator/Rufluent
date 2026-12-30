@@ -79,6 +79,7 @@ struct Hold {
     pointer_id: i32,
     initial: Option<f64>,
     increment: f64,
+    precision: i32,
     min: Option<f64>,
     max: Option<f64>,
     requested: Option<f64>,
@@ -100,8 +101,10 @@ fn formatted(props: &Props) -> Option<String> {
 fn value_text(props: &Props) -> String { formatted(props).unwrap_or_default() }
 fn up_name(props: &Props) -> String { props.increment_label.clone().unwrap_or_else(|| "Increment value".into()) }
 fn down_name(props: &Props) -> String { props.decrement_label.clone().unwrap_or_else(|| "Decrement value".into()) }
-fn rounded(n: f64, props: &Props) -> f64 {
-    let places = props.precision.unwrap_or_else(|| crate::spin::step_precision(props.step.unwrap_or(1.0)));
+fn step_digits(props: &Props) -> i32 {
+    props.precision.unwrap_or_else(|| crate::spin::step_precision(props.step.unwrap_or(1.0)))
+}
+fn rounded(n: f64, places: i32) -> f64 {
     let factor = 10.0_f64.powi(places);
     let scaled = n * factor;
     if !scaled.is_finite() || factor == 0.0 { return n; }
@@ -116,7 +119,7 @@ impl State {
         props.value.or(self.local).or(default)
     }
     fn current(&self, props: &Props) -> Option<f64> {
-        self.bound_value(props).map(|value| rounded(value, props))
+        self.bound_value(props).map(|value| rounded(value, step_digits(props)))
     }
     fn now(&self, props: &Props) -> String {
         self.current(props).map(crate::spin::number_text).unwrap_or_default()
@@ -145,7 +148,7 @@ impl State {
     fn apply(&mut self, n: f64, props: &Props) -> Vec<Emit> {
         self.draft = None;
         if !n.is_finite() || Some(n) == self.bound_value(props) { return vec![]; }
-        let value = rounded(n, props);
+        let value = rounded(n, step_digits(props));
         if props.value.is_none() && !props.empty.unwrap_or(false) { self.local = Some(value); }
         vec![Emit::UpdateValue(value)]
     }
@@ -159,7 +162,7 @@ impl State {
             if props.value.is_none() && !props.empty.unwrap_or(false)
                 && let Some(value) = crate::spin::parse_draft(&text)
             {
-                self.local = Some(rounded(value, props));
+                self.local = Some(rounded(value, step_digits(props)));
             }
         } else if !props.empty.unwrap_or(false) && (props.value.is_none() || props.display_value.is_none())
             && let Some(value) = crate::spin::parse_draft(&text)
@@ -185,7 +188,7 @@ impl State {
         let mut events = self.commit(props);
         self.hold = Some(Hold {
             pointer_id, initial, increment: direction * props.step.unwrap_or(1.0),
-            min: props.min, max: props.max,
+            precision: step_digits(props), min: props.min, max: props.max,
             requested: self.pointer_value.or_else(|| self.current(props)),
             elapsed: 0.0, delay: 300.0,
         });
@@ -195,7 +198,7 @@ impl State {
     fn repeat(&mut self, props: &Props, tasks: &mut Tasks<Self>) -> Vec<Emit> {
         let Some(mut hold) = self.hold.take() else { return vec![]; };
         if props.disabled.unwrap_or(false) || props.read_only.unwrap_or(false) { return vec![]; }
-        // Fluent's repeat callback retains the step and limits of this press.
+        // Fluent's repeat callback retains the step, precision and limits of this press.
         // A parent render can still change the value used as its starting point.
         let start = hold.requested.or(hold.min).unwrap_or(0.0);
         let next = Self::bounded(start + hold.increment, hold.min, hold.max);
@@ -205,7 +208,7 @@ impl State {
         // parent update can still change the starting point for the next tick.
         let mut events = vec![];
         if Some(next) != hold.initial {
-            let value = rounded(next, props);
+            let value = rounded(next, hold.precision);
             hold.requested = Some(value);
             if props.value.is_some() || props.empty.unwrap_or(false) {
                 self.pointer_value = Some(value);
