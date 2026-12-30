@@ -226,13 +226,8 @@ impl State {
   border-color: var(--colorNeutralStroke1Hover, light-dark(#c7c7c7,#757575));
   border-bottom-color: var(--colorNeutralStrokeAccessibleHover, light-dark(#575757,#bdbdbd));
 }
-/* Only the bottom two pixels of the four-pixel rounded focus indicator are visible. */
 .focus-line {
-  box-sizing: border-box;
-  clip-path: inset(50% 0 0);
-}
-.field:focus-within .focus-line {
-  border-bottom-color: var(--colorCompoundBrandStroke, var(--brand));
+  height: max(var(--strokeWidthThick, 2px), var(--borderRadiusMedium, 4px));
 }
 .field:focus-within:active .focus-line {
   border-bottom-color: var(--colorCompoundBrandStrokePressed, light-dark(#0f548c,#2886de));

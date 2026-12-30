@@ -1,0 +1,25 @@
+<template>
+  <window title="Editor focus" width="368px" height="408px">
+    <RFluentProvider class="editors">
+      <div id="field-Name"><RInput label="Name"/></div>
+      <div id="field-Files"><RSearchBox label="Files"/></div>
+      <div id="field-Count"><RSpinButton label="Count" :default-value="25"/></div>
+      <div id="field-Format">
+        <RSelect label="Format"><option value="a">Alpha</option></RSelect>
+      </div>
+      <div id="field-Color">
+        <RCombobox aria-label="Color"><ROption value="a">Amber</ROption></RCombobox>
+      </div>
+      <div id="field-Notes"><RTextarea label="Notes"/></div>
+    </RFluentProvider>
+  </window>
+</template>
+<script lang="rust">
+use rufluent::views::{RCombobox, RFluentProvider, RInput, ROption, RSearchBox, RSelect,
+    RSpinButton, RTextarea};
+#[derive(Default)]
+struct State {}
+</script>
+<style scoped>
+.editors { display: flex; flex-direction: column; padding: 24px; gap: 20px; min-height: 100vh; box-sizing: border-box; }
+</style>

@@ -49,6 +49,10 @@ struct Models { model_value: Option<String> }
 <style scoped src="./editor.css"></style>
 <style scoped>
 .field { padding-bottom: 2px; }
+.focus-line {
+  height: max(var(--strokeWidthThick, 2px), var(--borderRadiusMedium, 4px));
+  clip-path: inset(calc(100% - var(--strokeWidthThick, 2px)) 0 0 0);
+}
 .editor { resize: none; height: 100%; min-height: 52px; max-height: 260px; padding: 6px 12px; }
 .horizontal { resize: horizontal; }
 .vertical { resize: vertical; }

@@ -13,7 +13,6 @@
 }
 .underline .focus-line { border-radius: 0; }
 .field.darker:hover, .field.lighter:hover { border-color: transparent; }
-.focus-line { pointer-events: none; }
 .layer { overflow: visible; }
 .box {
   /* The anchor supplies the origin. Preserve Fluent's transform on the list itself. */

@@ -1192,6 +1192,7 @@
         "examples/comboboxes/src/Tabs.rv",
         "examples/comboboxes/src/ToggleDisabled.rv",
         "examples/fields/src/EditorColumn.rv",
+        "examples/fields/src/FocusLines.rv",
         "examples/fields/src/Rows.rv"
       ],
       "gallery": [
@@ -1741,6 +1742,7 @@
         "examples/dropdowns/src/Selection.rv",
         "examples/dropdowns/src/Styles.rv",
         "examples/fields/src/Direction.rv",
+        "examples/fields/src/FocusLines.rv",
         "examples/fields/src/Rows.rv",
         "examples/fields/src/Typography.rv",
         "examples/images/src/App.rv",
@@ -2037,6 +2039,7 @@
         "examples/events/src/Feedback.rv",
         "examples/events/src/ValueWrite.rv",
         "examples/fields/src/App.rv",
+        "examples/fields/src/FocusLines.rv",
         "examples/inputs/src/App.rv",
         "examples/inputs/src/Tabs.rv",
         "examples/pilot/src/App.rv",
@@ -2824,6 +2827,7 @@
         "examples/dropdowns/src/Selection.rv",
         "examples/dropdowns/src/Styles.rv",
         "examples/fields/src/EditorColumn.rv",
+        "examples/fields/src/FocusLines.rv",
         "examples/fields/src/Rows.rv",
         "examples/listboxes/src/App.rv",
         "examples/listboxes/src/Choices.rv",
@@ -3103,6 +3107,7 @@
     "RSearchBox": {
       "examples": [
         "examples/fields/src/EditorColumn.rv",
+        "examples/fields/src/FocusLines.rv",
         "examples/search/src/App.rv",
         "examples/search/src/Events.rv"
       ],
@@ -3114,6 +3119,7 @@
     "RSelect": {
       "examples": [
         "examples/checkboxes/src/ChoiceColumn.rv",
+        "examples/fields/src/FocusLines.rv",
         "examples/fields/src/Typography.rv",
         "examples/selects/src/App.rv",
         "examples/selects/src/Tabs.rv"
@@ -3164,6 +3170,7 @@
     "RSpinButton": {
       "examples": [
         "examples/fields/src/EditorColumn.rv",
+        "examples/fields/src/FocusLines.rv",
         "examples/inputs/src/Tabs.rv",
         "examples/spins/src/App.rv",
         "examples/spins/src/Bindings.rv",
@@ -3842,6 +3849,7 @@
         "examples/events/src/Feedback.rv",
         "examples/events/src/ValueWrite.rv",
         "examples/fields/src/App.rv",
+        "examples/fields/src/FocusLines.rv",
         "examples/fields/src/Rows.rv",
         "examples/inputs/src/Tabs.rv",
         "examples/textareas/src/App.rv",
