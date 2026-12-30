@@ -52,6 +52,11 @@ class MaskMatrix:
     def read(self, name):
         return json.loads((self.root / name).read_bytes())
 
+    def regions(self, web, scale, record, pointer):
+        if self.legacy:
+            return []
+        return self.matrix.regions(web, scale, record, pointer)
+
     def run(self):
         if self.legacy:
             results = {k: self.read(k + ".trace.json") for k in self.actions}
@@ -79,7 +84,10 @@ class MaskMatrix:
             if self.report.pop("rechecked") != str(self.root):
                 raise ValueError("Unexpected matrix replay path")
         path = self.out / "report.json"
-        path.write_text(json.dumps(self.report, indent=2), encoding="utf8")
+        if not self.legacy and self.matrix.pairs:
+            self.matrix.finish()
+        else:
+            path.write_text(json.dumps(self.report, indent=2), encoding="utf8")
         if self.replay and self.read("report.json") != json.loads(path.read_bytes()):
             raise ValueError("Comparison differs from the archived report")
         if self.report["issues"]:

@@ -7,6 +7,7 @@ import sys
 
 from PIL import Image, ImageChops
 
+from gallery_pixels import regions
 from mask_matrix import MaskMatrix, execute, parser, validate
 from visual_matrix import digest
 
@@ -29,7 +30,7 @@ def scenario(matrix, theme, scale, motion, intermediate):
     return key, times, actions
 
 
-def compare(matrix, key, times, scale, data, reference):
+def compare(matrix, key, times, scale, data, reference, expanded):
     root, report = matrix.root, matrix.report
     steps = [s for s in data["steps"] if s["action"] == "inspect"]
     assert len(steps) == 16
@@ -46,6 +47,8 @@ def compare(matrix, key, times, scale, data, reference):
         r, g, b = diff.split()
         maximum = ImageChops.lighter(ImageChops.lighter(r, g), b)
         outside = maximum.copy()
+        zones = matrix.regions(source, scale, source.with_suffix(".json"), "/frames")
+        zones.append(dict(name="viewport", box=[0, 0, web.width / scale, web.height / scale]))
         rows = report["cases"][sample] = []
         for step, row in zip(steps, meta["rows"], strict=True):
             sem = step["semantics"]
@@ -63,6 +66,9 @@ def compare(matrix, key, times, scale, data, reference):
                     x, y, right, bottom = bounds
                     cx, cy, radius = (x + right) / 2, (y + bottom) / 2, row["diameter"] / 2
                     bounds = cx - radius, cy - radius, cx + radius, cy + radius
+                left, top, right, bottom = bounds
+                zones.append(dict(name=f"{row['label']}.{part}",
+                                  box=[left, top, right-left, bottom-top]))
                 rect = tuple(round(n * scale) for n in bounds)
                 region = maximum.crop(rect)
                 outside.paste(0, rect)
@@ -74,6 +80,7 @@ def compare(matrix, key, times, scale, data, reference):
             rows.append(entry)
         if outside.getextrema()[1] > 1:
             report["issues"].append([sample, "outside", sum(outside.histogram()[2:])])
+        expanded[sample] = regions(dict(regions=zones, scale=scale), maximum)
     print(key, len(data["steps"]), len(report["issues"]), flush=True)
 
 
@@ -111,6 +118,26 @@ def check_delay(matrix):
     matrix.report["delaySteps"] = len(steps)
 
 
+def finish(matrix, expanded):
+    # Preserve the historical report for an exact replay comparison.
+    # Score every padded area separately, including on an offline replay.
+    if not expanded or set(expanded) != set(matrix.report["cases"]):
+        raise ValueError("Incomplete spinner region inventory")
+    for sample, rows in matrix.report["cases"].items():
+        if len(rows) != 16 or len(expanded[sample]) != 1 + 2 * len(rows):
+            raise ValueError(f"Missing spinner regions for {sample}")
+    original = matrix.finish()
+    path = matrix.out / "expanded.json"
+    path.write_text(json.dumps(expanded, indent=2), encoding="utf8")
+    if matrix.replay and (matrix.root / path.name).exists() and matrix.read(path.name) != expanded:
+        raise ValueError("Expanded areas differ from the archived score")
+    failures = [(key, a["name"], a["over8"]) for key, areas in expanded.items()
+                for a in areas if a["flagged"]]
+    if failures:
+        print("Expanded region failures", len(failures), failures[:3])
+    return original or int(bool(failures))
+
+
 def main():
     p = parser(__doc__)
     group = p.add_mutually_exclusive_group()
@@ -133,10 +160,11 @@ def main():
                     name = key + "-mid" if mid and args.with_intermediate else key
                     matrix.add(name, theme, scale, actions, motion)
                     profiles[name] = key, times, scale, reference
+    expanded = {}
     for name, data in matrix.run().items():
         key, times, scale, reference = profiles[name]
-        compare(matrix, key, times, scale, data, reference)
-    return matrix.finish()
+        compare(matrix, key, times, scale, data, reference, expanded)
+    return finish(matrix, expanded)
 
 
 if __name__ == "__main__":

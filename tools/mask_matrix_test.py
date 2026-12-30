@@ -57,6 +57,26 @@ class MaskMatrixTest(unittest.TestCase):
             with self.assertRaises(ValueError):
                 matrix.finish()
 
+    def test_spinner_padding_fails_even_with_clean_original(self):
+        from spinners import finish
+
+        self.report["cases"]["A"] = [{}] * 16
+        self.write("report.json", self.report)
+        matrix = self.legacy()
+        matrix.report["cases"]["A"] = [{}] * 16
+        areas = [dict(name=str(i), flagged=False, over8=0) for i in range(33)]
+        self.assertEqual(finish(matrix, {"A": areas}), 0)
+        self.write("expanded.json", {"A": areas})
+        areas[1].update(flagged=True, over8=9)
+        with self.assertRaisesRegex(ValueError, "archived score"):
+            finish(matrix, {"A": areas})
+        self.write("expanded.json", {"A": areas})
+        self.assertEqual(finish(matrix, {"A": areas}), 1)
+        with self.assertRaisesRegex(ValueError, "Missing spinner regions"):
+            finish(matrix, {"A": areas[:-1]})
+        with self.assertRaisesRegex(ValueError, "Incomplete spinner"):
+            finish(matrix, {})
+
     def test_missing_or_unexpected_evidence(self):
         matrix = self.legacy()
         with self.assertRaises(ValueError):
