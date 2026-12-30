@@ -9056,5 +9056,31 @@ direct Skia Raster text sample within one channel level. Both showed
 165,078 pixels over the threshold against Chrome. A higher surface
 contrast reduced the maximum difference in the sample to 2, but the same
 setting exposed two strict Raster versus Vulkan failures in independent
-Skia tests. The shipping surface settings and exact device checks remain
-unchanged.
+Skia tests. These figures describe the earlier rendering path.
+
+### Windows text and SVG verification on Ruvis d9e9610
+
+The Skia SDK is unchanged. Ruvis now sets the text contrast for both
+Windows surfaces. Opaque labels and fields share a drawing path for
+overlapping LCD masks. The original pixel comparisons still apply.
+Ruvue `6d6db1f9` passes eight-digit colors directly to Ruvis for
+translucent SVG paint.
+
+The drawer comparison reused the 96 reference frames and 376 actions.
+Across all 1,152 text regions, the count of pixels with a channel
+difference greater than 8 fell from 165,078 to zero. The maximum channel
+difference was 2. All drawer regions passed, including the selection
+markers. This check covers the measured labels. Strikes with more than
+256 glyphs or more than eight overlapping layers use the original
+single-blob path, where device rounding can still differ.
+
+The table resize check matched all 864 boxes in 144 frames. The 684
+previously flagged regions passed. The largest channel difference was 1.
+
+The category animation retained the reference antialiasing mode on
+all 216 rows. Ten rows still differed in the number of colored edge
+pixels. Across 160 frames, 20 of 1,280 regions exceeded the threshold,
+down from 81. The comparison with the preceding capture removed 48,972
+pixels over the threshold and added 1,244 at new positions. The 20,756
+remaining pixels include those new positions. The largest channel
+difference was 89. The animation remains open for Ruvis investigation.
