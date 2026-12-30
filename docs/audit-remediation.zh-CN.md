@@ -464,6 +464,10 @@ Ruvis 最后一轮全特性定向测试 645 过、26 忽略，ui-core 111 过。
 - Ruvis `88e84a9f`。Rufluent 工具 350 项通过。核对 240 份历史参考、三个新宿主的锁、七库链接与 ICU。方向 `yx64stnd`、单选 `5nbt9ta8`、多选 `m0mqej_l` 共 12 路 904 步 228 帧，布局边缘最大差 0，方向组 216 处平色峰 0。首评及原图复算分别为 732、1855、1823 条像素差异，含父子区域重复计数。保留未通过状态。
 - 方向组 189262 个超 8 点全部为参考及历史灰阶、当前有彩边。旧子树使用 transform 提示，当前初始展开使用零时长透明度动画。后续独立核对合成及选择器其他差异，不恢复提示。证据在 `integration932/type1392` 的 `fast99.json` 至 `fast108.json`、`vue111-*`、`verified111.json`、`scoretrees111.py` 与 `lcd111.log`。
 
+### 1432 头像组计数与溢出的评分覆盖
+
+- 原工具只检查整图和原框。保留现有区域，逐框补足可见范围的外扩 4 CSS px，并保留差异图。分别核对 56 份原参考、全部动作和历史首次输出，对 52 加 52 帧离线复算，原区域结果逐项一致，新增 208 加 656 区均通过。详见 `integration932/type1392/{repeat112.py,historical112.json}`。仅归为历史工具核验。
+
 ## 核对资料
 
 - 本地审计底稿在 `target/rust/integration932/audit1387/`。定向复验的 `archive/receipt.json`、`gallery/receipt.json`、`picker/`、`widgets/`、`drawer/`、`disclosure/` 和各轮日志均在 `fix1388/`。早期失败保留，未用诊断回算代替首次结果。

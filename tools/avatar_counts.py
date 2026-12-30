@@ -7,6 +7,7 @@ import tempfile
 
 from PIL import Image, ImageChops
 
+from context_regions import add_context_margin, frame_regions
 from ruvis_pin import run_matrix
 
 if not __debug__:
@@ -77,7 +78,7 @@ def compare(key, scale, steps):
             assert a.size == b.size == (480*scale, 300*scale)
             r,g,b = ImageChops.difference(a.convert("RGB"), b.convert("RGB")).split()
         diff = ImageChops.lighter(ImageChops.lighter(r,g),b)
-        regions = {"viewport": diff}
+        regions = frame_regions(out, shot, diff)
         frame = {}
         metrics["frames"].append(frame)
         # The focused Next control paints last. IDs in this fixed template
@@ -99,6 +100,7 @@ def compare(key, scale, steps):
             label=box["cls"]
             geometry(i,label,node["layoutBounds"],box)
             regions[label] = diff.crop(tuple(round(n*scale) for n in edges(box)))
+            add_context_margin(regions, label, scale, edges(box))
         for name, region in regions.items():
             over = sum(region.histogram()[9:])
             frame[name] = [over, region.getextrema()[1]]

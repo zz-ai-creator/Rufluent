@@ -7,6 +7,7 @@ import tempfile
 
 from PIL import Image, ImageChops
 
+from context_regions import add_context_margin, frame_regions
 from ruvis_pin import run_matrix
 
 if not __debug__:
@@ -123,7 +124,7 @@ def compare(key, scale, steps):
             assert a.size == b.size == (480*scale, 520*scale)
             r,g,b = ImageChops.difference(a.convert("RGB"), b.convert("RGB")).split()
         diff = ImageChops.lighter(ImageChops.lighter(r,g),b)
-        regions = {"viewport": diff}
+        regions = frame_regions(out, shot, diff)
         mapping = {"fui-AvatarGroup":by_role("Group"),"fui-AvatarGroupPopover__triggerButton":buttons,
                    "fui-PopoverSurface":by_role("Dialog"),"fui-AvatarGroupPopover__content":by_role("List"),
                    "fui-AvatarGroupItem":[nodes[k-1] for k in avatars], "fui-Avatar":[nodes[k] for k in avatars]}
@@ -137,6 +138,7 @@ def compare(key, scale, steps):
                 continue
             geometry(i,label,mapping[cls].pop(0)["layoutBounds"],box)
             regions[label] = diff.crop(tuple(round(n*scale) for n in edges(box)))
+            add_context_margin(regions, label, scale, edges(box))
         for name, region in regions.items():
             over = sum(region.histogram()[9:])
             frame[name] = [over, region.getextrema()[1]]
