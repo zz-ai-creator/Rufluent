@@ -2,9 +2,10 @@
 import hashlib
 import json
 from pathlib import Path
-import subprocess
 import sys
 import tempfile
+
+from ruvis_pin import run_matrix
 
 if not __debug__:
     raise RuntimeError("Enable assertions")
@@ -173,9 +174,7 @@ def main(cli, renderer, reference):
                 jobs.append(dict(id=folder.name, scale=scale, theme=theme, motion="reduce", scenario=str(path)))
     matrix = out / "matrix.json"
     matrix.write_text(json.dumps(jobs), encoding="utf8")
-    p = subprocess.run([cli, "test", "-p", "rufluent-gallery", "--matrix", matrix, "--engine", "native",
-                        "--ruvis-path", renderer, "--json"], capture_output=True)
-    (out / "trace.json").write_bytes(p.stdout)
+    p = run_matrix(cli, renderer, "rufluent-gallery", matrix, out / "trace.json")
     (out / "stderr.log").write_bytes(p.stderr)
     p.check_returncode()
     check(json.loads(p.stdout)["cases"], reference)

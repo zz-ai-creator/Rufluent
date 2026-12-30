@@ -2,11 +2,12 @@
 import argparse
 import json
 from pathlib import Path
-import subprocess
 import tempfile
 
 from PIL import Image, ImageChops
 from visual_matrix import digest
+
+from ruvis_pin import check_record, renderer_path, run_matrix
 
 
 def read(path):
@@ -115,14 +116,16 @@ class DrawerMatrix:
         trace = self.root / (entry.stem + ".matrix.trace.json")
         if not self.replay:
             save(matrix, jobs)
-            result = subprocess.run([self.args.cli, "test", "-p", "rufluent-drawers", entry,
-                                     "--engine", "native", "--ruvis-path", self.args.renderer,
-                                     "--matrix", matrix, "--json"], capture_output=True)
-            trace.write_bytes(result.stdout)
+            result = run_matrix(self.args.cli, self.args.renderer, "rufluent-drawers", matrix,
+                                trace, entry)
             (self.out / (entry.stem + ".stderr")).write_bytes(result.stderr)
             if result.returncode:
                 raise RuntimeError(f"Drawer matrix failed for {entry}. See {self.out}")
         self.files.update((matrix, trace))
+        pin = trace.with_suffix(".pin.json")
+        if not self.replay or pin.exists():
+            check_record(pin, trace)
+            self.files.add(pin)
         data = read(trace)
         if read(matrix) != jobs or not data["ok"]:
             raise ValueError(f"Matrix changed or failed for {entry}")
@@ -217,7 +220,7 @@ class DrawerMatrix:
             receipt["recordedHostVerified"] = False
             save(self.out / "legacy.json", receipt)
         else:
-            receipt["renderer"] = str(self.args.renderer.resolve())
+            receipt["renderer"] = str(renderer_path(self.args.renderer))
             if self.args.recheck and read(self.root / "capture.json") != receipt:
                 raise ValueError("Capture, renderer path or reference changed")
             save(self.out / "capture.json", receipt)

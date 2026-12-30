@@ -197,6 +197,9 @@ class ListboxReviewTest(unittest.TestCase):
                 patch.dict("os.environ", RUVUE_CACHE_DIR=str(cache.parent)),
                 patch.object(ruvis_pin, "metadata", return_value=metadata) as graph,
                 patch.object(ruvis_pin, "check_checkout", return_value=checkout),
+                patch("host_links.verify_links", return_value=dict(
+                    profile="dev", sha256=ruvis_pin.digest(exe),
+                    links={"ruvis": {}, "ruvue-runtime": {}})),
                 patch("visual_matrix.subprocess.run", side_effect=record) as run,
             ):
                 self.assertEqual(listboxes.main(options), 0)

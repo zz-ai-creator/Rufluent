@@ -2,11 +2,12 @@
 import hashlib
 import json
 from pathlib import Path
-import subprocess
 import sys
 import tempfile
 
 from avatar_cold import frame, compare
+
+from ruvis_pin import run_matrix
 
 if not __debug__:
     raise RuntimeError("Assertions required")
@@ -48,9 +49,7 @@ for theme in ("light", "dark"):
         jobs.append(dict(id=key, theme=theme, scale=scale, scenario=str(path)))
 matrix = root / "matrix.json"
 matrix.write_text(json.dumps(jobs))
-proc = subprocess.run([cli, "test", "-p", "rufluent-spins", "--engine", "native",
-                       "--ruvis-path", renderer, "--matrix", matrix, "--json"], capture_output=True)
-(root / "trace.json").write_bytes(proc.stdout)
+proc = run_matrix(cli, renderer, "rufluent-spins", matrix, root / "trace.json")
 data = json.loads(proc.stdout)
 assert proc.returncode == 0 and data["ok"], str(data.get("diagnostics"))[:500]
 report = {"cli": hashlib.sha256(cli.read_bytes()).hexdigest(), "cases": {}, "issues": []}

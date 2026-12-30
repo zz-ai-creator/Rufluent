@@ -2,11 +2,12 @@
 import hashlib
 import json
 from pathlib import Path
-import subprocess
 import sys
 import tempfile
 
 from PIL import Image, ImageChops
+
+from ruvis_pin import run_matrix
 
 
 ACTIONS = [
@@ -152,10 +153,8 @@ def main():
             jobs.append(dict(id=key, scale=scale, theme=theme, motion="reduce", scenario=scenario(out, key)))
     matrix = out / "matrix.json"
     matrix.write_text(json.dumps(jobs, indent=2))
-    result = subprocess.run([cli, "test", "-p", "rufluent-swatches", "examples/swatches/src/Tab.rv",
-                             "--engine", "native", "--ruvis-path", renderer, "--matrix", matrix, "--json"],
-                            capture_output=True)
-    (out / "matrix.trace.json").write_bytes(result.stdout)
+    result = run_matrix(cli, renderer, "rufluent-swatches", matrix,
+                        out / "matrix.trace.json", "examples/swatches/src/Tab.rv")
     (out / "matrix.stderr.log").write_bytes(result.stderr)
     assert result.returncode == 0, out
     cases = json.loads(result.stdout)["cases"]

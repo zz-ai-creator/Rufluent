@@ -7,6 +7,7 @@ from pathlib import Path
 import subprocess
 import sys
 import tempfile
+from ruvis_pin import renderer_path
 import time
 from typing import NamedTuple
 
@@ -174,7 +175,7 @@ def main():
     out = Path(tempfile.mkdtemp(dir="target/rust", prefix="spin-batch-")).resolve()
     print(out, flush=True)
     mode = "static-rust" if args.release else "rust-view"
-    renderer = args.renderer.resolve()
+    renderer = renderer_path(args.renderer)
     specs = list(suites(args))
     references = list(dict.fromkeys(ref for _, ref, _, _ in specs)) + ([args.hold[1]] if args.hold else [])
 

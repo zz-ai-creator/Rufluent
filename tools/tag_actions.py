@@ -2,9 +2,10 @@
 import hashlib
 import json
 from pathlib import Path
-import subprocess
 import sys
 import tempfile
+
+from ruvis_pin import run_matrix
 
 if not __debug__:
     raise RuntimeError("Enable assertions")
@@ -32,10 +33,8 @@ for theme in ("light", "dark"):
 
 matrix = out / "matrix.json"
 matrix.write_text(json.dumps(jobs))
-proc = subprocess.run([cli, "test", "-p", "rufluent-tags", "examples/tags/src/Actions.rv",
-                       "--engine", "native", "--ruvis-path", renderer, "--matrix", matrix, "--json"],
-                      capture_output=True)
-(out / "trace.json").write_bytes(proc.stdout)
+proc = run_matrix(cli, renderer, "rufluent-tags", matrix,
+                  out / "trace.json", "examples/tags/src/Actions.rv")
 data = json.loads(proc.stdout)
 assert not proc.returncode and data["ok"]
 for job, case in zip(jobs, data["cases"], strict=True):

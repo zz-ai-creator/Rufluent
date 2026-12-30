@@ -2,12 +2,13 @@
 import hashlib
 import json
 from pathlib import Path
-import subprocess
 import sys
 import tempfile
 
 from PIL import Image, ImageChops
 from context_regions import frame_regions, add_context_margin
+
+from ruvis_pin import run_matrix
 
 if not __debug__:
     raise RuntimeError("Enable assertions")
@@ -54,9 +55,8 @@ for theme in ("light", "dark"):
         jobs.append(dict(id=key, scale=scale, theme=theme, scenario=str(path), motion="reduce"))
 matrix = out / "matrix.json"
 matrix.write_text(json.dumps(jobs, indent=2))
-proc = subprocess.run([cli, "test", "-p", "rufluent-drawers", "examples/drawers/src/Controlled.rv",
-                       "--engine", "native", "--ruvis-path", renderer, "--matrix", matrix, "--json"], capture_output=True)
-(out / "matrix.trace.json").write_bytes(proc.stdout)
+proc = run_matrix(cli, renderer, "rufluent-drawers", matrix,
+                  out / "matrix.trace.json", "examples/drawers/src/Controlled.rv")
 (out / "stderr.log").write_bytes(proc.stderr)
 assert proc.returncode == 0, proc.stderr[-1000:]
 

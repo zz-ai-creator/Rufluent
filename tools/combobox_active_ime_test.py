@@ -10,7 +10,8 @@ import unittest
 from unittest.mock import patch
 
 import combobox_active_ime as probe
-from visual_matrix_test import stub_host
+import ruvis_pin
+from visual_matrix_test import fixture_host
 
 
 class ActiveImeTests(unittest.TestCase):
@@ -29,11 +30,17 @@ class ActiveImeTests(unittest.TestCase):
         root = Path("target/rust")
         root.mkdir(exist_ok=True, parents=True)
         with tempfile.TemporaryDirectory(dir=root) as stage, contextlib.chdir(stage):
-            self.host = stub_host(self, Path.cwd())
+            hosts = {v: fixture_host(Path.cwd(), v) for v in probe.VARIANTS}
+            self.hosts = {k: dict(ok=True, cached=False, executable=v["executable"])
+                          for k, v in hosts.items()}
             probe.SOURCE.parent.mkdir(parents=True)
             probe.SOURCE.write_bytes(b"<RCombobox" + probe.BINDING + b"/>")
             args = argparse.Namespace(cli=probe.SOURCE, renderer=Path("."), recheck=None)
             with (patch.object(probe, "sources", return_value={}),
+                  patch.dict("os.environ", RUVUE_CACHE_DIR=str(Path.cwd() / "cache")),
+                  patch.object(ruvis_pin, "check_renderer", return_value=hosts["fresh"]),
+                  patch.object(ruvis_pin, "check_host",
+                               side_effect=lambda exe, *_a, **_kw: hosts[exe.parent.name]),
                   patch.object(subprocess, "run", side_effect=self.mock_host) as launch,
                   contextlib.redirect_stdout(io.StringIO())):
                 self.assertEqual(probe.run(args), 1)
@@ -84,7 +91,7 @@ class ActiveImeTests(unittest.TestCase):
                                  "Options "+",".join(labels)+"."))
                     step.update(width=480, height=520, scale=job["scale"], elements=nodes)
                 steps.append(step)
-            raw = dict(self.host, behavior="rust", execution="rust-view", engine="native", backend="ruvis",
+            raw = dict(self.hosts[variant], behavior="rust", execution="rust-view", engine="native", backend="ruvis",
                        requiresVm=False, diagnostics=[], entry=str(source), hostCache={"key": variant}, steps=steps)
             cases.append(dict(id=job["id"], exitCode=0, result=raw))
         return subprocess.CompletedProcess(command, 0, json.dumps(dict(ok=True, cases=cases)).encode(), b"")

@@ -78,6 +78,23 @@ class HostLinksTest(unittest.TestCase):
     def test_transitive_links(self):
         self.check_valid()
 
+    def test_release_fingerprint_and_wrong_profile(self):
+        release = self.debug.with_name("release")
+        self.debug.rename(release)
+        result = verify_links(self.exe, self.roots)
+        self.assertEqual(result["profile"], "release")
+        self.assertEqual(set(result["links"]), set(self.roots))
+        with self.assertRaises(ValueError):
+            verify_links(self.exe, self.roots, profile="dev")
+
+    def test_duplicate_compiled_binary_requires_profile(self):
+        release = self.debug.with_name("release")
+        write(release / self.compiled.name, self.exe.read_bytes())
+        with self.assertRaises(ValueError):
+            verify_links(self.exe, self.roots)
+        result = verify_links(self.exe, self.roots, profile="dev")
+        self.assertEqual(result["profile"], "dev")
+
     def test_unreferenced_old_build_is_ignored(self):
         self.unit(RUNTIME, 4, root=self.root / "old-runtime")
         self.check_valid()

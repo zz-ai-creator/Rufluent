@@ -2,10 +2,11 @@
 import argparse
 import hashlib
 import json
-import subprocess
 import tempfile
 from collections import Counter
 from pathlib import Path
+
+from ruvis_pin import run_matrix
 
 ENTRY = Path("examples/comboboxes/src/Navigation.rv")
 FIXTURES = Path(__file__).resolve().parent / "reference"
@@ -98,9 +99,8 @@ def main(cli, renderer, reference, recheck=None):
         report["rechecked"] = str(recheck.resolve())
     else:
         save(out / "jobs.json", jobs)
-        run = subprocess.run([cli, "test", "-p", "rufluent-comboboxes", ENTRY, "--engine", "native",
-                              "--ruvis-path", renderer, "--matrix", out / "jobs.json", "--json"], capture_output=True)
-        (out / "trace.json").write_bytes(run.stdout)
+        run = run_matrix(cli, renderer, "rufluent-comboboxes", out / "jobs.json",
+                         out / "trace.json", ENTRY)
         (out / "stderr.log").write_bytes(run.stderr)
         run.check_returncode()
     report["traceHash"] = digest(trace)

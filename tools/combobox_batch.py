@@ -11,11 +11,13 @@ import combobox_ime as ime
 import combobox_interleave as edits
 from combobox_interleave import digest, read, write
 from visual_matrix import VisualMatrix
+from ruvis_pin import renderer_path
 
 ERRORS = (AssertionError, KeyError, IndexError, OSError, TypeError, ValueError, RuntimeError)
 
 
 def sources(renderer):
+    renderer = renderer_path(renderer)
     # Keep the generated library and example inputs in the evidence, including CSS.
     files = [Path("Cargo.toml"), Path("Cargo.lock")]
     for root in (Path("crates/rufluent"), Path("examples/comboboxes")):
@@ -88,7 +90,7 @@ def main():
     old = read(args.recheck / "batch.json") if args.recheck else None
     if args.recheck and not isinstance(old, dict):
         raise ValueError("Expected a saved batch manifest")
-    renderer = args.renderer.resolve()
+    renderer = renderer_path(args.renderer)
     evidence = dict(cli=digest(args.cli), renderer=str(renderer), inputs=sources(renderer), references={}, hosts={})
     suites = {}
     by_entry = {}

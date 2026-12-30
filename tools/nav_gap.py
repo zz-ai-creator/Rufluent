@@ -3,10 +3,11 @@ import argparse
 import hashlib
 import json
 from pathlib import Path
-import subprocess
 import tempfile
 
 from PIL import Image, ImageChops
+
+from ruvis_pin import run_matrix
 
 if not __debug__:
     raise RuntimeError("Assertions required")
@@ -31,10 +32,8 @@ for scale in scales:
     jobs.append(dict(id=str(scale), scale=scale, theme="light", scenario=str(path), motion="reduce"))
 matrix = out / "matrix.json"
 matrix.write_text(json.dumps(jobs))
-proc = subprocess.run([args.cli, "test", "-p", "rufluent-providers", "examples/providers/src/Gap.rv",
-                       "--engine", "native", "--ruvis-path", args.renderer, "--matrix", matrix,
-                       "--json"], capture_output=True)
-(out / "trace.json").write_bytes(proc.stdout)
+proc = run_matrix(args.cli, args.renderer, "rufluent-providers", matrix,
+                  out / "trace.json", "examples/providers/src/Gap.rv")
 data = json.loads(proc.stdout)
 assert proc.returncode == 0 and data["ok"], str(data.get("diagnostics"))[:500]
 report = dict(cli=hashlib.sha256(args.cli.read_bytes()).hexdigest(), cases={}, issues=[])

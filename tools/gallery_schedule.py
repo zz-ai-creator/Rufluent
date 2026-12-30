@@ -3,9 +3,10 @@ import hashlib
 import itertools
 import json
 from pathlib import Path
-import subprocess
 import sys
 import tempfile
+
+from ruvis_pin import run_matrix
 
 
 def main(cli, renderer):
@@ -35,9 +36,7 @@ def main(cli, renderer):
             for theme, scale in itertools.product(("light", "dark"), (1, 2))]
     matrix = out / "matrix.json"
     matrix.write_text(json.dumps(jobs))
-    proc = subprocess.run([cli, "test", "-p", "rufluent-gallery", "--engine", "native",
-                           "--ruvis-path", renderer, "--matrix", matrix, "--json"], capture_output=True)
-    (out / "trace.json").write_bytes(proc.stdout)
+    proc = run_matrix(cli, renderer, "rufluent-gallery", matrix, out / "trace.json")
     (out / "stderr.log").write_bytes(proc.stderr)
     data = json.loads(proc.stdout)
     assert not proc.returncode and data["ok"], str(data.get("diagnostics"))[:500]

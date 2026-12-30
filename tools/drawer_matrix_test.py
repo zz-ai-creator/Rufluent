@@ -7,6 +7,8 @@ import unittest
 from unittest.mock import patch
 
 from drawer_matrix import DrawerMatrix, focus_box, read, save
+from ruvis_pin import digest
+from visual_matrix_test import stub_host
 
 
 class DrawerTests(unittest.TestCase):
@@ -16,6 +18,7 @@ class DrawerTests(unittest.TestCase):
         temp = tempfile.TemporaryDirectory(dir=base)
         self.addCleanup(temp.cleanup)
         self.base = Path(temp.name).resolve()
+        self.host = stub_host(self, self.base)
         self.entry = self.base / "App.rv"
         self.entry.write_text("app", encoding="utf8")
         self.cli = self.base / "cli"
@@ -42,14 +45,14 @@ class DrawerTests(unittest.TestCase):
         cases = []
         for job in jobs:
             steps = [dict(action=next(iter(a)), ok=True) for a in read(Path(job["scenario"]))]
-            result = dict(entry=str(self.entry), behavior="rust", requiresVm=False,
-                          engine="native", backend="ruvis", executable="app", steps=steps, ok=True)
+            result = dict(self.host, entry=str(self.entry), behavior="rust", requiresVm=False,
+                          engine="native", backend="ruvis", steps=steps)
             cases.append(dict(id=job["id"], exitCode=0, result=result))
         return CompletedProcess(cmd, 0, json.dumps(dict(ok=True, cases=cases)).encode(), b"")
 
     def collect(self):
         matrix = self.make()
-        with patch("drawer_matrix.subprocess.run", side_effect=self.reply):
+        with patch("subprocess.run", side_effect=self.reply):
             self.assertEqual(matrix.finish(), 0)
         return matrix.root
 
@@ -58,7 +61,7 @@ class DrawerTests(unittest.TestCase):
         self.assertEqual(len(self.calls), 1)
         self.assertEqual([(j["theme"], j["scale"], j["motion"]) for j in self.calls[0]],
                          [("light", 1, "no-preference"), ("dark", 2, "reduce")])
-        with patch("drawer_matrix.subprocess.run", side_effect=AssertionError("Offline only")):
+        with patch("subprocess.run", side_effect=AssertionError("Offline only")):
             self.assertEqual(self.make("--recheck", root).finish(), 0)
             with self.assertRaises(ValueError):
                 self.make("--legacy", root)
@@ -76,14 +79,20 @@ class DrawerTests(unittest.TestCase):
     def test_changed_step_and_reversed_matrix(self):
         root = self.collect()
         trace = root / "App.matrix.trace.json"
+        receipt = trace.with_suffix(".pin.json")
         data = read(trace)
         data["cases"].reverse()
         save(trace, data)
+        with self.assertRaisesRegex(ValueError, "Unverified"):
+            self.make("--recheck", root).finish()
+        # Exercise scenario checks separately with a matching trace digest.
+        save(receipt, dict(read(receipt), trace=digest(trace)))
         with self.assertRaisesRegex(ValueError, "order"):
             self.make("--recheck", root).finish()
         data["cases"].reverse()
         data["cases"][0]["result"]["steps"][0]["ok"] = False
         save(trace, data)
+        save(receipt, dict(read(receipt), trace=digest(trace)))
         save(root / "default.trace.json", data["cases"][0]["result"])
         with self.assertRaisesRegex(ValueError, "step"):
             self.make("--recheck", root).finish()

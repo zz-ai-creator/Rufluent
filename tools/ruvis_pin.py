@@ -185,11 +185,36 @@ def renderer_args(renderer):
     return [] if str(renderer) == "git" else ["--ruvis-path", renderer]
 
 
+def renderer_path(renderer):
+    """Resolve the renderer crate for source hashing and path-only commands."""
+    if str(renderer) == "git":
+        return VUE / "vendor/ruvis/crates/ruvis"
+    return Path(renderer).resolve(strict=True)
+
+
 def renderer_id(renderer):
     return SOURCE if str(renderer) == "git" else str(Path(renderer).resolve())
 
 
-def check_host(executable, renderer, *, links=False):
+def run_matrix(cli, renderer, package, matrix, trace, *entry):
+    """Run one native test matrix and retain its original trace and link evidence."""
+    env = environment(renderer)
+    cmd = [cli, "test", "-p", package, *entry, "--engine", "native",
+           *renderer_args(renderer), "--matrix", matrix, "--json"]
+    proc = subprocess.run(cmd, capture_output=True, env=env)
+    trace.write_bytes(proc.stdout)
+    if proc.stderr:
+        trace.with_suffix(".stderr.log").write_bytes(proc.stderr)
+    if not proc.returncode:
+        result = json.loads(proc.stdout)
+        jobs = json.loads(Path(matrix).read_bytes())
+        if not result.get("ok") or [case["id"] for case in result["cases"]] != [job["id"] for job in jobs]:
+            raise ValueError(f"Incomplete native matrix at {trace}")
+        record_hosts(result, renderer, env, trace.with_suffix(".pin.json"), trace)
+    return proc
+
+
+def check_host(executable, renderer, *, links=False, profile=None):
     exe = Path(executable).resolve(strict=True)
     manifest = exe.parent / "Cargo.toml"
     graph = metadata(manifest)
@@ -204,7 +229,7 @@ def check_host(executable, renderer, *, links=False):
                 if path != ROOT / "crates/rufluent" or "rufluent" in roots:
                     raise ValueError(f"Unexpected Rufluent source {path}")
                 roots["rufluent"] = path
-        info["artifacts"] = verify_links(exe, roots)
+        info["artifacts"] = verify_links(exe, roots, profile=profile)
     if os.name == "nt":
         data = exe.with_name("icudtl.dat")
         if data.is_symlink() or not data.is_file() or not data.stat().st_size:
@@ -224,22 +249,35 @@ def record_hosts(result, renderer, env, receipt, trace):
         exe = Path(row["executable"]).resolve(strict=True)
         if not exe.is_relative_to(cache):
             raise ValueError(f"Unversioned host location {exe}")
-        info = records.get(str(exe)) or check_host(exe, renderer)
+        build = row.get("hostCache") or {}
+        if build.get("key", exe.parent.name) != exe.parent.name:
+            raise ValueError(f"Unexpected host key for {exe}")
+        profile = build.get("profile")
+        info = records.get(str(exe)) or check_host(exe, renderer, links=True, profile=profile)
+        if profile is not None and info["artifacts"]["profile"] != profile:
+            raise ValueError(f"Mixed host profiles for {exe}")
         report = (row.get("toolchain") or {}).get("host") or {}
         if "icuData" in report and info.get("icu") != report["icuData"]["sha256"]:
             raise ValueError(f"ICU data does not match the host build {exe}")
         if str(exe) in records:
             continue
         mark = cache / "verified" / (exe.parent.name + ".json")
-        if row.get("cached") is not False and (not mark.exists() or json.loads(mark.read_bytes()) != info):
-            raise ValueError(f"Unverified cached host {exe}. Start with a fresh RUVUE_CACHE_DIR.")
+        # A cached executable needs the original build identity. Verify its
+        # actual Cargo fingerprints again once per capture, even on reuse.
         if row.get("cached") is False:
             mark.parent.mkdir(parents=True, exist_ok=True)
             mark.write_text(json.dumps(info, indent=2), encoding="utf-8")
+        else:
+            saved = json.loads(mark.read_bytes()) if mark.exists() else {}
+            # Older markers recorded the host before link capture was added.
+            # They still have to match every identity field and pass a live walk.
+            expected = info if "artifacts" in saved else {k: v for k, v in info.items() if k != "artifacts"}
+            if saved != expected:
+                raise ValueError(f"Unverified cached host {exe}. Start with a fresh RUVUE_CACHE_DIR.")
         records[str(exe)] = info
     if not records:
         raise ValueError("Empty host matrix")
-    receipt.write_text(json.dumps(dict(revision=REV, trace=digest(trace), hosts=records), indent=2),
+    receipt.write_text(json.dumps(dict(revision=REV, trace=digest(trace), hosts=records, linkSchema=1), indent=2),
                        encoding="utf-8")
 
 
@@ -253,6 +291,13 @@ def check_record(receipt, trace):
     if expected != set(data["hosts"]):
         raise ValueError("Host set does not match trace")
     for exe, info in data["hosts"].items():
+        if "linkSchema" in data or "artifacts" in info:
+            artifacts = info.get("artifacts", {})
+            if (artifacts.get("sha256") != info["sha256"]
+                    or data.get("linkSchema") != 1
+                    or artifacts.get("profile") not in ("dev", "release")
+                    or not {"ruvis", "ruvue-runtime"} <= artifacts.get("links", {}).keys()):
+                raise ValueError("Incomplete or mismatched linked host evidence")
         if (info["revision"] != REV or info.get("ruvue") != VUE_REV or info.get("snapshot") != SNAPSHOT
                 or info["executable"] != exe or "ruvis" not in info["packages"]
                 or REV not in Path(exe).parts
@@ -272,7 +317,7 @@ if __name__ == "__main__":
     parser.add_argument("--local-main", action="store_true",
                         help="Also require both pinned revisions to match their local main branches")
     parser.add_argument("--host", type=Path, action="append", default=[])
-    parser.add_argument("--links", action="store_true", help="Verify retained local debug binary and linked rlibs")
+    parser.add_argument("--links", action="store_true", help="Verify retained local binary and linked rlibs")
     args = parser.parse_args()
     if args.links and not args.host:
         parser.error("--links requires --host")

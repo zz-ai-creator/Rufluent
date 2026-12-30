@@ -1,11 +1,58 @@
 """Exercise dependency checks without compiling a host."""
 import hashlib
+import json
 from pathlib import Path
+from subprocess import CompletedProcess
 import tempfile
 import unittest
 from unittest.mock import patch
 
 import ruvis_pin as pin
+from visual_matrix_test import stub_host
+
+
+class MatrixCaptureTest(unittest.TestCase):
+    def setUp(self):
+        root = pin.ROOT / "target/rust"
+        root.mkdir(exist_ok=True, parents=True)
+        self.base = Path(self.enterContext(tempfile.TemporaryDirectory(dir=root)))
+        self.row = stub_host(self, self.base)
+        self.matrix = self.base / "jobs.json"
+        self.matrix.write_bytes(b'[{"id":"first"}]')
+        self.trace = self.base / "suite.trace.json"
+        self.receipt = self.trace.with_suffix(".pin.json")
+
+    def capture(self, renderer, *, name="first", code=0):
+        data = {"ok": not code, "cases": [{"id": name, "exitCode": code, "result": self.row}]}
+        raw = json.dumps(data).encode()
+        with patch("subprocess.run", return_value=CompletedProcess([], code, raw, b"diagnostics")) as run:
+            pin.run_matrix("cli", renderer, "package", self.matrix, self.trace, "Entry.rv")
+        self.assertEqual(self.trace.read_bytes(), raw)
+        self.assertEqual(self.trace.with_suffix(".stderr.log").read_bytes(), b"diagnostics")
+        return run.call_args
+
+    def test_workspace_and_explicit_renderer(self):
+        crate = pin.VUE / "vendor/ruvis/crates/ruvis"
+        self.assertEqual(pin.renderer_path(Path("git")), crate)
+        for renderer, extra in ((Path("git"), []), (crate, ["--ruvis-path", crate])):
+            call = self.capture(renderer)
+            self.assertEqual(call.args[0], ["cli", "test", "-p", "package", "Entry.rv",
+                                            "--engine", "native", *extra, "--matrix", self.matrix, "--json"])
+            self.assertEqual(Path(call.kwargs["env"]["RUVUE_CACHE_DIR"]).name, pin.REV)
+            pin.check_record(self.receipt, self.trace)
+            self.row["cached"] = True
+
+    def test_failed_or_reordered_matrix_has_no_receipt(self):
+        self.capture("git", code=1)
+        self.assertFalse(self.receipt.exists())
+        with self.assertRaisesRegex(ValueError, "Incomplete native matrix"):
+            self.capture("git", name="other")
+        self.assertFalse(self.receipt.exists())
+
+    def test_unknown_cache_is_rejected(self):
+        self.row["cached"] = True
+        with self.assertRaisesRegex(ValueError, "Unverified cached host"):
+            self.capture("git")
 
 
 class BundledRendererTest(unittest.TestCase):

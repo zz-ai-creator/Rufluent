@@ -1,9 +1,10 @@
 """Check real Tab reentry and enabled commands after slot updates."""
 import json
 from pathlib import Path
-import subprocess
 import sys
 import tempfile
+
+from ruvis_pin import run_matrix
 
 if not __debug__:
     raise RuntimeError("Assertions required")
@@ -31,9 +32,8 @@ for theme in ("light", "dark"):
         jobs.append(dict(id=key, theme=theme, scale=scale, motion="reduce", scenario=str(path)))
 matrix = out / "matrix.json"
 matrix.write_text(json.dumps(jobs))
-proc = subprocess.run([cli,"test","-p","rufluent-toolbars","examples/toolbars/src/Reentry.rv",
-                       "--engine","native","--ruvis-path",renderer,"--matrix",matrix,"--json"],capture_output=True)
-(out/"trace.json").write_bytes(proc.stdout)
+proc = run_matrix(cli, renderer, "rufluent-toolbars", matrix,
+                  out/"trace.json", "examples/toolbars/src/Reentry.rv")
 data = json.loads(proc.stdout)
 assert proc.returncode == 0, str(data.get("diagnostics",out))[:300]
 assert [case["id"] for case in data["cases"]] == list(states)

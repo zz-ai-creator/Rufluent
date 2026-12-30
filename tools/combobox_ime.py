@@ -2,9 +2,10 @@
 import hashlib
 import json
 from pathlib import Path
-import subprocess
 import sys
 import tempfile
+
+from ruvis_pin import run_matrix
 
 if not __debug__:
     raise RuntimeError("Enable assertions")
@@ -144,10 +145,8 @@ def main():
     jobs, expected = plan(reference, root, **options)
     matrix = root / "matrix.json"
     entry = "Composition" if detail else "App"
-    proc = subprocess.run([cli, "test", "-p", "rufluent-comboboxes", f"examples/comboboxes/src/{entry}.rv",
-                           "--engine", "native", "--ruvis-path", renderer, "--matrix", matrix, "--json"],
-                          capture_output=True)
-    (root / "trace.json").write_bytes(proc.stdout)
+    proc = run_matrix(cli, renderer, "rufluent-comboboxes", matrix,
+                      root / "trace.json", f"examples/comboboxes/src/{entry}.rv")
     data = json.loads(proc.stdout)
     assert proc.returncode == 0 and data["ok"], str(data.get("diagnostics"))[:500]
     report = score(jobs, expected, data, hashlib.sha256(cli.read_bytes()).hexdigest(), **options)

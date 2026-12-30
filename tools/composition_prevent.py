@@ -161,14 +161,14 @@ def main():
     matrix = VisualMatrix("comboboxes", prefix="ime-prevent")
     args = matrix.args
     cases, baseline = reference(args.reference)
-    pins = dict(reference=baseline, inputs=sources(args.renderer.resolve()), fixture=digest(ENTRY))
+    pins = dict(reference=baseline, inputs=sources(args.renderer), fixture=digest(ENTRY))
     if args.recheck:
         old = json.loads((matrix.root / "report.json").read_bytes())
         require(old["evidence"] == pins and old["cli"] == matrix.report["cli"], "Recorded inputs changed")
     for key, (theme, scale, widget, scenario, mode, _) in cases.items():
         matrix.add(key, theme, scale, actions(widget, scenario, mode))
     results = matrix.run(source=ENTRY)
-    require(sources(args.renderer.resolve()) == pins["inputs"] and reference(args.reference)[1] == baseline,
+    require(sources(args.renderer) == pins["inputs"] and reference(args.reference)[1] == baseline,
             "Input changed during replay")
     for result in results.values():
         require(Path(result["entry"]) == ENTRY, "Unexpected test source")

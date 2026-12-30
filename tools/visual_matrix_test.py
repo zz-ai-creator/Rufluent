@@ -12,9 +12,9 @@ from subprocess import CompletedProcess
 from visual_matrix import VisualMatrix
 
 
-def fixture_host(root):
+def fixture_host(root, key="fixture"):
     root = root.resolve()
-    exe = root / "cache" / ruvis_pin.REV / "hosts/fixture/app.exe"
+    exe = root / "cache" / ruvis_pin.REV / "hosts" / key / "app.exe"
     exe.parent.mkdir(parents=True)
     exe.write_bytes(b"fixture")
     manifest = root / "crates/ruvis/Cargo.toml"
@@ -22,6 +22,8 @@ def fixture_host(root):
                 ruvue=ruvis_pin.VUE_REV, snapshot=ruvis_pin.SNAPSHOT, icu="d" * 64,
                 packages={"ruvis": dict(source=None, manifest=str(manifest))},
                 sha256=ruvis_pin.digest(exe), lock="b" * 64, manifest="c" * 64)
+    info["artifacts"] = dict(profile="dev", sha256=info["sha256"],
+                             links={"ruvis": {}, "ruvue-runtime": {}})
     return info
 
 
@@ -126,6 +128,28 @@ class MatrixTest(unittest.TestCase):
             path.write_text(json.dumps(dict(original, **changes)))
             with self.assertRaisesRegex(ValueError, reason):
                 self.replay()
+
+    def test_capture_requires_actual_links_and_matching_host_key(self):
+        with patch.object(ruvis_pin, "check_host", wraps=ruvis_pin.check_host) as check:
+            self.record()
+            self.assertTrue(check.call_args.kwargs["links"])
+        self.result["hostCache"] = dict(key="unrelated", profile="dev")
+        with self.assertRaisesRegex(ValueError, "host key"):
+            self.record()
+
+    def test_mismatched_linked_binary_cannot_be_rescored(self):
+        self.record()
+        path = self.capture.root / "ruvis-pin.json"
+        receipt = json.loads(path.read_bytes())
+        info, = receipt["hosts"].values()
+        info["artifacts"] = {"sha256": "0" * 64}
+        path.write_text(json.dumps(receipt))
+        with self.assertRaisesRegex(ValueError, "linked"):
+            self.replay()
+        del info["artifacts"]
+        path.write_text(json.dumps(receipt))
+        with self.assertRaisesRegex(ValueError, "linked"):
+            self.replay()
 
     def test_capture_identity(self):
         self.record()

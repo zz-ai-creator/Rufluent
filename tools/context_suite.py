@@ -7,6 +7,7 @@ from pathlib import Path
 import subprocess
 import sys
 import tempfile
+from ruvis_pin import renderer_path
 
 ROOT = Path(__file__).resolve().parents[1]
 REFERENCE = ROOT / "tools/reference"
@@ -61,7 +62,7 @@ def run_suite(suite, description, cases, *, allow_git=False):
     parser.add_argument("--replay", type=Path, help="Earlier suite report.json")
     args = parser.parse_args()
     cli = args.cli.resolve(strict=True)
-    renderer = args.renderer if allow_git and str(args.renderer) == "git" else args.renderer.resolve(strict=True)
+    renderer = args.renderer if allow_git and str(args.renderer) == "git" else renderer_path(args.renderer)
     previous = json.loads(args.replay.read_bytes())["cases"] if args.replay else None
     OUTPUT.mkdir(parents=True, exist_ok=True)
     out = Path(tempfile.mkdtemp(dir=OUTPUT, prefix=f"{suite}-suite-"))

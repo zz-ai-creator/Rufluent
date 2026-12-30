@@ -2,9 +2,10 @@
 import hashlib
 import json
 from pathlib import Path
-import subprocess
 import sys
 import tempfile
+
+from ruvis_pin import run_matrix
 
 
 if not __debug__:
@@ -60,9 +61,7 @@ def main(cli, renderer):
     out = Path(tempfile.mkdtemp(prefix="gallery-reports-", dir="target/rust")).resolve()
     print(out, flush=True)
     matrix = Path("apps/gallery/report-matrix.json")
-    proc = subprocess.run([cli, "test", "-p", "rufluent-gallery", "--engine", "native",
-                           "--ruvis-path", renderer, "--matrix", matrix, "--json"], capture_output=True)
-    (out / "trace.json").write_bytes(proc.stdout)
+    proc = run_matrix(cli, renderer, "rufluent-gallery", matrix, out / "trace.json")
     (out / "stderr.log").write_bytes(proc.stderr)
     proc.check_returncode()
     cases = json.loads(proc.stdout)["cases"]

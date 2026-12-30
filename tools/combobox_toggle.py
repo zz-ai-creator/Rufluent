@@ -2,9 +2,10 @@
 import hashlib
 import json
 from pathlib import Path
-import subprocess
 import sys
 import tempfile
+
+from ruvis_pin import run_matrix
 
 ENTRY = Path("examples/comboboxes/src/ToggleDisabled.rv")
 ACTIONS = ("focus Control+g Tab Shift+Tab Control+j Control+g Tab Tab Tab "
@@ -62,9 +63,7 @@ def main(cli, renderer, reference):
             save(scenario, commands)
             jobs.append(dict(id=name, theme=theme, scale=scale, motion="reduce", scenario=str(scenario)))
     save(out / "jobs.json", jobs)
-    run = subprocess.run([cli, "test", "-p", "rufluent-comboboxes", ENTRY, "--engine", "native",
-                          "--ruvis-path", renderer, "--matrix", out / "jobs.json", "--json"], stdout=subprocess.PIPE)
-    (out / "trace.json").write_bytes(run.stdout)
+    run = run_matrix(cli, renderer, "rufluent-comboboxes", out / "jobs.json", out / "trace.json", ENTRY)
     run.check_returncode()
     report = dict(cli=hashlib.sha256(cli.read_bytes()).hexdigest(), reference=str(reference.resolve()),
                   cases={}, issues=[])

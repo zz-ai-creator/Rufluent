@@ -4,9 +4,10 @@ import hashlib
 import json
 import math
 from pathlib import Path
-import subprocess
 import sys
 import tempfile
+
+from ruvis_pin import run_matrix
 
 
 GALLERY = Path(__file__).resolve().parents[1] / "apps" / "gallery"
@@ -165,10 +166,8 @@ def main(cli, renderer):
     out = Path(tempfile.mkdtemp(prefix="gallery-shortcuts-", dir="target/rust")).resolve()
     print(out, flush=True)
     matrix = GALLERY / "shortcuts-matrix.json"
-    proc = subprocess.run([cli, "test", "-p", "rufluent-gallery", "--engine", "native",
-                           "--ruvis-path", renderer, "--matrix", matrix, "--json"], capture_output=True)
     trace = out / "trace.json"
-    trace.write_bytes(proc.stdout)
+    proc = run_matrix(cli, renderer, "rufluent-gallery", matrix, trace)
     (out / "stderr.log").write_bytes(proc.stderr)
     proc.check_returncode()
     check(trace)

@@ -207,7 +207,7 @@ def main():
     matrix = VisualMatrix("comboboxes", prefix="combo-selection")
     args = matrix.args
     web, cases, plans = reference(args.reference)
-    renderer = args.renderer.resolve()
+    renderer = args.renderer
     pins = dict(reference=web, inputs=sources(renderer), fixture=digest(ENTRY))
     if args.recheck:
         old = json.loads((matrix.root / "report.json").read_bytes())

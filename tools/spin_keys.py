@@ -2,9 +2,10 @@
 import hashlib
 import json
 from pathlib import Path
-import subprocess
 import sys
 import tempfile
+
+from ruvis_pin import run_matrix
 
 if not __debug__:
     raise RuntimeError("Assertions required")
@@ -84,10 +85,8 @@ def main():
     references = {job["id"]: load_reference(reference, job) for job in jobs}
     matrix = root / "matrix.json"
     matrix.write_text(json.dumps(jobs))
-    proc = subprocess.run([cli, "test", "-p", "rufluent-spins", "examples/spins/src/Keys.rv",
-                           "--engine", "native", "--ruvis-path", renderer, "--matrix", matrix, "--json"],
-                          capture_output=True)
-    (root / "trace.json").write_bytes(proc.stdout)
+    proc = run_matrix(cli, renderer, "rufluent-spins", matrix,
+                      root / "trace.json", "examples/spins/src/Keys.rv")
     (root / "stderr.log").write_bytes(proc.stderr)
     data = json.loads(proc.stdout)
     assert proc.returncode == 0 and data["ok"], str([case["result"].get("diagnostics") for case in data.get("cases", [])])[:500]

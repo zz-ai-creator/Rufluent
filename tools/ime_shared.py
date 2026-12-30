@@ -7,8 +7,9 @@ import argparse
 import hashlib
 import json
 from pathlib import Path
-import subprocess
 import tempfile
+
+from ruvis_pin import run_matrix
 
 
 ENTRY = "examples/events/src/ValueWrite.rv"
@@ -118,9 +119,7 @@ def run(cli, renderer, report):
                 jobs.append(dict(id=f"{theme}-{scale}-{kind}", theme=theme, scale=scale, scenario=str(path)))
     matrix = root / "matrix.json"
     matrix.write_text(json.dumps(jobs), encoding="utf-8")
-    proc = subprocess.run([cli, "test", "-p", "rufluent-events", ENTRY, "--engine", "native",
-                           "--ruvis-path", renderer, "--matrix", matrix, "--json"], capture_output=True)
-    (root / "trace.json").write_bytes(proc.stdout)
+    proc = run_matrix(cli, renderer, "rufluent-events", matrix, root / "trace.json", ENTRY)
     (root / "stderr.log").write_bytes(proc.stderr)
     proc.check_returncode()
     data = json.loads(proc.stdout)

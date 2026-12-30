@@ -279,7 +279,7 @@ def main():
         with args.index.open("x", encoding="utf-8") as index:
             json.dump(pinned, index, indent=2)
     cli = args.cli.resolve(strict=True)
-    renderer = args.renderer.resolve(strict=True)
+    renderer = ruvis_pin.renderer_path(args.renderer)
     os.environ.update(ruvis_pin.environment(renderer))
     specs = json.loads(args.index.read_bytes())
     output = Path(tempfile.mkdtemp(dir=OUTPUT, prefix="parity-replay-"))
@@ -332,7 +332,10 @@ def main():
             pins = {}
             for trace in traces:
                 receipt = trace.with_suffix(".pin.json")
-                ruvis_pin.record_hosts(json.loads(trace.read_bytes()), renderer, os.environ, receipt, trace)
+                if receipt.exists():
+                    ruvis_pin.check_record(receipt, trace)
+                else:
+                    ruvis_pin.record_hosts(json.loads(trace.read_bytes()), renderer, os.environ, receipt, trace)
                 pins[trace.name] = digest(receipt)
             row.update(pins=pins, report=str(path), count=len(result["issues"]), samples=len(result["cases"]),
                        reportSha256=digest(path))

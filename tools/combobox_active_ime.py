@@ -148,7 +148,7 @@ def run(args):
     out = Path(tempfile.mkdtemp(dir=root, prefix="combo-active-ime-")).resolve()
     print(out, flush=True)
     old = read(args.recheck / "report.json") if args.recheck is not None else None
-    cli, renderer = args.cli.resolve(), args.renderer.resolve()
+    cli, renderer = args.cli.resolve(), args.renderer
     pins = dict(cli=digest(cli), inputs=sources(renderer), reference=REFERENCE)
     if args.recheck is not None:
         if old["pins"] != pins or set(old["groups"]) != set(VARIANTS):

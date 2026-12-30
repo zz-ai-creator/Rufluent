@@ -3,13 +3,14 @@ import argparse
 import hashlib
 import json
 from pathlib import Path
-import subprocess
 import sys
 import tempfile
 
 from PIL import Image, ImageChops
 
 from context_regions import add_context_box, frame_regions
+
+from ruvis_pin import run_matrix
 
 if not __debug__:
     raise RuntimeError("Enable assertions")
@@ -161,10 +162,7 @@ def suite(name, reference, out, *, saved=None, cli=None, renderer=None):
     if saved is None:
         matrix.write_text(json.dumps(jobs, indent=2))
         entry = f"examples/teaching/src/{ENTRIES[name]}.rv"
-        proc = subprocess.run([cli, "test", "-p", "rufluent-teaching", entry,
-                               "--engine", "native", "--ruvis-path", renderer,
-                               "--matrix", matrix, "--json"], capture_output=True)
-        trace.write_bytes(proc.stdout)
+        proc = run_matrix(cli, renderer, "rufluent-teaching", matrix, trace, entry)
         (out / "stderr.log").write_bytes(proc.stderr)
         if proc.returncode:
             raise RuntimeError(f"Native matrix failed. See {out}")

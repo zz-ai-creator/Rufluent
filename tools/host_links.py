@@ -1,4 +1,4 @@
-"""Check the Cargo artifacts retained by a local Ruvue debug host build."""
+"""Check the Cargo artifacts retained by a local Ruvue host build."""
 import hashlib
 import json
 from pathlib import Path
@@ -28,31 +28,34 @@ def _inputs(path, base=Path(".")):
             for s in re.split(r"(?<!\\) +", files.strip()) if s}
 
 
-def verify_links(executable: Path, roots: dict[str, Path]):
+def verify_links(executable: Path, roots: dict[str, Path], *, profile=None):
     """Follow the selected binary's Cargo dependency fingerprints to the actual rlibs.
 
-    This check requires the retained debug build directory, including Cargo's
+    This check requires the retained build directory, including Cargo's
     per-unit fingerprint files. A lockfile or an arbitrary matching rlib in
     the same cache cannot identify the code used to build a specific host.
     """
     try:
-        return _verify(executable.resolve(strict=True), roots)
+        return _verify(executable.resolve(strict=True), roots, profile)
     except (OSError, KeyError, IndexError, TypeError, OverflowError) as error:
         raise ValueError(f"Incomplete build evidence for {executable}: {error}") from error
 
 
-def _verify(exe, roots):
+def _verify(exe, roots, requested):
     host = exe.parent
     manifest = tomllib.loads((host / "Cargo.toml").read_text(encoding="utf-8"))
     name = manifest["package"]["name"]
     if not re.fullmatch(r"ruvue-[0-9a-f]{32}", name) or name != f"ruvue-{host.name}":
         raise ValueError(f"Unexpected generated package {name}")
-    profile = host.parent.parent / "ruvis/cargo/debug"
-    build = profile / "build"
-    compiled = profile / (name + exe.suffix)
     digest = _hash(exe)
-    if _hash(compiled) != digest:
-        raise ValueError(f"Cached host differs from {compiled}")
+    cargo = host.parent.parent / "ruvis/cargo"
+    profiles = {"dev": cargo / "debug", "release": cargo / "release"}
+    candidates = ((key, path / (name + exe.suffix)) for key, path in profiles.items()
+                  if requested is None or requested == key)
+    profile, compiled = _one(((key, path) for key, path in candidates
+                              if path.is_file() and _hash(path) == digest),
+                             f"matching Cargo host for {exe}")
+    build = compiled.parent / "build"
     units = (build / name).glob("*/fingerprint/bin-*.json")
     unit = _one((p for p in units
                  if any(_hash(f) == digest for f in (p.parents[1] / "out").glob("*" + exe.suffix)
@@ -111,5 +114,5 @@ def _verify(exe, roots):
         raise ValueError("Missing generated API library")
     if not {"ruvis", "ruvue-runtime"} <= links.keys() or roots.keys() - links.keys():
         raise ValueError(f"Missing host dependencies, expected {sorted(roots)}, got {sorted(links)}")
-    return dict(sha256=digest, artifact=str(compiled), fingerprintJson=_hash(unit),
+    return dict(sha256=digest, profile=profile, artifact=str(compiled), fingerprintJson=_hash(unit),
                 depInfo=_hash(compiled.with_suffix(".d")), links=links)

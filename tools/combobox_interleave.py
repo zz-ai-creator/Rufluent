@@ -4,9 +4,10 @@ from collections import Counter
 import hashlib
 import json
 from pathlib import Path, PurePosixPath
-import subprocess
 import sys
 import tempfile
+
+from ruvis_pin import run_matrix
 
 
 def digest(path):
@@ -410,7 +411,7 @@ def main():
     if args.trace:
         cli_hash, status = verify_trace(args.trace, args.paths[-1], out, manifest, groups, refs)
     else:
-        cli, renderer = (p.resolve() for p in args.paths[:2])
+        cli, renderer = args.paths[0].resolve(), args.paths[1]
         cli_hash = digest(cli)
     result = {"cli": cli_hash, "reference": manifest["reference"], "cases": {}, "issues": [], "failures": []}
     result["finalDom"] = {"cases": {}}
@@ -428,10 +429,8 @@ def main():
         if args.trace:
             data = read(args.trace / trace)
         else:
-            proc = subprocess.run([cli, "test", "-p", "rufluent-comboboxes", manifest["entries"][group]["file"],
-                                   "--engine", "native", "--ruvis-path", renderer,
-                                   "--matrix", out / (group + ".json"), "--json"], capture_output=True)
-            (out / trace).write_bytes(proc.stdout)
+            proc = run_matrix(cli, renderer, "rufluent-comboboxes", out / (group + ".json"),
+                              out / trace, manifest["entries"][group]["file"])
             (out / (group + ".stderr.log")).write_bytes(proc.stderr)
             data = json.loads(proc.stdout)
             if proc.returncode or not data.get("ok"):

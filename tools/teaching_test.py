@@ -25,7 +25,7 @@ class TeachingReview(unittest.TestCase):
             args.extend(["--recheck", name, "web", "native"])
         with patch.object(teaching.sys, "argv", args), \
              patch.object(teaching.tempfile, "mkdtemp", return_value=self.work), \
-             patch.object(teaching.subprocess, "run", side_effect=AssertionError("Unexpected rebuild")), \
+             patch("subprocess.run", side_effect=AssertionError("Unexpected rebuild")), \
              contextlib.redirect_stdout(io.StringIO()), contextlib.redirect_stderr(io.StringIO()):
             code = teaching.main()
         return code, teaching.read(self.work / "groups.json")
