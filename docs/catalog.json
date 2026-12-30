@@ -276,6 +276,7 @@
       "examples": [
         "examples/accordion/src/App.rv",
         "examples/accordion/src/Lifecycle.rv",
+        "examples/nav/src/Typography.rv",
         "examples/tabs/src/WayColumn.rv"
       ],
       "gallery": [
@@ -287,6 +288,7 @@
       "examples": [
         "examples/accordion/src/App.rv",
         "examples/accordion/src/Lifecycle.rv",
+        "examples/nav/src/Typography.rv",
         "examples/providers/src/Sections.rv",
         "examples/tabs/src/WayColumn.rv"
       ],
@@ -299,6 +301,7 @@
       "examples": [
         "examples/accordion/src/App.rv",
         "examples/accordion/src/Lifecycle.rv",
+        "examples/nav/src/Typography.rv",
         "examples/providers/src/Sections.rv",
         "examples/tabs/src/WayColumn.rv"
       ],
@@ -354,7 +357,8 @@
       "examples": [
         "examples/nav/src/Apps.rv",
         "examples/nav/src/Hover.rv",
-        "examples/nav/src/NavLinks.rv"
+        "examples/nav/src/NavLinks.rv",
+        "examples/nav/src/Typography.rv"
       ],
       "gallery": [
         "apps/gallery/src/App.rv"
@@ -364,7 +368,8 @@
     "RAppItemStatic": {
       "examples": [
         "examples/nav/src/Apps.rv",
-        "examples/nav/src/NavLinks.rv"
+        "examples/nav/src/NavLinks.rv",
+        "examples/nav/src/Typography.rv"
       ],
       "gallery": [
         "apps/gallery/src/App.rv"
@@ -406,7 +411,8 @@
         "examples/avatar-groups/src/Direction.rv",
         "examples/avatar-groups/src/Initial.rv",
         "examples/avatar-groups/src/Local.rv",
-        "examples/avatar-groups/src/Overflow.rv"
+        "examples/avatar-groups/src/Overflow.rv",
+        "examples/popovers/src/TypeRow.rv"
       ],
       "gallery": [
         "apps/gallery/src/App.rv"
@@ -422,6 +428,7 @@
         "examples/avatar-groups/src/Initial.rv",
         "examples/avatar-groups/src/Local.rv",
         "examples/avatar-groups/src/Overflow.rv",
+        "examples/popovers/src/TypeRow.rv",
         "examples/providers/src/App.rv"
       ],
       "gallery": [
@@ -435,7 +442,8 @@
         "examples/avatar-groups/src/Controlled.rv",
         "examples/avatar-groups/src/Counts.rv",
         "examples/avatar-groups/src/Initial.rv",
-        "examples/avatar-groups/src/Overflow.rv"
+        "examples/avatar-groups/src/Overflow.rv",
+        "examples/popovers/src/TypeRow.rv"
       ],
       "gallery": [
         "apps/gallery/src/App.rv"
@@ -454,7 +462,8 @@
     "RBadge": {
       "examples": [
         "examples/badges/src/App.rv",
-        "examples/badges/src/Direction.rv"
+        "examples/badges/src/Direction.rv",
+        "examples/personas/src/Typography.rv"
       ],
       "gallery": [
         "apps/gallery/src/App.rv"
@@ -465,6 +474,7 @@
     },
     "RBody1": {
       "examples": [
+        "examples/cards/src/HeaderLayout.rv",
         "examples/pilot/src/App.rv",
         "examples/providers/src/ReviewPages.rv",
         "examples/typography/src/App.rv"
@@ -478,6 +488,7 @@
     },
     "RBody1Strong": {
       "examples": [
+        "examples/cards/src/HeaderLayout.rv",
         "examples/typography/src/App.rv"
       ],
       "gallery": [
@@ -609,6 +620,7 @@
         "examples/cards/src/Direction.rv",
         "examples/cards/src/EdgeColumn.rv",
         "examples/cards/src/Edges.rv",
+        "examples/cards/src/HeaderLayout.rv",
         "examples/cards/src/Targets.rv",
         "examples/carousel/src/App.rv",
         "examples/carousel/src/Autoplay.rv",
@@ -671,6 +683,7 @@
         "examples/events/src/Feedback.rv",
         "examples/events/src/ValueWrite.rv",
         "examples/fields/src/Direction.rv",
+        "examples/fields/src/Rows.rv",
         "examples/images/src/App.rv",
         "examples/info/src/App.rv",
         "examples/info/src/Controlled.rv",
@@ -750,6 +763,7 @@
         "examples/popovers/src/Local.rv",
         "examples/popovers/src/Position.rv",
         "examples/popovers/src/Scroll.rv",
+        "examples/popovers/src/TypeRow.rv",
         "examples/providers/src/Announce.rv",
         "examples/providers/src/App.rv",
         "examples/providers/src/BoxScopes.rv",
@@ -907,6 +921,7 @@
         "examples/cards/src/Choice.rv",
         "examples/cards/src/CornerColumn.rv",
         "examples/cards/src/EdgeColumn.rv",
+        "examples/cards/src/HeaderLayout.rv",
         "examples/cards/src/Targets.rv"
       ],
       "gallery": [
@@ -917,7 +932,8 @@
     "RCardFooter": {
       "examples": [
         "examples/cards/src/App.rv",
-        "examples/cards/src/Direction.rv"
+        "examples/cards/src/Direction.rv",
+        "examples/cards/src/HeaderLayout.rv"
       ],
       "gallery": [
         "apps/gallery/src/App.rv"
@@ -927,7 +943,8 @@
     "RCardHeader": {
       "examples": [
         "examples/cards/src/App.rv",
-        "examples/cards/src/Choice.rv"
+        "examples/cards/src/Choice.rv",
+        "examples/cards/src/HeaderLayout.rv"
       ],
       "gallery": [
         "apps/gallery/src/App.rv"
@@ -1163,7 +1180,8 @@
         "examples/comboboxes/src/Revision.rv",
         "examples/comboboxes/src/Tabs.rv",
         "examples/comboboxes/src/ToggleDisabled.rv",
-        "examples/fields/src/EditorColumn.rv"
+        "examples/fields/src/EditorColumn.rv",
+        "examples/fields/src/Rows.rv"
       ],
       "gallery": [
         "apps/gallery/src/App.rv"
@@ -1336,7 +1354,8 @@
         "examples/dialogs/src/ResizeRtl.rv",
         "examples/dialogs/src/TitleAction.rv",
         "examples/dialogs/src/Trailing.rv",
-        "examples/dialogs/src/Triggerless.rv"
+        "examples/dialogs/src/Triggerless.rv",
+        "examples/popovers/src/TypeRow.rv"
       ],
       "gallery": [
         "apps/gallery/src/App.rv"
@@ -1424,7 +1443,8 @@
         "examples/dialogs/src/ResizeRtl.rv",
         "examples/dialogs/src/TitleAction.rv",
         "examples/dialogs/src/Trailing.rv",
-        "examples/dialogs/src/Triggerless.rv"
+        "examples/dialogs/src/Triggerless.rv",
+        "examples/popovers/src/TypeRow.rv"
       ],
       "gallery": [
         "apps/gallery/src/App.rv"
@@ -1489,7 +1509,8 @@
     },
     "RDivider": {
       "examples": [
-        "examples/dividers/src/App.rv"
+        "examples/dividers/src/App.rv",
+        "examples/labels/src/Typography.rv"
       ],
       "gallery": [
         "apps/gallery/src/App.rv"
@@ -1603,6 +1624,8 @@
       "examples": [
         "examples/cards/src/Direction.rv",
         "examples/fields/src/App.rv",
+        "examples/fields/src/Rows.rv",
+        "examples/fields/src/Typography.rv",
         "examples/providers/src/Identity.rv"
       ],
       "gallery": [
@@ -1657,6 +1680,7 @@
         "examples/cards/src/Corners.rv",
         "examples/cards/src/Direction.rv",
         "examples/cards/src/Edges.rv",
+        "examples/cards/src/HeaderLayout.rv",
         "examples/carousel/src/App.rv",
         "examples/carousel/src/Autoplay.rv",
         "examples/carousel/src/Circular.rv",
@@ -1702,12 +1726,16 @@
         "examples/dropdowns/src/Narrow.rv",
         "examples/dropdowns/src/Styles.rv",
         "examples/fields/src/Direction.rv",
+        "examples/fields/src/Rows.rv",
+        "examples/fields/src/Typography.rv",
         "examples/images/src/App.rv",
+        "examples/info/src/Anchors.rv",
         "examples/info/src/App.rv",
         "examples/info/src/Controlled.rv",
         "examples/info/src/Events.rv",
         "examples/info/src/Initial.rv",
         "examples/inputs/src/Tabs.rv",
+        "examples/labels/src/Typography.rv",
         "examples/links/src/App.rv",
         "examples/listboxes/src/App.rv",
         "examples/listboxes/src/Controlled.rv",
@@ -1765,13 +1793,17 @@
         "examples/nav/src/SplitMotion.rv",
         "examples/nav/src/SplitToggle.rv",
         "examples/nav/src/Tabbable.rv",
+        "examples/nav/src/Typography.rv",
         "examples/overflow/src/App.rv",
         "examples/overflow/src/Insert.rv",
         "examples/overflow/src/Start.rv",
         "examples/overflow/src/Vertical.rv",
+        "examples/personas/src/Typography.rv",
         "examples/popovers/src/Edges.rv",
         "examples/popovers/src/Inline.rv",
         "examples/popovers/src/Scroll.rv",
+        "examples/popovers/src/TypeRow.rv",
+        "examples/popovers/src/Typography.rv",
         "examples/providers/src/Announce.rv",
         "examples/providers/src/App.rv",
         "examples/providers/src/BoxScopes.rv",
@@ -1805,6 +1837,7 @@
         "examples/spins/src/App.rv",
         "examples/spins/src/Bindings.rv",
         "examples/spins/src/HoldModel.rv",
+        "examples/spins/src/HoldPrecision.rv",
         "examples/spins/src/Precision.rv",
         "examples/split-buttons/src/App.rv",
         "examples/split-buttons/src/Direction.rv",
@@ -1854,6 +1887,7 @@
         "examples/toast/src/Live.rv",
         "examples/toast/src/Placement.rv",
         "examples/toast/src/Timed.rv",
+        "examples/toast/src/Typography.rv",
         "examples/toolbars/src/App.rv",
         "examples/toolbars/src/Choices.rv",
         "examples/toolbars/src/Reentry.rv",
@@ -1940,6 +1974,7 @@
     },
     "RInfoButton": {
       "examples": [
+        "examples/info/src/Anchors.rv",
         "examples/info/src/App.rv",
         "examples/info/src/Controlled.rv",
         "examples/info/src/Events.rv",
@@ -2039,7 +2074,8 @@
     "RLabel": {
       "examples": [
         "examples/fields/src/EditorColumn.rv",
-        "examples/labels/src/App.rv"
+        "examples/labels/src/App.rv",
+        "examples/labels/src/Typography.rv"
       ],
       "gallery": [
         "apps/gallery/src/App.rv"
@@ -2063,6 +2099,7 @@
     },
     "RLink": {
       "examples": [
+        "examples/fields/src/Typography.rv",
         "examples/links/src/App.rv"
       ],
       "gallery": [
@@ -2140,7 +2177,8 @@
         "examples/menus/src/SubTrigger.rv",
         "examples/menus/src/SwitchDetails.rv",
         "examples/menus/src/Switches.rv",
-        "examples/menus/src/TriggerPairColumn.rv"
+        "examples/menus/src/TriggerPairColumn.rv",
+        "examples/popovers/src/TypeRow.rv"
       ],
       "gallery": [
         "apps/gallery/src/App.rv"
@@ -2260,6 +2298,7 @@
         "examples/menus/src/SubtitleColumn.rv",
         "examples/menus/src/TriggerPairColumn.rv",
         "examples/menus/src/WrappedColumn.rv",
+        "examples/nav/src/Typography.rv",
         "examples/providers/src/MenuScopes.rv",
         "examples/providers/src/ReviewPages.rv"
       ],
@@ -2395,6 +2434,7 @@
         "examples/menus/src/Switches.rv",
         "examples/menus/src/TriggerPairColumn.rv",
         "examples/menus/src/WrappedColumn.rv",
+        "examples/nav/src/Typography.rv",
         "examples/providers/src/ReviewPages.rv"
       ],
       "gallery": [
@@ -2473,7 +2513,8 @@
       "examples": [
         "examples/messages/src/App.rv",
         "examples/messages/src/Update.rv",
-        "examples/toast/src/NoticeColumn.rv"
+        "examples/toast/src/NoticeColumn.rv",
+        "examples/toast/src/Typography.rv"
       ],
       "gallery": [
         "apps/gallery/src/App.rv"
@@ -2497,7 +2538,8 @@
       "examples": [
         "examples/messages/src/App.rv",
         "examples/messages/src/Update.rv",
-        "examples/toast/src/NoticeColumn.rv"
+        "examples/toast/src/NoticeColumn.rv",
+        "examples/toast/src/Typography.rv"
       ],
       "gallery": [
         "apps/gallery/src/App.rv"
@@ -2525,7 +2567,8 @@
         "examples/messages/src/App.rv",
         "examples/messages/src/Update.rv",
         "examples/providers/src/Labels.rv",
-        "examples/toast/src/NoticeColumn.rv"
+        "examples/toast/src/NoticeColumn.rv",
+        "examples/toast/src/Typography.rv"
       ],
       "gallery": [
         "apps/gallery/src/App.rv"
@@ -2544,7 +2587,8 @@
         "examples/nav/src/Small.rv",
         "examples/nav/src/Split.rv",
         "examples/nav/src/SplitLife.rv",
-        "examples/nav/src/SplitToggle.rv"
+        "examples/nav/src/SplitToggle.rv",
+        "examples/nav/src/Typography.rv"
       ],
       "gallery": [
         "apps/gallery/src/App.rv"
@@ -2669,6 +2713,7 @@
         "examples/nav/src/SplitLife.rv",
         "examples/nav/src/SplitToggle.rv",
         "examples/nav/src/Tabbable.rv",
+        "examples/nav/src/Typography.rv",
         "examples/providers/src/Gap.rv",
         "examples/providers/src/Navigation.rv"
       ],
@@ -2693,6 +2738,7 @@
     },
     "RNavSectionHeader": {
       "examples": [
+        "examples/labels/src/Typography.rv",
         "examples/nav/src/App.rv",
         "examples/nav/src/Controlled.rv",
         "examples/nav/src/NavLinks.rv",
@@ -2754,6 +2800,7 @@
         "examples/dropdowns/src/Narrow.rv",
         "examples/dropdowns/src/Styles.rv",
         "examples/fields/src/EditorColumn.rv",
+        "examples/fields/src/Rows.rv",
         "examples/listboxes/src/App.rv",
         "examples/listboxes/src/Choices.rv",
         "examples/listboxes/src/Controlled.rv",
@@ -2822,7 +2869,8 @@
     },
     "ROverlayDrawer": {
       "examples": [
-        "examples/drawers/src/Overlay.rv"
+        "examples/drawers/src/Overlay.rv",
+        "examples/popovers/src/TypeRow.rv"
       ],
       "gallery": [
         "apps/gallery/src/App.rv"
@@ -2836,7 +2884,8 @@
         "examples/personas/src/App.rv",
         "examples/personas/src/Badges.rv",
         "examples/personas/src/Photos.rv",
-        "examples/personas/src/Rtl.rv"
+        "examples/personas/src/Rtl.rv",
+        "examples/personas/src/Typography.rv"
       ],
       "gallery": [
         "apps/gallery/src/App.rv"
@@ -2852,7 +2901,8 @@
         "examples/popovers/src/Initial.rv",
         "examples/popovers/src/Local.rv",
         "examples/popovers/src/Position.rv",
-        "examples/popovers/src/Scroll.rv"
+        "examples/popovers/src/Scroll.rv",
+        "examples/popovers/src/TypeRow.rv"
       ],
       "gallery": [
         "apps/gallery/src/App.rv"
@@ -3038,6 +3088,7 @@
     "RSelect": {
       "examples": [
         "examples/checkboxes/src/ChoiceColumn.rv",
+        "examples/fields/src/Typography.rv",
         "examples/selects/src/App.rv",
         "examples/selects/src/Tabs.rv"
       ],
@@ -3093,6 +3144,7 @@
         "examples/spins/src/Commit.rv",
         "examples/spins/src/Empty.rv",
         "examples/spins/src/HoldField.rv",
+        "examples/spins/src/HoldPrecision.rv",
         "examples/spins/src/KeyValues.rv",
         "examples/spins/src/Keys.rv",
         "examples/spins/src/Limits.rv",
@@ -3109,7 +3161,8 @@
     "RSpinner": {
       "examples": [
         "examples/spinners/src/App.rv",
-        "examples/spinners/src/Delay.rv"
+        "examples/spinners/src/Delay.rv",
+        "examples/toast/src/Typography.rv"
       ],
       "gallery": [
         "apps/gallery/src/App.rv"
@@ -3421,6 +3474,7 @@
     },
     "RTag": {
       "examples": [
+        "examples/personas/src/Typography.rv",
         "examples/tag-picker/src/App.rv",
         "examples/tag-picker/src/Button.rv",
         "examples/tag-picker/src/Dismiss.rv",
@@ -3455,6 +3509,7 @@
       "examples": [
         "examples/cards/src/EdgeColumn.rv",
         "examples/fields/src/EditorColumn.rv",
+        "examples/fields/src/Typography.rv",
         "examples/tag-picker/src/App.rv",
         "examples/tag-picker/src/Button.rv",
         "examples/tag-picker/src/Directory.rv",
@@ -3472,6 +3527,7 @@
     "RTagPickerButton": {
       "examples": [
         "examples/cards/src/EdgeColumn.rv",
+        "examples/fields/src/Typography.rv",
         "examples/tag-picker/src/Button.rv",
         "examples/tag-picker/src/Directory.rv",
         "examples/tag-picker/src/PickerSample.rv"
@@ -3483,6 +3539,7 @@
       "examples": [
         "examples/cards/src/EdgeColumn.rv",
         "examples/fields/src/EditorColumn.rv",
+        "examples/fields/src/Typography.rv",
         "examples/tag-picker/src/App.rv",
         "examples/tag-picker/src/Button.rv",
         "examples/tag-picker/src/Directory.rv",
@@ -3501,6 +3558,7 @@
       "examples": [
         "examples/cards/src/EdgeColumn.rv",
         "examples/fields/src/EditorColumn.rv",
+        "examples/fields/src/Typography.rv",
         "examples/tag-picker/src/App.rv",
         "examples/tag-picker/src/Button.rv",
         "examples/tag-picker/src/Directory.rv",
@@ -3534,6 +3592,7 @@
       "examples": [
         "examples/cards/src/EdgeColumn.rv",
         "examples/fields/src/EditorColumn.rv",
+        "examples/fields/src/Typography.rv",
         "examples/tag-picker/src/App.rv",
         "examples/tag-picker/src/Button.rv",
         "examples/tag-picker/src/Directory.rv",
@@ -3552,6 +3611,7 @@
       "examples": [
         "examples/cards/src/EdgeColumn.rv",
         "examples/fields/src/EditorColumn.rv",
+        "examples/fields/src/Typography.rv",
         "examples/tag-picker/src/App.rv",
         "examples/tag-picker/src/Button.rv",
         "examples/tag-picker/src/Directory.rv",
@@ -3747,6 +3807,7 @@
         "examples/events/src/Feedback.rv",
         "examples/events/src/ValueWrite.rv",
         "examples/fields/src/App.rv",
+        "examples/fields/src/Rows.rv",
         "examples/inputs/src/Tabs.rv",
         "examples/textareas/src/App.rv",
         "examples/textareas/src/Resize.rv",
@@ -3800,7 +3861,8 @@
         "examples/toast/src/Live.rv",
         "examples/toast/src/Notice.rv",
         "examples/toast/src/NoticeColumn.rv",
-        "examples/toast/src/Timed.rv"
+        "examples/toast/src/Timed.rv",
+        "examples/toast/src/Typography.rv"
       ],
       "gallery": [
         "apps/gallery/src/App.rv"
@@ -3814,7 +3876,8 @@
         "examples/toast/src/Live.rv",
         "examples/toast/src/Notice.rv",
         "examples/toast/src/NoticeColumn.rv",
-        "examples/toast/src/Timed.rv"
+        "examples/toast/src/Timed.rv",
+        "examples/toast/src/Typography.rv"
       ],
       "gallery": [
         "apps/gallery/src/App.rv"
@@ -3838,7 +3901,8 @@
         "examples/toast/src/Live.rv",
         "examples/toast/src/Notice.rv",
         "examples/toast/src/NoticeColumn.rv",
-        "examples/toast/src/Timed.rv"
+        "examples/toast/src/Timed.rv",
+        "examples/toast/src/Typography.rv"
       ],
       "gallery": [
         "apps/gallery/src/App.rv"
@@ -3956,6 +4020,7 @@
     },
     "RTooltip": {
       "examples": [
+        "examples/popovers/src/TypeRow.rv",
         "examples/tooltips/src/App.rv",
         "examples/tooltips/src/Arrow.rv",
         "examples/tooltips/src/Controlled.rv",

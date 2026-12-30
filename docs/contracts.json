@@ -1865,7 +1865,12 @@
     "RDialogSurface": {
       "source": "crates/rufluent/src/RDialogSurface.rv",
       "rustImport": "use rufluent::views::RDialogSurface;",
-      "inputs": {},
+      "inputs": {
+        "ariaLabel": {
+          "type": "String",
+          "required": false
+        }
+      },
       "models": [],
       "slots": [
         "default"
@@ -4134,6 +4139,10 @@
       "source": "crates/rufluent/src/ROverlayDrawer.rv",
       "rustImport": "use rufluent::views::ROverlayDrawer;",
       "inputs": {
+        "ariaLabel": {
+          "type": "String",
+          "required": false
+        },
         "defaultOpen": {
           "type": "bool",
           "required": false
