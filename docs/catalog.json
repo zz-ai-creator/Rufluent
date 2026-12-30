@@ -1511,7 +1511,8 @@
     "RDivider": {
       "examples": [
         "examples/dividers/src/App.rv",
-        "examples/labels/src/Typography.rv"
+        "examples/labels/src/Typography.rv",
+        "examples/nav/src/Footer.rv"
       ],
       "gallery": [
         "apps/gallery/src/App.rv"
@@ -1786,6 +1787,7 @@
         "examples/nav/src/Drawer.rv",
         "examples/nav/src/DrawerDirection.rv",
         "examples/nav/src/Exclusive.rv",
+        "examples/nav/src/Footer.rv",
         "examples/nav/src/Hover.rv",
         "examples/nav/src/Locked.rv",
         "examples/nav/src/Small.rv",
@@ -2585,6 +2587,7 @@
         "examples/nav/src/CategoryMotion.rv",
         "examples/nav/src/Controlled.rv",
         "examples/nav/src/Exclusive.rv",
+        "examples/nav/src/Footer.rv",
         "examples/nav/src/Locked.rv",
         "examples/nav/src/Small.rv",
         "examples/nav/src/Split.rv",
@@ -2648,6 +2651,7 @@
       "examples": [
         "examples/nav/src/App.rv",
         "examples/nav/src/Controlled.rv",
+        "examples/nav/src/Footer.rv",
         "examples/nav/src/Small.rv"
       ],
       "gallery": [
@@ -2707,6 +2711,7 @@
         "examples/nav/src/Drawer.rv",
         "examples/nav/src/DrawerDirection.rv",
         "examples/nav/src/Exclusive.rv",
+        "examples/nav/src/Footer.rv",
         "examples/nav/src/Hover.rv",
         "examples/nav/src/Locked.rv",
         "examples/nav/src/NavLinks.rv",

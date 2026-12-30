@@ -335,6 +335,15 @@ Ruvis 最后一轮全特性定向测试 645 过、26 忽略，ui-core 111 过。
 - 实链宿主 `6b126040…`、七个库与 ICU 已核。原 8 档 1184 步，2288 框全同，平色峰 1，1560 区原门槛全部通过。整窗超 8 点 196113 → 10453 → 1524，峰 57。对上一版 52 帧逐字节不变，新增 4 点均为浅暗 1.25× 小按钮键盘焦点内角 (32,45)、(57,45)。保留原图和残差。
 - `target/rust/icon-targets-{x0g7poh6,b27012c1}` 首评与离线复算一致。证据 `target/rust/integration932/type1392/{post51-verified,new51}.json`，前者 SHA256 `a0bacad5b49e69c2b0ce110877de7992186bf3a667bc5fa7ffafe06698eb6f50`。导航分隔线单列。
 
+### 1413 RF-02 导航底部组合、分隔线与工具栏
+
+- 未结项分层。应用曾报告底部区域上移约 110px。用真实 React 9.75.0 两个 188px 栏、弹性占位、状态文字、末项及 384 → 604 → 264 → 384 视口核实。导航分隔线高 1px，普通分隔线与占位分配余量，高 105 → 215 → 45 → 105px，二者末项都距底 17px。无需覆盖内部类。未重建旧应用的完整层叠现场，不推断其原始归因。
+- 工具先行。新加 `nav_footer` 原始参考 `nav-footer-web-lPaFjI` 为双主题、四倍率、32 帧五连稳定图。首次 `h3w0ndhx` 全部 256 框相同，分数倍率 16 个导航和 4 个普通分隔线区域超限。工具栏原 `87mvqxf6` 在树长度断言终止，两个定位分隔线在最后一个按钮之后绘制。静态模板唯一时按模板顺序逐个核对，重复模板明确拒绝，不减少节点、断言和评分区。
+- Ruvis 以 Chrome 独立黑色单线板复现矩形边缘漏画。1.25× 应为 191 的相邻像素原为 255。首修 `aec7cbb` 与 Ruvue `f04bec8a` 后，真实 `ztcrch8g` 仍有 20 条。独立六行板定位到空 span 和 div 走不同视觉节点。Ruvis `589ab5a` 将文字盒的背景与单侧边框按同一逻辑轮廓绘制。混排回归首次在 1.25× (0,87) 发现视口最后一行被重复取整，改为保留根视口物理尺寸，增加末行末列实色断言。原测试未改。两阶段全特性专项各 513 过 28 忽略、409 过 22 忽略，ui-core 各 114、115 过，格式和严格 Clippy 过。未改 Skia。
+- Ruvue `eb2d0fca` 仅同步依赖，243 份文件与 CLI、样式契约核实。Rufluent 的 RDivider 恢复 Fluent 上边框和右边框语义、颜色和线宽令牌，保留默认回退。RNavDivider 的 flex-grow 保持 0。新增两份消费指引，使用说明共 11 份。目录、接口、设计审计及工具测试 346 项通过。
+- 三宿主均核实七库实链与 ICU。导航 `cti0kb0k` 初评和 `2y952kkf` 离线复核相同，128 步，256 框误差 0，288 区原门槛通过，平色峰 0。整窗超 8 点 8244 → 7716 → 21，无新增，剩余均在 1.25×，峰 20。横竖分隔线 `dividers-sgmgj6zo` 112 步 64 区峰 1，外部差异 0。工具栏 `toolbars-a_cue4yb` 四档 372 步 96 帧，76 框全同，4800 区峰 2。未编译 Gallery。
+- 记录位于 `target/rust/integration932/type1392`，含 `plate52.cjs`、`pre52.log`、`pre53.log`、`gate53-all.log`、`script53.log`、`fix53-*.log`、`areas53.json`。导航 `footer53.json` SHA256 `8e8d8b2e5da23150fa85f9d4b6a2c2f9bac90c5bb4436576aa4e331b2f254713`，关联组 `related53.json` SHA256 `d6b3f26b29c05b3e87d9d06b4256f015c3032cc2acb4a4e1e8750f84446e3182`。
+
 ## 核对资料
 
 - 本地审计底稿在 `target/rust/integration932/audit1387/`。定向复验的 `archive/receipt.json`、`gallery/receipt.json`、`picker/`、`widgets/`、`drawer/`、`disclosure/` 和各轮日志均在 `fix1388/`。早期失败保留，未用诊断回算代替首次结果。

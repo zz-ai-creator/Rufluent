@@ -15,7 +15,7 @@ TYPES = {
     "Strings": "Vec<String>", "StringPairs": "Vec<(String, String)>",
 }
 GUIDES = {"RDropdown", "RButton", "RIcon", "RNavItem", "RCheckbox", "RSwitch",
-          "RSearchBox", "RTableRow", "RTableHeaderCell"}
+          "RSearchBox", "RTableRow", "RTableHeaderCell", "RNavDivider", "RDivider"}
 LISTS = ("layout", "accessibility", "keyboard", "binding", "pitfalls", "composition")
 
 

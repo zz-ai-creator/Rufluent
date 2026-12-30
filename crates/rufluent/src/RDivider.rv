@@ -39,19 +39,35 @@ fn orientation(props: &Props) -> String {
   font-weight: var(--fontWeightRegular, 400);
   line-height: var(--lineHeightBase200, 16px);
   text-align: center;
-  color: light-dark(#424242,#d6d6d6);
-  --dividerStroke: light-dark(#e0e0e0,#525252);
+  color: var(--colorNeutralForeground2, light-dark(#424242,#d6d6d6));
+  --dividerStroke: var(--colorNeutralStroke2, light-dark(#e0e0e0,#525252));
 }
-[data-appearance="brand"] { color: light-dark(#0f6cbd,#479ef5); --dividerStroke: light-dark(#0f6cbd,#479ef5); }
-[data-appearance="subtle"] { color: light-dark(#616161,#adadad); --dividerStroke: light-dark(#f0f0f0,#3d3d3d); }
-[data-appearance="strong"] { color: light-dark(#242424,#ffffff); --dividerStroke: light-dark(#d1d1d1,#666666); }
-.rule { flex-grow: 1; min-width: 8px; height: 1px; background: var(--dividerStroke); }
+[data-appearance="brand"] {
+  color: var(--colorBrandForeground1, light-dark(#0f6cbd,#479ef5));
+  --dividerStroke: var(--colorBrandStroke1, light-dark(#0f6cbd,#479ef5));
+}
+[data-appearance="subtle"] {
+  color: var(--colorNeutralForeground3, light-dark(#616161,#adadad));
+  --dividerStroke: var(--colorNeutralStroke3, light-dark(#f0f0f0,#3d3d3d));
+}
+[data-appearance="strong"] {
+  color: var(--colorNeutralForeground1, light-dark(#242424,#ffffff));
+  --dividerStroke: var(--colorNeutralStroke1, light-dark(#d1d1d1,#666666));
+}
+.rule {
+  box-sizing: border-box;
+  flex-grow: 1;
+  min-width: 8px;
+  border-style: solid;
+  border-width: var(--strokeWidthThin, 1px) 0 0;
+  border-color: var(--dividerStroke);
+}
 .inset { padding: 0 12px; }
 .labeled { gap: 12px; }
 .vertical { flex-direction: column; width: auto; min-height: 20px; }
 .vertical.inset { padding: 0; margin: 12px 0; }
 .vertical.labeled { min-height: 84px; }
-.vertical .rule { min-width: 0; width: 1px; min-height: 8px; height: auto; }
+.vertical .rule { min-width: 0; min-height: 8px; border-width: 0 var(--strokeWidthThin, 1px) 0 0; }
 [data-align="start"] .first, [data-align="end"] .last { max-width: 8px; }
 .vertical[data-align="start"] .first, .vertical[data-align="end"] .last { max-height: 8px; }
 </style>

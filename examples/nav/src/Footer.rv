@@ -1,0 +1,38 @@
+<template>
+  <window width="400px" height="384px" title="Navigation footers">
+    <RFluentProvider>
+      <div class="rails">
+        <nav aria-label="Navigation separator" class="rail">
+          <RNav class="column">
+            <RNavItem value="home">Home</RNavItem>
+            <div class="spacer"/>
+            <span class="status">Local</span>
+            <RNavDivider/>
+            <RNavItem value="settings">Settings</RNavItem>
+          </RNav>
+        </nav>
+        <nav aria-label="Flexible separator" class="rail">
+          <RNav class="column">
+            <RNavItem value="files">Files</RNavItem>
+            <div class="spacer"/>
+            <span class="status">Online</span>
+            <RDivider appearance="strong"/>
+            <RNavItem value="profile">Profile</RNavItem>
+          </RNav>
+        </nav>
+      </div>
+    </RFluentProvider>
+  </window>
+</template>
+<script lang="rust">
+use rufluent::views::{RDivider, RFluentProvider, RNav, RNavDivider, RNavItem};
+#[derive(Default)]
+struct State {}
+</script>
+<style scoped>
+.rails { display: flex; box-sizing: border-box; height: 100vh; padding: 8px; gap: 8px; }
+.rail { display: flex; flex-direction: column; box-sizing: border-box; width: 188px; padding: 14px 6px 9px; overflow: auto; }
+.column { flex: 1; flex-shrink: 0; gap: 3px; }
+.spacer { flex: 1; }
+.status { padding: 12px 14px; }
+</style>

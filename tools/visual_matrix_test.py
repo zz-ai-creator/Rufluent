@@ -9,7 +9,20 @@ import unittest
 from unittest.mock import patch
 from subprocess import CompletedProcess
 
-from visual_matrix import VisualMatrix
+from visual_matrix import VisualMatrix, static_template_order
+
+
+class TemplateOrderTest(unittest.TestCase):
+    def test_positioned_separator_follows_buttons_only_in_paint_order(self):
+        painted = [{"template": 4, "role": "Toolbar"}, {"template": 9, "role": "Button"},
+                   {"template": 6, "role": "Separator"}]
+        self.assertEqual([n["role"] for n in static_template_order(painted)],
+                         ["Toolbar", "Separator", "Button"])
+        self.assertEqual(painted[-1]["role"], "Separator")
+
+    def test_repeated_template_requires_instance_matching(self):
+        with self.assertRaisesRegex(ValueError, "instance-aware"):
+            static_template_order([{"template": 4}, {"template": 4}])
 
 
 def fixture_host(root, key="fixture"):

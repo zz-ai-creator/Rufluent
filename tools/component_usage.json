@@ -1,4 +1,31 @@
 {
+  "RNavDivider": {
+    "example": "examples/nav/src/Footer.rv",
+    "layout": [
+      "A horizontal strong separator with flex-grow: 0 and 4px top and bottom margins. A flexible spacer before the footer receives the remaining height."
+    ],
+    "accessibility": ["The underlying RDivider exposes a horizontal separator."],
+    "keyboard": ["Navigation keys operate on the surrounding items. The separator has no key handler."],
+    "focus": "The separator does not participate in the tab order.",
+    "binding": ["No selection state or event binding is needed."],
+    "pitfalls": ["A plain RDivider shares free space with the spacer and can move the status text upward."],
+    "tokens": ["--colorNeutralStroke1", "--strokeWidthThin"],
+    "composition": ["Place RNavDivider between sections of RNav. Use RNavItem for the actions."]
+  },
+  "RDivider": {
+    "example": "examples/dividers/src/App.rv",
+    "layout": [
+      "Horizontal by default, with width 100% and flex-grow: 1. Vertical dividers use a 20px minimum height, or 84px with a label.",
+      "Inset uses 12px horizontal padding or 12px vertical margins. The label gap is 12px."
+    ],
+    "accessibility": ["The separator exposes its orientation. A default slot supplies its accessible label."],
+    "keyboard": ["Static separators have no key bindings."],
+    "focus": "Dividers do not take focus.",
+    "binding": ["Bind vertical and inset as booleans. Set appearance to default, strong, subtle or brand and align-content to start, center or end."],
+    "pitfalls": ["Use RNavDivider for a navigation separator that should not expand in a column."],
+    "tokens": ["--strokeWidthThin", "--colorNeutralStroke1", "--colorNeutralStroke2", "--colorNeutralStroke3", "--colorBrandStroke1", "--colorNeutralForeground1", "--colorNeutralForeground2", "--colorNeutralForeground3", "--colorBrandForeground1"],
+    "composition": ["Put the visible label in the default slot. Omit the slot for a plain rule."]
+  },
   "RDropdown": {
     "example": "examples/dropdowns/src/Narrow.rv",
     "layout": [

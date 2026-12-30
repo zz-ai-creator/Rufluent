@@ -7,6 +7,7 @@ import sys
 import tempfile
 
 from context_regions import frame_regions, add_context_margin
+from visual_matrix import static_template_order
 from PIL import Image, ImageChops
 
 if not __debug__:
@@ -43,7 +44,9 @@ def compare(theme, scale):
         assert data["ok"] and not proc.returncode, data["diagnostics"]
         return data
 
-    elements = invoke("tree")["elements"]
+    # Both fixtures are unrolled. Positioned separators may paint after
+    # the last button even though they precede it in the source tree.
+    elements = static_template_order(invoke("tree")["elements"])
     first = next(i for i,n in enumerate(elements) if n["role"] == "Toolbar")
     last = max(i for i,n in enumerate(elements) if n["role"] == "Button")
     nodes = [n for n in elements[first:last+1] if n["type"] in ("div", "button")]

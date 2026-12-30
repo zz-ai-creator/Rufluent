@@ -5,8 +5,8 @@
 | 编号 | 现状 | 后续责任 |
 | --- | --- | --- |
 | RF-01 | [窄栏定向复验](dropdown-narrow.zh-CN.md)通过，历史 938 条经两阶段清零 | 保留参考图自身的 8 次越界与阈值内残差 |
-| RF-02 | 图标占位、45px 按钮布局、命中与区域评分通过 | 导航分隔线组合另查 |
-| RF-03 | 已生成 260 个组件的接口索引，九个常用组件附接入说明 | Rufluent 核对实际示例，Ruvue 负责 inspect 的字段与诊断 |
+| RF-02 | 图标占位、45px 按钮、导航分隔线与弹性占位组合通过 | 旧应用整页上移原因仍待原样式证据 |
+| RF-03 | 已生成 260 个组件的接口索引，11 个常用组件附接入说明 | Rufluent 核对实际示例，Ruvue 负责 inspect 的字段与诊断 |
 | RF-04 | 表头错位已在应用侧关闭 | RvApp 保持业务选择器隔离 |
 | RF-05 | [复选与开关主题专项](audit-remediation.zh-CN.md)的 4160 区通过，原 646 条清零 | 整窗超 8 点为 693，未重复采集 |
 
@@ -38,9 +38,11 @@ Ruvue `6d6db1f9` 和 Ruvis `d9e9610` 的复验中，1800 个布局框仍在原�
 
 Ruvue `1b8e3ac0` 与 Ruvis `1051c74` 沿用原 104 帧和全部判据。此前主线还余 74 条，分别来自不透明边框与内阴影未共用轮廓，以及完整包围图标的圆角裁剪改变了路径抗锯齿。两项均在 Ruvis 修正。2288 个框完全相同，1560 区通过。整窗超 8 点从 10453 降到 1524，新增位置为 1.25× 小号按钮焦点态的四点。详见[审计台账](audit-remediation.zh-CN.md)第 1412 组。
 
+[底部导航示例](../examples/nav/src/Footer.rv)在等宽栏中使用同一个弹性占位。窗口高度从 384px 增至 604px 时，`RNavDivider` 保持 1px，前面的状态文字下移 220px。普通 `RDivider` 从 105px 增至 215px，同占位各分得 110px，状态文字只下移 110px。两侧末项都离窗口底部 17px。需要状态和末项一起贴底时使用前者。此例未覆盖内部类，未复现导航分隔线本身异常伸展。应用原页面仍需保留现场层叠样式才能归因。
+
 ## RF-03　按公开契约接入
 
-[组件目录](catalog.json)可查入口与模板引用。[接口索引](contracts.json)保留编译器导出的输入、事件参数和插槽。RDropdown、RButton、RIcon、RCheckbox、RSwitch、RSearchBox、RNavItem、RTableRow 和 RTableHeaderCell 另有 `usage` 及直接消费示例。以下按当前模板和 Rust 定义列出容易混淆的用法，沿用[组件事件规范](design.zh-CN.md)。
+[组件目录](catalog.json)可查入口与模板引用。[接口索引](contracts.json)保留编译器导出的输入、事件参数和插槽。RDropdown、RButton、RIcon、RCheckbox、RSwitch、RSearchBox、RNavItem、RNavDivider、RDivider、RTableRow 和 RTableHeaderCell 另有 `usage` 及直接消费示例。以下按当前模板和 Rust 定义列出容易混淆的用法，沿用[组件事件规范](design.zh-CN.md)。
 
 | 组件 | 绑定与参数 |
 | --- | --- |

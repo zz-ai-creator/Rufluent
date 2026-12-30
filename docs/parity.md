@@ -5327,6 +5327,26 @@ profiles of `lHZL7n`, 20 controlled steps and 18 inline steps. All
 changed relative to the older renderer. The eight button checks passed
 with the original thresholds.
 
+### Flexible navigation footers and separator coverage
+
+Run `node nav_footer.cjs` in tools/reference, then run
+`python -B tools/nav_footer.py <cli> git <reference-directory>` from the root.
+The two 188px navigation rails share the same spacing. At viewport heights
+384, 604, 264 and 384, the navigation separator stays 1 CSS px tall.
+The plain divider grows alongside a flexible spacer. Its heights are
+105, 215, 45 and 105 CSS px. Compare both status labels and all four
+buttons, both separator boxes, the viewport, and the regions with their
+4px margins. The last frame must match the first on the reference side.
+
+At Ruvis `589ab5a` and Ruvue `eb2d0fca`, the two themes and four scales
+matched 256 boxes. All 288 regions passed, including the 20 previously
+flagged separators. 21 pixels across the full frames exceeded 8, all at
+1.25× and all previously present. The existing horizontal and vertical
+divider cases passed with a peak of 1. The toolbar replay used the
+original `UJ6whm` references. Positioned separators were matched in
+static template order. All 19 initial nodes per profile, 372 steps and
+4,800 regions matched within the original thresholds.
+
 ### Outstanding comparisons after the toolbar retest
 
 These are the last observed failures across several host versions.
