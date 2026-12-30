@@ -45,6 +45,8 @@ def main():
     for name in ("cli", "renderer", "general", "composition"):
         parser.add_argument(name, type=Path)
     parser.add_argument("--recheck", type=Path)
+    parser.add_argument("--case", action="append", metavar="SUITE/NAME",
+                        help="Run one named scenario in all four profiles, e.g. general/held-editor. Repeatable.")
     parser.add_argument("--rebuild-options", action="store_true",
                         help="Change options-revision on every parent history update, as in the React fixture")
     parser.add_argument("--stable-references", type=Path, nargs=2, metavar=("GENERAL", "COMPOSITION"),
@@ -76,6 +78,10 @@ def main():
     actions = {}
     scales = {}
     plans = {}
+    selected = set(args.case or ())
+    if len(selected) != len(args.case or ()):
+        parser.error("Duplicate --case")
+    found = Counter()
     for tag, reference in (("general", args.general), ("compose", args.composition)):
         folder = matrix.out / tag
         folder.mkdir()
@@ -84,20 +90,35 @@ def main():
         if args.stable_references:
             stable = args.stable_references[0 if tag == "general" else 1]
             alternate = stable_control(reference, stable, folder, manifest, groups, tag == "compose")
-            stable_refs.update({tag + "-" + job["id"]: alternate[job["id"]] for job in groups["regular"]})
         # Only the regular jobs target the editable entry. Disabled uses a different template.
         for job in groups["regular"]:
             name = job["id"]
+            profile = f'{job["theme"]}-{job["scale"]}-'
+            assert name.startswith(profile)
+            case = tag + "/" + name.removeprefix(profile)
+            if selected and case not in selected:
+                continue
+            found[case] += 1
             key = tag + "-" + name
+            if args.stable_references:
+                stable_refs[key] = alternate[name]
             scales[key] = job["scale"]
             actions[key] = read(folder / (name + ".json"))
             matrix.add(key, job["theme"], job["scale"], actions[key], job["motion"])
             refs[key] = rows[name]
+    if selected - found.keys():
+        parser.error(f"Unknown editable scenarios: {sorted(selected - found.keys())}")
+    assert found and all(count == 4 for count in found.values())
+    expected_states = sum(len(rows) for rows, _, _ in refs.values())
+    if not selected:
+        assert (len(refs), expected_states) == (164, 1328)
     if args.recheck:
         assert read(matrix.root / "references.json") == plans
     write(matrix.out / "references.json", plans)
     report = matrix.report
     report["rebuildOptions"] = args.rebuild_options
+    if selected:
+        report["selection"] = sorted(selected)
     report.update(finalDom={"cases": {}}, timing={"earlyOnly": [], "lateOnly": [], "both": []})
     if stable_refs:
         assert stable_refs.keys() == refs.keys()
@@ -117,7 +138,7 @@ def main():
     for target in ([report, control] if stable_refs else [report]):
         summarize(target)
         target["measured"] = sum(len(case["states"]) for case in target["cases"].values())
-        assert (len(target["cases"]), target["measured"]) == (164, 1328)
+        assert target["cases"].keys() == refs.keys() and target["measured"] == expected_states
         target["byField"] = dict(Counter(issue[2] for issue in target["issues"]))
         print("original" if target is report else "stable", target["byField"],
               {key: len(v) for key, v in target["timing"].items()})

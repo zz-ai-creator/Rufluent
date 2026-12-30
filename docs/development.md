@@ -1606,6 +1606,8 @@ To check whether the first frame observer reads the options too early, use the d
 python -B tools/combobox_timing.py <cli> <ruvis> <general-reference> <composition-reference>
 ```
 
+For a targeted run, append `--case general/held-editor` or repeat `--case` with other exact `general/NAME` or `compose/NAME` keys from the corresponding steps files. Each selected scenario still runs in all four profiles. Supply the same selection when checking the saved trace.
+
 The tool adds a second DOM read to an isolated copy of the editable fixture. It runs 164 paths in one host, including both themes and scales. The disabled entry remains in the full interleave suite. The second read uses a 1 ms timer within the existing 32 ms wait. It reads mounted options and the raw active descendant independently of visible accessibility nodes. The report keeps the original checks and lists differences at the first read, second read or both under `timing`. The second read cannot erase an earlier failure. Append `--recheck <run-directory>` to rescore the saved matrix without a build.
 
 The Interleave example changes `options-revision` when the parent logs input, an open state change or a selection. React recreates the option elements on these updates. The timing tool keeps this binding with `--rebuild-options` and removes it in its default static copy. Pass the original mode to `--recheck` since each source has a distinct hash.
