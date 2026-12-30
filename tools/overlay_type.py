@@ -12,11 +12,11 @@ SURFACES = {
 }
 
 
-def collect(matrix):
+def collect(matrix, variants):
     cases = {}
     for theme in ("light", "dark"):
         for scale in (1, 2):
-            for kind, column in [("Counts", 0)] + [(k,c) for c in range(2) for k in SURFACES]:
+            for kind, column in variants:
                 key = f"{theme}-{scale}-{kind}-{column}"
                 source = matrix.args.reference / (key + ".json")
                 data = json.loads(source.read_bytes())
@@ -57,9 +57,14 @@ def boxes(elements, kind):
     return [n["layoutBounds"] for n in nodes if n["role"] == role and n["label"] == name]
 
 
-def run():
-    matrix = VisualMatrix("popovers", prefix="overlay-type")
-    cases = collect(matrix)
+def run(*, shadows=False):
+    matrix = VisualMatrix("popovers", prefix="overlay-shadow" if shadows else "overlay-type")
+    if shadows:
+        # These use blurred box shadows. Tooltip and Popover use filter effects.
+        variants = [(k, c) for c in range(2) for k in ("MenuPopover", "DialogSurface", "OverlayDrawer")]
+    else:
+        variants = [("Counts", 0)] + [(k, c) for c in range(2) for k in SURFACES]
+    cases = collect(matrix, variants)
     results = matrix.run(source="examples/popovers/src/Typography.rv")
     issues = matrix.report["issues"]
     for key,(source,kind,scale,rows,count) in cases.items():

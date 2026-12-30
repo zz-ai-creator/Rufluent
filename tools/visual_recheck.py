@@ -38,7 +38,7 @@ DIRECT = (
     "editor_tabs", "picker_tabs", "select_tabs", "textarea_drag", "textarea_resize",
     "comboboxes", "combobox_multiple", "combobox_revision", "combobox_selection_changes",
     "composition_prevent", "spin_precision", "form_type", "feedback_type", "nav_type", "overlay_type",
-    "card_header", "form_rows",
+    "card_header", "form_rows", "overlay_shadow",
 )
 SUITES = {name: (name,) for name in DIRECT}
 SUITES.update({
