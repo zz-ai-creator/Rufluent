@@ -10,9 +10,13 @@ struct State {}
 </script>
 <style scoped>
 .menuPanel {
+  /* Anchoring sets the resting coordinates. Fluent slides the same element
+     independently of its positioning transform. */
+  transform: translate(0, 0);
+  --menu-slide-x: 0px;
   --menu-slide-y: -10px;
-  animation: enterMenu 400ms cubic-bezier(0,0,0,1);
-  will-change: transform;
+  animation: enterMenu 400ms cubic-bezier(0,0,0,1) forwards;
+  overflow-x: hidden;
   display: flex;
   flex-direction: column;
   box-sizing: border-box;
@@ -32,21 +36,18 @@ struct State {}
 .submenu {
   --menu-slide-x: -10px;
   --menu-slide-y: 0px;
-  animation: enterSubmenu 400ms cubic-bezier(0,0,0,1);
 }
 .submenu:dir(rtl), .submenu.flipped { --menu-slide-x: 10px; }
 .submenu.flipped:dir(rtl) { --menu-slide-x: -10px; }
 .submenu.above { --menu-slide-x: 0px; --menu-slide-y: 10px; }
 @keyframes enterMenu {
-  from { opacity: 0; transform: translateY(var(--menu-slide-y)); }
-  to { opacity: 1; transform: translateY(0px); }
+  from { opacity: 0; translate: var(--menu-slide-x) var(--menu-slide-y); }
+  to { opacity: 1; translate: 0px 0px; }
 }
-@keyframes enterSubmenu {
-  from { opacity: 0; transform: translate(var(--menu-slide-x), var(--menu-slide-y)); }
-  to { opacity: 1; transform: translate(0px, 0px); }
+@media (resolution > 1dppx) {
+  .menuPanel { transform: translate3d(0, 0, 0); }
 }
 @media (prefers-reduced-motion: reduce) {
-  .menuPanel { animation: enterMenu 1ms cubic-bezier(0,0,0,1); }
-  .submenu { animation: enterSubmenu 1ms cubic-bezier(0,0,0,1); }
+  .menuPanel { animation-duration: 1ms; }
 }
 </style>

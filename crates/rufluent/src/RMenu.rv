@@ -167,5 +167,5 @@ impl State {
 </script>
 <style scoped>
 .layer { overflow: visible; }
-.anchor { display: flex; flex-direction: column; position: relative; }
+.anchor { display: flex; flex-direction: column; }
 </style>
