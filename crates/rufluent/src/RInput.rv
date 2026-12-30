@@ -47,6 +47,10 @@ struct Models { model_value: Option<String> }
 <style scoped src="./editor.css"></style>
 <style scoped>
 .field { width: auto; min-height: 32px; }
+.field:not(.disabled):not(.invalid):not(.darker):not(.lighter):hover:not(:focus-within):not(:active) {
+  border-color: var(--colorNeutralStroke1Hover, light-dark(#c7c7c7,#757575));
+  border-bottom-color: var(--colorNeutralStrokeAccessibleHover, light-dark(#575757,#bdbdbd));
+}
 .editor { width: auto; min-height: 0; height: auto; align-self: stretch; padding: 0 12px; }
 .small { min-height: 24px; }
 .large { min-height: 40px; }

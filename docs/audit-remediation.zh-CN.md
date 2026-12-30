@@ -448,6 +448,11 @@ Ruvis 最后一轮全特性定向测试 645 过、26 忽略，ui-core 111 过。
 - 复用 1427 的表单宿主 `d073754b…`，无键盘焦点依次移入、移出六个字段。React 9.75.0 另查真实 hover 目标，浅暗两倍率共 48 帧，每帧五次取图相同。首次评分及重算均为 192 步、288 框边差 0，624 区中 8 条超限。四档各有普通输入框与下沿两个重叠区域，912 个平色点峰 16。原生 Name 悬停仍为默认描边，责任归 Rufluent。
 - 保留 `field-hover-web-LmZ3LB`、`field-hover-amnqfrz1` 与 `type1392/verificationhover97.json`（287a9f64…）。工具测试 349 项、目录、接口和设计检查通过。
 
+### 1429 普通输入框的悬停颜色
+
+- RInput 的可用非填充外框在未持焦、未按下且有效时使用 NeutralStroke1Hover 和 NeutralStrokeAccessibleHover，保留已验证的焦点、填充、禁用和错误状态规则。没有新增输入事件或绘制补偿。
+- Ruvue `b767b7c4` 与 Ruvis `88e84a9` 同一表单宿主两组共 576 步、124 帧、744 框、1,612 区、2,356 个平色采样，均过原门槛，框与平色峰 0。未持焦组 8 → 0，超 8 点 7,368 → 468，持焦组仍为 4,980 点，两组均无新增位置。实链、ICU、离线复算、目录、接口、设计检查与工具 349 项通过。见 `type1392/verificationhover98-pointer98.json`（1997180b…）。
+
 ## 核对资料
 
 - 本地审计底稿在 `target/rust/integration932/audit1387/`。定向复验的 `archive/receipt.json`、`gallery/receipt.json`、`picker/`、`widgets/`、`drawer/`、`disclosure/` 和各轮日志均在 `fix1388/`。早期失败保留，未用诊断回算代替首次结果。
