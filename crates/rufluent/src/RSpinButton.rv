@@ -79,6 +79,8 @@ struct Hold {
     pointer_id: i32,
     initial: Option<f64>,
     increment: f64,
+    min: Option<f64>,
+    max: Option<f64>,
     requested: Option<f64>,
     elapsed: f64,
     delay: f64,
@@ -171,11 +173,11 @@ impl State {
         let previous = self.pointer_value.take();
         let start = self.draft.as_deref().and_then(crate::spin::parse_draft)
             .or(previous).or_else(|| self.current(props)).or(props.min).unwrap_or(0.0);
-        self.apply(Self::bounded(start + amount, props), props)
+        self.apply(Self::bounded(start + amount, props.min, props.max), props)
     }
-    fn bounded(mut next: f64, props: &Props) -> f64 {
-        if let Some(min) = props.min { next = next.max(min); }
-        if let Some(max) = props.max { next = next.min(max); }
+    fn bounded(mut next: f64, min: Option<f64>, max: Option<f64>) -> f64 {
+        if let Some(min) = min { next = next.max(min); }
+        if let Some(max) = max { next = next.min(max); }
         next
     }
     fn begin(&mut self, direction: f64, pointer_id: i32, props: &Props, tasks: &mut Tasks<Self>) -> Vec<Emit> {
@@ -183,6 +185,7 @@ impl State {
         let mut events = self.commit(props);
         self.hold = Some(Hold {
             pointer_id, initial, increment: direction * props.step.unwrap_or(1.0),
+            min: props.min, max: props.max,
             requested: self.pointer_value.or_else(|| self.current(props)),
             elapsed: 0.0, delay: 300.0,
         });
@@ -192,9 +195,10 @@ impl State {
     fn repeat(&mut self, props: &Props, tasks: &mut Tasks<Self>) -> Vec<Emit> {
         let Some(mut hold) = self.hold.take() else { return vec![]; };
         if props.disabled.unwrap_or(false) || props.read_only.unwrap_or(false) { return vec![]; }
-        // Keep the step from pointer down, but respect current bounds on every request.
-        let start = hold.requested.or(props.min).unwrap_or(0.0);
-        let next = Self::bounded(start + hold.increment, props);
+        // Fluent's repeat callback retains the step and limits of this press.
+        // A parent render can still change the value used as its starting point.
+        let start = hold.requested.or(hold.min).unwrap_or(0.0);
+        let next = Self::bounded(start + hold.increment, hold.min, hold.max);
         if !next.is_finite() { return vec![]; }
         let from_empty = hold.requested.is_none();
         // Returning to the original value suppresses this tick only. A later

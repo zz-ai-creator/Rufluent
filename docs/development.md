@@ -206,6 +206,7 @@ python -B tools/spin_calls.py <cli> <ruvis> <timers> <pointer> <limit> <leave>
 
 ```sh
 python -B tools/spin_hold.py <cli> <ruvis> <timers> <pointer> --with-limit <limit>
+python -B tools/spin_hold.py <cli> <ruvis> <timers> <pointer> --nested <spin_nested.cjs output>
 python -B tools/partial_raster.py --group <reference> <native> <probe-1> --group <reference> <native> <probe-2>
 ```
 
@@ -713,7 +714,9 @@ An uncontrolled editor with a number ignores `display-value`. With `default-empt
 
 The editor keeps draft text until Enter or blur. Escape restores the last committed value. Arrow keys step within the bounds. Home and End use the corresponding bound when present. The two pointer buttons are outside sequential focus. The parent can reject an update by retaining its bound value. Holding a step button starts repeating after 300 ms and accelerates. While the pointer stays down, repeats can request the same bound again. Moving off the button or releasing it stops the timer. The React reference can continue after release over a newly disabled button. When the parent rejects a pointer request, the next press continues from the last proposed value. A request equal to the unchanged bound value emits nothing and leaves the proposal in place. Editing or changing props resets this pointer state. Escape restores the displayed text, but the raw aria-valuenow attribute can retain the draft until the bound number changes. When present, the accessible number is constrained by the bounds.
 
-For editable spins, Page Up and Page Down cancel page scrolling. Arrow keys keep their native caret movement. With local state, a step that changes the number updates the live editor and its raw `aria-valuenow` before the document listener runs. A controlled editor waits for the parent. Its bubbling listener can still read the old value even when the parent accepts the step.
+Each press keeps its initial step and limits for repeat requests. A parent update can change the starting value for the next tick. If the range narrows while the button is held, the buttons reflect the new range immediately, but the next press is the first to use it for stepping. A controlled parent can reject requests outside the new range.
+
+For editable spins, Page Up and Page Down cancel page scrolling. Arrow keys keep their native caret movement. A controlled editor waits for the parent. Its bubbling listener can still read the old value even when the parent accepts the step.
 
 Enable `text-commit` when the parent parses typed input. On Enter or blur, a changed draft goes to `@update:display-value` with whitespace and units intact. Clearing the text sends an empty string. The commit emits no additional numeric request. Update `:value` to accept the draft or keep the previous value to reject it. Steps still use `@update:value`. A local editor parses valid drafts for its own display. See the [text commit example](../examples/spins/src/Commit.rv).
 

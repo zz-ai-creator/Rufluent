@@ -206,6 +206,7 @@ python -B tools/spin_calls.py <CLI> <Ruvis> <计时参考> <指针参考> <限�
 
 ```sh
 python -B tools/spin_hold.py <CLI> <Ruvis> <计时参考> <指针参考> --with-limit <限值参考>
+python -B tools/spin_hold.py <CLI> <Ruvis> <计时参考> <指针参考> --nested <spin_nested.cjs 输出目录>
 python -B tools/partial_raster.py --group <参考> <原生> <诊断一> --group <参考> <原生> <诊断二>
 ```
 
@@ -654,7 +655,9 @@ python tools/inputs.py ../Ruvue/target/debug/ruvue.exe git <reference> --textare
 
 输入框保留编辑中的文本，按 Enter 或移出焦点时提交，按 Escape 恢复上次提交值。方向键在边界内步进，设置上下限后可使用 Home 和 End。Tab 跳过两个步进按钮。父组件可保留原值来拒绝更新。长按按钮 300 毫秒后开始连续步进并逐渐加速。到达边界后继续按住可重复请求同一边界值。指针移出或松开时停止计时。React 参考实现在按钮刚变为禁用时松开仍可能继续请求。父组件拒绝指针请求后，再次按下会从上次请求的值继续步进。若新值等于未改变的绑定值，则不发送更新并保留上次请求的位置。开始编辑或属性变更会重置该位置。Escape 恢复显示文本，原始 aria-valuenow 属性可保留草稿，直到绑定数值改变。无障碍树中的数值受上下限约束。
 
-可写数字框会阻止 Page Up 与 Page Down 滚动页面，方向键保留编辑框的默认光标移动。非受控框步进后若实际数值有变，会在文档监听器运行前更新实时文字和 `aria-valuenow` 原始属性。受控框等待父级确认。即使父级接受，文档冒泡时也可能读到旧值。
+一次长按中的重复请求沿用按下时的步长和上下限。父级更新数值可以改变下一次步进的起点。若长按中途缩窄范围，按钮立即反映新范围，下一次按下才按新范围步进。受控父级可拒绝超出新范围的请求。
+
+可写数字框会阻止 Page Up 与 Page Down 滚动页面，方向键保留编辑框的默认光标移动。受控框等待父级确认。即使父级接受，文档冒泡时也可能读到旧值。
 
 若要由父组件解析输入，请开启 `text-commit`。用户改动草稿并按 Enter 或移出焦点时，`@update:display-value` 会收到保留空白和单位的原文，包括清空后的空字符串。此时不会因解析草稿再发数值请求。父组件可以更新 `:value` 接受输入，也可以保留原值。步进仍用 `@update:value`。非受控框会自行解析有效草稿以更新本地显示。见[文本提交示例](../examples/spins/src/Commit.rv)。
 
