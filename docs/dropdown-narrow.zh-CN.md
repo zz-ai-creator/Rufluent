@@ -37,4 +37,8 @@
 
 Ruvis `7a7e69f` 与 Ruvue `0d70ac8c` 的 242 份内置源逐项核同。三组共用窄下拉入口、锁和宿主键 `59e80071…`。默认组可执行文件摘要为 `3546f42e…`，后两组使用重链接的 `f57772ba…`。分别在采集时核验可执行文件、ICU 和七份实际链接库。原始 108 图及补充 108 图与新标注采集分别逐张同哈希。三组离线重评分与各自的首次报告、区域逐项一致。
 
-本机证据在 `target/rust/integration932/narrow1389/`。查看 `completion.json`、`strict/totals.json`、`strict/narrow-over8.jsonl.gz`、`default-fixed/summary.json` 和 `rescore9.log`。历史失败和原始参考仍在原处。复查仅使用窄下拉宿主，无需构建 Gallery。
+## 圆角填充和编辑器修复后的确认
+
+Ruvis `c277e4c` 将无边框圆角填充的小数边界纳入绘制命令缓存。选项背景也使用圆角，故在 Ruvue `1aa8e386` 下按原命令定向确认。宿主 `d6efec19…` 的实际可执行文件 SHA-256 为 `6696e2ae35f0b4292e26395a4d06a07f24c5cd83cff856bf4cf25366c86875f5`。已核对链接库和 242 份内置源。438 步、108 帧、1,476 个区域、1,800 个框，原生严格差异仍为 0。每个画面的 RGB 与上一轮通过的默认组完全相同，离线复评分与本次首次报告一致。显式两组沿用各自原记录。
+
+本机证据在 `target/rust/integration932/narrow1389/`。查看 `completion.json`、`strict/totals.json`、`strict/narrow-over8.jsonl.gz`、`default-fixed/summary.json`、`rescore9.log` 和 `n11.json`。历史失败和原始参考仍在原处。复查仅使用窄下拉宿主，无需构建 Gallery。
