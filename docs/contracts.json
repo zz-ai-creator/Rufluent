@@ -1444,6 +1444,34 @@
             "Vec<String>"
           ]
         }
+      },
+      "usage": {
+        "example": "examples/comboboxes/src/ControlledEdge.rv",
+        "layout": [
+          "The root has a 250px minimum width. The popup has a separate 250px default width."
+        ],
+        "accessibility": [
+          "Supply aria-label for the editor. Keep option keys unique. The input tracks the active option with aria-activedescendant."
+        ],
+        "keyboard": [
+          "ArrowDown opens the list. Enter selects an enabled active option. Escape closes the list. Tab in multiselect mode moves focus without selecting."
+        ],
+        "focus": "The input owns editing focus. The expand button has its own tab stop by default. Use expand-icon-tab-index to configure it.",
+        "binding": [
+          "Bind selected-options to a Vec<String> for controlled keys. Use default-selected-options to seed local keys. The optional value controls the editor text and takes precedence over a draft or a derived caption.",
+          "@option-select receives the option key and proposed keys. When accepting a replacement that may have the same keys, increment selection-revision. Keep it unchanged when rejecting or keeping the original collection."
+        ],
+        "pitfalls": [
+          "Equal Rust vectors cannot identify a replacement by value. Changing selection-revision on unrelated renders can reset the derived caption.",
+          "options-revision tracks replacement of the available options for automatic activation. It does not track selected keys."
+        ],
+        "tokens": [
+          "--fontFamilyBase",
+          "--fontSizeBase300"
+        ],
+        "composition": [
+          "Use ROption in the default slot. In multiselect mode the input holds the search text and the options show selection."
+        ]
       }
     },
     "RComboboxProvider": {

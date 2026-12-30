@@ -344,6 +344,12 @@ Ruvis 最后一轮全特性定向测试 645 过、26 忽略，ui-core 111 过。
 - 三宿主均核实七库实链与 ICU。导航 `cti0kb0k` 初评和 `2y952kkf` 离线复核相同，128 步，256 框误差 0，288 区原门槛通过，平色峰 0。整窗超 8 点 8244 → 7716 → 21，无新增，剩余均在 1.25×，峰 20。横竖分隔线 `dividers-sgmgj6zo` 112 步 64 区峰 1，外部差异 0。工具栏 `toolbars-a_cue4yb` 四档 372 步 96 帧，76 框全同，4800 区峰 2。未编译 Gallery。
 - 记录位于 `target/rust/integration932/type1392`，含 `plate52.cjs`、`pre52.log`、`pre53.log`、`gate53-all.log`、`script53.log`、`fix53-*.log`、`areas53.json`。导航 `footer53.json` SHA256 `8e8d8b2e5da23150fa85f9d4b6a2c2f9bac90c5bb4436576aa4e331b2f254713`，关联组 `related53.json` SHA256 `d6b3f26b29c05b3e87d9d06b4256f015c3032cc2acb4a4e1e8750f84446e3182`。
 
+### 1414 受控组合框的等值替换
+
+- 历史 `multi1242/controlset5.json` 的 sameControlled 在 Enter、ArrowDown、Escape 三步各有值、显示文本与选区差异，共 9 条。原始记录保留。独立核对同一参考下的两组各 28 场，显式传递选中集合的版本后该组 9→0，其余 27 场逐状态一致。本轮仅复算旧数据。
+- 另核 16 场受控对照共 228 态。选中键均为 B，父级接受新集合时 React 显示 Blue，选区 [4,4]。复用原集合或拒绝选择时文字为空，选区 [0,0]。Fluent 的 useComboboxBaseState 按 selectedOptions 引用更新派生值。Ruvue 以 Scalar::Strings 传值，生成解码器克隆 Vec，无法从相同的内容推断父级是否替换了数组。此差异限于依赖引用身份的受控更新，无 Ruvis 绘制改动。
+- Rufluent 公开说明 selection-revision 的用法，区分候选项集合与选中集合的更新。接口索引 260 项、接入说明 12 份，目录、设计审计和工具测试 346 项通过。复算见 `target/rust/integration932/type1392/identity54.json`（50084c96）。
+
 ## 核对资料
 
 - 本地审计底稿在 `target/rust/integration932/audit1387/`。定向复验的 `archive/receipt.json`、`gallery/receipt.json`、`picker/`、`widgets/`、`drawer/`、`disclosure/` 和各轮日志均在 `fix1388/`。早期失败保留，未用诊断回算代替首次结果。

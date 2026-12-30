@@ -6,7 +6,7 @@
 | --- | --- | --- |
 | RF-01 | [窄栏定向复验](dropdown-narrow.zh-CN.md)通过，历史 938 条经两阶段清零 | 保留参考图自身的 8 次越界与阈值内残差 |
 | RF-02 | 图标占位、45px 按钮、导航分隔线与弹性占位组合通过 | 旧应用整页上移原因仍待原样式证据 |
-| RF-03 | 已生成 260 个组件的接口索引，11 个常用组件附接入说明 | Rufluent 核对实际示例，Ruvue 负责 inspect 的字段与诊断 |
+| RF-03 | 已生成 260 个组件的接口索引，12 个常用组件附接入说明 | Rufluent 核对实际示例，Ruvue 负责 inspect 的字段与诊断 |
 | RF-04 | 表头错位已在应用侧关闭 | RvApp 保持业务选择器隔离 |
 | RF-05 | [复选与开关主题专项](audit-remediation.zh-CN.md)的 4160 区通过，原 646 条清零 | 整窗超 8 点为 693，未重复采集 |
 
@@ -42,11 +42,12 @@ Ruvue `1b8e3ac0` 与 Ruvis `1051c74` 沿用原 104 帧和全部判据。此前�
 
 ## RF-03　按公开契约接入
 
-[组件目录](catalog.json)可查入口与模板引用。[接口索引](contracts.json)保留编译器导出的输入、事件参数和插槽。RDropdown、RButton、RIcon、RCheckbox、RSwitch、RSearchBox、RNavItem、RNavDivider、RDivider、RTableRow 和 RTableHeaderCell 另有 `usage` 及直接消费示例。以下按当前模板和 Rust 定义列出容易混淆的用法，沿用[组件事件规范](design.zh-CN.md)。
+[组件目录](catalog.json)可查入口与模板引用。[接口索引](contracts.json)保留编译器导出的输入、事件参数和插槽。RDropdown、RCombobox、RButton、RIcon、RCheckbox、RSwitch、RSearchBox、RNavItem、RNavDivider、RDivider、RTableRow 和 RTableHeaderCell 另有 `usage` 及直接消费示例。以下按当前模板和 Rust 定义列出容易混淆的用法，沿用[组件事件规范](design.zh-CN.md)。
 
 | 组件 | 绑定与参数 |
 | --- | --- |
 | [RDropdown](../crates/rufluent/src/RDropdown.rv) | 必填 `aria-label`。`@option-select` 接收 `String` 和 `Vec<String>`，与 `@open-change` 的 `bool` 分开 |
+| [RCombobox](../examples/comboboxes/src/ControlledEdge.rv) | 父级接受新的选中集合时，即使键相同也要递增 `:selection-revision`。拒绝请求或继续使用原集合时保持不变。`options-revision` 单独表示候选项集合的替换 |
 | [RCheckbox](../examples/checkboxes/src/ChoiceColumn.rv)、[RSwitch](../examples/switches/src/App.rv) | 受控用 `:checked` 与 `@update:checked`，处理器接收 `bool`。非受控初值用 `default-checked`。复选框半选另用 `indeterminate` |
 | [RSearchBox](../crates/rufluent/src/RSearchBox.rv) | `v-model` 更新字符串。指定唯一 `input-id`，在已挂载且允许搜索时用 `tasks.host().document().get_element_by_id(...)` 找到真实输入框，再对返回的元素调用 `focus()` |
 | [RNavItem](../crates/rufluent/src/RNavItem.rv) | `value` 是导航标识，`@click` 转发 `PointerEvent`。读取 `rustAbi.eventObjects`，避免把通用事件字段当作路由参数 |

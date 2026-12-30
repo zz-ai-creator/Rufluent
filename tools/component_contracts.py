@@ -14,7 +14,7 @@ TYPES = {
     "Int": "i32", "Bool": "bool", "String": "String", "F64": "f64", "F32": "f32",
     "Strings": "Vec<String>", "StringPairs": "Vec<(String, String)>",
 }
-GUIDES = {"RDropdown", "RButton", "RIcon", "RNavItem", "RCheckbox", "RSwitch",
+GUIDES = {"RDropdown", "RCombobox", "RButton", "RIcon", "RNavItem", "RCheckbox", "RSwitch",
           "RSearchBox", "RTableRow", "RTableHeaderCell", "RNavDivider", "RDivider"}
 LISTS = ("layout", "accessibility", "keyboard", "binding", "pitfalls", "composition")
 
