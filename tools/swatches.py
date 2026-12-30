@@ -16,7 +16,8 @@ if not __debug__:
 cli, renderer, reference = map(Path, sys.argv[1:4])
 sizes = sys.argv[4:] == ["--sizes"]
 grid = sys.argv[4:] == ["--grid"]
-media = sys.argv[4:] == ["--media"]
+brand = sys.argv[4:] == ["--brand"]
+media = brand or sys.argv[4:] == ["--media"]
 assert sizes or media or grid or not sys.argv[4:]
 out = Path(tempfile.mkdtemp(dir="target/rust", prefix="swatch-sizes-" if sizes else "swatch-media-" if media else "swatch-grid-" if grid else "swatches-")).resolve()
 print(out, flush=True)
@@ -25,6 +26,7 @@ actions = ["start","Tab","Tab","ArrowRight","ArrowRight","Space","ArrowLeft","En
 if grid: actions = ["start","Tab","Tab","ArrowRight","ArrowDown","Space","ArrowRight","ArrowRight","ArrowUp","Enter","Home","End","ArrowLeft","Tab","Shift+Tab",[39,120],"down","up",[76,40],"down","up"]
 if media: actions = ["start","Tab","Tab","ArrowRight","Space","ArrowRight","Enter","ArrowLeft","ArrowLeft","Space","Tab","Shift+Tab",[69,86],"down","up",[102,86],"down","up",[76,40],"down","up"]
 if sizes: actions = ["start","Tab","Tab","ArrowRight","Enter","Tab","ArrowRight","Space","Tab","Shift+Tab",[34,82],"down","up",[56,82],"down","up",[40,124],"down","up",[76,40],"down","up"]
+if brand: actions.extend([[38,86],"down","up",[134,86],[76,40]])
 jobs = []
 references = {}
 
@@ -42,6 +44,7 @@ for theme in ("light", "dark"):
             print(f"{key} is a raster diagnostic. Use partial_raster.py or swatch_repaint.py.", file=sys.stderr)
             sys.exit(2)
         assert web["version"] == "9.75.0" and len(web["states"]) == len(actions)
+        assert web.get("brand", False) == brand
         assert [s["action"] for s in web["states"]] == actions
         references[key] = web["states"]
         steps = []
@@ -137,6 +140,7 @@ def compare(key, scale, steps):
     print(key,metrics["steps"],metrics["maxEdge"],len(report["issues"]),flush=True)
 
 
-for job, steps in zip(jobs, run(jobs,"matrix",*(["examples/swatches/src/Sizes.rv"] if sizes else ["examples/swatches/src/Grid.rv"] if grid else ["examples/swatches/src/Media.rv"] if media else [])), strict=True):
+entry = "Brand" if brand else "Sizes" if sizes else "Grid" if grid else "Media" if media else None
+for job, steps in zip(jobs, run(jobs,"matrix",*([f"examples/swatches/src/{entry}.rv"] if entry else [])), strict=True):
     compare(job["id"], job["scale"], steps)
 sys.exit(int(bool(report["issues"])))

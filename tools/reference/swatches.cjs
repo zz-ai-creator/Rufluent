@@ -6,7 +6,8 @@ const version=require('./node_modules/@fluentui/react-components/package.json').
 assert.equal(version,'9.75.0')
 const code=require('esbuild').buildSync({entryPoints:['swatches.jsx'],bundle:true,write:false}).outputFiles[0].text
 const grid=process.argv[2]==='--grid'
-const media=process.argv[2]==='--media'
+const brand=process.argv[2]==='--brand'
+const media=brand||process.argv[2]==='--media'
 const sizes=process.argv[2]==='--sizes'
 const restore=process.argv[3]==='--restore-frame'
 const restoreAt=restore && process.argv.length===5?Number(process.argv[4]):null
@@ -48,6 +49,7 @@ async function run(){
       await page.evaluate(value=>window.grid=value,grid)
       if(sizes)await page.evaluate(()=>window.sizes=true)
       if(media){
+        if(brand)await page.evaluate(()=>window.brand=true)
         await page.route('https://fixtures.invalid/bands.svg',route=>route.fulfill({path:'../../examples/images/src/bands.svg',contentType:'image/svg+xml'}))
         await page.evaluate(()=>{window.media=true;const base=document.createElement('base');base.href='https://fixtures.invalid/';document.head.append(base)})
         await page.evaluate(async()=>{const image=new Image();image.src='./bands.svg';await image.decode()})
@@ -56,6 +58,7 @@ async function run(){
       await page.waitForSelector('.fui-SwatchPicker')
       const cdp=await page.context().newCDPSession(page)
       const actions=sizes?["start","Tab","Tab","ArrowRight","Enter","Tab","ArrowRight","Space","Tab","Shift+Tab",[34,82],"down","up",[56,82],"down","up",[40,124],"down","up",[76,40],"down","up"]:media?["start","Tab","Tab","ArrowRight","Space","ArrowRight","Enter","ArrowLeft","ArrowLeft","Space","Tab","Shift+Tab",[69,86],"down","up",[102,86],"down","up",[76,40],"down","up"]:grid?["start","Tab","Tab","ArrowRight","ArrowDown","Space","ArrowRight","ArrowRight","ArrowUp","Enter","Home","End","ArrowLeft","Tab","Shift+Tab",[39,120],"down","up",[76,40],"down","up"]:["start","Tab","Tab","ArrowRight","ArrowRight","Space","ArrowLeft","Enter","Home","End","ArrowRight","Tab","ArrowDown","Space","Tab","Shift+Tab",[38,86],"down","up",[134,86],"down","up",[76,40],"down","up"]
+      if(brand)actions.push([38,86],'down','up',[134,86],[76,40])
       for(const [i,action] of actions.entries()){
         if(Array.isArray(action))await page.mouse.move(...action)
         else if(action==='down')await page.mouse.down()
@@ -101,7 +104,7 @@ async function run(){
         }
       }
       const probe=restore?{probe:'restore-frame',restoreAt}:fullRaster?{probe:'disable-partial-raster'}:repaint!==null?{probe:'repaint'}:{}
-      fs.writeFileSync(root+'/'+key+'.json',JSON.stringify({version,browser:browser.version(),...probe,states}))
+      fs.writeFileSync(root+'/'+key+'.json',JSON.stringify({version,browser:browser.version(),...probe,...(brand?{brand:true}:{}),states}))
       await page.close()
     }
   }finally{await browser.close()}

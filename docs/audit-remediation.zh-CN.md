@@ -527,6 +527,11 @@ Ruvis 最后一轮全特性定向测试 645 过、26 忽略，ui-core 111 过。
 - Ruvue `a7388cf3` 同步 243 份文件，清单 `95e62573…`，构建、后端及构建库严格 Clippy、格式通过。Rufluent 实际 CLI `191c655a…`、宿主锁、七项链接与 ICU 已核。沿用 1441 原始 `swatch-media-web-SfrhnG`，只验媒体组。首次 `mmx0fu4t` 和离线复核 `pei0_q5w` 一致，4 路 332 步 84 帧，336 框相同，336 扩区通过，72 项清零。
 - 比 1441 仅 24 帧的右边变化，1× 每帧 26 点，2× 每帧 104 点。60 帧 PNG 字节全同，整窗超 8 从 2346 降为 786，未新增位置或增大误差。余点在示例 History 文字处，整窗峰 133，未作逐像素相同结论。证据见 `type1392/{tile139.cjs,red139.log,green139.log,gate139-*,media139.json,delta139.json,res139.py}`。
 
+### 1443 色板公开令牌的验收对照
+
+- 新增独立 `Brand.rv` 和 `swatches --brand`。两端仅在选择器上设置同一组公开令牌，覆盖色块、图片、空位、禁用图标，浅暗两倍率分别走键盘、鼠标悬停、按下、选择及移出。沿用 React 9.75.0、原五连稳定采样、几何、状态、无障碍、平色、整窗、原区和外扩 4px 判据。新参考 `swatch-media-web-63ukjX` 与默认媒体素材分开。
+- 在 1442 依赖上首次 `swatch-media-cygrjkh5`，4 路 412 步 104 帧，520 框完全相同，1040 条像素差异含 520 个扩区。Chrome 实测 6px 圆角和品牌描边，Rufluent 色板的圆角、焦点环和禁用图标仍取常量。原始记录见 `type1392/{web140.log,web140.py,brand140.log,brand140.py}`。
+
 ## 核对资料
 
 - 本地审计底稿在 `target/rust/integration932/audit1387/`。定向复验的 `archive/receipt.json`、`gallery/receipt.json`、`picker/`、`widgets/`、`drawer/`、`disclosure/` 和各轮日志均在 `fix1388/`。早期失败保留，未用诊断回算代替首次结果。

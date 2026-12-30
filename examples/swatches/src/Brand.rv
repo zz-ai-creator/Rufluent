@@ -1,0 +1,38 @@
+<template>
+  <window width="480px" height="520px" title="Swatches">
+    <RFluentProvider>
+      <div class="page">
+        <RButton>Before</RButton>
+        <RSwatchPicker class="palette" shape="rounded" aria-label="Patterns" default-selected-value="Red" @selection-change="record">
+          <RColorSwatch aria-label="Red" color="#c4314b" value="Red"/>
+          <RImageSwatch aria-label="Bands" src="./bands.svg" value="Bands"/>
+          <REmptySwatch aria-label="Add pattern" @click="add"/>
+          <RColorSwatch aria-label="Mint" value="Mint" color="#00ad56" disabled/>
+        </RSwatchPicker>
+        <RButton>After</RButton>
+        <span>History {{ history }}.</span>
+      </div>
+    </RFluentProvider>
+  </window>
+</template>
+<script lang="rust">
+use rufluent::views::{RButton,RFluentProvider,RSwatchPicker,RColorSwatch,RImageSwatch,REmptySwatch};
+#[derive(Default)]
+struct State { history: String }
+impl State {
+    fn add(&mut self, _event: PointerEvent) { self.history.push('!'); }
+    fn record(&mut self, value: String, _color: String) { self.history.push_str(&format!("[{value}]")); }
+}
+</script>
+<style scoped>
+.page { display: flex; flex-direction: column; align-items: flex-start; padding: 24px; gap: 16px; }
+.palette {
+  --colorBrandStroke1: #c05c13;
+  --colorCompoundBrandStrokeHover: #993b00;
+  --colorCompoundBrandStrokePressed: #622500;
+  --colorStrokeFocus1: #ffedcc;
+  --colorStrokeFocus2: #48186c;
+  --colorNeutralForegroundInverted: #391652;
+  --borderRadiusMedium: 6px;
+}
+</style>
