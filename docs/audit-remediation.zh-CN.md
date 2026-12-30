@@ -199,6 +199,12 @@ Ruvis 最后一轮全特性定向测试 645 过、26 忽略，ui-core 111 过。
 - 旧混合入口 `menu-persist-choices-97tfm4nb` 的整窗超限 34 帧，32 帧仅底部日志带的超限点已超过整窗预算。两张 1× stay 画面还含带外差异，原局部判定和整窗判定分列。改为读取挂载的历史属性后，`web-TaxDQT` 原 64 帧对应 `menu-persist-choices-fao32ees`，4 路 592 步、316 框，边界差 0，局部和整窗均通过。整窗仍有 180 点超 8，峰 41，浅暗 stay 各余 2 点。独立复算一致。
 - 另 5 组 20 路共 4284 步，412 次历史断言，事件、检查结果及 412 张图的 RGB 分别与各自前次记录相同。未重新采集此前的受控样例。六组逐宿主复核来源、库指纹和 ICU。详见 `type1392/mix28.json`、`mix28proof.json` 和 `callback28.json`（SHA256 `e487a959d720966f839f08fd70f716f447e484fa7d564273ce790a1ce256dbcc`）。库 28 项、工具 320 项、设计检查、格式及严格 Clippy 通过。
 
+### 1393 历史失败与当前覆盖
+
+- 交接 `b40f0d9` 的 9 组 36 条原始失败保留。核实原归档哈希、编号、名称、断言位置和两套后继日志。Ruvis `4ccfcf7`、`d9e9610` 的工作区 26 条与独立设备 10 条均有同名通过记录。当前 `bc48f74` 的 `gate26-all.log` 中 23 条同名通过。其余两条 correctness、一条 drawing 与 10 条设备只列历史，不因整理台账重跑。明细见 `type1392/handoff29.json`。
+- 复合按钮首行 40 条由 Ruvis `77dc2eb` 修复 RTL 软换行尾空格的起点。核对同一示例、矩阵动作、原 trace、五连参考和原图哈希，离线按现有评分函数复算 `kEMJ0N`，两份 CLI894 记录分别重现 40 与 0，每份 320 步、160 区。保留原报告，不计当前宿主通过。详见 `rtl1266/proof.json` 和 `type1392/rtlcompare29.json`。
+- Slider 的焦点来源判断对应 React Tabster 的 keyborg `shouldTrigger`，Tab 总是开启键盘导航，输入框、文本域及可编辑元素内的其他按键例外。它和底层记录最后一次输入方式的语义不同。暂保留组件逻辑，嵌套可编辑祖先并未在本轮实测。
+
 ## 核对资料
 
 - 本地审计底稿在 `target/rust/integration932/audit1387/`。定向复验的 `archive/receipt.json`、`gallery/receipt.json`、`picker/`、`widgets/`、`drawer/`、`disclosure/` 和各轮日志均在 `fix1388/`。早期失败保留，未用诊断回算代替首次结果。

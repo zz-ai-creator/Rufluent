@@ -31,8 +31,14 @@ The CLI894 / Ruvis afee8ad directional capture with normal wrapping and start
 alignment passed the box, line height, font, flat-color and activation checks.
 Retain the over-limit pixels on the first wrapped English line of the RTL
 title and secondary text. The last lines match. These two regions in each
-of 20 frames remain strict differences. No mixed-script or vertical writing
-coverage is implied.
+of 20 frames remain strict differences in that capture.
+
+Ruvis 77dc2eb corrected the origin of soft-wrapped RTL lines with hanging
+spaces. An offline check of the two CLI894 archives against kEMJ0N reproduced
+40 issues in ds3ra1jd and zero in ebn03krr. Each archive covers 320 steps
+and 160 button regions. The latter has a maximum edge error of 0.0078125 CSS
+px and no flat-color differences. These are historical results. They cover
+neither mixed-script nor vertical writing.
 
 ## Button icons
 
