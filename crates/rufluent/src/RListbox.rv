@@ -95,5 +95,5 @@ impl State {
 </script>
 <style scoped src="./listbox.css"></style>
 <style scoped>
-.box:focus-visible :deep(.optionRing) { border-color: light-dark(#000000,#ffffff); }
+.box:focus-visible :deep(.optionRing) { border-color: var(--colorStrokeFocus2, light-dark(#000000,#ffffff)); }
 </style>

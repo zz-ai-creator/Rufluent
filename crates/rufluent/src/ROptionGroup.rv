@@ -1,12 +1,11 @@
 <template>
-  <div class="optionGroup" :class="{ reverse: fluent_dir === 'rtl' }" role="group" :aria-labelledby="label_ref">
+  <div class="optionGroup" role="group" :aria-labelledby="label_ref">
     <span v-if="has_label" class="groupLabel" :id="label_id">{{ label }}</span>
     <slot/>
     <span class="divider" aria-hidden="true"/>
   </div>
 </template>
 <script lang="rust">
-struct Inject { fluent_dir: Option<String> }
 struct Props { label: Option<String> }
 struct State { label_id: String }
 impl Default for State {
@@ -29,14 +28,12 @@ impl State {
   display: block;
   margin: 0 -4px 4px;
   padding-bottom: 4px;
-  border-bottom: 1px solid light-dark(#e0e0e0,#525252);
+  border-bottom: 1px solid var(--colorNeutralStroke2, light-dark(#e0e0e0,#525252));
 }
 .optionGroup:last-child .divider { display: none; }
-.reverse .groupLabel { text-align: right; }
 .groupLabel {
-  text-align: left;
   display: block;
-  color: light-dark(#616161,#adadad);
+  color: var(--colorNeutralForeground3, light-dark(#616161,#adadad));
   font-size: 12px;
   line-height: 16px;
   font-weight: 600;

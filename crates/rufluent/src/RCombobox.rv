@@ -418,7 +418,7 @@ impl State {
 .ring { inset: -1px; border: 2px solid #101010; }
 .arrow:focus-visible .ringOuter, .arrow:focus-visible .ring { display: block; }
 .dropdown.keyboardOptions:focus-within :deep(.optionRing) {
-  border-color: light-dark(#000000,#ffffff);
+  border-color: var(--colorStrokeFocus2, light-dark(#000000,#ffffff));
 }
 .field[data-size="small"] { height: 24px; --startInset: 8px; --endInset: 6px; }
 .field[data-size="large"] { height: 40px; --startInset: 18px; --endInset: 12px; --arrowGap: 6px; }

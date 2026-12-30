@@ -1341,6 +1341,13 @@ See the [fixed owner example](../examples/listboxes/src/Controlled.rv).
 In multiple selection, RListbox and RCombobox append a newly selected key
 and remove a toggled key without reordering the remaining keys.
 
+The [palette example](../examples/listboxes/src/Palette.rv) sets theme tokens on
+a container and switches an inner provider independently. Use
+`--colorCompoundBrandBackground` for a checked box, `--colorNeutralForegroundInverted`
+for its mark and `--colorStrokeFocus2` for the keyboard outline. Setting only
+`--colorBrandBackground` leaves the compound color unchanged. Option text inherits
+the provider's alignment, even when a list uses a different local direction.
+
 In the [grouped example](../examples/listboxes/src/Direction.rv), press
 Reverse to switch the provider direction. It sets the alignment of group
 titles and option captions, including wrapped captions. Local direction

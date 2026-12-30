@@ -1,0 +1,69 @@
+<template>
+  <window title="Option themes" width="652px" height="240px">
+    <RFluentProvider>
+      <div class="page">
+        <RButton class="change" @click="toggle()">Change palette</RButton>
+        <div class="lists" :class="{ copper: custom }">
+          <RListbox class="column" aria-label="Single" :default-selected-options="single">
+            <ROptionGroup label="Today">
+              <ROption value="A">Planning</ROption>
+              <ROption value="B" disabled>Review</ROption>
+            </ROptionGroup>
+            <ROption value="C">Archive</ROption>
+          </RListbox>
+          <RListbox class="column" aria-label="Multiple" multiselect :default-selected-options="multiple">
+            <ROptionGroup label="Today">
+              <ROption value="A">Planning</ROption>
+              <ROption value="B" disabled>Review</ROption>
+            </ROptionGroup>
+            <ROption value="C">Archive</ROption>
+          </RListbox>
+          <RFluentProvider :theme="nested">
+            <RListbox class="column" aria-label="Nested" multiselect :default-selected-options="multiple">
+              <ROptionGroup label="Today">
+                <ROption value="A">Planning</ROption>
+                <ROption value="B" disabled>Review</ROption>
+              </ROptionGroup>
+              <ROption value="C">Archive</ROption>
+            </RListbox>
+          </RFluentProvider>
+        </div>
+      </div>
+    </RFluentProvider>
+  </window>
+</template>
+<script lang="rust">
+use rufluent::views::{RButton, RFluentProvider, RListbox, ROption, ROptionGroup};
+struct State { custom: bool }
+fn init() -> State { State { custom: true } }
+fn single() -> Vec<String> { vec!["A".into()] }
+fn multiple() -> Vec<String> { vec!["A".into(), "B".into()] }
+impl State {
+    fn toggle(&mut self) { self.custom = !self.custom; }
+    fn nested(&self) -> String {
+        if self.custom { "teamsDark" } else { "teamsHighContrast" }.into()
+    }
+}
+</script>
+<style scoped>
+.page { display: flex; flex-direction: column; gap: 16px; padding: 16px; }
+.change { align-self: flex-start; }
+.lists { display: flex; gap: 16px; align-items: flex-start; }
+.column { width: 196px; }
+.copper {
+  --colorBrandBackground: #714cb6;
+  --colorCompoundBrandBackground: #a64210;
+  --colorNeutralBackground1: #fff8f0;
+  --colorNeutralBackground1Hover: #ffe8d4;
+  --colorNeutralBackground1Pressed: #ffcfac;
+  --colorNeutralForeground1: #502800;
+  --colorNeutralForeground1Hover: #963900;
+  --colorNeutralForeground1Pressed: #821533;
+  --colorNeutralForeground3: #724430;
+  --colorNeutralForegroundDisabled: #976d60;
+  --colorNeutralForegroundInverted: #ffffbf;
+  --colorNeutralStrokeAccessible: #99590d;
+  --colorNeutralStroke2: #c59666;
+  --colorStrokeFocus2: #6429ce;
+}
+</style>

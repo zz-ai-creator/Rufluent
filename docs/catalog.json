@@ -695,6 +695,7 @@
         "examples/listboxes/src/App.rv",
         "examples/listboxes/src/Controlled.rv",
         "examples/listboxes/src/Direction.rv",
+        "examples/listboxes/src/Palette.rv",
         "examples/lists/src/App.rv",
         "examples/lists/src/Controlled.rv",
         "examples/lists/src/Switching.rv",
@@ -1754,6 +1755,7 @@
         "examples/listboxes/src/App.rv",
         "examples/listboxes/src/Controlled.rv",
         "examples/listboxes/src/Direction.rv",
+        "examples/listboxes/src/Palette.rv",
         "examples/lists/src/App.rv",
         "examples/lists/src/Controlled.rv",
         "examples/lists/src/Switching.rv",
@@ -2150,7 +2152,8 @@
         "examples/cards/src/EdgeColumn.rv",
         "examples/listboxes/src/App.rv",
         "examples/listboxes/src/Choices.rv",
-        "examples/listboxes/src/Controlled.rv"
+        "examples/listboxes/src/Controlled.rv",
+        "examples/listboxes/src/Palette.rv"
       ],
       "gallery": [
         "apps/gallery/src/App.rv"
@@ -2824,6 +2827,7 @@
         "examples/listboxes/src/App.rv",
         "examples/listboxes/src/Choices.rv",
         "examples/listboxes/src/Controlled.rv",
+        "examples/listboxes/src/Palette.rv",
         "examples/providers/src/BoxScopes.rv"
       ],
       "gallery": [
@@ -2835,7 +2839,8 @@
       "examples": [
         "examples/listboxes/src/App.rv",
         "examples/listboxes/src/Choices.rv",
-        "examples/listboxes/src/Controlled.rv"
+        "examples/listboxes/src/Controlled.rv",
+        "examples/listboxes/src/Palette.rv"
       ],
       "gallery": [
         "apps/gallery/src/App.rv"

@@ -6,6 +6,6 @@
   padding: 4px;
   row-gap: 2px;
   overflow-y: auto;
-  background-color: light-dark(#ffffff,#292929);
-  outline: 1px solid transparent;
+  background-color: var(--colorNeutralBackground1, light-dark(#ffffff,#292929));
+  outline: 1px solid var(--colorTransparentStroke, transparent);
 }

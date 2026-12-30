@@ -23,7 +23,7 @@
   box-shadow: 0 0 2px light-dark(#0000001f,#0000003d), 0 8px 16px light-dark(#00000024,#00000047);
 }
 .dropdown:focus-within:input-modality(keyboard) :deep(.optionRing) {
-  border-color: light-dark(#000000,#ffffff);
+  border-color: var(--colorStrokeFocus2, light-dark(#000000,#ffffff));
 }
 @media (resolution > 1dppx) {
   .box { transform: translate3d(0, 0, 0); }

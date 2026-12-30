@@ -1203,6 +1203,12 @@ change（C）和浏览器扩展 search（S）。点击清除按钮时，输入�
 多选时，RListbox 和 RCombobox 将新选中的键追加到末尾，取消选择时移除该键，
 保留其余键的顺序。
 
+[配色示例](../examples/listboxes/src/Palette.rv)在容器上设置主题令牌，嵌套的提供器可单独切换主题。
+多选框的选中底色使用 `--colorCompoundBrandBackground`，勾选符号使用
+`--colorNeutralForegroundInverted`，键盘焦点轮廓使用 `--colorStrokeFocus2`。
+仅修改 `--colorBrandBackground` 不会改变多选框的选中底色。
+局部方向可改变列表排列，选项文字仍继承提供器的对齐方式。
+
 在[分组选项示例](../examples/listboxes/src/Direction.rv)中按 Reverse 切换提供器方向。
 提供器决定分组标题和选项文字的对齐方式，包括换行后的文字。局部方向决定勾选标记
 与文字的排列顺序。分组后还有另一组或普通选项时会显示分隔线，最后一组不画尾线。
