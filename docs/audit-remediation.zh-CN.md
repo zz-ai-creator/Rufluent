@@ -409,6 +409,13 @@ Ruvis 最后一轮全特性定向测试 645 过、26 忽略，ui-core 111 过。
 - 窄下拉框 108 帧 1,476 区全过，原参考 8 条独立记录不变。整窗超 8 点 722 → 790，新出现 128 点，均在 1.25 倍两主题底边 y=142…144，峰 46。标签长输入、按钮、编辑 148 帧 1,764 区全过，整窗超 8 点与对照分别同为 400、201、215。各宿主实链七库、ICU、首次评分和离线复算已核。260 接口、12 用法、349 工具测试通过，未构建 Gallery。
 - 本机证据 `type1392/{trace74,trace75,compare82,probe80,probe82,delta83.json,verificationmotion83-focus83.json,verification85.json,added85.json}`。
 
+### 1423 极小缩放的单边与登记范围
+
+- 表格半边的历史回执 `integration932/rf1386/table/receipt.json` 确认原 240 点在当时版本已清零。这里未重新计为当前版本通过。
+- Chrome 159 图层记录确认空心矩形单边按画过的条带确定最低栅格分辨率。底边 1、2、3px 的最低比例为 1、1/2、1/3。有背景或圆角时仍用整个盒子。Ruvis `24eef3e` 保留整层原点，按登记范围决定最少一个纹素，损伤同时包住两种网格。原生先失败，改后横纵向及局部与全量重绘通过。原板双倍率 220 个样本只有 1 个变化，1422 遗留 64 点清零。全特性库、合成、契约与回放 383 过 19 忽略，ui-core 库 124 过，格式和严格 Clippy 过。
+- Ruvue `a265f657` 同步 243 份清单，CLI、定向契约、格式通过。独立 CSS 宿主 `8b52b8dc…` 与 16 张浏览器五连参考对比，原 0.05 单边整区峰 0。扩展 160 区首次发现 16 条超限，含圆角 7 条、实色及半透明背景 8 条、裁剪 1 条，待查 Ruvis。未重跑组件和 Gallery。
+- 证据 `type1392/{trace86,trace86b,red86.log,compare86,compare86b,check86.json,probe86/verify.json}`，实宿主回执 `1b31e1dd…`。
+
 ## 核对资料
 
 - 本地审计底稿在 `target/rust/integration932/audit1387/`。定向复验的 `archive/receipt.json`、`gallery/receipt.json`、`picker/`、`widgets/`、`drawer/`、`disclosure/` 和各轮日志均在 `fix1388/`。早期失败保留，未用诊断回算代替首次结果。
