@@ -63,22 +63,33 @@ def _verify(exe, roots, requested):
                 f"matching {name} binary fingerprint")
     deps = _inputs(compiled.with_suffix(".d"), host)
     links = {}
+    # Cargo names build directories after packages, but the dependency
+    # fingerprint and lib-*.json use the Rust library target name.
+    packages = {}
+    for package, root in roots.items():
+        spec = tomllib.loads((root / "Cargo.toml").read_text(encoding="utf-8"))
+        target = spec.get("lib", {}).get("name", package.replace("-", "_"))
+        if (spec["package"]["name"] != package or not re.fullmatch(r"[a-zA-Z_]\w*", target)
+                or target in packages):
+            raise ValueError(f"Invalid or ambiguous library {target} in {package}")
+        packages[target] = package
     # Rust previews can expose a generated library target in the host's
     # own package. Its name can be a user-selected alias of the public API.
     facade = manifest.get("lib")
     if facade and (facade.get("path") != "ruvue_api.rs"
                    or not re.fullmatch(r"[a-zA-Z_]\w*", facade["name"])
+                   or facade["name"] in packages
                    or facade["name"].replace("_", "-") in roots):
         raise ValueError("Unexpected generated API target")
 
     def walk(parent):
         for _, crate, _, raw in json.loads(parent.read_bytes())["deps"]:
-            pkg = crate.replace("_", "-")
             generated = facade and parent == unit and crate == facade["name"]
-            if not generated and pkg not in roots:
-                if pkg.startswith(("ruvue", "ruvis", "rufluent")):
-                    raise ValueError(f"Unexpected linked crate {pkg}")
+            if not generated and crate not in packages:
+                if crate.startswith(("ruvue", "ruvis", "rufluent")):
+                    raise ValueError(f"Unexpected linked crate {crate}")
                 continue
+            pkg = crate.replace("_", "-") if generated else packages[crate]
             # Cargo records the dependency hash as a u64 in the parent and
             # writes its little-endian bytes as hex next to the child's JSON.
             expected = raw.to_bytes(8, "little").hex()

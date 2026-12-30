@@ -302,6 +302,13 @@ Ruvis 最后一轮全特性定向测试 645 过、26 忽略，ui-core 111 过。
 - 余 44 条均随指针抬起，目标与次数相同。Chrome CDP 输入产生的 click 为受信事件，Ruvue 当前运行时 `Event::is_trusted` 固定为 false。此前 176 条仍属历史全组统计。保留这一运行时能力边界，未给自动化点击伪造受信标记。原始及复核严格退出码仍为 1，未把后读数代入首帧评分。
 - 宿主七库和 ICU 已核，`combo-timing-oiihnnij` 与离线 `combo-timing-eb2n5dww` 评分一致。工具测试 338 项通过。证据 `type1392/timing46.json`，SHA256 `591d3e445c66dc580f69bc426becabbf2c7ef4d3c8348af1534de1db556c7825`。
 
+### 1408 桌面宿主预分配与 Windows 无障碍链接
+
+- 审计所列的旧版 SceneCapacity 是休眠的回退实现。Ruvue 解析器已逐文件验证内置 Ruvis 或指定路径的完整快照。Ruvis `9fa8a06` 的原生用例确认 65 个节点能预留存储并复用绘制数据。Ruvue `c8cc5684` 删除回退，直接使用 Scene::with_capacity。删除前新断言失败，删除后生成器 3 项、格式和严格 Clippy 通过。
+- Rust 任务示例的检查宿主跑通 21 步。检查模式不走桌面的共享模板分支，因此另以 `run --dynamic-view --smoke` 核对实际桌面入口，确认 `f84d8265…` 启动成功、包含预分配调用且没有回退。检查模式结果不计入桌面分支。
+- 桌面验收发现链接工具把所有库目标名按连字符反推包名，导致漏认 `ruvis-accesskit-windows` 的 `accesskit_windows`。现按锁定清单内的 Cargo 库目标名解析，仍逐层核父子指纹、来源、依赖文件及二进制。补错链、重名和生成 API 冲突反例，链接测试 15 项、工具共 341 项通过。原桌面二进制实链 6 库、检查宿主 5 库，均核对 ICU。未进行操作系统 UIA 交互测试。
+- 证据 `type1392/proof47.json`，SHA256 `7ad8d51544fc9ef86a100b603ff663b46397527d53056d0082fa49100dc5adcc`。
+
 ## 核对资料
 
 - 本地审计底稿在 `target/rust/integration932/audit1387/`。定向复验的 `archive/receipt.json`、`gallery/receipt.json`、`picker/`、`widgets/`、`drawer/`、`disclosure/` 和各轮日志均在 `fix1388/`。早期失败保留，未用诊断回算代替首次结果。

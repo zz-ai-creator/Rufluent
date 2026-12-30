@@ -38,6 +38,8 @@ class HostLinksTest(unittest.TestCase):
         self.addCleanup(directory.cleanup)
         self.root = Path(directory.name)
         self.roots = {name: self.root / name for name in (RUNTIME, ENGINE)}
+        for name, root in self.roots.items():
+            write(root / "Cargo.toml", f'[package]\nname = "{name}"\n'.encode())
         cache = self.root / "cache"
         self.debug = cache / "ruvis" / "cargo" / "debug"
         host = cache / "hosts" / KEY
@@ -52,10 +54,10 @@ class HostLinksTest(unittest.TestCase):
         self.runtime = self.unit(RUNTIME, 2, [self.engine])
         self.unit(HOST, 3, [self.runtime])
 
-    def unit(self, package, number, deps=(), root=None):
+    def unit(self, package, number, deps=(), root=None, crate=None):
         unit_id = f"{number:016x}"
         build = self.debug / "build" / package / unit_id
-        crate = package.replace("-", "_")
+        crate = crate or package.replace("-", "_")
         if package == HOST:
             label = f"bin-{HOST}"
             artifact = write(build / "out" / f"{crate}-{unit_id}.exe", self.exe.read_bytes())
@@ -77,6 +79,32 @@ class HostLinksTest(unittest.TestCase):
 
     def test_transitive_links(self):
         self.check_valid()
+
+    def bind_library(self, crate):
+        package = "ruvis-accesskit-windows"
+        root = self.root / "vendor" / "accesskit_windows"
+        self.roots[package] = root
+        write(root / "Cargo.toml", f'[package]\nname = "{package}"\n[lib]\nname = "{crate}"\n'.encode())
+        dep_info(self.compiled, self.main, *(p / "src/lib.rs" for p in self.roots.values()))
+        self.unit(ENGINE, 1, [self.unit(package, 4, crate=crate)])
+
+    def test_custom_library_name_keeps_package_fingerprint(self):
+        self.bind_library("accesskit_windows")
+        self.check_valid()
+        self.unit(ENGINE, 1, [[0, "accesskit_windows", False, self.runtime[3]]])
+        with self.assertRaises(ValueError):
+            verify_links(self.exe, self.roots)
+
+    def test_reject_custom_library_name_collision(self):
+        self.bind_library("ruvue_runtime")
+        with self.assertRaises(ValueError):
+            verify_links(self.exe, self.roots)
+
+    def test_reject_facade_masking_custom_library(self):
+        self.bind_library("accesskit_windows")
+        self.api_target("accesskit_windows")
+        with self.assertRaises(ValueError):
+            verify_links(self.exe, self.roots)
 
     def test_release_fingerprint_and_wrong_profile(self):
         release = self.debug.with_name("release")
