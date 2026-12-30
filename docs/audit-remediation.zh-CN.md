@@ -521,6 +521,12 @@ Ruvis 最后一轮全特性定向测试 645 过、26 忽略，ui-core 111 过。
 - Ruvue `8b9d6daf`、Ruvis `ed328ba`，CLI `458d1c06…`。三个宿主分别核对七项链接和 ICU。浅暗两倍率共 12 路 980 步 244 帧。轮播图片 896 框相同，880 个可见扩区通过，16 个完全离屏的滑轨同 1440。组合框 708 框相同，708 个扩区通过，第 15 帧箭头峰值依次 1、1、2、2。
 - 媒体色板 336 框相同，空色板 84 个扩区峰 1。保留本轮失败 72 项，均来自相邻图片色板及其父区，浅暗两倍率各第 0、1、2、9、10、11 帧，按背景图片绘制单列。证据在 `type1392/{media138.json,images138.json,combo138.json,creview138.log,swfocus137.json,edge139.py}`，未编译 Gallery。
 
+### 1442 图片色板透明边下的背景
+
+- 归 Ruvis。Chrome 159 独立 SVG 和 PNG 样板按两轴、双倍率、位置、圆角、透明度、contain 和裁剪反例共 64 例。原生单测先复现右侧底色透出。背景定位基于内边距盒，默认绘制范围为外边框圆角盒，按原比例绘制完整贴图，未扩大图片内容元素的裁剪。显式 padding-box 仅作 Chrome 反例。Ruvis `b886067` 全特性库及 style、composition、contract 共 399 过 19 忽略，ui-core 128 过，严格 Clippy 及格式通过。
+- Ruvue `a7388cf3` 同步 243 份文件，清单 `95e62573…`，构建、后端及构建库严格 Clippy、格式通过。Rufluent 实际 CLI `191c655a…`、宿主锁、七项链接与 ICU 已核。沿用 1441 原始 `swatch-media-web-SfrhnG`，只验媒体组。首次 `mmx0fu4t` 和离线复核 `pei0_q5w` 一致，4 路 332 步 84 帧，336 框相同，336 扩区通过，72 项清零。
+- 比 1441 仅 24 帧的右边变化，1× 每帧 26 点，2× 每帧 104 点。60 帧 PNG 字节全同，整窗超 8 从 2346 降为 786，未新增位置或增大误差。余点在示例 History 文字处，整窗峰 133，未作逐像素相同结论。证据见 `type1392/{tile139.cjs,red139.log,green139.log,gate139-*,media139.json,delta139.json,res139.py}`。
+
 ## 核对资料
 
 - 本地审计底稿在 `target/rust/integration932/audit1387/`。定向复验的 `archive/receipt.json`、`gallery/receipt.json`、`picker/`、`widgets/`、`drawer/`、`disclosure/` 和各轮日志均在 `fix1388/`。早期失败保留，未用诊断回算代替首次结果。
