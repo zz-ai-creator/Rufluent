@@ -27,10 +27,21 @@ def partial():
         element(280, 20, 28, label="Projects", expanded=False),
         element(280, 48, 12, tail="projects-end"),
     ]
+    for index, node in enumerate(tree):
+        node["template"] = index * 2
     return tree, rows
 
 
 class CategoryTests(unittest.TestCase):
+    def test_layer_order_does_not_change_source_order(self):
+        tree, rows = partial()
+        shuffled = [tree[1], tree[3], tree[0], tree[2], tree[4]]
+        self.assertEqual(geometry(shuffled, rows, []), geometry(tree, rows, []))
+        tree[0]["template"] = tree[1]["template"]
+        self.assertRaises(ValueError, geometry, shuffled, rows, [])
+        tree[0]["template"] += 1
+        self.assertRaises(AssertionError, geometry, shuffled, rows, [])
+
     def test_visible_rows_and_sibling_position(self):
         tree, rows = partial()
         zones = []
@@ -43,7 +54,7 @@ class CategoryTests(unittest.TestCase):
 
     def test_unclipped_item_at_boundary(self):
         tree, rows = partial()
-        tree.insert(2, element(20, 100, 40, label="Published"))
+        tree.insert(2, dict(element(20, 100, 40, label="Published"), template=3))
         self.assertRaises(AssertionError, geometry, tree, rows, [])
 
     def test_focus_or_expansion_lost(self):

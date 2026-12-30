@@ -74,7 +74,8 @@ impl State {
   transition: max-height 200ms cubic-bezier(.8,0,.2,1), opacity 200ms cubic-bezier(.8,0,.2,1);
 }
 .shown { opacity: 1; }
-.reveal.settled { overflow-y: auto; }
+/* An initially open group mounts at the end of its enter effect. */
+.reveal.settled { overflow-y: auto; transition: none; }
 @media (prefers-reduced-motion: reduce) {
   .reveal { transition: max-height 1ms cubic-bezier(.8,0,.2,1), opacity 1ms cubic-bezier(.8,0,.2,1); }
 }

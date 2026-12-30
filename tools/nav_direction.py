@@ -1,7 +1,7 @@
 """Compare provider and local direction using four profiles in one native matrix."""
 import json
 from PIL import Image, ImageChops
-from visual_matrix import VisualMatrix, digest, region_from_crop
+from visual_matrix import VisualMatrix, digest, region_from_crop, static_template_order
 
 
 def collect(matrix, theme, scale):
@@ -45,10 +45,15 @@ def compare(matrix, result, key, source, states, scale, actions):
         zones = matrix.regions(path, scale, source, f"/states/{i}")
         assert len(state["groups"]) == 6
         frame = []
-        nodes = steps[4*i]["elements"]
+        nodes = static_template_order(steps[4*i]["elements"])
         indices = [n for n, el in enumerate(nodes)
                    if el["role"] in ("Button", "Link", "Heading") or el["text"] == "Workspace"]
         assert len(indices) == 61 and nodes[indices[0]]["label"] == "Reverse"
+        ids = [nodes[n]["id"] for n in indices]
+        assert len(set(ids)) == 61
+        if i == 0:
+            initial_ids = ids
+        assert ids == initial_ids
         for j, rows in enumerate(state["groups"]):
             assert len(rows) == 10
             for k, row in enumerate(rows):

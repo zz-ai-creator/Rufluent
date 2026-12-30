@@ -13,6 +13,14 @@ def digest(path):
     return hashlib.sha256(path.read_bytes()).hexdigest()
 
 
+def static_template_order(elements):
+    """Recover source order from a paint trace for a static, unrolled fixture."""
+    ordered = sorted(elements, key=lambda el: el["template"])
+    if len({el["template"] for el in ordered}) != len(ordered):
+        raise ValueError("Repeated templates require instance-aware matching")
+    return ordered
+
+
 def region_from_crop(name, crop, probes, *, round_at_scale=None):
     """Export a CSS crop as a component box. The pixel auditor adds the 4px focus margin."""
     left, top, right, bottom = crop

@@ -1892,6 +1892,17 @@ frames then differed by at most 3 levels at 1× and 2 levels at 2×. This
 diagnostic changes the animation state, so the original references and
 thresholds still apply.
 
+For the fully expanded fixture, retain the screenshot at time zero.
+The initial group must be visible immediately, matching Fluent's default
+presence behavior without an appear effect. The direction and category
+motion fixtures use static templates. Recover source order by the unique
+template index, since positioned content may paint after the other
+columns. Reject repeated templates and require stable row identities
+through both direction changes. In the bc48f74 / 79347462 run, the
+initially transparent child rows accounted for 46 extra pixel failures
+and all four restore failures. Starting open groups in their settled
+style removed those 50 failures. The original 174 row failures remained.
+
 ## Tag direction and grouped regression checks
 
 From `tools/reference`, run `node tag_direction.cjs`. From the workspace root, run

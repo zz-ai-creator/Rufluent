@@ -4,7 +4,7 @@ import json
 from PIL import Image, ImageChops
 
 from gallery_pixels import regions
-from visual_matrix import VisualMatrix, digest
+from visual_matrix import VisualMatrix, digest, static_template_order
 
 
 SECTIONS = (("Files", "ltr", ["Drafts", "Published"]), ("Projects", "rtl", ["Current", "Shared", "Archive"]))
@@ -68,7 +68,7 @@ def box_error(item, expected):
 
 
 def geometry(tree, rows, zones):
-    buttons = [node for node in tree if node["role"] == "Button"]
+    buttons = static_template_order(node for node in tree if node["role"] == "Button")
     assert [node["label"] for node in tree if node["focused"]] == [row["name"] for row in rows if row["focused"]]
     boxes = {}
     expected_order = []
