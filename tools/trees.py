@@ -2,12 +2,12 @@
 import hashlib
 import json
 from pathlib import Path
-import subprocess
 import sys
 import tempfile
 
 from context_regions import add_context_margin, frame_regions
-import ruvis_pin
+from context_matrix import themed_source
+from ruvis_pin import run_matrix
 from PIL import Image, ImageChops
 
 if not __debug__:
@@ -60,24 +60,17 @@ for theme in ("light", "dark"):
             steps.append({"screenshot": (out / f"{key}-{i}.png").as_posix()})
         path = out / f"{key}.json"
         path.write_text(json.dumps(steps, indent=2))
-        jobs.append(dict(id=key, scale=scale, theme=theme, scenario=str(path), motion="reduce"))
+        jobs.append(dict(id=key, scale=scale, theme="light", scenario=str(path), motion="reduce"))
 
 
 def run(matrix, name, *entry):
     path = out / f"{name}.json"
     path.write_text(json.dumps(matrix, indent=2))
-    env = ruvis_pin.environment(renderer)
-    proc = subprocess.run([cli, "test", "-p", "rufluent-tree", *entry, "--engine", "native",
-                           *ruvis_pin.renderer_args(renderer), "--matrix", path, "--json"],
-                          env=env, capture_output=True)
-    trace = out / f"{name}.trace.json"
-    trace.write_bytes(proc.stdout)
-    (out / f"{name}.stderr.log").write_bytes(proc.stderr)
+    proc = run_matrix(cli, renderer, "rufluent-tree", path, out / f"{name}.trace.json", *entry)
     data = json.loads(proc.stdout)
     assert "cases" in data, data.get("diagnostics",out)
     assert [c["id"] for c in data["cases"]] == [j["id"] for j in matrix]
     assert not proc.returncode, out
-    ruvis_pin.record_hosts(data, renderer, env, out / f"{name}.pin.json", trace)
     for case in data["cases"]:
         result = case["result"]
         assert case["exitCode"] == 0 and result["ok"] and not result["requiresVm"]
@@ -210,7 +203,11 @@ def compare(key, scale, steps):
 
 
 fixture = mode[2:].title() if selection else {"--shared":"Shared","--reset":"Reset","--flat":"Flat","--flat-small":"FlatSmall","--medium":"", "--small":"Small", "--controlled":"Controlled","--persona":"Persona","--persona-small":"PersonaSmall"}[mode]
-entry = [f"examples/tree/src/{fixture}.rv"] if fixture else []
-for job, steps in zip(jobs, run(jobs,"matrix",*entry), strict=True):
+source = Path("examples/tree/src") / ((fixture or "App") + ".rv")
+captures = []
+for theme in ("light", "dark"):
+    group = [job for job in jobs if job["id"].startswith(theme+"-")]
+    captures.extend(run(group, theme+"-matrix", themed_source(source, theme)))
+for job, steps in zip(jobs, captures, strict=True):
     compare(job["id"], job["scale"], steps)
 sys.exit(int(bool(report["issues"])))
