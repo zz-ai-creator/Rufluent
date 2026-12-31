@@ -2054,6 +2054,12 @@ c5c61e0 改为 ::after 并将树内选项的标记色设为透明。focus858 中
 
 Ruvue 3f67ed97 的 emit/generated.rs:319 仅允许 div、button、a 生成非行内盒。type1392/span859/candidate.diff SHA256 00ea73f61cc611477eb5c3bdd2b40e6f3ead0228dddb0ededc773bf2769531aa 在忽略区备好非纯行内 span 及测试，只有 git apply --check 通过，未应用或编译。解冻后先核混合内容与纯行内反例，再联验。原始脚本 focus856.py、fs857.py、focus858.py，trace SHA256 286338021cbf5ddac83ad7f1250276137434b29a443f5b501db675990df2b4d5、68a0af9f1b32ab89eee6a7a521f1d8a7129fc40c8b06c2c68d0bec3d1146e1d2。
 
+### 1629 span 生成盒隔离验证
+
+从 Ruvue 3f67ed97 Git 归档提取到 type1392/span860/src，未改两仓主线及快照。before.log 在原实现新增同一焦点断言时报告 generated after requires a container，子节点仅 input、div，缺少 $after。after.log 原断言通过。候选允许含非 phrasing 子项的 span 走既有容器分支，仍保留行内内容与直接非空文本的限制。
+
+最终 final.diff SHA256 956d8fec1d48d6980a0bd9543e7f185e423dc63fe909edd26f45e21564207d01 取代 span859 初稿。扩充测试为输入框加 div、输入框加标签 span、纯文本三种，前两种保留所有原子项并在末尾生成装饰，纯文本不改变。按工作区 Rust 2024 格式化后 cargo test --locked -p ruvue-backend-ruvis --lib generated 四项通过，含按钮链接及行内空白、属性和条件内容反例，见 formatted.log。对原树 git apply --check 通过。未执行宿主及组件视觉验收，1628 的正式组件仍保持原样。
+
 ## 核对资料
 
 - 本地审计底稿在 `target/rust/integration932/audit1387/`。定向复验的 `archive/receipt.json`、`gallery/receipt.json`、`picker/`、`widgets/`、`drawer/`、`disclosure/` 和各轮日志均在 `fix1388/`。早期失败保留，未用诊断回算代替首次结果。
