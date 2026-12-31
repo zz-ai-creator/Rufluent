@@ -2086,6 +2086,12 @@ ea9200b 让 ROption 焦点边框、行背景、多选框和 Dropdown、Combobox 
 
 tools/reference/fluent-slots.json 记录 React 9.75.0 的 56 份公开资料版本与摘要，组件行依次为所属包、声明基名、公开字段。升级时用 slot_reference.extract 对公开文本提取事实，不从 Rust 契约反推。slot_inventory 只读 JSON、Rust 组件与参考锁，不需安装前端包。audit880.py 在无 node_modules 的独立目录比对 256 项及全部分类与原结果相同，17 个插槽工具测试通过。保留 React 对照工具的第三方依赖、历史证据和 typescript 分支。
 
+### 1634 正式修复选择控件的键盘焦点环
+
+MI 集成后的 Ruvis 1912791c 不需变更。Ruvue main 45cdd4a4 修复 span 布局容器漏生成装饰盒的问题，文字 span 原有限制不变。新增控制项与原有按钮链接反例在后端库 192 过、1 忽略，严格 Clippy 和格式通过。Rufluent main 85fbca1 更新依赖后用标准 ::after 和中号圆角令牌替换原 outline，树内由树项独占焦点环。未改动 Skia 或新增接口。type1392/mi874 下 deps884.log 核对两仓主线及 243 份快照，调试 CLI SHA256 1037dfb2c096976a03838b924fc03560e8621cee1e6c5177e36048c4871896cd。
+
+go885.py 复用 1630 和 1631 动作，正式主题 4 路 134 步、树 3 路 114 步。verify886.py 复核 63 棵树的角色、标签、焦点、选择、勾选、展开和布局绘制框，61 对 RGB 逐像素一致，各宿主及实际链接库已核。故 1628 自定义主题 24 角差异清零，默认 24 角不变，指针切键盘、树项抑制及还焦通过。该结果为 Rust 宿主与已验隔离结果对照，不扩大为新 React 全库验收。mi885/summary.json SHA256 017f4d7f23567ee6cdeb1165a5f5bd83a23df043107658f6b908840ff3f0ad5d。设计审计 260 入口、64 消费工程通过，未构建 Gallery。
+
 ## 核对资料
 
 - 本地审计底稿在 `target/rust/integration932/audit1387/`。定向复验的 `archive/receipt.json`、`gallery/receipt.json`、`picker/`、`widgets/`、`drawer/`、`disclosure/` 和各轮日志均在 `fix1388/`。早期失败保留，未用诊断回算代替首次结果。
