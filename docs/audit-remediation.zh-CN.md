@@ -1321,6 +1321,18 @@ Rufluent 35ed6b0。先核 1489 后的组合输入，按两个原因处理。各�
 - 原组 surface-states-okxnyaha 和清空选区组 surface-states-6v5lrzyp，8 路 480 步 88 帧，528 个布局框无偏移，平色峰 0，整图峰 2。原组 416 → 332 → 0，超 8 点 489429 → 386680 → 0，本轮改变 32 帧。清空组全部 44 张原生图与 1517 逐字节相同。两组独立复评分与首次结果一致。1464 卡片双击时序独立保留。
 - Ruvue/target/rf977/selection1518/receipt.json SHA256 459c6fa46639a5a3f39d3a68089295719d2f0a22cb529a47aba89261644f3c77。
 
+### 1519 文档底色与教学弹层
+
+- 1478 的 12 个深色整窗失败中，底部未覆盖区单独占 547200 个超 8 点。Chrome 159 静态页面按原页面截图路径，浅暗偏好、1× 和 2×、6 种样式各连续截图 5 次。深色偏好或根元素明确使用深色时，未绘制处为 RGB (18,18,18)。仅正文设深色不改变浅色页面底色。CSS Canvas、透明背景传播和页面底色分别取样。直接命令行 --screenshot 在深色空白处另有白色结果，保留这批原件，未替换历史参考。
+- Ruvis c5debc2 保留默认白底，增加浅暗视口底色和读取接口，覆盖局部修复、缓存底图及直接表面。仅有效底色变化时使绘制缓存失效。独立例从原白色失败到通过，覆盖换宽、主题、透明混合、移开后露底和 3 档倍率。L3 共 34 阶段通过，跨配置累计 3311 过、123 忽略。Ruvis/target/fix1388/viewport1519/receipt.json SHA256 7361fc8e1e8bb0c939042e3dc756b697d0f3b8007ac279951e9156870f459346。
+- Ruvue 4d4ec285 从根元素色彩方案与外观确定页面底色，保留正文背景传播规则。公开清单增加两个方法及能力项。与 75ef09c5 的原声明清单相比，另有矩形内裁剪已有的 thread_local 着色器宏内容差异，使用历史 Git 对象复算并独立核对。2 项能力检查、4 项文档与主题测试、两库严格 Clippy 和格式通过。静态 HTML 与同源 Rust 最小宿主 588ee48f 四路 84 步 28 帧逐像素相同，含换宽后回到起点。
+- Rufluent 仅更新版本及快照。实际核对 2917 份 Ruvue 源码、243 份 Ruvis 快照、370 份消费文件及两个宿主的锁、ICU 和各 6 份链接记录。CLI 45c697a7，教学宿主 86cba6b4，执行文件 bbde19a8cfa5。原参考 teaching-colors-web-NVT9cf 与 1478 输入、动作及评分区域逐项核同。4 路 144 步 24 帧 168 框无偏移，平色峰 1，整图峰 7。原 12 项清零，整图超 8 点 547824 → 0，无新增。其余 624 点跨多个历史修复，不归因于本次底色改动。首次 teaching-colors-6uuuy51f 与离线复算 teaching-colors-vj21h_mw 一致。Ruvue/target/rf977/viewport1519/receipt.json SHA256 06daa346468cbf819916f2afc54d9e33ddb9de363e692d5d8580b3fb2c63e342。
+
+### 必填标志归属与组件进度复核
+
+- 1515 方向例的 EditorColumn 将三个 RLabel 和编辑控件并排声明。用独立纯 HTML 板在两个方向、两倍率、三字号及两组行高下比较行内与 flex。原 108 个标记框中，12px 字号 36 个相同，14px 和 16px 各 36 个高度多 1 CSS px，位置和宽度全同。原生与 flex 一致，React 与行内盒一致。增大行高后行内标记高度仍为 16、19、21，flex 随行高变化。证据 type1392/labels1520/proof.json SHA256 e6abfe9437c35d5bdce2fbde2dd93db7e7412e4c0e44aaef01e3f66cb0677857。下一步先核 Ruvue 的行内盒映射与 Ruvis 字体度量，再处理 RLabel 的 flex 结构。原 72 项保留。
+- type1392/component-progress-1519.csv SHA256 d4f5485202d19992c1621f594f951f6fa83beb57772929a7951f995c5be3d981。260 个导出入口累计专项通过 120，差异或单列 18，待按入口核对 122。较 1518 净增 4，其中新验收教学弹层 1 个。原先 4 个输入入口按 1515 间距和焦点原评分归档，必填标志移至独立 RLabel，保留其先前主题专项通过记录。未重跑输入组、动画或 Gallery，未执行联合验收。
+
 ## 核对资料
 
 - 本地审计底稿在 `target/rust/integration932/audit1387/`。定向复验的 `archive/receipt.json`、`gallery/receipt.json`、`picker/`、`widgets/`、`drawer/`、`disclosure/` 和各轮日志均在 `fix1388/`。早期失败保留，未用诊断回算代替首次结果。
