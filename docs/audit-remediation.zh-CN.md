@@ -2066,6 +2066,14 @@ type1392/span860/src 使用 3f67ed97 Git 归档与 1629 的 final.diff，内置 
 
 focus861 复用 focus858 原模板及动作，仅改变输出目录。1×/2× 各 6 次 Tab 实际焦点正确，按 1628 同图边框核 48 角全部峰 0，自定义主题原 24 处清零。标准主题 6 张整图与 focus856 逐像素同。树 Both.json 13 步中 5 棵树追加同帧截图，1× 实测焦点 Private、Shared Local 三态，按行内复选框中心高度测树项两侧 x18、19、320 均黑，选框两侧 x42、43、76、77 均白。未覆盖指针直接聚焦后切换模态。仅隔离联验，不计入正式通过，待主线解冻后按层落地。
 
+### 1631 指针转键盘与树项焦点归属
+
+复用 1630 两个隔离宿主，实际 exe 与 receipt 哈希同，四路 hostCache.changes 均为空。focus865 双倍率各 48 步，普通及自定义主题的复选框、单选框和开关，点击后外侧 3 CSS px 带纯白，按空格后与原 Tab 焦点外带逐像素相同，共 24 带。只比较外带，内部勾选状态不以此判定。
+
+tree866 以 reset-pointer.json 为底，保留全部原断言。双倍率各 48 步，在按下未释放时焦点为 Private 复选框，插入 A 后仍在该框，整框及外扩 2 CSS px 前后逐像素一致，两侧中段 RGB 均为 224。释放后焦点回到 Shared Local 树项，Tab 及反向 Tab、展开及勾选语义通过。此前 tree865 插入 F7，宿主在第 13 步拒绝不支持的按键 RV9401，原件保留，不计通过。
+
+type1392/mode865.py、mode866.py、sc868.py，span860/modality.json SHA256 183bd6e65e236f5c8fc4daab0b7f990613c13b28faff032276a7b87c74324184。以上共 192 步是隔离验证，不代替正式主线验收。
+
 ## 核对资料
 
 - 本地审计底稿在 `target/rust/integration932/audit1387/`。定向复验的 `archive/receipt.json`、`gallery/receipt.json`、`picker/`、`widgets/`、`drawer/`、`disclosure/` 和各轮日志均在 `fix1388/`。早期失败保留，未用诊断回算代替首次结果。
