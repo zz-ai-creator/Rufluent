@@ -161,6 +161,16 @@ class ContextMatrixTest(unittest.TestCase):
             with self.assertRaises(ValueError):
                 with_theme(invalid, "dark")
 
+    def test_theme_preserves_nested_direction_provider(self):
+        root = b'<RFluentProvider class="page">'
+        inner = b'<RFluentProvider :dir="dir">Body</RFluentProvider>'
+        template = root + inner + b'</RFluentProvider>'
+        themed = with_theme(template, "dark", root=root)
+        self.assertEqual(themed, b'<RFluentProvider class="page" theme="webDark">' +
+                         inner + b'</RFluentProvider>')
+        with self.assertRaises(ValueError):
+            with_theme(themed, "light", root=themed.split(b">", 1)[0] + b">")
+
     def test_themed_entry_preserves_siblings_and_rejects_stale_files(self):
         with tempfile.TemporaryDirectory() as folder:
             source = Path(folder) / "src/Choices.rv"

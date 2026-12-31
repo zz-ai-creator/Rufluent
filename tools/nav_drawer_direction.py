@@ -1,8 +1,11 @@
 """Compare inline navigation drawers while changing provider direction and traversing by key."""
+import argparse
 import json
+from pathlib import Path
 
 from PIL import Image, ImageChops
 
+from context_matrix import themed_source
 from gallery_pixels import regions
 from visual_matrix import VisualMatrix, digest
 
@@ -37,7 +40,7 @@ def check_states(states):
                 assert button["current"] == ("page" if button["name"] in ("Home", "People") else "false")
 
 
-def collect(matrix, theme, scale, motion):
+def collect(matrix, theme, scale, motion, *, explicit=False):
     key = f"{theme}-{scale}-{motion}"
     source = matrix.args.reference / f"{key}.json"
     ref = json.loads(source.read_bytes())
@@ -52,7 +55,7 @@ def collect(matrix, theme, scale, motion):
             actions.append({"key": state["action"]})
         # Let entry and item transitions finish, including on the first frame.
         actions.extend([{"advanceMs": 600}, {"tree": True}, {"screenshot": (matrix.root / image.name).as_posix()}])
-    matrix.add(key, theme, scale, actions, motion=motion)
+    matrix.add(key, "light" if explicit else theme, scale, actions, motion=motion)
     return key, source, states, scale, actions
 
 
@@ -199,10 +202,19 @@ def compare(matrix, result, key, source, states, scale, actions):
 
 
 def run():
-    matrix = VisualMatrix("nav", prefix="nav-drawer-direction")
-    jobs = [collect(matrix, t, s, m) for t in ("light", "dark") for s in (1, 2)
-            for m in ("no-preference", "reduce")]
-    results = matrix.run(source="examples/nav/src/DrawerDirection.rv")
+    parser = argparse.ArgumentParser(add_help=False, allow_abbrev=False)
+    parser.add_argument("--provider", choices=("light", "dark"))
+    parser.add_argument("--reduce-only", action="store_true")
+    args, rest = parser.parse_known_args()
+    matrix = VisualMatrix("nav", rest, prefix="nav-drawer-direction")
+    themes = [args.provider] if args.provider else ("light", "dark")
+    motions = ["reduce"] if args.reduce_only else ("no-preference", "reduce")
+    jobs = [collect(matrix, t, s, m, explicit=bool(args.provider))
+            for t in themes for s in (1, 2) for m in motions]
+    source = "examples/nav/src/DrawerDirection.rv"
+    if args.provider:
+        source = themed_source(Path(source), args.provider, root=b'<RFluentProvider class="page">')
+    results = matrix.run(source=source)
     for job in jobs:
         compare(matrix, results[job[0]], *job)
     matrix.finish()

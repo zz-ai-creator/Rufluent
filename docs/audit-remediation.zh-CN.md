@@ -2,13 +2,13 @@
 
 本次处理 1387 审计。核查按三仓库本地 main 的提交和本次消费端记录分组。复验仅重新生成受影响的库和示例宿主，同一入口成组执行动作，复用可验证的缓存。未构建 Gallery，未修改 Skia 源码、SDK、二进制、原对照图或判定阈值。
 
-## 按组件查看整改进度（累计分类与分组验证截至 1548）
+## 按组件查看整改进度（累计分类与分组验证截至 1549）
 
 1406 盘点核到 Fluent UI React 9.75.0 的 256 个对应入口、额外 4 个导出和 63 个独立示例包。下表按组件和专项列出已核范围。不同帧的同一根因会重复计数，历史与当前数据分列。尚未逐项完成当前版本的视觉、交互和无障碍联合验收。
 
-截至 1548，260 个 Rust 导出中，205 个已通过所列专项，24 个有差异或单列记录，31 个待按入口核对。每个入口只计一次。1491 原盘点为 108、30、122，1518 为 116、22、122，1525 为 135、14、111，1529 为 136、13、111，1531 为 142、13、105。1538 为 158、14、88。1542 为 180、24、56。1547 为 198、24、38。累计数字包含历史专项，不能作为当前主线整库通过率。
+截至 1549，260 个 Rust 导出中，206 个已通过所列专项，30 个有差异或单列记录，24 个待按入口核对。每个入口只计一次。1491 原盘点为 108、30、122，1518 为 116、22、122，1525 为 135、14、111，1529 为 136、13、111，1531 为 142、13、105。1538 为 158、14、88。1542 为 180、24、56。1548 为 205、24、31。累计数字包含历史专项，不能作为当前主线整库通过率。
 
-逐入口清单在 target/rust/integration932/type1392/component-progress-1548.csv，SHA256 为 f7327e53c6b9784d862d9e0f473582961d44b0ba16037aac1a6f7175cb93d852。csv548.py 核对 1547 原表、导出、公开契约、入口文件和本组回执。原表、专项回执及失败记录保留。24 个差异或单列入口包括对话框 6、标签 4、色板 4、导航与焦点按钮 4、头像组 3、卡片、菜单和数据网格表头单元格各 1。
+逐入口清单在 target/rust/integration932/type1392/component-progress-1549.csv，SHA256 为 035a76dca1de60e85ad4aa213e602f1ca818743ec77ed5a1cd816c875147d5c1。csv549.py 核对 1548 原表、导出、公开契约、入口文件和本组回执。原表、专项回执及失败记录保留。30 个差异或单列入口包括本组嵌套主题与抽屉 6、对话框 6、标签 4、色板 4、导航与焦点按钮 4、头像组 3、卡片、菜单和数据网格表头单元格各 1。
 
 从 1456 复验结束起，动画标准化由另一会话负责。本会话仅登记后续动画问题的来源、现象和范围，暂跳过相关改动与回放。已完成的实测保留，未验证的动画不计通过。静态布局、主题及局部重绘继续单独处理。
 
@@ -1523,6 +1523,13 @@ Rufluent 35ed6b0。先核 1489 后的组合输入，按两个原因处理。各�
 - Count.rv 覆盖 RTeachingPopoverBody、Carousel、CarouselCard、CarouselFooter、CarouselPageCount、Title 和 RTeachingPopover 内部的 Trigger（均为 RTeachingPopover 系列）。保留 tour-web-IJx22Z 的 9.75.0 参考，浅色文档分别挂显式浅暗 Provider，双倍率、减少动画。原单矩阵归档按原文档主题读取。tools/teaching_test.py 五项通过，含主题错配拒绝和页脚定位。
 - Rufluent 4f4f650 产品，Ruvue 3f67ed97、Ruvis 7c8d4a7。target/rust/teaching-count-lcct5kj_ 首次报告 df0161ab94b5e91a3c9a62f04169f3ac5c71c774d4d51b338a578c7b2f8b2aa1 保留 72 条。旧模板偏移漏掉 36 个页码容器，又把 36 个右按钮认作页码文字。改按按钮角色和文字、页码插值文字及直接容器核框。未改产品、门槛和参考。
 - type1392/csv548.py 核对原 capture、参考、两份矩阵与各七库实链，原始树和 PNG 离线复算为 type1392/count548-p8xq8kb1/report.json，SHA256 d2d2e73e2a70b265a5799ac31c7d78c1f5ec15efec11a5c8bb857d22e84de540。4 路 204 步 52 帧，624 框最大边差 0.375，1300 区原始逐区像素统计不变，焦点、可访问名称、打开状态、历史与几何均通过。仅计页码专项复算，不作新采集或其他导航入口通过记录。
+
+### 1549 受控抽屉与嵌套 Provider 继承
+
+- Rufluent 16cde48，Ruvue 3f67ed97，Ruvis 7c8d4a7。controlled-drawer-web-7myT9M 对 controlled-drawer-mmqi8jp8，RDrawer 受控覆盖模式 4 路 228 步 44 帧，280 框误差 0，Escape、遮罩、接受与拒绝关闭、还焦、标题检查、历史与像素通过，七库实链核同。不含动画。
+- nav_drawer_direction.py 新增 --provider light 或 dark 配 --reduce-only，使用带 class 的外层明确主题，内层仅切方向。context_matrix 与方向测试 13+3 过。nav-drawer-direction-web-sSg2bE 对 52tjxwu_、qobvy7w_，4 路 188 步 48 帧 1536 框 1056 区。布局、当前项、焦点通过，浅色通过，暗色 24 帧每帧 22 区共 528 条像素。RFluentProvider、RInlineDrawer、RNavDrawer 及其 Header、Body、Footer 共六入口合并单列，不表示六个独立缺陷。
+- Rufluent 的 provider.css 在未声明主题的嵌套节点重新定义 459 令牌，方向层重置外层配色。type1392/probe549.py 外层 webDark、仅方向、显式 webLight 三段灰度原 10/240/240，候选 10/10/240。候选 provider549.patch 仅在忽略区。真实嵌套导航两种方案触发 Ruvue 的 RV9001，div.drawer 本地 576 变体、4 组，继承样式 4 或 16，见 nav-drawer-direction-7_0axvgb、jubgkzki。底层解冻后先查等价继承与组合工作量，保留 8192 限制。未落地候选，未在导航层补色。
+- 原宿主、六库、Rufluent 指纹和输入数回读一致，试验后共享路径的 Rufluent rlib 字节哈希已变，采集与回读各自留存，不作通过凭证。type1392/drawer-verified1549.json SHA256 d88c100fec78ef1934b26d50ea18179b6aaf52eb3fee7d15dee6b95a9342165d。
 
 ## 核对资料
 

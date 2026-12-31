@@ -154,12 +154,12 @@ def compare(matrix, key, scale, result, states, expected_steps, roles, inspect, 
     print(key, len(steps), metrics["maxEdge"], len(issues), flush=True)
 
 
-def with_theme(template, theme):
+def with_theme(template, theme, *, root=b"<RFluentProvider>"):
     # The browser records a light document and an explicit Fluent theme.
-    if template.count(b"<RFluentProvider>") != 1:
+    if template.count(root) != 1 or not root.endswith(b">") or b"theme=" in root:
         raise ValueError("Expected one unthemed root provider")
     provider = {"light": "webLight", "dark": "webDark"}[theme]
-    return template.replace(b"<RFluentProvider>", f'<RFluentProvider theme="{provider}">'.encode())
+    return template.replace(root, root[:-1] + f' theme="{provider}">'.encode())
 
 
 def provider_source(example, entry, theme, siblings):
@@ -169,9 +169,9 @@ def provider_source(example, entry, theme, siblings):
     return themed_source(source, theme, siblings)
 
 
-def themed_source(source, theme, siblings=()):
+def themed_source(source, theme, siblings=(), *, root=b"<RFluentProvider>"):
     """Mount the same explicit Fluent theme as the reference in a light document."""
-    data = with_theme(source.read_bytes(), theme)
+    data = with_theme(source.read_bytes(), theme, root=root)
     files = {source.name: data}
     key = hashlib.sha256(data)
     for name in siblings:
