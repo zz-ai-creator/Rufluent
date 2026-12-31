@@ -1,4 +1,4 @@
-.groupChild { --groupRing: 0 0 0 0px transparent; --ring: light-dark(#fafafa,#1f1f1f); margin-left: var(--spacing, 0px); }
+.groupChild { --groupRing: 0 0 0 0px transparent; --ring: var(--colorNeutralBackground2, light-dark(#fafafa,#1f1f1f)); margin-left: var(--spacing, 0px); }
 .reverse { margin-left: 0; margin-right: var(--spacing, 0px); }
 .groupChild:first-child { margin-left: 0; margin-right: 0; }
 [data-spacing="small"] { --spacing: 8px; }

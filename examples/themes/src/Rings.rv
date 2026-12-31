@@ -1,0 +1,35 @@
+<template>
+  <window title="Theme rings" width="384px" height="272px">
+    <RFluentProvider class="surface" :class="{ custom: custom }">
+      <div class="board">
+        <button class="switch" @click="toggle()">Theme</button>
+        <RAvatarGroup aria-label="Readers" layout="stack" :size="32">
+          <RAvatarGroupItem name="Ada Lovelace"/>
+          <RAvatarGroupItem name="Grace Hopper"/>
+          <RAvatarGroupPopover :count="4"><RAvatarGroupItem name="Alan Turing"/></RAvatarGroupPopover>
+        </RAvatarGroup>
+        <RAvatarGroup aria-label="Writers" layout="stack" :size="56">
+          <RAvatarGroupItem name="Ada Lovelace"/>
+          <RAvatarGroupItem name="Grace Hopper"/>
+          <RAvatarGroupPopover :count="12"><RAvatarGroupItem name="Alan Turing"/></RAvatarGroupPopover>
+        </RAvatarGroup>
+        <RColorSlider aria-label="Hue"/>
+      </div>
+    </RFluentProvider>
+  </window>
+</template>
+<script lang="rust">
+use rufluent::views::{RFluentProvider, RAvatarGroup, RAvatarGroupItem, RAvatarGroupPopover, RColorSlider};
+struct State { custom: bool }
+impl Default for State {
+    fn default() -> Self { Self { custom: true } }
+}
+impl State {
+    fn toggle(&mut self) { self.custom = !self.custom; }
+}
+</script>
+<style scoped>
+.board { display: flex; flex-direction: column; gap: 16px; padding: 16px 32px; height: 272px; }
+.switch { width: 112px; height: 32px; }
+.surface.custom { --colorNeutralBackground1: #f6e3c1; --colorNeutralBackground2: #008866; }
+</style>

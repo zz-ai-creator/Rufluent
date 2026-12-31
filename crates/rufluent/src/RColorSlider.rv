@@ -170,5 +170,5 @@ fn gradient(state: &State, props: &Props, ctx: &Inject) -> String {
 </script>
 <style scoped src="./color-slider.css"></style>
 <style scoped>
-.thumb::before { content: ""; position: absolute; inset: 0; box-sizing: border-box; border: 2px solid light-dark(#ffffff,#292929); border-radius: 10000px; }
+.thumb::before { content: ""; position: absolute; inset: 0; box-sizing: border-box; border: 2px solid var(--colorNeutralBackground1, light-dark(#ffffff,#292929)); border-radius: 10000px; }
 </style>
