@@ -31,16 +31,16 @@ fn variant(props: &Props) -> String {
   display: flex;
   line-height: 1;
   font-size: 12px;
-  margin: 0 -2px;
+  margin: 0 calc(var(--spacingHorizontalXXS, 2px) * -1);
 }
 [data-icon-size="tiny"] { font-size: 6px; }
 [data-icon-size="extra-small"] { font-size: 10px; }
 [data-icon-size="large"] { font-size: 16px; }
 [data-icon-size="extra-large"] { font-size: 20px; }
-.withText { margin-right: 4px; }
-.withText[data-icon-size="extra-large"] { margin-right: 6px; }
-.withText.gapLeft { margin-left: 4px; margin-right: -2px; }
-.withText.gapLeft[data-icon-size="extra-large"] { margin-left: 6px; }
+.withText { margin-right: calc(var(--spacingHorizontalXXS, 2px) + var(--spacingHorizontalXXS, 2px)); }
+.withText[data-icon-size="extra-large"] { margin-right: calc(var(--spacingHorizontalXS, 4px) + var(--spacingHorizontalXXS, 2px)); }
+.withText.gapLeft { margin-left: calc(var(--spacingHorizontalXXS, 2px) + var(--spacingHorizontalXXS, 2px)); margin-right: calc(var(--spacingHorizontalXXS, 2px) * -1); }
+.withText.gapLeft[data-icon-size="extra-large"] { margin-left: calc(var(--spacingHorizontalXS, 4px) + var(--spacingHorizontalXXS, 2px)); }
 .stroke {
   position: absolute; top: 0; right: 0; bottom: 0; left: 0;
   border: 1px solid transparent; border-radius: 10000px; pointer-events: none;
@@ -57,14 +57,14 @@ fn variant(props: &Props) -> String {
   line-height: var(--lineHeightBase200, 16px);
   min-width: 20px;
   height: 20px;
-  padding: 0 6px;
+  padding: 0 calc(var(--spacingHorizontalXS, 4px) + var(--spacingHorizontalXXS, 2px));
   border-radius: 10000px;
 }
 [data-size="tiny"] { min-width: 0; width: 6px; height: 6px; padding: 0; font-size: 4px; line-height: 4px; }
 [data-size="extra-small"] { min-width: 0; width: 10px; height: 10px; padding: 0; font-size: 6px; line-height: 6px; }
-[data-size="small"] { min-width: 16px; height: 16px; padding: 0 4px; font-size: var(--fontSizeBase100, 10px); line-height: var(--lineHeightBase100, 14px); }
+[data-size="small"] { min-width: 16px; height: 16px; padding: 0 calc(var(--spacingHorizontalXXS, 2px) + var(--spacingHorizontalXXS, 2px)); font-size: var(--fontSizeBase100, 10px); line-height: var(--lineHeightBase100, 14px); }
 [data-size="large"] { min-width: 24px; height: 24px; }
-[data-size="extra-large"] { min-width: 32px; height: 32px; padding: 0 8px; }
+[data-size="extra-large"] { min-width: 32px; height: 32px; padding: 0 calc(var(--spacingHorizontalSNudge, 6px) + var(--spacingHorizontalXXS, 2px)); }
 [data-shape="square"], [data-shape="square"] .stroke { border-radius: 0; }
 [data-shape="rounded"], [data-shape="rounded"] .stroke { border-radius: 4px; }
 [data-shape="rounded"][data-size="small"] .stroke,
