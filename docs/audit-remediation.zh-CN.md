@@ -1978,6 +1978,14 @@ Windows Rust 专项覆盖普通、独立定位、父级裁剪、双编辑器及�
 
 后续只使用 `target/rust/integration932/type1392/lib809/candidate.diff` SHA256 `994e41db8419be29e3d7e5cf4eadb2b92e211d3ce0dff2c853c7bf9514bcde86`，已含 lib717，勿叠加。基于 Ruvis 7c8d4a75，8 文件，git apply --check 通过。证据同目录 ed809、ed811、ed813、ed815 脚本及 lib809/board.json、trial/tests.log。尚未移动下层主线，正式 Cargo 门禁、依赖及组件复验待解冻后执行。
 
+### 1619 原输入框宿主隔离重链接
+
+从 1613 的 diag785 原输入用已核 CLI emit 导出软件视图，按 test 切 inspect，沿用原宿主 86060baa 的 main.rs、同一版 ICU 和依赖指纹。旧宿主直接 --offline-batch 回放，仅重定向截图文件；四代 464 步、68 张 PNG 与归档逐字节相同，原评分 cases 和 issues 完整复现 278 条。对照宿主仅将 Ruvis 链接到隔离 lib809，保留相同的 Rust 组件及生成代码。每版各一个常驻进程，四代均正常关闭，所有步骤、树和事件结果相同。按原 editor_content 与 theme_regions 评分 278→0，首末帧恢复。非主线验收，未改原件。
+
+全帧超 8 点 29170→3444，新增位置 0，峰 219，未逐像素相同。以清除按钮、前缀、后缀、输入区、外框顺序做互斥归因，2308 点落在三档自定义搜索的输入区。此归因只用于诊断，不改变原始重叠评分。待底层正式合入、依赖同步、组件结构落地后按正式链路核验。
+
+证据 `target/rust/integration932/type1392/host816/{links.json,summary.json,residual.json,control,trial}` 与 ed816–822 脚本。隔离宿主 SHA256 `f2e60f0332b7a426d599971ce18050e70b313ef3cf47f9eae0923a1b8fb69066`，summary.json `7ed8d30102be07056cb629d963fcc95997a58e3ea449e9b087094a5151c47591`。未编译 Gallery。
+
 ## 核对资料
 
 - 本地审计底稿在 `target/rust/integration932/audit1387/`。定向复验的 `archive/receipt.json`、`gallery/receipt.json`、`picker/`、`widgets/`、`drawer/`、`disclosure/` 和各轮日志均在 `fix1388/`。早期失败保留，未用诊断回算代替首次结果。
