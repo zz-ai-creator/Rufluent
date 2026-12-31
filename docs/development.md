@@ -2296,6 +2296,26 @@ under `target/rust` alongside the suite output. Each native log points to
 its own detailed report. A failure leaves subsequent cases enabled and
 makes the overall command exit nonzero.
 
+The accordion, box, grid and label context checks use the original light
+document with explicit `webLight` and `webDark` providers. Each runs both
+scales in one matrix per provider. The first printed directory contains
+the combined report. Its `captures` entries point to the two individual
+captures. Use a **child** directory for offline scoring.
+Each child also saves `raw-names.json` for literal accessibility name
+differences, including spaces that the original group checks trim.
+
+```powershell
+python -B tools/accordion_contexts.py $cli $renderer $reference
+python -B tools/accordion_contexts.py $cli $renderer $reference --recheck $child
+```
+
+The same commands apply to `box_context.py`, `grid_context.py` and
+`label_contexts.py` with their own references. For a single provider use
+`--provider-theme light` or `--provider-theme dark`. The separate
+`--system-theme` comparison retains the original example and changes
+the document preference along with the implicit provider. It can change
+the exposed canvas outside the provider.
+
 ## Dialog focus after dismissal
 
 Prepare the library and `rufluent-dialogs`. From the workspace root run the

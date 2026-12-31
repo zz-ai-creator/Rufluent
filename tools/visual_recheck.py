@@ -20,6 +20,13 @@ import tempfile
 
 import ruvis_pin
 
+PROVIDER_ENTRIES = {
+    "accordion_contexts": "Sections.rv",
+    "box_context": "BoxScopes.rv",
+    "grid_context": "GridScopes.rv",
+    "label_contexts": "Labels.rv",
+}
+
 # These comparators all have the same CLI, --recheck path and report format.
 # Keep callers on the offline path even if a directory name looks like an option.
 DIRECT = (
@@ -32,6 +39,7 @@ DIRECT = (
     "listbox_direction", "option_themes",
     "tag_picker_details", "picker_palette",
     "tag_spacing", "tag_spacing_nodes", "picker_spacing",
+    *PROVIDER_ENTRIES,
     "tooltip_arrow", "tooltip_direction", "tooltip_reflow", "tooltips",
     "edge_direction", "badge_direction", "compound_direction", "split_direction", "icon_direction",
     "accordion", "fields", "images", "links", "listboxes", "selects", "sliders", "slider_themes", "switches",
@@ -136,6 +144,10 @@ def fixtures(workspace, folder, suite, capture):
         files.update((example / "lifecycle.json", example / "src/Lifecycle.rv"))
     if suite == "tag_spacing_nodes":
         files.update((example / "src/Spacing.rv", Path("tools/reference/tag_spacing.jsx")))
+    if suite in PROVIDER_ENTRIES:
+        files.add(example / "src" / PROVIDER_ENTRIES[suite])
+    if suite == "box_context":
+        files.add(example / "src/LegacyStatus.rv")
     if suite in {"caret_inputs", "caret_textareas"}:
         files.add(example / "src/App.rv")
     if suite in {"editor_tabs", "picker_tabs", "select_tabs", "combobox_revision", "spin_precision"}:
@@ -246,6 +258,10 @@ def check(job, cli, renderer, folder, plan=None):
             prefix += ["-I", "-X", "utf8", "-c", OFFLINE, TOOLS]
         if name == "tag_picker":
             variant = tag_picker_options(previous["scenario"], reference, native / "pairs.json")
+        elif name in PROVIDER_ENTRIES and "providerTheme" in previous:
+            if previous["providerTheme"] not in ("light", "dark"):
+                raise ValueError("Invalid provider theme")
+            variant = ["--provider-theme", previous["providerTheme"]]
         elif name == "comboboxes":
             variant = host_options("rufluent-comboboxes", reference, native / "pairs.json", {"default", "editing"})
         command = [*prefix, script, *variant, cli, renderer, reference, "--recheck", native]

@@ -1369,6 +1369,14 @@ Rufluent 35ed6b0。先核 1489 后的组合输入，按两个原因处理。各�
 - 复用 tag-spacing-gv9a6fzj 的整串宿主。分段宿主 tag-spacing-nodes-so0bw618 仅新跑 4 路 128 步 20 帧，复用原 tag-spacing-web-3Dt6NJ，首次和复算均无差异项。两组核实真实链接各 7 份及 ICU。另用已存 tag-joined-control-web-R8ZbWM 交叉诊断。整串对整串、分段对分段各 880 个布局框边差均为 0，整图峰均为 4。Chrome 两种输入间的 12861 个超 8 点与 Rust 两种输入间、原始跨结构评分中的位置集合完全一致。反向错配为 12859 点，少 2 点。无字距或字号调整。
 - type1392/tag-nodes1524.json SHA256 32179dc7862a653bf7d8268ab0614f63d6e7c72decb705cf0405a3f5f3eb7904，共核 131 份文件。component-progress-1524.csv SHA256 a81c9c3c04ed46111a35aa47a40c5cbb2566d6fa32b3d7488922fe23dcdae724。保留 4 个入口的原始差异分类，不用新对照覆盖旧结论。累计专项通过 126，差异或单列 13，待按入口核对 121。
 
+### 1525 组件上下文、页面主题和可访问名称
+
+- 手风琴、列表框、数据网格、组标签四组工具共用 context_matrix.py 与 VisualMatrix。旧组 rjow2smx、1v5qi882、f_og0ngn、7hxjd3a_ 的 232 帧、2680 区重新计数与记录全同，保留整窗、3px 与可见 4px 扩区、1% 像素及 1 CSS px 边界。初次检查发现 Labels 使用 64ms，另外三组为 350ms，按原动作逐一核同。旧采集不作为当前版本验收。工具单元测试 5 项、复算工具 13 项通过。
+- 参考在浅色页面分别使用 webLight 与 webDark。原系统主题路径 accordion-contexts-6t21frt8 留下 32 条深色整窗差异。每帧仅底部 580 × 48 CSS px 不同，原生 RGB 18、对照 255，峰 237。沿用 1519 页底契约。新工具明确设置 Provider，保留 --system-theme 及原样例，各自独立存档。32 帧浅色结果未变，32 帧深色只有上述底部变化。BoxScopes 首次派生入口 bd7qmtdm 漏掉同级 LegacyStatus，原失败已保留，随后将其原件与入口一同校验。
+- Ruvis 6d82176 / Ruvue 3795c184。核对 2917 份 Ruvue 源文件、243 份快照、386 份消费输入与产物。8 个显式主题宿主各 7 份链接及 ICU 均核同。16 路 940 步 232 帧，1224 框边差为 0，2680 区全过，整图峰 4，无超 8 点。新旧评分代码分别对相同实测逐项核同，最终工具复算与首次原评分全同。按原判据，手风琴 384 框、选项 380 框、数据网格 240 框、组标签 220 框。详见 type1392/contexts1525/final.json SHA256 724cd640522dc24fd56f53740b27927c90e096874ba8acea95c618b650208810 和 sources.json 哈希 eb5c3383。
+- 另核对 1160 组未去空格的角色和名称。44 帧 notice 的 Pending 或 Saved 后仅 Chrome 有一个空格。原有去首尾空白评分不变，工具额外输出 raw-names.json。Fluent MessageBarTitle 在 ::after 生成一个普通空格，RMessageBarTitle 在 MessageBarBody 内通过注入追加不换行空格，独立使用时无后缀。Ruvue emit/generated.rs 仅在容器展开，先核行内文本及可访问名称映射。保留 type1392/contexts1525/verbatim.json SHA256 0b190612605581a3054088881bd7eda1497a30e17d1d06bf425b4912aed714a1。
+- 新增 9 个专项通过，含手风琴 4、列表和组合框上下文 2、数据网格上下文 1、动态标题关联上下文 2。RMessageBarTitle 按原始名称差异独列。GridScopes 中 RDataGridCell 未读取 table_size，不据此计 RTableContextProvider 通过。type1392/component-progress-1525.csv SHA256 912b1058c56170b78d850db13de1b48475134b18ab4a522cc10cd4a6126c7a2c。累计专项通过 135，差异或单列 14，待按入口核对 111。未编译 Gallery，未进行联合验收。
+
 ## 核对资料
 
 - 本地审计底稿在 `target/rust/integration932/audit1387/`。定向复验的 `archive/receipt.json`、`gallery/receipt.json`、`picker/`、`widgets/`、`drawer/`、`disclosure/` 和各轮日志均在 `fix1388/`。早期失败保留，未用诊断回算代替首次结果。
