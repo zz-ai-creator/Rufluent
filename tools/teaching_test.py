@@ -47,6 +47,31 @@ class TeachingReview(unittest.TestCase):
         self.assertIn("Changed files", groups[0]["error"])
         self.assertEqual(groups[1]["issues"], 0)
 
+    def test_footer_uses_button_role_and_page_container(self):
+        nodes = [dict(template=i, role=role, label=text) for i, role, text in (
+            (40, None, None), (41, None, "2 of 3"), (42, "Button", "Next"), (44, None, "Next"))]
+        for kind, label, target in (("PageCount", "2 of 3", 40), ("FooterButton", "Next", 42)):
+            box = {"cls": "fui-TeachingPopoverCarousel" + kind, "text": label}
+            match, = teaching.footer_targets(nodes, box)
+            self.assertEqual(match["template"], target)
+
+    def test_profiles_keep_provider_theme_separate_from_document_theme(self):
+        jobs = [dict(id=f"{theme}-{scale}", theme=theme, scale=scale)
+                for theme in ("light", "dark") for scale in (1, 2)]
+        root = self.work / "saved"
+        root.mkdir()
+        (root / "light-matrix.json").write_text(json.dumps(jobs[:2]))
+        (root / "light-matrix.trace.json").write_text('{"cases":[]}')
+        (root / "dark-matrix.json").write_text(json.dumps(jobs[2:]))
+        with patch.object(teaching, "prepare", return_value=(jobs, {})), \
+             patch.object(teaching, "run_matrix", side_effect=AssertionError("Unexpected rebuild")):
+            with self.assertRaisesRegex(AssertionError, "Changed profiles: .*dark-matrix"):
+                teaching.suite("count", self.work, self.work, saved=root)
+            # Old single-matrix recordings must still validate their dark document.
+            (root / "matrix.json").write_text(json.dumps([dict(job, theme="light") for job in jobs]))
+            with self.assertRaisesRegex(AssertionError, "Changed profiles: .*matrix.json"):
+                teaching.suite("count", self.work, self.work, saved=root)
+
     def test_reordered_actions_rejected_without_overwriting_files(self):
         states = [{"action": "start"}] + [{"action": "Tab"}] * 15
         web = {"scenario": "--default", "version": "9.75.0", "states": states}

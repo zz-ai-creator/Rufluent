@@ -8,6 +8,7 @@ import tempfile
 
 from PIL import Image, ImageChops
 
+from context_matrix import themed_source
 from context_regions import add_context_box, frame_regions
 
 from ruvis_pin import run_matrix
@@ -28,6 +29,16 @@ def digest(path):
 
 def edges(box):
     return box["x"], box["y"], box["x"]+box["width"], box["y"]+box["height"]
+
+
+def footer_targets(nodes, box):
+    if box["cls"] == "fui-TeachingPopoverCarouselFooterButton":
+        return [n for n in nodes if n["role"] == "Button" and n["label"] == box["text"]]
+    # The page-count div contains one interpolated text leaf. Measure the div,
+    # not the shorter text line. Neither depends on the preceding button's size.
+    leaf, = [n for n in nodes if n["role"] is None and n["label"] == box["text"]]
+    return [n for n in nodes if n["template"] == leaf["template"] - 1
+            and n["role"] is None and not n["label"]]
 
 
 def prepare(root, reference, mode, replay):
@@ -118,6 +129,9 @@ def compare(key, scale, steps, *, mode, reference, root, out, states, report):
             elif index < 2:
                 label = ["Learn more","After",state["history"]][index]
                 targets = [n for n in nodes if n["label"]==label and (index==2 or n["role"]=="Button")]
+            elif box["cls"] in ("fui-TeachingPopoverCarouselFooterButton",
+                                "fui-TeachingPopoverCarouselPageCount"):
+                targets = footer_targets(nodes, box)
             else:
                 # The arrow, header, body and footer follow the surface in template order.
                 offset = [0,2,4,5,8,10,11,14,15,18][index-3] if index<13 else 0
@@ -127,8 +141,7 @@ def compare(key, scale, steps, *, mode, reference, root, out, states, report):
                         offset = heading-owner-{"fui-TeachingPopoverCarouselCard":2,
                                                 "fui-TeachingPopoverBody":1,"fui-TeachingPopoverTitle":0}[box["cls"]]
                     else:
-                        offset = {8:10,14:26,15:27,16:30,17:32 if mode=="--count" else 31,
-                                  18:32,19:33,20:34}[index]
+                        offset = {8:10,14:26,16:30,17:31,18:32,19:33,20:34}[index]
                 targets = [n for n in nodes if owner is not None and n["template"]==owner+offset]
             check(name+" count",len(targets),1)
             if targets:
@@ -157,24 +170,34 @@ def suite(name, reference, out, *, saved=None, cli=None, renderer=None):
     root = saved if saved is not None else out
     mode = "--" + name
     jobs, references = prepare(root, reference, mode, saved is not None)
-    matrix = root / "matrix.json"
-    trace = root / "matrix.trace.json"
+    cases, files = [], []
+    # Older captures used the document theme. Preserve their original inputs on replay.
+    legacy = saved is not None and (root / "matrix.json").exists()
+    for theme in ([None] if legacy else ("light", "dark")):
+        stem = f"{theme}-matrix" if theme else "matrix"
+        matrix = root / f"{stem}.json"
+        trace = root / f"{stem}.trace.json"
+        group = jobs if legacy else [dict(job, theme="light") for job in jobs if job["theme"] == theme]
+        if saved is None:
+            matrix.write_text(json.dumps(group, indent=2))
+            source = Path("examples/teaching/src") / f"{ENTRIES[name]}.rv"
+            entry = themed_source(source, theme)
+            proc = run_matrix(cli, renderer, "rufluent-teaching", matrix, trace, entry)
+            (out / f"{stem}.stderr.log").write_bytes(proc.stderr)
+            if proc.returncode:
+                raise RuntimeError(f"Native matrix failed. See {out}")
+        else:
+            assert read(matrix) == group, f"Changed profiles: {matrix}"
+        cases.extend(read(trace)["cases"])
+        files.extend([matrix, trace])
     if saved is None:
-        matrix.write_text(json.dumps(jobs, indent=2))
-        entry = f"examples/teaching/src/{ENTRIES[name]}.rv"
-        proc = run_matrix(cli, renderer, "rufluent-teaching", matrix, trace, entry)
-        (out / "stderr.log").write_bytes(proc.stderr)
-        if proc.returncode:
-            raise RuntimeError(f"Native matrix failed. See {out}")
         cli_hash = digest(cli)
     else:
-        assert read(matrix) == jobs, f"Changed profiles: {matrix}"
         old = read(root / "report.json")
         cli_hash = old["cli"]
-    cases = read(trace)["cases"]
     assert [case["id"] for case in cases] == [job["id"] for job in jobs]
     report = {"cli": cli_hash, "cases": {}, "issues": []}
-    files = [matrix, trace]
+    frame_count = 0
     for job, case in zip(jobs, cases, strict=True):
         result = case["result"]
         assert case["exitCode"] == 0 and result["ok"] and not result["requiresVm"]
@@ -185,6 +208,7 @@ def suite(name, reference, out, *, saved=None, cli=None, renderer=None):
         assert all(step["action"] in action for step, action in zip(result["steps"], actions, strict=True))
         files.append(root / f"{key}.json")
         files.extend(root / f"{key}-{i}.png" for i in range(len(references[key])))
+        frame_count += len(references[key])
         compare(key, job["scale"], result["steps"], mode=mode, reference=reference,
                 root=root, out=out, states=references[key], report=report)
     (out / "report.json").write_text(json.dumps(report, indent=2))
@@ -196,7 +220,7 @@ def suite(name, reference, out, *, saved=None, cli=None, renderer=None):
         if (root / "capture.json").exists():
             assert read(root / "capture.json") == inputs, f"Changed files: {saved}"
     (out / "capture.json").write_text(json.dumps(inputs, indent=2))
-    print(name, len(cases), "profiles,", len(files)-2-len(cases), "frames,", len(report["issues"]), "issues", flush=True)
+    print(name, len(cases), "profiles,", frame_count, "frames,", len(report["issues"]), "issues", flush=True)
     return report
 
 
