@@ -2030,6 +2030,14 @@ Fluent react-badge 的 useBadgeStyles.styles.js 使用 borderRadiusCircular、No
 
 examples/badges/target/radius849 与 radius850 使用同一 Rust 模板。圆形与方形交换令牌，rounded 中号设为方形、小号设为圆形，按同图标准形状逐像素比对，先断言方圆确有差别。filled、outline 两种外观及 1×、2× 共 24 项不符从 24 降至 0。前后标准行 RGB 逐字节同。此项仅验证令牌映射，未重新采集 React 或运行 Gallery。type1392/radius849.py、radius850.py 保存复现步骤，后者 trace.pin.json 记录 Ruvue 3f67ed97 / Ruvis 7c8d4a7，trace SHA256 de88bfbe9c41abde97e6905f013f65f2be172591a65980ed4a379ded72bd3e83。设计审计 260 入口、64 消费工程。
 
+### 1626 标签与图片共用圆角令牌
+
+对照本地 Fluent react-tags 中 Tag、InteractionTagPrimary、InteractionTagSecondary 及 react-image 的 Image 样式与默认 shape。main 784acd8 将 tag.css 和 RImage.rv 中固定圆角改用 borderRadiusMedium、borderRadiusCircular，图片默认方形读 borderRadiusNone。保留标签拼接处的直角。SkeletonItem 参考直接声明 4px 和 50%，不对固定值作批量替换。
+
+examples/themes/target/radius851、radius852，使用 Ruvue 3f67ed97 / Ruvis 7c8d4a7，两个 trace 及 pin 回执核同。普通标签、单按钮交互标签、双按钮交互标签、无边框及有边框图片，双方向两倍率，交换 medium 与 circular 对相同位置的标准行 RGB，先断言标准形状可区分，40 项不符降至 0。标准行改前改后逐字节同。另加图片默认形状与显式 square 在 None 为 4px 时对照标准 rounded，4 项全同。覆盖令牌映射，未扩大为 React 整体验收。设计审计 260 入口、64 消费工程通过。
+
+复现 type1392/radius851.py 和 radius852.py。修前 trace SHA256 2b433540db0d0e85159a1b10fcd5e5dcf366f576f6c6a1e1f1c54b1521727074，修后 7373362079d171e8ad3e467b28e7fae7d4e9018341abe95d3f61c15f9a7e5ef5。
+
 ## 核对资料
 
 - 本地审计底稿在 `target/rust/integration932/audit1387/`。定向复验的 `archive/receipt.json`、`gallery/receipt.json`、`picker/`、`widgets/`、`drawer/`、`disclosure/` 和各轮日志均在 `fix1388/`。早期失败保留，未用诊断回算代替首次结果。
