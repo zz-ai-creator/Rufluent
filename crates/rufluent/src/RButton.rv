@@ -2,9 +2,11 @@
   <button :disabled="disabled" :aria-label="aria_label" :data-shape="shape"
     :data-appearance="appearance" :data-size="effective_size" :data-icon-position="icon_position"
     :class="{ withIcon: !!$slots.icon, iconOnly: !!$slots.icon && !$slots.default }">
-    <span v-if="!!$slots.icon" class="glyph" aria-hidden="true"
+    <span v-if="!!$slots.icon && icon_position !== 'after'" class="glyph before" aria-hidden="true"
       :class="{ withText: !!$slots.default, reverse: fluent_dir === 'rtl' }"><slot name="icon"/></span>
     <span v-if="!!$slots.default" class="caption"><slot/></span>
+    <span v-if="!!$slots.icon && icon_position === 'after'" class="glyph after" aria-hidden="true"
+      :class="{ withText: !!$slots.default, reverse: fluent_dir === 'rtl' }"><slot name="icon"/></span>
   </button>
 </template>
 <script lang="rust">

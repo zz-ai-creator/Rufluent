@@ -3,7 +3,8 @@
     :aria-expanded="expanded" :aria-label="aria_label"
     :data-appearance="appearance" :data-size="effective_size" :data-shape="shape"
     :class="{ menuTrigger: true, locked: disabled_focusable, reverse: fluent_dir === 'rtl', checked: expanded, withIcon: !!$slots.icon || !$slots.default, iconOnly: !$slots.default }">
-    <span v-if="!!$slots.icon" class="glyph" aria-hidden="true"><slot name="icon"/></span>
+    <span v-if="!!$slots.icon" class="glyph before" aria-hidden="true"
+      :class="{ withText: !!$slots.default, reverse: fluent_dir === 'rtl' }"><slot name="icon"/></span>
     <span v-if="!!$slots.default" class="caption"><slot/></span>
     <span v-if="!!$slots.default || !$slots.icon" class="menuGlyph" aria-hidden="true">
       <slot name="menuIcon">

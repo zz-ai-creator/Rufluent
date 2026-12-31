@@ -1,0 +1,38 @@
+<template>
+  <div class="column">
+    <RButton :size="size" aria-label="Create">Create project</RButton>
+    <RToggleButton :size="size" aria-label="Pinned" icon-position="after">
+      <template #icon><svg class="tile" viewBox="0 0 20 20"><path fill="currentColor" d="M4 4H16V16H4Z"/></svg></template>
+      Pin document
+    </RToggleButton>
+    <RMenuButton :size="size" aria-label="Options">
+      <template #icon><svg class="tile" viewBox="0 0 20 20"><path fill="currentColor" d="M4 4H16V16H4Z"/></svg></template>
+      More options
+    </RMenuButton>
+    <RToolbarButton aria-label="View">
+      <template #icon><svg class="tile" viewBox="0 0 20 20"><path fill="currentColor" d="M4 4H16V16H4Z"/></svg></template>
+      View history
+    </RToolbarButton>
+    <RCompoundButton :size="size" aria-label="Share" secondary-content="By email">
+      <template #icon><svg class="tile" viewBox="0 0 20 20"><path fill="currentColor" d="M4 4H16V16H4Z"/></svg></template>
+      Share
+    </RCompoundButton>
+    <RCompoundButton :size="size" aria-label="More">
+      <template #icon><svg class="tile" viewBox="0 0 20 20"><path fill="currentColor" d="M4 4H16V16H4Z"/></svg></template>
+    </RCompoundButton>
+    <RBreadcrumbButton aria-label="Home">
+      <template #icon><svg class="tile" viewBox="0 0 20 20"><path fill="currentColor" d="M4 4H16V16H4Z"/></svg></template>
+      Home
+    </RBreadcrumbButton>
+    <RLabel :required="true" :size="size">Project</RLabel>
+  </div>
+</template>
+<script lang="rust">
+use rufluent::views::{RButton, RToggleButton, RMenuButton, RToolbarButton, RCompoundButton,
+    RBreadcrumbButton, RLabel};
+struct Props { size: String }
+</script>
+<style scoped>
+.column { width: 240px; display: flex; align-items: flex-start; flex-direction: column; gap: 12px; }
+.tile { width: 1em; height: 1em; }
+</style>

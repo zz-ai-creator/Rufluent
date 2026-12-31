@@ -573,6 +573,7 @@
         "examples/providers/src/App.rv",
         "examples/providers/src/Portal.rv",
         "examples/tabs/src/WayColumn.rv",
+        "examples/themes/src/ButtonColumn.rv",
         "examples/themes/src/Commands.rv"
       ],
       "gallery": [
@@ -854,6 +855,7 @@
         "examples/teaching/src/Count.rv",
         "examples/teaching/src/Steps.rv",
         "examples/themes/src/App.rv",
+        "examples/themes/src/ButtonColumn.rv",
         "examples/themes/src/Buttons.rv",
         "examples/themes/src/Choices.rv",
         "examples/themes/src/Commands.rv",
@@ -1275,6 +1277,7 @@
         "examples/button-icons/src/App.rv",
         "examples/compound/src/App.rv",
         "examples/compound/src/Direction.rv",
+        "examples/themes/src/ButtonColumn.rv",
         "examples/themes/src/Commands.rv"
       ],
       "gallery": [
@@ -1982,6 +1985,7 @@
         "examples/teaching/src/Count.rv",
         "examples/teaching/src/Steps.rv",
         "examples/themes/src/App.rv",
+        "examples/themes/src/ButtonSpacing.rv",
         "examples/themes/src/Buttons.rv",
         "examples/themes/src/CarouselColors.rv",
         "examples/themes/src/Choices.rv",
@@ -2214,6 +2218,7 @@
         "examples/fields/src/EditorColumn.rv",
         "examples/labels/src/App.rv",
         "examples/labels/src/Typography.rv",
+        "examples/themes/src/ButtonColumn.rv",
         "examples/themes/src/Fields.rv"
       ],
       "gallery": [
@@ -2338,7 +2343,8 @@
         "examples/menus/src/ButtonLabelColumn.rv",
         "examples/menus/src/ExpandedButtonColumn.rv",
         "examples/menus/src/MenuColumn.rv",
-        "examples/menus/src/MessageActionColumn.rv"
+        "examples/menus/src/MessageActionColumn.rv",
+        "examples/themes/src/ButtonColumn.rv"
       ],
       "gallery": [
         "apps/gallery/src/App.rv"
@@ -4193,6 +4199,7 @@
         "examples/accordion/src/Lifecycle.rv",
         "examples/button-icons/src/App.rv",
         "examples/drawers/src/Lifecycle.rv",
+        "examples/themes/src/ButtonColumn.rv",
         "examples/themes/src/Buttons.rv",
         "examples/toggles/src/App.rv"
       ],
@@ -4215,6 +4222,7 @@
     "RToolbarButton": {
       "examples": [
         "examples/button-icons/src/IconColumn.rv",
+        "examples/themes/src/ButtonColumn.rv",
         "examples/toolbars/src/App.rv",
         "examples/toolbars/src/Reentry.rv",
         "examples/toolbars/src/WrappedColumn.rv"

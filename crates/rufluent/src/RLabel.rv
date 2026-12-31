@@ -27,8 +27,8 @@ struct Props {
 .caption[data-size="small"] { font-size: var(--fontSizeBase200, 12px); line-height: var(--lineHeightBase200, 16px); }
 .caption[data-size="large"] { font-size: var(--fontSizeBase400, 16px); line-height: var(--lineHeightBase400, 22px); }
 .caption[data-size="large"], .strong { font-weight: var(--fontWeightSemibold, 600); }
-.required { padding-left: 4px; color: var(--colorPaletteRedForeground3, light-dark(#d13438,#e37d80)); }
-.reverse .required { padding-left: 0; padding-right: 4px; }
+.required { padding-left: var(--spacingHorizontalXS, 4px); color: var(--colorPaletteRedForeground3, light-dark(#d13438,#e37d80)); }
+.reverse .required { padding-left: 0; padding-right: var(--spacingHorizontalXS, 4px); }
 .disabled, .disabled .required { color: var(--colorNeutralForegroundDisabled, light-dark(#bdbdbd,#5c5c5c)); }
 
 /* The provider selects the physical alignment. Local dir orders the two spans. */
