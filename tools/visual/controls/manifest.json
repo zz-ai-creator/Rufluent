@@ -1,0 +1,272 @@
+{
+  "schema": "ru-visual-v1",
+  "cases": [
+    "light-1",
+    "light-2",
+    "dark-1",
+    "dark-2"
+  ],
+  "inputsSha256": "444f916f73f024a0d5837281af1ebfbdb0151b15456a9f1df81d587c23f0a570",
+  "sources": {
+    "reference/package-lock.json": "a3e002df9d629a3cf0c1761b0410df6fec4904d21507d502060c96c027c85a1c",
+    "reference/package.json": "439ef8c62e5b072685c33c736f87402180149e49c25dcde93b828bbdfb228510",
+    "reference/portable.cjs": "ea0a75c7e6613071ddf7b1bd85271b697583523174f3ccbbd59d94ed0c5b936f",
+    "reference/portable.jsx": "747122236ce180baf73e3953b5423c711a37ca8913df1ce1496cf9f4c7d0fde7",
+    "reference/stable.cjs": "8a4b3841cadbdad47e5db371a0fabf229a48883f33baa405dc4543358cabb01d",
+    "visual/fonts/Inter-LICENSE": "5cfd4b1a4302f0828b4d2756b7927f37008767a0f1ec2c30f1238cbc9c43fdea",
+    "visual/fonts/InterVariable.ttf": "4989b125924991b90d05b2d16e0e388c48f7d5bb8b30539bbf9c755278d0ccaf"
+  },
+  "table": {
+    "light-1": {
+      "theme": "light",
+      "scale": 1,
+      "width": 416,
+      "height": 64,
+      "states": [
+        {
+          "id": "rest",
+          "actions": [],
+          "focus": -1,
+          "pressed": false
+        },
+        {
+          "id": "hover",
+          "actions": [
+            {
+              "move": [
+                40,
+                32
+              ]
+            }
+          ],
+          "focus": -1,
+          "pressed": false
+        },
+        {
+          "id": "focus",
+          "actions": [
+            {
+              "move": [
+                4,
+                4
+              ]
+            },
+            {
+              "key": "Tab"
+            }
+          ],
+          "focus": 0,
+          "pressed": false
+        },
+        {
+          "id": "pin",
+          "actions": [
+            {
+              "key": "Tab"
+            },
+            {
+              "key": "Space"
+            }
+          ],
+          "focus": 1,
+          "pressed": true
+        }
+      ]
+    },
+    "light-2": {
+      "theme": "light",
+      "scale": 2,
+      "width": 416,
+      "height": 64,
+      "states": [
+        {
+          "id": "rest",
+          "actions": [],
+          "focus": -1,
+          "pressed": false
+        },
+        {
+          "id": "hover",
+          "actions": [
+            {
+              "move": [
+                40,
+                32
+              ]
+            }
+          ],
+          "focus": -1,
+          "pressed": false
+        },
+        {
+          "id": "focus",
+          "actions": [
+            {
+              "move": [
+                4,
+                4
+              ]
+            },
+            {
+              "key": "Tab"
+            }
+          ],
+          "focus": 0,
+          "pressed": false
+        },
+        {
+          "id": "pin",
+          "actions": [
+            {
+              "key": "Tab"
+            },
+            {
+              "key": "Space"
+            }
+          ],
+          "focus": 1,
+          "pressed": true
+        }
+      ]
+    },
+    "dark-1": {
+      "theme": "dark",
+      "scale": 1,
+      "width": 416,
+      "height": 64,
+      "states": [
+        {
+          "id": "rest",
+          "actions": [],
+          "focus": -1,
+          "pressed": false
+        },
+        {
+          "id": "hover",
+          "actions": [
+            {
+              "move": [
+                40,
+                32
+              ]
+            }
+          ],
+          "focus": -1,
+          "pressed": false
+        },
+        {
+          "id": "focus",
+          "actions": [
+            {
+              "move": [
+                4,
+                4
+              ]
+            },
+            {
+              "key": "Tab"
+            }
+          ],
+          "focus": 0,
+          "pressed": false
+        },
+        {
+          "id": "pin",
+          "actions": [
+            {
+              "key": "Tab"
+            },
+            {
+              "key": "Space"
+            }
+          ],
+          "focus": 1,
+          "pressed": true
+        }
+      ]
+    },
+    "dark-2": {
+      "theme": "dark",
+      "scale": 2,
+      "width": 416,
+      "height": 64,
+      "states": [
+        {
+          "id": "rest",
+          "actions": [],
+          "focus": -1,
+          "pressed": false
+        },
+        {
+          "id": "hover",
+          "actions": [
+            {
+              "move": [
+                40,
+                32
+              ]
+            }
+          ],
+          "focus": -1,
+          "pressed": false
+        },
+        {
+          "id": "focus",
+          "actions": [
+            {
+              "move": [
+                4,
+                4
+              ]
+            },
+            {
+              "key": "Tab"
+            }
+          ],
+          "focus": 0,
+          "pressed": false
+        },
+        {
+          "id": "pin",
+          "actions": [
+            {
+              "key": "Tab"
+            },
+            {
+              "key": "Space"
+            }
+          ],
+          "focus": 1,
+          "pressed": true
+        }
+      ]
+    }
+  },
+  "environment": {
+    "chrome": "159.0.8154.113",
+    "profile": "headless-reduce-en-US",
+    "platform": "win32",
+    "fonts": {
+      "Inter Variable": "4989b125924991b90d05b2d16e0e388c48f7d5bb8b30539bbf9c755278d0ccaf"
+    }
+  },
+  "files": {
+    "light-1/rest.png": "886a82e9cea85468290c70c3eb6cf0fa725b149644e4204d2de1cb1d1a04c141",
+    "light-1/hover.png": "4f2ee4398e779ec19ac0cea212baae383f3e799799de47a3ac7b97f383d53d86",
+    "light-1/focus.png": "454fb3a4122a17c301965129968cb3b5ffaf8a5f25261c2970d76ce7b6be07dd",
+    "light-1/pin.png": "ae43d44c8c8706ae4d572a32e9c6b7640477be259385708d8707e2fc38eb0ec6",
+    "light-2/rest.png": "5a5d60539bb33f6d58fd2d1600f089e6963b53a22f05d0d00652b3115e7b0a9c",
+    "light-2/hover.png": "623af0c0790732f98becdf7afd1fad2e3266648d087487050839cd2bdf244a44",
+    "light-2/focus.png": "2a10f142f4940b1cd61b76792ba47176bc9fc26e34a2d6dbf665f010e0fa6e3e",
+    "light-2/pin.png": "c35599c451b5c689364ee57888f58263802880f9327f19381445ad98d811f402",
+    "dark-1/rest.png": "b5b1339b5ff4cc19059785c20153e33b542e5e2c792c9ed42ba13c7c3b18310f",
+    "dark-1/hover.png": "93772701db9270ea9465f2e1762a1fb8f13a39d9d6d877f99e734fcb6108e674",
+    "dark-1/focus.png": "ef15913da592e98bb038a804a1323b138d00c843418d0d987740b1d7c405eb11",
+    "dark-1/pin.png": "8cc7b5cc66cbe94d055c0daf2c75847e09550281582b1a7ff553f8812d0ada4c",
+    "dark-2/rest.png": "308dd8ca67b1bcb5f889691e252a45549abbcbf9ff6b52d2a058e71127544106",
+    "dark-2/hover.png": "75af114829ab692ec7e21410c2779a880fef26d71eee7a44b03bde70c160c919",
+    "dark-2/focus.png": "016b5e74f4c68d958fd84340f59005c0a973956f76665815a94ff71079f024aa",
+    "dark-2/pin.png": "b1bbcb81e2ef360041e563aee32af111b0f0764458a77c6f2f89ba6021f059b1",
+    "observed.json": "76ee33b77dc9d8761e648e65002fc099ed6048030f284c37faf4c8c9f8a3f16a"
+  }
+}

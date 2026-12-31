@@ -73,7 +73,7 @@ def inventory(tools, sources, states, environment):
                 **inputs)
 
 
-def frames(root, states):
+def frames(root, states, records=()):
     result = {}
     for key, case in states.items():
         size = tuple(round(case[k] * case["scale"]) for k in ("width", "height"))
@@ -85,6 +85,8 @@ def frames(root, states):
                     raise ValueError(f"Incorrect frame {name}")
                 image.verify()
             result[name] = digest(path)
+    for name in records:
+        result[name] = digest(checked(root, name))
     actual = {p.relative_to(root).as_posix() for p in root.rglob("*")
               if p.is_file() and p != root / "manifest.json"}
     if actual != set(result):
@@ -92,20 +94,20 @@ def frames(root, states):
     return result
 
 
-def seal(root, tools, sources, states, environment):
+def seal(root, tools, sources, states, environment, records=()):
     manifest = inventory(tools, sources, states, environment)
-    manifest["files"] = frames(root, states)
+    manifest["files"] = frames(root, states, records)
     with (root / "manifest.json").open("x", encoding="utf8", newline="\n") as out:
         json.dump(manifest, out, ensure_ascii=False, indent=2)
         out.write("\n")
 
 
-def verify(root, tools, sources, states, environment):
+def verify(root, tools, sources, states, environment, records=()):
     manifest = json.loads(checked(root, "manifest.json").read_text("utf8"), object_pairs_hook=unique)
     expected = inventory(tools, sources, states, environment)
     for key, value in expected.items():
         if manifest.get(key) != value:
             raise ValueError(f"Stale visual baseline field {key}")
-    if manifest.get("files") != frames(root, states):
+    if manifest.get("files") != frames(root, states, records):
         raise ValueError("Reference image digest mismatch")
     return manifest

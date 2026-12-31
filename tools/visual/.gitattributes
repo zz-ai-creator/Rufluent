@@ -1,0 +1,4 @@
+controls/**/*.png binary
+controls/*.json text eol=lf
+fonts/*.ttf binary
+fonts/Inter-LICENSE text eol=lf
