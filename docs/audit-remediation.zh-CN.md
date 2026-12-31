@@ -2060,6 +2060,12 @@ Ruvue 3f67ed97 的 emit/generated.rs:319 仅允许 div、button、a 生成非行
 
 最终 final.diff SHA256 956d8fec1d48d6980a0bd9543e7f185e423dc63fe909edd26f45e21564207d01 取代 span859 初稿。扩充测试为输入框加 div、输入框加标签 span、纯文本三种，前两种保留所有原子项并在末尾生成装饰，纯文本不改变。按工作区 Rust 2024 格式化后 cargo test --locked -p ruvue-backend-ruvis --lib generated 四项通过，含按钮链接及行内空白、属性和条件内容反例，见 formatted.log。对原树 git apply --check 通过。未执行宿主及组件视觉验收，1628 的正式组件仍保持原样。
 
+### 1630 span 生成盒隔离宿主联验
+
+type1392/span860/src 使用 3f67ed97 Git 归档与 1629 的 final.diff，内置 Ruvis 7c8d4a7。rf 使用 c5c61e0 Git 归档，仅修改 Cargo 相对依赖指向该副本。独立 CLI、库 prepare 与两个原生宿主，没有构建 Gallery。host_links 从两个二进制沿 Cargo 指纹分别核实生成 API 和六个依赖。receipt.json SHA256 34c413f6ffcf2fe6a6004212ac4756aef357ac043eb246409e731135e9556e70，复现 probe861.py、tree862.py、score863.py、receipt864.py。
+
+focus861 复用 focus858 原模板及动作，仅改变输出目录。1×/2× 各 6 次 Tab 实际焦点正确，按 1628 同图边框核 48 角全部峰 0，自定义主题原 24 处清零。标准主题 6 张整图与 focus856 逐像素同。树 Both.json 13 步中 5 棵树追加同帧截图，1× 实测焦点 Private、Shared Local 三态，按行内复选框中心高度测树项两侧 x18、19、320 均黑，选框两侧 x42、43、76、77 均白。未覆盖指针直接聚焦后切换模态。仅隔离联验，不计入正式通过，待主线解冻后按层落地。
+
 ## 核对资料
 
 - 本地审计底稿在 `target/rust/integration932/audit1387/`。定向复验的 `archive/receipt.json`、`gallery/receipt.json`、`picker/`、`widgets/`、`drawer/`、`disclosure/` 和各轮日志均在 `fix1388/`。早期失败保留，未用诊断回算代替首次结果。
