@@ -5,7 +5,7 @@ from pathlib import Path
 
 from PIL import Image
 
-from context_matrix import combine, digest, measure, raw_names, read_reference, scenario, with_theme
+from context_matrix import combine, digest, measure, raw_names, read_reference, scenario, themed_source, with_theme
 
 
 class ContextMatrixTest(unittest.TestCase):
@@ -55,6 +55,26 @@ class ContextMatrixTest(unittest.TestCase):
         for invalid in (template * 2, b"<window/>"):
             with self.assertRaises(ValueError):
                 with_theme(invalid, "dark")
+
+    def test_themed_entry_preserves_siblings_and_rejects_stale_files(self):
+        with tempfile.TemporaryDirectory() as folder:
+            source = Path(folder) / "src/Choices.rv"
+            source.parent.mkdir()
+            template = b"<RFluentProvider><Section/></RFluentProvider>"
+            source.write_bytes(template)
+            sibling = source.with_name("Section.rv")
+            sibling.write_bytes(b"<div/>")
+            light = Path(themed_source(source, "light", [sibling.name]))
+            dark = Path(themed_source(source, "dark", [sibling.name]))
+            self.assertNotEqual(light, dark)
+            self.assertEqual(source.read_bytes(), template)
+            self.assertEqual(light.read_bytes(), with_theme(template, "light"))
+            self.assertEqual(dark.with_name(sibling.name).read_bytes(), sibling.read_bytes())
+            light.write_bytes(b"stale")
+            with self.assertRaises(ValueError):
+                themed_source(source, "light", [sibling.name])
+            sibling.write_bytes(b"<button/>")
+            self.assertNotEqual(light, Path(themed_source(source, "light", [sibling.name])))
 
     def test_five_frames_and_both_margins(self):
         with tempfile.TemporaryDirectory() as folder:

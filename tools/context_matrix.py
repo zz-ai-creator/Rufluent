@@ -127,6 +127,11 @@ def provider_source(entry, theme, siblings):
     source = Path("examples/providers/src") / f"{entry}.rv"
     if not theme:
         return source.as_posix()
+    return themed_source(source, theme, siblings)
+
+
+def themed_source(source, theme, siblings=()):
+    """Mount the same explicit Fluent theme as the reference in a light document."""
     data = with_theme(source.read_bytes(), theme)
     files = {source.name: data}
     key = hashlib.sha256(data)

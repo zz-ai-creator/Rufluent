@@ -6,6 +6,7 @@ import ruvis_pin
 import sys
 import tempfile
 
+from context_matrix import themed_source
 from context_regions import frame_regions, add_context_margin
 from visual_matrix import static_template_order
 from PIL import Image, ImageChops
@@ -26,48 +27,16 @@ def edges(box):
     return box["x"], box["y"], box["x"] + box["width"], box["y"] + box["height"]
 
 
-def compare(theme, scale):
+def prepare(theme, scale):
     key = f"{theme}-{scale}"
     states = json.loads((reference / f"{key}.json").read_bytes())
     if choices:
         assert len(states) == 18 and states[-1]["history"] == "History f:B,I;f:I;a:R;a:R;a:L;x:D;x:D;f:I,B;."
     else:
         assert len(states) == 24 and states[-1]["history"] == "History PUMC."
-    args = ["-p", "rufluent-toolbars", "--theme", theme, "--scale", str(scale), "--motion", "reduce"]
-
-    if choices:
-        args.insert(2, "examples/toolbars/src/Choices.rv")
-
-    def invoke(cmd, *extra):
-        proc = ruvis_pin.run_native(renderer, out / f"{key}.{cmd}.json", [cli, cmd, *args, *extra])
-        data = json.loads(proc.stdout)
-        assert data["ok"] and not proc.returncode, data["diagnostics"]
-        return data
-
-    # Both fixtures are unrolled. Positioned separators may paint after
-    # the last button even though they precede it in the source tree.
-    elements = static_template_order(invoke("tree")["elements"])
-    first = next(i for i,n in enumerate(elements) if n["role"] == "Toolbar")
-    last = max(i for i,n in enumerate(elements) if n["role"] == "Button")
-    nodes = [n for n in elements[first:last+1] if n["type"] in ("div", "button")]
     boxes = states[0]["boxes"]
-    assert len(nodes) == len(boxes) == (9 if choices else 19)
-    metrics = report["cases"][key] = {"maxEdge": 0, "boxes": len(nodes), "regions": {}, "pixelCounts": {}}
-    for n, b in zip(nodes, boxes):
-        if b["role"] == "presentation":
-            assert not n["role"]
-        else:
-            assert n["role"] == ("RadioGroup" if b["role"] == "radiogroup" else b["role"].capitalize()) and n["label"] == b["name"]
-            if b["role"] in ("toolbar", "separator"):
-                assert n["orientation"] == b["orientation"]
-            else:
-                assert n["disabled"] == b["disabled"]
-        delta = max(abs(a-c) for a,c in zip(edges(n["layoutBounds"]), edges(b)))
-        metrics["maxEdge"] = max(metrics["maxEdge"], delta)
-        if delta > 1:
-            report["issues"].append([key, b["name"], "geometry", delta])
     checks = []
-    steps = []
+    steps = [{"tree": True}]
     for i, state in enumerate(states):
         assert state["boxes"] == boxes
         if i:
@@ -89,9 +58,37 @@ def compare(theme, scale):
         steps.append({"screenshot": (out / f"{key}-{i}.png").as_posix()})
     path = out / f"{key}.json"
     path.write_text(json.dumps(steps, indent=2))
-    data = invoke("test", "--scenario", path)
-    assert data["behavior"] == "rust" and not data["requiresVm"]
+    return (key, scale, states, steps, checks), dict(
+        id=key, theme="light", scale=scale, motion="reduce", scenario=str(path)
+    )
+
+
+def compare(key, scale, states, steps, checks, data):
+    assert data["ok"] and data["behavior"] == "rust" and not data["requiresVm"]
     assert len(data["steps"]) == len(steps) and all(s["ok"] for s in data["steps"])
+    assert data["steps"][0]["action"] == "tree"
+    # Both fixtures are unrolled. Positioned separators may paint after
+    # the last button even though they precede it in the source tree.
+    elements = static_template_order(data["steps"][0]["elements"])
+    first = next(i for i,n in enumerate(elements) if n["role"] == "Toolbar")
+    last = max(i for i,n in enumerate(elements) if n["role"] == "Button")
+    nodes = [n for n in elements[first:last+1] if n["type"] in ("div", "button")]
+    boxes = states[0]["boxes"]
+    assert len(nodes) == len(boxes) == (9 if choices else 19)
+    metrics = report["cases"][key] = {"maxEdge": 0, "boxes": len(nodes), "regions": {}, "pixelCounts": {}}
+    for n, b in zip(nodes, boxes):
+        if b["role"] == "presentation":
+            assert not n["role"]
+        else:
+            assert n["role"] == ("RadioGroup" if b["role"] == "radiogroup" else b["role"].capitalize()) and n["label"] == b["name"]
+            if b["role"] in ("toolbar", "separator"):
+                assert n["orientation"] == b["orientation"]
+            else:
+                assert n["disabled"] == b["disabled"]
+        delta = max(abs(a-c) for a,c in zip(edges(n["layoutBounds"]), edges(b)))
+        metrics["maxEdge"] = max(metrics["maxEdge"], delta)
+        if delta > 1:
+            report["issues"].append([key, b["name"], "geometry", delta])
     for j,box,checked,focus in checks:
         sem = data["steps"][j]["semantics"]
         assert sem["name"] == box["name"] and sem["role"] == box["role"].capitalize()
@@ -129,7 +126,17 @@ def compare(theme, scale):
     print(key, metrics["steps"], metrics["maxEdge"], len(report["issues"]), flush=True)
 
 
-for theme in ("light","dark"):
-    for scale in (1,2):
-        compare(theme,scale)
+entry = Path("examples/toolbars/src") / ("Choices.rv" if choices else "App.rv")
+for theme in ("light", "dark"):
+    source = themed_source(entry, theme)
+    report.setdefault("providers", {})[theme] = hashlib.sha256(Path(source).read_bytes()).hexdigest()
+    cases, jobs = zip(*(prepare(theme, scale) for scale in (1, 2)))
+    matrix = out / f"{theme}.json"
+    matrix.write_text(json.dumps(jobs))
+    proc = ruvis_pin.run_matrix(cli, renderer, "rufluent-toolbars", matrix, out / f"{theme}.trace.json", source)
+    result = json.loads(proc.stdout)
+    assert not proc.returncode, str(result.get("diagnostics", out))[:500]
+    for case, row in zip(cases, result["cases"], strict=True):
+        assert row["id"] == case[0] and row["exitCode"] == 0
+        compare(*case, row["result"])
 sys.exit(int(bool(report["issues"])))
