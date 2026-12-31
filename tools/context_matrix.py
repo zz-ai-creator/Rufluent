@@ -162,8 +162,8 @@ def with_theme(template, theme):
     return template.replace(b"<RFluentProvider>", f'<RFluentProvider theme="{provider}">'.encode())
 
 
-def provider_source(entry, theme, siblings):
-    source = Path("examples/providers/src") / f"{entry}.rv"
+def provider_source(example, entry, theme, siblings):
+    source = Path("examples") / example / "src" / f"{entry}.rv"
     if not theme:
         return source.as_posix()
     return themed_source(source, theme, siblings)
@@ -203,7 +203,7 @@ def run(matrix, provider, entry, count, roles, inspect, advance_ms, panel_text, 
             steps = scenario(actions, matrix.root, key, advance_ms)
             cases[key] = (scale, states, len(steps))
             matrix.add(key, "light" if provider else theme, scale, steps, motion="reduce")
-    source = provider_source(entry, provider, siblings)
+    source = provider_source(matrix.package.removeprefix("rufluent-"), entry, provider, siblings)
     matrix.files.extend(Path(source).with_name(name) for name in siblings)
     if provider:
         matrix.report["providerTheme"] = provider
@@ -236,7 +236,7 @@ def combine(folder, runs):
 
 
 def verify(prefix, entry, count, roles, inspect, *, advance_ms=350, panel_text=False, siblings=(),
-           height=360, preflight=None):
+           height=360, preflight=None, example="providers"):
     if not __debug__:
         raise RuntimeError("Enable assertions")
     parser = argparse.ArgumentParser(add_help=False, allow_abbrev=False)
@@ -248,7 +248,7 @@ def verify(prefix, entry, count, roles, inspect, *, advance_ms=350, panel_text=F
     if options.recheck:
         args.extend(["--recheck", str(options.recheck)])
     if options.provider_theme or options.system_theme or options.recheck or "--help" in args or "-h" in args:
-        matrix = VisualMatrix("providers", argv=args, prefix=prefix)
+        matrix = VisualMatrix(example, argv=args, prefix=prefix)
         provider = options.provider_theme
         if matrix.args.recheck and not (provider or options.system_theme):
             provider = json.loads((matrix.root / "report.json").read_bytes()).get("providerTheme")
@@ -261,7 +261,7 @@ def verify(prefix, entry, count, roles, inspect, *, advance_ms=350, panel_text=F
         print(folder, flush=True)
         runs = []
         for provider in ("light", "dark"):
-            matrix = VisualMatrix("providers", argv=args, prefix=prefix)
+            matrix = VisualMatrix(example, argv=args, prefix=prefix)
             if preflight and provider == "light":
                 matrix.report["preflight"] = preflight(matrix)
             run(matrix, provider, entry, count, roles, inspect, advance_ms, panel_text, siblings, height)
