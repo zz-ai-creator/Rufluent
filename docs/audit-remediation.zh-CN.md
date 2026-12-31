@@ -1720,6 +1720,12 @@ type1392/lib566/proof.json SHA256 41a7b1e5bb5f9dec2d9b0e001a20414f5b330171c37d82
 - 新增功能缺口归 Rufluent。Fluent Button 的 disabledFocusable 也由 ToggleButton、SplitButton 继承。现有 RMenuButton、RCompoundButton 提供该属性，RButton、RToggleButton、RSplitButton 尚无对应公开输入。待功能冻结解除后同组补足，分别核禁用可聚焦时的键盘、指针、切换模型和分裂两侧事件。此项不与既有样式专项通过数混算。
 
 
+### 1576 焦点外沿按可见区域计分
+
+- 验收工具归属。16 个非动画评分入口使用 context_bounds 的 4 CSS px 可见外沿，避免 PIL 在截图外填零扩大 1% 预算。完全不可见的区域报错。卡片组保留原 8px 检查并增加独立 4px 检查。未改参考、动作、平色、几何或像素阈值。
+- 对 87e2fc7 与修订工具使用相同原始截图、轨迹离线重算。卡片 56 帧、连续与分隔点击各 72 帧，新增 800 区。连续点击原 4 处 Rejected 在两种外沿均超限，各档点数分别为 1060、4240、988、3788，原项和新项分别保存，共用同一批失败帧。分隔点击与普通卡片均无差异。拆分按钮 60 帧保留 3 处平色差异。复合按钮方向 20 帧及菜单两组 316 帧评分前后逐字段一致，均无超限。
+- type1392/crop591.json、crop592.json 分别为 96c27de8…、170affc0…。focus_margin_test.py 3 项、visual_menu_test.py 46 项通过。其余接入点仅做语法检查。本轮不计作新宿主验收，未更改累计组件数。
+
 ## 核对资料
 
 - 本地审计底稿在 `target/rust/integration932/audit1387/`。定向复验的 `archive/receipt.json`、`gallery/receipt.json`、`picker/`、`widgets/`、`drawer/`、`disclosure/` 和各轮日志均在 `fix1388/`。早期失败保留，未用诊断回算代替首次结果。

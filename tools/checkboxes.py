@@ -1,4 +1,5 @@
 """Compare native checkbox and radio state and geometry with React and inspect rendered regions."""
+from context_regions import context_bounds
 import argparse
 import hashlib
 import json
@@ -147,7 +148,7 @@ def compare(data, key, scale, states, actions, groups, samples, captions):
         by_path = {item["name"].split(" ", 1)[0]: item for item in zones}
         for index, row in enumerate(meta["rows"]):
             x, y, r, bottom = edges(row["root"])
-            region = diff.crop(tuple(round(v*scale) for v in (x-4, y-4, r+4, bottom+4)))
+            region = diff.crop(context_bounds(diff.size, scale, (x, y, r, bottom), 4))
             count = sum(region.histogram()[9:])
             regions[row["label"]] = [sum(region.histogram()[1:]), count, region.getextrema()[1]]
             left, top, right, end = [round(v * scale) for v in edges(row["indicator"])]

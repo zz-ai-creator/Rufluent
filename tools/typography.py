@@ -1,4 +1,5 @@
 """Replay the public Rust consumer against a stable React typography capture."""
+from context_regions import context_bounds
 import hashlib
 import json
 from pathlib import Path
@@ -86,7 +87,7 @@ for key in ("light-1", "light-2", "dark-1", "dark-2"):
             return r["x"], r["y"], r["x"] + r["width"], r["y"] + r["height"]
         edge = max(abs(x-y) for x,y in zip(edges(row), edges(box)))
         x,y,right,bottom = edges(row)
-        region = diff.crop(tuple(round(v*scale) for v in (x-4,y-4,right+4,bottom+4)))
+        region = diff.crop(context_bounds(diff.size, scale, (x, y, right, bottom), 4))
         over = sum(max(rgb)>8 for rgb in region.get_flattened_data())
         fraction = over / (region.width * region.height)
         case["rows"][label] = dict(edge=edge, fraction=fraction, peak=max(m[1] for m in region.getextrema()))

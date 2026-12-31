@@ -1,4 +1,5 @@
 """Verify composed button layout, focus, activation sequence and painted states."""
+from context_regions import context_bounds
 import hashlib
 import json
 from pathlib import Path
@@ -201,7 +202,7 @@ def compare(data, key, scale, actions, states, names, starts, fonts, tree):
             if delta > 1:
                 report["issues"].append([key,phase,label,"layout",delta])
             x,y,r,b = edges(row)
-            region = diff.crop(tuple(round(v*scale) for v in (x-4,y-4,r+4,b+4)))
+            region = diff.crop(context_bounds(diff.size, scale, (x, y, r, b), 4))
             hist = region.histogram()
             count = sum(hist[9:])
             cx, cy = round((x+r)*scale/2), round((y+b)*scale/2)

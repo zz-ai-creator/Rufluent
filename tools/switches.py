@@ -1,4 +1,5 @@
 """Verify the native switch contract, caption association and sampled CSS transitions."""
+from context_regions import context_bounds
 import hashlib
 import json
 from pathlib import Path
@@ -123,7 +124,7 @@ def compare(data, key, scale, actions, samples, states):
                 if edge > 1:
                     report["issues"].append([key, name, part, "edge", edge])
                 x, y, r, end = edges(box)
-                tile = diff.crop(tuple(round(v*scale) for v in (x-4, y-4, r+4, end+4)))
+                tile = diff.crop(context_bounds(diff.size, scale, (x, y, r, end), 4))
                 probes = []
                 if part == "reverse":
                     cx, cy = (x+r)/2, (y+end)/2

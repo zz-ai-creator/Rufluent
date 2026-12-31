@@ -1,4 +1,5 @@
 """Verify the native spin editor, stepping actions, range and appearance."""
+from context_regions import context_bounds
 import argparse
 import hashlib
 import json
@@ -131,7 +132,7 @@ def compare(data, key, scale, browser, ax, actions, pointer, samples):
         regions = case["regions"][name] = {}
         for row in state["rows"]:
             x, y, r, end = edges(row["root"])
-            region = diff.crop(tuple(round(v*scale) for v in (x-4,y-4,r+4,end+4)))
+            region = diff.crop(context_bounds(diff.size, scale, (x, y, r, end), 4))
             count = sum(region.histogram()[9:])
             regions[row["label"]] = [sum(region.histogram()[1:]), count, region.getextrema()[1]]
             if count > region.width * region.height * .01:

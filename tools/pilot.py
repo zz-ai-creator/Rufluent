@@ -1,3 +1,4 @@
+from context_regions import context_bounds
 from pathlib import Path
 import json,sys,tempfile,hashlib
 import ruvis_pin
@@ -54,7 +55,7 @@ for key in ['light-1','light-2','dark-1','dark-2']:
   for part in ['text','button','field']:
    box=state['boxes'][part]
    x,y,right,bottom=edges(box)
-   region=diff.crop(tuple(round(v*scale) for v in (x-4,y-4,right+4,bottom+4)))
+   region=diff.crop(context_bounds(diff.size, scale, (x, y, right, bottom), 4))
    count=sum(max(rgb)>8 for rgb in region.get_flattened_data())
    area=region.width*region.height
    frame[part]=dict(over8=count,area=area,peak=max(c[1] for c in region.getextrema()))

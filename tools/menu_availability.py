@@ -1,4 +1,5 @@
 """Check MenuButton interactions in the same four-profile native host."""
+from context_regions import context_bounds
 import argparse
 import json
 from PIL import Image, ImageChops
@@ -208,7 +209,7 @@ def compare(matrix, result, key, source, states, trees, scale, count, activation
                     bounds = nodes[index + offset]["layoutBounds"]
                     delta = max(abs(a-b) for a, b in zip(edges(bounds), edges(box)))
                 x, y, right, bottom = edges(box)
-                crop = diff.crop(tuple(round(v * scale) for v in (x-4, y-4, right+4, bottom+4)))
+                crop = diff.crop(context_bounds(diff.size, scale, (x, y, right, bottom), 4))
                 area, over = crop.width * crop.height, sum(crop.histogram()[9:])
                 flat = max((diff.getpixel((int(a*scale), int(b*scale))) for a, b in probes), default=0)
                 zones.append(dict(name=name, box=[x, y, box["width"], box["height"]], probes=probes))

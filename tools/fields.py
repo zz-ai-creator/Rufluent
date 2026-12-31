@@ -1,4 +1,5 @@
 """Compare field labels, editor context and validation against React."""
+from context_regions import context_bounds
 import json
 from pathlib import Path
 import sys
@@ -99,7 +100,7 @@ def compare(key, data):
                 zones.append({"name": f"{row['label']} {part}",
                               "box": [box[k] for k in ("x", "y", "width", "height")]})
         x, y, r, bottom = edges(row["field"])
-        region = diff.crop(tuple(round(v*scale) for v in (x-4, y-4, r+4, bottom+4)))
+        region = diff.crop(context_bounds(diff.size, scale, (x, y, r, bottom), 4))
         count = sum(region.histogram()[9:])
         case["regions"][row["label"]] = [sum(region.histogram()[1:]), count, region.getextrema()[1]]
         if count > region.width * region.height * .01:

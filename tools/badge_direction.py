@@ -1,4 +1,5 @@
 """Compare icon placement across provider changes and local writing directions."""
+from context_regions import context_bounds
 import json
 from PIL import Image, ImageChops
 from visual_matrix import VisualMatrix, digest
@@ -66,7 +67,7 @@ def compare(matrix, result, key, source, states, start, scale, actions):
                       for actual, field in ((badge, "box"), (slot, "icon"), (mark, "icon"))]
             x, y, right, bottom = edges(row["box"])
             assert 4 <= x < right <= 336 and 4 <= y < bottom <= 576
-            crop = diff.crop(tuple(round(v*scale) for v in (x-4, y-4, right+4, bottom+4)))
+            crop = diff.crop(context_bounds(diff.size, scale, (x, y, right, bottom), 4))
             ix, iy, ir, ib = edges(row["icon"])
             cx, cy = (x+right)/2, (y+bottom)/2
             probes = [(x, cy), (right-1/scale, cy), (cx, y), (cx, bottom-1/scale), ((ix+ir)/2, (iy+ib)/2)]

@@ -1,4 +1,5 @@
 """Compare TagPicker sizes and appearances across four native profiles."""
+from context_regions import context_bounds
 import json
 from pathlib import Path
 import sys
@@ -126,7 +127,7 @@ def score(matrix, result, key, source, ref, indices, actions):
 
             x, y, right, bottom = edges(row["box"])
             assert 4 <= x < right <= 928 and 4 <= y < bottom <= 396
-            region = diff.crop(tuple(round(v*scale) for v in (x-4, y-4, right+4, bottom+4)))
+            region = diff.crop(context_bounds(diff.size, scale, (x, y, right, bottom), 4))
             hist = region.histogram()
             count = sum(hist[9:])
             cx, cy = (x+right)/2, (y+bottom)/2

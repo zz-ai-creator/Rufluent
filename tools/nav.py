@@ -1,4 +1,5 @@
 """Compare Nav on the Rust renderer with frozen Chromium states."""
+from context_regions import context_bounds
 import hashlib
 import json
 from pathlib import Path
@@ -172,7 +173,7 @@ def compare(key, scale, steps):
                         check(name+" expanded",n["expanded"],box["expanded"]=="true")
                     check(name+" href",n.get("href"),box["href"])
             x,y,r,b=edges(box)
-            regions[name]=diff.crop(tuple(round(v*scale) for v in (x-4,y-4,r+4,b+4)))
+            regions[name]=diff.crop(context_bounds(diff.size, scale, (x, y, r, b), 4))
             if box["current"]=="page":
                 top=y+(box["height"]-20)/2
                 regions["indicator"]=diff.crop(tuple(round(v*scale) for v in (x-7,top-1,x-1,top+21)))

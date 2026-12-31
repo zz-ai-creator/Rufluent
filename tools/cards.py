@@ -1,4 +1,5 @@
 """Compare card groups and their actions with the pinned Fluent UI React reference."""
+from context_regions import context_bounds
 import argparse
 import json
 import sys
@@ -99,12 +100,13 @@ def compare(result, key, scale, states, actions, indexes):
             delta = max(abs(a-x),abs(c-y),abs(a+box["width"]-x-w),abs(c+box["height"]-y-h))
             if delta>1:
                 issues.append([sample,name,"geometry",delta])
-            pad = 8 if item["role"]=="group" else 4
-            crop = diff.crop(tuple(round(v*scale) for v in (x-pad,y-pad,x+w+pad,y+h+pad)))
-            over = sum(crop.histogram()[9:])
-            rows[name] = {"maxEdge":delta,"over":over,"peak":crop.getextrema()[1]}
-            if over>crop.width*crop.height*.01:
-                issues.append([sample,name,"pixels",over])
+            for pad in ((8, 4) if item["role"] == "group" else (4,)):
+                label = name + " +4px" if pad == 4 and item["role"] == "group" else name
+                crop = diff.crop(context_bounds(diff.size, scale, (x, y, x+w, y+h), pad))
+                over = sum(crop.histogram()[9:])
+                rows[label] = {"maxEdge":delta,"over":over,"peak":crop.getextrema()[1]}
+                if over > crop.width * crop.height * .01:
+                    issues.append([sample,label,"pixels",over])
         if choice:
             continue
         assert len(state["preview"]) == 4 and len(state["logo"]) == 1

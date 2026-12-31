@@ -1,4 +1,5 @@
 """Replay Fluent menu interaction and compare each visible control and popup."""
+from context_regions import context_bounds
 import hashlib
 import json
 from pathlib import Path
@@ -326,7 +327,7 @@ def compare(job, web, starts, steps, extra):
             if row["role"] == "menu":
                 crop = state["panels"][1] if label == "Share options" else state["panel"]
             x,y,r,b = edges(crop)
-            region = diff.crop(tuple(round(v*scale) for v in (x-4,y-4,r+4,b+4)))
+            region = diff.crop(context_bounds(diff.size, scale, (x, y, r, b), 4))
             hist = region.histogram()
             count = sum(hist[9:])
             # A clear interior fill near the trailing edge, outside the caption and chevron.

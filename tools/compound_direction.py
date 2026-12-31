@@ -1,4 +1,5 @@
 """Compare inherited direction and wrapping of compound buttons in one host."""
+from context_regions import context_bounds
 import json
 from pathlib import Path
 import sys
@@ -116,7 +117,7 @@ def score(matrix, result, key, scale, source, states, fonts, actions, offsets):
                 issues.append([key, phase, label, "edges", deltas])
             x, y, right, bottom = edges(row["box"])
             assert 4 <= x < right <= 444 and 4 <= y < bottom <= 460
-            region = diff.crop(tuple(round(v*scale) for v in (x-4, y-4, right+4, bottom+4)))
+            region = diff.crop(context_bounds(diff.size, scale, (x, y, right, bottom), 4))
             hist = region.histogram()
             count = sum(hist[9:])
             cx, cy = centre(row["box"])
