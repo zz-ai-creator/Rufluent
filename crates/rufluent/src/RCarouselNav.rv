@@ -28,5 +28,5 @@ impl State {
 }
 </script>
 <style scoped>
-.pages { margin: 0 8px; display: flex; align-items: center; border-radius: 8px; background: light-dark(rgba(255,255,255,.5),rgba(26,26,26,.5)); }
+.pages { margin: 0 8px; display: flex; align-items: center; border-radius: 8px; background: var(--colorNeutralBackgroundAlpha, light-dark(rgba(255,255,255,.5),rgba(26,26,26,.5))); }
 </style>

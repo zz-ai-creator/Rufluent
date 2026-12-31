@@ -14,8 +14,12 @@ fn icon(ctx: &Inject) -> String {
 }
 </script>
 <style scoped>
-.playback { padding: 5px; display: flex; align-items: center; justify-content: center; width: 32px; height: 32px; border-radius: 4px; border: 1px solid transparent; color: var(--colorNeutralForeground2, light-dark(#424242,#d6d6d6)); background: light-dark(rgba(255,255,255,.5),rgba(26,26,26,.5)); cursor: pointer; }
+.playback { padding: 5px; display: flex; align-items: center; justify-content: center; width: 32px; height: 32px; border-radius: 4px; border: 1px solid transparent; color: var(--colorNeutralForeground2, light-dark(#424242,#d6d6d6)); background: var(--colorNeutralBackgroundAlpha, light-dark(rgba(255,255,255,.5),rgba(26,26,26,.5))); cursor: pointer; }
 .icon { width: 20px; height: 20px; }
-.playback.playing { color: var(--colorNeutralForeground1, light-dark(#242424,#ffffff)); background: light-dark(#ebebeb,#383838); }
+.playback.playing {
+  color: var(--colorNeutralForeground1Selected, light-dark(#242424,#ffffff));
+  background: var(--colorNeutralBackground1Selected, light-dark(#ebebeb,#383838));
+  border-color: var(--colorNeutralStroke1, light-dark(#d1d1d1,#666666));
+}
 .playback:focus-visible { border-color: var(--colorStrokeFocus2, light-dark(#000000,#ffffff)); box-shadow: 0 0 0 1px var(--colorStrokeFocus2, light-dark(#000000,#ffffff)) inset; outline: none; }
 </style>

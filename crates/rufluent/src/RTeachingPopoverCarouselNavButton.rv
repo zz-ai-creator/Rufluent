@@ -11,7 +11,10 @@ fn selection(props: &Props, ctx: &Inject) -> Option<bool> { Some(current(props,c
 fn order(props: &Props, ctx: &Inject) -> i32 { if current(props,ctx) { 0 } else { -1 } }
 </script>
 <style scoped>
-.tourDot { width: 8px; height: 8px; padding: 0; border: none; background: light-dark(#0f6cbd4d,#115ea34d); border-radius: 4px; }
-.tourDot.current { width: 16px; background: light-dark(#0f6cbd,#115ea3); }
+.tourDot {
+  width: 8px; height: 8px; padding: 0; border: none; border-radius: 4px;
+  background: color-mix(in srgb, var(--colorBrandBackground, light-dark(#0f6cbd,#115ea3)) 30%, transparent);
+}
+.tourDot.current { width: 16px; background: var(--colorBrandBackground, light-dark(#0f6cbd,#115ea3)); }
 .tourDot:focus-visible { outline: 2px solid var(--colorStrokeFocus2, light-dark(#000000,#ffffff)); outline-offset: 0; }
 </style>

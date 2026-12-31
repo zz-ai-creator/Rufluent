@@ -1,0 +1,56 @@
+<template>
+  <window title="Carousel colors" width="320px" height="224px">
+    <RFluentProvider class="theme" :class="{ custom: custom }">
+      <div class="sample">
+        <button class="themeSwitch" @click="toggle()">Theme</button>
+        <RCarousel aria-label="Gallery" :count="2" :autoplay-interval="60000">
+          <RCarouselAutoplayButton aria-label="Rotate"/>
+          <RCarouselViewport><RCarouselSlider aria-label="Cards">
+            <RCarouselCard :index="0" aria-label="One"><div class="strip"/></RCarouselCard>
+            <RCarouselCard :index="1" aria-label="Two"><div class="strip"/></RCarouselCard>
+          </RCarouselSlider></RCarouselViewport>
+          <div class="line">
+            <RCarouselNav aria-label="Pages">
+              <RCarouselNavButton :index="0" aria-label="First"/>
+              <RCarouselNavButton :index="1" aria-label="Second"/>
+            </RCarouselNav>
+          </div>
+        </RCarousel>
+        <div class="line">
+          <RTeachingPopoverCarousel :values="pages" default-value="A">
+            <RTeachingPopoverCarouselCard value="A"/>
+            <RTeachingPopoverCarouselCard value="B"/>
+            <RTeachingPopoverCarouselNav aria-label="Steps">
+              <RTeachingPopoverCarouselNavButton value="A" aria-label="A"/>
+              <RTeachingPopoverCarouselNavButton value="B" aria-label="B"/>
+            </RTeachingPopoverCarouselNav>
+          </RTeachingPopoverCarousel>
+        </div>
+      </div>
+    </RFluentProvider>
+  </window>
+</template>
+<script lang="rust">
+use rufluent::views::{RFluentProvider, RCarousel, RCarouselAutoplayButton, RCarouselNav, RCarouselNavButton,
+    RCarouselViewport, RCarouselSlider, RCarouselCard,
+    RTeachingPopoverCarousel, RTeachingPopoverCarouselCard, RTeachingPopoverCarouselNav, RTeachingPopoverCarouselNavButton};
+struct State { custom: bool, pages: Vec<String> }
+impl Default for State {
+    fn default() -> Self { Self { custom: false, pages: vec!["A".into(), "B".into()] } }
+}
+impl State {
+    fn toggle(&mut self) { self.custom = !self.custom; }
+}
+</script>
+<style scoped>
+.sample { box-sizing: border-box; display: flex; flex-direction: column; gap: 24px; padding: 20px; height: 224px; background: #b8a778; }
+.themeSwitch { width: 112px; height: 32px; }
+.line { display: flex; justify-content: center; }
+.strip { height: 24px; background: #345267; }
+.theme.custom {
+  --colorNeutralBackgroundAlpha: rgba(31,108,155,.6);
+  --colorNeutralBackground1Selected: #fecb72;
+  --colorNeutralForeground1Selected: #7c1234;
+  --colorBrandBackground: #811135;
+}
+</style>
