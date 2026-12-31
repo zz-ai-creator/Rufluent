@@ -1643,6 +1643,14 @@ target/rust/nested-provider-mew4pi79，Ruvue 3f67ed97、Ruvis 7c8d4a7，宿主 7
 - 正式 Ruvue 3f67ed97 / Ruvis 7c8d4a7，CLI 25b2a95d…，仅刷新组件库和受影响 Rust 宿主。nav-drawer-direction-web-sSg2bE 对 lceldm41、p4lduxwq，4 路 188 步 48 帧 1536 框 1056 区，原暗色 528→0，浅色无新增。nested-provider-_2312e7a 四档 432000 个 RGBA 像素全同。providers-web-nzWvpb 对 themes-ze355klx，显式主题、动态切换与还原 4 路 636 步 20 帧 560 框 1720 区通过。保留原失败，未核动画和系统强制颜色。
 - type1392/verify565.json SHA256 db1a01a77b1f4bd9c9ce6d09a8b19b57055eca9b315c5c1d04277b05418a797c。四份正式记录每宿主七库实链复核一致。使用 8324208 的验收工具，未采用并行缓存改动。未重编 Gallery，未执行脚本测试。
 
+### 1565 短屏文字的 Ruvis 独立候选与滚动范围反例
+
+冻结期间仅在 Rufluent 忽略区解包 Ruvis 7c8d4a7 已提交源码。按原宿主 Cargo 指纹逐项匹配直接库，复用原 ICU，未修改两仓、快照、共享接口或组件样式。基准重建 32 组文字条带与 1560 全同。候选仅在不透明纯色面板双轴不外溢并存在实际滚动范围时，不将面板自身的外阴影视为滚动文字背景的外延。仍检查后代阴影和原有实底条件，不按高度、倍率或组件分支。
+
+原 Chrome 首开 40 段可见正文，320 四档超 8 点 14877→0，520 四档保持 0，各档峰 1。其余 24 组控制条带不变。另 384 组实底、半透明、子阴影、圆角、提示及滚动范围组合，只有预期 8 组彩边数改变。新增同面板 0→80→0 滚动范围用例在原库高度 180、1× 失败，候选双倍率通过，另两项原生滚动及静态深度反例前后均通过。仅固定终态。此处为离屏诊断，未验证对话框其余区域或整组原图，六入口原 301 项仍待主线落地后复验。
+
+type1392/lib566/proof.json SHA256 41a7b1e5bb5f9dec2d9b0e001a20414f5b330171c37d825dfa191611f9a6ce86，candidate.diff SHA256 9c91999737f6fb6ce59ec715fd04e9aa289ed07ab4de11df98a18d047869bb2a，仅 git apply --check。解冻后按届时主线复核改动，重新验证真实宿主。
+
 ## 核对资料
 
 - 本地审计底稿在 `target/rust/integration932/audit1387/`。定向复验的 `archive/receipt.json`、`gallery/receipt.json`、`picker/`、`widgets/`、`drawer/`、`disclosure/` 和各轮日志均在 `fix1388/`。早期失败保留，未用诊断回算代替首次结果。
