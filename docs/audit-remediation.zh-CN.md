@@ -1970,6 +1970,14 @@ lib800 再限定单编辑器、直接同父、无独立变换与合成的普通�
 
 证据 `target/rust/integration932/type1392/{ed804.py,ed805.py,ed806.py,ed807.py,ed808.py,caret804/verify.json,lib800/trial}`。verify.json SHA256 `c16a4cdeb6be80853013b3ddd89b3015b7ec173d2f50b987a088ab190c483987`。其中 800-717 前缀为第一次生成的 lib717 原板文件，800 前缀为 lib800，按脚本生成顺序区分。
 
+### 1618 光标前景标签的遍历和隔离边界
+
+lib809 在 lib717 上整合 1617 的标签处理。以父容器索引替代逐编辑器向前搜索及重复遍历其全部子树。新增部分在存在灰阶编辑器时遍历绘制列表两次，先排除多编辑器父级，再收集同父普通标签。此处只核遍历结构，未测整机耗时，原有矢量处理仍独立。
+
+Windows Rust 专项覆盖普通、独立定位、父级裁剪、双编辑器及正层级，1×、2× 均核初始焦点和移焦后恢复。合成筛选 58 过，61 未选。68 帧 4995084 字节标签区域与 lib800 逐字节一致。库和合成测试的独立 clippy-driver -Dwarnings 均通过。首次重建发现两个文件 LF 与 CRLF 差异，统一后重建 213 份源码逐字节一致。
+
+后续只使用 `target/rust/integration932/type1392/lib809/candidate.diff` SHA256 `994e41db8419be29e3d7e5cf4eadb2b92e211d3ce0dff2c853c7bf9514bcde86`，已含 lib717，勿叠加。基于 Ruvis 7c8d4a75，8 文件，git apply --check 通过。证据同目录 ed809、ed811、ed813、ed815 脚本及 lib809/board.json、trial/tests.log。尚未移动下层主线，正式 Cargo 门禁、依赖及组件复验待解冻后执行。
+
 ## 核对资料
 
 - 本地审计底稿在 `target/rust/integration932/audit1387/`。定向复验的 `archive/receipt.json`、`gallery/receipt.json`、`picker/`、`widgets/`、`drawer/`、`disclosure/` 和各轮日志均在 `fix1388/`。早期失败保留，未用诊断回算代替首次结果。
