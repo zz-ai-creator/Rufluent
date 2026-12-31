@@ -1907,6 +1907,12 @@ type1392/lib566/proof.json SHA256 41a7b1e5bb5f9dec2d9b0e001a20414f5b330171c37d82
 - examples/tags/src/Filters.rv 与 Filters.json 同窗覆盖 Select 图标、Tag 删除图标、InteractionTagPrimary 副标题和 ListItem 的 checkmark 真/假。原生选择值和回调、多选与勾选标记分离、两行可见内容、人员按钮按下、Delete 删除 Rust 后焦点转 CSS 均核对。宿主树中的内置 Checkbox 名称为空且未标隐藏，所属 Option 名称为 Inbox。系统无障碍树是否另行暴露无名节点待核，未计系统读屏通过。
 - type1392/tags750/proof.json SHA256 7f2008bdc2612dc13409caa4f739520d72d351b3dada8e30e0548b0a0ba7af86，Ruvue 3f67ed97 / Ruvis 7c8d4a7 Rust 实链 31 步 11 棵树。tag754.py 314 项错误变异均拒绝，工具测试 17 项通过。新增门禁检查 100 个不同字段均在 examples 直接使用，81 槽和 19 输入已补齐字面量调用。此统计不覆盖异名或缺失接口，不代表像素或整体通过。未改共享代码，未重编 Gallery。
 
+### 1608 列表选择标记的名称与焦点归属
+
+- Fluent 9.75.0 的 useListItem、renderListItem、useCheckbox 和列表角色计算源码显示，选择行采用 option，内置 checkbox 在行文本前、tabIndex 为 -1，默认未另给行名。Ruvis desktop/access.rs 及 vendor/accesskit_windows/src/node.rs 分别映射 ListBoxOption 和 CheckBox。此处是源码核查，不能据此认定 Windows UIA 实际播报。
+- type1392/ax756 静态 HTML 在 Chrome 159.0.8154.113 读取完整 AX 树，默认、复用行名、隐藏、无标记各选中和未选中。默认行名 Inbox，复选框空名；另赋同名时行名重复为 Inbox Inbox；隐藏与不渲染不再暴露 Checkbox。ax757.py 按父子关系核对 8 例，并复算 tags750 原 11 态（4 未选、7 已选），宿主检查树的默认行名、勾选框名称与选中状态符合对照。result.json SHA256 651ea46bc5c9ad474867e4d5d5b5ecc62ab726d9f1a54430f8b64c843b75cae5。未添加名称兜底，未将静态实验计为完整 React 或系统 UIA 验收。
+- 加强筛选示例验收，核选项未隐藏及焦点确实停在选项，22 项隐藏变异均拒绝，工具 17 项通过。未改产品、未运行脚本引擎测试或重编 Gallery。
+
 ## 核对资料
 
 - 本地审计底稿在 `target/rust/integration932/audit1387/`。定向复验的 `archive/receipt.json`、`gallery/receipt.json`、`picker/`、`widgets/`、`drawer/`、`disclosure/` 和各轮日志均在 `fix1388/`。早期失败保留，未用诊断回算代替首次结果。

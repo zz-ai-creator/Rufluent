@@ -141,8 +141,11 @@ def verify_filters(steps):
         options = [n for n in nodes if n["role"] == "Option"]
         assert {n["label"]: n["selected"] for n in options} == {"Inbox": i >= 4, "Archive": i >= 6}
         assert len(options) == 2
+        assert all(not n["accessibilityHidden"] for n in options)
+        if active in ("Inbox", "Archive"):
+            assert [n["label"] for n in options if n["focused"]] == [active]
         check = unique("role", "Checkbox")
-        assert check["checked"] is (i >= 4)
+        assert not check["focused"] and check["checked"] is (i >= 4)
         assert check["bounds"]["y"] == unique("text", "Inbox")["bounds"]["y"]
         person = unique("label", "Ada Reviewer")
         assert person["role"] == "Button" and person["ariaPressed"] is (i >= 8)
