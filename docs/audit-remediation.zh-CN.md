@@ -1881,6 +1881,12 @@ type1392/lib566/proof.json SHA256 41a7b1e5bb5f9dec2d9b0e001a20414f5b330171c37d82
 - docs/slot-review.zh-CN.md 新增待验清单，17 槽与 1 输入按选择、表头、导航与工具栏、头像与消息、输入与标签归组。三种选择指示器均替换装饰容器的子内容，尚未验证自定义节点状态和点击。与 1592 非同名 121 字段分开，不能计为 18 个已确认产品缺陷。
 - type1392/uses728.json SHA256 91c5e8fe7ff1d8eff12fb6466d3d3fb3ddf5c427e26b2e581a5d6d7eb9722da9。Python 槽位工具 16 项通过，包含清单漏项、命名大小写、相邻组件嵌套、注释及文字排除、分支出口与类型核对。仅静态核对，不改变专项累计通过数。
 
+### 1603 选择控件的自定义指示器
+
+- examples/checkboxes/src/Indicators.rv 与同包 Indicators.json 仅使用公开接口，补齐 RCheckbox、RRadio、RSwitch 三个 indicator 消费入口。复选标记与单选标记按状态挂载，开关自定义文字更新，禁用开关维持开启。docs/catalog.json 同步四项示例索引。同名槽直接调用 64→67，未覆盖 17→14，另有一个布尔输入未覆盖。
+- Ruvue 3f67ed97 / Ruvis 7c8d4a7 单一 Rust 原生宿主，type1392/ind731/proof.json SHA256 64fa15b62c886586623e8a156f67a86e9fa27e623b904b696566ee0d9bd779c5。35 步 7 棵树，Tab、空格及指示器位置的指针点击，核对角色、名称、标签关联、选中、禁用、焦点、默认图形退出、装饰内容隐藏与命中框。按稳定状态核验，不含动画、系统读屏实测或视觉对照。
+- tools/example_windows.py 的 additional-scenarios 复用同一场景。ind735.py 离线变异 237 项均拒绝，槽位和独立窗口工具 17 项通过。未修改组件与共享接口，未重编 Gallery。
+
 ## 核对资料
 
 - 本地审计底稿在 `target/rust/integration932/audit1387/`。定向复验的 `archive/receipt.json`、`gallery/receipt.json`、`picker/`、`widgets/`、`drawer/`、`disclosure/` 和各轮日志均在 `fix1388/`。早期失败保留，未用诊断回算代替首次结果。

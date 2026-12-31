@@ -1,0 +1,38 @@
+<template>
+  <window width="300px" height="224px" title="Choice indicators">
+    <RFluentProvider>
+      <div class="stack">
+        <RCheckbox label="Notify" v-model:checked="notify">
+          <template #indicator><span v-if="notify" class="mark">+</span></template>
+        </RCheckbox>
+        <RRadio label="Daily" value="daily" @change="select_daily">
+          <template #indicator><span v-if="daily" class="mark">D</span></template>
+        </RRadio>
+        <RSwitch label="Sync" v-model:checked="sync">
+          <template #indicator><span class="status">{{ sync_label }}</span></template>
+        </RSwitch>
+        <RSwitch label="Managed" :disabled="true" :checked="true">
+          <template #indicator><span class="status">On</span></template>
+        </RSwitch>
+      </div>
+    </RFluentProvider>
+  </window>
+</template>
+<script lang="rust">
+use rufluent::views::{RCheckbox, RFluentProvider, RRadio, RSwitch};
+#[derive(Default)]
+struct State { notify: bool, daily: bool, sync: bool }
+impl State {
+    fn select_daily(&mut self, event: Event) {
+        self.daily = event.target().checked.unwrap_or(false);
+    }
+    fn sync_label(&self) -> String {
+        if self.sync { "On" } else { "Off" }.into()
+    }
+}
+</script>
+<style scoped>
+.stack { display: flex; flex-direction: column; align-items: flex-start; padding: 16px; gap: 12px; }
+.mark { font-size: 10px; line-height: 12px; }
+.status { flex-grow: 1; text-align: center; font-size: 12px; line-height: 18px; }
+</style>

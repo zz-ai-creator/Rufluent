@@ -77,11 +77,10 @@
 
 运行 `python -B tools/slot_consumers.py` 可查看同名槽的实际模板出口、同名输入的 Rust 类型，以及 `examples/*/src` 和 `apps/*/src` 下的直接调用位置。工具保留大小写，区分命名槽与属性，按模板最近父级归属。统计仅覆盖字面量调用，不能证明分支可达、视觉一致、键盘操作或无障碍语义。
 
-81 个同名槽中，64 个在独立示例中直接传入，其中 18 个在应用中也有使用。以下 17 个有模板出口，仍缺直接消费样例。
+81 个同名槽中，67 个在独立示例中直接传入，其中 18 个在应用中也有使用。[选择指示器示例](../examples/checkboxes/src/Indicators.rv) 展示如何在 Checkbox、Radio 和 Switch 中提供 `#indicator`。子内容只负责装饰，名称和交互仍由原输入与标签提供。示例用受控状态更新开关文字，不依赖默认滑块的内部样式。以下 14 个有模板出口，仍缺直接消费样例。
 
 | 分组 | 待验证的槽 | 验证重点 |
 |---|---|---|
-| 选择 | `RCheckbox.indicator`、`RRadio.indicator`、`RSwitch.indicator` | 三者均在装饰容器内替换子内容。检查默认内容是否退出、状态切换、禁用、名称和实际输入命中。Switch 的默认位移选择器在内部滑块上，不能假定自定义子节点自动获得位移。 |
 | 表头 | `RTableHeaderCell.sortIcon`、`RDataGridHeaderCell.sortIcon` | 仅排序方向有效时渲染。核对未排序、升降序、反向布局及排序按钮名称。 |
 | 导航和工具栏 | `RAppItemStatic.icon`、`RHamburger.icon`、`RNavCategoryItem.icon`、`RNavCategoryItem.expandIcon`、`RToolbarRadioButton.icon`、`RToolbarToggleButton.icon` | 图标与标题的顺序、展开或选中语义、键盘焦点。 |
 | 头像和消息 | `RAvatar.badge`、`RAvatar.icon`、`RMessageBar.icon` | 图像、首字母及替代图标的优先级，徽章位置和重复朗读。 |

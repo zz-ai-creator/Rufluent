@@ -102,6 +102,8 @@ def verify(job, commands, result):
         scenario = Path(job["scenario"]).as_posix()
         if scenario in ("examples/providers/Triggers.json", "examples/providers/TriggersDisabled.json"):
             verify_triggers(result["steps"], commands, scenario.endswith("Disabled.json"))
+        if scenario == "examples/checkboxes/Indicators.json":
+            verify_indicators(result["steps"], commands)
         check = {
             "examples/overflow/Paired.json": verify_paired_overflow,
             "examples/providers/PortalNotices.json": verify_portal_notices,
@@ -110,6 +112,48 @@ def verify(job, commands, result):
         }.get(scenario)
         if check:
             check(result["steps"])
+
+
+def verify_indicators(steps, commands):
+    trees = [step["elements"] for step in steps if step["action"] == "tree"]
+    names = ("Notify", "Daily", "Sync", "Managed")
+    roles = ("Checkbox", "Radio", "Switch", "Switch")
+    states = ("0001", "1001", "1101", "1111", "1111", "0111", "0101")
+    focus = (None, "Notify", "Daily", "Sync", None, "Notify", "Sync")
+    clicks = [cmd["pointerDown"] for cmd in commands if "pointerDown" in cmd]
+    assert clicks == [cmd["pointerUp"] for cmd in commands if "pointerUp" in cmd]
+    assert len(clicks) == 3
+    for i, (nodes, bits, active) in enumerate(zip(trees, states, focus, strict=True)):
+        fields = [node for node in nodes if node["type"] == "input"]
+        assert len(fields) == len(names)
+        assert [node["label"] for node in nodes if node["focused"]] == ([active] if active else [])
+        assert not any(node["type"] == "svg" for node in nodes), "Default art still mounted"
+        hidden = [n for n in nodes if n["accessibilityHidden"] and not n["text"]]
+        assert len(hidden) == 4 and all(n["type"] == "div" for n in hidden)
+        labels = [node for node in nodes if node["type"] == "label"]
+        assert len(labels) == len(names)
+        marks = ("+" if bits[0] == "1" else None, "D" if bits[1] == "1" else None,
+                 "On" if bits[2] == "1" else "Off", "On")
+        for field, name, role, bit, mark in zip(fields, names, roles, bits, marks, strict=True):
+            assert (field["label"], field["role"]) == (name, role)
+            assert field["disabled"] is (name == "Managed") and field["checked"] is (bit == "1")
+            assert field["elementId"] and not field["accessibilityHidden"]
+            label, = [n for n in labels if n["labelFor"] == field["elementId"]]
+            assert label["label"] == name and not label["accessibilityHidden"]
+            box = field["bounds"]
+            x, y = box["x"], box["y"]
+            right, bottom = x + box["width"], y + box["height"]
+            content = [n for n in nodes if n["text"] and y <= n["bounds"]["y"] < bottom
+                       and x <= n["bounds"]["x"] < right]
+            assert [n["text"] for n in content] == ([mark] if mark else [])
+            for item in content:
+                rect = item["bounds"]
+                assert item["accessibilityHidden"]
+                assert rect["width"] > 0 and rect["height"] > 0
+                assert rect["x"] + rect["width"] <= right and rect["y"] + rect["height"] <= bottom
+            if 3 <= i <= 5 and name == ("Managed", "Notify", "Sync")[i - 3]:
+                px, py = clicks[i - 3]
+                assert x <= px < right and y <= py < bottom
 
 
 def verify_triggers(steps, commands, disabled_clicks):

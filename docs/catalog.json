@@ -1167,6 +1167,7 @@
       "examples": [
         "examples/checkboxes/src/App.rv",
         "examples/checkboxes/src/ChoiceColumn.rv",
+        "examples/checkboxes/src/Indicators.rv",
         "examples/checkboxes/src/Spacing.rv",
         "examples/themes/src/ChoiceRow.rv"
       ],
@@ -1809,6 +1810,7 @@
         "examples/carousel/src/Widths.rv",
         "examples/checkboxes/src/App.rv",
         "examples/checkboxes/src/Direction.rv",
+        "examples/checkboxes/src/Indicators.rv",
         "examples/checkboxes/src/Selection.rv",
         "examples/checkboxes/src/Spacing.rv",
         "examples/color-sliders/src/Alpha.rv",
@@ -3248,6 +3250,7 @@
     "RRadio": {
       "examples": [
         "examples/checkboxes/src/ChoiceColumn.rv",
+        "examples/checkboxes/src/Indicators.rv",
         "examples/checkboxes/src/Spacing.rv",
         "examples/providers/src/Default.rv",
         "examples/providers/src/Form.rv",
@@ -3528,6 +3531,7 @@
     "RSwitch": {
       "examples": [
         "examples/checkboxes/src/ChoiceColumn.rv",
+        "examples/checkboxes/src/Indicators.rv",
         "examples/checkboxes/src/Spacing.rv",
         "examples/switches/src/App.rv",
         "examples/themes/src/ChoiceRow.rv"
