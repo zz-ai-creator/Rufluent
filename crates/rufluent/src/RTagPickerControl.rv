@@ -1,6 +1,6 @@
 <template>
   <div class="field" :aria-owns="picker_list" :data-size="picker_size"
-    :class="{ reverse: fluent_dir === 'rtl', darker: picker_appearance === 'filled-darker', lighter: picker_appearance === 'filled-lighter', underline: picker_appearance === 'underline' }">
+    :data-appearance="picker_appearance" :class="{ reverse: fluent_dir === 'rtl' }">
     <slot/>
     <div class="arrow pickerArrow" role="button" :aria-label="label" :aria-expanded="picker_open" @click="activate">
           <!-- Microsoft Fluent System Icons, MIT. See licenses/fluent-icons.txt. -->
@@ -25,10 +25,22 @@ impl State {
 <style scoped src="./editor.css"></style>
 <style scoped src="./combobox.css"></style>
 <style scoped>
-.field { min-width: 250px; min-height: var(--pickerMinHeight, 32px); align-items: center; flex-wrap: wrap; column-gap: 2px; --arrowInset: 30px; padding: 0 var(--arrowInset) 0 12px; }
-/* Reserve the icon width and its start margin in addition to the control padding. */
-.field[data-size="large"] { --arrowInset: 34px; }
-.field[data-size="extra-large"] { --arrowInset: 42px; }
+.field {
+  min-width: 250px; min-height: var(--pickerMinHeight, 32px);
+  align-items: center; flex-wrap: wrap;
+  column-gap: var(--spacingHorizontalXXS, 2px);
+  --pickerInset: var(--spacingHorizontalM, 12px);
+  --expandSize: 16px;
+  --expandGap: var(--spacingHorizontalXXS, 2px);
+  padding-left: var(--pickerInset);
+  --arrowInset: calc(var(--pickerInset) + var(--expandSize) + var(--expandGap));
+  padding-right: var(--arrowInset);
+}
+.field[data-size="large"] { --expandSize: 20px; }
+.field[data-size="extra-large"] {
+  --expandSize: 24px;
+  --expandGap: var(--spacingHorizontalSNudge, 6px);
+}
 .field:focus-within {
   border-bottom-color: var(--colorNeutralStrokeAccessiblePressed, light-dark(#4d4d4d,#b3b3b3));
 }
@@ -39,17 +51,18 @@ impl State {
   border-color: var(--colorNeutralStroke1Pressed, light-dark(#b3b3b3,#6b6b6b));
   border-bottom-color: var(--colorNeutralStrokeAccessiblePressed, light-dark(#4d4d4d,#b3b3b3));
 }
-.field.darker:focus-within, .field.lighter:focus-within,
-.field.darker:hover, .field.lighter:hover, .field.darker:active, .field.lighter:active,
-.field.darker:hover:focus-within, .field.lighter:hover:focus-within,
-.field.darker:focus-within:active, .field.lighter:focus-within:active { border-color: transparent; }
-.field.underline { border-bottom-color: var(--colorNeutralStrokeAccessible); }
-.arrow { position: absolute; display: flex; right: 12px; top: 0; align-items: center; width: 16px; height: 32px; color: var(--colorNeutralStrokeAccessible, light-dark(#616161,#adadad)); cursor: pointer; }
-.field.reverse { padding: 0 12px 0 var(--arrowInset); }
-.reverse .arrow { left: 12px; right: auto; }
-[data-size="large"] .arrow { width: 20px; height: 40px; }
-[data-size="extra-large"] .arrow { width: 24px; height: 44px; }
-.arrow .chevron { height: 16px; }
-[data-size="large"] .chevron { height: 20px; }
-[data-size="extra-large"] .chevron { height: 24px; }
+.field[data-appearance="filled-darker"]:focus-within, .field[data-appearance="filled-lighter"]:focus-within,
+.field[data-appearance="filled-darker"]:hover, .field[data-appearance="filled-lighter"]:hover,
+.field[data-appearance="filled-darker"]:active, .field[data-appearance="filled-lighter"]:active,
+.field[data-appearance="filled-darker"]:hover:focus-within, .field[data-appearance="filled-lighter"]:hover:focus-within,
+.field[data-appearance="filled-darker"]:focus-within:active, .field[data-appearance="filled-lighter"]:focus-within:active { border-color: transparent; }
+.field[data-appearance="underline"] { border-bottom-color: var(--colorNeutralStrokeAccessible); }
+.arrow {
+  position: absolute; display: flex; right: var(--pickerInset); top: 0;
+  align-items: center; width: var(--expandSize); height: var(--pickerMinHeight, 32px);
+  color: var(--colorNeutralStrokeAccessible, light-dark(#616161,#adadad)); cursor: pointer;
+}
+.field.reverse { padding-left: var(--arrowInset); padding-right: var(--pickerInset); }
+.reverse .arrow { left: var(--pickerInset); right: auto; }
+.arrow .chevron { height: var(--expandSize); }
 </style>

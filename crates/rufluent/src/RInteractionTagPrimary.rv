@@ -3,8 +3,9 @@
     :aria-label="aria_label" :aria-pressed="pressed" :tabindex="order" :disabled="inactive"
     :data-size="dimension" :data-appearance="look"
     :class="{ reverse: fluent_dir === 'rtl', round: circular, split: has_secondary_action, chosen: selected }">
-    <slot name="media"/><slot name="icon"/>
-    <div class="labels" :class="{ pair: !!$slots.secondaryText }">
+    <span class="tagMedia" v-if="!!$slots.media"><slot name="media"/></span>
+    <span class="tagIcon" v-if="!!$slots.icon"><slot name="icon"/></span>
+    <div class="labels" :class="{ pair: !!$slots.secondaryText, firstLabel: !$slots.media && !$slots.icon }">
       <span class="title"><slot/></span>
       <span class="detail" v-if="!!$slots.secondaryText"><slot name="secondaryText"/></span>
     </div>

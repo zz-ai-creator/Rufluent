@@ -1356,6 +1356,13 @@ Rufluent 35ed6b0。先核 1489 后的组合输入，按两个原因处理。各�
 - 单列扩展反例。Chrome 159 独立静态输入框 432 个组合 × 四倍率。按行中心非白墨迹边缘（最小通道低于 240），原生与原图位置不同 961 → 42，余项均为 1.25×，含新增位置 35。12 个占位符、30 个有值，未判通过。仅在独立浏览器板用同色阴影向两侧铺满后，1728 个范围均与页面坐标模型和修后原生墨迹范围一致，说明须分开查字形覆盖。保留原图、两侧通道值及新增位置，见同目录 contrast.json、chans.json、ink-diff.json。首轮读取默认文字色的实验另存，正式对照已用黑色。未据此替换原始参考。
 - Ruvue 3795c184。主线已有级联复用，但生成代码仅对普通文字设置段落方向，编辑器漏传。补上同一条件，在新句柄或方向变化时更新。新增测试先失败后通过，原生后端 8 项、渲染器 2 项、严格 Clippy 和格式通过。原 Hint.rv 及动作只改截图路径，1×、2× 共 36 步，LTR → RTL → LTR 的 24 个区域峰 1，返回图逐字节一致。核实 2917 份源码、243 份快照、宿主 1b0a5321 的 6 份链接和 ICU。Ruvue/target/rf977/hint1522/receipt.json SHA256 d414ebab7a8463791ebd2793d65890c9384ae747839b82a68bf346a28e69bbf7。Rufluent 仅同步来源，组件待同组验收。
 
+### 1523 标签与标签选择器的插槽间距
+
+- Ruvis 6d82176、Ruvue 3795c184。沿用 1522 的 48 张参考及原门槛。Rufluent 按插槽区分图标、媒体、双行标题和操作区，内距及间隔按主题令牌计算，保留 Provider 方向与局部文字方向的不同作用。选择器首轮 picker-spacing-evcpa12v 在外观类组合上触发 RV9001。改用单个 data-appearance 表达互斥外观，未调整 8192 上限。
+- picker-spacing-q3u9y368 为 4 路 184 步 28 帧，1176 个布局框全同，1176 个原区和 1204 个扩展及全图区均过。1492 原基准 1936 项至本轮 0 项。全图累计仍有 70 个通道差超过 8 的像素。tag-spacing-gv9a6fzj 为 4 路 128 步 20 帧，880 框最大边差 0.0625 CSS px，布局均过。原区 104 项及扩区 96 项仍超限，全图累计 12861 个点超过 8。与 1495 单节点样本的 200 条明细相同。保留原输入，分段文字诊断不抵扣正式差异。
+- 两组首次与独立离线复算的 cases 和 issues 全同。核对 2917 份 Ruvue 源码、243 份 Ruvis 快照、358 份消费输入及产物，两个实际宿主 69518b90、32232583 各 7 份链接、锁及 ICU。接口检查 260 项及 12 份指南通过。回执 Ruvue/target/rf977/hint1522/picker1523/receipt.json SHA256 f649a7c3aa1d72fd99aefeba84b03515be4ab9cda5566b654631a7b9fee5b662。
+- type1392/component-progress-1523.csv SHA256 fc1879a782566ec00cc5e2cc19a431443a6d820aff8396dcf4a4696b30dd7a37。累计专项通过 126，差异或单列 13，待按入口核对 121。此次新增 RTagPicker、RTagPickerControl、RTagPickerButton、RTagPickerInput 四项通过。保留普通标签和交互标签 4、色板 4、头像组 3、卡片与菜单各 1。未重编 Gallery，未执行联合验收。
+
 ## 核对资料
 
 - 本地审计底稿在 `target/rust/integration932/audit1387/`。定向复验的 `archive/receipt.json`、`gallery/receipt.json`、`picker/`、`widgets/`、`drawer/`、`disclosure/` 和各轮日志均在 `fix1388/`。早期失败保留，未用诊断回算代替首次结果。

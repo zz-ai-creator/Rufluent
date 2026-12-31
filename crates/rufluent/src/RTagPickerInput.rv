@@ -42,8 +42,8 @@ impl State {
 </script>
 <style scoped src="./editor.css"></style>
 <style scoped>
-.editor { padding: 6px 0; min-width: 24px; max-width: 100%; height: auto; min-height: 32px; }
+.editor { padding: var(--spacingVerticalSNudge, 6px) 0; min-width: 24px; max-width: 100%; height: auto; }
 .editor.stretch { width: 100%; }
-.editor[data-size="large"] { padding: 10px 0; min-height: 40px; }
-.editor[data-size="extra-large"] { padding: 12px 0; min-height: 44px; }
+.editor[data-size="large"] { padding: var(--spacingVerticalMNudge, 10px) 0; }
+.editor[data-size="extra-large"] { padding: var(--spacingVerticalM, 12px) 0; }
 </style>

@@ -3,17 +3,19 @@
     <button v-if="can_dismiss" class="tag tagCommand" :role="tag_role" type="button" :value="item" :id="item_id"
       :disabled="inactive" :aria-label="aria_label" :aria-pressed="tag_pressed" :tabindex="order"
       :data-size="dimension" :data-appearance="look" :class="{ reverse: fluent_dir === 'rtl', round: circular, chosen: chosen, pickerTag: in_picker }">
-      <slot name="media"/><slot name="icon"/>
-      <div class="labels" :class="{ pair: !!$slots.secondaryText }">
+      <span class="tagMedia" v-if="!!$slots.media"><slot name="media"/></span>
+      <span class="tagIcon" v-if="!!$slots.icon"><slot name="icon"/></span>
+      <div class="labels" :class="{ pair: !!$slots.secondaryText, firstLabel: !$slots.media && !$slots.icon }">
         <span class="title"><slot/></span>
         <span class="detail" v-if="!!$slots.secondaryText"><slot name="secondaryText"/></span>
       </div>
       <div class="dismiss"><slot name="dismissIcon"><TagDismissIcon :size="dimension"/></slot></div>
     </button>
     <span v-if="!can_dismiss" class="tag" :data-size="dimension" :data-appearance="look"
-      :class="{ round: circular, inactive: inactive, chosen: chosen }">
-      <slot name="media"/><slot name="icon"/>
-      <span class="labels" :class="{ pair: !!$slots.secondaryText }">
+      :class="{ reverse: fluent_dir === 'rtl', round: circular, inactive: inactive, chosen: chosen }">
+      <span class="tagMedia" v-if="!!$slots.media"><slot name="media"/></span>
+      <span class="tagIcon" v-if="!!$slots.icon"><slot name="icon"/></span>
+      <span class="labels" :class="{ pair: !!$slots.secondaryText, firstLabel: !$slots.media && !$slots.icon }">
         <span class="title"><slot/></span>
         <span class="detail" v-if="!!$slots.secondaryText"><slot name="secondaryText"/></span>
       </span>
@@ -61,8 +63,6 @@ fn look(props: &Props, ctx: &Inject) -> String {
 </script>
 <style scoped src="./tag.css"></style>
 <style scoped>
-button.tagCommand:not(.reverse) { padding-right: 0; }
-button.tagCommand.reverse { padding-left: 0; }
 button.pickerTag { position: relative; }
 button.tagCommand:not(.chosen):not(:disabled) .dismiss:hover { color: var(--colorCompoundBrandForeground1Hover, light-dark(#115ea3,#62abf5)); }
 button.tagCommand:not(.chosen):not(:disabled) .dismiss:active { color: var(--colorCompoundBrandForeground1Pressed, light-dark(#0f548c,#2886de)); }

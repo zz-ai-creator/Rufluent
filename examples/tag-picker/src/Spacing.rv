@@ -1,0 +1,59 @@
+<template>
+  <window title="Picker spacing" width="980px" height="324px">
+    <RFluentProvider class="page" :class="{ custom: step === 1 || step === 2, compact: step >= 4 }" :dir="rtl ? 'rtl' : 'ltr'">
+      <button class="advance" @click="next()">Next</button>
+      <div class="columns">
+        <div class="stack">
+          <PickerSample size="medium" appearance="outline" :people="none" :button="false"/>
+          <PickerSample size="medium" appearance="underline" :people="none" :button="true"/>
+          <PickerSample size="medium" appearance="filled-lighter" :people="chosen" :button="false"/>
+        </div>
+        <div class="stack">
+          <PickerSample size="large" appearance="outline" :people="none" :button="false"/>
+          <PickerSample size="large" appearance="underline" :people="none" :button="true"/>
+          <PickerSample size="large" appearance="filled-lighter" :people="chosen" :button="false"/>
+        </div>
+        <div class="stack">
+          <PickerSample size="extra-large" appearance="outline" :people="none" :button="false"/>
+          <PickerSample size="extra-large" appearance="underline" :people="none" :button="true"/>
+          <PickerSample size="extra-large" appearance="filled-lighter" :people="chosen" :button="false"/>
+        </div>
+      </div>
+    </RFluentProvider>
+  </window>
+</template>
+<script lang="rust">
+use rufluent::views::RFluentProvider;
+use crate::views::PickerSample;
+#[derive(Default)]
+struct State { step: i32 }
+fn none() -> Vec<String> { vec![] }
+fn chosen() -> Vec<String> { vec!["Ada".into(), "Ben".into()] }
+impl State {
+    fn next(&mut self) { self.step = (self.step + 1) % 6; }
+    fn rtl(&self) -> bool { matches!(self.step, 2 | 3 | 5) }
+}
+</script>
+<style scoped>
+.page { height: 100%; display: flex; flex-direction: column; gap: 16px; padding: 16px; box-sizing: border-box; }
+.advance { align-self: center; width: 96px; height: 32px; }
+.columns { display: flex; gap: 12px; }
+.stack { display: flex; flex-direction: column; gap: 16px; width: 308px; }
+.page.custom {
+  --spacingHorizontalXXS: 5px;
+  --spacingHorizontalXS: 7px;
+  --spacingHorizontalSNudge: 9px;
+  --spacingHorizontalMNudge: 14px;
+  --spacingHorizontalS: 12px;
+  --spacingHorizontalM: 18px;
+  --spacingVerticalSNudge: 9px;
+  --spacingVerticalS: 11px;
+  --spacingVerticalMNudge: 15px;
+  --spacingVerticalM: 17px;
+}
+.page.compact {
+  --spacingVerticalSNudge: 3px;
+  --spacingVerticalMNudge: 5px;
+  --spacingVerticalM: 7px;
+}
+</style>
