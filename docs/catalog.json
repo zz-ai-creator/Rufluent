@@ -425,6 +425,7 @@
         "examples/popovers/src/TypeRow.rv",
         "examples/themes/src/FocusTokens.rv",
         "examples/themes/src/Identity.rv",
+        "examples/themes/src/OverflowTrigger.rv",
         "examples/themes/src/Rings.rv",
         "examples/themes/src/Surfaces.rv"
       ],
@@ -445,6 +446,7 @@
         "examples/popovers/src/TypeRow.rv",
         "examples/providers/src/App.rv",
         "examples/themes/src/Identity.rv",
+        "examples/themes/src/OverflowTrigger.rv",
         "examples/themes/src/Rings.rv"
       ],
       "gallery": [
@@ -461,6 +463,7 @@
         "examples/avatar-groups/src/Overflow.rv",
         "examples/popovers/src/TypeRow.rv",
         "examples/themes/src/FocusTokens.rv",
+        "examples/themes/src/OverflowTrigger.rv",
         "examples/themes/src/Rings.rv",
         "examples/themes/src/Surfaces.rv"
       ],
@@ -1967,6 +1970,7 @@
         "examples/themes/src/Identity.rv",
         "examples/themes/src/Menus.rv",
         "examples/themes/src/NavTokens.rv",
+        "examples/themes/src/OverflowTrigger.rv",
         "examples/themes/src/Rings.rv",
         "examples/themes/src/Selections.rv",
         "examples/themes/src/Status.rv",

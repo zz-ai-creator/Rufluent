@@ -11,7 +11,7 @@ async function settle(page){
     await new Promise(done=>requestAnimationFrame(()=>requestAnimationFrame(()=>done())))
   })
 }
-async function capture(page,path,{frozen=false,store=root,caret="hide"}={}){
+async function capture(page,path,{frozen=false,store=root,caret="hide",virtualClock=false}={}){
   fs.mkdirSync(store,{recursive:true})
   if(frozen){
     await page.evaluate(async()=>{
@@ -23,7 +23,8 @@ async function capture(page,path,{frozen=false,store=root,caret="hide"}={}){
   const hashes=[]
   let bytes
   for(let index=1;index<=5;index++){
-    await page.evaluate(()=>new Promise(done=>requestAnimationFrame(()=>requestAnimationFrame(()=>done()))))
+    if(virtualClock) await page.clock.runFor(16)
+    else await page.evaluate(()=>new Promise(done=>requestAnimationFrame(()=>requestAnimationFrame(()=>done()))))
     bytes=await page.screenshot({caret})
     const hash=digest(bytes)
     hashes.push(hash)

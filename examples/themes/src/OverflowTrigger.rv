@@ -1,0 +1,35 @@
+<template>
+  <window title="Overflow trigger" width="400px" height="320px">
+    <RFluentProvider class="board" :class="{ custom: custom }">
+      <div class="sample">
+        <button class="theme" @click="toggle()">Theme</button>
+        <RAvatarGroup aria-label="Writers" :size="56">
+          <RAvatarGroupPopover :count="1"><RAvatarGroupItem name="Ada Lovelace"/></RAvatarGroupPopover>
+        </RAvatarGroup>
+      </div>
+    </RFluentProvider>
+  </window>
+</template>
+<script lang="rust">
+use rufluent::views::{RFluentProvider, RAvatarGroup, RAvatarGroupItem, RAvatarGroupPopover};
+#[derive(Default)]
+struct State { custom: bool }
+impl State {
+    fn toggle(&mut self) { self.custom = !self.custom; }
+}
+</script>
+<style scoped>
+.sample { display: flex; align-items: center; flex-direction: column; gap: 160px; padding: 16px; height: 320px; }
+.theme { width: 112px; height: 32px; }
+.board.custom {
+  --colorNeutralForeground1Hover: #124217;
+  --colorNeutralBackground1Hover: #e1ffd7;
+  --colorNeutralStroke1Hover: #448216;
+  --colorNeutralForeground1Pressed: #411157;
+  --colorNeutralBackground1Pressed: #ffe1f6;
+  --colorNeutralStroke1Pressed: #821744;
+  --colorNeutralForeground1Selected: #14395c;
+  --colorNeutralBackground1Selected: #c6ebff;
+  --colorNeutralStroke1Selected: #137296;
+}
+</style>
