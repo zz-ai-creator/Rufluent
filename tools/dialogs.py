@@ -126,6 +126,8 @@ def compare(steps, key, scale, states, indices, viewport):
             label = item["name"] if item["tag"]=="button" else item["part"]
             if label == "fui-DialogActions" and mode == "--actions":
                 label += "-" + item["name"]
+            if label in rows or label == "exterior":
+                raise ValueError(f"Duplicate dialog region in {name}: {label}")
             x,y,w,h = item["bounds"]
             delta = None
             if j in indices[i]:
@@ -155,14 +157,14 @@ def compare(steps, key, scale, states, indices, viewport):
             rows[label] = {"maxEdge":delta,"over":over,"peak":crop.getextrema()[1]}
             if over>crop.width*crop.height*.01:
                 issues.append([name,label,"pixels",over])
-            if mode == "--rtl-resize":
-                margin = 4 * scale
-                padded = diff.crop((max(0, left-margin), max(0, top-margin),
-                                    min(diff.width, right+margin), min(diff.height, bottom+margin)))
-                rows[label]["paddedOver"] = count = sum(padded.histogram()[9:])
-                rows[label]["paddedPeak"] = padded.getextrema()[1]
-                if count*100 > padded.width*padded.height:
-                    issues.append([name, label, "padded pixels", count])
+            # Keep the original crop and check the visible focus margin independently.
+            margin = 4 * scale
+            padded = diff.crop((max(0, left-margin), max(0, top-margin),
+                                min(diff.width, right+margin), min(diff.height, bottom+margin)))
+            rows[label]["paddedOver"] = count = sum(padded.histogram()[9:])
+            rows[label]["paddedPeak"] = padded.getextrema()[1]
+            if count*100 > padded.width*padded.height:
+                issues.append([name, label, "padded pixels", count])
         exterior = ImageChops.multiply(mask,diff)
         over = sum(exterior.histogram()[9:])
         rows["exterior"] = {"over":over,"peak":exterior.getextrema()[1]}

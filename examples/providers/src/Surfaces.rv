@@ -11,9 +11,9 @@
         <div class="commands" id="commands" role="group" :aria-labelledby="header_id">
           <RDialogProvider :dialog-title-id="header_id">
             <RDrawerProvider :scroll-state="position">
-              <RDrawerHeader><RDrawerHeaderTitle>Sharing</RDrawerHeaderTitle></RDrawerHeader>
+              <RDrawerHeader id="drawer-heading-row"><RDrawerHeaderTitle>Sharing</RDrawerHeaderTitle></RDrawerHeader>
               <div class="body">Position {{ position }}</div>
-              <RDrawerFooter><RButton>Details</RButton></RDrawerFooter>
+              <RDrawerFooter id="drawer-action-row"><RButton>Details</RButton></RDrawerFooter>
             </RDrawerProvider>
           </RDialogProvider>
         </div>

@@ -50,7 +50,12 @@ def measure(web, native, out, scale, boxes):
     diff = ImageChops.lighter(ImageChops.lighter(r, g), b)
     regions = frame_regions(out, web.name, diff)
     for box in boxes:
-        add_context_box(regions, box["label"], scale, edges(box))
+        label = box["label"]
+        add_context_box(regions, label, scale, edges(box))
+        if "rule" in box:
+            x, y, right, bottom = edges(box)
+            line = {"top": y, "bottom": bottom - 1}[box["rule"]]
+            regions[label + " rule"] = diff.crop(tuple(round(v * scale) for v in (x, line, right, line + 1)))
     return regions
 
 
@@ -85,14 +90,21 @@ def compare(matrix, key, scale, result, states, expected_steps, roles, inspect, 
             check("AX", actual, expected)
         else:
             check("AX", sorted((r, s.strip()) for r, s in actual), sorted((r, s.strip()) for r, s in expected))
-        inspect(i, state, nodes, controls, check)
+        # A structural box may share its text with a nested control. Give it
+        # an independent identity without changing any reference coordinates.
+        targets = inspect(i, state, nodes, controls, check) or {}
+        boxes = list(state["boxes"])
+        for index, (label, element_id, rule) in targets.items():
+            boxes[index] = dict(boxes[index], label=label, element_id=element_id, rule=rule)
         shot = f"{key}-{i}.png"
         zones = matrix.regions(ref / shot, scale, ref / f"{key}.json", f"/states/{i}")
         zones.append(dict(name="viewport", box=[0, 0, 580, 360]))
-        for box in state["boxes"]:
+        for box in boxes:
             label = box["label"]
             zones.append(dict(name=label, box=[box[k] for k in ("x", "y", "width", "height")]))
-            if panel_text:
+            if "element_id" in box:
+                matches = [n for n in nodes if n["elementId"] == box["element_id"]]
+            elif panel_text:
                 matches = [n for n in controls if n["label"] == label] or [n for n in nodes if n["text"] == label]
             else:
                 matches = [n for n in controls if n["label"] == label or n["elementId"] == label]
@@ -105,7 +117,7 @@ def compare(matrix, key, scale, result, states, expected_steps, roles, inspect, 
                 if error > 1:
                     issues.append([key, i, label, "geometry", error])
         frame = {}
-        regions = measure(ref / shot, matrix.root / shot, matrix.out, scale, state["boxes"])
+        regions = measure(ref / shot, matrix.root / shot, matrix.out, scale, boxes)
         for name, region in regions.items():
             over = sum(region.histogram()[9:])
             frame[name] = [over, region.getextrema()[1]]

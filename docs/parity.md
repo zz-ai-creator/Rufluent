@@ -2343,6 +2343,13 @@ From tools/reference capture `node dialogs.cjs`. Require five identical Chrome c
 
 Run `python -B tools/dialogs.py CLI RENDERER REFERENCE` on the settled captures.
 
+In every settled dialog profile, check each visible region twice. Keep the
+original crop and also expand it by 4 CSS px on each side, clipped to the
+viewport. Each crop has its own 1% limit for RGB channel differences over 8.
+The exterior mask still uses the original rectangles. Duplicate region names
+invalidate a frame. Use `--recheck CAPTURE_DIRECTORY` to score the same
+native images again with their saved actions, CLI and dependency receipt.
+
 For action layout replay the resize matrix with `--actions` for simultaneous start and end groups and `--fluid` for a start group spanning the row. Compare every group separately and require the first action to retain focus through all viewport changes. Keep the same geometry, color, crop and restoration checks.
 
 For the optional title action add `--title-action` to both commands. Require the action to be a separate button outside the heading. Verify the accessible dialog name, heading identity, initial focus, tab order, dismissal and the settled geometry and pixel thresholds.
@@ -2363,8 +2370,7 @@ For viewport changes add `--resize` to both commands. Keep the modal mounted whi
 
 Use `--rtl-resize` for the same ten sizes with a right-to-left provider.
 Check the browser's left padding and transparent border at the short-screen
-breakpoint. Require the same edge, semantic, pixel and restoration checks,
-plus the 1% limit for each region with a 4 CSS px margin clipped to the viewport.
+breakpoint. Require the same edge, semantic, pixel and restoration checks.
 
 RTL resize run 1335 compared 6oSwG0 with sjtpf0c7 on Ruvue 247fc9b and
 Ruvis 06a8e35. All 240 measured boxes matched across 448 steps and 40 frames.
@@ -5034,6 +5040,13 @@ over eight channel levels. Check separator rows separately, unpadded.
 
 Run surface-contexts.cjs and compare its output with tools/surface_contexts.py
 using the same CLI, renderer and reference arguments as the contexts above.
+The browser selects a Fluent theme within a light document. The default
+comparison uses that same document and two explicit provider themes.
+The header and footer use stable fixture IDs to distinguish them from the
+group, its text and its button. Recheck each capture with `--recheck`
+and the per-theme directory. Use `--system-theme` for a separate comparison
+with the window theme controlling the whole canvas.
+
 The four configurations each passed 31 steps, including dynamic title ID
 changes, with zero edge error over 32 captured states. The provider accepts
 explicit scroll state. Physical scrolling is outside this scenario.

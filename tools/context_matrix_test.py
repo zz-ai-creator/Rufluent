@@ -9,6 +9,27 @@ from context_matrix import combine, digest, measure, raw_names, read_reference, 
 
 
 class ContextMatrixTest(unittest.TestCase):
+    def test_structural_rows_score_the_inner_edge_at_both_scales(self):
+        Path("target").mkdir(exist_ok=True)
+        for scale in (1, 2):
+            with tempfile.TemporaryDirectory(dir="target") as folder:
+                path = Path(folder)
+                image = Image.new("RGB", (580 * scale, 360 * scale), "white")
+                web, native = path / "web.png", path / "native.png"
+                image.save(web)
+                for y in (19, 20, 30, 31):
+                    image.putpixel((14 * scale, y * scale), (0, 0, 0))
+                image.save(native)
+                boxes = [dict(label="Header", x=10, y=10, width=20, height=10, rule="bottom"),
+                         dict(label="Footer", x=10, y=30, width=20, height=10, rule="top")]
+                areas = measure(web, native, path, scale, boxes)
+                for label in ("Header", "Footer"):
+                    rule = areas[label + " rule"]
+                    self.assertEqual(rule.size, (20 * scale, scale))
+                    self.assertEqual(sum(rule.histogram()[9:]), 1)
+                    self.assertEqual(sum(areas[label + " +4px"].histogram()[9:]), 2)
+                self.assertEqual(sum(areas["viewport"].histogram()[9:]), 4)
+
     def test_record_whitespace_even_when_normalized_names_match(self):
         controls = [dict(role="Group", label="Pending")]
         ax = [dict(role="group", name="Pending ")]
