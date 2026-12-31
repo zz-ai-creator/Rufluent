@@ -1691,6 +1691,14 @@ type1392/lib566/proof.json SHA256 41a7b1e5bb5f9dec2d9b0e001a20414f5b330171c37d82
 - 卡片 72 对下方 y≥340 CSS px 区域逐像素相同。与 Chrome 旧图相比，1× 8 帧 48 点、2× 30 帧 10853 点超过 8。独立于点击等待，另查文字切分与栅格。history580.json SHA256 3381c1392de06a27201086206d97839aa60fd6f4d16996495e40346ca85975b0。
 
 
+### 1572 动态 History 行与静态标题共用的文字节点边界
+
+- 卡片 Choice 与 App 各保留原始模板、原图和评分。React 的行由前缀、动态值和句号构成三个相邻节点。Ruvue 3f67ed97 的 Rust 模板编译器 template.rs 将单个文本节点内的混合插值投影为一个 Expr::Text 字符串。未将插值改成额外元素，未改字号、字距或原判。
+- 独立 Chrome 159.0.8154.113 静态 HTML，整串、注释隔开的相邻节点、仅动态值带 span 三种。固定原字体、颜色和 20px 行高。首轮进程强制倍率的 2× 出现额外基线差，history581/result.json 保留。按原页面模拟倍率，各板浅暗合图 1×/2× 各五连同哈希。未执行脚本引擎测试。
+- card-choice-web-z5oVV6 / card-choice-z31ziy0f 的 72 帧 11 种文本取 y=[340,360)，cards-web-wRRgbI / cards-w283spzh 的 56 帧 7 种文本取 y=[532,552)，全宽 400 CSS px。逐帧断言原五连哈希及原生 History 内容。原生对整串、参考对相邻节点均峰 6，两种分段方式峰 0。原图间分别 10901、20 个超 8 点，逐帧与独立浏览器整串和分段间的集合异或均为 0。归入 1524 输入结构类，与选词分列。其他 History 模板未据此豁免。
+- type1392/history581、history583 和 histproof584.json，后者 SHA256 f77baab9188465b81b82bbf4406d25deb26db303f68d3cab099f74e7e53099d7。仅历史回读与独立对照，未重建宿主或调整通过数。
+
+
 ## 核对资料
 
 - 本地审计底稿在 `target/rust/integration932/audit1387/`。定向复验的 `archive/receipt.json`、`gallery/receipt.json`、`picker/`、`widgets/`、`drawer/`、`disclosure/` 和各轮日志均在 `fix1388/`。早期失败保留，未用诊断回算代替首次结果。
