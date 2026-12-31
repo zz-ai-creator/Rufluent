@@ -1,0 +1,71 @@
+<template>
+  <window title="Typography" width="480px" height="680px">
+    <RFluentProvider class="stack" :class="{ custom: custom }">
+      <RBody1>Body1</RBody1>
+      <RBody1Strong>Body1Strong</RBody1Strong>
+      <RBody1Stronger>Body1Stronger</RBody1Stronger>
+      <RBody2>Body2</RBody2>
+      <RCaption1>Caption1</RCaption1>
+      <RCaption1Strong>Caption1Strong</RCaption1Strong>
+      <RCaption1Stronger>Caption1Stronger</RCaption1Stronger>
+      <RCaption2>Caption2</RCaption2>
+      <RCaption2Strong>Caption2Strong</RCaption2Strong>
+      <RSubtitle1>Subtitle1</RSubtitle1>
+      <RSubtitle2>Subtitle2</RSubtitle2>
+      <RSubtitle2Stronger>Subtitle2Stronger</RSubtitle2Stronger>
+      <RTitle1>Title1</RTitle1>
+      <RTitle2>Title2</RTitle2>
+      <RTitle3>Title3</RTitle3>
+      <RLargeTitle>LargeTitle</RLargeTitle>
+      <RDisplay>Display</RDisplay>
+      <RText>Text</RText>
+      <button class="change" @click="toggle()">Theme</button>
+    </RFluentProvider>
+  </window>
+</template>
+<script lang="rust">
+use rufluent::views::{RFluentProvider, RBody1, RBody1Strong, RBody1Stronger, RBody2, RCaption1, RCaption1Strong, RCaption1Stronger, RCaption2, RCaption2Strong, RSubtitle1, RSubtitle2, RSubtitle2Stronger, RTitle1, RTitle2, RTitle3, RLargeTitle, RDisplay, RText};
+#[derive(Default)]
+struct State { custom: bool }
+impl State {
+    fn toggle(&mut self) { self.custom = !self.custom; }
+}
+</script>
+<style scoped>
+.stack {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  box-sizing: border-box;
+  height: 100%;
+  padding: 16px;
+  gap: 6px;
+}
+.change { width: 96px; height: 32px; }
+.stack.custom {
+  --fontFamilyBase: Arial;
+  --fontWeightRegular: 700;
+  --fontWeightSemibold: 400;
+  --fontWeightBold: 600;
+  --fontSizeBase100: 11px;
+  --lineHeightBase100: 16px;
+  --fontSizeBase200: 13px;
+  --lineHeightBase200: 18px;
+  --fontSizeBase300: 15px;
+  --lineHeightBase300: 22px;
+  --fontSizeBase400: 17px;
+  --lineHeightBase400: 24px;
+  --fontSizeBase500: 19px;
+  --lineHeightBase500: 26px;
+  --fontSizeBase600: 22px;
+  --lineHeightBase600: 30px;
+  --fontSizeHero700: 26px;
+  --lineHeightHero700: 32px;
+  --fontSizeHero800: 30px;
+  --lineHeightHero800: 38px;
+  --fontSizeHero900: 36px;
+  --lineHeightHero900: 48px;
+  --fontSizeHero1000: 56px;
+  --lineHeightHero1000: 76px;
+}
+</style>

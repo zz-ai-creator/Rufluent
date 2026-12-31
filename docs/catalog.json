@@ -500,7 +500,8 @@
         "examples/cards/src/HeaderLayout.rv",
         "examples/pilot/src/App.rv",
         "examples/providers/src/ReviewPages.rv",
-        "examples/typography/src/App.rv"
+        "examples/typography/src/App.rv",
+        "examples/typography/src/Providers.rv"
       ],
       "gallery": [
         "apps/gallery/src/App.rv",
@@ -512,7 +513,8 @@
     "RBody1Strong": {
       "examples": [
         "examples/cards/src/HeaderLayout.rv",
-        "examples/typography/src/App.rv"
+        "examples/typography/src/App.rv",
+        "examples/typography/src/Providers.rv"
       ],
       "gallery": [
         "apps/gallery/src/App.rv",
@@ -522,7 +524,8 @@
     },
     "RBody1Stronger": {
       "examples": [
-        "examples/typography/src/App.rv"
+        "examples/typography/src/App.rv",
+        "examples/typography/src/Providers.rv"
       ],
       "gallery": [
         "apps/gallery/src/App.rv"
@@ -531,7 +534,8 @@
     },
     "RBody2": {
       "examples": [
-        "examples/typography/src/App.rv"
+        "examples/typography/src/App.rv",
+        "examples/typography/src/Providers.rv"
       ],
       "gallery": [
         "apps/gallery/src/App.rv"
@@ -912,7 +916,8 @@
     },
     "RCaption1": {
       "examples": [
-        "examples/typography/src/App.rv"
+        "examples/typography/src/App.rv",
+        "examples/typography/src/Providers.rv"
       ],
       "gallery": [
         "apps/gallery/src/App.rv"
@@ -921,7 +926,8 @@
     },
     "RCaption1Strong": {
       "examples": [
-        "examples/typography/src/App.rv"
+        "examples/typography/src/App.rv",
+        "examples/typography/src/Providers.rv"
       ],
       "gallery": [
         "apps/gallery/src/App.rv"
@@ -930,7 +936,8 @@
     },
     "RCaption1Stronger": {
       "examples": [
-        "examples/typography/src/App.rv"
+        "examples/typography/src/App.rv",
+        "examples/typography/src/Providers.rv"
       ],
       "gallery": [
         "apps/gallery/src/App.rv"
@@ -939,7 +946,8 @@
     },
     "RCaption2": {
       "examples": [
-        "examples/typography/src/App.rv"
+        "examples/typography/src/App.rv",
+        "examples/typography/src/Providers.rv"
       ],
       "gallery": [
         "apps/gallery/src/App.rv"
@@ -948,7 +956,8 @@
     },
     "RCaption2Strong": {
       "examples": [
-        "examples/typography/src/App.rv"
+        "examples/typography/src/App.rv",
+        "examples/typography/src/Providers.rv"
       ],
       "gallery": [
         "apps/gallery/src/App.rv"
@@ -1570,7 +1579,8 @@
     },
     "RDisplay": {
       "examples": [
-        "examples/typography/src/App.rv"
+        "examples/typography/src/App.rv",
+        "examples/typography/src/Providers.rv"
       ],
       "gallery": [
         "apps/gallery/src/App.rv"
@@ -2014,7 +2024,8 @@
         "examples/tree/src/Reset.rv",
         "examples/tree/src/Shared.rv",
         "examples/tree/src/Single.rv",
-        "examples/tree/src/Small.rv"
+        "examples/tree/src/Small.rv",
+        "examples/typography/src/Providers.rv"
       ],
       "gallery": [
         "apps/gallery/src/App.rv"
@@ -2211,7 +2222,8 @@
     },
     "RLargeTitle": {
       "examples": [
-        "examples/typography/src/App.rv"
+        "examples/typography/src/App.rv",
+        "examples/typography/src/Providers.rv"
       ],
       "gallery": [
         "apps/gallery/src/App.rv"
@@ -3371,7 +3383,8 @@
     },
     "RSubtitle1": {
       "examples": [
-        "examples/typography/src/App.rv"
+        "examples/typography/src/App.rv",
+        "examples/typography/src/Providers.rv"
       ],
       "gallery": [
         "apps/gallery/src/App.rv"
@@ -3380,7 +3393,8 @@
     },
     "RSubtitle2": {
       "examples": [
-        "examples/typography/src/App.rv"
+        "examples/typography/src/App.rv",
+        "examples/typography/src/Providers.rv"
       ],
       "gallery": [
         "apps/gallery/src/App.rv"
@@ -3389,7 +3403,8 @@
     },
     "RSubtitle2Stronger": {
       "examples": [
-        "examples/typography/src/App.rv"
+        "examples/typography/src/App.rv",
+        "examples/typography/src/Providers.rv"
       ],
       "gallery": [
         "apps/gallery/src/App.rv"
@@ -3995,7 +4010,8 @@
     },
     "RText": {
       "examples": [
-        "examples/typography/src/App.rv"
+        "examples/typography/src/App.rv",
+        "examples/typography/src/Providers.rv"
       ],
       "gallery": [
         "apps/gallery/src/App.rv"
@@ -4051,7 +4067,8 @@
     "RTitle1": {
       "examples": [
         "examples/providers/src/ReviewPages.rv",
-        "examples/typography/src/App.rv"
+        "examples/typography/src/App.rv",
+        "examples/typography/src/Providers.rv"
       ],
       "gallery": [
         "apps/gallery/src/App.rv"
@@ -4060,7 +4077,8 @@
     },
     "RTitle2": {
       "examples": [
-        "examples/typography/src/App.rv"
+        "examples/typography/src/App.rv",
+        "examples/typography/src/Providers.rv"
       ],
       "gallery": [
         "apps/gallery/src/App.rv"
@@ -4069,7 +4087,8 @@
     },
     "RTitle3": {
       "examples": [
-        "examples/typography/src/App.rv"
+        "examples/typography/src/App.rv",
+        "examples/typography/src/Providers.rv"
       ],
       "gallery": [
         "apps/gallery/src/App.rv"
