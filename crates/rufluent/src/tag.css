@@ -9,7 +9,7 @@
   height: 32px;
   padding: 0;
   border: 1px solid transparent;
-  border-radius: 4px;
+  border-radius: var(--borderRadiusMedium, 4px);
   background: var(--colorNeutralBackground3, light-dark(#f5f5f5,#141414));
   color: var(--colorNeutralForeground2, light-dark(#424242,#d6d6d6));
   font-family: var(--fontFamilyBase, "Segoe UI");
@@ -25,7 +25,7 @@
 .tag[data-size="extra-small"] { height: 20px; }
 [data-appearance="outline"] { background: var(--colorSubtleBackground, transparent); border-color: var(--colorNeutralStroke1, light-dark(#d1d1d1,#666666)); }
 [data-appearance="brand"] { background: var(--colorBrandBackground2, light-dark(#ebf3fc,#082338)); color: var(--colorBrandForeground2, light-dark(#115ea3,#62abf5)); }
-.round { border-radius: 10000px; }
+.round { border-radius: var(--borderRadiusCircular, 10000px); }
 .chosen {
   color: var(--colorNeutralForegroundOnBrand, white);
   background: var(--colorBrandBackground, light-dark(#0f6cbd,#115ea3));
