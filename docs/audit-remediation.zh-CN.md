@@ -1923,6 +1923,11 @@ type1392/lib566/proof.json SHA256 41a7b1e5bb5f9dec2d9b0e001a20414f5b330171c37d82
 - 三表 380、60、44 区除总数外，固定原四档 mode/view/cell 有序键集的 SHA256，核对 HTML 区域与报告一一对应。尺寸相同的区域另核超 8 点、1% 严格上限、平色峰 1 与失败标签一致性。增加等数替换、重复区域、边界及不一致计分反例，Gallery 工具 32 项通过。
 - 仅用 gallery1262/live/gallery 和既有 React 参考 BOMoK5、KWji5S、PR7jS7 离线复算。gallery-review-bz8xv97f 和 gallery-review-m8hzasvt 的 report.json SHA256 均为 8af85261309297d2b2b463048d9e009fa131fc5d16e9397c98dd7ef46001c39e。57 视图 484 区中 430 通过，view 16 区几何及裁切尺寸、share 16 区行几何及像素，其余 color 6 与 saveName、summary、outline、contrast 各 4 均仅像素。原 54 区继续保留，见 1392 的分组证据。未运行或编译 Gallery，不计作当前组件版本验收。
 
+### 1611 输入框和搜索框内容几何校验
+
+- 1593 的 USD/kg 参考原先核对相邻间距，未排除所有内部盒同步移动。增加外框两端定位、垂直居中、编辑区高度、前后文字跨变体尺寸、默认搜索图标和聚焦后清除按钮在逻辑末端的核查。按各帧单侧文字实测宽度计算，不指定文字像素宽度。仅用于该固定参考。
+- editor-content-web-bhFikj 的 72 份输入与 editor657.json 相同。type1392/ed769.py 复核四档 68 帧 1428 行，整行水平错位 1428、输入纵向错位 1428、前置高度错误 1020、LTR/RTL 清除按钮错位各 24 均拒绝。工具测试 4 项通过。保留 1595 原始 7452 条，未作产品通过判定。MI 冻结期间未新增公开槽，未运行 Gallery。
+
 ## 核对资料
 
 - 本地审计底稿在 `target/rust/integration932/audit1387/`。定向复验的 `archive/receipt.json`、`gallery/receipt.json`、`picker/`、`widgets/`、`drawer/`、`disclosure/` 和各轮日志均在 `fix1388/`。早期失败保留，未用诊断回算代替首次结果。

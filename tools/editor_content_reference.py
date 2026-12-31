@@ -51,6 +51,41 @@ def check_row(row, size, kind, mode, focus):
         assert left[0] + left[2] + int(row["gap"][:-2]) == right[0]
 
 
+def check_content_geometry(rows):
+    """Check the archived USD/kg fixture independently of text advance and DPR."""
+    cells = {r["name"]: r for r in rows}
+    for i, size in enumerate(SIZES):
+        prefix = cells[size + "-before"]["before"]["box"][2:]
+        suffix = cells[size + "-after"]["after"]["box"][2:]
+        icon = (16, 20, 24)[i]
+        line = (16, 20, 22)[i]
+        assert prefix[0] > 0 and suffix[0] > 0 and prefix[1] == suffix[1] == line
+        for kind in KINDS:
+            row = cells[size + "-" + kind]
+            x, y, width, height = row["box"]
+            rtl = row["direction"] == "rtl"
+            visible = [row[key]["box"] for key in ("before", "input", "after")
+                       if row[key] and row[key]["box"][2] > 0]
+            if rtl:
+                visible.reverse()
+            left, right = ("end", "start") if rtl else ("start", "end")
+            assert visible[0][0] == x + 1 + int(row[left][:-2]), row["name"]
+            assert visible[-1][0] + visible[-1][2] == x + width - 1 - int(row[right][:-2]), row["name"]
+            assert row["input"]["box"][3] == height - 2
+            for _, top, w, h in visible:
+                assert w > 0 and h > 0 and 2 * top + h == 2 * y + height, row["name"]
+            if row["before"]:
+                assert row["before"]["box"][2:] == ([icon, icon] if kind == "search" else prefix)
+            if row["after"] and not row["dismiss"]:
+                assert row["after"]["box"][2:] == suffix
+            if row["focused"]:
+                after = row["after"]
+                ax, ay, aw, ah = after["box"]
+                assert aw == int(after["start"][:-2]) + suffix[0] + int(after["gap"][:-2]) + icon
+                assert ah == icon
+                assert row["dismiss"]["box"] == [ax if rtl else ax + aw - icon, ay, icon, icon]
+
+
 def verify(root):
     files = {}
     for theme in ("light", "dark"):
@@ -87,6 +122,7 @@ def verify(root):
                         check_row(row, size, kind, mode, focus)
                     except AssertionError as exc:
                         raise ValueError((key, name, size, kind)) from exc
+                check_content_geometry(state["rows"])
                 previous = state["rows"]
             first, last = data["states"][0], data["states"][-1]
             assert first["rows"] == last["rows"] and first["hashes"] == last["hashes"]

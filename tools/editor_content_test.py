@@ -3,10 +3,37 @@ import unittest
 from PIL import Image
 
 from editor_content import NAMES, check_state, parts, pixel_parts
+from editor_content_reference import KINDS, SIZES, check_content_geometry
 from theme_regions import exact_pixels
 
 
 class EditorContentTest(unittest.TestCase):
+    def test_relative_spacing_alone_does_not_pin_the_content(self):
+        rows = []
+        for size, line, icon in zip(SIZES, (16, 20, 22), (16, 20, 24), strict=True):
+            for kind in KINDS:
+                search = kind == "customSearch"
+                width = icon if kind == "search" else 20
+                height = icon if kind == "search" else line
+                end = 100 - (12 + 10 + 4 + icon if search else 10)
+                rows.append(dict(
+                    name=size + "-" + kind, direction="ltr", box=[0, 0, 101, 40],
+                    start="0px", end="0px", focused=search,
+                    before=dict(box=[1, 20 - height / 2, width, height]),
+                    input=dict(box=[1 + width, 1, end - width - 1, 38]),
+                    after=dict(box=[end, 20 - (icon if search else line) / 2,
+                                    100 - end, icon if search else line], start="12px", gap="4px"),
+                    dismiss=dict(box=[100 - icon, 20 - icon / 2, icon, icon]) if search else None))
+        check_content_geometry(rows)
+        for parts, axis in [(("before", "input", "after", "dismiss"), 0),
+                            (("input",), 1), (("dismiss",), 0)]:
+            for part in parts:
+                rows[-1][part]["box"][axis] += 1
+            with self.assertRaises(AssertionError):
+                check_content_geometry(rows)
+            for part in parts:
+                rows[-1][part]["box"][axis] -= 1
+
     def test_pairing_and_state(self):
         nodes = []
         for name in sorted(NAMES):
