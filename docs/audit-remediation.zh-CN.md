@@ -1992,6 +1992,14 @@ Windows Rust 专项覆盖普通、独立定位、父级裁剪、双编辑器及�
 
 工具 `tools/editor_search_audit.py` 已用提交版 pin 工具重新核验。失焦、双焦点、误清其他字段、替换节点和显示值滞留反例均被拒绝。编辑器工具单测 8 项通过。证据 `target/rust/integration932/type1392/ed823/{inputs.json,trace.json,trace.pin.json}`，trace SHA256 `38e2c5f30af68631041374dcd7cd03ac93700f76bc783202cd21195d228e8c3c`。
 
+### 1621 Gallery 失败区域逐对指纹与交叉复核
+
+保留 1610 全部视图和原评分，另输出 failed-pairs.json。按原生和 React 两张外扩裁图的 RGB 字节、宽高及先后顺序分组，供定位重复现象。54 条对应 28 种裁图对，卡片 view 16→4、share 16→8，焦点按钮 saveName 4→4、outline 4→4、contrast 4→2，闭合组合框 color 6→2，摘要 summary 4→4。相同裁图不表示动作、语义、几何或根因相同，不合并评分或删减回归路径。
+
+逐区对照 1392 的独立表单样例，原 22 个区域中，焦点按钮与闭合组合框 18 区的两版原生裁图相差最高 6 级，超 8 点位置并非全部相同。摘要 4 区换成独立样例后均通过，浅暗 1× 超 8 均为 0，2× 为 183 和 171。不能从独立窗推定完整 Gallery 通过。原 32 个卡片区域已有结构专项，后续仍按各视图复验。
+
+Gallery 工具 33 项通过。仅离线重算 `target/rust/gallery-review-r37i_3vb`，report.json 与 1610 逐字节相同，failed-pairs.json SHA256 `391f947dcda54cf38bd1306b0feface5d4ff48c2631f3aa9a6194147c812f0ad`。独立逐区指纹全同，见 type1392/gal829.json 与 gal830.py。未运行 Gallery。
+
 ## 核对资料
 
 - 本地审计底稿在 `target/rust/integration932/audit1387/`。定向复验的 `archive/receipt.json`、`gallery/receipt.json`、`picker/`、`widgets/`、`drawer/`、`disclosure/` 和各轮日志均在 `fix1388/`。早期失败保留，未用诊断回算代替首次结果。

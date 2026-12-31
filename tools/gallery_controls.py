@@ -145,6 +145,16 @@ def crop(image, box, scale):
     return image.crop(bounds).convert("RGB")
 
 
+def crop_pair_key(native, browser):
+    """Identify identical ordered RGB crops, including unequal-size comparisons."""
+    def key(image):
+        if image.mode != "RGB":
+            raise ValueError("Expected RGB crops")
+        return f"{image.width}x{image.height}:" + hashlib.sha256(image.tobytes()).hexdigest()
+
+    return key(native) + "/" + key(browser)
+
+
 def compare(view, name, state, nodes, native, browser, scale):
     cell = state["cells"][name]
     valid_roles = {"Button"} if name in button_names else roles.keys() - {"Button"}
@@ -374,6 +384,7 @@ def main():
     <p>Natural Gallery rows report horizontal position and row-relative edges. Vertical packing is independent.</p>
     <label><input type="checkbox" onchange="document.querySelectorAll('.passed').forEach(a=>a.hidden=this.checked)"> Only differences outside limits</label>"""]
     report = {}
+    failed_pairs = {}
     for key in ("light-1","light-2","dark-1","dark-2"):
         scale = int(key[-1])
         frames = read(opts.gallery / (key+".regions.json"))
@@ -407,6 +418,9 @@ def main():
                     label = f"{key}/{view}/{name}"
                     row = (compare_panel if opts.panels else compare_group if opts.groups else compare)(view,name,web,frame["nodes"],image,sheet,scale)
                     report[label] = row
+                    if row["issues"]:
+                        failed_pairs[label] = crop_pair_key(crop(image, row["native"], scale),
+                                                            crop(sheet, row["web"], scale))
                     status = ", ".join(row["issues"]) or "OK"
                     category = "failed" if row["issues"] else "passed"
                     html.append(f'<article class="{category}"><h2>{label} · {status}</h2>'
@@ -419,6 +433,7 @@ def main():
     (out/"report.json").write_text(json.dumps(report,indent=2))
     failed = [k for k,r in report.items() if r["issues"]]
     print(len(report),len(failed),failed[:10])
+    (out / "failed-pairs.json").write_text(json.dumps(failed_pairs, indent=2), encoding="utf8")
     return int(bool(failed))
 
 

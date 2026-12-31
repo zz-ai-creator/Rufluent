@@ -23,6 +23,7 @@ views = sorted(inventory[keys[0]])
 assert len(views)==57 and all(sorted(inventory[key])==views for key in keys)
 sections = []
 reports = {}
+pair_groups = {}
 seen = set()
 for suite, option, count in (("controls","--actions",380),("groups","--groups",60),("panels","--panels",44)):
     run = subprocess.run([sys.executable, "-B", Path(__file__).with_name("gallery_controls.py"),
@@ -44,12 +45,19 @@ for suite, option, count in (("controls","--actions",380),("groups","--groups",6
     assert len(articles)==count
     labels = [text.split("<h2>",1)[1].split(" · ",1)[0] for text in articles]
     validate_inventory(suite, rows, labels)
+    pairs = json.loads((folder / "failed-pairs.json").read_bytes())
+    assert pairs.keys() == {key for key, row in rows.items() if row["issues"]}
+    for label, pair in pairs.items():
+        pair_groups.setdefault(pair, []).append(label)
     for label, text in zip(labels, articles, strict=True):
         mode, view, cell = label.split("/")
         sections.append((view, mode, cell, '<article data-view="'+escape(view)+'" data-mode="'+mode+'" '+
                          text.split("</article>",1)[0]+"</article>"))
 
 failed = [k for k,r in reports.items() if r["issues"]]
+# Diagnostic only. Keep every original view, state and score in report.json.
+assert sorted(label for group in pair_groups.values() for label in group) == sorted(failed)
+(out / "failed-pairs.json").write_text(json.dumps(pair_groups, indent=2), encoding="utf8")
 assert all({r["view"] for k,r in reports.items() if k.startswith(mode+"/")}==set(views) for mode in keys)
 summary = {"regions":len(reports), "passed":len(reports)-len(failed), "covered":len(views),
            "passingViews":len(views)-len({reports[k]["view"] for k in failed}), "failed":failed}

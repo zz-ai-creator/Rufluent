@@ -1,7 +1,23 @@
 """Natural-position Gallery controls. No host or browser is needed."""
 import unittest
 
-from gallery_controls import check_row, panels, validate_inventory, validate_reference
+from PIL import Image
+
+from gallery_controls import check_row, crop_pair_key, panels, validate_inventory, validate_reference
+
+
+class CropPairTest(unittest.TestCase):
+    def test_pair_preserves_shape_order_and_pixel_positions(self):
+        a = Image.new("RGB", (4, 2), "white")
+        b = a.copy()
+        b.putpixel((0, 0), (0, 0, 0))
+        c = a.copy()
+        c.putpixel((1, 0), (0, 0, 0))
+        pair = crop_pair_key(a, b)
+        self.assertEqual(pair, crop_pair_key(a.copy(), b.copy()))
+        self.assertNotEqual(pair, crop_pair_key(b, a))
+        self.assertNotEqual(pair, crop_pair_key(a, c))
+        self.assertNotEqual(pair, crop_pair_key(Image.new("RGB", (2, 4), "white"), b))
 
 
 class InventoryTest(unittest.TestCase):
