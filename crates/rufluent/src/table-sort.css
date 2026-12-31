@@ -1,5 +1,5 @@
 .sortControl {
-  line-height: normal; display: flex; align-items: center; min-height: 32px; gap: 4px;
+  line-height: normal; display: flex; align-items: center; min-height: 32px; gap: var(--spacingHorizontalXS, 4px);
   width: 100%; font-family: inherit; font-size: inherit; font-weight: 400;
   color: inherit; background: transparent; border: none; padding: 0;
   justify-content: flex-start; outline-style: none; cursor: pointer;
@@ -7,5 +7,5 @@
 .sortable:hover { background: var(--colorSubtleBackgroundHover); color: var(--colorNeutralForeground1Hover); }
 .sortable:active { background: var(--colorSubtleBackgroundPressed); color: var(--colorNeutralForeground1Pressed); }
 .sortable:focus-within:input-modality(keyboard) { outline: 2px solid var(--colorStrokeFocus2); border-radius: 4px; }
-.sortIcon { display: flex; align-items: center; padding-top: 2px; }
+.sortIcon { display: flex; align-items: center; padding-top: var(--spacingVerticalXXS, 2px); }
 .sortIcon svg { width: 12px; height: 12px; }

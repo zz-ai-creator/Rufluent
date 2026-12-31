@@ -2,7 +2,7 @@
   <li class="listRow" :class="{ navigable: navigable, locked: disabled_selection }"
     :id="item_id" :role="item_role" :tabindex="tab" :aria-selected="selected"
     :aria-disabled="locked" @click="clicked" @keydown="activate">
-    <RCheckbox v-if="show_check" :input-tab-index="-1" :checked="checked" :disabled="disabled_selection"/>
+    <RCheckbox v-if="show_check" class="checkmark" :input-tab-index="-1" :checked="checked" :disabled="disabled_selection"/>
     <span><slot/></span>
   </li>
 </template>
@@ -58,6 +58,6 @@ impl State {
 .navigable { display: flex; cursor: pointer; }
 .locked { cursor: default; }
 .listRow:focus-visible { outline: 2px solid var(--colorStrokeFocus2, light-dark(#000000,#ffffff)); border-radius: 4px; }
-.listRow :deep(.indicator) { margin: 4px; }
-.listRow :deep(.hit) { width: 24px; }
+.checkmark { align-self: center; }
+.checkmark :deep(.indicator) { margin: 4px; }
 </style>

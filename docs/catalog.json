@@ -1300,6 +1300,7 @@
     },
     "RDataGrid": {
       "examples": [
+        "examples/checkboxes/src/Selection.rv",
         "examples/datagrids/src/App.rv",
         "examples/datagrids/src/Controlled.rv",
         "examples/datagrids/src/ExtraSmall.rv",
@@ -1308,7 +1309,8 @@
         "examples/datagrids/src/Narrow.rv",
         "examples/datagrids/src/Single.rv",
         "examples/datagrids/src/Small.rv",
-        "examples/datagrids/src/SortFiles.rv"
+        "examples/datagrids/src/SortFiles.rv",
+        "examples/tables/src/Spacing.rv"
       ],
       "gallery": [
         "apps/gallery/src/App.rv"
@@ -1317,6 +1319,7 @@
     },
     "RDataGridBody": {
       "examples": [
+        "examples/checkboxes/src/Selection.rv",
         "examples/datagrids/src/App.rv",
         "examples/datagrids/src/Controlled.rv",
         "examples/datagrids/src/ExtraSmall.rv",
@@ -1325,7 +1328,8 @@
         "examples/datagrids/src/Narrow.rv",
         "examples/datagrids/src/Single.rv",
         "examples/datagrids/src/Small.rv",
-        "examples/datagrids/src/SortFiles.rv"
+        "examples/datagrids/src/SortFiles.rv",
+        "examples/tables/src/Spacing.rv"
       ],
       "gallery": [
         "apps/gallery/src/App.rv"
@@ -1334,6 +1338,7 @@
     },
     "RDataGridCell": {
       "examples": [
+        "examples/checkboxes/src/Selection.rv",
         "examples/datagrids/src/App.rv",
         "examples/datagrids/src/Controlled.rv",
         "examples/datagrids/src/ExtraSmall.rv",
@@ -1343,7 +1348,8 @@
         "examples/datagrids/src/Narrow.rv",
         "examples/datagrids/src/Single.rv",
         "examples/datagrids/src/Small.rv",
-        "examples/providers/src/GridScopes.rv"
+        "examples/providers/src/GridScopes.rv",
+        "examples/tables/src/Spacing.rv"
       ],
       "gallery": [
         "apps/gallery/src/DeliveryRow.rv"
@@ -1367,7 +1373,8 @@
         "examples/datagrids/src/Narrow.rv",
         "examples/datagrids/src/Single.rv",
         "examples/datagrids/src/Small.rv",
-        "examples/datagrids/src/SortFiles.rv"
+        "examples/datagrids/src/SortFiles.rv",
+        "examples/tables/src/Spacing.rv"
       ],
       "gallery": [
         "apps/gallery/src/App.rv"
@@ -1384,7 +1391,8 @@
         "examples/datagrids/src/Narrow.rv",
         "examples/datagrids/src/Single.rv",
         "examples/datagrids/src/Small.rv",
-        "examples/datagrids/src/SortFiles.rv"
+        "examples/datagrids/src/SortFiles.rv",
+        "examples/tables/src/Spacing.rv"
       ],
       "gallery": [
         "apps/gallery/src/App.rv"
@@ -1393,6 +1401,7 @@
     },
     "RDataGridRow": {
       "examples": [
+        "examples/checkboxes/src/Selection.rv",
         "examples/datagrids/src/App.rv",
         "examples/datagrids/src/Controlled.rv",
         "examples/datagrids/src/ExtraSmall.rv",
@@ -1402,7 +1411,8 @@
         "examples/datagrids/src/Narrow.rv",
         "examples/datagrids/src/Single.rv",
         "examples/datagrids/src/Small.rv",
-        "examples/datagrids/src/SortFiles.rv"
+        "examples/datagrids/src/SortFiles.rv",
+        "examples/tables/src/Spacing.rv"
       ],
       "gallery": [
         "apps/gallery/src/App.rv",
@@ -1412,6 +1422,7 @@
     },
     "RDataGridSelectionCell": {
       "examples": [
+        "examples/checkboxes/src/Selection.rv",
         "examples/datagrids/src/Controlled.rv",
         "examples/datagrids/src/Multiple.rv",
         "examples/datagrids/src/Single.rv"
@@ -1790,6 +1801,7 @@
         "examples/carousel/src/Widths.rv",
         "examples/checkboxes/src/App.rv",
         "examples/checkboxes/src/Direction.rv",
+        "examples/checkboxes/src/Selection.rv",
         "examples/checkboxes/src/Spacing.rv",
         "examples/color-sliders/src/Alpha.rv",
         "examples/color-sliders/src/App.rv",
@@ -1971,6 +1983,7 @@
         "examples/tables/src/ResizeDirection.rv",
         "examples/tables/src/Selection.rv",
         "examples/tables/src/Sort.rv",
+        "examples/tables/src/Spacing.rv",
         "examples/tabs/src/Direction.rv",
         "examples/tabs/src/Space.rv",
         "examples/tabs/src/TabSpacing.rv",
@@ -2269,6 +2282,7 @@
     },
     "RList": {
       "examples": [
+        "examples/checkboxes/src/Selection.rv",
         "examples/lists/src/App.rv",
         "examples/lists/src/Controlled.rv",
         "examples/lists/src/Switching.rv",
@@ -2281,6 +2295,7 @@
     },
     "RListItem": {
       "examples": [
+        "examples/checkboxes/src/Selection.rv",
         "examples/lists/src/App.rv",
         "examples/lists/src/Controlled.rv",
         "examples/lists/src/Switching.rv",
@@ -3537,6 +3552,7 @@
     "RTable": {
       "examples": [
         "examples/cards/src/EdgeColumn.rv",
+        "examples/checkboxes/src/Selection.rv",
         "examples/tables/src/Actions.rv",
         "examples/tables/src/App.rv",
         "examples/tables/src/Appearance.rv",
@@ -3546,7 +3562,8 @@
         "examples/tables/src/Resize.rv",
         "examples/tables/src/ResizeDirection.rv",
         "examples/tables/src/Selection.rv",
-        "examples/tables/src/Sort.rv"
+        "examples/tables/src/Sort.rv",
+        "examples/tables/src/Spacing.rv"
       ],
       "gallery": [
         "apps/gallery/src/App.rv"
@@ -3556,6 +3573,7 @@
     "RTableBody": {
       "examples": [
         "examples/cards/src/EdgeColumn.rv",
+        "examples/checkboxes/src/Selection.rv",
         "examples/tables/src/Actions.rv",
         "examples/tables/src/App.rv",
         "examples/tables/src/Appearance.rv",
@@ -3565,7 +3583,8 @@
         "examples/tables/src/Resize.rv",
         "examples/tables/src/ResizeDirection.rv",
         "examples/tables/src/Selection.rv",
-        "examples/tables/src/Sort.rv"
+        "examples/tables/src/Sort.rv",
+        "examples/tables/src/Spacing.rv"
       ],
       "gallery": [
         "apps/gallery/src/App.rv"
@@ -3575,6 +3594,7 @@
     "RTableCell": {
       "examples": [
         "examples/cards/src/EdgeColumn.rv",
+        "examples/checkboxes/src/Selection.rv",
         "examples/tables/src/Actions.rv",
         "examples/tables/src/App.rv",
         "examples/tables/src/Appearance.rv",
@@ -3584,7 +3604,8 @@
         "examples/tables/src/Resize.rv",
         "examples/tables/src/ResizeDirection.rv",
         "examples/tables/src/Selection.rv",
-        "examples/tables/src/Sort.rv"
+        "examples/tables/src/Sort.rv",
+        "examples/tables/src/Spacing.rv"
       ],
       "gallery": [
         "apps/gallery/src/App.rv"
@@ -3631,7 +3652,8 @@
         "examples/tables/src/Resize.rv",
         "examples/tables/src/ResizeDirection.rv",
         "examples/tables/src/Selection.rv",
-        "examples/tables/src/Sort.rv"
+        "examples/tables/src/Sort.rv",
+        "examples/tables/src/Spacing.rv"
       ],
       "gallery": [
         "apps/gallery/src/App.rv"
@@ -3649,7 +3671,8 @@
         "examples/tables/src/Resize.rv",
         "examples/tables/src/ResizeDirection.rv",
         "examples/tables/src/Selection.rv",
-        "examples/tables/src/Sort.rv"
+        "examples/tables/src/Sort.rv",
+        "examples/tables/src/Spacing.rv"
       ],
       "gallery": [
         "apps/gallery/src/App.rv"
@@ -3676,6 +3699,7 @@
     "RTableRow": {
       "examples": [
         "examples/cards/src/EdgeColumn.rv",
+        "examples/checkboxes/src/Selection.rv",
         "examples/tables/src/Actions.rv",
         "examples/tables/src/App.rv",
         "examples/tables/src/Appearance.rv",
@@ -3685,7 +3709,8 @@
         "examples/tables/src/Resize.rv",
         "examples/tables/src/ResizeDirection.rv",
         "examples/tables/src/Selection.rv",
-        "examples/tables/src/Sort.rv"
+        "examples/tables/src/Sort.rv",
+        "examples/tables/src/Spacing.rv"
       ],
       "gallery": [
         "apps/gallery/src/App.rv"
@@ -3704,6 +3729,7 @@
     },
     "RTableSelectionCell": {
       "examples": [
+        "examples/checkboxes/src/Selection.rv",
         "examples/tables/src/Appearance.rv",
         "examples/tables/src/Selection.rv"
       ],
@@ -4336,6 +4362,7 @@
     },
     "RTree": {
       "examples": [
+        "examples/checkboxes/src/Selection.rv",
         "examples/themes/src/FocusTokens.rv",
         "examples/themes/src/Foregrounds.rv",
         "examples/themes/src/SurfaceStates.rv",
@@ -4362,6 +4389,7 @@
     },
     "RTreeItem": {
       "examples": [
+        "examples/checkboxes/src/Selection.rv",
         "examples/themes/src/FocusTokens.rv",
         "examples/themes/src/Foregrounds.rv",
         "examples/themes/src/SurfaceStates.rv",
@@ -4388,6 +4416,7 @@
     },
     "RTreeItemLayout": {
       "examples": [
+        "examples/checkboxes/src/Selection.rv",
         "examples/providers/src/TreeScopes.rv",
         "examples/themes/src/FocusTokens.rv",
         "examples/themes/src/Foregrounds.rv",
@@ -4415,6 +4444,7 @@
     },
     "RTreeItemPersonaLayout": {
       "examples": [
+        "examples/checkboxes/src/Selection.rv",
         "examples/tree/src/People.rv",
         "examples/tree/src/Persona.rv",
         "examples/tree/src/PersonaSmall.rv",

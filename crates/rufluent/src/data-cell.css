@@ -1,4 +1,4 @@
-.dataCell { position: relative; display: flex; align-items: center; flex: 1 1 0px; min-width: 0; padding: 0 8px; min-height: 44px; }
+.dataCell { position: relative; display: flex; align-items: center; flex: 1 1 0px; min-width: 0; padding: 0 var(--spacingHorizontalS, 8px); min-height: 44px; }
 [data-size="extra-small"] { min-height: 24px; }
 [data-size="small"] { min-height: 34px; }
 [role="columnheader"] { min-height: 32px; }

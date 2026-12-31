@@ -28,8 +28,8 @@ fn direction(props: &Props, ctx: &Inject) -> Option<String> {
 fn arrow(props: &Props) -> String { crate::table_sort_icon(props.sort_direction.as_deref()) }
 </script>
 <style scoped>
-th { position: relative; box-sizing: border-box; display: table-cell; vertical-align: middle; text-align: start; font-weight: 400; padding: 0 8px; }
-div { line-height: normal; display: flex; align-items: center; min-height: 32px; gap: 4px; }
+th { position: relative; box-sizing: border-box; display: table-cell; vertical-align: middle; text-align: start; font-weight: 400; padding: 0 var(--spacingHorizontalS, 8px); }
+div { line-height: normal; display: flex; align-items: center; min-height: 32px; gap: var(--spacingHorizontalXS, 4px); }
 th:focus-within:input-modality(keyboard) { outline: 2px solid var(--colorStrokeFocus2); border-radius: 4px; }
 </style>
 <style scoped src="./table-sort.css"></style>

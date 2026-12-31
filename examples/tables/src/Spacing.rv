@@ -1,0 +1,45 @@
+<template>
+  <window title="Table spacing" width="560px" height="280px">
+    <RFluentProvider class="page" :class="{ custom: step === 1 || step === 2 }" :dir="step >= 2 ? 'rtl' : 'ltr'">
+      <button class="advance" @click="next()">Next</button>
+      <RTable aria-label="Files" :sortable="true">
+        <RTableHeader>
+          <RTableRow>
+            <RTableHeaderCell sort-direction="ascending">File</RTableHeaderCell>
+            <RTableHeaderCell :sortable="false">Owner</RTableHeaderCell>
+          </RTableRow>
+        </RTableHeader>
+        <RTableBody>
+          <RTableRow><RTableCell>Notes</RTableCell><RTableCell>Ada</RTableCell></RTableRow>
+        </RTableBody>
+      </RTable>
+      <RDataGrid aria-label="Tasks" sortable sort-column="Title" sort-direction="descending">
+        <RDataGridHeader>
+          <RDataGridRow>
+            <RDataGridHeaderCell column="Title">Title</RDataGridHeaderCell>
+            <RDataGridHeaderCell column="Date" :sortable="false">Date</RDataGridHeaderCell>
+          </RDataGridRow>
+        </RDataGridHeader>
+        <RDataGridBody>
+          <RDataGridRow row-id="Plan"><RDataGridCell>Plan</RDataGridCell><RDataGridCell>Today</RDataGridCell></RDataGridRow>
+        </RDataGridBody>
+      </RDataGrid>
+    </RFluentProvider>
+  </window>
+</template>
+<script lang="rust">
+use rufluent::views::{
+    RFluentProvider, RTable, RTableHeader, RTableHeaderCell, RTableBody, RTableRow, RTableCell,
+    RDataGrid, RDataGridHeader, RDataGridHeaderCell, RDataGridBody, RDataGridRow, RDataGridCell,
+};
+#[derive(Default)]
+struct State { step: i32 }
+impl State {
+    fn next(&mut self) { self.step = (self.step + 1) % 4; }
+}
+</script>
+<style scoped>
+.page { height: 100%; display: flex; flex-direction: column; gap: 16px; padding: 16px 40px; box-sizing: border-box; }
+.advance { align-self: center; width: 96px; height: 32px; }
+.page.custom { --spacingHorizontalS: 14px; --spacingHorizontalXS: 10px; --spacingVerticalXXS: 5px; }
+</style>

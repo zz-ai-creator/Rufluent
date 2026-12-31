@@ -8,7 +8,7 @@ struct State {}
 fn density(ctx: &Inject) -> String { ctx.table_size.clone().unwrap_or_default() }
 </script>
 <style scoped>
-td { position: relative; display: table-cell; vertical-align: middle; height: 44px; padding: 0 8px; }
+td { position: relative; display: table-cell; vertical-align: middle; height: 44px; padding: 0 var(--spacingHorizontalS, 8px); }
 [data-size="small"] { height: 34px; }
 [data-size="extra-small"] { height: 24px; }
 </style>
