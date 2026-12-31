@@ -5,6 +5,7 @@ import json
 from pathlib import Path
 import sys
 
+from context_matrix import themed_source
 from gallery_regions import collect
 from visual_matrix import VisualMatrix, digest
 
@@ -17,6 +18,8 @@ parser = argparse.ArgumentParser(description=__doc__, allow_abbrev=False)
 parser.add_argument("cli")
 parser.add_argument("renderer")
 parser.add_argument("reference")
+parser.add_argument("--provider", choices=("light", "dark"),
+                    help="Match an explicit Fluent theme in the reference's light document")
 parser.add_argument("--recheck", type=Path, help="Verify a saved matrix offline")
 parser.add_argument("--include", nargs=2, action="append", default=[], metavar=("SCENARIO", "REFERENCE"),
                     help="Add a distinct App.rv scenario to this host (tags, editing, pointer, caret, press)")
@@ -33,6 +36,8 @@ for extra, directory in args.include:
         parser.error(f"Duplicate scenario: {extra}")
     suites[extra] = Path(directory)
 source = {"locked": "examples/tag-picker/src/Locked.rv", "button": "examples/tag-picker/src/Button.rv"}.get(scenario)
+if args.provider:
+    source = themed_source(Path(source or "examples/tag-picker/src/App.rv"), args.provider)
 argv = [args.cli, args.renderer, args.reference]
 if args.recheck:
     argv.extend(["--recheck", str(args.recheck)])
@@ -52,7 +57,7 @@ def prepare(scenario, reference):
     states = json.loads((reference / "light-1.json").read_bytes())["states"]
     actions = [state["action"] for state in states]
     assert len(actions) == {"tags": 22, "locked": 9, "editing": 9, "pointer": 11, "button": 12, "caret": 15, "press": 10}[scenario]
-    for theme in ("light", "dark"):
+    for theme in ([args.provider] if args.provider else ("light", "dark")):
         for scale in (1, 2):
             profile = f"{theme}-{scale}"
             key = f"{scenario}-{profile}" if args.include else profile
@@ -82,7 +87,7 @@ def prepare(scenario, reference):
                 steps.append({"advanceMs": 32})
                 steps.append({"tree": True})
                 steps.append({"screenshot": (out / f"{key}-{i}.png").as_posix()})
-            matrix.add(key, theme, scale, steps, "reduce")
+            matrix.add(key, "light" if args.provider else theme, scale, steps, "reduce")
 
 
 def compare(key, scale, steps):
