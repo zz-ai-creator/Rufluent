@@ -76,8 +76,10 @@ impl State {
 <style scoped src="./choice.css"></style>
 <style scoped>
 .below { flex-direction: column; }
-.below .hit { width: 100%; height: 32px; }
-.below > :deep(label), .below.reverse > :deep(label) { margin: 0; padding: 4px 8px 8px; text-align: center; }
+.below .hit { width: 100%; height: calc(var(--choiceHeight) + 2 * var(--choiceY)); }
+.below > :deep(label), .below.reverse > :deep(label) {
+  margin: 0; padding: var(--spacingVerticalXS, 4px) var(--choiceX) var(--choiceY); text-align: center;
+}
 .on .indicator { border-color: var(--choiceBorder); color: var(--choiceMark); }
 .locked .indicator { border-color: var(--colorNeutralStrokeDisabled, light-dark(#e0e0e0,#424242)); color: var(--colorNeutralForegroundDisabled, light-dark(#bdbdbd,#5c5c5c)); }
 .dot { width: 10px; height: 10px; border-radius: 10000px; background: currentColor; }

@@ -92,12 +92,11 @@ impl State {
 <style scoped>
 .choice { width: fit-content; max-width: 100%; }
 .before { flex-direction: row-reverse; }
-.large .hit { width: 36px; }
-.large .indicator { width: 20px; height: 20px; }
+.choice.large { --choiceWidth: 20px; --choiceHeight: 20px; }
+.indicator { align-self: flex-start; }
 .on .indicator { background: var(--accent); border-color: var(--accent); color: var(--colorNeutralForegroundInverted, light-dark(#ffffff,#242424)); }
 .partial .indicator { background: transparent; border-color: var(--choiceBorder); color: var(--choiceMark); }
 .locked .indicator { background: transparent; border-color: var(--colorNeutralStrokeDisabled, light-dark(#e0e0e0,#424242)); color: var(--colorNeutralForegroundDisabled, light-dark(#bdbdbd,#5c5c5c)); }
 .indicator svg { width: 12px; height: 12px; }
 .large svg { width: 16px; height: 16px; }
-.large > :deep(label) { margin: 0; }
 </style>

@@ -1,0 +1,47 @@
+<template>
+  <window title="Choice spacing" width="692px" height="480px">
+    <RFluentProvider class="page" :class="{ custom: step === 1 || step === 2 }" :dir="step >= 2 ? 'rtl' : 'ltr'">
+      <button class="advance" @click="next()">Next</button>
+      <div class="columns">
+        <div class="stack">
+          <RCheckbox label="Mail"/>
+          <RCheckbox label="Reports" size="large" :default-checked="true"/>
+          <RCheckbox label="Shared" :default-indeterminate="true"/>
+          <RCheckbox label="Flags" label-position="before" size="large" :default-checked="true"/>
+          <RRadio label="Draft" value="draft"/>
+          <RRadio label="Published" value="published" label-position="below" :default-checked="true"/>
+        </div>
+        <div class="stack">
+          <RSwitch label="Sync" :required="true"/>
+          <RSwitch label="Backups" :default-checked="true"/>
+          <RSwitch label="Compact" size="small" :default-checked="true"/>
+          <RSwitch label="Alerts" label-position="before"/>
+          <RSwitch label="Online" label-position="above" :default-checked="true"/>
+          <RSwitch label="Offline" size="small" label-position="above"/>
+        </div>
+      </div>
+    </RFluentProvider>
+  </window>
+</template>
+<script lang="rust">
+use rufluent::views::{RFluentProvider, RCheckbox, RRadio, RSwitch, RButton};
+#[derive(Default)]
+struct State { step: i32 }
+impl State {
+    fn next(&mut self) { self.step = (self.step + 1) % 4; }
+}
+</script>
+<style scoped>
+.page { height: 100%; display: flex; flex-direction: column; gap: 16px; padding: 16px 40px; box-sizing: border-box; }
+.advance { align-self: center; width: 96px; height: 32px; }
+.columns { display: flex; gap: 12px; }
+.stack { display: flex; flex-direction: column; gap: 12px; width: 300px; }
+.page.custom {
+  --spacingHorizontalS: 14px;
+  --spacingHorizontalXS: 7px;
+  --spacingVerticalS: 11px;
+  --spacingVerticalXS: 6px;
+  --lineHeightBase300: 26px;
+  --lineHeightBase200: 20px;
+}
+</style>

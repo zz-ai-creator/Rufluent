@@ -78,19 +78,21 @@ impl State {
 .switch.locked { color: var(--colorNeutralForegroundDisabled, light-dark(#bdbdbd,#5c5c5c)); }
 .before { flex-direction: row-reverse; justify-content: flex-end; }
 .above { flex-direction: column-reverse; }
-.switch .hit { width: 56px; }
-.above .hit { left: 0; right: auto; top: auto; bottom: 0; height: 28px; width: 100%; }
+.choice.switch { --choiceWidth: 40px; --choiceHeight: 20px; }
+.switch.compact { --choiceWidth: 32px; --choiceHeight: 16px; --choiceLineHeight: var(--lineHeightBase200, 16px); }
+.above .hit {
+  left: 0; right: auto; top: auto; bottom: 0;
+  height: calc(20px + var(--choiceY)); width: 100%;
+}
 .above:dir(rtl) .hit { left: auto; right: 0; }
-.compact .hit { width: 48px; }
-.switch > :deep(label) { margin: 0; }
-.above > :deep(label), .above.reverse > :deep(label) { width: 100%; box-sizing: content-box; padding: 4px 8px; }
+.compact.above .hit { width: calc(var(--choiceWidth) + 2 * var(--choiceX)); }
+.above > :deep(label), .above.reverse > :deep(label) {
+  width: 100%; box-sizing: content-box; padding: var(--spacingVerticalXS, 4px) var(--choiceX);
+}
 .track {
   display: flex;
   flex-shrink: 0;
   box-sizing: border-box;
-  width: 40px;
-  height: 20px;
-  margin: 8px;
   border-radius: 10000px;
   border: 1px solid var(--stroke);
   color: var(--stroke);
@@ -99,7 +101,6 @@ impl State {
   transition: background-color 200ms cubic-bezier(.33,0,.67,1), border-color 200ms cubic-bezier(.33,0,.67,1), color 200ms cubic-bezier(.33,0,.67,1);
 }
 .above .track { margin-top: 0; }
-.compact .track { width: 32px; height: 16px; }
 .on .track { border-color: var(--colorTransparentStroke, transparent); color: var(--colorNeutralForegroundInverted, light-dark(#ffffff,#242424)); background-color: var(--accent); }
 .on:hover .track, .on:active .track { border-color: var(--colorTransparentStrokeInteractive, transparent); }
 .locked .track { border-color: var(--colorNeutralStrokeDisabled, light-dark(#e0e0e0,#424242)); color: var(--colorNeutralForegroundDisabled, light-dark(#bdbdbd,#5c5c5c)); }
