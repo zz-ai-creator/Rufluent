@@ -2096,6 +2096,12 @@ go885.py 复用 1630 和 1631 动作，正式主题 4 路 134 步、树 3 路 11
 
 Ruvis 7ce0162 的六个失败反例覆盖滚动实底、非对称阴影、圆形裁剪、SVG 控制点与两类字段文字绘制。修后合成 133 过 1 忽略、SVG 5 过，严格 Clippy 通过，日志见 Ruvis/target/rf887。Ruvue 9ecbbbb6 对应快照 0ad68db5，新增清单记录仅为私有 SHADOW_OVER 宏。逐 Git 对象核对、快照测试和 Rufluent 本地主线来源检查通过。仅记原生和依赖验证，未将历史宿主或组件结果计作新点通过。
 
+### 1636 输入框与搜索框内容区在主线渲染器上的定向复验
+
+原 diag785 插槽探针不变。Rufluent 19da75d、Ruvue bfb7b926、内置 Ruvis 7ce0162，应用 682ef4f9 的 SHA256 为 babda07636b588d2738d15d1de67b9755a4993fa33840d1c36aa1f30125bcbf2。三仓同期新增的 AGENTS.md 提交未改变运行源码。首轮 tttjbwln 在校验时因 Ruvue HEAD 改变中止，第二轮 h0b1a235 缺首次构建回执。核实仅文档变化后，对首轮四个 cached=false 的原始结果用 record_hosts 补核实际链接，保留两次中止记录。
+
+正式计分使用 editor-content-tztp1ymz，原四档 68 帧与两次中止采集及 1619 隔离输出逐张同哈希。原门槛下 278→0，2856 个布局框与 1728 个内容框误差均为零。整图超 8 点 29170→3444，新增位置 0。见 type1392/mi890/summary.json、check890.py。仅确认正式渲染器与隔离组件组合，未将插槽探针记为正式组件 API。
+
 ## 核对资料
 
 - 本地审计底稿在 `target/rust/integration932/audit1387/`。定向复验的 `archive/receipt.json`、`gallery/receipt.json`、`picker/`、`widgets/`、`drawer/`、`disclosure/` 和各轮日志均在 `fix1388/`。早期失败保留，未用诊断回算代替首次结果。
