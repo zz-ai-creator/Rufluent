@@ -959,6 +959,7 @@
         "examples/cards/src/Targets.rv",
         "examples/themes/src/Elevation.rv",
         "examples/themes/src/FocusTokens.rv",
+        "examples/themes/src/SurfaceStates.rv",
         "examples/themes/src/Surfaces.rv"
       ],
       "gallery": [
@@ -1965,6 +1966,7 @@
         "examples/themes/src/Selections.rv",
         "examples/themes/src/Status.rv",
         "examples/themes/src/Strokes.rv",
+        "examples/themes/src/SurfaceStates.rv",
         "examples/themes/src/Surfaces.rv",
         "examples/toast/src/App.rv",
         "examples/toast/src/Direction.rv",
@@ -4242,6 +4244,7 @@
       "examples": [
         "examples/themes/src/FocusTokens.rv",
         "examples/themes/src/Foregrounds.rv",
+        "examples/themes/src/SurfaceStates.rv",
         "examples/tree/src/App.rv",
         "examples/tree/src/Both.rv",
         "examples/tree/src/Controlled.rv",
@@ -4266,6 +4269,7 @@
       "examples": [
         "examples/themes/src/FocusTokens.rv",
         "examples/themes/src/Foregrounds.rv",
+        "examples/themes/src/SurfaceStates.rv",
         "examples/tree/src/App.rv",
         "examples/tree/src/Both.rv",
         "examples/tree/src/Controlled.rv",
@@ -4291,6 +4295,7 @@
         "examples/providers/src/TreeScopes.rv",
         "examples/themes/src/FocusTokens.rv",
         "examples/themes/src/Foregrounds.rv",
+        "examples/themes/src/SurfaceStates.rv",
         "examples/tree/src/App.rv",
         "examples/tree/src/Both.rv",
         "examples/tree/src/Controlled.rv",

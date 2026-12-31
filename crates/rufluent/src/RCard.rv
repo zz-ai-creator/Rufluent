@@ -103,7 +103,12 @@ fn row(props: &Props) -> bool { props.orientation.as_deref() == Some("horizontal
 .horizontal > :deep(.cardFooter:last-of-type) { flex-grow: 1; }
 .selectable { cursor: pointer; }
 .cardSelector { position: absolute; left: 0; top: 0; width: 1px; height: 1px; opacity: 0; appearance: none; }
-.chosen { background: light-dark(#ebebeb,#383838); }
+.card.chosen:not(.locked) { background: var(--colorNeutralBackground1Selected, light-dark(#ebebeb,#383838)); }
+.card.chosen:not(.locked)[data-appearance="filled-alternative"] { background: var(--colorNeutralBackground2Selected, light-dark(#e6e6e6,#2e2e2e)); }
+.card.chosen:not(.locked)[data-appearance="outline"] { background: var(--colorTransparentBackgroundSelected, transparent); }
+.card.chosen:not(.locked)[data-appearance="subtle"] { background: var(--colorSubtleBackgroundSelected, light-dark(#ebebeb,#333333)); }
+.card.chosen:not(.locked):hover { color: var(--colorNeutralForeground1Selected, light-dark(#242424,#ffffff)); }
+.card.chosen:not(.locked)[data-appearance="filled-alternative"]:hover { color: var(--colorNeutralForeground2Selected, light-dark(#242424,#ffffff)); }
 .card.locked { color: var(--colorNeutralForegroundDisabled, light-dark(#bdbdbd,#5c5c5c)); background: var(--colorNeutralBackgroundDisabled, light-dark(#f0f0f0,#141414)); }
 .selectable:hover {
   box-shadow: var(--shadow8, 0 0 2px light-dark(rgba(0,0,0,.12),rgba(0,0,0,.24)), 0 4px 8px light-dark(rgba(0,0,0,.14),rgba(0,0,0,.28)));
@@ -120,8 +125,13 @@ fn row(props: &Props) -> bool { props.orientation.as_deref() == Some("horizontal
 }
 .selectable[data-appearance="outline"]:not(.locked):not(.chosen):hover { background: var(--colorTransparentBackgroundHover, transparent); }
 .selectable[data-appearance="subtle"]:not(.locked):not(.chosen):hover { background: var(--colorSubtleBackgroundHover, light-dark(#f5f5f5,#383838)); }
-.card.chosen .rim { border: 1px solid light-dark(#bdbdbd,#707070); }
-.card.selectable[data-appearance="outline"]:hover .rim { border: 1px solid light-dark(#c7c7c7,#757575); }
+.selectable:not(.locked):not(.chosen):active { background: var(--colorNeutralBackground1Pressed, light-dark(#e0e0e0,#1f1f1f)); }
+.selectable[data-appearance="filled-alternative"]:not(.locked):not(.chosen):active { background: var(--colorNeutralBackground2Pressed, light-dark(#dbdbdb,#141414)); }
+.selectable[data-appearance="outline"]:not(.locked):not(.chosen):active { background: var(--colorTransparentBackgroundPressed, transparent); }
+.selectable[data-appearance="subtle"]:not(.locked):not(.chosen):active { background: var(--colorSubtleBackgroundPressed, light-dark(#e0e0e0,#2e2e2e)); }
+.card.chosen .rim { border: 1px solid var(--colorNeutralStroke1Selected, light-dark(#bdbdbd,#707070)); }
+.card.selectable[data-appearance="outline"]:not(.locked):hover .rim { border-color: var(--colorNeutralStroke1Hover, light-dark(#c7c7c7,#757575)); }
+.card.selectable[data-appearance="outline"]:not(.locked):active .rim { border-color: var(--colorNeutralStroke1Pressed, light-dark(#b3b3b3,#6b6b6b)); }
 .card.locked { cursor: default; box-shadow: var(--shadow2, 0 0 2px light-dark(rgba(0,0,0,.12),rgba(0,0,0,.24)), 0 1px 2px light-dark(rgba(0,0,0,.14),rgba(0,0,0,.28))); }
 .card.locked .rim { border: 1px solid var(--colorNeutralStrokeDisabled, light-dark(#e0e0e0,#424242)); }
 .card.selectable .rim.focused { border: 2px solid var(--colorStrokeFocus2, light-dark(#000000,#ffffff)); }
