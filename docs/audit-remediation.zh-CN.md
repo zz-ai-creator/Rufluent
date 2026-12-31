@@ -1671,6 +1671,13 @@ type1392/lib566/proof.json SHA256 41a7b1e5bb5f9dec2d9b0e001a20414f5b330171c37d82
 - type1392/lib576/candidate.diff SHA256 638771ac05579d7902f7ba701b3b4933be6965acb313f3900aecc4930e2c95c6，proof.json SHA256 e130f233ee3e04b2ee35af6755e993b7cfb685260f7ca3aced500d1ae4f02871。git apply --check 通过。合入时仅用联合补丁，按实际新主线重新核对冲突、设备和受影响组件。两仓主线及快照仍未动。
 
 
+### 1569 导航焦点与旋转层的静止帧分组
+
+- 仅离线读取 1542 已有状态、焦点、原始图和区域明细。80 帧每帧对 Settings、Change view、After 各取向内 4 CSS px 的原框，按 RGB 通道最大差大于 3 统计彩边。240 个区域中 216 个两侧均有彩边，另 24 个全部是 Chrome 灰阶、原生有彩边。原 3px 与 4px 评分记录各 24 项原样保留。
+- 只用参考焦点和坐标计算 Ruvis paint.rs overlap_text 的末段条件。56 帧焦点不在这两个按钮。余 24 帧按按钮轮廓外扩 2、与 Settings 并框减两者面积，余量分别为 17268、17292、27550.1875、35270.1875。1× 均高于现行面积预算，2× 均低于预算。按此预测 12 帧的 24 个区域，逐帧与原失败标签集合完全相同，展开及折叠各 6 帧。结果见 type1392/nav577.json SHA256 a36d83c155f2dba0ad845a72aeb06d7020d118c1b63223e8abafc503617b6625。
+- 现行 overlap_text 要求 compositing_hints，rotation_overlap_text 仅纳入 z_index 为 0 的定位面板。932f740 移除了图标的常驻 will-change，改用初始展开时的旋转终态，参考端有展开图标的独立运动槽。尚未直接取证逐帧层归属及运行时旋转来源。上述计算为条件预测，未认定旋转与提示等价。按分工暂停动画相关整改，保留原 65 个区外点及 24 区，未为组件恢复提示或改焦点层级，未重跑控件。
+
+
 ## 核对资料
 
 - 本地审计底稿在 `target/rust/integration932/audit1387/`。定向复验的 `archive/receipt.json`、`gallery/receipt.json`、`picker/`、`widgets/`、`drawer/`、`disclosure/` 和各轮日志均在 `fix1388/`。早期失败保留，未用诊断回算代替首次结果。
