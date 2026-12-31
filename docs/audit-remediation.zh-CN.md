@@ -1875,6 +1875,12 @@ type1392/lib566/proof.json SHA256 41a7b1e5bb5f9dec2d9b0e001a20414f5b330171c37d82
 - 定向 Rust CPU 测试按名称核并集，合成 53 与光标 9 共有 5 项，去重后 57 项全过，另 11 项矢量全过。两板与合成测试的 rustc 参数均唯一指向 lib717/libruvis.rlib，三份 ICU 一致。搜索图标 204 行指标与 lib695 逐行相同（超 8 点 850→0），光标 280 态与 caret713 逐字节相同。未替代真实组件验收。
 - 八文件 rustfmt、库和单测 clippy-driver -Dwarnings 通过。合成专项首次直接运行 lint 未提供工作区最低 Rust 版本，报 12 处 chunks_exact（含新增 1 处），保留 trial/tests.lint。按 Cargo.toml 声明传入 CARGO_PKG_RUST_VERSION=1.85 后同命令通过，未添加 lint 豁免。回执 lib717/receipt.json SHA256 76d07f2c8f44c0ffb07566c6758761507f16a0385ddaac0a873b30f600455169。MI 冻结期间未移动下层主线，未变更快照和共享契约。解冻后按届时主线核验差量、执行仓库门禁及定向消费验证。
 
+### 1602 同名槽与输入的消费缺口
+
+- 补查 1583 的 100 个同名字段。tools/slot_consumers.py 复用公开声明清单，读取实际模板、独立示例及应用的字面量调用，按最近父级、大小写和槽/属性分列，不执行脚本。81 个槽均有出口，64 个有直接示例（其中 18 个应用也有）；19 个输入中 18 个 String 有直接示例（其中 15 个应用也有），另 1 个 bool 无直接示例。
+- docs/slot-review.zh-CN.md 新增待验清单，17 槽与 1 输入按选择、表头、导航与工具栏、头像与消息、输入与标签归组。三种选择指示器均替换装饰容器的子内容，尚未验证自定义节点状态和点击。与 1592 非同名 121 字段分开，不能计为 18 个已确认产品缺陷。
+- type1392/uses728.json SHA256 91c5e8fe7ff1d8eff12fb6466d3d3fb3ddf5c427e26b2e581a5d6d7eb9722da9。Python 槽位工具 16 项通过，包含清单漏项、命名大小写、相邻组件嵌套、注释及文字排除、分支出口与类型核对。仅静态核对，不改变专项累计通过数。
+
 ## 核对资料
 
 - 本地审计底稿在 `target/rust/integration932/audit1387/`。定向复验的 `archive/receipt.json`、`gallery/receipt.json`、`picker/`、`widgets/`、`drawer/`、`disclosure/` 和各轮日志均在 `fix1388/`。早期失败保留，未用诊断回算代替首次结果。

@@ -72,3 +72,19 @@
 | RToolbarDivider | - | - | wrapper | - | - | RDivider 管理，包装层不接收子项 |
 | RTreeItemLayout | main | - | expandIcon selector | - | actions aside iconAfter iconBefore | 默认主内容、内置展开和选择，缺左右图标及尾部操作 |
 | RTreeItemPersonaLayout | main | - | expandIcon selector | - | actions aside | 复用 RTreeItemLayout，已有 media 和 description |
+
+## 同名字段的消费范围
+
+运行 `python -B tools/slot_consumers.py` 可查看同名槽的实际模板出口、同名输入的 Rust 类型，以及 `examples/*/src` 和 `apps/*/src` 下的直接调用位置。工具保留大小写，区分命名槽与属性，按模板最近父级归属。统计仅覆盖字面量调用，不能证明分支可达、视觉一致、键盘操作或无障碍语义。
+
+81 个同名槽中，64 个在独立示例中直接传入，其中 18 个在应用中也有使用。以下 17 个有模板出口，仍缺直接消费样例。
+
+| 分组 | 待验证的槽 | 验证重点 |
+|---|---|---|
+| 选择 | `RCheckbox.indicator`、`RRadio.indicator`、`RSwitch.indicator` | 三者均在装饰容器内替换子内容。检查默认内容是否退出、状态切换、禁用、名称和实际输入命中。Switch 的默认位移选择器在内部滑块上，不能假定自定义子节点自动获得位移。 |
+| 表头 | `RTableHeaderCell.sortIcon`、`RDataGridHeaderCell.sortIcon` | 仅排序方向有效时渲染。核对未排序、升降序、反向布局及排序按钮名称。 |
+| 导航和工具栏 | `RAppItemStatic.icon`、`RHamburger.icon`、`RNavCategoryItem.icon`、`RNavCategoryItem.expandIcon`、`RToolbarRadioButton.icon`、`RToolbarToggleButton.icon` | 图标与标题的顺序、展开或选中语义、键盘焦点。 |
+| 头像和消息 | `RAvatar.badge`、`RAvatar.icon`、`RMessageBar.icon` | 图像、首字母及替代图标的优先级，徽章位置和重复朗读。 |
+| 输入和标签 | `RSelect.icon`、`RTag.dismissIcon`、`RInteractionTagPrimary.secondaryText` | 原生选择入口、删除动作与多行内容的可见性。 |
+
+19 个同名输入中，18 个是字符串，均有直接示例。剩余的 `RListItem.checkmark` 为布尔值，只有列表注入选中上下文时才控制内置复选框显隐，不接收自定义图形。不要仅凭同名字段将字符串、布尔值或装饰容器的子内容当作完整的 Fluent 节点定制能力。
