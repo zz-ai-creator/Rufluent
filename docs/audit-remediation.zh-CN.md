@@ -1616,6 +1616,12 @@ target/rust/integration932/type1392/seam559.py 只链接 split-buttons-eq8ulrc9 
 
 归 Ruvis 继续核实合成层内文字实底与外阴影的边界。Rufluent 不去阴影。六入口原 301 项保留，不外推至全部帧。证据 target/rust/integration932/type1392 下 exact561.py、auditexact561.py、exact561/audit.json（SHA256 8c3adc83b4673608cccf890f2ef8b44587f0c3c5c669521095ca27bb02bf79dd）。早期 text561 用同快照不同构建的库，单列保留。
 
+### 1561 固定定位祖先与滚动容器交叉验证
+
+Chrome 独立静止 HTML 对照，52 图 208 行。保留阴影、固定全屏祖先、绝对定位遮罩及面板时，320 与 520 两高度、1× 与 2× 每档切换滚动容器，面板自身滚动的 16 行都有彩边，内部正文滚动的 16 行全灰。仅去掉固定祖先时，内部滚动的 1× 八行恢复彩边，2× 仍灰。无固定层的独立对照中改变正文宽度 420/552 不改变判定。另在 1× 内层滚动时单独固定面板或使用固定遮罩都能使文字转灰。
+
+因此不能按高度、倍率或单一滚动属性切换文字模式。Ruvis 后续应使独立滚动实底与祖先分层共同参与文字判定，保留 1560 的原宿主阴影反例。仅采静止终态，未修产品、未替换真实参考。target/rust/integration932/type1392 下 cross562、fixed562、factor562、pair562、frame562 及 verify562.py，frame562/audit.json SHA256 81d435962227dd7bc9f3c468b1b1ba9ea9d46c670eae5940e9e4384ef1c2b035。
+
 ## 核对资料
 
 - 本地审计底稿在 `target/rust/integration932/audit1387/`。定向复验的 `archive/receipt.json`、`gallery/receipt.json`、`picker/`、`widgets/`、`drawer/`、`disclosure/` 和各轮日志均在 `fix1388/`。早期失败保留，未用诊断回算代替首次结果。
