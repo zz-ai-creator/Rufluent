@@ -134,6 +134,6 @@ impl State {
 <style scoped>
 .tabList { display: flex; flex-direction: row; flex-shrink: 0; align-items: stretch; position: relative; }
 .column { flex-direction: column; }
-[data-appearance="filled-circular"], [data-appearance="subtle-circular"] { gap: 8px; }
-[data-appearance="filled-circular"][data-size="small"], [data-appearance="subtle-circular"][data-size="small"] { gap: 6px; }
+[data-appearance="filled-circular"], [data-appearance="subtle-circular"] { gap: var(--spacingHorizontalS, 8px); }
+[data-appearance="filled-circular"][data-size="small"], [data-appearance="subtle-circular"][data-size="small"] { gap: var(--spacingHorizontalSNudge, 6px); }
 </style>
