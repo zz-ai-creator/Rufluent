@@ -2,7 +2,7 @@ import unittest
 
 from PIL import Image
 
-from tag_spacing_audit import compare, pixels
+from tag_spacing_audit import Replay, compare, isolated, pixels
 
 
 def image(*red):
@@ -12,6 +12,31 @@ def image(*red):
 
 
 class SpacingAttributionTest(unittest.TestCase):
+    def test_original_metrics_must_match_even_if_issue_count_matches(self):
+        run = Replay("archive")
+        run.report["cases"]["light-1"] = {"layout": {"M Clear": 0}}
+        with self.assertRaisesRegex(ValueError, "Archived cases"):
+            run.verify_original({"issues": [], "cases": {"light-1": {"layout": {"M Clear": 1}}}})
+
+    def test_crossed_pair_must_reproduce_the_same_regions_and_counts(self):
+        issue = ["light-1-standard", "M Clear", "pixels", 32]
+        runs = {
+            "joined_web_joined_rust": {"issues": []},
+            "split_web_split_rust": {"issues": []},
+            "joined_web_split_rust": {"issues": [issue.copy()]},
+            "split_web_joined_rust": {"issues": [issue.copy()]},
+        }
+        report = {"replays": runs, "totals": {"native_xor": 0, "original_xor": 0},
+                  "frames": {"sample": {"joined_peak": 4, "split_peak": 4}}}
+        self.assertTrue(isolated(report))
+        runs["joined_web_joined_rust"]["issues"].append(issue)
+        self.assertFalse(isolated(report))
+        runs["joined_web_joined_rust"]["issues"].clear()
+        runs["joined_web_split_rust"]["issues"][0][1] = "S Clear"
+        self.assertFalse(isolated(report))
+        runs["joined_web_split_rust"]["issues"][0] = [*issue[:-1], 31]
+        self.assertFalse(isolated(report))
+
     def test_threshold_is_strictly_above_eight(self):
         peak, mask = pixels(image(8, 9), image(0, 0))
         self.assertEqual(peak, 9)

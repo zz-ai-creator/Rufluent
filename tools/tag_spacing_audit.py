@@ -6,10 +6,11 @@ from pathlib import Path
 
 from PIL import Image, ImageChops
 
-from spacing_matrix import MODES
+from spacing_matrix import MODES, switch_misses
+from theme_regions import score
 from tag_spacing import NAMES, parts
 from tag_spacing_nodes import adjacent_titles
-from visual_matrix import digest
+from visual_matrix import VisualMatrix, digest
 
 
 def require(condition, message):
@@ -38,6 +39,33 @@ def compare(images):
     return result
 
 
+class Replay:
+    """Run the existing region scorer in memory, without writing to either archive."""
+    package = "tags"
+    regions = VisualMatrix.regions
+
+    def __init__(self, root):
+        self.root = root
+        self.pairs = []
+        self.report = {"cases": {}, "issues": []}
+
+    def evaluate(self, key, scale, reference, states, actions, trace):
+        frames = [(reference / f"{key}-{mode}.png", state["rows"])
+                  for mode, state in zip(MODES, states, strict=True)]
+        first, last = frames[0], frames[-1]
+        require(first[1] == last[1] and digest(first[0]) == digest(last[0]), f"Reference restore {key}")
+        score(self, trace, key, scale, reference / (key + ".json"), actions, frames,
+              size=(852, 240), find_parts=parts, probes=lambda _: [])
+        issues = self.report["issues"]
+        issues.extend([key, *miss] for miss in switch_misses(actions, trace["steps"]))
+        if digest(self.root / first[0].name) != digest(self.root / last[0].name):
+            issues.append([key, "restore"])
+
+    def verify_original(self, original):
+        for field in ("issues", "cases"):
+            require(self.report[field] == original[field], f"Archived {field} changed at {self.root}")
+
+
 def audit(manifest, web, split_web, rust, split_rust):
     hashes = {Path(k).resolve(): v for k, v in manifest["files"].items()}
 
@@ -59,15 +87,17 @@ def audit(manifest, web, split_web, rust, split_rust):
     reports = [read(p / "report.json") for p in (rust, split_rust)]
     require(reports[0]["cli"] == reports[1]["cli"], "CLI mismatch")
     totals, frames = Counter(), {}
-    for key in ("light-1", "dark-1", "light-2", "dark-2"):
+    runs = {(i, j): Replay(root) for i in range(2) for j, root in enumerate((rust, split_rust))}
+    for key in ("light-1", "light-2", "dark-1", "dark-2"):
         scale = int(key[-1])
         refs = [read(p / (key + ".json")) for p in (web, split_web)]
         require(refs[0]["browser"] == refs[1]["browser"] and
                 all(r["version"] == "9.75.0" for r in refs), key)
-        trees = []
+        trees, captures = [], []
         for ref, root in zip(refs, (rust, split_rust), strict=True):
             actions = read(root / (key + ".json"))
             trace = read(root / (key + ".trace.json"))
+            captures.append((actions, trace))
             expected = []
             for mode, state in zip(MODES, ref["states"], strict=True):
                 expected.extend(state["actions"])
@@ -97,7 +127,27 @@ def audit(manifest, web, split_web, rust, split_rust):
             result = compare(images)
             frames[name] = result
             totals.update({k: n for k, n in result.items() if not k.endswith("_peak")})
-    return {"issues": [len(r["issues"]) for r in reports], "frames": frames, "totals": totals}
+        # Only score once the original source, actions and both image pairs have been checked.
+        for (i, j), run in runs.items():
+            run.evaluate(key, scale, (web, split_web)[i], refs[i]["states"], *captures[j])
+    for j, report in enumerate(reports):
+        runs[1, j].verify_original(report)
+    scores = {}
+    label = ("joined", "split")
+    for (i, j), run in runs.items():
+        scores[f"{label[i]}_web_{label[j]}_rust"] = {
+            "issues": run.report["issues"], "regions": sum(len(p["regions"]) for p in run.pairs)}
+    return {"issues": [len(r["issues"]) for r in reports], "frames": frames, "totals": totals,
+            "replays": scores}
+
+
+def isolated(report):
+    replay = report["replays"]
+    return (not replay["joined_web_joined_rust"]["issues"]
+            and not replay["split_web_split_rust"]["issues"]
+            and replay["joined_web_split_rust"]["issues"] == replay["split_web_joined_rust"]["issues"]
+            and not report["totals"]["native_xor"] and not report["totals"]["original_xor"]
+            and all(max(r["joined_peak"], r["split_peak"]) <= 8 for r in report["frames"].values()))
 
 
 if __name__ == "__main__":
@@ -110,6 +160,5 @@ if __name__ == "__main__":
     report = audit(json.loads(args.manifest.read_bytes()), args.joined_web, args.split_web,
                    args.joined_rust, args.split_rust)
     print(json.dumps(report, indent=2))
-    if (report["issues"][1] or report["totals"]["native_xor"] or report["totals"]["original_xor"]
-            or any(max(r["joined_peak"], r["split_peak"]) > 8 for r in report["frames"].values())):
+    if not isolated(report):
         raise SystemExit("Cannot isolate the mismatch to text boundaries")

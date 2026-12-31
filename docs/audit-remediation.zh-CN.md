@@ -1801,6 +1801,12 @@ type1392/lib566/proof.json SHA256 41a7b1e5bb5f9dec2d9b0e001a20414f5b330171c37d82
 - tools/example_windows.py 原先仅按窗口同名脚本发现，遗漏 1585 的 TriggersDisabled.json。现在同一入口可登记多个独立场景，计划中 42 个场景标识互异。保留原主场景键，额外场景独立存档。任一缺失或失败时该入口不能计入通过，全部通过也只计一次。双语开发指南已同步。
 - 将触发器的 170 条按钮状态、禁用点击位置、动作记录，以及双栏 Overflow 的顺序、尺寸和分隔线位置加入正式断言。type1392/contract637.py 核对 6 份既有 Rust 轨迹的回执摘要，154 步均通过。错误展开、禁用获焦、下栏偏移、顺序标签错误及禁用点击落空均拒绝。example_windows_test.py 四种组合含缺件通过。未运行其余场景，未重编 Gallery，未将历史通过计为当前全量验收。
 
+### 1590 标签四入口的交叉评分
+
+- 对 1570 原封存输入补齐正式区域评分。tools/tag_spacing_audit.py 离线调用 theme_regions.score 和 spacing_matrix.switch_misses，核对各主题倍率的恢复帧、切换命中及原两份报告的全部 cases 和 issues。对每一配对核查 20 帧，每帧 44 个组件区域与整个视口，合计 900 区。只读输入，未修改原评分器或模板。
+- 整串对整串、分段对分段均 0 项。交换任意一端后两个方向各 200 项，原框 104、外扩 96，逐条名称、数值及顺序全同。反向像素掩码仍少 2 点，见 1570，不将同分解释成逐像素一致。归属为对照样例文字边界，四个入口继续单列。未修改产品或把历史回算作为新主线验收。
+- type1392/tag641.json SHA256 978b2c1b5a63701248b033547f0e8cbe558844199f6e5d1d7f615c703d405ddb。标签专项工具测试 8 项通过，含原分数未变但框测量被改、同数量不同区域与同区域不同点数。未编译 Gallery。
+
 ## 核对资料
 
 - 本地审计底稿在 `target/rust/integration932/audit1387/`。定向复验的 `archive/receipt.json`、`gallery/receipt.json`、`picker/`、`widgets/`、`drawer/`、`disclosure/` 和各轮日志均在 `fix1388/`。早期失败保留，未用诊断回算代替首次结果。
