@@ -5,10 +5,10 @@
         <RButton @click="toggle()">Toggle size</RButton>
         <div class="row" id="shapes">
           <RSkeletonContextProvider :size="extent" shape="circle" animation="pulse">
-            <RSkeletonItem/>
-            <RSkeletonContextProvider :size="32" shape="square"><RSkeletonItem/></RSkeletonContextProvider>
-            <RSkeletonItem :size="40"/>
-            <RSkeletonItem/>
+            <RSkeletonItem id="shape-first"/>
+            <RSkeletonContextProvider :size="32" shape="square"><RSkeletonItem id="shape-nested"/></RSkeletonContextProvider>
+            <RSkeletonItem id="shape-fixed" :size="40"/>
+            <RSkeletonItem id="shape-last"/>
           </RSkeletonContextProvider>
         </div>
         <div class="people" id="people">

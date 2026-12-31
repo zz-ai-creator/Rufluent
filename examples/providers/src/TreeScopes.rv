@@ -5,15 +5,15 @@
         <RButton @click="next()">Change tree</RButton>
         <RTreeProvider :size="size" selection-mode="none">
           <RTreeItemProvider value="Projects" item-type="branch" :open="open">
-            <RTreeItemLayout>Projects</RTreeItemLayout>
+            <RTreeItemLayout id="projects-row">Projects</RTreeItemLayout>
           </RTreeItemProvider>
           <RTreeProvider size="medium" selection-mode="none">
             <RTreeItemProvider value="Reports">
-              <RTreeItemLayout>Reports</RTreeItemLayout>
+              <RTreeItemLayout id="reports-row">Reports</RTreeItemLayout>
             </RTreeItemProvider>
           </RTreeProvider>
           <RTreeItemProvider value="Files">
-            <RTreeItemLayout>Files</RTreeItemLayout>
+            <RTreeItemLayout id="files-row">Files</RTreeItemLayout>
           </RTreeItemProvider>
         </RTreeProvider>
         <RButton>After</RButton>

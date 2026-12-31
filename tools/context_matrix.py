@@ -66,6 +66,17 @@ def raw_names(controls, roles, ax):
     return actual, expected
 
 
+def box_matches(box, nodes, controls, panel_text):
+    label = box["label"]
+    if "element_id" in box:
+        return [n for n in nodes if n["elementId"] == box["element_id"]]
+    if "control_name" in box:
+        return [n for n in controls if n["label"] == box["control_name"]]
+    if panel_text:
+        return [n for n in controls if n["label"] == label] or [n for n in nodes if n["text"] == label]
+    return [n for n in controls if n["label"] == label or n["elementId"] == label]
+
+
 def compare(matrix, key, scale, result, states, expected_steps, roles, inspect, names, *, panel_text):
     assert result["behavior"] == "rust" and not result["requiresVm"]
     steps = result["steps"]
@@ -94,20 +105,17 @@ def compare(matrix, key, scale, result, states, expected_steps, roles, inspect, 
         # an independent identity without changing any reference coordinates.
         targets = inspect(i, state, nodes, controls, check) or {}
         boxes = list(state["boxes"])
-        for index, (label, element_id, rule) in targets.items():
-            boxes[index] = dict(boxes[index], label=label, element_id=element_id, rule=rule)
+        for index, target in targets.items():
+            if target.keys() - {"label", "element_id", "control_name", "rule"}:
+                raise ValueError("A box selector cannot override reference geometry")
+            boxes[index] = dict(boxes[index], **target)
         shot = f"{key}-{i}.png"
         zones = matrix.regions(ref / shot, scale, ref / f"{key}.json", f"/states/{i}")
         zones.append(dict(name="viewport", box=[0, 0, 580, 360]))
         for box in boxes:
             label = box["label"]
             zones.append(dict(name=label, box=[box[k] for k in ("x", "y", "width", "height")]))
-            if "element_id" in box:
-                matches = [n for n in nodes if n["elementId"] == box["element_id"]]
-            elif panel_text:
-                matches = [n for n in controls if n["label"] == label] or [n for n in nodes if n["text"] == label]
-            else:
-                matches = [n for n in controls if n["label"] == label or n["elementId"] == label]
+            matches = box_matches(box, nodes, controls, panel_text)
             check(label + " count", len(matches), 1)
             if matches:
                 actual = edges(matches[0]["layoutBounds"])

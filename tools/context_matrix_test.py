@@ -5,10 +5,43 @@ from pathlib import Path
 
 from PIL import Image
 
-from context_matrix import combine, digest, measure, raw_names, read_reference, scenario, themed_source, with_theme
+from context_matrix import box_matches, combine, digest, measure, raw_names, read_reference, scenario, themed_source, with_theme
+from rating_context import inspect as inspect_rating
 
 
 class ContextMatrixTest(unittest.TestCase):
+    def test_structural_selector_does_not_fall_back_to_text_or_template(self):
+        decoy = dict(elementId="child", text="Projects", label="Projects", template=6)
+        row = dict(elementId="projects-row", text="", label="", template=134)
+        box = dict(label="Projects", element_id="projects-row")
+        for panel in (False, True):
+            for rows in ([], [row], [row, row.copy()]):
+                self.assertEqual(box_matches(box, [decoy, *rows], [decoy], panel), rows)
+        avatar = dict(label="Ada Lovelace")
+        self.assertEqual(box_matches(dict(label="AL", control_name="Ada Lovelace"),
+                                     [avatar], [avatar], True), [avatar])
+
+    def test_star_ids_are_independent_of_radio_order_and_state(self):
+        def radio(label, pos):
+            return dict(role="Radio", template=pos, label=label, disabled=False, checked=label == "1")
+
+        state = dict(counts=[3, 3], boxes=[dict(label=s) for s in ["Change mode", *([""] * 6), "After"]],
+                     ax=[dict(role="radio", name=s, attrs={"checked": str(s == "1").lower()}) for s in ("1", "2")])
+        errors = []
+
+        def check(name, actual, expected):
+            if actual != expected:
+                errors.append(name)
+
+        controls = [radio("2", 250), radio("1", 190)]
+        targets = inspect_rating(1, state, [], controls, check)
+        self.assertEqual([targets[i]["element_id"] for i in range(1, 7)],
+                         ["display-1", "display-2", "display-3", "edit-1", "edit-2", "edit-3"])
+        self.assertEqual(errors, [])
+        controls[0].update(template=150, checked=True)
+        inspect_rating(2, state, [], controls, check)
+        self.assertEqual(errors, ["radio order", "2 checked"])
+
     def test_structural_rows_score_the_inner_edge_at_both_scales(self):
         Path("target").mkdir(exist_ok=True)
         for scale in (1, 2):

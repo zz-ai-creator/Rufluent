@@ -5,12 +5,16 @@
         <RButton @click="toggle()">Change mode</RButton>
         <div class="line" id="display">
           <RRatingItemProvider :value="1.5" :compact="compact" :size="display_size" color="marigold">
-            <RRatingItem :value="1"/><RRatingItem :value="2"/><RRatingItem :value="3"/>
+            <RRatingItem id="display-1" :value="1"/>
+            <RRatingItem id="display-2" :value="2"/>
+            <RRatingItem id="display-3" :value="3"/>
           </RRatingItemProvider>
         </div>
         <div class="line" id="edit">
           <RRatingItemProvider interactive :value="score" :step="step" name="score" :size="edit_size" color="brand">
-            <RRatingItem :value="1"/><RRatingItem :value="2"/><RRatingItem :value="3"/>
+            <RRatingItem id="edit-1" :value="1"/>
+            <RRatingItem id="edit-2" :value="2"/>
+            <RRatingItem id="edit-3" :value="3"/>
           </RRatingItemProvider>
         </div>
         <RButton>After</RButton>

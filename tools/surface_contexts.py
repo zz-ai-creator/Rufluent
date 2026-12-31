@@ -11,7 +11,10 @@ def inspect(index, state, nodes, controls, check):
         check(group + " IDs", sum(n["elementId"] == child for n in nodes), 1)
     # The browser records the two group boxes, then the drawer rows and button.
     assert [box["label"] for box in state["boxes"][1:3]] == ["notice", "commands"]
-    return {3: ("Header", "drawer-heading-row", "bottom"), 4: ("Footer", "drawer-action-row", "top")}
+    return {
+        3: dict(label="Header", element_id="drawer-heading-row", rule="bottom"),
+        4: dict(label="Footer", element_id="drawer-action-row", rule="top"),
+    }
 
 
 if __name__ == "__main__":

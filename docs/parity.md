@@ -4840,6 +4840,16 @@ both size changes. CSS display:contents alone retained extra DOM parents.
 CLI585 with c2fc4ba and bare slot roots passed 188 steps, 528 geometry
 checks with zero edge error and 48 screenshots (providers-bo9kqfu4).
 
+For the current Rust checks, pass the locked CLI, `git` and the existing
+reference directory to `context_providers.py`, `rating_context.py` or
+`tree_context.py` under tools. The default uses explicit webLight and
+webDark providers in the same light document as React. Keep the separate
+`--system-theme` experiment distinct. Replay each capture from the suite
+report with `--recheck <capture>`. Match the outer boxes of skeletons, stars
+and tree rows by unique fixture IDs, including the branch disclosure area.
+Require both the original 3px and the additional 4px margins as well as
+the viewport. Each region retains its own 1% budget above eight RGB levels.
+
 The separate form-providers-web-znj278 experiment is still open. On the
 intrinsically sized row, native auto layout measured only 18/38 px with
 the current editor rules. Removing the two width declarations in an
