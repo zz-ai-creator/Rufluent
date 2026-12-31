@@ -105,6 +105,7 @@ def verify(job, commands, result):
         if scenario == "examples/checkboxes/Indicators.json":
             verify_indicators(result["steps"], commands)
         check = {
+            "examples/tables/SortIcons.json": verify_sort_icons,
             "examples/overflow/Paired.json": verify_paired_overflow,
             "examples/providers/PortalNotices.json": verify_portal_notices,
             "examples/nav/Workspaces.json": verify_workspaces,
@@ -112,6 +113,42 @@ def verify(job, commands, result):
         }.get(scenario)
         if check:
             check(result["steps"])
+
+
+def verify_sort_icons(steps):
+    names = ["File", "Owner", "City", "Name"]
+    trees = [step["elements"] for step in steps if step["action"] == "tree"]
+    focus = [None, 0, 0, 0, 1, 1, 2, 2, 2, 3, 3]
+    states = ["----", "----", "↑---", "↓---", "↓---", "-↑--",
+              "-↑--", "-↑▲-", "-↑▼-", "-↑▼-", "-↑-▲"]
+    for nodes, active, icons in zip(trees, focus, states, strict=True):
+        headers = [n for n in nodes if n["role"] == "ColumnHeader"]
+        buttons = [n for n in nodes if n["role"] == "Button"]
+        for group in (headers, buttons):
+            assert [n["label"] for n in group] == names
+            assert all(not n["accessibilityHidden"] for n in group)
+        assert [n["id"] for n in nodes if n["focused"]] == (
+            [] if active is None else [buttons[active]["id"]])
+        assert headers[0]["bounds"]["x"] < headers[1]["bounds"]["x"]
+        assert headers[2]["bounds"]["x"] > headers[3]["bounds"]["x"]
+        assert not any(n["type"] == "svg" for n in nodes)
+        marks = [n for n in nodes if n.get("text") in ("↑", "↓", "▲", "▼")]
+        assert [n["text"] for n in marks] == list(icons.replace("-", ""))
+        for i, icon in enumerate(icons):
+            expected = "none" if icon == "-" else "ascending" if icon in "↑▲" else "descending"
+            assert headers[i]["ariaSort"] == expected
+            if icon == "-":
+                continue
+            mark, = [n for n in marks if n["text"] == icon]
+            caption, = [n for n in nodes if n.get("text") == names[i]]
+            box, text, button = (n["bounds"] for n in (mark, caption, buttons[i]))
+            assert mark["accessibilityHidden"] and box["width"] > 0 and box["height"] > 0
+            for axis, size in (("x", "width"), ("y", "height")):
+                assert button[axis] <= box[axis] <= button[axis] + button[size] - box[size]
+            if i < 2:
+                assert text["x"] + text["width"] <= box["x"]
+            else:
+                assert box["x"] + box["width"] <= text["x"]
 
 
 def verify_indicators(steps, commands):

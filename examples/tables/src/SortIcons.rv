@@ -1,0 +1,65 @@
+<template>
+  <window title="Custom sort indicators" width="520px" height="280px">
+    <RFluentProvider>
+      <RTable sortable aria-label="Files">
+        <RTableHeader>
+          <RTableRow>
+            <RTableHeaderCell :sort-direction="file" @click="sort(1)">
+              File<template #sortIcon><span>{{ table_icon }}</span></template>
+            </RTableHeaderCell>
+            <RTableHeaderCell :sort-direction="owner" @click="sort(2)">
+              Owner<template #sortIcon><span>{{ table_icon }}</span></template>
+            </RTableHeaderCell>
+          </RTableRow>
+        </RTableHeader>
+        <RTableBody>
+          <RTableRow><RTableCell>Draft</RTableCell><RTableCell>Ada</RTableCell></RTableRow>
+        </RTableBody>
+      </RTable>
+      <RFluentProvider dir="rtl">
+        <RDataGrid sortable aria-label="Contacts" @sort-change="record">
+          <RDataGridHeader>
+            <RDataGridRow>
+              <RDataGridHeaderCell column="City">
+                City<template #sortIcon><span>{{ grid_icon }}</span></template>
+              </RDataGridHeaderCell>
+              <RDataGridHeaderCell column="Name">
+                Name<template #sortIcon><span>{{ grid_icon }}</span></template>
+              </RDataGridHeaderCell>
+            </RDataGridRow>
+          </RDataGridHeader>
+          <RDataGridBody>
+            <RDataGridRow row-id="Ben"><RDataGridCell>Rome</RDataGridCell><RDataGridCell>Ben</RDataGridCell></RDataGridRow>
+          </RDataGridBody>
+        </RDataGrid>
+      </RFluentProvider>
+    </RFluentProvider>
+  </window>
+</template>
+<script lang="rust">
+use rufluent::views::{
+    RFluentProvider, RTable, RTableHeader, RTableHeaderCell, RTableBody, RTableRow, RTableCell,
+    RDataGrid, RDataGridHeader, RDataGridHeaderCell, RDataGridBody, RDataGridRow, RDataGridCell,
+};
+#[derive(Default)]
+struct State {
+    column: i32,
+    descending: bool,
+    grid_icon: String,
+}
+impl State {
+    fn sort(&mut self, column: i32) {
+        self.descending = self.column == column && !self.descending;
+        self.column = column;
+    }
+    fn direction(&self, column: i32) -> Option<String> {
+        (self.column == column).then(|| if self.descending { "descending" } else { "ascending" }.into())
+    }
+    fn file(&self) -> Option<String> { self.direction(1) }
+    fn owner(&self) -> Option<String> { self.direction(2) }
+    fn table_icon(&self) -> String { if self.descending { "↓" } else { "↑" }.into() }
+    fn record(&mut self, _column: String, direction: String) {
+        self.grid_icon = if direction == "descending" { "▼" } else { "▲" }.into();
+    }
+}
+</script>

@@ -1887,6 +1887,11 @@ type1392/lib566/proof.json SHA256 41a7b1e5bb5f9dec2d9b0e001a20414f5b330171c37d82
 - Ruvue 3f67ed97 / Ruvis 7c8d4a7 单一 Rust 原生宿主，type1392/ind731/proof.json SHA256 64fa15b62c886586623e8a156f67a86e9fa27e623b904b696566ee0d9bd779c5。35 步 7 棵树，Tab、空格及指示器位置的指针点击，核对角色、名称、标签关联、选中、禁用、焦点、默认图形退出、装饰内容隐藏与命中框。按稳定状态核验，不含动画、系统读屏实测或视觉对照。
 - tools/example_windows.py 的 additional-scenarios 复用同一场景。ind735.py 离线变异 237 项均拒绝，槽位和独立窗口工具 17 项通过。未修改组件与共享接口，未重编 Gallery。
 
+### 1604 表格与数据网格的排序图标
+
+- examples/tables/src/SortIcons.rv 和 SortIcons.json 同窗核对普通表格受控方向及 RTL 网格内置排序。Tab、Enter、Space、ArrowLeft 覆盖未排序、升降序及切列，四个按钮名称和焦点、表头 aria-sort、自定义图标隐藏语义及左右位置均通过。目录新增 13 处示例索引，直接消费 67→69，仍缺 12 槽及一个布尔输入。
+- type1392/sort736/proof.json SHA256 869246e0ea779ec2efafcf973ef843bbec4179a693a0fac0a84ae7b06e4c6af7，实际 Rust 宿主 Ruvue 3f67ed97 / Ruvis 7c8d4a7，31 步 11 棵树。sort738.py 离线注入错误 171 项均拒绝，工具测试 17 项通过。此组未作像素对照或系统读屏，未改共享契约、未重编 Gallery。
+
 ## 核对资料
 
 - 本地审计底稿在 `target/rust/integration932/audit1387/`。定向复验的 `archive/receipt.json`、`gallery/receipt.json`、`picker/`、`widgets/`、`drawer/`、`disclosure/` 和各轮日志均在 `fix1388/`。早期失败保留，未用诊断回算代替首次结果。
