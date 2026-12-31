@@ -1,0 +1,48 @@
+<template>
+  <window title="Workspaces" width="560px" height="280px">
+    <RFluentProvider>
+      <div class="columns">
+        <nav aria-label="Personal">
+          <RNav default-selected-value="H"
+            @nav-item-select="personal" @nav-category-item-toggle="personal">
+            <RNavItem value="H">Personal home</RNavItem>
+            <RNavCategory value="F">
+              <RNavCategoryItem>Personal files</RNavCategoryItem>
+              <RNavSubItemGroup>
+                <RNavSubItem value="D">Personal drafts</RNavSubItem>
+              </RNavSubItemGroup>
+            </RNavCategory>
+          </RNav>
+        </nav>
+        <nav aria-label="Team">
+          <RNav :open-categories="opened" selected-category-value="F" selected-value="D"
+            @nav-item-select="team" @nav-category-item-toggle="team">
+            <RNavItem value="H">Team home</RNavItem>
+            <RNavCategory value="F">
+              <RNavCategoryItem>Team files</RNavCategoryItem>
+              <RNavSubItemGroup>
+                <RNavSubItem value="D">Team drafts</RNavSubItem>
+              </RNavSubItemGroup>
+            </RNavCategory>
+          </RNav>
+        </nav>
+      </div>
+      <RButton @click="apply()">Apply</RButton>
+      <span>Requests {{ history }}.</span>
+    </RFluentProvider>
+  </window>
+</template>
+<script lang="rust">
+use rufluent::views::{RFluentProvider, RButton, RNav, RNavItem, RNavCategory, RNavCategoryItem, RNavSubItemGroup, RNavSubItem};
+#[derive(Default)]
+struct State { history: String, opened: Vec<String> }
+impl State {
+    fn personal(&mut self, id: String) { self.history.push_str(&format!("P{id}")); }
+    fn team(&mut self, id: String) { self.history.push_str(&format!("T{id}")); }
+    fn apply(&mut self) { self.opened = vec!["F".into()]; }
+}
+</script>
+<style scoped>
+.columns { display: flex; gap: 16px; }
+nav { display: flex; flex-direction: column; width: 240px; }
+</style>

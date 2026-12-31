@@ -1790,6 +1790,12 @@ type1392/lib566/proof.json SHA256 41a7b1e5bb5f9dec2d9b0e001a20414f5b330171c37d82
 - examples/providers/src/PortalNotices.rv 将来源批处理作用域的按钮移入另一个直接播报作用域。原生 20 步，按钮 y 为 32→112→32，目标处按钮始终为 80。来源 Export 仍经批处理，目标 Inbox 立即以普通优先级提交，499ms 无新消息、500ms 原来源按时提交，再次移回仍按原节奏发送。8 次回读覆盖序号、完整文本和优先级。仅验证宿主播报请求，未验证系统读屏实际发声。
 - Ruvue 3f67ed97 / Ruvis 7c8d4a7，type1392/notice625/proof.json SHA256 d73524c51998a95a475932ad97723a7d6d8b1040531172ed6e9f0dc60fd801ba。example_windows.py --additional-scenarios 对该场景增加专门断言。index627.py 验原轨迹通过，移位失效、提前提交和错误优先级三种变异均拒绝。
 
+### 1588 导航分类和树根重置的同值隔离
+
+- examples/nav/src/Workspaces.rv 同页两个导航均以 H/F/D 标识首页、分类和草稿。受控侧只发请求，应用值后才展开。另一侧选中草稿、折叠、重新展开再回首页，当前页标记在子项和分类之间转移。33 步 9 棵树核对可见项、焦点、展开和当前页。只读稳定端点，不评动画。
+- examples/tree/Both.json 复用 Both.rv。外层和内层同用 S，重置后首层项目均 level=1。保留原 Space 冒泡和 -IO 顺序。重新打开外层后再次 Space 只清外层，内层仍选中，History -IO+O。13 步 5 棵树核对两根、焦点、展开、复选框与树项状态。
+- Ruvue 3f67ed97 / Ruvis 7c8d4a7，type1392/w628、bt630 的 proof.json SHA256 前缀 89b16cec、cb0ca964。example_windows.py --additional-scenarios 绑定两份脚本。check634.py 离线核对三份轨迹含既有 PortalNotices，导航与树各三种错误变异均被拒。未改共享契约、未重编 Gallery。1583 剩余 14 个非 Provider 入口已补 13 个组合专项，PresenceGroup 随动画另列。组合核对不代表所有公开槽位已等价，累计 234/260 未变。
+
 ## 核对资料
 
 - 本地审计底稿在 `target/rust/integration932/audit1387/`。定向复验的 `archive/receipt.json`、`gallery/receipt.json`、`picker/`、`widgets/`、`drawer/`、`disclosure/` 和各轮日志均在 `fix1388/`。早期失败保留，未用诊断回算代替首次结果。

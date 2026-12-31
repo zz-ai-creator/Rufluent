@@ -1,0 +1,15 @@
+[
+  {"tree":true},
+  {"key":"Tab"},
+  {"key":"Tab"},
+  {"assertFocused":{"role":"TreeItem","label":"Private"}},
+  {"tree":true},
+  {"key":"Space"},
+  {"assertVisible":"History -IO."},
+  {"tree":true},
+  {"key":"ArrowRight"},
+  {"assertVisible":"History -IO+."},
+  {"tree":true},
+  {"key":"Space"},
+  {"tree":true}
+]

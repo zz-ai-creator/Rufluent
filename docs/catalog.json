@@ -786,6 +786,7 @@
         "examples/nav/src/SplitLife.rv",
         "examples/nav/src/SplitToggle.rv",
         "examples/nav/src/Tabbable.rv",
+        "examples/nav/src/Workspaces.rv",
         "examples/overflow/src/App.rv",
         "examples/overflow/src/Insert.rv",
         "examples/overflow/src/Paired.rv",
@@ -1925,6 +1926,7 @@
         "examples/nav/src/SplitToggle.rv",
         "examples/nav/src/Tabbable.rv",
         "examples/nav/src/Typography.rv",
+        "examples/nav/src/Workspaces.rv",
         "examples/overflow/src/App.rv",
         "examples/overflow/src/Insert.rv",
         "examples/overflow/src/Paired.rv",
@@ -2809,6 +2811,7 @@
         "examples/nav/src/SplitLife.rv",
         "examples/nav/src/SplitToggle.rv",
         "examples/nav/src/Typography.rv",
+        "examples/nav/src/Workspaces.rv",
         "examples/themes/src/FocusTokens.rv",
         "examples/themes/src/Foregrounds.rv",
         "examples/themes/src/NavTokens.rv"
@@ -2825,7 +2828,8 @@
         "examples/nav/src/Categories.rv",
         "examples/nav/src/CategoryMotion.rv",
         "examples/nav/src/Exclusive.rv",
-        "examples/nav/src/Locked.rv"
+        "examples/nav/src/Locked.rv",
+        "examples/nav/src/Workspaces.rv"
       ],
       "gallery": [
         "apps/gallery/src/App.rv"
@@ -2839,6 +2843,7 @@
         "examples/nav/src/Exclusive.rv",
         "examples/nav/src/Locked.rv",
         "examples/nav/src/NavLinks.rv",
+        "examples/nav/src/Workspaces.rv",
         "examples/providers/src/Gap.rv",
         "examples/providers/src/Navigation.rv"
       ],
@@ -2940,6 +2945,7 @@
         "examples/nav/src/SplitToggle.rv",
         "examples/nav/src/Tabbable.rv",
         "examples/nav/src/Typography.rv",
+        "examples/nav/src/Workspaces.rv",
         "examples/providers/src/Gap.rv",
         "examples/providers/src/Navigation.rv",
         "examples/themes/src/FocusTokens.rv",
@@ -2985,6 +2991,7 @@
         "examples/nav/src/Exclusive.rv",
         "examples/nav/src/Locked.rv",
         "examples/nav/src/NavLinks.rv",
+        "examples/nav/src/Workspaces.rv",
         "examples/providers/src/Gap.rv",
         "examples/providers/src/Navigation.rv"
       ],
@@ -3000,6 +3007,7 @@
         "examples/nav/src/Exclusive.rv",
         "examples/nav/src/Locked.rv",
         "examples/nav/src/NavLinks.rv",
+        "examples/nav/src/Workspaces.rv",
         "examples/providers/src/Gap.rv",
         "examples/providers/src/Navigation.rv"
       ],

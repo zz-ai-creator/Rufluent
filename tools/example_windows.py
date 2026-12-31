@@ -91,8 +91,55 @@ def verify(job, commands, result):
                 rect = node[key]
                 assert all(math.isfinite(rect[k]) for k in ("x", "y", "width", "height"))
                 assert min(rect["width"], rect["height"]) >= 0, (node["id"], rect)
-    if job["scenario"] and Path(job["source"]).as_posix() == "examples/providers/src/PortalNotices.rv":
-        verify_portal_notices(result["steps"])
+    if job["scenario"]:
+        check = {
+            "examples/providers/PortalNotices.json": verify_portal_notices,
+            "examples/nav/Workspaces.json": verify_workspaces,
+            "examples/tree/Both.json": verify_tree_reset,
+        }.get(Path(job["scenario"]).as_posix())
+        if check:
+            check(result["steps"])
+
+
+def verify_tree_reset(steps):
+    """The nested root owns a separate checked set despite using the same branch key."""
+    frames = [s["elements"] for s in steps if s["action"] == "tree"]
+    histories = ["", "", "-IO", "-IO+", "-IO+O"]
+    for i, (nodes, history) in enumerate(zip(frames, histories, strict=True)):
+        assert sorted(n["label"] for n in nodes if n["role"] == "Tree") == ["Library", "Local"]
+        assert any(n["label"] == f"History {history}." for n in nodes)
+        focus = [] if i == 0 else ["Private" if i == 1 else "Shared Local"]
+        assert [n["label"] for n in nodes if n["focused"]] == focus
+        checked = {"Shared": i in (2, 3), "Private": i >= 2, "Downloads": False, "Recent": False}
+        items = [n for n in nodes if n["role"] == "TreeItem"]
+        boxes = [n for n in nodes if n["role"] == "Checkbox"]
+        assert len(items) == len(boxes) == len(checked)
+        assert {n["label"]: n["checked"] for n in boxes} == checked
+        assert {n["label"]: n["expanded"] for n in items} == {
+            "Shared Local": i != 2, "Private": False, "Downloads": None, "Recent": None,
+        }
+        for item in items:
+            assert item["level"] == 1
+            assert item["checked"] is checked[item["label"].removesuffix(" Local")]
+
+
+def verify_workspaces(steps):
+    """Equal category IDs must not couple controlled and uncontrolled navs."""
+    frames = [s["elements"] for s in steps if s["action"] == "tree"]
+    focus = [None, "Team files", "Personal files", "Personal drafts", "Personal files",
+             "Apply", "Team home", "Personal files", "Personal home"]
+    for i, (nodes, target) in enumerate(zip(frames, focus, strict=True)):
+        assert [n["label"] for n in nodes if n["focused"]] == ([] if target is None else [target])
+        buttons = [n for n in nodes if n["role"] == "Button"]
+        expected = {"Apply": (None, None)}
+        for name, opened, draft in (("Personal", i in (2, 3, 7, 8), 3 <= i <= 7),
+                                    ("Team", i >= 5, True)):
+            expected[name + " home"] = ("false" if draft else "page", None)
+            expected[name + " files"] = ("page" if draft and not opened else "false", opened)
+            if opened:
+                expected[name + " drafts"] = ("page" if draft else "false", None)
+        actual = {n["label"]: (n["current"], n["expanded"]) for n in buttons}
+        assert len(buttons) == len(expected) and actual == expected, (i, actual, expected)
 
 
 def verify_portal_notices(steps):
