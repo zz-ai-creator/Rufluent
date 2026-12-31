@@ -1,0 +1,104 @@
+<template>
+  <window title="Selection colors" width="480px" height="392px">
+    <RFluentProvider>
+      <div class="board" :class="{ custom: custom }">
+        <button class="switch" @click="toggle()">Theme</button>
+        <RTabList aria-label="transparent" appearance="transparent" selected-value="Files">
+          <RTab value="Files">
+            <template #icon><svg class="tile" viewBox="0 0 20 20"><path fill="currentColor" d="M4 4H16V16H4Z"/></svg></template>
+            Files
+          </RTab>
+          <RTab value="Folders">Folders</RTab>
+          <RTab value="Shared" disabled>Shared</RTab>
+        </RTabList>
+        <RTabList aria-label="subtle" appearance="subtle" selected-value="Monday">
+          <RTab value="Monday">
+            <template #icon><svg class="tile" viewBox="0 0 20 20"><path fill="currentColor" d="M4 4H16V16H4Z"/></svg></template>
+            Monday
+          </RTab>
+          <RTab value="Tuesday">Tuesday</RTab>
+          <RTab value="Friday" disabled>Friday</RTab>
+        </RTabList>
+        <RTabList aria-label="subtle-circular" appearance="subtle-circular" selected-value="Red">
+          <RTab value="Red">
+            <template #icon><svg class="tile" viewBox="0 0 20 20"><path fill="currentColor" d="M4 4H16V16H4Z"/></svg></template>
+            Red
+          </RTab>
+          <RTab value="Blue">Blue</RTab>
+          <RTab value="Green" disabled>Green</RTab>
+        </RTabList>
+        <RTabList aria-label="filled-circular" appearance="filled-circular" selected-value="Spring">
+          <RTab value="Spring">
+            <template #icon><svg class="tile" viewBox="0 0 20 20"><path fill="currentColor" d="M4 4H16V16H4Z"/></svg></template>
+            Spring
+          </RTab>
+          <RTab value="Summer">Summer</RTab>
+          <RTab value="Autumn" disabled>Autumn</RTab>
+        </RTabList>
+        <div class="chips">
+          <RTag>Index</RTag>
+          <RTag appearance="brand">Topic</RTag>
+          <RInteractionTag appearance="brand">
+            <RInteractionTagPrimary>Browse</RInteractionTagPrimary>
+          </RInteractionTag>
+          <RInteractionTag selected>
+            <RInteractionTagPrimary has-secondary-action>Keep</RInteractionTagPrimary>
+            <RInteractionTagSecondary aria-label="Remove"/>
+          </RInteractionTag>
+        </div>
+      </div>
+    </RFluentProvider>
+  </window>
+</template>
+<script lang="rust">
+use rufluent::views::{RFluentProvider, RTabList, RTab, RTag, RInteractionTag,
+    RInteractionTagPrimary, RInteractionTagSecondary};
+struct State { custom: bool }
+impl Default for State {
+    fn default() -> Self { Self { custom: true } }
+}
+impl State {
+    fn toggle(&mut self) { self.custom = !self.custom; }
+}
+</script>
+<style scoped>
+.board { display: flex; flex-direction: column; gap: 16px; padding: 16px 32px; height: 392px; }
+.switch { width: 112px; height: 32px; }
+.tile { width: 1em; height: 1em; }
+.chips { display: flex; gap: 16px; }
+.custom {
+  --colorCompoundBrandForeground1: #a72d20;
+  --colorCompoundBrandForeground1Hover: #005738;
+  --colorCompoundBrandForeground1Pressed: #632279;
+  --colorCompoundBrandStroke: #2a874a;
+  --colorCompoundBrandStrokeHover: #7d1f69;
+  --colorCompoundBrandStrokePressed: #98470d;
+  --colorBrandStroke1: #e7540b;
+  --colorBrandBackground: #782264;
+  --colorBrandBackgroundHover: #0a5e54;
+  --colorBrandBackgroundPressed: #4d2862;
+  --colorNeutralForegroundOnBrand: #ffe3a6;
+  --colorNeutralStrokeOnBrand2: #b1eeec;
+  --colorBrandBackground2: #fff1ce;
+  --colorBrandBackground2Hover: #f9d1c5;
+  --colorBrandBackground2Pressed: #edd1fb;
+  --colorBrandForeground2: #5d270d;
+  --colorBrandForeground2Hover: #66091b;
+  --colorBrandForeground2Pressed: #243f68;
+  --colorNeutralBackground3: #e8d6f0;
+  --colorNeutralBackground3Hover: #f1d7e1;
+  --colorNeutralBackground3Pressed: #d4edce;
+  --colorSubtleBackgroundHover: #f2ebbc;
+  --colorSubtleBackgroundPressed: #c8dfef;
+  --colorNeutralStroke1Hover: #7b2b4b;
+  --colorNeutralStroke1Pressed: #59274e;
+  --colorNeutralForeground1: #546828;
+  --colorNeutralForeground1Hover: #953556;
+  --colorNeutralForeground1Pressed: #6b2811;
+  --colorNeutralForeground2Hover: #361d69;
+  --colorNeutralForeground2Pressed: #451b29;
+  --colorNeutralForegroundDisabled: #8b8498;
+  --colorNeutralBackgroundDisabled: #ebe5e2;
+  --colorNeutralStrokeDisabled: #b7b7ae;
+}
+</style>

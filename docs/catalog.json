@@ -1958,6 +1958,7 @@
         "examples/themes/src/Identity.rv",
         "examples/themes/src/Menus.rv",
         "examples/themes/src/NavTokens.rv",
+        "examples/themes/src/Selections.rv",
         "examples/themes/src/Status.rv",
         "examples/themes/src/Strokes.rv",
         "examples/themes/src/Surfaces.rv",
@@ -2126,6 +2127,7 @@
         "examples/tags/src/Controlled.rv",
         "examples/tags/src/Removal.rv",
         "examples/tags/src/TagColumn.rv",
+        "examples/themes/src/Selections.rv",
         "examples/themes/src/Strokes.rv"
       ],
       "gallery": [
@@ -2141,6 +2143,7 @@
         "examples/tags/src/Controlled.rv",
         "examples/tags/src/Removal.rv",
         "examples/tags/src/TagColumn.rv",
+        "examples/themes/src/Selections.rv",
         "examples/themes/src/Strokes.rv"
       ],
       "gallery": [
@@ -2155,6 +2158,7 @@
         "examples/tags/src/Compact.rv",
         "examples/tags/src/Removal.rv",
         "examples/tags/src/TagColumn.rv",
+        "examples/themes/src/Selections.rv",
         "examples/themes/src/Strokes.rv"
       ],
       "gallery": [
@@ -3417,7 +3421,8 @@
         "examples/tabs/src/Space.rv",
         "examples/tabs/src/WayColumn.rv",
         "examples/themes/src/Elevation.rv",
-        "examples/themes/src/Foregrounds.rv"
+        "examples/themes/src/Foregrounds.rv",
+        "examples/themes/src/Selections.rv"
       ],
       "gallery": [
         "apps/gallery/src/App.rv"
@@ -3434,7 +3439,8 @@
         "examples/tabs/src/Space.rv",
         "examples/tabs/src/WayColumn.rv",
         "examples/themes/src/Elevation.rv",
-        "examples/themes/src/Foregrounds.rv"
+        "examples/themes/src/Foregrounds.rv",
+        "examples/themes/src/Selections.rv"
       ],
       "gallery": [
         "apps/gallery/src/App.rv"
@@ -3643,6 +3649,7 @@
         "examples/tags/src/TagColumn.rv",
         "examples/themes/src/FocusTokens.rv",
         "examples/themes/src/Foregrounds.rv",
+        "examples/themes/src/Selections.rv",
         "examples/themes/src/Strokes.rv"
       ],
       "gallery": [
