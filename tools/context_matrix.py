@@ -189,6 +189,17 @@ def themed_source(source, theme, siblings=(), *, root=b"<RFluentProvider>"):
     return (folder / source.name).as_posix()
 
 
+def provider_pairs(jobs, source, capture):
+    """Keep the document light and set only the root Provider, as in the React fixture."""
+    expected = {f"{theme}-{scale}" for theme in ("light", "dark") for scale in (1, 2)}
+    if len(jobs) != len(expected) or {job["id"] for job in jobs} != expected:
+        raise ValueError("Expected both themes at 1x and 2x")
+    for theme in ("light", "dark"):
+        pair = [dict(job, theme="light") for job in jobs if job["id"].startswith(theme + "-")]
+        steps = capture(pair, theme + "-matrix", themed_source(source, theme))
+        yield from zip(pair, steps, strict=True)
+
+
 def run(matrix, provider, entry, count, roles, inspect, advance_ms, panel_text, siblings, height):
     cases = {}
     actions = None

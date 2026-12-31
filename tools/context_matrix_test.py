@@ -5,11 +5,35 @@ from pathlib import Path
 
 from PIL import Image
 
-from context_matrix import box_matches, combine, digest, measure, raw_names, read_reference, scenario, themed_source, with_theme
+from context_matrix import box_matches, combine, digest, measure, provider_pairs, raw_names, read_reference, scenario, themed_source, with_theme
 from rating_context import inspect as inspect_rating
 
 
 class ContextMatrixTest(unittest.TestCase):
+    def test_provider_pairs_keep_document_light_and_nested_direction(self):
+        jobs = [dict(id=f"{theme}-{scale}", scale=scale, scenario=f"{theme}/{scale}")
+                for theme in ("light", "dark") for scale in (1, 2)]
+        Path("target").mkdir(exist_ok=True)
+        with tempfile.TemporaryDirectory(dir="target") as folder:
+            source = Path(folder) / "src/App.rv"
+            source.parent.mkdir()
+            source.write_bytes(b'<RFluentProvider><RFluentProvider dir="rtl"/></RFluentProvider>')
+
+            def capture(pair, name, entry):
+                value = {"light-matrix": "webLight", "dark-matrix": "webDark"}[name]
+                self.assertEqual(Path(entry).read_text(),
+                                 f'<RFluentProvider theme="{value}"><RFluentProvider dir="rtl"/></RFluentProvider>')
+                self.assertEqual([job["theme"] for job in pair], ["light", "light"])
+                return [job["scenario"] for job in pair]
+
+            rows = list(provider_pairs(jobs, source, capture))
+            self.assertEqual([(row["id"], action) for row, action in rows],
+                             [(job["id"], job["scenario"]) for job in jobs])
+            with self.assertRaises(ValueError):
+                list(provider_pairs(jobs[:-1], source, capture))
+            with self.assertRaises(ValueError):
+                list(provider_pairs(jobs, source, lambda *args: [1]))
+
     def test_tall_context_keeps_bottom_of_viewport(self):
         with tempfile.TemporaryDirectory() as folder:
             path = Path(folder)

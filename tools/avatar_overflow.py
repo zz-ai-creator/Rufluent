@@ -8,6 +8,7 @@ import tempfile
 from PIL import Image, ImageChops
 
 from context_regions import add_context_margin, frame_regions
+from context_matrix import provider_pairs
 from ruvis_pin import run_matrix
 
 if not __debug__:
@@ -58,7 +59,7 @@ for theme in ("light", "dark"):
             steps.append({"screenshot": (out / f"{key}-{i}.png").as_posix()})
         path = out / f"{key}.json"
         path.write_text(json.dumps(steps, indent=2))
-        jobs.append(dict(id=key, scale=scale, theme=theme, scenario=str(path), motion="reduce"))
+        jobs.append(dict(id=key, scale=scale, scenario=str(path), motion="reduce"))
 
 
 def run(matrix, name, *entry):
@@ -159,6 +160,6 @@ def compare(key, scale, steps):
 
 
 entry = "Initial" if mode == "reverse" else mode.title()
-for job, steps in zip(jobs, run(jobs,"matrix",f"examples/avatar-groups/src/{entry}.rv"), strict=True):
+for job, steps in provider_pairs(jobs, Path(f"examples/avatar-groups/src/{entry}.rv"), run):
     compare(job["id"], job["scale"], steps)
 sys.exit(int(bool(report["issues"])))

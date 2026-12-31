@@ -2120,6 +2120,12 @@ Windows 未见匹配的 Inter Variable 注册文件，原生 64 个字宽全偏�
 - Rufluent 07decbe、Ruvue bfb7b926、Ruvis 7ce0162。首轮工作区存在额外输入，次轮 CLI 指向两份运行时，均未用于判定。使用同提交干净副本及同路径重建的 CLI bda6f408 后，四档 1376 步、60 帧、1200 区通过。原三处平色差异均精确对齐，整图超 8 点仍为 1144，新增位置 0。无需修改组件 CSS。
 - 名称与交互另有 10、15 步。矩阵及四份树的实际宿主 2cab788b，名称宿主 618a7149。前置 test.trace 记录 89a8db82，后续同路径可执行文件已更换，两份回执的链接指纹与 ICU 一致，仅程序摘要不同，前置结果只保留当次回执。证据 target/rust/source902/Rufluent/target/rust/split-buttons-9rx1pjpt、type1392/s903.json、check903.py。
 
+### 1640 头像组文档主题和圆周实测
+
+- 复用 1639 的同源 CLI 与库，原 avatar-groups-web-ykvHQ1（localDir）和 swatch-sizes-web-tnqBYe。首次漏传 --local-dir 在采集前被拒。原工具 p7zvqu95 在深色把文档也切成深色，12 帧各多出 360×24 CSS px 的底部空白差异，合计 259200 点。React 参考只切 FluentProvider。统一头像组、头像计数及弹层三套工具按浅色文档和显式主题分组，保留嵌套方向、原始动作及整屏。未改组件、参考、阈值或默认窗口底色。
+- source902/Rufluent/target/rust/avatar-groups-o1ai8ebk 的四档 92 步 24 帧 1368 区，浅色逐像素不变，暗色仅底带 18→255，原 4 项 40 点仍在，无新增位置。另 swatch-sizes-t94onucv 四档 348 步 88 帧 1496 区，原 28 项名称全同，整图超 8 从 6528 降至 6440，无新增位置。四宿主各七库及 ICU 核同。两组全绘诊断均无超限，常规参考继续计 32 项。1591 的 18 个仅原生对全绘超限的点仍在，1573 的离屏预测未在本轮实测兑现。
+- 原件 raster-batch-6sgxh_zu，主题修正后 raster-batch-aq2dwwpk，type1392/{change906,circle906,change908,circle908,live909}.json。头像组先按两份显式主题实跑，再提取 provider_pairs，复核提取后的任务与两份实际矩阵相同。context_matrix_test.py 14 项通过。计数和弹层未作新版本组件验收。
+
 ## 核对资料
 
 - 本地审计底稿在 `target/rust/integration932/audit1387/`。定向复验的 `archive/receipt.json`、`gallery/receipt.json`、`picker/`、`widgets/`、`drawer/`、`disclosure/` 和各轮日志均在 `fix1388/`。早期失败保留，未用诊断回算代替首次结果。

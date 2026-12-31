@@ -8,6 +8,7 @@ import tempfile
 from PIL import Image, ImageChops
 
 from context_regions import add_context_box, frame_regions
+from context_matrix import provider_pairs
 from ruvis_pin import run_matrix
 
 if not __debug__:
@@ -52,7 +53,7 @@ for theme in ("light", "dark"):
             steps.append({"screenshot": (out / f"{key}-{i}.png").as_posix()})
         path = out / f"{key}.json"
         path.write_text(json.dumps(steps, indent=2))
-        jobs.append(dict(id=key, scale=scale, theme=theme, scenario=str(path), motion="reduce"))
+        jobs.append(dict(id=key, scale=scale, scenario=str(path), motion="reduce"))
 
 
 def run(matrix, name, *entry):
@@ -134,7 +135,9 @@ def compare(key, scale, steps):
     print(key,metrics["steps"],metrics["maxEdge"],len(report["issues"]),flush=True)
 
 
-for job, steps in zip(jobs, run(jobs,"matrix",*(["examples/avatar-groups/src/Local.rv"] if local else ["examples/avatar-groups/src/Direction.rv"] if direction else [])), strict=True):
+entry = "Local" if local else "Direction" if direction else "App"
+source = Path("examples/avatar-groups/src") / f"{entry}.rv"
+for job, steps in provider_pairs(jobs, source, run):
     compare(job["id"], job["scale"], steps)
     for directory in (out,reference):
         with Image.open(directory/f"{job['id']}-1.png") as first, Image.open(directory/f"{job['id']}-5.png") as last:
