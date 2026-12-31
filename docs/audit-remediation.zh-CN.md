@@ -1401,6 +1401,13 @@ Rufluent 35ed6b0。先核 1489 后的组合输入，按两个原因处理。各�
 - 复用原 update-ZUyg5K、web-79my6i、rtl-XF11Ml、resize-ewihE6 参考。依次为 messages-x8z29uc1、messages-pu9juq4g、messages-zs3a5qdb、messages-oefvsdhr。16 路 1160 步 100 帧，672 框边差 0，336 次标题引用全同，2536 个区域全部通过，原更新组 48 项清零。整图累计超 8 点 328，峰 23，保留原始计数。仅减动画，未把 RMessageBarGroup 的独立动画契约判为通过。
 - 当前 Ruvis 6d82176、Ruvue 452bd7af，CLI 6fe5a620。核对 2917 份 Ruvue 源码、243 份快照及 6 个真实宿主各 7 项链接与 ICU，283 份文件留存哈希。Ruvue/target/rf977/line1528/receipt.json SHA256 b2189f5a4d2c84e8ceca9f62383093231fecd80abc8e0880b99e544664330baa。公开契约 260 项与 12 份指南核对通过。未重编 Gallery，未执行联合验收。
 
+### 1530 默认按钮的行内宽度与嵌套基线
+
+- 1527 原板的 24 个按钮区先保留。独立板对照默认、显式行内和块级、Flex、Grid、固定宽度、绝对定位、外边距、相邻按钮、RTL 和居中。去掉内边距及边框并继承 14px Segoe UI，Chrome 159 的 Pending 宽 50.375，原生默认宽 320，显式 inline-block 已为 50.375。Ruvue 的九种布局契约先在默认项失败。仅修复外部参与方式后，仍有多种字体的基线不符。
+- Ruvis b8a0e5d。子项位置已沿布局树累加，Taffy 的 content_box_y 还含当前位置。独立原生例在 7px 内边距下实际 35，期望 28。改为从局部边框和内边距取内容起点。文字和内嵌行框两条路径，1×、1.25×、2× 分别动态改内边距为 7、14、0。inline 34 项全过。布局与文字 L2 指定模块 9 阶段共 547 过、18 忽略，格式及严格 Clippy 通过。Ruvis/target/fix1388/atomic1530/proof.json SHA256 a235c6a5c62d1c0a1174e1f837f9416ab481a7e692a4b12c0fbb6647542d0039。未跑全库或硬件呈现。
+- Ruvue f28888af。默认按钮参与块容器的同行排版，显式 display 保留外部语义，块级自动宽使用原生内在尺寸。移除针对默认字体组合推算上下外边距的逻辑。公开 CSS 能力与双语说明同步，4 项 Rust 契约及格式、严格 Clippy 通过。未改 Skia。Rufluent 跟进本地 main 元数据，依赖路径、包版本不变。CLI 8c959c08、2917 份源码、243 份快照、4 个实际宿主各 6 库及 ICU 核同。库视图已刷新，260 项公开接口和 12 份指南通过。
+- 用 1527 同源模板及原图核 1×、2× 共 120 个区域及引用名称。按钮原 24 个超 8 区清零，整图峰 7、6，名称逐字一致。独立 56 框 x、y、宽、高分量超 1 CSS px 数由 12、34、36、0 降至 0、14、0、0。另组字体对照 32 框中 y 超限 24 → 8，均为未指定字体或 sans-serif。当前 Chrome 默认字体为 Noto Sans SC，原生采用平台 UI 字体，保留 2–6px 差异。显式同字体对照 32 框全同，原生主题按钮圆角仍有 384、368 个超 8 点，峰 33、27。不得把同字体对照当成默认字体通过。证据 Ruvue/target/rf977/button1530/final/review.json SHA256 c1a21a23bb77ea78b10356ee678ee9ea5610db1b9b729791f4bd85e236108a41。
+
 ## 核对资料
 
 - 本地审计底稿在 `target/rust/integration932/audit1387/`。定向复验的 `archive/receipt.json`、`gallery/receipt.json`、`picker/`、`widgets/`、`drawer/`、`disclosure/` 和各轮日志均在 `fix1388/`。早期失败保留，未用诊断回算代替首次结果。
