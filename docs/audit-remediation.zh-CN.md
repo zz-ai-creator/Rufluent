@@ -1934,6 +1934,12 @@ type1392/lib566/proof.json SHA256 41a7b1e5bb5f9dec2d9b0e001a20414f5b330171c37d82
 - editor-content-94xoshzd，实链 2dbb1a2a9d7acd4ad376f40f6e61fceb，Ruvue 3f67ed97 / Ruvis 7c8d4a7。对照 1595 同 72 份参考，四档 464 步 68 帧，2856 个外框及输入框最大边差 0，状态和还原通过。7452→330，204 项 pixels、126 项 expanded，按帧/区域/类别无新增。type1392/ed776.json 附四份输入及宿主回执哈希。严格报告 SHA256 46d53a68ff59744c07383fc2eac1667ab7c1247e8ee313cfdfe551601397b059。未核内容槽的全部原生子框和清除交互，不能计作正式通过。
 - ed777.json 按同主题方向、同间距未聚焦帧对比。48 个聚焦态的其余行框中，26160 个超 8 点有 24908 点仅 Chrome 相对本侧未聚焦时发生变化，1252 点两侧各自不变，不能据此剔除任何差异。大号自定义搜索框聚焦时，尾部 3882 点、编辑区 840 点超 8，前部和清除图标框均 0。保留 330 项，待核文字覆盖与复合层，未编译 Gallery。
 
+### 1613 内容子框与大号搜索框尾部基线
+
+- editor_content.py 以静态模板顺序及组名配对可见 before、after 和清除按钮，核数量、内容顺序及原 1 CSS px 几何门槛。匿名 kg 文字没有独立 React 框，不将按行高推算的位置用作参考，保持尾部原像素区全量计分。工具 5 项通过。1612 离线复核 1020 前置、660 后置、48 清除框最大误差均 0。
+- ed784.json 仅作位移诊断。16 个大号聚焦态的 kg 低 1 CSS px。Fluent useInputStyles 的根层居中、内容层 display:flex 未设居中。忽略目录 examples/themes/target/diag785 从 diag771 仅去掉两个探针内容容器的 align-items:center，保留外框居中。未增加偏移，未改共享契约或 Gallery。
+- editor-content-qusdw48r 实链 86060baa367f8491954f754c6a7593ae，四档 464 步 68 帧，原 2856 框和新增 1728 框边差均 0。330→278，无新增，减少 32 条尾部及 20 条相交外框记录。仅 16 帧 RGB 变化且全部位于大号聚焦搜索框尾部原区，12 区峰 1、4 区峰 2。type1392/ed786.json SHA256 0610ef00295258bf8e4a6408e8411a06dd491b9d301246feef4fb2825d207b1f。余 278 条均为像素，含 34 条默认放大镜。保留全部原记录，隔离实验不计主线通过。
+
 ## 核对资料
 
 - 本地审计底稿在 `target/rust/integration932/audit1387/`。定向复验的 `archive/receipt.json`、`gallery/receipt.json`、`picker/`、`widgets/`、`drawer/`、`disclosure/` 和各轮日志均在 `fix1388/`。早期失败保留，未用诊断回算代替首次结果。

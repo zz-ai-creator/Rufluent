@@ -2,12 +2,43 @@ import unittest
 
 from PIL import Image
 
-from editor_content import NAMES, check_state, parts, pixel_parts
+from editor_content import NAMES, check_state, content_layout, parts, pixel_parts
 from editor_content_reference import KINDS, SIZES, check_content_geometry
 from theme_regions import exact_pixels
 
 
 class EditorContentTest(unittest.TestCase):
+    def test_content_order_and_suffix_are_independent_of_paint_order(self):
+        def node(template, tag, x, w, role=None, label=None, text=None):
+            return dict(template=template, type=tag, role=role, label=label, text=text,
+                        layoutBounds=dict(x=x, y=0, width=w, height=20))
+
+        groups = ["medium-after", "medium-customSearch"]
+        rows = [
+            dict(name=groups[0], input={}, after=dict(box=[90, 0, 10, 20])),
+            dict(name=groups[1], input={}, direction="rtl", before=dict(box=[80, 0, 20, 20]),
+                 after=dict(box=[0, 0, 46, 20], start="12px"), dismiss=dict(box=[0, 0, 20, 20])),
+        ]
+        nodes = [
+            node(1, "div", 0, 100, "Group", groups[0]), node(2, "input", 0, 90),
+            node(3, "span", 90, 10, text="kg"),
+            node(4, "div", 0, 100, "Group", groups[1]), node(5, "span", 80, 20, text="USD"),
+            node(6, "input", 46, 34), node(7, "div", 0, 46),
+            node(8, "text", 24, 10, text="kg"), node(9, "button", 0, 20, "Button", "clear"),
+        ]
+        metrics, issues = content_layout(nodes[::-1], rows)
+        self.assertEqual(len(metrics), 4)
+        self.assertEqual(issues, [])
+        nodes[6]["layoutBounds"]["x"] += 1
+        self.assertFalse(content_layout(nodes, rows)[1])
+        nodes[6]["layoutBounds"]["x"] += 1
+        self.assertEqual(content_layout(nodes, rows)[1],
+                         [["medium-customSearch/after", "content layout", 2]])
+        nodes[7]["template"] = 10
+        self.assertIn(["medium-customSearch", "trailing content"], content_layout(nodes, rows)[1])
+        self.assertIn(["medium-customSearch/dismiss", "content count", 0, 1],
+                      content_layout(nodes[:-1], rows)[1])
+
     def test_relative_spacing_alone_does_not_pin_the_content(self):
         rows = []
         for size, line, icon in zip(SIZES, (16, 20, 22), (16, 20, 24), strict=True):
