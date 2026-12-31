@@ -2000,6 +2000,14 @@ Windows Rust 专项覆盖普通、独立定位、父级裁剪、双编辑器及�
 
 Gallery 工具 33 项通过。仅离线重算 `target/rust/gallery-review-r37i_3vb`，report.json 与 1610 逐字节相同，failed-pairs.json SHA256 `391f947dcda54cf38bd1306b0feface5d4ff48c2631f3aa9a6194147c812f0ad`。独立逐区指纹全同，见 type1392/gal829.json 与 gal830.py。未运行 Gallery。
 
+### 1622 三处包装组件插槽透传
+
+按 Fluent 9.75.0 本地声明及结构核对。CounterBadge 继承 Badge 图标和位置，空计数不因图标可见。MenuItemCheckbox 与 MenuItemRadio 允许自定义 submenuIndicator，是否拥有子菜单独立判定。归属 Rufluent，复用 RBadge、RMenuItem；冻结期间仅在 examples/menus/target 副本验证。正式接口仍缺三处，不改变 slot-review 静态统计。
+
+双倍率 Rust 轻主题，独立列表 38 步、带 RMenu 68 步。前置、后置和显示零计数的图标间距均为 4，溢出显示 99+，隐藏零计数，无图标对照 9。X、Y 文本指示器进入名称且均无 hasPopup。独立列表保留方向键与焦点，但无 RMenu 管理值，三行 checked 始终 false。带 RMenu 时空格切换、单选互斥、取消选中、逐步事件值和 Escape 返回触发器均通过。仅核上述输入，未验独立视觉像素及 RTL。
+
+`type1392/slot835.py` 核验输入、实链回执、44 棵树。slot831、slot833 保留各自 trace。slot833/wrappers.diff SHA256 `8fe7bbfd85ddf0875400130485e18173091c493153f5aa8efcc06678cfb3a12b` 通过 git apply --check，未应用。
+
 ## 核对资料
 
 - 本地审计底稿在 `target/rust/integration932/audit1387/`。定向复验的 `archive/receipt.json`、`gallery/receipt.json`、`picker/`、`widgets/`、`drawer/`、`disclosure/` 和各轮日志均在 `fix1388/`。早期失败保留，未用诊断回算代替首次结果。
