@@ -8,6 +8,7 @@ import tempfile
 from PIL import Image, ImageChops
 from context_regions import frame_regions, add_context_margin
 
+from context_matrix import themed_source
 from ruvis_pin import run_matrix
 
 if not __debug__:
@@ -39,20 +40,27 @@ for theme in ("light", "dark"):
             steps.extend([{"advanceMs": 100}, {"tree": True}, {"screenshot": (out / shot).as_posix()}])
         path = out / (key + ".json")
         path.write_text(json.dumps(steps, indent=2))
-        jobs.append(dict(id=key, scale=scale, theme=theme, scenario=str(path), motion="reduce"))
-matrix = out / "matrix.json"
-matrix.write_text(json.dumps(jobs, indent=2))
-proc = run_matrix(cli, renderer, "rufluent-providers", matrix,
-                  out / "matrix.trace.json", "examples/providers/src/ReviewPages.rv")
-(out / "stderr.log").write_bytes(proc.stderr)
-assert proc.returncode == 0, proc.stderr[-1000:]
+        jobs.append(dict(id=key, scale=scale, theme="light", scenario=str(path), motion="reduce"))
+cases = []
+source = Path("examples/providers/src/ReviewPages.rv")
+for theme in ("light", "dark"):
+    group = [job for job in jobs if job["id"].startswith(theme+"-")]
+    matrix = out / f"{theme}-matrix.json"
+    matrix.write_text(json.dumps(group, indent=2))
+    proc = run_matrix(cli, renderer, "rufluent-providers", matrix,
+                      out / f"{theme}-matrix.trace.json", themed_source(source, theme))
+    (out / f"{theme}-stderr.log").write_bytes(proc.stderr)
+    assert proc.returncode == 0, proc.stderr[-1000:]
+    batch = json.loads(proc.stdout)
+    assert batch["ok"] and [case["id"] for case in batch["cases"]] == [job["id"] for job in group]
+    cases.extend(batch["cases"])
 
 
 def edges(b):
     return b["x"], b["y"], b["x"] + b["width"], b["y"] + b["height"]
 
 
-for job, case in zip(jobs, json.loads(proc.stdout)["cases"], strict=True):
+for job, case in zip(jobs, cases, strict=True):
     key, scale = job["id"], job["scale"]
     result = case["result"]
     assert case["id"] == key and result["ok"] and result["behavior"] == "rust" and not result["requiresVm"]
