@@ -1763,6 +1763,12 @@ type1392/lib566/proof.json SHA256 41a7b1e5bb5f9dec2d9b0e001a20414f5b330171c37d82
 - 首批人工核查归 Rufluent。树行 main 由默认槽承载，selector 和 expandIcon 有默认结构，未开放等价自定义入口。普通树行缺 iconBefore、iconAfter，普通和人物行均缺 aside、actions，后续需验证尾部互斥、动作焦点和可见性。RTableHeaderCell 已有 aside，RDataGridHeaderCell 尚无，两者排序按钮都属内部结构。RInput 和 RSearchBox 有内部输入框，但缺少公开的 contentBefore、contentAfter。RCard 内置选择框，不能按 checkbox 名称直接判定缺少选择行为。
 - MI 集成冻结期间不改公开接口。恢复后优先按同根因成组核对输入框内容槽、表头尾部与树行操作，保留各自默认布局、键盘及无障碍反例。专项累计 234/260 不变。
 
+### 1583 公开声明的继承链和根组件透传
+
+- 从 1582 未匹配的 87 个入口中补识别 36 个。工具沿公开属性、预设文本、包内声明、选取与排除字段读取同版资料，不执行脚本引擎。原 169 个入口既有字段逐项未变。205 个已索引入口中，143 个未发现待查的非动画名称，62 个有 121 处待人工判断，其中 53 个已有视觉专项通过。另有 81 个同名槽、19 个同名输入、14 个动画槽。计数是字段出现次数，非缺陷数。工具 6 项反例和正例通过，type1392/slots605.json SHA256 f73182ef33736b95b91edd8b6cbf829e30e2e0fb987bb08f369062073975935a。
+- 余 51 个没有对应槽声明，37 个为 Provider 命名入口，其余 14 个为 5 个触发器、4 个 Overflow 入口、AriaLiveAnnouncer、NavCategory、Portal、PresenceGroup、TreeRootReset。其中 49 个 Rust 入口仅有默认槽，RMenuTrigger 另含 icon 和 menuIcon，ROverflowReorderObserver 无槽。后续按子项组合、上下文和行为检查，不能据名称判断缺失。额外 4 个 Rust 导出仍单列。
+- 根组件已有同名槽且包装层未透传的三处归 Rufluent。RCounterBadge → RBadge 的 icon，RMenuItemCheckbox、RMenuItemRadio → RMenuItem 的 submenuIndicator。需先核默认值、图标与文字间距、选中状态及子菜单语义，不把单独显示指示器当作拥有子菜单。RAvatarGroupPopover 内嵌 RTooltip 的 content 不属于此类。RNavDivider、RToolbarDivider 共用 RDivider，其 wrapper 是内部内容容器，须与默认子项展示分开核查。保持冻结，不修改共享接口。
+
 ## 核对资料
 
 - 本地审计底稿在 `target/rust/integration932/audit1387/`。定向复验的 `archive/receipt.json`、`gallery/receipt.json`、`picker/`、`widgets/`、`drawer/`、`disclosure/` 和各轮日志均在 `fix1388/`。早期失败保留，未用诊断回算代替首次结果。

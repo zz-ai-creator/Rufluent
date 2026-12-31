@@ -16,7 +16,7 @@ def slot_names(name, sources, parents=()):
     if name in parents:
         raise ValueError(f"Cyclic slot declaration: {name}")
     source = sources[name]
-    decl = re.search(rf"^export declare type {name}Slots = (.+)$", source, re.M)
+    decl = re.search(rf"^(?:export )?declare type {name}Slots = (.+)$", source, re.M)
     if not decl:
         raise ValueError(f"No direct type declaration for {name}Slots")
     head = decl[1]
@@ -57,6 +57,52 @@ def slot_names(name, sources, parents=()):
     return fields
 
 
+def resolve_slots(name, sources, parents=()):
+    """Trace the pinned component's public props when the barrel omits its slot type."""
+    if name in parents:
+        raise ValueError(f"Cyclic props declaration: {name}")
+    source = sources[name]
+    own = re.search(rf"^(?:export )?declare type {name}Slots = ", source, re.M)
+    if own:
+        return name, slot_names(name, sources)
+    if re.search(rf"^export declare const {name}: [\w.]+<TextPresetProps>;", source, re.M):
+        if "type TextPresetProps = Omit<TextProps, 'font' | 'size' | 'weight'>" not in source:
+            raise ValueError("Changed text preset declaration")
+        return "Text", slot_names("Text", sources)
+    declaration = re.search(rf"^export declare type {name}Props = (.+)$", source, re.M)
+    if not declaration:
+        return None, set()
+    body = declaration[1]
+    slots = re.match(r"ComponentProps<(?:Partial<)?(\w+)Slots>", body)
+    inherited = re.match(r"(\w+)Props(?:;| & )", body)
+    if slots:
+        return slots[1], slot_names(slots[1], sources)
+    if inherited:
+        return resolve_slots(inherited[1], sources, (*parents, name))
+    omitted = re.match(r"Omit<(\w+)Props, ('\w+'(?: \| '\w+')*)>", body)
+    if omitted:
+        base, fields = resolve_slots(omitted[1], sources, (*parents, name))
+        return base, fields.difference(re.findall(r"'(\w+)'", omitted[2]))
+    selected = re.match(r"Omit<ComponentProps<Pick<(\w+)Slots, ('\w+'(?: \| '\w+')*)>>, '(\w+)'>", body)
+    if selected:
+        base = selected[1]
+        keys = set(re.findall(r"'(\w+)'", selected[2]))
+        if not keys <= slot_names(base, sources):
+            raise ValueError(f"Invalid props selection in {name}")
+        return base, keys - {selected[3]}
+    return None, set()
+
+
+def forwarding_candidates(template, contracts, review):
+    """Only consider a component at the root, never an unrelated nested child."""
+    match = re.match(r"\s*<template>\s*<(R\w+)\b", template)
+    if match and match[1] in contracts:
+        common = set(contracts[match[1]]["slots"]).intersection(review)
+        if common:
+            return dict(component=match[1], slots=sorted(common))
+    return None
+
+
 def inventory(root):
     hashes = {}
 
@@ -74,6 +120,10 @@ def inventory(root):
         raise ValueError("Mismatched reference version")
     barrel = read(package / "dist/index.d.ts")
     owners = dict(re.findall(r"import \{ (\w+)Slots \} from '@fluentui/([\w-]+)';", barrel))
+    components = dict(re.findall(r"import \{ (\w+) \} from '@fluentui/([\w-]+)';", barrel))
+    for name in catalog["publicEntries"]:
+        if name in components:
+            owners.setdefault(name, components[name])
     docs = {owner: read(library / owner / "dist/index.d.ts") for owner in sorted(set(owners.values()))}
     sources = {name: docs[owner] for name, owner in owners.items()}
     entries = {}
@@ -83,16 +133,22 @@ def inventory(root):
         if api["source"] != "crates/rufluent/" + path:
             raise ValueError(f"Different source for {name}")
         entry = entries[key] = dict(rustSlots=api["slots"])
-        if name not in owners:
+        entry["package"] = owners.get(name)
+        base, names = resolve_slots(name, sources) if name in sources else (None, set())
+        if not base:
             entry["status"] = "noMatchingDeclaration"
             continue
-        entry["package"] = owners[name]
-        names = slot_names(name, sources) - {"root"}
+        entry["slotDeclaration"] = base + "Slots"
+        names.discard("root")
         motion = {key for key in names if key.endswith("Motion")}
         names -= motion
         slots = names.intersection(api["slots"])
         inputs = (names - slots).intersection(api["inputs"])
         review = names - slots - inputs
+        if review:
+            candidate = forwarding_candidates(read(root / api["source"]), contracts, review)
+            if candidate:
+                entry["checkForwarding"] = candidate
         entry.update(status="review" if review else "indexed", sameSlot=sorted(slots),
                      sameInput=sorted(inputs), review=sorted(review), deferredMotion=sorted(motion))
     totals = {kind: sum(len(e.get(kind, [])) for e in entries.values())
