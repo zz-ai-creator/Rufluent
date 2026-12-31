@@ -1,0 +1,36 @@
+<template>
+  <window title="Trigger composition" width="560px" height="450px">
+    <RFluentProvider>
+      <div class="actions">
+        <RDialogTrigger @click="record('D')">Confirm</RDialogTrigger>
+        <RDialogTrigger disabled @click="record('X')">Disabled confirm</RDialogTrigger>
+        <RMenuTrigger :expanded="menu" @click="toggle_menu()">Commands</RMenuTrigger>
+        <RMenuTrigger disabled @click="record('X')">Disabled commands</RMenuTrigger>
+        <RPopoverProvider :open="info">
+          <RPopoverTrigger @click="toggle_info()">Details</RPopoverTrigger>
+          <RPopoverTrigger disabled :expanded="false" @click="record('X')">Disabled details</RPopoverTrigger>
+        </RPopoverProvider>
+        <RTeachingPopoverTrigger :expanded="tour" @click="toggle_tour()">Tour</RTeachingPopoverTrigger>
+        <RTeachingPopoverTrigger disabled @click="record('X')">Disabled tour</RTeachingPopoverTrigger>
+        <RToastTrigger><RButton @click="record('T')">Dismiss</RButton></RToastTrigger>
+        <RToastTrigger><RButton disabled @click="record('X')">Disabled dismiss</RButton></RToastTrigger>
+        <span>Actions {{ log }}.</span>
+      </div>
+    </RFluentProvider>
+  </window>
+</template>
+<script lang="rust">
+use rufluent::views::{RButton, RDialogTrigger, RFluentProvider, RMenuTrigger, RPopoverProvider,
+                     RPopoverTrigger, RTeachingPopoverTrigger, RToastTrigger};
+#[derive(Default)]
+struct State { menu: bool, info: bool, tour: bool, log: String }
+impl State {
+    fn record(&mut self, action: String) { self.log.push_str(&action); }
+    fn toggle_menu(&mut self) { self.menu = !self.menu; self.log.push('M'); }
+    fn toggle_info(&mut self) { self.info = !self.info; self.log.push('P'); }
+    fn toggle_tour(&mut self) { self.tour = !self.tour; self.log.push('G'); }
+}
+</script>
+<style scoped>
+.actions { display: flex; flex-direction: column; align-items: flex-start; padding: 16px; gap: 6px; }
+</style>

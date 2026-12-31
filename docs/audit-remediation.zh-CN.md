@@ -1775,6 +1775,11 @@ type1392/lib566/proof.json SHA256 41a7b1e5bb5f9dec2d9b0e001a20414f5b330171c37d82
 - 新增 examples/providers/src/BoxValues.rv、BoxValueLine.rv 及同名窗口脚本。Ruvue 3f67ed97、Ruvis 7c8d4a7，按已提交依赖工具核实际链接与 ICU。16 步通过，外层五个值通过键盘切换与点击还原，内层默认和固定组合均不漂移，退出后仍读外层值。ROption 的实际选择另取列表框上下文，未据此推断选项交互。type1392/box607/proof.json SHA256 c61e4ebd192391dfae36be7840e6b59409efebf1dadd81bee84efc9ee5ee22ca。
 - 用 catalog.py 的纯 Python 模板索引刷新 examples 字段，补新入口和此前消息两例、标签选择器及嵌套主题的 RFluentProvider 引用。example_windows.py 自动发现该脚本并以原实测轨迹通过 verify。未运行 JS 或 Gallery，未改共享接口。
 
+### 1585 五种触发器的独立 Rust 消费
+
+- Ruvue 3f67ed97、Ruvis 7c8d4a7。examples/providers/src/Triggers.rv 配 Triggers.json 44 步，另用同一入口配 TriggersDisabled.json 16 步。原生宿主和链接回执一致。17 份树核对 170 条按钮记录，Tab 跳过禁用项，Enter、空格与指针按序激活，菜单及两种浮层触发器的展开值正确。五次直接点击均在对应禁用按钮布局框内，无焦点及动作变化。
+- type1392/tr611、tr613 的 proof.json SHA256 前缀分别为 d1fb85cd、84fa6f77，离线断言 tr616.py。禁用脚本归档仅调整 JSON 换行。首次 tr610 示例辅助函数签名被拒，已改为 String。未覆盖真实弹层与任意子组件委托，不抵消短屏 Dialog 等原视觉记录。累计分类不变。
+
 ## 核对资料
 
 - 本地审计底稿在 `target/rust/integration932/audit1387/`。定向复验的 `archive/receipt.json`、`gallery/receipt.json`、`picker/`、`widgets/`、`drawer/`、`disclosure/` 和各轮日志均在 `fix1388/`。早期失败保留，未用诊断回算代替首次结果。
