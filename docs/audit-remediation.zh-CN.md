@@ -1713,6 +1713,13 @@ type1392/lib566/proof.json SHA256 41a7b1e5bb5f9dec2d9b0e001a20414f5b330171c37d82
 - 新增 Python 静态检查，核对生成样式中 459 个令牌、两种默认值及深色媒体条件、嵌套 inherit、七个显式主题的顺序与完整性，拒绝缺项或重复。nested_provider_test.py 2 项、component_contracts_test.py 5 项通过。实际嵌套渲染沿用 1564 对应版本，未将静态检查计作新增视觉验收。未改共享契约、底层主线或 Gallery。
 
 
+### 1575 按钮可聚焦禁用语义与图标检查
+
+- 强化 tools/menu_availability.py。可用性组从 12 个按钮验证实际 Tab 次序、Enter 和 Space、交替点击前置图标或箭头、焦点及事件序列。可用性和激活两组均核对全树焦点唯一性、按钮数与名称唯一性、两处图标及各自外壳的隐藏状态和角色。保留原几何、颜色、像素、事件及状态检查。新增重复名称、第二焦点、装饰节点暴露等反例，菜单工具测试 25 过。
+- 离线回读 menu1322/named.json 与 menu1326/current.json 原 Rust 轨迹和五连参考哈希。四档各 37 与 42 帧，共 316 帧，3456 个按帧按钮记录、13824 个装饰节点记录。可用性组 120 个禁用且持焦记录，按键和指针均未产生禁用项激活。type1392/a11y590.json SHA256 6101ff671585543dc8726f98a3f937cecf64446174f5ff223c02c62f9aa57a86。仅核原轨迹，不代表新主线或系统读屏实测。
+- 新增功能缺口归 Rufluent。Fluent Button 的 disabledFocusable 也由 ToggleButton、SplitButton 继承。现有 RMenuButton、RCompoundButton 提供该属性，RButton、RToggleButton、RSplitButton 尚无对应公开输入。待功能冻结解除后同组补足，分别核禁用可聚焦时的键盘、指针、切换模型和分裂两侧事件。此项不与既有样式专项通过数混算。
+
+
 ## 核对资料
 
 - 本地审计底稿在 `target/rust/integration932/audit1387/`。定向复验的 `archive/receipt.json`、`gallery/receipt.json`、`picker/`、`widgets/`、`drawer/`、`disclosure/` 和各轮日志均在 `fix1388/`。早期失败保留，未用诊断回算代替首次结果。

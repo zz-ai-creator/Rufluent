@@ -38,6 +38,61 @@ def check_activation(states):
             assert state["actions"] == [{op: point}]
 
 
+def check_availability(states):
+    """One disabled button, ten focusable disabled buttons and one live control."""
+    phases = ["rest", *(f"focus{i}" for i in range(1, 12)),
+              *(f"{phase}{i}" for i in range(12) for phase in ("hover", "press")), "released"]
+    assert list(states) == phases
+    labels = [row["label"] for row in states["rest"]["rows"]]
+    assert len(set(labels)) == len(labels) == 12
+    previous = None
+    focus = None
+    events = []
+    for phase, state in states.items():
+        rows = state["rows"]
+        assert [r["label"] for r in rows] == labels
+        actions = []
+        if phase.startswith("focus"):
+            focus = int(phase[5:])
+            actions = [{"key": "Tab"}, {"key": "Enter"}]
+            if focus == 11:
+                events.append(11)
+            else:
+                actions.append({"key": "Space"})
+        elif phase.startswith("hover"):
+            i = int(phase[5:])
+            if previous is not None:
+                actions.append({"pointerUp": previous})
+            icon = rows[i]["icons"][i % 2]
+            previous = [int((icon[a] + icon[b]) / 2 + 0.5)
+                        for a, b in (("left", "right"), ("top", "bottom"))]
+            actions.append({"pointerMove": previous})
+        elif phase.startswith("press"):
+            focus = int(phase[5:]) or None
+            actions = [{"pointerDown": previous}]
+        elif phase == "released":
+            actions = [{"pointerUp": previous}]
+            events.append(11)
+        assert state["actions"] == actions, phase
+        assert state["events"] == events, phase
+        focused = [i for i, row in enumerate(rows) if row["focus"]]
+        assert focused == ([] if focus is None else [focus]), phase
+
+
+def button_indices(nodes, rows):
+    indices = {n["label"]: i for i, n in enumerate(nodes) if n["role"] == "Button"}
+    assert len(indices) == len(rows) == sum(n["role"] == "Button" for n in nodes)
+    assert set(indices) == {r["label"] for r in rows}
+    expected = [indices[r["label"]] for r in rows if r["focus"]]
+    assert len(expected) <= 1 and [i for i, n in enumerate(nodes) if n["focused"]] == expected
+    for index in indices.values():
+        # Both fixtures place the leading icon and arrow inside aria-hidden spans.
+        for offset in (1, 2, 4, 5):
+            decoration = nodes[index + offset]
+            assert decoration["accessibilityHidden"] and not decoration["role"]
+    return indices
+
+
 def collect(matrix, theme, scale, *, activation=False):
     key = f"{theme}-{scale}"
     source = matrix.args.reference / f"{key}.json"
@@ -47,9 +102,7 @@ def collect(matrix, theme, scale, *, activation=False):
     if activation:
         check_activation(states)
     else:
-        phases = ["rest", *(f"focus{i}" for i in range(1, 12)),
-                  *(f"{phase}{i}" for i in range(12) for phase in ("hover", "press")), "released"]
-        assert list(states) == phases
+        check_availability(states)
     actions = [{"inspect": row["title"]} for row in states["rest"]["rows"]]
     trees = {}
     for phase, state in states.items():
@@ -118,11 +171,10 @@ def compare(matrix, result, key, source, states, trees, scale, count, activation
         if total * 100 > diff.width * diff.height:
             issues.append([key, phase, "viewport", total])
         nodes = result["steps"][trees[phase]]["elements"]
-        buttons = {n["label"]: i for i, n in enumerate(nodes) if n["role"] == "Button"}
         rows = state["rows"]
+        buttons = button_indices(nodes, rows)
         columns = 5 if activation else 6
-        assert len(buttons) == len(rows) == 2 * columns
-        assert set(buttons) == {r["label"] for r in rows}
+        assert len(rows) == 2 * columns
         expected = "Events " + "".join(map(str, state["events"])) + "."
         if nodes[-1]["label"] != expected:
             issues.append([key, phase, "history", nodes[-1]["label"], expected])
