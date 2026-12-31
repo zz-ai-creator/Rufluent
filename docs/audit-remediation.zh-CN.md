@@ -2046,6 +2046,14 @@ examples/themes/target/choice853 与 choice855 双方向两倍率，两个令牌
 
 type1392/choice853.py、score854.py、choice855.py，trace SHA256 08f7411650d3bff084e13cace8a5437016ea4f68e3286f5540497c932bf46b79 → fe9f7c175405b0ee66b85b931f2829b8a81f50dd648568a84d183fa1e3daf30b。
 
+### 1628 选择控件键盘焦点与 span 生成盒
+
+examples/themes/target/focus856 两倍率逐次 Tab，核实实际焦点，按同位置未聚焦帧分离四角各 12×12 CSS px，与同图按 Fluent 静态声明绘制的绝对定位边框对照。复选框、单选框、开关默认 24 角峰 0，主题 borderRadiusMedium 为 10px 的 24 角均峰 255。该板为原生结构诊断，非 React 新验收。
+
+c5c61e0 改为 ::after 并将树内选项的标记色设为透明。focus858 中仅开关 16 角全同，两个 span 根控件 32 角失败，默认焦点也消失。9f792d0 已撤回这两文件，git diff 9ccc32b 9f792d0 为空。保留默认焦点和原主题差异，不以 div 替换 Fluent span。树内焦点抑制与相邻遮挡仍待联验。
+
+Ruvue 3f67ed97 的 emit/generated.rs:319 仅允许 div、button、a 生成非行内盒。type1392/span859/candidate.diff SHA256 00ea73f61cc611477eb5c3bdd2b40e6f3ead0228dddb0ededc773bf2769531aa 在忽略区备好非纯行内 span 及测试，只有 git apply --check 通过，未应用或编译。解冻后先核混合内容与纯行内反例，再联验。原始脚本 focus856.py、fs857.py、focus858.py，trace SHA256 286338021cbf5ddac83ad7f1250276137434b29a443f5b501db675990df2b4d5、68a0af9f1b32ab89eee6a7a521f1d8a7129fc40c8b06c2c68d0bec3d1146e1d2。
+
 ## 核对资料
 
 - 本地审计底稿在 `target/rust/integration932/audit1387/`。定向复验的 `archive/receipt.json`、`gallery/receipt.json`、`picker/`、`widgets/`、`drawer/`、`disclosure/` 和各轮日志均在 `fix1388/`。早期失败保留，未用诊断回算代替首次结果。
