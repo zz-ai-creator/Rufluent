@@ -2,7 +2,6 @@
 <script lang="rust">
 #[derive(Default)]
 struct State {}
-fn provide_message_inline() -> bool { true }
 </script>
 <style scoped>
 .messageBody { display: block; grid-column: 2; grid-row: 1;
