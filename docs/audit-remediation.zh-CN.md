@@ -1168,6 +1168,12 @@ Rufluent 35ed6b0。先核 1489 后的组合输入，按两个原因处理。各�
 - 仅指定 border-radius 时，Chrome 使用默认外凸边框，Ruvue 仍提供系统描边和填色。48 框均超限，超 8 点共 44332。独立浏览器板比较仅圆角、显式外凸、等效四边色和关闭外观四组，192 框与原圆角样本逐像素同。用同一宿主实际链接的 Ruvis 库单独绘制等效四边色，48 框仍有 3420 个超 8 点，其中 3040 在 1.25×。分别登记 Ruvis 多色边框内缘与接角、Ruvue 退出系统外观后的默认级联。未改组件或阈值。此板是封版前归因，不能代表新主线通过。
 - Ruvue/target/rf977/buttons1498 下 first/score.json、outset/match.json、outset/ruvis.json 和 receipt.json 保留原始结果。回执 SHA256 88997af4edabb989e3568cd03f84c7eb72c883b9294049c8efa485341bb598cd。
 
+### 1499 标准化主线同步及真实消费链接
+
+- Rufluent 对齐本地主线 Ruvue 1acbef322290c0e058979f6a6eac5babc22e6ab1 与 Ruvis 6a9e6a890842f408d35ed4141c0de857d7ba1341。快照 227fcaebde358826bb60a8612f87f54b62081bde1a55d52ad8a9a4d3939f66a0 的 243 个文件逐一匹配已提交的 Ruvis Git 对象。工作区和实际生成宿主均按离线锁解析，Cargo.lock 无需变更。未用 Ruvis 在研工作文件。
+- CLI 18482890… 在 9cd7c520 构建，生成库后只跑 rufluent-buttons 原 60 步 inspect，标签和顺序一致，诊断 0。核验时 main 已前移，首次版本检查按预期拒绝旧声明。比对两提交仅 8 份工作流、文档及 CI 工具变更，主线更新后重新检查实际链接，未重跑示例。宿主 1b4664b6… 的程序 fc429a6d…，七份链接指纹和外置 ICU cb64bd4a… 已核。未增加旧接口兼容层。此项仅为依赖与消费验鲜，未计入组件视觉通过。
+- Ruvue/target/rf977/main1499 的 pin.json、actual.json、buttons.json 和 receipt.json 记录两次校验。回执 SHA256 d0db71f111a8219cd7228c91b023b97b0bb53cb7df8cbfba344064da33758d98。
+
 ## 核对资料
 
 - 本地审计底稿在 `target/rust/integration932/audit1387/`。定向复验的 `archive/receipt.json`、`gallery/receipt.json`、`picker/`、`widgets/`、`drawer/`、`disclosure/` 和各轮日志均在 `fix1388/`。早期失败保留，未用诊断回算代替首次结果。
