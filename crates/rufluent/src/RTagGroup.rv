@@ -100,7 +100,7 @@ impl State {
 }
 </script>
 <style scoped>
-.tagGroup { display: flex; gap: 8px; }
-[data-size="small"] { gap: 6px; }
-[data-size="extra-small"] { gap: 4px; }
+.tagGroup { display: flex; column-gap: var(--spacingHorizontalS, 8px); }
+[data-size="small"] { column-gap: var(--spacingHorizontalSNudge, 6px); }
+[data-size="extra-small"] { column-gap: var(--spacingHorizontalXS, 4px); }
 </style>

@@ -39,7 +39,7 @@ impl State {
 .page { height: 100%; padding: 12px; box-sizing: border-box; }
 .line { display: flex; gap: 12px; }
 .sizeStack { width: 292px; }
-.custom {
+.page.custom {
   --spacingHorizontalXXS: 5px;
   --spacingHorizontalSNudge: 10px;
   --spacingHorizontalS: 12px;

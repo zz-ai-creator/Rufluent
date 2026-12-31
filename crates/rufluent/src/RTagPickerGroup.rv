@@ -74,9 +74,19 @@ impl State {
 }
 </script>
 <style scoped>
-.chosenTags { display: flex; align-items: center; flex-wrap: wrap; gap: 4px; padding: 6px 0; }
-.chosenTags[data-size="large"] { gap: 6px; padding: 8px 0; }
-.chosenTags[data-size="extra-large"] { gap: 8px; padding: 8px 0; }
+.chosenTags {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--spacingHorizontalXS, 4px);
+  padding: var(--spacingVerticalSNudge, 6px) 0;
+}
+.chosenTags[data-size="large"], .chosenTags[data-size="extra-large"] {
+  gap: var(--spacingHorizontalSNudge, 6px);
+  padding: var(--spacingVerticalS, 8px) 0;
+}
+/* TagGroup's medium column gap also applies to the largest picker. */
+.chosenTags[data-size="extra-large"] { column-gap: var(--spacingHorizontalS, 8px); }
 .emptyGroup { display: none; }
 /* A focus boundary stays out of the wrapping row and never scrolls a tag into view itself. */
 .tagEntry { position: fixed; top: 0; left: 0; width: 1px; height: 1px; z-index: -1; opacity: 0.001; pointer-events: none; }

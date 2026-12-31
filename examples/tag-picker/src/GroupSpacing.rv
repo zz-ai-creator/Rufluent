@@ -1,0 +1,80 @@
+<template>
+  <window title="Tag group spacing" width="612px" height="488px">
+    <RFluentProvider class="page" :class="{ custom: step === 1 || step === 2 }" :dir="step >= 2 ? 'rtl' : 'ltr'">
+      <button class="advance" @click="next()">Next</button>
+      <div class="columns">
+        <div class="stack">
+          <RTagGroup aria-label="tags-extra-small" size="extra-small">
+            <RTag value="Ada" :dismissible="false">Ada</RTag>
+            <RTag value="Ben" :dismissible="false">Ben</RTag>
+            <RTag value="Cleo" :dismissible="false">Cleo</RTag>
+          </RTagGroup>
+          <RTagGroup aria-label="tags-small" size="small">
+            <RTag value="Ada" :dismissible="false">Ada</RTag>
+            <RTag value="Ben" :dismissible="false">Ben</RTag>
+            <RTag value="Cleo" :dismissible="false">Cleo</RTag>
+          </RTagGroup>
+          <RTagGroup aria-label="tags-medium" size="medium">
+            <RTag value="Ada" :dismissible="false">Ada</RTag>
+            <RTag value="Ben" :dismissible="false">Ben</RTag>
+            <RTag value="Cleo" :dismissible="false">Cleo</RTag>
+          </RTagGroup>
+        </div>
+        <div class="stack">
+          <RTagPicker size="medium" :selected-options="people">
+            <RTagPickerGroup aria-label="picker-medium">
+              <RTag value="Ada" :dismissible="false">Ada</RTag>
+              <RTag value="Ben" :dismissible="false">Ben</RTag>
+              <RTag value="Cleo" :dismissible="false">Cleo</RTag>
+              <RTag value="Drew" :dismissible="false">Drew</RTag>
+              <RTag value="Finn" :dismissible="false">Finn</RTag>
+            </RTagPickerGroup>
+          </RTagPicker>
+          <RTagPicker size="large" :selected-options="people">
+            <RTagPickerGroup aria-label="picker-large">
+              <RTag value="Ada" :dismissible="false">Ada</RTag>
+              <RTag value="Ben" :dismissible="false">Ben</RTag>
+              <RTag value="Cleo" :dismissible="false">Cleo</RTag>
+              <RTag value="Drew" :dismissible="false">Drew</RTag>
+              <RTag value="Finn" :dismissible="false">Finn</RTag>
+            </RTagPickerGroup>
+          </RTagPicker>
+          <RTagPicker size="extra-large" :selected-options="people">
+            <RTagPickerGroup aria-label="picker-extra-large">
+              <RTag value="Ada" :dismissible="false">Ada</RTag>
+              <RTag value="Ben" :dismissible="false">Ben</RTag>
+              <RTag value="Cleo" :dismissible="false">Cleo</RTag>
+              <RTag value="Drew" :dismissible="false">Drew</RTag>
+              <RTag value="Finn" :dismissible="false">Finn</RTag>
+            </RTagPickerGroup>
+          </RTagPicker>
+        </div>
+      </div>
+    </RFluentProvider>
+  </window>
+</template>
+<script lang="rust">
+use rufluent::views::{RFluentProvider, RTagGroup, RTagPicker, RTagPickerGroup, RTag};
+#[derive(Default)]
+struct State { step: i32 }
+impl State {
+    fn next(&mut self) { self.step = (self.step + 1) % 4; }
+}
+fn people() -> Vec<String> {
+    ["Ada", "Ben", "Cleo", "Drew", "Finn"].into_iter().map(String::from).collect()
+}
+</script>
+<style scoped>
+.page, .stack { display: flex; flex-direction: column; gap: 16px; }
+.page { height: 100%; padding: 16px; box-sizing: border-box; }
+.columns { display: flex; gap: 20px; }
+.stack { width: 280px; }
+.advance { width: 96px; height: 32px; align-self: center; }
+.page.custom {
+  --spacingHorizontalXS: 14px;
+  --spacingHorizontalSNudge: 18px;
+  --spacingHorizontalS: 22px;
+  --spacingVerticalSNudge: 12px;
+  --spacingVerticalS: 16px;
+}
+</style>
