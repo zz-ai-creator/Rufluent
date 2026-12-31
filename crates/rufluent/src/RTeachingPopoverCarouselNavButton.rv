@@ -13,8 +13,9 @@ fn order(props: &Props, ctx: &Inject) -> i32 { if current(props,ctx) { 0 } else 
 <style scoped>
 .tourDot {
   width: 8px; height: 8px; padding: 0; border: none; border-radius: 4px;
-  background: color-mix(in srgb, var(--colorBrandBackground, light-dark(#0f6cbd,#115ea3)) 30%, transparent);
+  --indicator: var(--tourDotColor, var(--colorBrandBackground, light-dark(#0f6cbd,#115ea3)));
+  background: color-mix(in srgb, var(--indicator) 30%, transparent);
 }
-.tourDot.current { width: 16px; background: var(--colorBrandBackground, light-dark(#0f6cbd,#115ea3)); }
+.tourDot.current { width: 16px; background: var(--indicator); }
 .tourDot:focus-visible { outline: 2px solid var(--colorStrokeFocus2, light-dark(#000000,#ffffff)); outline-offset: 0; }
 </style>

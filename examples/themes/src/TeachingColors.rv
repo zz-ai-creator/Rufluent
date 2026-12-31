@@ -1,0 +1,47 @@
+<template>
+  <window title="Teaching colors" width="456px" height="344px">
+    <RFluentProvider class="theme" :class="{ custom: custom }">
+      <div class="page">
+        <RTeachingPopover aria-label="Tips" appearance="brand">
+          <template #trigger>Learn</template>
+          <RTeachingPopoverHeader dismiss-label="Dismiss">Sharing</RTeachingPopoverHeader>
+          <div class="line">
+            <RTeachingPopoverCarousel :values="pages" default-value="A">
+              <RTeachingPopoverCarouselCard value="A"/>
+              <RTeachingPopoverCarouselCard value="B"/>
+              <RTeachingPopoverCarouselNav aria-label="Steps">
+                <RTeachingPopoverCarouselNavButton value="A" aria-label="A"/>
+                <RTeachingPopoverCarouselNavButton value="B" aria-label="B"/>
+              </RTeachingPopoverCarouselNav>
+            </RTeachingPopoverCarousel>
+          </div>
+          <RTeachingPopoverFooter primary="Try it" secondary="Later"/>
+        </RTeachingPopover>
+        <button class="change" @click="toggle()">Theme</button>
+      </div>
+    </RFluentProvider>
+  </window>
+</template>
+<script lang="rust">
+use rufluent::views::{RFluentProvider, RTeachingPopover, RTeachingPopoverHeader, RTeachingPopoverFooter,
+    RTeachingPopoverCarousel, RTeachingPopoverCarouselCard, RTeachingPopoverCarouselNav, RTeachingPopoverCarouselNavButton};
+struct State { custom: bool, pages: Vec<String> }
+impl Default for State {
+    fn default() -> Self { Self { custom: false, pages: vec!["A".into(), "B".into()] } }
+}
+impl State {
+    fn toggle(&mut self) { self.custom = !self.custom; }
+}
+</script>
+<style scoped>
+.page { display: flex; flex-direction: column; align-items: center; gap: 24px; padding-top: 216px; }
+.change { width: 112px; height: 32px; }
+.line { display: flex; justify-content: center; }
+.theme.custom {
+  --colorBrandBackground: #85315c;
+  --colorBrandForeground1: #062769;
+  --colorCompoundBrandForeground1Hover: #751860;
+  --colorCompoundBrandForeground1Pressed: #006442;
+  --colorNeutralForegroundOnBrand: #f2f4a6;
+}
+</style>

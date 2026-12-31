@@ -13,7 +13,11 @@ struct Props { aria_label: String, appearance: Option<String> }
   --caption: var(--colorNeutralForeground3, light-dark(#616161,#adadad));
   --symbol: var(--colorNeutralForeground2, light-dark(#424242,#d6d6d6));
 }
-.surface[data-appearance="brand"] { --caption: white; --symbol: white; }
+.surface[data-appearance="brand"] {
+  --caption: var(--colorNeutralForegroundOnBrand, #ffffff);
+  --symbol: var(--colorNeutralForegroundOnBrand, #ffffff);
+  --tourDotColor: var(--colorNeutralForegroundOnBrand, #ffffff);
+}
 .tip {
   position: absolute; width: var(--edge); height: var(--edge);
   left: 50%; bottom: var(--half); margin-left: var(--half);
@@ -26,14 +30,16 @@ struct Props { aria_label: String, appearance: Option<String> }
   transform: rotate(-45deg);
 }
 .surface[data-appearance="brand"] :deep(.teachPrimary) {
-  background: #ffffff;
-
-  color: light-dark(#0f6cbd,#479ef5);
+  background: var(--colorNeutralForegroundOnBrand, #ffffff);
+  color: var(--colorBrandForeground1, light-dark(#0f6cbd,#479ef5));
 }
-.surface[data-appearance="brand"] :deep(.teachSecondary) {
-  background: var(--fill);
-
-  color: #ffffff;
+.surface[data-appearance="brand"] :deep(.teachPrimary:hover) {
+  color: var(--colorCompoundBrandForeground1Hover, light-dark(#115ea3,#62abf5));
 }
-.surface[data-appearance="brand"] :deep(.teachSecondary:not(:focus-visible)) { border-color: #ffffff; }
+.surface[data-appearance="brand"] :deep(.teachPrimary:hover:active) {
+  color: var(--colorCompoundBrandForeground1Pressed, light-dark(#0f548c,#2886de));
+}
+.surface[data-appearance="brand"] :deep(.teachSecondary:not(:focus-visible)) {
+  border-color: var(--colorNeutralForegroundOnBrand, #ffffff);
+}
 </style>

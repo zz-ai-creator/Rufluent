@@ -1985,6 +1985,7 @@
         "examples/themes/src/Strokes.rv",
         "examples/themes/src/SurfaceStates.rv",
         "examples/themes/src/Surfaces.rv",
+        "examples/themes/src/TeachingColors.rv",
         "examples/toast/src/App.rv",
         "examples/toast/src/Direction.rv",
         "examples/toast/src/Durations.rv",
@@ -3846,7 +3847,8 @@
         "examples/teaching/src/App.rv",
         "examples/teaching/src/Brand.rv",
         "examples/teaching/src/Count.rv",
-        "examples/teaching/src/Steps.rv"
+        "examples/teaching/src/Steps.rv",
+        "examples/themes/src/TeachingColors.rv"
       ],
       "gallery": [
         "apps/gallery/src/App.rv"
@@ -3871,7 +3873,8 @@
         "examples/teaching/src/Count.rv",
         "examples/teaching/src/Steps.rv",
         "examples/themes/src/CarouselColors.rv",
-        "examples/themes/src/FocusTokens.rv"
+        "examples/themes/src/FocusTokens.rv",
+        "examples/themes/src/TeachingColors.rv"
       ],
       "gallery": [
         "apps/gallery/src/App.rv"
@@ -3882,7 +3885,8 @@
       "examples": [
         "examples/teaching/src/Count.rv",
         "examples/teaching/src/Steps.rv",
-        "examples/themes/src/CarouselColors.rv"
+        "examples/themes/src/CarouselColors.rv",
+        "examples/themes/src/TeachingColors.rv"
       ],
       "gallery": [
         "apps/gallery/src/App.rv"
@@ -3903,7 +3907,8 @@
       "examples": [
         "examples/teaching/src/Steps.rv",
         "examples/themes/src/CarouselColors.rv",
-        "examples/themes/src/FocusTokens.rv"
+        "examples/themes/src/FocusTokens.rv",
+        "examples/themes/src/TeachingColors.rv"
       ],
       "gallery": [
         "apps/gallery/src/App.rv"
@@ -3914,7 +3919,8 @@
       "examples": [
         "examples/teaching/src/Steps.rv",
         "examples/themes/src/CarouselColors.rv",
-        "examples/themes/src/FocusTokens.rv"
+        "examples/themes/src/FocusTokens.rv",
+        "examples/themes/src/TeachingColors.rv"
       ],
       "gallery": [
         "apps/gallery/src/App.rv"
@@ -3933,7 +3939,8 @@
     "RTeachingPopoverFooter": {
       "examples": [
         "examples/teaching/src/App.rv",
-        "examples/teaching/src/Brand.rv"
+        "examples/teaching/src/Brand.rv",
+        "examples/themes/src/TeachingColors.rv"
       ],
       "gallery": [],
       "composedBy": []
@@ -3946,7 +3953,8 @@
         "examples/teaching/src/Count.rv",
         "examples/teaching/src/Steps.rv",
         "examples/themes/src/FocusTokens.rv",
-        "examples/themes/src/Foregrounds.rv"
+        "examples/themes/src/Foregrounds.rv",
+        "examples/themes/src/TeachingColors.rv"
       ],
       "gallery": [
         "apps/gallery/src/App.rv"
