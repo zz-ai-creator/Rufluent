@@ -137,7 +137,33 @@ def compare(key, scale, steps):
     print(key,metrics["steps"],metrics["maxEdge"],len(report["issues"]),flush=True)
 
 
-for job, steps in zip(jobs, run(jobs,"matrix"), strict=True):
+def themed_runs(matrix, name, entry):
+    # info.cjs keeps the browser's default light preference for both providers.
+    # Mirror info.jsx by choosing the provider independently of the OS theme.
+    source = Path("examples/info/src") / entry
+    template = source.read_bytes()
+    assert template.count(b"<RFluentProvider>") == 1
+    for theme, provider in (("light", "webLight"), ("dark", "webDark")):
+        cases = [dict(job, theme="light") for job in matrix if job["theme"] == theme]
+        assert [job["id"] for job in cases] == [f"{theme}-1", f"{theme}-2"]
+        data = template.replace(b"<RFluentProvider>", f'<RFluentProvider theme="{provider}">'.encode())
+        # The CLI requires a package-local entry. Keep its path stable for a
+        # given source and retain both input hashes in the capture directory.
+        digest = hashlib.sha256(data).hexdigest()
+        path = source.parents[1] / "target" / "info" / digest / entry
+        path.parent.mkdir(parents=True, exist_ok=True)
+        if not path.exists():
+            path.write_bytes(data)
+        assert path.read_bytes() == data
+        key = f"{name}-{theme}"
+        report.setdefault("sources", {})[key] = dict(
+            entry=str(source), original=hashlib.sha256(template).hexdigest(),
+            fixture=str(path), sha256=digest, provider=provider, preference="light",
+        )
+        yield from run(cases, key, str(path.resolve()))
+
+
+for job, steps in zip(jobs, themed_runs(jobs, "matrix", "App.rv"), strict=True):
     compare(job["id"], job["scale"], steps)
 event_jobs = []
 for job in jobs:
@@ -152,7 +178,7 @@ for job in jobs:
     path = out / (job["id"]+"-events.json")
     path.write_text(json.dumps(steps,indent=2))
     event_jobs.append(dict(job,scenario=str(path)))
-for job, steps in zip(event_jobs,run(event_jobs,"events","examples/info/src/Events.rv"),strict=True):
+for job, steps in zip(event_jobs, themed_runs(event_jobs, "events", "Events.rv"), strict=True):
     assert len(steps)==47
     report["cases"][job["id"]]["events"]=len(steps)
 (out/"report.json").write_text(json.dumps(report,indent=2))

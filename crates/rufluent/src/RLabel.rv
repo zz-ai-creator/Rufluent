@@ -18,12 +18,14 @@ struct Props {
 </script>
 <style scoped>
 .caption {
-  display: flex;
+  display: block;
+  text-align: left;
   font-family: var(--fontFamilyBase, "Segoe UI");
   font-size: var(--fontSizeBase300, 14px);
   line-height: var(--lineHeightBase300, 20px);
   color: var(--colorNeutralForeground1, light-dark(#242424,#ffffff));
 }
+.caption > span { display: inline; }
 .caption[data-size="small"] { font-size: var(--fontSizeBase200, 12px); line-height: var(--lineHeightBase200, 16px); }
 .caption[data-size="large"] { font-size: var(--fontSizeBase400, 16px); line-height: var(--lineHeightBase400, 22px); }
 .caption[data-size="large"], .strong { font-weight: var(--fontWeightSemibold, 600); }
@@ -32,6 +34,5 @@ struct Props {
 .disabled, .disabled .required { color: var(--colorNeutralForegroundDisabled, light-dark(#bdbdbd,#5c5c5c)); }
 
 /* The provider selects the physical alignment. Local dir orders the two spans. */
-.caption:dir(rtl), .caption.reverse { justify-content: flex-end; }
-.caption.reverse:dir(rtl) { justify-content: flex-start; }
+.caption.reverse { text-align: right; }
 </style>

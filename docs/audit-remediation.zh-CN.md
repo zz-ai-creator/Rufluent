@@ -1337,6 +1337,11 @@ Rufluent 35ed6b0。先核 1489 后的组合输入，按两个原因处理。各�
 
 - 先核验收工具。tools/reference/label_type.cjs 量取 .fui-Label 根盒及其计算行高。tools/label_type.py 原读文字子项，高度包含行距时两者碰巧相同。现在按 Label 角色、名称和列读取根盒，保留文字数量、精确行高、1 CSS px 边界和原图区域及整图的 1% 门槛。单测覆盖 19px 文字与 20px 行高、第二列、错误行高和缺失根盒。历史 4lm3axm6、7tm5qbem 两批各 28 框根盒与原取值逐项相同，原 28 项和 0 项记录保留。仅核对已有数据，未作为新通过。证据 type1392/labels1520/owners.json。
 
+- Ruvis 9b31f51。新增 inline-text-box=1。非替换文字盒沿用字形度量，行距参与行布局。原子行内项保留宽高。两侧留白按文字方向分配，处理多行首末片段。行内专项 33 项通过，全库 L3 共 34 阶段，跨配置累计 3317 过、123 忽略，严格 Clippy 通过。Ruvis/target/fix1388/inline1520/receipt.json SHA256 c331a87001a7ecb1913b6f6f85e14f3914741badf630ec3265808e4a0793cc83。
+- Ruvue 87793d1b 生成行内盒，视图升级 RVUI 11、IR 44。初版独立 Chrome 对照按方向、三字号、两种行高、行内与 flex、两倍率核实 48 框全同，整板峰 6。该板由初版 CLI bede672d 构建。组件中带换行和条件 span 的案例随后暴露 RV9001。5efe8d89 保留同一行的正文空格，将模板缩进和独立盒分开。原 16 个最小组合 8 例拒绝，修正后全部通过。后端契约 11、视图编解码 7、渲染器 2、严格 Clippy 通过。
+- Rufluent 正式消费 5efe8d89 / 9b31f51，清单 4bf68ba5，CLI 18f976b7。按提交核验 Ruvue 2917 份文件和 243 份 Ruvis 快照。重建库视图，RLabel 用行内 span 和物理文字对齐，保留本地方向与 Provider 方向的区别，不再借用 flex。原方向样例 editor-direction-bgdwmwk5 共 4 路 32 步 12 帧。108 个星号框逐项等于原参考，原 72 项清零。612 区、2268 条边对齐，平色峰 0，整图超 8 点 924 个位置未变。label-type-dxbszl2m 覆盖默认、自定义及重置字体 44 区，整图峰 1。两组首次和独立复算均无失败。RField 原 fields-web-cuBOqb 的 8 路 364 步、40 区通过，最大边差 0.0093842 CSS px。三个消费宿主各 7 项链接和 ICU 均核对。Ruvue/target/rf977/inline1520/receipt.json SHA256 70832edd36d53464757670b139db75b0a3a587b098d2db1b7136dacd7f966123。
+- 关联核查 RInfoLabel 时发现两类独立问题。info-9_a5h7vu 的 96 条分布在 32 个暗色视口及 Continue 和外扩区，起点为页面第 326 行。原 info.cjs 使用浏览器默认浅色系统偏好，info.jsx 显式传 webLight / webDark。原生把两个输入合并，单独设置 html 浅色不能覆盖深色系统偏好。撤回该实验，保留 info-1sp7pg28。工具按真实页面分别提供系统和 Provider 主题。在 64 帧中原 2841600 个超差位置清零，另有 72 个区域 1284 点新增，限于弹层打开后的前景，独立处理。
+
 ## 核对资料
 
 - 本地审计底稿在 `target/rust/integration932/audit1387/`。定向复验的 `archive/receipt.json`、`gallery/receipt.json`、`picker/`、`widgets/`、`drawer/`、`disclosure/` 和各轮日志均在 `fix1388/`。早期失败保留，未用诊断回算代替首次结果。
