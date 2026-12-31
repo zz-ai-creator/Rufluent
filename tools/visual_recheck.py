@@ -31,6 +31,7 @@ DIRECT = (
     "way_direction", "notice_direction", "tree_direction",
     "listbox_direction", "option_themes",
     "tag_picker_details", "picker_palette",
+    "tag_spacing", "tag_spacing_nodes", "picker_spacing",
     "tooltip_arrow", "tooltip_direction", "tooltip_reflow", "tooltips",
     "edge_direction", "badge_direction", "compound_direction", "split_direction", "icon_direction",
     "accordion", "fields", "images", "links", "listboxes", "selects", "sliders", "slider_themes", "switches",
@@ -133,6 +134,8 @@ def fixtures(workspace, folder, suite, capture):
         files.add(example / "popup.json")
     if suite == "accordion":
         files.update((example / "lifecycle.json", example / "src/Lifecycle.rv"))
+    if suite == "tag_spacing_nodes":
+        files.update((example / "src/Spacing.rv", Path("tools/reference/tag_spacing.jsx")))
     if suite in {"caret_inputs", "caret_textareas"}:
         files.add(example / "src/App.rv")
     if suite in {"editor_tabs", "picker_tabs", "select_tabs", "combobox_revision", "spin_precision"}:

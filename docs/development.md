@@ -2429,6 +2429,25 @@ you can test fallback focus repeatedly. Run `node tag_actions.cjs` from
 tools/reference and pass the absolute capture directory to
 `python -B tools/tag_actions.py $cli $renderer $capture` from the workspace.
 
+### Tag spacing and text boundaries
+
+Run both native comparisons against the same frozen Tag spacing capture.
+Keep the two reports separate. The first uses the original example with
+one text node per title. The second mirrors the two adjacent text nodes in
+each React size-prefixed title. It writes a derived template under
+`examples/tags/target/` and checks that removing the separators restores
+the original bytes. Neither comparison changes the visible labels, reference
+images, measurement regions or thresholds.
+
+```powershell
+python -B tools/tag_spacing.py $cli $renderer $tagCapture
+python -B tools/tag_spacing_nodes.py $cli $renderer $tagCapture
+python -B tools/picker_spacing.py $cli $renderer $pickerCapture
+```
+
+Each command accepts `--recheck <native-directory>` to score a saved run.
+Use the separate TagPicker capture for the third command.
+
 ## Announcement layout
 
 Run `node announcement_layout.cjs` in `tools/reference` and set `$ref` to the

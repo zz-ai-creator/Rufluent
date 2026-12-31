@@ -1363,6 +1363,12 @@ Rufluent 35ed6b0。先核 1489 后的组合输入，按两个原因处理。各�
 - 两组首次与独立离线复算的 cases 和 issues 全同。核对 2917 份 Ruvue 源码、243 份 Ruvis 快照、358 份消费输入及产物，两个实际宿主 69518b90、32232583 各 7 份链接、锁及 ICU。接口检查 260 项及 12 份指南通过。回执 Ruvue/target/rf977/hint1522/picker1523/receipt.json SHA256 f649a7c3aa1d72fd99aefeba84b03515be4ab9cda5566b654631a7b9fee5b662。
 - type1392/component-progress-1523.csv SHA256 fc1879a782566ec00cc5e2cc19a431443a6d820aff8396dcf4a4696b30dd7a37。累计专项通过 126，差异或单列 13，待按入口核对 121。此次新增 RTagPicker、RTagPickerControl、RTagPickerButton、RTagPickerInput 四项通过。保留普通标签和交互标签 4、色板 4、头像组 3、卡片与菜单各 1。未重编 Gallery，未执行联合验收。
 
+### 1524 相邻文字节点的双向对照
+
+- 原 1523 的 200 项归 Rufluent 比对样例。保留原整串入口、参考与评分。新工具 tools/tag_spacing_nodes.py 根据 1495 已验证的 18 处 React 标题边界，在忽略目录生成相邻文字节点。去分隔符后逐字节等于原模板，Details 仍为单段。不改组件、引擎或原评分规则。工具用例 2 项与离线复算工具 13 项通过。
+- 复用 tag-spacing-gv9a6fzj 的整串宿主。分段宿主 tag-spacing-nodes-so0bw618 仅新跑 4 路 128 步 20 帧，复用原 tag-spacing-web-3Dt6NJ，首次和复算均无差异项。两组核实真实链接各 7 份及 ICU。另用已存 tag-joined-control-web-R8ZbWM 交叉诊断。整串对整串、分段对分段各 880 个布局框边差均为 0，整图峰均为 4。Chrome 两种输入间的 12861 个超 8 点与 Rust 两种输入间、原始跨结构评分中的位置集合完全一致。反向错配为 12859 点，少 2 点。无字距或字号调整。
+- type1392/tag-nodes1524.json SHA256 32179dc7862a653bf7d8268ab0614f63d6e7c72decb705cf0405a3f5f3eb7904，共核 131 份文件。component-progress-1524.csv SHA256 a81c9c3c04ed46111a35aa47a40c5cbb2566d6fa32b3d7488922fe23dcdae724。保留 4 个入口的原始差异分类，不用新对照覆盖旧结论。累计专项通过 126，差异或单列 13，待按入口核对 121。
+
 ## 核对资料
 
 - 本地审计底稿在 `target/rust/integration932/audit1387/`。定向复验的 `archive/receipt.json`、`gallery/receipt.json`、`picker/`、`widgets/`、`drawer/`、`disclosure/` 和各轮日志均在 `fix1388/`。早期失败保留，未用诊断回算代替首次结果。
