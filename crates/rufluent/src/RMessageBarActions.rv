@@ -1,6 +1,5 @@
-<template><div class="messageActions" :class="{ reverse: fluent_dir === 'rtl', local: fluent_dir !== 'ltr' }"><slot/></div></template>
+<template><div class="messageActions"><slot/></div></template>
 <script lang="rust">
-struct Inject { fluent_dir: Option<String> }
 #[derive(Default)]
 struct State {}
 impl State {
@@ -8,6 +7,9 @@ impl State {
 }
 </script>
 <style scoped>
-.messageActions { grid-column: 3; grid-row: 1; display: flex; flex-direction: row; gap: 12px; padding-right: 12px; }
-.messageActions.reverse, .messageActions.local:dir(rtl) { padding-right: 0; padding-left: 12px; }
+.messageActions {
+  grid-column: 3; grid-row: 1; display: flex; flex-direction: row;
+  column-gap: var(--spacingHorizontalM, 12px);
+  padding-inline-end: var(--spacingHorizontalM, 12px);
+}
 </style>

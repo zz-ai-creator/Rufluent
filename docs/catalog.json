@@ -769,6 +769,7 @@
         "examples/menus/src/TriggerPairs.rv",
         "examples/menus/src/Wrapping.rv",
         "examples/messages/src/App.rv",
+        "examples/messages/src/Spacing.rv",
         "examples/messages/src/Update.rv",
         "examples/nav/src/App.rv",
         "examples/nav/src/Apps.rv",
@@ -1881,6 +1882,7 @@
         "examples/menus/src/Subtitles.rv",
         "examples/menus/src/TriggerPairs.rv",
         "examples/menus/src/Wrapping.rv",
+        "examples/messages/src/Spacing.rv",
         "examples/nav/src/App.rv",
         "examples/nav/src/Apps.rv",
         "examples/nav/src/Categories.rv",
@@ -2687,6 +2689,7 @@
     "RMessageBar": {
       "examples": [
         "examples/messages/src/App.rv",
+        "examples/messages/src/Spacing.rv",
         "examples/messages/src/Update.rv",
         "examples/themes/src/Status.rv",
         "examples/toast/src/NoticeColumn.rv",
@@ -2701,6 +2704,7 @@
       "examples": [
         "examples/menus/src/MessageActionColumn.rv",
         "examples/messages/src/App.rv",
+        "examples/messages/src/Spacing.rv",
         "examples/messages/src/Update.rv",
         "examples/split-buttons/src/MessageActions.rv",
         "examples/toast/src/NoticeColumn.rv"
@@ -2713,6 +2717,7 @@
     "RMessageBarBody": {
       "examples": [
         "examples/messages/src/App.rv",
+        "examples/messages/src/Spacing.rv",
         "examples/messages/src/Update.rv",
         "examples/themes/src/Status.rv",
         "examples/toast/src/NoticeColumn.rv",

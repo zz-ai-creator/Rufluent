@@ -1,0 +1,40 @@
+<template>
+  <window title="Message spacing" width="560px" height="376px">
+    <RFluentProvider class="page" :class="{ custom: step === 1 || step === 2 }" :dir="step >= 2 ? 'rtl' : 'ltr'">
+      <button class="advance" @click="next()">Next</button>
+      <RMessageBar layout="singleline">
+        <RMessageBarBody>Local files</RMessageBarBody>
+        <RMessageBarActions><RButton>Open</RButton><RButton>Sync</RButton></RMessageBarActions>
+      </RMessageBar>
+      <RMessageBar layout="multiline" intent="warning">
+        <RMessageBarBody>Review your files before the next backup.</RMessageBarBody>
+        <RMessageBarActions><RButton>Review</RButton><RButton>Retry</RButton></RMessageBarActions>
+      </RMessageBar>
+      <RMessageBar layout="multiline" intent="success">
+        <RMessageBarBody>All services are online.</RMessageBarBody>
+      </RMessageBar>
+      <RMessageBar layout="singleline" :hide-icon="true">
+        <RMessageBarBody>Local changes only.</RMessageBarBody>
+      </RMessageBar>
+    </RFluentProvider>
+  </window>
+</template>
+<script lang="rust">
+use rufluent::views::{RFluentProvider, RMessageBar, RMessageBarBody, RMessageBarActions, RButton};
+#[derive(Default)]
+struct State { step: i32 }
+impl State {
+    fn next(&mut self) { self.step = (self.step + 1) % 4; }
+}
+</script>
+<style scoped>
+.page { height: 100%; display: flex; flex-direction: column; gap: 16px; padding: 16px; box-sizing: border-box; }
+.advance { align-self: center; width: 96px; height: 32px; }
+.page.custom {
+  --spacingHorizontalS: 14px;
+  --spacingHorizontalM: 20px;
+  --spacingVerticalS: 13px;
+  --spacingVerticalMNudge: 16px;
+  --spacingVerticalM: 25px;
+}
+</style>

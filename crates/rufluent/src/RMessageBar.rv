@@ -1,6 +1,6 @@
 <template>
   <div :id="bar_id" class="message" @animationend.self="finished($event.animationName)" role="group" :aria-labelledby="title_id" :data-intent="intent"
-    :class="{ reverse: fluent_dir === 'rtl', local: fluent_dir !== 'ltr', square: shape === 'square', multiline: multiline, exiting: exiting, entering: entering, initial: initial }">
+    :class="{ square: shape === 'square', multiline: multiline, exiting: exiting, entering: entering, initial: initial }">
     <div v-if="!hide_icon" class="symbol" aria-hidden="true">
       <slot name="icon">
         <svg viewBox="0 0 20 20"><path fill="currentColor" :d="glyph"/></svg>
@@ -11,7 +11,7 @@
   </div>
 </template>
 <script lang="rust">
-struct Inject { message_animate: Option<String>, fluent_dir: Option<String> }
+struct Inject { message_animate: Option<String> }
 enum Emit { Exited }
 struct Props {
     exiting: Option<bool>, appearing: Option<bool>,
@@ -110,12 +110,17 @@ fn glyph(props: &Props) -> String {
 <style scoped>
 .message {
   display: grid; grid-template-columns: auto 1fr auto auto; grid-template-rows: 1fr;
-  align-items: center; box-sizing: border-box; min-height: 36px; padding-left: 12px;
+  align-items: center; box-sizing: border-box; min-height: 36px;
+  padding-inline-start: var(--spacingHorizontalM, 12px);
   white-space: nowrap; border: 1px solid var(--colorNeutralStroke1, light-dark(#d1d1d1,#666666)); border-radius: 4px;
   background: var(--colorNeutralBackground3, light-dark(#f5f5f5,#141414));
 }
 .square { border-radius: 0; }
-.symbol { grid-column: 1; grid-row: 1; display: flex; align-items: center; margin-right: 8px; color: var(--colorNeutralForeground3, light-dark(#616161,#adadad)); }
+.symbol {
+  grid-column: 1; grid-row: 1; display: flex; align-items: center;
+  margin-inline-end: var(--spacingHorizontalS, 8px);
+  color: var(--colorNeutralForeground3, light-dark(#616161,#adadad));
+}
 svg { width: 20px; height: 20px; }
 .message[data-intent="success"] { background: var(--colorStatusSuccessBackground1, light-dark(#f1faf1,#052505)); border-color: var(--colorStatusSuccessBorder1, light-dark(#9fd89f,#107c10)); }
 .message[data-intent="success"] .symbol { color: var(--colorStatusSuccessForeground1, light-dark(#0e700e,#54b054)); }
@@ -123,11 +128,17 @@ svg { width: 20px; height: 20px; }
 .message[data-intent="warning"] .symbol { color: var(--colorStatusWarningForeground3, light-dark(#bc4b09,#f98845)); }
 .message[data-intent="error"] { background: var(--colorStatusDangerBackground1, light-dark(#fdf3f4,#3b0509)); border-color: var(--colorStatusDangerBorder1, light-dark(#eeacb2,#c50f1f)); }
 .message[data-intent="error"] .symbol { color: var(--colorStatusDangerForeground1, light-dark(#b10e1c,#dc626d)); }
-.multiline { grid-template-columns: auto 1fr auto; align-items: start; padding-top: 10px; white-space: normal; }
-.reflowSpacer { grid-column: 1 / 4; grid-row: 2; margin-bottom: 8px; }
-.multiline :deep(.messageActions) { grid-row: 2; grid-column: 1 / 4; justify-content: flex-end; margin-top: 10px; margin-bottom: 8px; }
-.message.reverse, .message.local:dir(rtl) { padding-left: 0; padding-right: 12px; }
-.message.reverse .symbol, .message.local:dir(rtl) .symbol { margin-right: 0; margin-left: 8px; }
+.multiline {
+  grid-template-columns: auto 1fr auto; align-items: start; white-space: normal;
+  padding-top: var(--spacingVerticalMNudge, 10px);
+}
+.reflowSpacer { grid-column: 1 / 4; grid-row: 2; margin-bottom: var(--spacingVerticalS, 8px); }
+.multiline :deep(.messageActions) {
+  grid-row: 2; grid-column: 1 / 4; justify-content: flex-end;
+  margin-top: var(--spacingVerticalMNudge, 10px);
+  margin-bottom: var(--spacingVerticalS, 8px);
+  padding-inline-end: var(--spacingVerticalM, 12px);
+}
 @keyframes messageExit {
   from { opacity: 1; }
   to { opacity: 0; }
