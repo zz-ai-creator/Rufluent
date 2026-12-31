@@ -1756,6 +1756,13 @@ type1392/lib566/proof.json SHA256 41a7b1e5bb5f9dec2d9b0e001a20414f5b330171c37d82
 - tools/click_timing_audit.py 改为回读带摘要的批量轨迹，核完整宿主记录相同、有单路副本时逐字段核同，拒绝同路径不同产物。5 项测试通过。历史卡片、单选表头、单选组 216 对截图和原 click580 记录除新增宿主摘要外逐字段一致，原 4、36、12 条不变。历史链接仍依原回执。
 - 原相邻节点宿主 b2c952d1…，app.exe SHA256 3a695ec481e1911c3c1a4e1b6ffc74d67dfbf34e1050ed78771a44dab938b46b。仅追加 --choice --adjacent-history --separate-clicks，card-choice-single-nodes-c9nl13uq 4 路 952 步 72 帧首次和独立复算通过，核实际链接和 ICU。对 1580 同源连续组 932 步，仅 20 个等待不同，其余动作及每步结果逐字段相同。仅各档索引 15 的 Rejected 变化，范围均为 CSS [32,172,85,192)。原 4 帧两种外沿 8 项保留。与记录行分段相互独立，不将双条件对照计作原组通过。type1392/timing602.json SHA256 cf7455ed314aff338d91da62add66dc37ac6b0bdcda74e12517713dba9ac07ab。
 
+### 1582 公开内容槽与视觉专项分列
+
+- tools/slot_inventory.py 只读 Fluent 9.75.0 本地公开声明文档、docs/catalog.json、docs/contracts.json，用 Python 建立名称索引，不运行前端脚本或编译器。命令 python -B tools/slot_inventory.py 输出 JSON，包含每份资料的哈希。3 项纯文本工具测试通过。type1392/slots603.json SHA256 915c63aa87c630bb672f138b13703a28a43eb01e557c18ef859b8239f67be6bb。
+- 256 个 React 入口中 169 个查到同名 Slots 声明，87 个需另查组合或别名，另 4 个 Rust 扩展单列。按组件计，扣除根与普通布尔状态后，60 个字段有同名槽，17 个有同名输入，12 个动画字段暂缓。余 116 个名称分布在 57 个入口，需核对默认槽、组件组合和内置结构。57 个中 48 个已有专项通过、9 个在 26 个差异或保留入口内。无同名接口不等于缺陷，同名也未证明行为等价。112 个仅表示没有剩余非动画名称，不能据此认定功能齐全。
+- 首批人工核查归 Rufluent。树行 main 由默认槽承载，selector 和 expandIcon 有默认结构，未开放等价自定义入口。普通树行缺 iconBefore、iconAfter，普通和人物行均缺 aside、actions，后续需验证尾部互斥、动作焦点和可见性。RTableHeaderCell 已有 aside，RDataGridHeaderCell 尚无，两者排序按钮都属内部结构。RInput 和 RSearchBox 有内部输入框，但缺少公开的 contentBefore、contentAfter。RCard 内置选择框，不能按 checkbox 名称直接判定缺少选择行为。
+- MI 集成冻结期间不改公开接口。恢复后优先按同根因成组核对输入框内容槽、表头尾部与树行操作，保留各自默认布局、键盘及无障碍反例。专项累计 234/260 不变。
+
 ## 核对资料
 
 - 本地审计底稿在 `target/rust/integration932/audit1387/`。定向复验的 `archive/receipt.json`、`gallery/receipt.json`、`picker/`、`widgets/`、`drawer/`、`disclosure/` 和各轮日志均在 `fix1388/`。早期失败保留，未用诊断回算代替首次结果。
