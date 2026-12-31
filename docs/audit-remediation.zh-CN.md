@@ -1940,6 +1940,14 @@ type1392/lib566/proof.json SHA256 41a7b1e5bb5f9dec2d9b0e001a20414f5b330171c37d82
 - ed784.json 仅作位移诊断。16 个大号聚焦态的 kg 低 1 CSS px。Fluent useInputStyles 的根层居中、内容层 display:flex 未设居中。忽略目录 examples/themes/target/diag785 从 diag771 仅去掉两个探针内容容器的 align-items:center，保留外框居中。未增加偏移，未改共享契约或 Gallery。
 - editor-content-qusdw48r 实链 86060baa367f8491954f754c6a7593ae，四档 464 步 68 帧，原 2856 框和新增 1728 框边差均 0。330→278，无新增，减少 32 条尾部及 20 条相交外框记录。仅 16 帧 RGB 变化且全部位于大号聚焦搜索框尾部原区，12 区峰 1、4 区峰 2。type1392/ed786.json SHA256 0610ef00295258bf8e4a6408e8411a06dd491b9d301246feef4fb2825d207b1f。余 278 条均为像素，含 34 条默认放大镜。保留全部原记录，隔离实验不计主线通过。
 
+### 1614 输入框聚焦前后像素归因
+
+按 1613 的原始 68 帧离线复核，50 帧含 278 条超限记录。全帧通道差超过 8 的像素共 29170，逐失败框相加为 68910，按帧及坐标去重为 25113。重叠框仍各自按原门槛判定。大号搜索前图标 34 条，其中 10 条在无焦点时出现，其余 24 条在其他行聚焦时出现。
+
+其余 244 条在同主题、倍率、方向的无焦点对应区域均通过，聚焦小号自定义搜索时出现 190 条，中号 54 条。Chrome 的彩边像素数均下降，206 条原生彩边数不变且相对无焦点无超 8 变化，38 条双方变化位置不同。保留图标与文字交叠记录。归入 Ruvis 焦点与相邻文字合成待证，尚无产品修复结论。
+
+工具 `tools/editor_focus_audit.py` 与独立复算一致，编辑器工具单测 7 项通过。证据 `target/rust/integration932/type1392/ed792.json` SHA256 `567c5a5845ba317d73ace88e82d05d86bc3904194142796c242e0d70134121a8`。未重编 Gallery。
+
 ## 核对资料
 
 - 本地审计底稿在 `target/rust/integration932/audit1387/`。定向复验的 `archive/receipt.json`、`gallery/receipt.json`、`picker/`、`widgets/`、`drawer/`、`disclosure/` 和各轮日志均在 `fix1388/`。早期失败保留，未用诊断回算代替首次结果。

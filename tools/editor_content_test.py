@@ -4,10 +4,42 @@ from PIL import Image
 
 from editor_content import NAMES, check_state, content_layout, parts, pixel_parts
 from editor_content_reference import KINDS, SIZES, check_content_geometry
+from editor_focus_audit import audit_frame, compare_rest
+from gallery_pixels import regions
 from theme_regions import exact_pixels
 
 
 class EditorContentTest(unittest.TestCase):
+    def test_focus_audit_counts_overlapping_failures_once_per_pixel(self):
+        white = Image.new("RGB", (30, 30), "white")
+        host = white.copy()
+        host.putpixel((10, 10), (246, 255, 255))
+        host.putpixel((11, 10), (247, 255, 255))
+        box = [10, 10, 5, 5]
+        row = dict(name="small-plain", box=box, input=dict(box=box), focused=False)
+        zones = [dict(name="viewport", box=[0, 0, 30, 30])]
+        zones.extend(dict(name=k, box=box) for k in ("small-plain", "small-plain/input"))
+        diff = Image.new("L", white.size)
+        diff.putpixel((10, 10), 9)
+        diff.putpixel((11, 10), 8)
+        metrics = dict(exact={z["name"]: [1, 9] for z in zones[1:]},
+                       expanded=regions(dict(regions=zones), diff))
+        args = ([white, host], [white, white], 1, dict(rows=[row]), metrics, "sample")
+        records, stats = audit_frame(*args)
+        self.assertEqual(len(records), 2)
+        self.assertEqual(stats, dict(uniqueOver8=1, fullOver8=1, summedOver8=2))
+        metrics["exact"]["small-plain"] = [0, 0]
+        with self.assertRaisesRegex(ValueError, "Exact score"):
+            audit_frame(*args)
+
+    def test_focus_audit_separates_color_and_position_changes(self):
+        gray = Image.new("RGB", (2, 1), (96, 96, 96))
+        lcd = gray.copy()
+        lcd.putpixel((1, 0), (80, 96, 110))
+        self.assertEqual(compare_rest([gray, lcd], [lcd, lcd], [0, 0, 2, 1]),
+                         dict(webColor=[1, 0], hostColor=[1, 1], webChanges=1,
+                              hostChanges=0, restOver8=0))
+
     def test_content_order_and_suffix_are_independent_of_paint_order(self):
         def node(template, tag, x, w, role=None, label=None, text=None):
             return dict(template=template, type=tag, role=role, label=label, text=text,
