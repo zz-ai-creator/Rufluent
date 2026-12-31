@@ -1826,6 +1826,12 @@ type1392/lib566/proof.json SHA256 41a7b1e5bb5f9dec2d9b0e001a20414f5b330171c37d82
 - Input 未放内容一侧由输入框承载 8/12/18px。放内容一侧的外框为 6/10/12px，间隙与输入框内距各 2/2/6px。自定义时未放内容一侧 12/18/28px，放内容时外框 10/14/18px，间隙与内距各 5/5/10px。SearchBox 尾部自定义内容与清除控件共享容器，失焦容器 0×0 且裁剪。首次工具错误假设清除控件始终正方形、大号间隙与中号同值，查明失焦清除控件宽度保留但高度为零，大号用 spacingHorizontalSNudge。仅修正工具假设，原始资料未变。
 - 参考 target/rust/editor-content-web-bhFikj，type1392/editor657.json 保存 72 份输入摘要，SHA256 70e20618fb312296e6b700738677a9051dd363db21a07b5a04d9286f7e7c9ebc。解冻后需补原生槽位和真实宿主对照，另验清除及键盘交互。本轮无组件通过结论，不涉及动画、脚本引擎测试或 Gallery。
 
+### 1594 输入类组件内部区域验收
+
+- tools/editor_content.py 使用 1593 的归档参考及 themes 包 Rust 独立入口，参数为 CLI、渲染器、参考目录及 --source 路径。按组与 input 的同名标签分别配对，核值、禁用、焦点与首尾恢复。布局框计外层和输入框，内容及清除图形另验框内像素和 +4px 区域。失焦裁剪至零的搜索尾部不造虚拟正面积，其所在控件和视口仍全量评分。未把像素区当作独立布局框。
+- 68 帧的计划含 464 步、2856 个布局框，含视口共 4652 个区域。仅用空白差图自检，在 48 个可见清除区域各注入 4×4 CSS px、差值 9 的错误，整窗均未超限，局部原框与扩区均识别。工具 3 项覆盖焦点、输入值、禁用、重名与缺件、裁剪及阈值。type1392/ed661.json SHA256 d7dd2cb07dd39d9b1bd1ad73ffa49f5030a142a5eeb5b164b767abdb46267177。
+- 共用 theme_regions.py 的框内计分提取为 exact_pixels，原判据不变。对 1590 既有归档复算，tag660.json 与 tag641.json 逐字节一致。尚未采集新槽位的 Rust 控件，不计通过，未构建 Gallery。
+
 ## 核对资料
 
 - 本地审计底稿在 `target/rust/integration932/audit1387/`。定向复验的 `archive/receipt.json`、`gallery/receipt.json`、`picker/`、`widgets/`、`drawer/`、`disclosure/` 和各轮日志均在 `fix1388/`。早期失败保留，未用诊断回算代替首次结果。

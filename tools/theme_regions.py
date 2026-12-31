@@ -11,8 +11,16 @@ def edges(box):
     return x, y, x + w, y + h, w, h
 
 
+def exact_pixels(diff, scale, box):
+    x, y, w, h = box
+    rect = tuple(round(v * scale) for v in (x, y, x+w, y+h))
+    crop = diff.crop(rect)
+    over = sum(crop.histogram()[9:])
+    return [over, crop.getextrema()[1]], over * 100 > crop.width * crop.height
+
+
 def score(matrix, result, key, scale, source, actions, frames, *, size, find_parts, probes,
-          extra_regions=None, transformed=(), margin_probes=None):
+          extra_regions=None, transformed=(), margin_probes=None, pixel_parts=None):
     steps = result["steps"]
     assert result["behavior"] == "rust" and not result["requiresVm"]
     assert len(steps) == len(actions) and all(s["ok"] for s in steps)
@@ -30,7 +38,6 @@ def score(matrix, result, key, scale, source, actions, frames, *, size, find_par
         parts = find_parts(trees[web.name])
         for row in rows:
             name = row["name"]
-            x, y, w, h = row["box"]
             # getBoundingClientRect includes CSS transforms, layoutBounds does not.
             field = "bounds" if name in transformed else "layoutBounds"
             actual = parts[name][field]
@@ -43,12 +50,20 @@ def score(matrix, result, key, scale, source, actions, frames, *, size, find_par
             zones.append(dict(name=name, box=row["box"], probes=probes(row)))
             if margin_probes:
                 zones[-1]["marginProbes"] = margin_probes(row)
-            rect = tuple(round(v * scale) for v in (x, y, x+w, y+h))
-            crop = diff.crop(rect)
-            over = sum(crop.histogram()[9:])
-            metrics["exact"][name] = [over, crop.getextrema()[1]]
-            if over * 100 > crop.width * crop.height:
-                issues.append([web.stem, name, "pixels", over])
+            values, flagged = exact_pixels(diff, scale, row["box"])
+            metrics["exact"][name] = values
+            if flagged:
+                issues.append([web.stem, name, "pixels", values[0]])
+        if pixel_parts:
+            for zone in pixel_parts(rows):
+                name = zone["name"]
+                if name in metrics["exact"]:
+                    raise ValueError(f"Duplicate pixel area {name}")
+                zones.append(zone)
+                values, flagged = exact_pixels(diff, scale, zone["box"])
+                metrics["exact"][name] = values
+                if flagged:
+                    issues.append([web.stem, name, "pixels", values[0]])
         if extra_regions:
             zones.extend(extra_regions(rows))
         metrics["expanded"] = regions(dict(regions=zones, scale=scale), diff)
