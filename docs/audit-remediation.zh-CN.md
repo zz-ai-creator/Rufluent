@@ -1622,6 +1622,14 @@ Chrome 独立静止 HTML 对照，52 图 208 行。保留阴影、固定全屏�
 
 因此不能按高度、倍率或单一滚动属性切换文字模式。Ruvis 后续应使独立滚动实底与祖先分层共同参与文字判定，保留 1560 的原宿主阴影反例。仅采静止终态，未修产品、未替换真实参考。target/rust/integration932/type1392 下 cross562、fixed562、factor562、pair562、frame562 及 verify562.py，frame562/audit.json SHA256 81d435962227dd7bc9f3c468b1b1ba9ea9d46c670eae5940e9e4384ef1c2b035。
 
+### 1562 嵌套主题的抽屉样式计算预算
+
+只读核对 Ruvue 3f67ed97。emit.rs 将实际级联计算限制为 8192，展开查找表另限 32768 行。style.rs 的 CascadeMemo::for_node 遇到携带关键帧的声明会拒绝整个节点，且缓存键区分偏好位。1549 两份 RV9001 均在计算上限处退出，日志中的父样式数仅表示出错分组，不能直接当成全表实测值。
+
+以 RInlineDrawer 和 RNavDrawer 的 32 条声明块按源码顺序枚举 576 组合、双向、两档偏好。192 个未命中进入或退出规则的组合在同方向下命中序列完全相同，384 个组合会改变时长声明，必须分开。若四组为两主题乘两档偏好，同主题父 ID 集合稳定且每组 4 个，保留 9216 行只复用相同父级的无关偏好计算，预计工作量 7680。每组 16 个的反例仍需 30720 次、36864 行，不能按此模型直接准入。须先实读分组及投影，排除继承的动画输入、条件关键帧和不同后代路径，不更改两道上限。
+
+target/rust/integration932/type1392/budget563.py、budget563/matrix.json、proof.json（SHA256 f339208a4fb6a866cf75e782580be3759f1e319a82c99d97c368505de3856b6e）。provider549.patch 在忽略区恢复的两个 Git 对象与补丁一致，未按历史运行文件哈希认定具体分组。仅静态分析，未编译或核验动画。原暗色 528 项待修。
+
 ## 核对资料
 
 - 本地审计底稿在 `target/rust/integration932/audit1387/`。定向复验的 `archive/receipt.json`、`gallery/receipt.json`、`picker/`、`widgets/`、`drawer/`、`disclosure/` 和各轮日志均在 `fix1388/`。早期失败保留，未用诊断回算代替首次结果。
