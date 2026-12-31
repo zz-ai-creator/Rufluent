@@ -1,4 +1,5 @@
 """Replay the stable Fluent MessageBar recordings and retain strict differences."""
+from context_regions import context_bounds
 import hashlib
 import json
 from pathlib import Path
@@ -151,7 +152,7 @@ def compare(job, inputs, data):
                     if error > 1:
                         report["issues"].append([key,i,name,"flat",error])
             for pad in ([0,4] if row["part"] == "button" else [0]):
-                crop = diff.crop(tuple(round(v*scale) for v in (x-pad,y-pad,r+pad,bottom+pad)))
+                crop = diff.crop(context_bounds(diff.size, scale, (x, y, r, bottom), pad))
                 over = sum(crop.histogram()[9:])
                 assert crop.width and crop.height
                 label = f"{name}+{pad}"

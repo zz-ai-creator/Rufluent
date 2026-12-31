@@ -1726,6 +1726,13 @@ type1392/lib566/proof.json SHA256 41a7b1e5bb5f9dec2d9b0e001a20414f5b330171c37d82
 - 对 87e2fc7 与修订工具使用相同原始截图、轨迹离线重算。卡片 56 帧、连续与分隔点击各 72 帧，新增 800 区。连续点击原 4 处 Rejected 在两种外沿均超限，各档点数分别为 1060、4240、988、3788，原项和新项分别保存，共用同一批失败帧。分隔点击与普通卡片均无差异。拆分按钮 60 帧保留 3 处平色差异。复合按钮方向 20 帧及菜单两组 316 帧评分前后逐字段一致，均无超限。
 - type1392/crop591.json、crop592.json 分别为 96c27de8…、170affc0…。focus_margin_test.py 3 项、visual_menu_test.py 46 项通过。其余接入点仅做语法检查。本轮不计作新宿主验收，未更改累计组件数。
 
+### 1577 方向布局和标签的可见控件检查
+
+- 统一直接评分与 gallery_pixels.regions 的输入要求。4 CSS px 外沿可被截图裁切，但控件本体必须至少有一个可见物理像素。仅外沿可见也报错。四类方向、搜索、标签页、消息、主题和标签共 9 个入口接入。标签保留原 0/3px 和整图检查，另加 4px。
+- 对 f4d8850 离线比较，flow、choice、tag 两组及 editor 一组共 60 帧结果相同，保留 tag-direction-90orhnpl 原 36 项。另一个 editor-direction-c01gndl9 在修订前后都于 light-1 的 geometry 角色及展开状态断言中止，不计入通过。见 type1392/crop593.json SHA256 0c10be02…。
+- 标签 5 组按参考五连哈希及全部既存逐区数据匹配，每组唯一。320 帧新增 7416 个 4px 区，其中 tags-o_fvrnv5 有 93 个超限，逐项均在该原始记录同帧同控件既有失败中，另四组 5128 区无超限。未将归档重算视为当前组件验收。type1392/tag594.json SHA256 c32f2696…。
+- 焦点边距 4 项、Gallery 离线像素工具 9 项、上下文相关 13 项通过。未启动 Gallery，未改底层主线或共享契约。
+
 ## 核对资料
 
 - 本地审计底稿在 `target/rust/integration932/audit1387/`。定向复验的 `archive/receipt.json`、`gallery/receipt.json`、`picker/`、`widgets/`、`drawer/`、`disclosure/` 和各轮日志均在 `fix1388/`。早期失败保留，未用诊断回算代替首次结果。

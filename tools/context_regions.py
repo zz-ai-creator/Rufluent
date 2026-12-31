@@ -35,6 +35,10 @@ def context_bounds(size, scale, edges, pad):
         round(v * scale) for v in (left - pad, top - pad, right + pad, bottom + pad)
     )
     if pad == 4:
+        # A visible sliver of padding alone is not evidence of a visible control.
+        l, t, r, b = (round(v * scale) for v in edges)
+        if max(0, l) >= min(size[0], r) or max(0, t) >= min(size[1], b):
+            raise ValueError(f"Region outside the screenshot: {edges}")
         # Don't dilute the 1% budget with padding outside the screenshot.
         x0, y0 = max(0, x0), max(0, y0)
         x1, y1 = min(size[0], x1), min(size[1], y1)

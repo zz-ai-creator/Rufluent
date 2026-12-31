@@ -1,4 +1,5 @@
 """Run native tags against stable React frames and Chromium AX records."""
+from context_regions import context_bounds
 import hashlib
 import json
 from pathlib import Path
@@ -125,9 +126,8 @@ def compare(data, key, scale, states, steps, checks):
         for j,box in enumerate(state["boxes"]):
             x,y,right,bottom = edges(box)
             zones.append(dict(name=str(j), box=[x,y,right-x,bottom-y], probes=[]))
-            for pad in (0,3):
-                crops[f"{j}+{pad}"] = diff.crop(tuple(round(v*scale) for v in
-                    (x-pad,y-pad,right+pad,bottom+pad)))
+            for pad in (0, 3, 4):
+                crops[f"{j}+{pad}"] = diff.crop(context_bounds(diff.size, scale, (x, y, right, bottom), pad))
         results = metrics["regions"][i] = {}
         for name,region in crops.items():
             over = sum(region.histogram()[9:])

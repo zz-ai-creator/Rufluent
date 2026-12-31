@@ -1,4 +1,5 @@
 """Compare provider and local direction using four profiles in one native matrix."""
+from context_regions import context_bounds
 import json
 from PIL import Image, ImageChops
 from visual_matrix import VisualMatrix, digest, static_template_order
@@ -110,7 +111,7 @@ def compare(matrix, result, key, source, states, scale, actions):
                 if any(d > 1 for _, d in bounds):
                     issues.append([key, i, j, k, "bounds", bounds])
                 x, y, w, h = [row["box"][f] for f in ("x","y","width","height")]
-                crop = diff.crop(tuple(round(t*scale) for t in (x-4,y-4,x+w+4,y+h+4)))
+                crop = diff.crop(context_bounds(diff.size, scale, (x, y, x+w, y+h), 4))
                 count, area = sum(crop.histogram()[9:]), crop.width * crop.height
                 zone = editor_region(f"{j+1}.{k+1} {row['name']}", [x, y, w, h], scale, k >= 3)
                 probes = zone["marginProbes"] + zone["probes"]

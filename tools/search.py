@@ -1,4 +1,5 @@
 """Compare SearchBox on the Rust renderer with frozen Chromium states."""
+from context_regions import context_bounds
 import hashlib
 import json
 from pathlib import Path
@@ -110,7 +111,7 @@ def compare(key, scale, steps):
                 assert clear["disabled"] == (field["disabled"] or field["readOnly"])
                 geometry(i, name+" clear", nodes[j+2]["layoutBounds"], field["icons"][1])
             x,y,right,bottom = edges(field["root"])
-            regions[name] = diff.crop(tuple(round(n*scale) for n in (x-4,y-4,right+4,bottom+4)))
+            regions[name] = diff.crop(context_bounds(diff.size, scale, (x, y, right, bottom), 4))
         for name, region in regions.items():
             over = sum(region.histogram()[9:])
             frame[name] = [over, region.getextrema()[1]]

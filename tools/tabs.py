@@ -1,4 +1,5 @@
 """Replay the same navigation and activation sequence against the public Rust package."""
+from context_regions import context_bounds
 import hashlib
 import json
 from pathlib import Path
@@ -137,7 +138,7 @@ def compare(theme, scale):
                     report["issues"].append([sample, i, "indicator", delta])
             if row["focused"]:
                 # The Fluent focus shadow extends outside the border box.
-                focus = diff.crop(tuple(round(n * scale) for n in (x-4, y-4, x+w+4, y+h+4)))
+                focus = diff.crop(context_bounds(diff.size, scale, (x, y, x+w, y+h), 4))
                 focus_over = sum(focus.histogram()[9:])
                 rows[-1]["focusOver"] = focus_over
                 if focus_over > focus.width * focus.height * .01:

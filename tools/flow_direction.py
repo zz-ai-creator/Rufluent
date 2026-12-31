@@ -1,4 +1,5 @@
 """Compare provider and local direction using four profiles in one native matrix."""
+from context_regions import context_bounds
 import json
 from PIL import Image, ImageChops
 from visual_matrix import VisualMatrix, digest
@@ -115,7 +116,7 @@ def compare(matrix, result, key, source, states, scale, actions):
             for k, row in enumerate(rows):
                 assert row["direction"] == [state["direction"], "ltr", "rtl"][j]
                 x, y, w, h = [row["box"][f] for f in ("x","y","width","height")]
-                crop = diff.crop(tuple(round(t*scale) for t in (x-4,y-4,x+w+4,y+h+4)))
+                crop = diff.crop(context_bounds(diff.size, scale, (x, y, x+w, y+h), 4))
                 count, area = sum(crop.histogram()[9:]), crop.width * crop.height
                 probes = [[x+1, y-2], [x+w-1, y+h+2]]
                 # A min-content grid track can extend outside its field. Check the
@@ -123,7 +124,7 @@ def compare(matrix, result, key, source, states, scale, actions):
                 for part in row["parts"]:
                     bx, by, bw, bh = (part["box"][axis] for axis in ("x", "y", "width", "height"))
                     if part["name"] == "fui-Input":
-                        region = diff.crop(tuple(round(t*scale) for t in (bx-4, by-4, bx+bw+4, by+bh+4)))
+                        region = diff.crop(context_bounds(diff.size, scale, (bx, by, bx+bw, by+bh), 4))
                         overflow = sum(region.histogram()[9:])
                         if overflow*100 > region.width*region.height:
                             issues.append([key, i, j, k, "input", overflow])
