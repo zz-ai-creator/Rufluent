@@ -2074,6 +2074,18 @@ tree866 以 reset-pointer.json 为底，保留全部原断言。双倍率各 48 
 
 type1392/mode865.py、mode866.py、sc868.py，span860/modality.json SHA256 183bd6e65e236f5c8fc4daab0b7f990613c13b28faff032276a7b87c74324184。以上共 192 步是隔离验证，不代替正式主线验收。
 
+### 1632 MI 主线依赖与选项圆角
+
+03fe581 同步本地 Ruvue 72d853de702bb2607e97beade215d3f65ec095a0 和 Ruvis 1912791cfa2239a372c2cc13c7cb10d93dad225a，243 文件逐项核同，Cargo.lock 已能锁定解析。type1392/mi874/verify.log、CLI 158feb87897d32110f44f62b354ddc2e072976489cfa5eeaa6b0ffd5394f33b2，按新主线独立准备库。未重编 Gallery。原隔离候选 lib809、span860 仅核补丁可应用，未计作新点通过。
+
+ea9200b 让 ROption 焦点边框、行背景、多选框和 Dropdown、Combobox 弹层读取对应 Medium 或 Small 圆角。examples/themes/target/opt874/v2、opt875/v2 两宿主及实际链接已核。默认与零圆角两列、双倍率，6 个焦点环、4 个弹层、2 个悬停背景和 2 个选择框原 14 项变 0，16 帧角色、布局和焦点相同。op876.py 的左 300px 整带对照有差异，原件保留。op877.py、op881.py 复算，只有右列两个弹层打开的四帧涉及左带，变化起点 x296，默认列终点 x270；左带 1× 各 296、2× 各 1184 个点变化。不能称整带无差。默认列独立打开及悬停的四场两倍率左带均完全相同。opt869 初稿在 Dropdown 上误用 multiselect 报 RV9001，Fluent DropdownProps 继承 SelectionProps 的多选功能单列待实现。
+
+### 1633 移除插槽审计对已安装声明文件的依赖
+
+三仓 Git 跟踪文件未见 TS、TSX、MTS、CTS、tsconfig 或 tsbuildinfo。audit883.py 按三仓 14 份 Cargo 锁、1389 份 rv 模板、Windows x86_64 MSVC 离线锁定图（111、203、187 包）与上述两个宿主的锁核对，未见 TS 编译器或脚本 VM 依赖。deps883.json SHA256 7a036478066687d3632f2b627ec4418b9197dca59f9cd6826643b78c6f13699d。全平台离线解析 Rufluent 缺少 android-activity 0.6.2，不宣称全平台实测。Ruvue 使用 oxc_parser 处理模板表达式，非 TS 执行引擎。
+
+tools/reference/fluent-slots.json 记录 React 9.75.0 的 56 份公开资料版本与摘要，组件行依次为所属包、声明基名、公开字段。升级时用 slot_reference.extract 对公开文本提取事实，不从 Rust 契约反推。slot_inventory 只读 JSON、Rust 组件与参考锁，不需安装前端包。audit880.py 在无 node_modules 的独立目录比对 256 项及全部分类与原结果相同，17 个插槽工具测试通过。保留 React 对照工具的第三方依赖、历史证据和 typescript 分支。
+
 ## 核对资料
 
 - 本地审计底稿在 `target/rust/integration932/audit1387/`。定向复验的 `archive/receipt.json`、`gallery/receipt.json`、`picker/`、`widgets/`、`drawer/`、`disclosure/` 和各轮日志均在 `fix1388/`。早期失败保留，未用诊断回算代替首次结果。

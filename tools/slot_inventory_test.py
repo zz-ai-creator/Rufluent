@@ -1,10 +1,44 @@
-"""Unit tests for the offline slot inventory, using only in-memory text."""
+"""Offline inventory tests with no installed frontend packages."""
+import json
+from pathlib import Path
+import tempfile
 import unittest
 
-from slot_inventory import forwarding_candidates, resolve_slots, slot_names
+from slot_inventory import forwarding_candidates, inventory
+from slot_reference import extract, resolve_slots, slot_names
 
 
 class SlotInventoryTest(unittest.TestCase):
+    def test_versioned_reference_without_installed_packages(self):
+        packages = {
+            "react-components": ("1", b"import { ItemSlots } from '@fluentui/react-item';"),
+            "react-item": ("2", b"declare type ItemSlots = {\n    icon?: Slot<'i'>;\n};"),
+        }
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            docs = root / "docs"
+            docs.mkdir()
+            ref = root / "tools/reference"
+            ref.mkdir(parents=True)
+            (docs / "catalog.json").write_text(json.dumps({
+                "react": "1", "publicEntries": {"Item": "Item.rv"}}))
+            (docs / "contracts.json").write_text(json.dumps({"components": {
+                "RItem": {"slots": ["icon"], "inputs": [], "source": "crates/rufluent/Item.rv"}}}))
+            lock = {"node_modules/@fluentui/" + key: {"version": release}
+                    for key, (release, _) in packages.items()}
+            (ref / "package-lock.json").write_text(json.dumps({"packages": lock}))
+            index = extract(["Item"], packages)
+            path = ref / "fluent-slots.json"
+            path.write_text(json.dumps(index))
+            self.assertEqual(inventory(root)["entries"]["RItem"]["sameSlot"], ["icon"])
+            index["packages"]["react-item"][0] = "3"
+            path.write_text(json.dumps(index))
+            with self.assertRaisesRegex(ValueError, "Invalid reference package"):
+                inventory(root)
+            path.write_text(json.dumps(extract([], packages)))
+            with self.assertRaisesRegex(ValueError, "component set"):
+                inventory(root)
+
     def test_public_props_can_refer_to_package_local_slots(self):
         docs = {"Item": "declare type ItemSlots = {\n    icon?: Slot<'div'>;\n};",
                 "Child": "export declare type ChildProps = ItemProps & {};",
