@@ -50,7 +50,10 @@ async function generate(folder) {
         await settle(page)
         const controls = await page.locator('button,label').evaluateAll(nodes=>nodes.map(el=>{
           const {x,y,width,height}=el.getBoundingClientRect()
-          return {text:el.textContent,box:[x,y,width,height],focused:document.activeElement===el,
+          const range=document.createRange()
+          range.selectNodeContents(el)
+          return {text:el.textContent,textWidth:range.getBoundingClientRect().width,
+            box:[x,y,width,height],focused:document.activeElement===el,
             disabled:!!el.disabled,pressed:el.getAttribute('aria-pressed')}
         }))
         assert.deepEqual(controls.map(c=>c.text),['Create','Pin','Delete','Project'])

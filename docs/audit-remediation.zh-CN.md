@@ -2102,6 +2102,12 @@ Ruvis 7ce0162 的六个失败反例覆盖滚动实底、非对称阴影、圆形
 
 正式计分使用 editor-content-tztp1ymz，原四档 68 帧与两次中止采集及 1619 隔离输出逐张同哈希。原门槛下 278→0，2856 个布局框与 1728 个内容框误差均为零。整图超 8 点 29170→3444，新增位置 0。见 type1392/mi890/summary.json、check890.py。仅确认正式渲染器与隔离组件组合，未将插槽探针记为正式组件 API。
 
+### 1637 随库参考首板与原生字体回退反例
+
+Chrome 159.0.8154.113 首板四档 16 帧，补采 64 个 Range 字宽后所有 PNG 及原有观测字段完全同。生成 15.11 秒，含清单与观测 120909 字节。RVUI 12 与静态 Rust 分别用 portable-rvui-nbyy4qm8、portable-static-98k0qr5_ 单宿主四场各 92 步，16 对原生截图逐字节同，交互断言通过。普通开发 JSON 已排除。
+
+Windows 未见匹配的 Inter Variable 注册文件，原生 64 个字宽全偏，Project 为 42.84375 对 46.515625。两条路径独立按原门槛各 16 布局、64 原区和 80 外扩含视口差异，另 64 字宽和 1 字体证明缺失，共 225 项相同。复算分别 0.063、0.078 秒，记录 portable-rvui-b7v6j5lf、portable-static-i74b7gwc。未通过。新增采集已要求 Windows 注册文件哈希及逐项字宽，不改系统字体。待验证可用的同字体环境，尚不能确认其余像素问题的归属。CI 当前只核参考与工具，不计作双路径通过。
+
 ## 核对资料
 
 - 本地审计底稿在 `target/rust/integration932/audit1387/`。定向复验的 `archive/receipt.json`、`gallery/receipt.json`、`picker/`、`widgets/`、`drawer/`、`disclosure/` 和各轮日志均在 `fix1388/`。早期失败保留，未用诊断回算代替首次结果。

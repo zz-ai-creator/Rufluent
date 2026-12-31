@@ -83,7 +83,7 @@ class VisualMatrix:
         self.files.append(scenario)
         self.files.extend(Path(a["screenshot"]) for a in actions if "screenshot" in a)
 
-    def run(self, *, source=None, release=False):
+    def run(self, *, source=None, release=False, dynamic_view=False):
         source_args = [] if source is None else [source]
         source_hash = None if source is None else digest(Path(source))
         matrix = self.root / "matrix.json"
@@ -101,6 +101,7 @@ class VisualMatrix:
             proc = subprocess.run([self.args.cli, "test", "-p", self.package,
                                    *source_args, "--engine", "native",
                                    *ruvis_pin.renderer_args(self.args.renderer), "--matrix", matrix, "--json",
+                                   *(["--dynamic-view"] if dynamic_view else []),
                                    *(["--release"] if release else [])],
                                   capture_output=True, env=env)
             trace.write_bytes(proc.stdout)
@@ -111,6 +112,8 @@ class VisualMatrix:
                         hashes={p.name: digest(p) for p in [matrix, trace, *self.files]})
         if release:
             evidence["release"] = True
+        if dynamic_view:
+            evidence["dynamicView"] = True
         if source is not None:
             if digest(Path(source)) != source_hash:
                 raise ValueError("Example source changed during capture")

@@ -4,10 +4,24 @@
 
 ```powershell
 python -B tools/visual_contract_test.py
+python -B tools/portable_native_test.py
 python -B tools/portable_visual.py verify
 ```
 
-本阶段 CI 检查参考完整性。独立的 Rust 宿主渲染和交互仍需走原有专项，不能用参考校验成功代替组件通过。
+本阶段 CI 检查参考完整性与比较工具，尚未在托管机执行双宿主。不能用参考校验成功代替组件通过。
+
+## Rust 双路径
+
+按开发文档核实库、CLI 和本地依赖，准备 rufluent 库。使用与随库 TTF 字节相同的已注册 Windows 字体。工具只读字体注册项，不自动安装或替换。无匹配文件时禁止启动新采集。
+
+```powershell
+python -B tools/portable_native.py <ruvue.exe>
+python -B tools/portable_native.py <ruvue.exe> --mode rvui --recheck <原采集目录>
+```
+
+默认依次使用 --dynamic-view 与 --release，分别要求 rvui-binary-v12 和 static-rust。普通开发 JSON 不计作 RVUI。每条路径使用一份矩阵和单宿主，四档独立起始，保留按键、焦点、禁用与 aria-pressed 断言。并行比较四档原始截图。复用 theme_regions 的原框及 gallery_pixels 的外扩 4 CSS px 和视口规则。另按 Chrome Range 逐项检查同文字字宽，防止固定按钮外框遮蔽回退。文件哈希和字宽属于联合证据，无法直接从当前原生树取得每个字形的字体文件名。
+
+报告 comparison.json 写入打印的目录，失败保留采集和差异图。成功后删除临时原生截图。--recheck 只处理仍有完整采集的目录，另写报告，不得以事后安装的字体补记旧采集。对照板保持原组件专项独立执行。
 
 ## 参考范围
 

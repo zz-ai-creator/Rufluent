@@ -67,6 +67,8 @@ def validate(root):
             if [row["text"] for row in rows] != ["Create", "Pin", "Delete", "Project"]:
                 raise ValueError(f"Unexpected content {name}")
             for i, row in enumerate(rows):
+                if not 0 < row["textWidth"] <= row["box"][2]:
+                    raise ValueError(f"Invalid text advance {name}")
                 x, y, width, height = row["box"]
                 if not (0 <= x < x + width <= case["width"] and 0 <= y < y + height <= case["height"]):
                     raise ValueError(f"Clipped control {name}")
