@@ -1,131 +1,20 @@
-"""Compare Context providers on the Rust renderer with frozen Chromium states."""
-import hashlib
-import json
-from pathlib import Path
-import sys
-import tempfile
-
-from PIL import Image, ImageChops
-
-from context_regions import add_context_box, frame_regions
-
-from ruvis_pin import run_matrix
-
-if not __debug__:
-    raise RuntimeError("Enable assertions")
-
-cli, renderer, reference = map(Path, sys.argv[1:4])
-out = Path(tempfile.mkdtemp(dir="target/rust", prefix="option-contexts-")).resolve()
-print(out, flush=True)
-report = {"cli": hashlib.sha256(cli.read_bytes()).hexdigest(), "cases": {}, "issues": []}
-actions = json.loads((reference/"light-1.json").read_bytes())["states"]
-actions = [state["action"] for state in actions]
-assert len(actions) == 23
-jobs = []
-references = {}
+"""Verify tab and swatch selection in independent provider scopes."""
+from context_matrix import check_form_controls, verify
 
 
-def edges(box):
-    return box["x"], box["y"], box["x"]+box["width"], box["y"]+box["height"]
+ROLES = {"Button": "button", "Radio": "radio", "Tab": "tab"}
+LABELS = ("Change mode", "Home", "Notes", "Red", "Mint", "Blue", "After")
 
 
-for theme in ("light", "dark"):
-    for scale in (1, 2):
-        key = f"{theme}-{scale}"
-        web = json.loads((reference / f"{key}.json").read_bytes())
-        assert web["raster"]=="serial" and web["version"] == "9.75.0" and len(web["states"]) == len(actions)
-        assert [s["action"] for s in web["states"]] == actions
-        references[key] = web["states"]
-        steps = []
-        for i, state in enumerate(web["states"]):
-            action = actions[i]
-            if isinstance(action,list):
-                steps.append({"pointerMove":action})
-            elif action=="pick":
-                steps.extend([{k:actions[i-1]} for k in ("pointerDown","pointerUp")])
-            elif i:
-                steps.append({"key":action})
-            steps.append({"advanceMs": 64})
-            steps.append({"tree": True})
-            steps.append({"screenshot": (out / f"{key}-{i}.png").as_posix()})
-        path = out / f"{key}.json"
-        path.write_text(json.dumps(steps, indent=2))
-        jobs.append(dict(id=key, scale=scale, theme=theme, scenario=str(path), motion="reduce"))
+def inspect(index, state, nodes, controls, check):
+    assert state["counts"] == [2, 3] and len(state["boxes"]) == len(LABELS)
+    check_form_controls(state, controls, ROLES, check)
+    for entry in state["ax"]:
+        if entry["role"] == "tab":
+            selected = [n["selected"] for n in controls if n["role"] == "Tab" and n["label"] == entry["name"]]
+            check(entry["name"] + " selected", selected, [entry["attrs"].get("selected", False)])
+    return {i: dict(label=name, control_name=name) for i, name in enumerate(LABELS)}
 
 
-def run(matrix, name, *entry):
-    path = out / f"{name}.json"
-    path.write_text(json.dumps(matrix, indent=2))
-    proc = run_matrix(cli, renderer, "rufluent-providers", path, out / f"{name}.trace.json", *entry)
-    data = json.loads(proc.stdout)
-    assert "cases" in data, data.get("diagnostics")
-    assert [c["id"] for c in data["cases"]] == [j["id"] for j in matrix]
-    assert not proc.returncode, out
-    for case in data["cases"]:
-        result = case["result"]
-        assert case["exitCode"] == 0 and result["ok"] and not result["requiresVm"]
-        assert result["behavior"] == "rust" and all(s["ok"] for s in result["steps"])
-        yield result["steps"]
-
-
-def compare(key, scale, steps):
-    metrics = report["cases"][key] = dict(steps=len(steps), maxEdge=0, boxes=0, frames=[])
-    trees = [step for step in steps if step["action"]=="tree"]
-    assert len(trees) == len(actions)
-
-    def geometry(index, name, actual, expected):
-        error = max(abs(a-b) for a,b in zip(edges(actual), edges(expected)))
-        metrics["maxEdge"] = max(metrics["maxEdge"], error)
-        metrics["boxes"] += 1
-        if error > 1:
-            report["issues"].append([key,index,name,"geometry",error])
-
-    for i, state in enumerate(references[key]):
-        shot = f"{key}-{i}.png"
-        assert state["hashes"] == [hashlib.sha256((reference/shot).read_bytes()).hexdigest()] * 5
-        with Image.open(reference/shot) as a, Image.open(out/shot) as b:
-            assert a.size == b.size == (580*scale,360*scale)
-            r,g,b = ImageChops.difference(a.convert("RGB"), b.convert("RGB")).split()
-        diff = ImageChops.lighter(ImageChops.lighter(r,g),b)
-        regions = frame_regions(out, shot, diff)
-        frame = {}
-        metrics["frames"].append(frame)
-        nodes = trees[i]["elements"]
-        def check(name,actual,expected):
-            if actual != expected:
-                report["issues"].append([key,i,name,actual,expected])
-        assert state["counts"] == [2,3] and len(state["boxes"]) == 7
-        roles={"Button":"button","Radio":"radio","Tab":"tab"}
-        controls = [n for n in nodes if n["role"] in roles]
-        check("focus", [n["label"] for n in controls if n["focused"]],
-              [n["name"] for n in state["ax"] if n["attrs"].get("focused")])
-        check("AX",sorted((roles[n["role"]],n["label"]) for n in controls),
-              sorted((n["role"],n["name"]) for n in state["ax"]))
-        for n in controls:
-            label=n["label"]
-            ax=next(a for a in state["ax"] if a["name"]==label)
-            attrs=ax["attrs"]
-            check(label+" disabled", n["disabled"],attrs.get("disabled",False))
-            if n["role"]=="Tab":
-                check(label+" selected",n["selected"],attrs.get("selected",False))
-            if n["role"]=="Radio":
-                check(label+" checked",n["checked"],attrs["checked"]=="true")
-        for label,box in zip(("Change mode","Home","Notes","Red","Mint","Blue","After"),state["boxes"],strict=True):
-            x,y,r,bottom=edges(box)
-            add_context_box(regions, label, scale, (x, y, r, bottom))
-            matches=[n for n in controls if n["label"]==label]
-            check(label+" count",len(matches),1)
-            if matches:
-                geometry(i,label,matches[0]["layoutBounds"],box)
-        for name, region in regions.items():
-            over = sum(region.histogram()[9:])
-            frame[name] = [over, region.getextrema()[1]]
-            if over > 0.01 * region.width * region.height:
-                report["issues"].append([key,i,name,"pixels",over])
-    (out/"report.json").write_text(json.dumps(report,indent=2))
-    print(key,metrics["steps"],metrics["maxEdge"],len(report["issues"]),flush=True)
-
-
-for job, steps in zip(jobs, run(jobs,"matrix","examples/providers/src/Options.rv"),strict=True):
-    compare(job["id"], job["scale"], steps)
-sys.exit(int(bool(report["issues"])))
+if __name__ == "__main__":
+    verify("option-contexts", "Options", 23, ROLES, inspect, advance_ms=64, panel_text=True)
