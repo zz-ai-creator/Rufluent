@@ -9,6 +9,10 @@ class ConsumerBindings(unittest.TestCase):
     def test_review_matches_unexercised_literal_bindings(self):
         rows = collect(ROOT)
         self.assertEqual(len(rows), 100)
+        self.assertEqual(len({(r["component"], r["kind"], r["name"]) for r in rows}), 100)
+        for row in rows:
+            with self.subTest(component=row["component"], field=row["name"]):
+                self.assertTrue(any(c["file"].startswith("examples/") for c in row["consumers"]))
         missing = sorted(f"{item['component']}.{item['name']}" for item in rows
                          if not item['consumers'])
         doc = (ROOT / "docs/slot-review.zh-CN.md").read_text(encoding="utf-8")

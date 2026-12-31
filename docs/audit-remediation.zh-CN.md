@@ -1902,6 +1902,11 @@ type1392/lib566/proof.json SHA256 41a7b1e5bb5f9dec2d9b0e001a20414f5b330171c37d82
 - examples/avatars/src/Identity.rv 与 Identity.json 同窗覆盖替代图标、头像徽章和消息条图标，直接消费 75→78，余 3 槽与一个布尔输入。核首字母优先、照片节点与替代图标互换、徽章右下角、装饰隐藏、头像和消息组名称、键盘切换和焦点。图像元素有框且无独立名称，未据此判定解码像素或系统读屏。
 - Ruvue 3f67ed97 / Ruvis 7c8d4a7 Rust 实链，type1392/av745/proof.json SHA256 996c8361d76326bf2b61e45d42cb488a5e24e50e3fc5885e290589f7710c826e，含 bands.svg 输入哈希。11 步 4 棵树，av749.py 114 项错误变异均拒绝，工具测试 17 项通过。未改共享契约或重编 Gallery。
 
+### 1607 选择、标签及列表的同名字段
+
+- examples/tags/src/Filters.rv 与 Filters.json 同窗覆盖 Select 图标、Tag 删除图标、InteractionTagPrimary 副标题和 ListItem 的 checkmark 真/假。原生选择值和回调、多选与勾选标记分离、两行可见内容、人员按钮按下、Delete 删除 Rust 后焦点转 CSS 均核对。宿主树中的内置 Checkbox 名称为空且未标隐藏，所属 Option 名称为 Inbox。系统无障碍树是否另行暴露无名节点待核，未计系统读屏通过。
+- type1392/tags750/proof.json SHA256 7f2008bdc2612dc13409caa4f739520d72d351b3dada8e30e0548b0a0ba7af86，Ruvue 3f67ed97 / Ruvis 7c8d4a7 Rust 实链 31 步 11 棵树。tag754.py 314 项错误变异均拒绝，工具测试 17 项通过。新增门禁检查 100 个不同字段均在 examples 直接使用，81 槽和 19 输入已补齐字面量调用。此统计不覆盖异名或缺失接口，不代表像素或整体通过。未改共享代码，未重编 Gallery。
+
 ## 核对资料
 
 - 本地审计底稿在 `target/rust/integration932/audit1387/`。定向复验的 `archive/receipt.json`、`gallery/receipt.json`、`picker/`、`widgets/`、`drawer/`、`disclosure/` 和各轮日志均在 `fix1388/`。早期失败保留，未用诊断回算代替首次结果。

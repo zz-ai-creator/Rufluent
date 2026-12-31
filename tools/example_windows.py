@@ -105,6 +105,7 @@ def verify(job, commands, result):
         if scenario == "examples/checkboxes/Indicators.json":
             verify_indicators(result["steps"], commands)
         check = {
+            "examples/tags/Filters.json": verify_filters,
             "examples/avatars/Identity.json": verify_identity,
             "examples/nav/Decorations.json": verify_decorations,
             "examples/tables/SortIcons.json": verify_sort_icons,
@@ -115,6 +116,55 @@ def verify(job, commands, result):
         }.get(scenario)
         if check:
             check(result["steps"])
+
+
+def verify_filters(steps):
+    trees = [step["elements"] for step in steps if step["action"] == "tree"]
+    focus = [None, "Scope", "Scope", "Inbox", "Inbox", "Archive", "Archive",
+             "Ada Reviewer", "Ada Reviewer", "Remove Rust", "Remove CSS"]
+    for i, (nodes, active) in enumerate(zip(trees, focus, strict=True)):
+        def unique(field, value):
+            matches = [n for n in nodes if n[field] == value]
+            assert len(matches) == 1, (i, field, value)
+            return matches[0]
+
+        assert [n["label"] for n in nodes if n["focused"]] == ([active] if active else [])
+        assert all(n["role"] in ("Button", "Select", "Option") for n in nodes if n["focused"])
+        select = unique("role", "Select")
+        assert select["label"] == "Scope" and select["value"] == ("All" if i < 2 else "Mine")
+        arrow = unique("text", "▾")
+        assert arrow["accessibilityHidden"]
+        field, icon = select["bounds"], arrow["bounds"]
+        assert field["x"] + field["width"] / 2 < icon["x"]
+        assert icon["x"] + icon["width"] <= field["x"] + field["width"]
+        assert unique("role", "ListBox")["label"] == "Folders"
+        options = [n for n in nodes if n["role"] == "Option"]
+        assert {n["label"]: n["selected"] for n in options} == {"Inbox": i >= 4, "Archive": i >= 6}
+        assert len(options) == 2
+        check = unique("role", "Checkbox")
+        assert check["checked"] is (i >= 4)
+        assert check["bounds"]["y"] == unique("text", "Inbox")["bounds"]["y"]
+        person = unique("label", "Ada Reviewer")
+        assert person["role"] == "Button" and person["ariaPressed"] is (i >= 8)
+        title, subtitle = [unique("text", text)["bounds"] for text in ("Ada", "Reviewer")]
+        assert title["y"] + title["height"] <= subtitle["y"]
+        assert subtitle["y"] + subtitle["height"] <= person["bounds"]["y"] + person["bounds"]["height"]
+        topics = ["CSS"] if i == 10 else ["Rust", "CSS"]
+        assert sorted(n["label"] for n in nodes if n["role"] == "Button") == sorted(
+            ["Ada Reviewer"] + ["Remove " + topic for topic in topics])
+        marks = [n for n in nodes if n["text"] == "×"]
+        assert len(marks) == len(topics) and all(n["accessibilityHidden"] for n in marks)
+        for topic in topics:
+            button = unique("label", "Remove " + topic)["bounds"]
+            text = unique("text", topic)["bounds"]
+            assert sum(text["x"] + text["width"] <= m["bounds"]["x"] and
+                       m["bounds"]["x"] + m["bounds"]["width"] <= button["x"] + button["width"]
+                       for m in marks) == 1
+        history = "Actions" + (" scope=mine" if i >= 2 else "")
+        history += (" person=ada" if i >= 8 else "") + (" removed=rust" if i == 10 else "")
+        unique("text", history)
+        for n in [arrow, *marks]:
+            assert n["bounds"]["width"] > 0 and n["bounds"]["height"] > 0
 
 
 def verify_identity(steps):

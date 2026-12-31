@@ -1,0 +1,54 @@
+<template>
+  <window title="Filters" width="480px" height="440px">
+    <RFluentProvider>
+      <div class="filters">
+        <RSelect label="Scope" default-value="all" @update:value="scope_changed">
+          <template #icon><span>▾</span></template>
+          <option value="all">All</option>
+          <option value="mine">Mine</option>
+        </RSelect>
+        <RList aria-label="Folders" selection-mode="multiselect">
+          <RListItem value="inbox" :checkmark="true">Inbox</RListItem>
+          <RListItem value="archive" :checkmark="false">Archive</RListItem>
+        </RList>
+        <RTagGroup aria-label="People" selectable @tag-select="choose">
+          <RInteractionTag value="ada">
+            <RInteractionTagPrimary>Ada<template #secondaryText>Reviewer</template></RInteractionTagPrimary>
+          </RInteractionTag>
+        </RTagGroup>
+        <RTagGroup aria-label="Topics" dismissible @dismiss="dismiss">
+          <RTag v-if="!removed" value="rust" aria-label="Remove Rust">
+            Rust<template #dismissIcon><span aria-hidden="true">×</span></template>
+          </RTag>
+          <RTag value="css" aria-label="Remove CSS" v-if="!other_removed">
+            CSS<template #dismissIcon><span aria-hidden="true">×</span></template>
+          </RTag>
+        </RTagGroup>
+        <span>Actions{{ history }}</span>
+      </div>
+    </RFluentProvider>
+  </window>
+</template>
+<script lang="rust">
+use rufluent::views::{
+    RFluentProvider, RSelect, RList, RListItem, RTagGroup, RInteractionTag, RInteractionTagPrimary, RTag,
+};
+#[derive(Default)]
+struct State {
+    history: String,
+    removed: bool,
+    other_removed: bool,
+}
+impl State {
+    fn scope_changed(&mut self, scope: String) { self.history.push_str(&format!(" scope={scope}")); }
+    fn choose(&mut self, person: String) { self.history.push_str(&format!(" person={person}")); }
+    fn dismiss(&mut self, topic: String) {
+        if topic == "rust" { self.removed = true; }
+        if topic == "css" { self.other_removed = true; }
+        self.history.push_str(&format!(" removed={topic}"));
+    }
+}
+</script>
+<style scoped>
+.filters { display: flex; flex-direction: column; gap: 16px; padding: 16px; }
+</style>

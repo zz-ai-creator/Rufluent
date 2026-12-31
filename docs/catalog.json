@@ -2033,6 +2033,7 @@
         "examples/tags/src/Compact.rv",
         "examples/tags/src/Controlled.rv",
         "examples/tags/src/Direction.rv",
+        "examples/tags/src/Filters.rv",
         "examples/tags/src/Removal.rv",
         "examples/tags/src/Spacing.rv",
         "examples/teaching/src/App.rv",
@@ -2232,6 +2233,7 @@
         "examples/tags/src/App.rv",
         "examples/tags/src/Compact.rv",
         "examples/tags/src/Controlled.rv",
+        "examples/tags/src/Filters.rv",
         "examples/tags/src/Removal.rv",
         "examples/tags/src/Spacing.rv",
         "examples/tags/src/TagColumn.rv",
@@ -2249,6 +2251,7 @@
         "examples/tags/src/App.rv",
         "examples/tags/src/Compact.rv",
         "examples/tags/src/Controlled.rv",
+        "examples/tags/src/Filters.rv",
         "examples/tags/src/Removal.rv",
         "examples/tags/src/Spacing.rv",
         "examples/tags/src/TagColumn.rv",
@@ -2322,6 +2325,7 @@
         "examples/lists/src/App.rv",
         "examples/lists/src/Controlled.rv",
         "examples/lists/src/Switching.rv",
+        "examples/tags/src/Filters.rv",
         "examples/themes/src/FocusTokens.rv"
       ],
       "gallery": [
@@ -2335,6 +2339,7 @@
         "examples/lists/src/App.rv",
         "examples/lists/src/Controlled.rv",
         "examples/lists/src/Switching.rv",
+        "examples/tags/src/Filters.rv",
         "examples/themes/src/FocusTokens.rv"
       ],
       "gallery": [
@@ -3381,6 +3386,7 @@
         "examples/fields/src/Typography.rv",
         "examples/selects/src/App.rv",
         "examples/selects/src/Tabs.rv",
+        "examples/tags/src/Filters.rv",
         "examples/themes/src/EditorSpacing.rv",
         "examples/themes/src/Fields.rv"
       ],
@@ -3817,6 +3823,7 @@
         "examples/tag-picker/src/Widths.rv",
         "examples/tags/src/Actions.rv",
         "examples/tags/src/App.rv",
+        "examples/tags/src/Filters.rv",
         "examples/tags/src/Removal.rv",
         "examples/tags/src/Spacing.rv",
         "examples/tags/src/TagColumn.rv",
@@ -3837,6 +3844,7 @@
         "examples/tags/src/App.rv",
         "examples/tags/src/Compact.rv",
         "examples/tags/src/Controlled.rv",
+        "examples/tags/src/Filters.rv",
         "examples/tags/src/Removal.rv"
       ],
       "gallery": [
