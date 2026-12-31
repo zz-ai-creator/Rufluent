@@ -1832,6 +1832,12 @@ type1392/lib566/proof.json SHA256 41a7b1e5bb5f9dec2d9b0e001a20414f5b330171c37d82
 - 68 帧的计划含 464 步、2856 个布局框，含视口共 4652 个区域。仅用空白差图自检，在 48 个可见清除区域各注入 4×4 CSS px、差值 9 的错误，整窗均未超限，局部原框与扩区均识别。工具 3 项覆盖焦点、输入值、禁用、重名与缺件、裁剪及阈值。type1392/ed661.json SHA256 d7dd2cb07dd39d9b1bd1ad73ffa49f5030a142a5eeb5b164b767abdb46267177。
 - 共用 theme_regions.py 的框内计分提取为 exact_pixels，原判据不变。对 1590 既有归档复算，tag660.json 与 tag641.json 逐字节一致。尚未采集新槽位的 Rust 控件，不计通过，未构建 Gallery。
 
+### 1595 输入框内容槽缺口与默认搜索框分项诊断
+
+- Ruvue 3f67ed97 / Ruvis 7c8d4a7，独立 Rust 宿主 ce61e8e6，examples/themes/target/baseline662/EditorContent.rv 保留全部 21 个位置，仅使用现有默认控件。对 1593 原参考运行 4 路 464 步 68 帧。target/rust/editor-content-95q1nc0m/report.json SHA256 cdd1e0ed3f01c4191fb6c5667f9a2ae908f8431dc9060372ebad76384478ebee，原始失败 7452 条，采集哈希核同。无 Gallery 构建。
+- 15 个要求附加内容的位置尚无相同输入，1020 条布局、3244 条原框像素、3074 条扩框像素归入待补槽位组，另有 68 条全窗。408 个默认行次中 plain 无单列失败，search 46 条均在 large 1×。24×24 图标 34 次，浅色每次 7 点、暗色 6 点超过 8，均超过原 1% 门槛。需独立核对矢量路径与覆盖。
+- 文本 8 次及其中 RTL 外框 4 次重复计区。type1392/ed668.py 对两主题、两方向、两套令牌逐对比 small 与 medium 焦点帧，未聚焦的 large-search 参考行属性完全相同。按通道极差大于 3 计彩边，Chrome 从 0 变为 LTR 92 / RTL 104，原生两帧均 92 / 104。medium 帧两端文本区超 8 点为零。焦点相关栅格变化单列，未证明合成原因，不按焦点改组件。ed668.json SHA256 f02c46b965122364a3f012d521eacb3f1bef0835d84ebda72de9f4473af63a78。全部原始记录保留，未新增通过入口。
+
 ## 核对资料
 
 - 本地审计底稿在 `target/rust/integration932/audit1387/`。定向复验的 `archive/receipt.json`、`gallery/receipt.json`、`picker/`、`widgets/`、`drawer/`、`disclosure/` 和各轮日志均在 `fix1388/`。早期失败保留，未用诊断回算代替首次结果。
