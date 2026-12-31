@@ -135,10 +135,8 @@ impl State {
   --fill: var(--colorNeutralBackground1, light-dark(#ffffff,#292929));
   background-color: var(--fill);
   color: var(--colorNeutralForeground1, light-dark(#242424,#ffffff));
-  filter: drop-shadow(0 0 2px #0000001f) drop-shadow(0 4px 8px #00000024);
-}
-@media (prefers-color-scheme: dark) {
-  .rfTooltip { filter: drop-shadow(0 0 2px #0000003d) drop-shadow(0 4px 8px #00000047); }
+  filter: drop-shadow(0 0 2px var(--colorNeutralShadowAmbient, light-dark(#0000001f,#0000003d)))
+          drop-shadow(0 4px 8px var(--colorNeutralShadowKey, light-dark(#00000024,#00000047)));
 }
 .rfTooltip[data-appearance="inverted"] { --fill: var(--colorNeutralBackgroundStatic, light-dark(#333333,#3d3d3d)); color: var(--colorNeutralForegroundStaticInverted, #ffffff); }
 </style>

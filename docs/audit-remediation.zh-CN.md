@@ -1342,6 +1342,13 @@ Rufluent 35ed6b0。先核 1489 后的组合输入，按两个原因处理。各�
 - Rufluent 正式消费 5efe8d89 / 9b31f51，清单 4bf68ba5，CLI 18f976b7。按提交核验 Ruvue 2917 份文件和 243 份 Ruvis 快照。重建库视图，RLabel 用行内 span 和物理文字对齐，保留本地方向与 Provider 方向的区别，不再借用 flex。原方向样例 editor-direction-bgdwmwk5 共 4 路 32 步 12 帧。108 个星号框逐项等于原参考，原 72 项清零。612 区、2268 条边对齐，平色峰 0，整图超 8 点 924 个位置未变。label-type-dxbszl2m 覆盖默认、自定义及重置字体 44 区，整图峰 1。两组首次和独立复算均无失败。RField 原 fields-web-cuBOqb 的 8 路 364 步、40 区通过，最大边差 0.0093842 CSS px。三个消费宿主各 7 项链接和 ICU 均核对。Ruvue/target/rf977/inline1520/receipt.json SHA256 70832edd36d53464757670b139db75b0a3a587b098d2db1b7136dacd7f966123。
 - 关联核查 RInfoLabel 时发现两类独立问题。info-9_a5h7vu 的 96 条分布在 32 个暗色视口及 Continue 和外扩区，起点为页面第 326 行。原 info.cjs 使用浏览器默认浅色系统偏好，info.jsx 显式传 webLight / webDark。原生把两个输入合并，单独设置 html 浅色不能覆盖深色系统偏好。撤回该实验，保留 info-1sp7pg28。工具按真实页面分别提供系统和 Provider 主题。在 64 帧中原 2841600 个超差位置清零，另有 72 个区域 1284 点新增，限于弹层打开后的前景，独立处理。
 
+### 1521　显式主题下的信息弹层和无 Provider 的提示框
+
+- 1520 分开系统外观与 Provider 后，原 96 项消失，弹层打开时另见 72 区。核对 Fluent 的 PopoverSurface 和 Tooltip 样式，二者都从主题读取环境阴影和主阴影。Rufluent 之前按系统偏好固定颜色，显式深色主题配浅色系统时仍使用浅色阴影。两处改读 colorNeutralShadowAmbient 与 colorNeutralShadowKey，缺少令牌时按配色方案使用原值。未动几何、动画、参考或门槛。
+- info-7e0pj21l 用原 info-web-OTlhS6 及 1520 显式主题输入。4 路 252 步 64 帧 2320 区、1108 框，动作及元素树与原记录逐项一致。原 2841600 个超 8 点和显式主题下的 1284 点均清零，新增 0。保留 1520 的 4 路 188 步事件记录，样式修复后未重跑事件。tooltips-hcm8cqnw 用原 tooltips-web-nLJFfF 无 Provider 浅暗双倍率，4 路 476 步 48 帧 268 区，布局边差 0，像素峰 3。tooltips-h0oud5rj 离线复算逐项一致。
+- 延用 5efe8d89 / 9b31f51，核对 2917 份 Ruvue 源码、243 份 Ruvis 快照、362 份消费输入与产物。信息弹层两宿主及提示框宿主分别核对 7 份实际链接及 ICU。静态设计审查 260 个入口、64 个消费示例，接口检查 260 个组件及 12 份指南通过。Ruvue/target/rf977/inline1520/shadows/receipt.json SHA256 23ebc781b0657b1a1400a533ced3325080d7139a4dccb6d21b8ecea290376814。
+- type1392/component-progress-1521.csv SHA256 600e14f071d32229280447e9e8a888db76e3d756e79f5b1d2b8a61e619fbf956。累计专项通过 122，差异或单列 17，待核 121。本轮 RLabel 从差异转通过、RInfoLabel 从待核转通过。17 个中标签及选择器 8、色板 4、头像组 3、卡片及菜单各 1。未执行联合验收，未编译 Gallery。
+
 ## 核对资料
 
 - 本地审计底稿在 `target/rust/integration932/audit1387/`。定向复验的 `archive/receipt.json`、`gallery/receipt.json`、`picker/`、`widgets/`、`drawer/`、`disclosure/` 和各轮日志均在 `fix1388/`。早期失败保留，未用诊断回算代替首次结果。
