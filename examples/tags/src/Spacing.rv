@@ -1,0 +1,68 @@
+<template>
+  <window title="Tag spacing" width="852px" height="240px">
+    <RFluentProvider class="page" :class="{ custom: step === 1 || step === 2 }" :dir="rtl ? 'rtl' : 'ltr'">
+      <button class="advance" @click="next()">Next</button>
+      <div class="samples">
+        <RTag size="medium">M Plain</RTag>
+        <RTag size="medium" dismissible>M Clear</RTag>
+        <RTag size="medium">M Icon<template #icon><span class="tile"/></template></RTag>
+        <RTag size="medium" dismissible>M Media<template #media><span class="tile"/></template></RTag>
+        <RInteractionTag size="medium">
+          <RInteractionTagPrimary>M Open<template #icon><span class="tile"/></template></RInteractionTagPrimary>
+        </RInteractionTag>
+        <RInteractionTag size="medium">
+          <RInteractionTagPrimary has-secondary-action>M Split<template #media><span class="tile"/></template></RInteractionTagPrimary>
+          <RInteractionTagSecondary aria-label="Remove M"/>
+        </RInteractionTag>
+      </div>
+      <div class="samples">
+        <RTag size="small">S Plain</RTag>
+        <RTag size="small" dismissible>S Clear</RTag>
+        <RTag size="small">S Icon<template #icon><span class="tile"/></template></RTag>
+        <RTag size="small" dismissible>S Media<template #media><span class="tile"/></template></RTag>
+        <RInteractionTag size="small">
+          <RInteractionTagPrimary>S Open<template #icon><span class="tile"/></template></RInteractionTagPrimary>
+        </RInteractionTag>
+        <RInteractionTag size="small">
+          <RInteractionTagPrimary has-secondary-action>S Split<template #media><span class="tile"/></template></RInteractionTagPrimary>
+          <RInteractionTagSecondary aria-label="Remove S"/>
+        </RInteractionTag>
+      </div>
+      <div class="samples">
+        <RTag size="extra-small">X Plain</RTag>
+        <RTag size="extra-small" dismissible>X Clear</RTag>
+        <RTag size="extra-small">X Icon<template #icon><span class="tile"/></template></RTag>
+        <RTag size="extra-small" dismissible>X Media<template #media><span class="tile"/></template></RTag>
+        <RInteractionTag size="extra-small">
+          <RInteractionTagPrimary>X Open<template #icon><span class="tile"/></template></RInteractionTagPrimary>
+        </RInteractionTag>
+        <RInteractionTag size="extra-small">
+          <RInteractionTagPrimary has-secondary-action>X Split<template #media><span class="tile"/></template></RInteractionTagPrimary>
+          <RInteractionTagSecondary aria-label="Remove X"/>
+        </RInteractionTag>
+      </div>
+      <div class="samples"><RTag dismissible>Details<template #secondaryText>Notes</template></RTag></div>
+    </RFluentProvider>
+  </window>
+</template>
+<script lang="rust">
+use rufluent::views::{RFluentProvider, RInteractionTag, RInteractionTagPrimary, RInteractionTagSecondary, RTag};
+#[derive(Default)]
+struct State { step: i32 }
+impl State {
+    fn next(&mut self) { self.step = (self.step + 1) % 4; }
+    fn rtl(&self) -> bool { self.step >= 2 }
+}
+</script>
+<style scoped>
+.page { height: 100%; display: flex; flex-direction: column; gap: 12px; padding: 16px; box-sizing: border-box; }
+.advance { align-self: center; width: 96px; height: 32px; }
+.samples { display: flex; gap: 16px; align-items: center; }
+.tile { display: block; width: 12px; height: 12px; background: #35979c; }
+.page.custom {
+  --spacingHorizontalXXS: 5px;
+  --spacingHorizontalXS: 7px;
+  --spacingHorizontalSNudge: 9px;
+  --spacingHorizontalS: 12px;
+}
+</style>

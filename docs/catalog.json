@@ -2004,6 +2004,7 @@
         "examples/tags/src/Controlled.rv",
         "examples/tags/src/Direction.rv",
         "examples/tags/src/Removal.rv",
+        "examples/tags/src/Spacing.rv",
         "examples/teaching/src/App.rv",
         "examples/teaching/src/Brand.rv",
         "examples/teaching/src/Count.rv",
@@ -2200,6 +2201,7 @@
         "examples/tags/src/Compact.rv",
         "examples/tags/src/Controlled.rv",
         "examples/tags/src/Removal.rv",
+        "examples/tags/src/Spacing.rv",
         "examples/tags/src/TagColumn.rv",
         "examples/themes/src/Selections.rv",
         "examples/themes/src/Strokes.rv"
@@ -2216,6 +2218,7 @@
         "examples/tags/src/Compact.rv",
         "examples/tags/src/Controlled.rv",
         "examples/tags/src/Removal.rv",
+        "examples/tags/src/Spacing.rv",
         "examples/tags/src/TagColumn.rv",
         "examples/themes/src/Selections.rv",
         "examples/themes/src/Strokes.rv"
@@ -2231,6 +2234,7 @@
         "examples/tags/src/App.rv",
         "examples/tags/src/Compact.rv",
         "examples/tags/src/Removal.rv",
+        "examples/tags/src/Spacing.rv",
         "examples/tags/src/TagColumn.rv",
         "examples/themes/src/Selections.rv",
         "examples/themes/src/Strokes.rv"
@@ -3752,6 +3756,7 @@
         "examples/tags/src/Actions.rv",
         "examples/tags/src/App.rv",
         "examples/tags/src/Removal.rv",
+        "examples/tags/src/Spacing.rv",
         "examples/tags/src/TagColumn.rv",
         "examples/themes/src/FocusTokens.rv",
         "examples/themes/src/Foregrounds.rv",
