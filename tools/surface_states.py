@@ -55,13 +55,25 @@ def probes(row):
     return points
 
 
+def restored(samples, root):
+    # A drag can leave selected text through a theme change. Match the whole
+    # final image to every equivalent captured state, including a clean start
+    # when the reference sequence explicitly clears the selection.
+    last, rows = samples[-1]
+    assert rows == samples[0][1], "reference theme did not restore"
+    expected, actual = digest(last), digest(root / last.name)
+    matches = [digest(png) == expected for png, _ in samples[:-1]]
+    assert any(matches), "no exact reference frame for restored state"
+    return matches == [digest(root / png.name) == actual for png, _ in samples[:-1]]
+
+
 def inspect(matrix, key, result):
     source = matrix.args.reference / (key + ".json")
     actions = json.loads((matrix.root / (key + ".json")).read_bytes())
     samples = [(png, state["rows"]) for png, state in frames(matrix, key)]
     score(matrix, result, key, int(key[-1]), source, actions, samples, size=(384, 440),
           find_parts=parts, probes=probes)
-    if digest(matrix.root / samples[0][0].name) != digest(matrix.root / samples[-1][0].name):
+    if not restored(samples, matrix.root):
         matrix.report["issues"].append([key, "theme", "restore"])
 
 
