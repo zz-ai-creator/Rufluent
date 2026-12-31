@@ -2016,6 +2016,14 @@ Rufluent 的 RBadge 根内距与图标负外距、文字间隔固定，未随 Fl
 
 证据 type1392/badge838/spacing.json SHA256 `46aa53219ded92219ea90f9a6253f203caeb0dec893abc06eae769157f3ad80a`。同目录 tokens.diff SHA256 `24b0d898f54c93c51c12cbc119ea1af6ee3b8f4d99f478c580c29a9f7dca4be0` 已校验可应用，冻结期间未改正式组件。
 
+### 1624 正式修复 Badge 间距
+
+Rufluent main 4accbaa 将 1623 验过的间距公式原样落到 RBadge.rv，仅修改已有样式，不变更公开接口、快照或下层主线。准备 rufluent 库后，正式 64 项间距检查全部通过，自定义令牌 32→0，默认主题无变化。examples/badges/target/spacing-_uvfe6yu 保留实际结果。
+
+复用 badge-direction-web-W10t3W 与 badges-web-4GnRuu。方向切换 badge-direction-876z4z21 四档 320 步、12 帧 504 区，基础与计数 badges-k0v7m2uh 四档 272 步、4 帧 300 区，均过原门槛。16 张整图超 8 点共 0，非逐字节无差。三组宿主使用 Ruvue 3f67ed97 / Ruvis 7c8d4a7，按提交版工具回读宿主及各链接库哈希。设计审计 260 入口、64 消费工程。未运行 Gallery、脚本测试或动画专项，1622 包装层接口仍单列。
+
+证据 type1392/badge845/receipt.json SHA256 `201bc67439f9ee3c2e730a39b90c9daa62260cf64081dbcf22228774d5dd5da2`，复算脚本 badge848.py。
+
 ## 核对资料
 
 - 本地审计底稿在 `target/rust/integration932/audit1387/`。定向复验的 `archive/receipt.json`、`gallery/receipt.json`、`picker/`、`widgets/`、`drawer/`、`disclosure/` 和各轮日志均在 `fix1388/`。早期失败保留，未用诊断回算代替首次结果。
