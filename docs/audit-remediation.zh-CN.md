@@ -1119,6 +1119,15 @@ Rufluent 35ed6b0。先核 1489 后的组合输入，按两个原因处理。各�
 - 额外对照说明原 JSX 的动态前缀与尾文为相邻两个文本节点，而 Rust 样例传入一段文字。nodes662.cjs 在两倍率逐个测量，6 个中号标签中 4 个分段后多 1/64 CSS px，其余和两种小号不变。原生与单节点 React 诊断板 tag-joined-control-web-R8ZbWM 的 880 个框全同，标签原区均无超 8 点。原参考与诊断板相差 12861 个超 8 点，全部位于原严格对照的差异集合内。其余 520 点都落在示例 Next 按钮框内。保留原图、原严格 200 条及两板记录。后续按相同节点结构验证分段和继承，不在组件设字距补偿。
 - type1392/label1491/paired.patch 为完整组件候选。Ruvue/target/rf977/spacing1491/receipt.json 哈希 6f4524d8bc1e6eebc7cbca9865bed37a1970ed5169c5d771abba5fa2332f20b4，248 份校验，accepted 为 false。type1392 下 final668.py、cross666.py 及三版评分脚本保留复算。入口目录生成与核对 256 项，组件契约 260 项通过。ex648.py、progress648.py、view648.py、spacing648.py 与 families648.py 更新 component-progress-1491.csv、同名 HTML 和间距清单。当前待核 122 个入口中 33 个入口有改动、14 个引用文件有改动、73 个仅同组输入有改动、2 个未关联历史组。
 
+### 1492 标签选择器间距、级联复用和单行字段方向
+
+- 按共性分开处理选择器组合、逻辑间距和输入框方向。1491 的标签分段 200 条仍独立。标准化合入期间保持 Ruvis 711d6b3 和 Ruvue 51aa54d9 两条主线不动，所有产品差量仅在隔离源码中验证。未编译 Gallery，动画另记。组件进度沿用 1491，候选不计正式通过。
+- 先核验收工具。真实树有 9 个可见字段和 3 个 aria-hidden 焦点边界。初版按 9 个 Generic 配对时报错。改为分别校验可见字段和边界，逐项断言边界与编辑器 ID、模板顺序、编辑器角色、标签顺序、按钮和图标。原 42 区全保留。对 Fluent React 9.75.0、Chrome 159 的 picker-spacing-web-jWpAfZ 原图逐帧检查五份稳定哈希，4 路 184 步仅换截图路径，28 帧按原门槛离线复算。
+- Ruvis 隔离 hint.patch 让溢出的单行网页占位文字保留段落起点，空值光标独立。5 项库测试、19 项编辑集成、格式及严格 Clippy 通过。独立输入板覆盖四种文字、四宽、五种对齐、双方向、两倍率。320 区中 240 区原样，80 区改善。超 8 点 55691 → 616，残余 24 区，含 2× 分数宽末列 10 个新增点，未关单。见 Ruvis/target/fix1388/hint1492 的 auto、grid、a1；固定高度和原生设备网格另存。
+- Ruvue 隔离 bridge.patch 保留 8192 计算和 32768 映射限制。按本节点实际读取的变量和回退复用级联，命中后保留各父级未覆盖的令牌。仅当规则不能在当前节点结束，且有同选择器同作用域的无条件前缀覆盖，才消除重复的祖先路径。编辑框与普通文字均传段落方向。独立输入框在 LTR → RTL → LTR 三态、双倍率、四宽实测，8 个 RTL 区超 8 点清零，LTR 往返一致，2× 的 66.3125 宽度仍有 12 点。后端 177 项、格式与严格 Clippy 通过。
+- Rufluent 隔离复用 1491 标签槽位，并以逻辑内边距、列间距、逻辑末端和文本起点表达三种尺寸的字段、按钮与输入框。只接入级联和标签槽位后，原选择器样式有 624 条布局、648 条原区、664 条扩区或整窗差异。改字段样式后仅余 16 条，单接 Ruvis 修复画面完全不变，再接 Ruvue 编辑框方向映射后 16 → 0。最后一步只变 4 帧。1176 个布局框边差为零，1176 个原区与 1204 个扩区或整窗均通过。全图超 8 点 646831 → 5408 → 5408 → 806，相对第一组有 4 个新增点，均为 2× 浅暗 custom 和 compact 各一点，明细见 positions.json。区域过线不代表逐像素相同。
+- Ruvue/target/rf977/spacing1492 下 baseline、logical、complete、mapped 保留独立记录。重核末次实际宿主 7d406bbb…、链接指纹、243 份来源和 ICU。保留快照不符时的拒绝记录。receipt.json 哈希 71a9341f5e56d086d54fb8dcd6805363266b2f8778de0f8cd3d41f6501a284a5，268 份校验，accepted 为 false。bridge.patch、fixture.patch、picker.patch 及 type1392/label1491/paired.patch 通过基点应用预检。待下层正式合入后按链路复验。
+
 ## 核对资料
 
 - 本地审计底稿在 `target/rust/integration932/audit1387/`。定向复验的 `archive/receipt.json`、`gallery/receipt.json`、`picker/`、`widgets/`、`drawer/`、`disclosure/` 和各轮日志均在 `fix1388/`。早期失败保留，未用诊断回算代替首次结果。
