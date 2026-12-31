@@ -1869,6 +1869,12 @@ type1392/lib566/proof.json SHA256 41a7b1e5bb5f9dec2d9b0e001a20414f5b330171c37d82
 - 独立 Chrome 159 板 caret705、caret707。首个不透明框后的透明框拆出文字时，短值与长值都占整条编辑行。调整下一行间距，26px 仍灰、27px 恢复彩色。Ruvis refresh_caret_overlay 旧逻辑只合并墨迹框，短值低估可合并范围。候选使用已有 caret_line 的行框，单行无值无占位不引入新文字层，保留密码、多行及合成输入的保守路径。无组件名或倍率特判。
 - lib711/caret.diff SHA256 69faca4666c835ba8d0e5acd77d996ac19ac144c4c4ed47775e4a0f50b22fe3d，独立基于 7c8d4a7，尚未与 lib695 联编。新增用例旧版 gap=12 短值失败，候选 9 项 caret 均过。原生简化板对 28 种间距和 7 个结构/值变体各 21 行彩灰全同；只读、静态定位两张另存未纳入。相同几何代表板按 960 个位置回查，旧板预测原生、候选预测 Chrome 均一致（相同尺寸和焦点复用，非 960 次独立运行）。原有 2× 与无焦状态判定不变。回执 lib711/receipt.json SHA256 c0948dd0b87f7e8fa51a86f856d136c64459991060bb5573b5f6afbb96bf626b。未切换正式点，未重编 Gallery，原 8 个文字区及 4 个外框待真实宿主复验。
 
+### 1601 五类 Ruvis 修复的隔离联合验证
+
+- 1599 与 1600 的补丁都在 composition.rs 原文件末尾追加测试。合并时保留全部用例，按 7c8d4a75e6aa5f80991c6ac7d02529fe141c7f53 重新生成单份 8 文件补丁。type1392/lib717/candidate.diff SHA256 079235baed3a342e5318d0e8ec2b86ae059c2f84f1f3bf770e7cc4ae72634295 取代 lib695 与 lib711 的分批补丁，不可重复应用。首次拼接有一份 CRLF 差异，改用与 Git 签出相同的行尾后，独立重新应用的 213 文件按字节全部一致。git apply --check --whitespace=error 通过。
+- 定向 Rust CPU 测试按名称核并集，合成 53 与光标 9 共有 5 项，去重后 57 项全过，另 11 项矢量全过。两板与合成测试的 rustc 参数均唯一指向 lib717/libruvis.rlib，三份 ICU 一致。搜索图标 204 行指标与 lib695 逐行相同（超 8 点 850→0），光标 280 态与 caret713 逐字节相同。未替代真实组件验收。
+- 八文件 rustfmt、库和单测 clippy-driver -Dwarnings 通过。合成专项首次直接运行 lint 未提供工作区最低 Rust 版本，报 12 处 chunks_exact（含新增 1 处），保留 trial/tests.lint。按 Cargo.toml 声明传入 CARGO_PKG_RUST_VERSION=1.85 后同命令通过，未添加 lint 豁免。回执 lib717/receipt.json SHA256 76d07f2c8f44c0ffb07566c6758761507f16a0385ddaac0a873b30f600455169。MI 冻结期间未移动下层主线，未变更快照和共享契约。解冻后按届时主线核验差量、执行仓库门禁及定向消费验证。
+
 ## 核对资料
 
 - 本地审计底稿在 `target/rust/integration932/audit1387/`。定向复验的 `archive/receipt.json`、`gallery/receipt.json`、`picker/`、`widgets/`、`drawer/`、`disclosure/` 和各轮日志均在 `fix1388/`。早期失败保留，未用诊断回算代替首次结果。
