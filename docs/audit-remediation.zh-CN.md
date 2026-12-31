@@ -1913,6 +1913,11 @@ type1392/lib566/proof.json SHA256 41a7b1e5bb5f9dec2d9b0e001a20414f5b330171c37d82
 - type1392/ax756 静态 HTML 在 Chrome 159.0.8154.113 读取完整 AX 树，默认、复用行名、隐藏、无标记各选中和未选中。默认行名 Inbox，复选框空名；另赋同名时行名重复为 Inbox Inbox；隐藏与不渲染不再暴露 Checkbox。ax757.py 按父子关系核对 8 例，并复算 tags750 原 11 态（4 未选、7 已选），宿主检查树的默认行名、勾选框名称与选中状态符合对照。result.json SHA256 651ea46bc5c9ad474867e4d5d5b5ecc62ab726d9f1a54430f8b64c843b75cae5。未添加名称兜底，未将静态实验计为完整 React 或系统 UIA 验收。
 - 加强筛选示例验收，核选项未隐藏及焦点确实停在选项，22 项隐藏变异均拒绝，工具 17 项通过。未改产品、未运行脚本引擎测试或重编 Gallery。
 
+### 1609 独立示例输入校验及头像资源复核
+
+- example_windows.py 原先只固定入口，场景到执行前才取哈希。现将各包 Cargo.toml、src 下 Rust、模板和资源纳入计划，执行前统一固定场景哈希，每项启动前与成功后核对，新增或删除的资源也会报错。覆盖 63 包 404 窗口与 47 个附加场景的计划检查，未将计划计为运行通过。example_windows_test.py 两项通过，含入口、子模板、Rust、清单、图片、场景变化及新增和删除反例。
+- 复用 1606 同一路径及相同指纹的原生宿主，原操作插入四次截图，15 步通过。type1392/av759/assets.json SHA256 b697443fc164ac3233b15e5e6bfd4eac6405d2ced4dca5812c0d1d71a6fd0517。共享头像 48×48 区首帧、Tab 后、恢复帧 RGB 逐字节相同；两条各 24 点的色带分别精确命中 bands.svg 绿红色，移除后均退出。仅验证资源呈现与切换，不是 React 像素对照。未重编 Gallery。
+
 ## 核对资料
 
 - 本地审计底稿在 `target/rust/integration932/audit1387/`。定向复验的 `archive/receipt.json`、`gallery/receipt.json`、`picker/`、`widgets/`、`drawer/`、`disclosure/` 和各轮日志均在 `fix1388/`。早期失败保留，未用诊断回算代替首次结果。

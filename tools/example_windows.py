@@ -26,12 +26,31 @@ def write(path, data):
     path.write_bytes(json.dumps(data, ensure_ascii=False, indent=2).encode())
 
 
+def package_inputs(base):
+    """Include local templates, Rust sources and assets, even dynamic image paths."""
+    paths = [base / "Cargo.toml", *sorted((base / "src").rglob("*"))]
+    return {p.relative_to(base).as_posix(): digest(p) for p in paths if p.is_file()}
+
+
+def check_inputs(job, scenario):
+    base = Path(job["packageRoot"])
+    current = package_inputs(base)
+    expected = job["inputs"]
+    changed = sorted(key for key in current.keys() | expected.keys()
+                     if current.get(key) != expected.get(key))
+    if changed:
+        raise ValueError(f"Changed inputs under {base}: {changed}")
+    if digest(scenario) != job["scenarioHash"]:
+        raise ValueError(f"Changed scenario: {scenario}")
+
+
 def plan(catalog):
     members = tomllib.loads(Path("Cargo.toml").read_text(encoding="utf8"))["workspace"]["members"]
     for member in sorted(members):
         if not member.startswith("examples/"):
             continue
         base = Path(member)
+        inputs = package_inputs(base)
         package = tomllib.loads((base / "Cargo.toml").read_text(encoding="utf8"))["package"]
         metadata = package["metadata"]["ruvue"]
         main = base / metadata["entry"]
@@ -49,6 +68,7 @@ def plan(catalog):
             names = sorted(name for name in catalog["publicEntries"]
                            if source in catalog["templateReferences"]["R" + name]["examples"])
             yield dict(package=package["name"], source=source, sha256=digest(path), components=names,
+                       packageRoot=base.as_posix(), inputs=inputs,
                        scenario=scenario.as_posix() if path == main else None)
 
 
@@ -495,6 +515,8 @@ def main():
             raise SystemExit("No additional scenarios found")
         scope = {name for job in jobs for name in job["components"]}
     cli_hash = digest(cli)
+    for job in jobs:
+        job["scenarioHash"] = digest(Path(job["scenario"]) if job["scenario"] else probe)
     revision = ruvis_pin.check_renderer(renderer)["revision"]
     write(out / "plan.json", dict(cli=cli_hash, renderer=str(renderer), revision=revision, jobs=jobs,
                                   mode="additional-scenarios" if args.additional_scenarios else "windows"))
@@ -503,7 +525,8 @@ def main():
         source = job["source"]
         assert digest(cli) == cli_hash and digest(Path(source)) == job["sha256"]
         path = Path(job["scenario"]) if job["scenario"] else probe
-        scenario_hash = digest(path)
+        check_inputs(job, path)
+        scenario_hash = job["scenarioHash"]
         commands = read(path)
         result = subprocess.run([cli, "test", "-p", job["package"], source, "--scenario", path,
                                  "--engine", "native", *ruvis_pin.renderer_args(renderer), "--json"],
@@ -519,7 +542,8 @@ def main():
         cases[key] = case
         try:
             result.check_returncode()
-            assert digest(path) == scenario_hash and digest(Path(source)) == job["sha256"]
+            check_inputs(job, path)
+            assert digest(Path(source)) == job["sha256"]
             data = read(trace)
             verify(job, commands, data)
             ruvis_pin.record_hosts(data, renderer, env, out / (stem + ".pin.json"), trace)
