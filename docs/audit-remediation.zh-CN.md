@@ -1377,6 +1377,11 @@ Rufluent 35ed6b0。先核 1489 后的组合输入，按两个原因处理。各�
 - 另核对 1160 组未去空格的角色和名称。44 帧 notice 的 Pending 或 Saved 后仅 Chrome 有一个空格。原有去首尾空白评分不变，工具额外输出 raw-names.json。Fluent MessageBarTitle 在 ::after 生成一个普通空格，RMessageBarTitle 在 MessageBarBody 内通过注入追加不换行空格，独立使用时无后缀。Ruvue emit/generated.rs 仅在容器展开，先核行内文本及可访问名称映射。保留 type1392/contexts1525/verbatim.json SHA256 0b190612605581a3054088881bd7eda1497a30e17d1d06bf425b4912aed714a1。
 - 新增 9 个专项通过，含手风琴 4、列表和组合框上下文 2、数据网格上下文 1、动态标题关联上下文 2。RMessageBarTitle 按原始名称差异独列。GridScopes 中 RDataGridCell 未读取 table_size，不据此计 RTableContextProvider 通过。type1392/component-progress-1525.csv SHA256 912b1058c56170b78d850db13de1b48475134b18ab4a522cc10cd4a6126c7a2c。累计专项通过 135，差异或单列 14，待按入口核对 111。未编译 Gallery，未进行联合验收。
 
+### 1526 行内伪元素与纯空白声明的独立反例
+
+- 1525 消息标题继续按根因拆分。在 Ruvue 3795c184 的 Rust 原生后端，用同一 CLI 3d10c8b9 对 ::before 和 ::after 分别测试静态 span、插值 span、纯文字 div、内含 span 的 div 和 button，分别声明普通空格、感叹号、空串。30 例中两类 span 共 12 例虽然退出成功，均报 RV9102 并跳过声明。div 及 button 的纯空格共 6 例报 RV9001 Missing property text.text。其余 12 例仅编译检查无诊断。
+- 两类阻碍在生成宿主之前即可复现，归 Ruvue 的生成内容及空白处理。尚未验证 Ruvis 的行内分段及可访问名称，未改组件补字符。Ruvue/target/rf977/hint1522/generated1526 和 generated1526-before 分别保留各输入、输出与日志。summary.json SHA256 分别为 bca53eea8fa88cb4683c687b4cd05edf12fe9121485dc74822f6e50f20249146 和 e3362e3613ebd4e66c06ceddb7ec36459a2edce7dd0aa7ab7ceca7cc37912c43。此项仍未结，统计沿用 1525。
+
 ## 核对资料
 
 - 本地审计底稿在 `target/rust/integration932/audit1387/`。定向复验的 `archive/receipt.json`、`gallery/receipt.json`、`picker/`、`widgets/`、`drawer/`、`disclosure/` 和各轮日志均在 `fix1388/`。早期失败保留，未用诊断回算代替首次结果。
