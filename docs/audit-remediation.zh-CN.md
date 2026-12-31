@@ -2108,6 +2108,18 @@ Chrome 159.0.8154.113 首板四档 16 帧，补采 64 个 Range 字宽后所有 
 
 Windows 未见匹配的 Inter Variable 注册文件，原生 64 个字宽全偏，Project 为 42.84375 对 46.515625。两条路径独立按原门槛各 16 布局、64 原区和 80 外扩含视口差异，另 64 字宽和 1 字体证明缺失，共 225 项相同。复算分别 0.063、0.078 秒，记录 portable-rvui-b7v6j5lf、portable-static-i74b7gwc。未通过。新增采集已要求 Windows 注册文件哈希及逐项字宽，不改系统字体。待验证可用的同字体环境，尚不能确认其余像素问题的归属。CI 当前只核参考与工具，不计作双路径通过。
 
+### 1638 字体注册层级与可变字重分项
+
+- 保持 Windows 字体及原基准不动。Ruvis 7ce0162 的既有测试二进制首次直调缺少旁置 ICU，font897.log 记录两项启动失败。将同一文件及配套 icudtl.dat 复制到 Rufluent 忽略区 font898 后，explicit_font_features_and_variable_axes 与 shared_system_discovery_keeps_registered_faces_private 两项通过。前者显式传入 wght，后者证明别名仅对注册实例有效。Windows Scene 无公开字体字节入口，register_web_font 仅 wasm32，Canvas2D 注册不能影响其他场景。
+- 分别链接 1637 两宿主已核的 Ruvis 实际 rlib 和 ICU，独立 Canvas2D 使用私有别名、原 InterVariable.ttf、14px 及同四词。未注册的字宽按 1/64 CSS px 向上取整，逐项复现两个真实宿主的 128 个字宽。注册后的 400 档原始宽与 Chrome 159 Canvas 四词按 f32 逐值相同。原生 font.weight 的 400、500、600、700、800 五档各词都与 400 同宽，Chrome 五档每词逐档变宽。600 档 Create 原生 44.030273，Chrome 45.104889。拒绝坏字体，注册后新建实例仍与未注册时相同。字体字节可加载与隐式字重轴选择分列，不能据普通字重结论判定按钮通过。
+- 证据 type1392/font901/{result.json,metrics.cjs,chrome.json,summary.json} 与 font904.py。Canvas 为原生诊断，未用于替代组件渲染。未更改参考图或上层字重。
+
+### 1639 拆分按钮接缝复验
+
+- 随库字体与新基准专项暂停，保留 1638 诊断，等待框架公开字体接口。此次仅复验既有 split-buttons-web-udyS6y，未重新生成参考、安装字体或编译 Gallery。
+- Rufluent 07decbe、Ruvue bfb7b926、Ruvis 7ce0162。首轮工作区存在额外输入，次轮 CLI 指向两份运行时，均未用于判定。使用同提交干净副本及同路径重建的 CLI bda6f408 后，四档 1376 步、60 帧、1200 区通过。原三处平色差异均精确对齐，整图超 8 点仍为 1144，新增位置 0。无需修改组件 CSS。
+- 名称与交互另有 10、15 步。矩阵及四份树的实际宿主 2cab788b，名称宿主 618a7149。前置 test.trace 记录 89a8db82，后续同路径可执行文件已更换，两份回执的链接指纹与 ICU 一致，仅程序摘要不同，前置结果只保留当次回执。证据 target/rust/source902/Rufluent/target/rust/split-buttons-9rx1pjpt、type1392/s903.json、check903.py。
+
 ## 核对资料
 
 - 本地审计底稿在 `target/rust/integration932/audit1387/`。定向复验的 `archive/receipt.json`、`gallery/receipt.json`、`picker/`、`widgets/`、`drawer/`、`disclosure/` 和各轮日志均在 `fix1388/`。早期失败保留，未用诊断回算代替首次结果。
