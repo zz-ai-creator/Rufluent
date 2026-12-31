@@ -30,7 +30,15 @@
 }
 .choice:active, .choice.on, .choice.partial { color: var(--colorNeutralForeground1, light-dark(#242424,#ffffff)); }
 .choice.locked { color: var(--colorNeutralForegroundDisabled, light-dark(#bdbdbd,#5c5c5c)); cursor: default; }
-.choice:focus-within:input-modality(keyboard) { outline: 2px solid var(--colorStrokeFocus2, light-dark(#000000,#ffffff)); border-radius: 2px; }
+.choice:focus-within:input-modality(keyboard)::after {
+  content: "";
+  position: absolute;
+  inset: -2px;
+  pointer-events: none;
+  z-index: 1;
+  border: 2px solid var(--choiceFocusColor, var(--colorStrokeFocus2, light-dark(#000000,#ffffff)));
+  border-radius: var(--borderRadiusMedium, 4px);
+}
 .hit {
   position: absolute; top: 0; left: 0; margin: 0; height: 100%; opacity: 0;
   width: calc(var(--choiceWidth) + 2 * var(--choiceX));
