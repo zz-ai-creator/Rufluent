@@ -1,7 +1,7 @@
 """Compare provider and local direction using four profiles in one native matrix."""
 import json
 from PIL import Image, ImageChops
-from visual_matrix import VisualMatrix, digest
+from visual_matrix import VisualMatrix, digest, static_template_order
 
 
 def collect(matrix, theme, scale):
@@ -25,11 +25,11 @@ def collect(matrix, theme, scale):
 # Compare both the expandable target and the icon drawn inside it.
 LAYOUT = {
     "Label": (3, (2,), "Label"),
-    "Input": (4, (1, 2), "SearchBox"),
-    "Combobox": (6, (2, 3, 4), "EditableComboBox"),
-    "SpinButton": (9, (1, 3, 4, 5, 6), "SpinButton"),
-    "TagPickerControl": (7, (3, 4, 5), "EditableComboBox"),
-    "Dropdown": (7, (2, 4, 5), "ComboBox"),
+    "Input": (3, (1, 2), "SearchBox"),
+    "Combobox": (5, (2, 3, 4), "EditableComboBox"),
+    "SpinButton": (8, (1, 3, 4, 5, 6), "SpinButton"),
+    "TagPickerControl": (5, (2, 3, 4), "EditableComboBox"),
+    "Dropdown": (6, (2, 4, 5), "ComboBox"),
 }
 
 
@@ -97,7 +97,7 @@ def compare(matrix, result, key, source, states, scale, actions):
         frame = []
         zones = matrix.regions(path, scale, source, f"/states/{i}")
         assert len(state["groups"]) == 3
-        nodes = steps[3*i]["elements"]
+        nodes = static_template_order(steps[3*i]["elements"])
         starts = [index for index, node in enumerate(nodes) if node["role"] == "Label"]
         assert len(starts) == 9
         for j,rows in enumerate(state["groups"]):
@@ -105,7 +105,7 @@ def compare(matrix, result, key, source, states, scale, actions):
             pos = starts[j*3]
             for k,row in enumerate(rows):
                 assert row["direction"] == [state["direction"], "ltr", "rtl"][j]
-                size, bounds = geometry(row, nodes[pos:pos+9])
+                size, bounds = geometry(row, nodes[pos:])
                 pos += size
                 if any(d > 1 for _, d in bounds):
                     issues.append([key, i, j, k, "bounds", bounds])
@@ -119,6 +119,8 @@ def compare(matrix, result, key, source, states, scale, actions):
                 frame.append(dict(name=row["name"],over8=count,area=area,peak=crop.getextrema()[1],flat=flat,edges=bounds))
                 if count*100 > area or flat > 1:
                     issues.append([key,i,j,k,count,area,flat])
+            # Two wrappers precede the next column. Consume every control exactly once.
+            assert pos == (starts[(j+1)*3] - 2 if j < 2 else len(nodes))
         case["frames"].append(frame)
     if digest(matrix.root / f"{key}-0.png") != digest(matrix.root / f"{key}-2.png"):
         issues.append([key,"restore"])
