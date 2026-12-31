@@ -7,6 +7,7 @@ import tempfile
 
 from PIL import Image, ImageChops
 
+from context_matrix import themed_source
 from context_regions import add_context_box, frame_regions
 
 from ruvis_pin import run_matrix
@@ -50,7 +51,7 @@ for theme in ("light", "dark"):
             steps.append({"screenshot": (out / f"{key}-{i}.png").as_posix()})
         path = out / f"{key}.json"
         path.write_text(json.dumps(steps, indent=2))
-        jobs.append(dict(id=key, scale=scale, theme=theme, scenario=str(path), motion="reduce"))
+        jobs.append(dict(id=key, scale=scale, theme="light", scenario=str(path), motion="reduce"))
 
 
 def run(matrix, name, *entry):
@@ -127,6 +128,11 @@ def compare(key, scale, steps):
     print(key,metrics["steps"],metrics["maxEdge"],len(report["issues"]),flush=True)
 
 
-for job, steps in zip(jobs, run(jobs,"matrix","examples/providers/src/Presence.rv"),strict=True):
+source = Path("examples/providers/src/Presence.rv")
+captures = []
+for theme in ("light", "dark"):
+    group = [job for job in jobs if job["id"].startswith(theme+"-")]
+    captures.extend(run(group, theme+"-matrix", themed_source(source, theme, ("PresenceItem.rv",))))
+for job, steps in zip(jobs, captures, strict=True):
     compare(job["id"], job["scale"], steps)
 sys.exit(int(bool(report["issues"])))

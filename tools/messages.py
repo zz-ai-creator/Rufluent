@@ -53,7 +53,7 @@ def edges(r):
     return r["x"], r["y"], r["x"] + r["width"], r["y"] + r["height"]
 
 
-def compare(theme, scale):
+def prepare(theme, scale):
     key = f"{theme}-{scale}"
     web = json.loads((reference / (key + ".json")).read_bytes())
     assert web["version"] == "9.75.0"
@@ -65,6 +65,9 @@ def compare(theme, scale):
     for i, state in enumerate(states):
         shot = state["shot"]
         assert state["frames"] == [hashlib.sha256((reference / shot).read_bytes()).hexdigest()] * 5
+        width, height = (state["action"], 480) if resize else (640, 360)
+        with Image.open(reference / shot) as image:
+            assert image.size == (width*scale, height*scale), (shot, image.size, width, height, scale)
         if resize:
             actions.append({"setViewport":{"width":state["action"],"height":480,"scale":scale}})
         elif state["action"]:
@@ -93,12 +96,15 @@ def compare(theme, scale):
             actions.append({"announcement": True})
     scenario = out / f"{key}.json"
     scenario.write_text(json.dumps(actions, indent=2))
-    proc = ruvis_pin.run_native(renderer, out / f"{key}.trace.json", [
-        cli, "test", "-p", "rufluent-messages", provider_source(theme), "--theme", "light", "--scale", str(scale),
-        "--motion", "reduce", "--scenario", scenario,
-    ])
-    data = json.loads(proc.stdout)
-    assert data["ok"] and not proc.returncode, data["diagnostics"]
+    job = dict(id=key, scale=scale, theme="light", motion="reduce", scenario=str(scenario))
+    return job, (states, actions, checks, announcements)
+
+
+def compare(job, inputs, data):
+    key, scale = job["id"], job["scale"]
+    states, actions, checks, announcements = inputs
+    metrics = report["cases"][key]
+    assert data["ok"], data["diagnostics"]
     assert not data["requiresVm"] and data["behavior"] == "rust"
     assert len(data["steps"]) == len(actions) and all(s["ok"] for s in data["steps"])
     metrics["steps"] = len(actions)
@@ -163,7 +169,15 @@ def compare(theme, scale):
     print(key, metrics["steps"], metrics["maxEdge"], len(report["issues"]), flush=True)
 
 
-for theme in ("light", "dark"):
-    for scale in (1, 2):
-        compare(theme, scale)
+batches = {theme: [prepare(theme, scale) for scale in (1, 2)] for theme in ("light", "dark")}
+for theme, batch in batches.items():
+    matrix = out / f"{theme}-matrix.json"
+    matrix.write_text(json.dumps([job for job, _ in batch], indent=2))
+    proc = ruvis_pin.run_matrix(cli, renderer, "rufluent-messages", matrix,
+                                out / f"{theme}-matrix.trace.json", provider_source(theme))
+    data = json.loads(proc.stdout)
+    assert not proc.returncode, data.get("diagnostics", out)
+    for (job, inputs), case in zip(batch, data["cases"], strict=True):
+        assert case["id"] == job["id"] and case["exitCode"] == 0
+        compare(job, inputs, case["result"])
 sys.exit(int(bool(report["issues"])))
