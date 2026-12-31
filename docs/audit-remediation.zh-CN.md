@@ -1382,6 +1382,13 @@ Rufluent 35ed6b0。先核 1489 后的组合输入，按两个原因处理。各�
 - 1525 消息标题继续按根因拆分。在 Ruvue 3795c184 的 Rust 原生后端，用同一 CLI 3d10c8b9 对 ::before 和 ::after 分别测试静态 span、插值 span、纯文字 div、内含 span 的 div 和 button，分别声明普通空格、感叹号、空串。30 例中两类 span 共 12 例虽然退出成功，均报 RV9102 并跳过声明。div 及 button 的纯空格共 6 例报 RV9001 Missing property text.text。其余 12 例仅编译检查无诊断。
 - 两类阻碍在生成宿主之前即可复现，归 Ruvue 的生成内容及空白处理。尚未验证 Ruvis 的行内分段及可访问名称，未改组件补字符。Ruvue/target/rf977/hint1522/generated1526 和 generated1526-before 分别保留各输入、输出与日志。summary.json SHA256 分别为 bca53eea8fa88cb4683c687b4cd05edf12fe9121485dc74822f6e50f20249146 和 e3362e3613ebd4e66c06ceddb7ec36459a2edce7dd0aa7ab7ceca7cc37912c43。此项仍未结，统计沿用 1525。
 
+### 1527　行内生成内容、DOM 文本与引用名称
+
+- 1526 的两个反例均在 Ruvue 降低模板时发生。生成内容原来要求容器，纯空白作为模板缩进被丢弃。Chrome 159 独立静态板用 Accessibility.getFullAXTree 记录 60 个组的原始名称。普通空格与连续空格在引用末尾留下一个空格，空串没有该效果，不换行空格仍为原字符。未改变 1525 参考或评分。
+- Ruvue ea31e9b6，Ruvis 6d82176 不变。简单无条件生成文字和原句共同排版，生成段可供引用名称取值，不进入 DOM 文本或元素序号。独立样式、条件和冲突声明不按固定文字处理。RVUI v11 的 IR 升至 45，防止旧宿主解释新的生成段。保留起始失败和初次开发宿主字符串作用域错误。原 30 份输入同哈希，原 12 个跳过、6 个拒绝均清零。后端 3 项、Rust 契约 3 项、编解码 7 项、严格 Clippy 和格式通过。
+- 真实原生板 1×、2× 原 60 个名称分别全同。原板普通按钮默认宽铺满父级，Chrome 按内容定宽，两倍率各 12 个按钮区有差异，空串亦复现，归 Ruvue 默认布局待查。其余各 48 行无超 8 点。另立同宽反例，双端显式指定相同宽度，60 行各峰 7、6，按键读取 DOM 文本和子项数的断言通过。原板和同宽板分列，未据对照关闭按钮宽度。主线 2917 份 Ruvue 文件和 243 份 Ruvis 快照、两个独立宿主各 6 项链接与 ICU 核对通过。证据 Ruvue/target/rf977/generated1527/result.json SHA256 c15fd4e06d84b0a7cb3bc3b80cce3279df05fae67fe080e4f9c07e8668a35138。
+- Rufluent 仅同步工作区元数据，路径和包版本未变。组件仍待原组复验，未重编 Gallery。
+
 ## 核对资料
 
 - 本地审计底稿在 `target/rust/integration932/audit1387/`。定向复验的 `archive/receipt.json`、`gallery/receipt.json`、`picker/`、`widgets/`、`drawer/`、`disclosure/` 和各轮日志均在 `fix1388/`。早期失败保留，未用诊断回算代替首次结果。
