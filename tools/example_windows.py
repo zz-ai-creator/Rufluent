@@ -91,6 +91,30 @@ def verify(job, commands, result):
                 rect = node[key]
                 assert all(math.isfinite(rect[k]) for k in ("x", "y", "width", "height"))
                 assert min(rect["width"], rect["height"]) >= 0, (node["id"], rect)
+    if job["scenario"] and Path(job["source"]).as_posix() == "examples/providers/src/PortalNotices.rv":
+        verify_portal_notices(result["steps"])
+
+
+def verify_portal_notices(steps):
+    """Moving a portal must not replace its logical announcement scope."""
+    positions = []
+    for step in steps:
+        if step["action"] != "tree":
+            continue
+        buttons = [node for node in step["elements"] if node["role"] == "Button"]
+        assert sorted(node["label"] for node in buttons) == ["Local", "Move", "Send"]
+        y = {node["label"]: node["layoutBounds"]["y"] for node in buttons}
+        positions.append(y["Send"] - y["Local"])
+    before, moved, restored = positions
+    assert before < 0 < moved and before == restored, positions
+
+    # The source batches Export. The destination delivers Inbox immediately.
+    def batch(sequence):
+        return dict(sequence=sequence, text="Export. ", assertive=True)
+
+    local = dict(sequence=2, text="Inbox", assertive=False)
+    actual = [s["announcement"] for s in steps if s["action"] == "announcement"]
+    assert actual == [None, batch(1), batch(1), local, local, batch(3), batch(3), batch(4)], actual
 
 
 def report(out, jobs, cases, names):

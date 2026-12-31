@@ -1,0 +1,22 @@
+[
+  {"tree":true},
+  {"announcement":true},
+  {"click":"Send"},
+  {"announcement":true},
+  {"click":"Move"},
+  {"tree":true},
+  {"click":"Send"},
+  {"announcement":true},
+  {"click":"Local"},
+  {"announcement":true},
+  {"advanceMs":499},
+  {"announcement":true},
+  {"advanceMs":1},
+  {"announcement":true},
+  {"click":"Move"},
+  {"tree":true},
+  {"click":"Send"},
+  {"announcement":true},
+  {"advanceMs":500},
+  {"announcement":true}
+]

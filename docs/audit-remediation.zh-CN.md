@@ -1785,6 +1785,11 @@ type1392/lib566/proof.json SHA256 41a7b1e5bb5f9dec2d9b0e001a20414f5b330171c37d82
 - 独立 Rust 消费 examples/overflow/src/Paired.rv 与 Paired.json，覆盖四个 Overflow 导出。两个容器使用相同 A–D、tools 和共享重排输入，分别从末尾、开头隐藏。310→270→310px，28 步通过。五份状态树核对两栏项目顺序与位置，上栏工具组全隐藏后不占位，下栏保留 12px 分隔线。上栏菜单 Tab 到下栏首个可见命令，两个菜单独立回传隐藏 ID。
 - type1392/pair617 首次在 270px 误估能放三个按钮，实际单钮 96px。pair619 缺少原构建凭据，不计验收。新增双宽往返后 pair621 正式宿主 3f67ed97 / 7c8d4a7 实链通过，proof.json SHA256 2a5241710c6cc27df53dabae71088f6ed188d7a0a84249ffb6ba4de53ee68efd。pair624.py 复算布局。仅补消费行为证据，未重跑视觉及 Gallery。
 
+### 1587 Portal 跨播报作用域的目标迁移
+
+- examples/providers/src/PortalNotices.rv 将来源批处理作用域的按钮移入另一个直接播报作用域。原生 20 步，按钮 y 为 32→112→32，目标处按钮始终为 80。来源 Export 仍经批处理，目标 Inbox 立即以普通优先级提交，499ms 无新消息、500ms 原来源按时提交，再次移回仍按原节奏发送。8 次回读覆盖序号、完整文本和优先级。仅验证宿主播报请求，未验证系统读屏实际发声。
+- Ruvue 3f67ed97 / Ruvis 7c8d4a7，type1392/notice625/proof.json SHA256 d73524c51998a95a475932ad97723a7d6d8b1040531172ed6e9f0dc60fd801ba。example_windows.py --additional-scenarios 对该场景增加专门断言。index627.py 验原轨迹通过，移位失效、提前提交和错误优先级三种变异均拒绝。
+
 ## 核对资料
 
 - 本地审计底稿在 `target/rust/integration932/audit1387/`。定向复验的 `archive/receipt.json`、`gallery/receipt.json`、`picker/`、`widgets/`、`drawer/`、`disclosure/` 和各轮日志均在 `fix1388/`。早期失败保留，未用诊断回算代替首次结果。

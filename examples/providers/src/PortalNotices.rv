@@ -1,0 +1,32 @@
+<template>
+  <window title="Portal announcements" width="480px" height="320px">
+    <RFluentProvider>
+      <RButton @click="move_target()">Move</RButton>
+      <RAriaLiveAnnouncer batch>
+        <RPortal :mount-node="target">
+          <Sender label="Send" :messages="export_messages"/>
+        </RPortal>
+      </RAriaLiveAnnouncer>
+      <RAriaLiveAnnouncer>
+        <div id="first" class="outlet"/>
+        <Sender label="Local" :messages="local_messages"/>
+        <div id="second" class="outlet"/>
+      </RAriaLiveAnnouncer>
+    </RFluentProvider>
+  </window>
+</template>
+<script lang="rust">
+use crate::views::Sender;
+use rufluent::views::{RAriaLiveAnnouncer, RButton, RFluentProvider, RPortal};
+#[derive(Default)]
+struct State { moved: bool }
+impl State {
+    fn move_target(&mut self) { self.moved = !self.moved; }
+    fn target(&self) -> String { if self.moved { "#second" } else { "#first" }.into() }
+    fn export_messages(&self) -> Vec<String> { vec!["Export".into()] }
+    fn local_messages(&self) -> Vec<String> { vec!["Inbox".into()] }
+}
+</script>
+<style scoped>
+.outlet { display: flex; height: 48px; }
+</style>

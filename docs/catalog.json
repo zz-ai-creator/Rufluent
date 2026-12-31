@@ -388,7 +388,8 @@
     "RAriaLiveAnnouncer": {
       "examples": [
         "examples/providers/src/Announce.rv",
-        "examples/providers/src/Direct.rv"
+        "examples/providers/src/Direct.rv",
+        "examples/providers/src/PortalNotices.rv"
       ],
       "gallery": [
         "apps/gallery/src/App.rv"
@@ -818,6 +819,7 @@
         "examples/providers/src/Pages.rv",
         "examples/providers/src/Phase.rv",
         "examples/providers/src/Portal.rv",
+        "examples/providers/src/PortalNotices.rv",
         "examples/providers/src/Presence.rv",
         "examples/providers/src/ReviewPages.rv",
         "examples/providers/src/Sections.rv",
@@ -1950,6 +1952,7 @@
         "examples/providers/src/Options.rv",
         "examples/providers/src/Pages.rv",
         "examples/providers/src/Portal.rv",
+        "examples/providers/src/PortalNotices.rv",
         "examples/providers/src/Presence.rv",
         "examples/providers/src/ReviewPages.rv",
         "examples/providers/src/Sections.rv",
@@ -3180,7 +3183,8 @@
     },
     "RPortal": {
       "examples": [
-        "examples/providers/src/Portal.rv"
+        "examples/providers/src/Portal.rv",
+        "examples/providers/src/PortalNotices.rv"
       ],
       "gallery": [
         "apps/gallery/src/App.rv"
