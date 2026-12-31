@@ -497,7 +497,7 @@ python tools/inputs.py ../Ruvue/target/debug/ruvue.exe git <reference> --textare
 
 在 `tools/reference` 执行 `node badge-css.cjs --check`，依据安装的 React 样式与主题令牌校验配色表。省略 `--check` 可重新生成。运行 `node badges.cjs` 后，在根目录执行 `python tools/badges.py <cli> <ruvis> <reference>`。徽章区域以外的差异独立统计，要求为零。
 
-头像和徽章调色板使用 Fluent 原始令牌名，嵌套 Provider 使用自己的值，缺少令牌时沿用网页默认色。在 `tools/reference` 依次运行 `node avatar-css.cjs --check`、`node badge-css.cjs --check` 和 `node identity_themes.cjs`，用最后一条命令输出的目录作为 `<reference>`，在仓库根目录运行 `python -B tools/identity_themes.py <cli> <ruvis> <reference>`。[主题示例](../examples/themes/src/Identity.rv) 从自定义色切到标准色再切回。
+头像和徽章调色板使用 Fluent 原始令牌名，未指定主题的嵌套 Provider 继承外层令牌，缺少令牌时沿用网页默认色。在 `tools/reference` 依次运行 `node avatar-css.cjs --check`、`node badge-css.cjs --check` 和 `node identity_themes.cjs`，用最后一条命令输出的目录作为 `<reference>`，在仓库根目录运行 `python -B tools/identity_themes.py <cli> <ruvis> <reference>`。[主题示例](../examples/themes/src/Identity.rv) 从自定义色切到标准色再切回。
 
 ### RCounterBadge
 
@@ -981,8 +981,11 @@ Rust 方法 `fn select_view(&mut self, value: String)` 接收选择请求，包�
 
 ## 局部主题
 
-从 `rufluent::views` 导入 `RFluentProvider`。省略主题时跟随系统明暗偏好使用 Web 配色。
-指定主题时，容器提供 459 个 CSS 自定义属性。后代可通过 `var(--colorBrandBackground)` 引用品牌背景色。
+从 `rufluent::views` 导入 `RFluentProvider`。省略 `theme` 时，最外层 Provider 跟随系统明暗偏好使用 Web 配色。
+嵌套 Provider 继承全部 459 个 CSS 自定义属性，包括中间容器覆盖的值。只设置 `dir="rtl"` 会改变方向并保留配色。
+显式指定主题时，该容器重新定义整套令牌。后代可通过 `var(--colorBrandBackground)` 引用品牌背景色。
+
+在[嵌套示例](../examples/themes/src/Nested.rv)中，前两行均使用 `webDark`，包括第二行的 RTL 区域。第三行显式指定 `webLight`。
 可选项为 `webLight`、`webDark`、`teamsLight`、`teamsDark`、`teamsLightV21`、`teamsDarkV21` 和 `teamsHighContrast`。
 
 ```html
@@ -1005,7 +1008,7 @@ Rust 方法 `fn select_view(&mut self, value: String)` 接收选择请求，包�
 | `--colorCompoundBrandForeground1` | 半选标记和单选圆点 |
 | `--colorNeutralForegroundInverted` | 勾选标记和打开的开关滑块 |
 
-前三项还需要分别设置 `Hover` 和 `Pressed` 变体，例如 `--colorCompoundBrandBackgroundPressed` 用于按下时的背景。嵌套 Provider 提供自己的主题变量。未使用 Provider 时，这些控件回退到默认网页浅色或深色。
+前三项还需要分别设置 `Hover` 和 `Pressed` 变体，例如 `--colorCompoundBrandBackgroundPressed` 用于按下时的背景。嵌套 Provider 在未指定主题时继承复合控件配色。未使用 Provider 时，这些控件回退到默认网页浅色或深色。
 
 ## 静态表格
 

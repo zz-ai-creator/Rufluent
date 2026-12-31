@@ -537,7 +537,7 @@ Use `<RBadge appearance="tint" color="success">Ready</RBadge>` for noninteractiv
 
 From `tools/reference`, run `node badge-css.cjs --check` to verify the palette against the installed React styles and theme tokens. Omit `--check` to regenerate it. Run `node badges.cjs`, then `python tools/badges.py <cli> <ruvis> <reference>` from the workspace root. The comparison reports pixels outside the badge regions separately and requires them to match exactly.
 
-Avatar and badge palettes use the original Fluent token names. A nested provider supplies its own values. Without a token, the palette uses its web default. From `tools/reference`, run `node avatar-css.cjs --check`, `node badge-css.cjs --check` and `node identity_themes.cjs`. From the workspace root, run `python -B tools/identity_themes.py <cli> <ruvis> <reference>` using the directory printed by the last command. The [theme example](../examples/themes/src/Identity.rv) switches from custom to standard colors and back.
+Avatar and badge palettes use the original Fluent token names. A nested provider inherits these values unless it selects a named theme. Without a token, the palette uses its web default. From `tools/reference`, run `node avatar-css.cjs --check`, `node badge-css.cjs --check` and `node identity_themes.cjs`. From the workspace root, run `python -B tools/identity_themes.py <cli> <ruvis> <reference>` using the directory printed by the last command. The [theme example](../examples/themes/src/Identity.rv) switches from custom to standard colors and back.
 
 ### RCounterBadge
 
@@ -1056,9 +1056,15 @@ See [the message bar consumer](../examples/messages/src/App.rv).
 
 ## Scoped themes
 
-Import `RFluentProvider` from `rufluent::views`. With no theme it follows the
-light or dark Web palette. A named theme sets all 459 CSS custom properties
-on its wrapper. Descendants can read them with `var(--colorBrandBackground)`.
+Import `RFluentProvider` from `rufluent::views`. When you omit `theme`, the
+outermost provider follows the system light or dark preference using the Web
+palette. A nested provider inherits all 459 CSS custom properties, including
+local overrides on an intervening container. Setting only `dir="rtl"` changes
+direction while keeping those colors. A named theme defines the full set
+again on that wrapper. Descendants can use `var(--colorBrandBackground)`.
+
+In the [nested example](../examples/themes/src/Nested.rv), the first two rows
+use `webDark`, including the RTL row. The third row explicitly selects `webLight`.
 Use one of `webLight`, `webDark`, `teamsLight`, `teamsDark`, `teamsLightV21`,
 `teamsDarkV21` and `teamsHighContrast`.
 
@@ -1090,7 +1096,7 @@ alone leaves the compound colors unchanged.
 
 Define the `Hover` and `Pressed` variants for each compound color as well.
 For instance, use `--colorCompoundBrandBackgroundPressed` while pressing.
-The nested provider supplies its own tokens. Outside a provider these
+Nested providers without a named theme inherit the compound colors. Outside a provider these
 controls fall back to the web light and dark colors.
 
 ## Static tables

@@ -1707,6 +1707,12 @@ type1392/lib566/proof.json SHA256 41a7b1e5bb5f9dec2d9b0e001a20414f5b330171c37d82
 - 证据 type1392/raster585.json SHA256 6b9ba3a3b7372b87fd4ac51182b4c4144505348f6fadc672c6049e7aa65284f1，lib576/newspots.json SHA256 fafacc53e93ab50f0417572efd8afcf826c5eb341f53e76ecbf01021d752f690。待底层解冻合入后将尺寸组同列真实宿主定向复验，按原 28 条及新增点分列。
 
 
+### 1574 嵌套主题的双语指南与令牌覆盖检查
+
+- 1564 修复后，开发指南仍将无主题的嵌套 Provider 描述为重设配色。同步更正中英文主题、头像与徽章、复合控件段落，链接已有 examples/themes/src/Nested.rv，区分最外层默认 Web 配色、嵌套继承和显式主题覆盖。
+- 新增 Python 静态检查，核对生成样式中 459 个令牌、两种默认值及深色媒体条件、嵌套 inherit、七个显式主题的顺序与完整性，拒绝缺项或重复。nested_provider_test.py 2 项、component_contracts_test.py 5 项通过。实际嵌套渲染沿用 1564 对应版本，未将静态检查计作新增视觉验收。未改共享契约、底层主线或 Gallery。
+
+
 ## 核对资料
 
 - 本地审计底稿在 `target/rust/integration932/audit1387/`。定向复验的 `archive/receipt.json`、`gallery/receipt.json`、`picker/`、`widgets/`、`drawer/`、`disclosure/` 和各轮日志均在 `fix1388/`。早期失败保留，未用诊断回算代替首次结果。

@@ -1,3 +1,4 @@
+import re
 import tempfile
 import unittest
 from pathlib import Path
@@ -8,6 +9,37 @@ from nested_provider import score
 
 
 class NestedProviderTest(unittest.TestCase):
+    def test_generated_palette_inheritance_and_precedence(self):
+        root = Path(__file__).resolve().parents[1]
+        css = (root / "crates/rufluent/src/provider.css").read_text(encoding="utf-8")
+        # Keep duplicate declarations visible before converting the block to a map.
+        palettes = []
+        for selector, body in re.findall(r"^([.]provider[^{}\n]*)\s*\{([^{}]+)\}", css, re.M):
+            pairs = re.findall(r"^\s*(--[\w-]+):\s*([^;]+);", body, re.M)
+            if pairs:
+                self.assertEqual(len(pairs), len(dict(pairs)), selector)
+                palettes.append((selector.strip(), dict(pairs)))
+        names = ["webLight", "webDark", "teamsLight", "teamsDark", "teamsLightV21",
+                 "teamsDarkV21", "teamsHighContrast"]
+        # The nested and named selectors have equal specificity. Source order
+        # determines whether an explicit theme can replace inherited colors.
+        self.assertEqual([selector for selector, _ in palettes], [
+            ".provider", ".provider", ".provider .provider",
+            *(f'.provider[data-theme="{name}"]' for name in names),
+        ])
+        light, dark, nested, *themes = [tokens for _, tokens in palettes]
+        dark_rule, = re.findall(
+            r"@media\s*\(prefers-color-scheme:\s*dark\)\s*\{\s*\.provider\s*\{([^{}]+)\}\s*\}",
+            css,
+        )
+        self.assertEqual(dict(re.findall(r"^\s*(--[\w-]+):\s*([^;]+);", dark_rule, re.M)), dark)
+        self.assertEqual(len(light), 459)
+        self.assertEqual([light, dark], themes[:2])
+        self.assertEqual(nested, dict.fromkeys(light, "inherit"))
+        for name, tokens in zip(names, themes, strict=True):
+            self.assertEqual(tokens.keys(), light.keys(), name)
+            self.assertNotIn("inherit", tokens.values(), name)
+
     def test_complete_blocks_including_edges_and_alpha(self):
         with tempfile.TemporaryDirectory() as folder:
             path = Path(folder) / "probe.png"
