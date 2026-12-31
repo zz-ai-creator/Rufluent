@@ -1954,6 +1954,14 @@ type1392/lib566/proof.json SHA256 41a7b1e5bb5f9dec2d9b0e001a20414f5b330171c37d82
 
 Ruvis 最小样例已复现，不在组件改文字色。证据 `target/rust/integration932/type1392/{ed793.py,ed794.py,caret793/audit.json}`，JSON SHA256 `e42720963e0ca08f0801bf562b7d8cd2a31c527a22a544b07cfa72d72f781326`。未切主线依赖。
 
+### 1616 编辑器前后标签与光标前景绘序
+
+仅在隔离副本比较。直接将编辑器灰阶传播给同父文字虽消除 1615 的 12 个差异，却新增 2 个错误前缀。修正最小板绘制顺序为前缀、编辑器、后缀后，按编辑器加入前的前景状态及可合并面积判断前缀，后缀使用加入后的状态。lib797 对两主题 68 帧共 1476 个标签区域的彩边有无由 96 处不符降至 0。此处复用了相同几何的浅色原生板，只核对彩灰选择，不代表深色像素通过。
+
+lib800 再限定单编辑器、直接同父、无独立变换与合成的普通标签。浅色两倍率 34 帧 738 个标签区域与 lib717 同板对照，原宿主 48 区的 12686 个超 8 点均已复现，修后 0，区域峰 1。另 690 区超限点数不变，其中 24 个自定义搜索后缀未实现清除按钮及对应内距，前后均有 12762 个超 8 点，保留为样例缺口。该实验不替代原组件评分，不将 244 条交叠记录关闭。仍需独立边界反例、性能检查和实际组件验证。
+
+证据 `target/rust/integration932/type1392/{ed795.py,ed797.py,ed798.py,ed799.py,ed800.py,ed801.py,ed802.py,ed803.py}`。原始逐区数据 `caret798/all.json` SHA256 `95c3aa403c9eee2457b12b66bc461fa0b6a83770bbbea7c4d2484894bf16b923`，`lib802/pixels.json` 与 `lib800/pixels.json` 为前后对照。未移动底层主线。
+
 ## 核对资料
 
 - 本地审计底稿在 `target/rust/integration932/audit1387/`。定向复验的 `archive/receipt.json`、`gallery/receipt.json`、`picker/`、`widgets/`、`drawer/`、`disclosure/` 和各轮日志均在 `fix1388/`。早期失败保留，未用诊断回算代替首次结果。
