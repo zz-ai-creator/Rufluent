@@ -14,21 +14,29 @@ if not __debug__:
     raise RuntimeError("Enable assertions")
 
 cli, renderer, reference = map(Path, sys.argv[1:4])
-intrinsic = sys.argv[4:] == ["--intrinsic"]
-narrow = sys.argv[4:] == ["--narrow"]
-small = sys.argv[4:] == ["--small"]
-extra = sys.argv[4:] == ["--extra-small"]
-multiple = sys.argv[4:] == ["--multiselect"]
-single = sys.argv[4:] == ["--single"]
-controlled = sys.argv[4:] == ["--controlled"]
+flags = sys.argv[4:]
+separate_clicks = flags[-1:] == ["--separate-clicks"]
+if separate_clicks:
+    flags.pop()
+intrinsic = flags == ["--intrinsic"]
+narrow = flags == ["--narrow"]
+small = flags == ["--small"]
+extra = flags == ["--extra-small"]
+multiple = flags == ["--multiselect"]
+single = flags == ["--single"]
+controlled = flags == ["--controlled"]
 selectable = multiple or single or controlled
+if separate_clicks and not selectable:
+    raise SystemExit("--separate-clicks requires a selection scenario")
 sort_entries = {"--sort": "Sort", "--sort-initial": "SortInitial", "--sort-locked": "SortLocked",
                 "--sort-accepted": "SortAccepted"}
-sorting = len(sys.argv) == 5 and sys.argv[4] in sort_entries
-assert sorting or selectable or intrinsic or narrow or small or extra or not sys.argv[4:]
-out = Path(tempfile.mkdtemp(dir="target/rust", prefix=f"datagrid-{sys.argv[4][2:]}-" if sorting else "datagrid-controlled-" if controlled else "datagrid-multiple-" if multiple else "datagrid-single-" if single else "datagrid-small-" if small else "datagrid-extra-small-" if extra else "datagrid-narrow-" if narrow else "datagrid-intrinsic-" if intrinsic else "datagrids-")).resolve()
+sorting = len(flags) == 1 and flags[0] in sort_entries
+assert sorting or selectable or intrinsic or narrow or small or extra or not flags
+out = Path(tempfile.mkdtemp(dir="target/rust", prefix=f"datagrid-{flags[0][2:]}-" if sorting else "datagrid-controlled-" if controlled else "datagrid-multiple-" if multiple else "datagrid-single-" if single else "datagrid-small-" if small else "datagrid-extra-small-" if extra else "datagrid-narrow-" if narrow else "datagrid-intrinsic-" if intrinsic else "datagrids-")).resolve()
 print(out, flush=True)
 report = {"cli": hashlib.sha256(cli.read_bytes()).hexdigest(), "cases": {}, "issues": []}
+if separate_clicks:
+    report["input"] = "independent-clicks"
 actions = ["start","Tab","Tab","ArrowRight","ArrowDown","ArrowDown","ArrowRight","ArrowRight","Home","End","Control+Home","Control+End","ArrowUp","ArrowLeft","Enter","Space","Tab","Shift+Tab",[100,125],"down","up",[390,177],"down","up",[636,410],"ArrowUp","Shift+Tab"]
 if small or extra:
     actions[18] = [100, 118 if small else 112]
@@ -53,11 +61,19 @@ for theme in ("light", "dark"):
         assert [s["action"] for s in web["states"]] == actions
         references[key] = web["states"]
         steps = []
+        last_release = None
         for i, state in enumerate(web["states"]):
             action = actions[i]
             if isinstance(action,list): steps.append({"pointerMove":action})
             elif action in ("down","up"):
                 pos = actions[i-1 if action=="down" else i-2]
+                # The reference issues separate presses with clickCount=1. Keep
+                # the original schedule by default and test this explicitly in
+                # a second run, outside the Windows double-click window.
+                if separate_clicks and action == "down" and pos == last_release:
+                    steps.append({"advanceMs": 5001})
+                if action == "up":
+                    last_release = pos
                 steps.append({"pointerDown" if action=="down" else "pointerUp":pos})
             elif i: steps.append({"key":action})
             steps.append({"advanceMs": 32})
@@ -182,7 +198,7 @@ def compare(key, scale, steps):
 
 fixture = "Controlled" if controlled else "Multiple" if multiple else "Single" if single else "Intrinsic" if intrinsic else "Narrow" if narrow else "Small" if small else "ExtraSmall" if extra else ""
 if sorting:
-    fixture = sort_entries[sys.argv[4]]
+    fixture = sort_entries[flags[0]]
 source = Path("examples/datagrids/src") / ((fixture or "App") + ".rv")
 for theme in ("light", "dark"):
     if sorting:
