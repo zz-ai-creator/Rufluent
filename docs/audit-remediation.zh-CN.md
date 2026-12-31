@@ -2038,6 +2038,14 @@ examples/themes/target/radius851、radius852，使用 Ruvue 3f67ed97 / Ruvis 7c8
 
 复现 type1392/radius851.py 和 radius852.py。修前 trace SHA256 2b433540db0d0e85159a1b10fcd5e5dcf366f576f6c6a1e1f1c54b1521727074，修后 7373362079d171e8ad3e467b28e7fae7d4e9018341abe95d3f61c15f9a7e5ef5。
 
+### 1627 选择控件的指示器和轨道
+
+对照 Fluent Checkbox、Radio、Switch 静态样式，Rufluent main 2245582 在 choice.css、RRadio.rv 和 RSwitch.rv 接入 borderRadiusSmall 和 borderRadiusCircular，范围为普通及圆形复选框、单选框外圈和选中圆点、开关轨道。保留原 2px、10000px 回退。键盘焦点另列，Fluent 在伪元素绘 2px 边框并用 borderRadiusMedium，现有 choice 使用 outline 和 2px 根圆角，需单独比对外缘与叠放，不能套用本轮指示器结论。
+
+examples/themes/target/choice853 与 choice855 双方向两倍率，两个令牌置零时 24 个目标四角与直边不等从 24 降至 0。修后逐边复核 2736 个最外沿像素，每个目标各自同色且非白。标准 24 项仍为圆角，标准行前后 RGB 全同，全树 layoutBounds 逐项同。Ruvue 3f67ed97 / Ruvis 7c8d4a7，设计审计 260 入口、64 消费工程。未验证动画、未构建 Gallery。
+
+type1392/choice853.py、score854.py、choice855.py，trace SHA256 08f7411650d3bff084e13cace8a5437016ea4f68e3286f5540497c932bf46b79 → fe9f7c175405b0ee66b85b931f2829b8a81f50dd648568a84d183fa1e3daf30b。
+
 ## 核对资料
 
 - 本地审计底稿在 `target/rust/integration932/audit1387/`。定向复验的 `archive/receipt.json`、`gallery/receipt.json`、`picker/`、`widgets/`、`drawer/`、`disclosure/` 和各轮日志均在 `fix1388/`。早期失败保留，未用诊断回算代替首次结果。
