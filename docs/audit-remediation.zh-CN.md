@@ -1678,6 +1678,12 @@ type1392/lib566/proof.json SHA256 41a7b1e5bb5f9dec2d9b0e001a20414f5b330171c37d82
 - 现行 overlap_text 要求 compositing_hints，rotation_overlap_text 仅纳入 z_index 为 0 的定位面板。932f740 移除了图标的常驻 will-change，改用初始展开时的旋转终态，参考端有展开图标的独立运动槽。尚未直接取证逐帧层归属及运行时旋转来源。上述计算为条件预测，未认定旋转与提示等价。按分工暂停动画相关整改，保留原 65 个区外点及 24 区，未为组件恢复提示或改焦点层级，未重跑控件。
 
 
+### 1570 标签文字结构的离线交叉核验
+
+- 将 1524 的一次性复算整理为 tools/tag_spacing_audit.py，依次传入 type1392/tag-nodes1524.json、target/rust 下 tag-joined-control-web-R8ZbWM、tag-spacing-web-3Dt6NJ、tag-spacing-gv9a6fzj、tag-spacing-nodes-so0bw618。仅读取存档，不启动宿主。按清单核实用到的文件、两份入口及相邻节点边界、CLI 一致性、五连参考、Rust 动作和树。保留原评分器和报告。工具退出成功只表示可分离输入结构差异，不能替代宿主实链或组件验收。
+- 两份历史 Rust 采集各 128 步，20 对状态，1760 个布局框精确一致。同结构两组整图峰均为 4。跨结构原始严格报告 200 项，分段同结构报告 0 项。浏览器输入互比、原生输入互比、原始错配三组各 12861 个超 8 点，逐帧位置集合完全一致。反向错配 12859 点，保留 2 点差。证据 type1392/paired578.json SHA256 c6009f1d9bd8b15590f581011ddad0ee694b5faf3d7ae0bd9a151c2629579524。工具 6 项通过，含同数量异位置、尺寸不一致及阈值边界。四入口原判继续单列，未改样式、组件及原参考。
+
+
 ## 核对资料
 
 - 本地审计底稿在 `target/rust/integration932/audit1387/`。定向复验的 `archive/receipt.json`、`gallery/receipt.json`、`picker/`、`widgets/`、`drawer/`、`disclosure/` 和各轮日志均在 `fix1388/`。早期失败保留，未用诊断回算代替首次结果。
