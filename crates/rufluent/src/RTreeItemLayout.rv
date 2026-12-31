@@ -1,6 +1,6 @@
 <template>
-  <div class="treeLayout" :class="{ small: small, persona: persona }">
-    <span class="indent" :class="{ inLtr: fluent_dir !== 'rtl' }" aria-hidden="true" :style="{ width: indent }"/>
+  <div class="treeLayout" :class="{ small: small, persona: persona, branch: branch, reverse: fluent_dir === 'rtl' }"
+       :style="{ '--fluent-TreeItem--level': level }">
     <span class="disclosure" v-if="branch" aria-hidden="true">
       <!-- Microsoft Fluent System Icons, MIT. See licenses/fluent-icons.txt. -->
       <svg class="arrow" :class="{ open: open, reverse: fluent_dir === 'rtl' }" viewBox="0 0 12 12"><path fill="currentColor" d="M4.65 2.15a.5.5 0 0 0 0 .7L7.79 6 4.65 9.15a.5.5 0 1 0 .7.7l3.5-3.5a.5.5 0 0 0 0-.7l-3.5-3.5a.5.5 0 0 0-.7 0"/></svg>
@@ -10,7 +10,6 @@
       <RRadio v-if="single" :checked="row_checked" :value="row_value" :aria-labelledby="label_id" :input-tab-index="-1"/>
     </div>
     <div class="main" :class="{ reverse: fluent_dir === 'rtl' }" :id="label_id"><slot/></div>
-    <span class="indent" :class="{ inLtr: fluent_dir === 'rtl' }" aria-hidden="true" :style="{ width: indent }"/>
   </div>
 </template>
 <script lang="rust">
@@ -54,11 +53,8 @@ fn branch(ctx: &Inject) -> bool {
 fn open(ctx: &Inject) -> bool {
     ctx.parent_open == Some(true)
 }
-fn indent(ctx: &Inject) -> String {
-    format!(
-        "{}px",
-        (ctx.parent_level.unwrap_or(1) - i32::from(branch(ctx))) * 24
-    )
+fn level(ctx: &Inject) -> i32 {
+    ctx.parent_level.unwrap_or(1)
 }
 </script>
 <style scoped>
@@ -68,8 +64,9 @@ fn indent(ctx: &Inject) -> String {
 /* The item owns the keyboard ring. Pointer-focused selectors stay outside the Tab order. */
 .treeLayout .selector :deep(.choice:focus-within:input-modality(keyboard)) { outline: none; border-radius: 0; }
 /* Indentation follows the provider even when the row has a local direction. */
-.indent { flex-shrink: 0; }
-.indent.inLtr:dir(rtl), .indent:not(.inLtr):dir(ltr) { display: none; }
+.treeLayout { --indent: calc(var(--fluent-TreeItem--level, 1) * var(--spacingHorizontalXXL, 24px)); padding-left: var(--indent); }
+.treeLayout.branch { --indent: calc((var(--fluent-TreeItem--level, 1) - 1) * var(--spacingHorizontalXXL, 24px)); }
+.treeLayout.reverse { padding-left: 0; padding-right: var(--indent); }
 .disclosure { display: flex; align-items: center; justify-content: center; min-width: 24px; flex: 0 0 auto; padding: var(--spacingVerticalXS, 4px) 0; color: var(--colorNeutralForeground3, light-dark(#616161,#adadad)); }
 .main { padding: 0 var(--spacingHorizontalXXS, 2px); text-align: left; }
 .main.reverse { text-align: right; }
