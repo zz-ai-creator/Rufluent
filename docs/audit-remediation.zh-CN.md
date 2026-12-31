@@ -2024,6 +2024,12 @@ Rufluent main 4accbaa 将 1623 验过的间距公式原样落到 RBadge.rv，仅
 
 证据 type1392/badge845/receipt.json SHA256 `201bc67439f9ee3c2e730a39b90c9daa62260cf64081dbcf22228774d5dd5da2`，复算脚本 badge848.py。
 
+### 1625 Badge 圆角令牌
+
+Fluent react-badge 的 useBadgeStyles.styles.js 使用 borderRadiusCircular、None、Medium、Small。Rufluent 原先将四者默认值写死。main c099377 在 RBadge 的底色及描边同时读取对应变量，保留无 Provider 时的缺省值。未动底层或接口。
+
+examples/badges/target/radius849 与 radius850 使用同一 Rust 模板。圆形与方形交换令牌，rounded 中号设为方形、小号设为圆形，按同图标准形状逐像素比对，先断言方圆确有差别。filled、outline 两种外观及 1×、2× 共 24 项不符从 24 降至 0。前后标准行 RGB 逐字节同。此项仅验证令牌映射，未重新采集 React 或运行 Gallery。type1392/radius849.py、radius850.py 保存复现步骤，后者 trace.pin.json 记录 Ruvue 3f67ed97 / Ruvis 7c8d4a7，trace SHA256 de88bfbe9c41abde97e6905f013f65f2be172591a65980ed4a379ded72bd3e83。设计审计 260 入口、64 消费工程。
+
 ## 核对资料
 
 - 本地审计底稿在 `target/rust/integration932/audit1387/`。定向复验的 `archive/receipt.json`、`gallery/receipt.json`、`picker/`、`widgets/`、`drawer/`、`disclosure/` 和各轮日志均在 `fix1388/`。早期失败保留，未用诊断回算代替首次结果。
