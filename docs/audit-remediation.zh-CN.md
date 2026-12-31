@@ -2008,6 +2008,14 @@ Gallery 工具 33 项通过。仅离线重算 `target/rust/gallery-review-r37i_3
 
 `type1392/slot835.py` 核验输入、实链回执、44 棵树。slot831、slot833 保留各自 trace。slot833/wrappers.diff SHA256 `8fe7bbfd85ddf0875400130485e18173091c493153f5aa8efcc06678cfb3a12b` 通过 git apply --check，未应用。
 
+### 1623 RTL 插槽与 Badge 间距令牌
+
+1622 同源包装副本增加 RTL、特大图标及自定义正文。双倍率 68 步，24 棵树核对图标左右顺序、4/6 CSS px 间距、指示器在文字左侧、无子菜单语义及选中值和焦点。trace SHA256 `71aadee6965d59ec07dee4e884d127845a05e354ec787add0a26388325cee0c3`，见 type1392/slot836 和 slot839.py。
+
+Rufluent 的 RBadge 根内距与图标负外距、文字间隔固定，未随 Fluent 9.75.0 的 spacingHorizontalXXS、XS、SNudge 变化。新增工具 `python -B tools/badge_spacing.py <cli> git`，按原声明公式核图标外侧、文字间距、正文外侧三个值。正式组件独立入口 examples/badges/target/spacing-3u5nc8qe，四尺寸、前后图标、两方向、两倍率，默认 32 过，自定义 32 均不符。双版同宿主复现，副本按令牌计算后两组各 32 全过。工具与独立记录 128 项相同。仅核布局，不代表像素或正式修复。
+
+证据 type1392/badge838/spacing.json SHA256 `46aa53219ded92219ea90f9a6253f203caeb0dec893abc06eae769157f3ad80a`。同目录 tokens.diff SHA256 `24b0d898f54c93c51c12cbc119ea1af6ee3b8f4d99f478c580c29a9f7dca4be0` 已校验可应用，冻结期间未改正式组件。
+
 ## 核对资料
 
 - 本地审计底稿在 `target/rust/integration932/audit1387/`。定向复验的 `archive/receipt.json`、`gallery/receipt.json`、`picker/`、`widgets/`、`drawer/`、`disclosure/` 和各轮日志均在 `fix1388/`。早期失败保留，未用诊断回算代替首次结果。
