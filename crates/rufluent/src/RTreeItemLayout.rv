@@ -62,7 +62,7 @@ fn level(ctx: &Inject) -> i32 {
 .small { min-height: 24px; font-size: 12px; line-height: 16px; }
 .selector { display: flex; }
 /* The item owns the keyboard ring. Pointer-focused selectors stay outside the Tab order. */
-.treeLayout .selector { --choiceFocusColor: transparent; }
+.treeLayout .selector :deep(.choice:focus-within:input-modality(keyboard)) { outline: none; border-radius: 0; }
 /* Indentation follows the provider even when the row has a local direction. */
 .treeLayout { --indent: calc(var(--fluent-TreeItem--level, 1) * var(--spacingHorizontalXXL, 24px)); padding-left: var(--indent); }
 .treeLayout.branch { --indent: calc((var(--fluent-TreeItem--level, 1) - 1) * var(--spacingHorizontalXXL, 24px)); }
