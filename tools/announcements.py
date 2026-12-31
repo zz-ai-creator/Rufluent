@@ -1,18 +1,23 @@
 """Compare application announcements with pinned React ariaNotify and DOM traces."""
 import json
 from pathlib import Path
-import ruvis_pin
 import sys
 import tempfile
+from visual_matrix import VisualMatrix
 
 if not __debug__:
     raise RuntimeError("Enable assertions")
 
-cli, renderer, directory = sys.argv[1:]
+cli, renderer, directory, *options = sys.argv[1:]
 ref = Path(directory)
 out = Path(tempfile.mkdtemp(prefix="announcements-", dir="target/rust"))
 print(out, flush=True)
 source = Path("examples/providers")
+captures = {}
+if options:
+    if len(options) != 2 or options[0] != "--recheck":
+        raise ValueError("Expected --recheck <capture>")
+    captures = json.loads((Path(options[1]) / "report.json").read_bytes())["captures"]
 
 
 def expected(name):
@@ -25,14 +30,19 @@ def expected(name):
 
 def run(entry):
     scenario = source / (entry + ".json")
-    path = out / (entry + ".json")
-    proc = ruvis_pin.run_native(renderer, path, [
-        cli, "test", "-p", "rufluent-providers", str(source / "src" / (entry + ".rv")),
-        "--scenario", str(scenario),
-    ])
-    proc.check_returncode()
-    steps = json.loads(path.read_bytes())["steps"]
-    assert len(steps) == len(json.loads(scenario.read_bytes()))
+    args = [cli, renderer, directory]
+    if options:
+        args.extend(["--recheck", captures[entry]])
+    matrix = VisualMatrix("providers", argv=args, prefix="announcement")
+    actions = json.loads(scenario.read_bytes())
+    matrix.add(entry, "light", 1, actions)
+    matrix.files.extend([source / "src/Sender.rv", ref / "dom.json", ref / "notify.json"])
+    result = matrix.run(source=str(source / "src" / (entry + ".rv")))[entry]
+    assert result["behavior"] == "rust" and not result["requiresVm"]
+    steps = result["steps"]
+    assert len(steps) == len(actions) and all(step["ok"] for step in steps)
+    assert ["announcement" in step for step in steps] == ["announcement" in action for action in actions]
+    captures[entry] = str(matrix.root)
     return [step["announcement"] for step in steps if "announcement" in step]
 
 
@@ -60,6 +70,6 @@ for name, wanted in (("Announce", batch), ("Direct", direct)):
     actual = run(name)
     if actual != wanted:
         issues.append(dict(entry=name, expected=wanted, actual=actual))
-(out / "report.json").write_text(json.dumps(dict(issues=issues), indent=2))
+(out / "report.json").write_text(json.dumps(dict(captures=captures, issues=issues), indent=2))
 print("announcement snapshots", len(batch) + len(direct), "failed scenarios", len(issues))
 sys.exit(int(bool(issues)))

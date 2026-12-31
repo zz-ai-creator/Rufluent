@@ -5085,6 +5085,9 @@ explicit scroll state. Physical scrolling is outside this scenario.
 Run node announce.cjs in tools/reference and pass the emitted directory
 to tools/announcements.py after the CLI and renderer arguments. Direct.rv
 checks ten individual priorities, a nested override, and two bursts.
+For offline scoring, append `--recheck <announcements-directory>` to the
+same Python command. Keep both linked captures and their original scenarios,
+reference files, component sources and host receipts together.
 Announce.rv compares the first post-frame batch and the 499 and 500 ms
 observations. The fallback reads the priority heap in array order. In this
 fixture Done precedes Share and Export even though Export was queued first.
