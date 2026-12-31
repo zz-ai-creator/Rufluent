@@ -62,10 +62,10 @@ struct Models { model_value: Option<String> }
   height: max(var(--strokeWidthThick, 2px), var(--borderRadiusMedium, 4px));
   clip-path: inset(calc(100% - var(--strokeWidthThick, 2px)) 0 0 0);
 }
-.editor { resize: none; height: 100%; min-height: 52px; max-height: 260px; padding: 6px 12px; }
+.editor { resize: none; height: 100%; min-height: 52px; max-height: 260px; padding: var(--spacingVerticalSNudge, 6px) calc(var(--spacingHorizontalMNudge, 10px) + var(--spacingHorizontalXXS, 2px)); }
 .horizontal { resize: horizontal; }
 .vertical { resize: vertical; }
 .both { resize: both; }
-.small .editor { font-size: var(--fontSizeBase200, 12px); line-height: var(--lineHeightBase200, 16px); min-height: 40px; max-height: 200px; padding: 4px 8px; }
-.large .editor { font-size: var(--fontSizeBase400, 16px); line-height: var(--lineHeightBase400, 22px); min-height: 64px; max-height: 320px; padding: 8px 14px; }
+.small .editor { font-size: var(--fontSizeBase200, 12px); line-height: var(--lineHeightBase200, 16px); min-height: 40px; max-height: 200px; padding: var(--spacingVerticalXS, 4px) calc(var(--spacingHorizontalSNudge, 6px) + var(--spacingHorizontalXXS, 2px)); }
+.large .editor { font-size: var(--fontSizeBase400, 16px); line-height: var(--lineHeightBase400, 22px); min-height: 64px; max-height: 320px; padding: var(--spacingVerticalS, 8px) calc(var(--spacingHorizontalM, 12px) + var(--spacingHorizontalXXS, 2px)); }
 </style>

@@ -51,11 +51,11 @@ struct Models { model_value: Option<String> }
   border-color: var(--colorNeutralStroke1Hover, light-dark(#c7c7c7,#757575));
   border-bottom-color: var(--colorNeutralStrokeAccessibleHover, light-dark(#575757,#bdbdbd));
 }
-.editor { width: auto; min-height: 0; height: auto; align-self: stretch; padding: 0 12px; }
+.editor { width: auto; min-height: 0; height: auto; align-self: stretch; padding: 0 var(--spacingHorizontalM, 12px); }
 .small { min-height: 24px; }
 .large { min-height: 40px; }
-.small input { font-size: var(--fontSizeBase200, 12px); line-height: var(--lineHeightBase200, 16px); padding: 0 8px; }
-.large input { font-size: var(--fontSizeBase400, 16px); line-height: var(--lineHeightBase400, 22px); padding: 0 18px; }
+.small input { font-size: var(--fontSizeBase200, 12px); line-height: var(--lineHeightBase200, 16px); padding: 0 var(--spacingHorizontalS, 8px); }
+.large input { font-size: var(--fontSizeBase400, 16px); line-height: var(--lineHeightBase400, 22px); padding: 0 calc(var(--spacingHorizontalM, 12px) + var(--spacingHorizontalSNudge, 6px)); }
 .underline { border-width: 0 0 1px 0; border-radius: 0; background: transparent; }
 .underline .focus-line { left: 0; right: 0; border-radius: 0; }
 </style>

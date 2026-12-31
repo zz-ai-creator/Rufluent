@@ -1,0 +1,52 @@
+<template>
+  <window title="Editor spacing" width="840px" height="340px">
+    <RFluentProvider class="page" :class="{ custom: step === 1 || step === 2 }" :dir="step >= 2 ? 'rtl' : 'ltr'">
+      <div class="line">
+        <div class="column">
+          <div role="group" aria-label="small-Input"><RInput size="small" label="Input" placeholder="Name"/></div>
+          <div role="group" aria-label="small-SearchBox"><RSearchBox size="small" label="SearchBox" placeholder="Find"/></div>
+          <div role="group" aria-label="small-Textarea"><RTextarea size="small" label="Textarea" placeholder="Notes"/></div>
+          <div role="group" aria-label="small-Select"><RSelect size="small" label="Select"><option value="a">Alpha</option><option value="b">Beta</option></RSelect></div>
+        </div>
+        <div class="column">
+          <div role="group" aria-label="medium-Input"><RInput size="medium" label="Input" placeholder="Name"/></div>
+          <div role="group" aria-label="medium-SearchBox"><RSearchBox size="medium" label="SearchBox" placeholder="Find"/></div>
+          <div role="group" aria-label="medium-Textarea"><RTextarea size="medium" label="Textarea" placeholder="Notes"/></div>
+          <div role="group" aria-label="medium-Select"><RSelect size="medium" label="Select"><option value="a">Alpha</option><option value="b">Beta</option></RSelect></div>
+        </div>
+        <div class="column">
+          <div role="group" aria-label="large-Input"><RInput size="large" label="Input" placeholder="Name"/></div>
+          <div role="group" aria-label="large-SearchBox"><RSearchBox size="large" label="SearchBox" placeholder="Find"/></div>
+          <div role="group" aria-label="large-Textarea"><RTextarea size="large" label="Textarea" placeholder="Notes"/></div>
+          <div role="group" aria-label="large-Select"><RSelect size="large" label="Select"><option value="a">Alpha</option><option value="b">Beta</option></RSelect></div>
+        </div>
+      </div>
+      <button class="next" @click="next()">Next</button>
+    </RFluentProvider>
+  </window>
+</template>
+<script lang="rust">
+use rufluent::views::{RFluentProvider, RInput, RSearchBox, RSelect, RTextarea};
+#[derive(Default)]
+struct State { step: i32 }
+impl State {
+    fn next(&mut self) { self.step = (self.step + 1) % 4; }
+}
+</script>
+<style scoped>
+.page { display: flex; flex-direction: column; height: 100%; padding: 12px; gap: 12px; box-sizing: border-box; }
+.line { display: flex; flex-direction: row; gap: 12px; }
+.column, [role="group"] { display: flex; flex-direction: column; }
+.column { width: 264px; gap: 12px; }
+.page.custom {
+  --spacingHorizontalXXS: 5px;
+  --spacingVerticalXS: 7px;
+  --spacingVerticalSNudge: 10px;
+  --spacingVerticalS: 13px;
+  --spacingHorizontalSNudge: 10px;
+  --spacingHorizontalS: 12px;
+  --spacingHorizontalMNudge: 14px;
+  --spacingHorizontalM: 18px;
+}
+.next { width: 96px; height: 32px; }
+</style>

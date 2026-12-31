@@ -3,9 +3,9 @@ const assert=require('node:assert/strict')
 const {chromium}=require('playwright-core')
 const {settle,capture}=require('./stable.cjs')
 const version=require('./node_modules/@fluentui/react-components/package.json').version
-async function record(page,key,root,{inspect,names,viewport,keyboard}){
+async function record(page,key,root,{inspect,names,viewport,keyboard,scenario}){
   const states=[]
-  async function shot(mode,actions){
+  async function shot(mode,actions,delay=0){
     for(const step of actions){
       if(step.key) await page.keyboard.press(step.key)
       if(step.assertFocused) {
@@ -17,6 +17,10 @@ async function record(page,key,root,{inspect,names,viewport,keyboard}){
       if(step.pointerUp) await page.mouse.up()
     }
     await settle(page)
+    if(delay){
+      await page.waitForTimeout(delay)
+      await settle(page)
+    }
     const rows=await page.evaluate(inspect)
     assert.deepEqual(rows.map(r=>r.name),names)
     assert(rows.every(r=>r.direction===(mode.endsWith("rtl")?"rtl":"ltr")))
@@ -27,6 +31,10 @@ async function record(page,key,root,{inspect,names,viewport,keyboard}){
   const click=([x,y,w,h])=>{
     const p=[x+w/2,y+h/2]
     return [{pointerMove:p},{pointerDown:p},{pointerUp:p},outside]
+  }
+  if(scenario){
+    await scenario(page,states,shot,click,outside)
+    return states
   }
   if(keyboard){
     for(const name of keyboard) await shot(name,[{key:'Tab'},{assertFocused:name}])

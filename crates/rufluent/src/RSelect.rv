@@ -1,7 +1,7 @@
 <template>
-  <div class="selectBox" :class="{ reverse: fluent_dir === 'rtl', small: effective_size === 'small', large: effective_size === 'large', disabled: disabled, underline: appearance === 'underline' }">
+  <div class="selectBox" :data-size="effective_size" :class="{ reverse: fluent_dir === 'rtl', disabled: disabled, underline: appearance === 'underline' }">
     <select class="field"
-    :class="{ small: effective_size === 'small', large: effective_size === 'large', darker: appearance === 'filled-darker', lighter: appearance === 'filled-lighter', underline: appearance === 'underline', invalid: effective_invalid, disabled: disabled }"
+      :class="{ darker: appearance === 'filled-darker', lighter: appearance === 'filled-lighter', underline: appearance === 'underline', invalid: effective_invalid, disabled: disabled }"
       :tabindex="select_order" :id="editor_id" :aria-label="label" :aria-labelledby="labelled_by"
       :aria-describedby="described_by" :aria-invalid="effective_invalid" :required="effective_required"
       :disabled="disabled" :value="selected" @change="changed"><slot/></select>
@@ -67,18 +67,30 @@ impl State {
 </script>
 <style scoped src="./editor.css"></style>
 <style scoped>
-.selectBox { display: flex; position: relative; width: 100%; align-items: center; }
+.selectBox {
+  display: flex;
+  position: relative;
+  width: 100%;
+  align-items: center;
+  --selectInset: var(--spacingHorizontalMNudge, 10px);
+  --selectGap: var(--spacingHorizontalXXS, 2px);
+  --selectIcon: 20px;
+}
+.selectBox[data-size="small"] { --selectInset: var(--spacingHorizontalSNudge, 6px); --selectIcon: 16px; }
+.selectBox[data-size="large"] { --selectInset: var(--spacingHorizontalM, 12px); --selectGap: var(--spacingHorizontalSNudge, 6px); --selectIcon: 24px; }
 select.field {
   appearance: none;
   height: 32px;
-  padding: 0 34px 0 12px;
+  --selectStart: calc(var(--selectInset) + var(--selectGap));
+  --selectEnd: calc(var(--selectInset) + var(--selectIcon) + var(--selectGap) + var(--selectGap));
+  padding: 0 var(--selectEnd) 0 var(--selectStart);
   font-family: var(--fontFamilyBase, "Segoe UI");
   font-size: var(--fontSizeBase300, 14px);
   line-height: var(--lineHeightBase300, 20px);
   color: var(--colorNeutralForeground1, light-dark(#242424,#ffffff));
 }
-select.small { height: 24px; font-size: var(--fontSizeBase200, 12px); line-height: var(--lineHeightBase200, 16px); padding: 0 26px 0 8px; }
-select.large { height: 40px; font-size: var(--fontSizeBase400, 16px); line-height: var(--lineHeightBase400, 22px); padding: 0 48px 0 18px; }
+[data-size="small"] select.field { height: 24px; font-size: var(--fontSizeBase200, 12px); line-height: var(--lineHeightBase200, 16px); }
+[data-size="large"] select.field { height: 40px; font-size: var(--fontSizeBase400, 16px); line-height: var(--lineHeightBase400, 22px); }
 select.underline { border-color: transparent; border-bottom-color: var(--colorNeutralStrokeAccessible, light-dark(#616161,#adadad)); border-radius: 0; background: transparent; }
 select.disabled { color: var(--colorNeutralForegroundDisabled, light-dark(#bdbdbd,#5c5c5c)); }
 select.field:focus-within {
@@ -108,16 +120,10 @@ select.invalid:focus-within { border-color: var(--colorPaletteRedBorder2, light-
   --stroke: var(--colorCompoundBrandStroke, light-dark(#0f6cbd,#479ef5));
   background-image: linear-gradient(0deg, var(--stroke) 0%, var(--stroke) 50%, transparent 50%, transparent 100%);
 }
-.arrow { display: block; position: absolute; right: 10px; font-size: 20px; width: 20px; height: 20px; pointer-events: none; color: var(--colorNeutralStrokeAccessible, light-dark(#616161,#adadad)); }
-.small .arrow { font-size: 16px; width: 16px; height: 16px; right: 6px; }
-.large .arrow { font-size: 24px; width: 24px; height: 24px; right: 12px; }
+.arrow { display: block; position: absolute; right: var(--selectInset); font-size: var(--selectIcon); width: var(--selectIcon); height: var(--selectIcon); pointer-events: none; color: var(--colorNeutralStrokeAccessible, light-dark(#616161,#adadad)); }
 .arrow :deep(svg) { display: block; }
-.reverse select.field { padding: 0 12px 0 34px; }
-.reverse select.small { padding: 0 8px 0 26px; }
-.reverse select.large { padding: 0 18px 0 48px; }
-.reverse .arrow { left: 10px; right: auto; }
-.reverse.small .arrow { left: 6px; }
-.reverse.large .arrow { left: 12px; }
+.reverse select.field { padding: 0 var(--selectStart) 0 var(--selectEnd); }
+.reverse .arrow { left: var(--selectInset); right: auto; }
 .disabled .arrow { color: var(--colorNeutralForegroundDisabled, light-dark(#bdbdbd,#5c5c5c)); }
 .chevron { width: 100%; height: 100%; }
 </style>

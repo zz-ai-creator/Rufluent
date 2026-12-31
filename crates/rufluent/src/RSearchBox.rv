@@ -77,25 +77,25 @@ struct Models { model_value: Option<String> }
 <style scoped>
 [data-appearance="outline"]:hover { border-color: var(--colorNeutralStroke1Hover, light-dark(#c7c7c7,#757575)); border-bottom-color: var(--colorNeutralStrokeAccessibleHover, light-dark(#575757,#bdbdbd)); }
 [data-appearance="outline"]:focus-within { border-color: var(--colorNeutralStroke1Pressed, light-dark(#b3b3b3,#6b6b6b)); border-bottom-color: var(--colorNeutralStrokeAccessiblePressed, light-dark(#4d4d4d,#b3b3b3)); }
-.field { max-width: 468px; min-height: 32px; --searchInset: 8px; padding-left: var(--searchInset); align-items: center; }
-.editor { min-height: 0; height: auto; align-self: stretch; padding: 0 var(--searchInset) 0 6px; }
-.symbol { width: 20px; height: 20px; color: var(--colorNeutralForeground3, light-dark(#616161,#adadad)); }
+.field { max-width: 468px; min-height: 32px; --searchInset: var(--spacingHorizontalS, 8px); --searchIcon: 20px; padding-left: var(--searchInset); align-items: center; }
+.editor { min-height: 0; height: auto; align-self: stretch; padding: 0 var(--searchInset) 0 var(--spacingHorizontalSNudge, 6px); }
+.symbol { width: var(--searchIcon); height: var(--searchIcon); color: var(--colorNeutralForeground3, light-dark(#616161,#adadad)); }
 .clear { display: flex; align-items: center; justify-content: center; padding: 0; border: none; background: transparent; width: 0; height: 0; overflow: hidden; }
-[data-size="small"] { min-height: 24px; --searchInset: 6px; }
-[data-size="large"] { min-height: 40px; --searchInset: 10px; }
-[data-size="small"] .symbol { width: 16px; height: 16px; }
-[data-size="large"] .symbol { width: 24px; height: 24px; }
+[data-size="small"] { min-height: 24px; --searchInset: var(--spacingHorizontalSNudge, 6px); --searchIcon: 16px; }
+[data-size="large"] { min-height: 40px; --searchInset: var(--spacingHorizontalMNudge, 10px); --searchIcon: 24px; }
 .disabled .symbol { color: var(--colorNeutralForegroundDisabled, light-dark(#bdbdbd,#5c5c5c)); }
 [data-size="small"] input { font-size: 12px; line-height: 16px; }
 [data-size="large"] input { font-size: 16px; line-height: 22px; }
 .field:focus-within .editor { padding-right: 0; }
-.field:focus-within .clear { width: 40px; height: 20px; padding: 0 var(--searchInset) 0 12px; }
-[data-size="small"]:focus-within .clear { width: 34px; height: 16px; }
-[data-size="large"]:focus-within .clear { width: 46px; height: 24px; }
+.field:focus-within .clear {
+  width: calc(var(--searchIcon) + var(--searchInset) + var(--spacingHorizontalM, 12px));
+  height: var(--searchIcon);
+  padding: 0 var(--searchInset) 0 var(--spacingHorizontalM, 12px);
+}
 [data-appearance="underline"] { border-width: 0 0 1px 0; border-radius: 0; background: transparent; }
 .field.reverse { padding-left: 0; padding-right: var(--searchInset); }
-.reverse .editor { padding: 0 6px 0 var(--searchInset); }
-.field.reverse:focus-within .editor { padding-left: 0; padding-right: 6px; }
-.field.reverse:focus-within .clear { padding: 0 12px 0 var(--searchInset); }
+.reverse .editor { padding: 0 var(--spacingHorizontalSNudge, 6px) 0 var(--searchInset); }
+.field.reverse:focus-within .editor { padding-left: 0; padding-right: var(--spacingHorizontalSNudge, 6px); }
+.field.reverse:focus-within .clear { padding: 0 var(--spacingHorizontalM, 12px) 0 var(--searchInset); }
 [data-appearance="underline"] .focus-line { left: 0; right: 0; border-radius: 0; }
 </style>

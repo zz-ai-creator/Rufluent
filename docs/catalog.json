@@ -1991,6 +1991,7 @@
         "examples/themes/src/Choices.rv",
         "examples/themes/src/Commands.rv",
         "examples/themes/src/ControlInk.rv",
+        "examples/themes/src/EditorSpacing.rv",
         "examples/themes/src/Elevation.rv",
         "examples/themes/src/Feedback.rv",
         "examples/themes/src/Fields.rv",
@@ -2158,6 +2159,7 @@
         "examples/pilot/src/App.rv",
         "examples/providers/src/Form.rv",
         "examples/providers/src/Identity.rv",
+        "examples/themes/src/EditorSpacing.rv",
         "examples/themes/src/Fields.rv"
       ],
       "gallery": [
@@ -3271,6 +3273,7 @@
         "examples/fields/src/FocusLines.rv",
         "examples/search/src/App.rv",
         "examples/search/src/Events.rv",
+        "examples/themes/src/EditorSpacing.rv",
         "examples/themes/src/Fields.rv"
       ],
       "gallery": [
@@ -3285,6 +3288,7 @@
         "examples/fields/src/Typography.rv",
         "examples/selects/src/App.rv",
         "examples/selects/src/Tabs.rv",
+        "examples/themes/src/EditorSpacing.rv",
         "examples/themes/src/Fields.rv"
       ],
       "gallery": [
@@ -4063,6 +4067,7 @@
         "examples/textareas/src/Resize.rv",
         "examples/textareas/src/ResizeFlex.rv",
         "examples/textareas/src/ResizeLimits.rv",
+        "examples/themes/src/EditorSpacing.rv",
         "examples/themes/src/Fields.rv"
       ],
       "gallery": [
