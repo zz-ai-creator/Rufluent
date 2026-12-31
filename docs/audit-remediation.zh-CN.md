@@ -1962,6 +1962,14 @@ lib800 再限定单编辑器、直接同父、无独立变换与合成的普通�
 
 证据 `target/rust/integration932/type1392/{ed795.py,ed797.py,ed798.py,ed799.py,ed800.py,ed801.py,ed802.py,ed803.py}`。原始逐区数据 `caret798/all.json` SHA256 `95c3aa403c9eee2457b12b66bc461fa0b6a83770bbbea7c4d2484894bf16b923`，`lib802/pixels.json` 与 `lib800/pixels.json` 为前后对照。未移动底层主线。
 
+### 1617 完整后缀像素与独立反例
+
+在 1616 原生板上按 ProbeSearch.rv 的原路径补齐清除图标，保留图标许可，按参考的起侧内距、间距和实际图标位置布置 kg，补齐暗色背景和禁用文字色。两主题、两倍率及双向共 68 帧 1476 个原始前后缀盒。隔离 lib717 逐坐标复现原宿主 96 区 24058 个超 8 点，lib800 为 0，全部区域峰 2。其余 1380 区修前修后 RGB 逐字节不变。含清除按钮的 48 个后缀盒峰 2，已解决上轮样例缺口。没有替代包含编辑器、放大镜和外扩区域的组件验收。
+
+新增独立 Rust 反例 `caret_foreground_orders_editor_siblings`，1× 前缀保留彩边、后缀归灰，2× 两者归灰。lib717 在 1× 后缀失败，lib800 同输入通过，连同合成相关专项 58 项通过。仍为隔离实验，待改进遍历开销、补充分层反例后再评估合入。未修改底层主线或共享契约。
+
+证据 `target/rust/integration932/type1392/{ed804.py,ed805.py,ed806.py,ed807.py,ed808.py,caret804/verify.json,lib800/trial}`。verify.json SHA256 `c16a4cdeb6be80853013b3ddd89b3015b7ec173d2f50b987a088ab190c483987`。其中 800-717 前缀为第一次生成的 lib717 原板文件，800 前缀为 lib800，按脚本生成顺序区分。
+
 ## 核对资料
 
 - 本地审计底稿在 `target/rust/integration932/audit1387/`。定向复验的 `archive/receipt.json`、`gallery/receipt.json`、`picker/`、`widgets/`、`drawer/`、`disclosure/` 和各轮日志均在 `fix1388/`。早期失败保留，未用诊断回算代替首次结果。
