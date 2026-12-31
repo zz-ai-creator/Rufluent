@@ -1630,6 +1630,12 @@ Chrome 独立静止 HTML 对照，52 图 208 行。保留阴影、固定全屏�
 
 target/rust/integration932/type1392/budget563.py、budget563/matrix.json、proof.json（SHA256 f339208a4fb6a866cf75e782580be3759f1e319a82c99d97c368505de3856b6e）。provider549.patch 在忽略区恢复的两个 Git 对象与补丁一致，未按历史运行文件哈希认定具体分组。仅静态分析，未编译或核验动画。原暗色 528 项待修。
 
+### 1563 嵌套主题独立消费验收
+
+新增 examples/themes/src/Nested.rv 和 tools/nested_provider.py。用一个 Rust 宿主分别在系统浅暗、1×/2× 检查显式 webDark、仅 dir 的子层、显式 webLight。取 Fluent 9.75.0 的 colorNeutralBackground4 固定预期 10/10/240，逐像素含透明度核对三段，不从待验样式生成预期。运行 python -B tools/nested_provider.py <CLI> git，任一差异返回非零。工具单测覆盖两倍率、整段重置、边缘色值、透明度与尺寸错误。
+
+target/rust/nested-provider-mew4pi79，Ruvue 3f67ed97、Ruvis 7c8d4a7，宿主 77eba7a8… 和七库实链核同。浅色 1×/2× 中间段分别 14400/57600 像素全错，峰 230，另十段相同。系统深色默认值恰与外层重合，不能单独证明继承。type1392/verify564.py 独立复算、原 1549 两张诊断图回读，report.json SHA256 e76f9c84dcce9277e568bf1563a1fd0ddd35fc588a2c8673079398bb6135e469。此轮使用 b2f8899 已提交的 ruvis_pin.py，未纳入并行缓存改动。归入 1549 同一问题，保留抽屉原 528 项，不增加导出数。
+
 ## 核对资料
 
 - 本地审计底稿在 `target/rust/integration932/audit1387/`。定向复验的 `archive/receipt.json`、`gallery/receipt.json`、`picker/`、`widgets/`、`drawer/`、`disclosure/` 和各轮日志均在 `fix1388/`。早期失败保留，未用诊断回算代替首次结果。
