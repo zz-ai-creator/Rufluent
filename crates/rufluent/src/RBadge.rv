@@ -43,7 +43,7 @@ fn variant(props: &Props) -> String {
 .withText.gapLeft[data-icon-size="extra-large"] { margin-left: calc(var(--spacingHorizontalXS, 4px) + var(--spacingHorizontalXXS, 2px)); }
 .stroke {
   position: absolute; top: 0; right: 0; bottom: 0; left: 0;
-  border: 1px solid transparent; border-radius: 10000px; pointer-events: none;
+  border: 1px solid transparent; border-radius: var(--borderRadiusCircular, 10000px); pointer-events: none;
 }
 .badge {
   display: flex;
@@ -58,18 +58,18 @@ fn variant(props: &Props) -> String {
   min-width: 20px;
   height: 20px;
   padding: 0 calc(var(--spacingHorizontalXS, 4px) + var(--spacingHorizontalXXS, 2px));
-  border-radius: 10000px;
+  border-radius: var(--borderRadiusCircular, 10000px);
 }
 [data-size="tiny"] { min-width: 0; width: 6px; height: 6px; padding: 0; font-size: 4px; line-height: 4px; }
 [data-size="extra-small"] { min-width: 0; width: 10px; height: 10px; padding: 0; font-size: 6px; line-height: 6px; }
 [data-size="small"] { min-width: 16px; height: 16px; padding: 0 calc(var(--spacingHorizontalXXS, 2px) + var(--spacingHorizontalXXS, 2px)); font-size: var(--fontSizeBase100, 10px); line-height: var(--lineHeightBase100, 14px); }
 [data-size="large"] { min-width: 24px; height: 24px; }
 [data-size="extra-large"] { min-width: 32px; height: 32px; padding: 0 calc(var(--spacingHorizontalSNudge, 6px) + var(--spacingHorizontalXXS, 2px)); }
-[data-shape="square"], [data-shape="square"] .stroke { border-radius: 0; }
-[data-shape="rounded"], [data-shape="rounded"] .stroke { border-radius: 4px; }
+[data-shape="square"], [data-shape="square"] .stroke { border-radius: var(--borderRadiusNone, 0); }
+[data-shape="rounded"], [data-shape="rounded"] .stroke { border-radius: var(--borderRadiusMedium, 4px); }
 [data-shape="rounded"][data-size="small"] .stroke,
 [data-shape="rounded"][data-size="small"],
 [data-shape="rounded"][data-size="extra-small"] .stroke,
 [data-shape="rounded"][data-size="extra-small"],
-[data-shape="rounded"][data-size="tiny"], [data-shape="rounded"][data-size="tiny"] .stroke { border-radius: 2px; }
+[data-shape="rounded"][data-size="tiny"], [data-shape="rounded"][data-size="tiny"] .stroke { border-radius: var(--borderRadiusSmall, 2px); }
 </style>
