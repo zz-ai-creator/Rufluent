@@ -1,0 +1,18 @@
+<template>
+  <RTabList :aria-label="name" :size="size" :appearance="appearance" :vertical="vertical" default-selected-value="home">
+    <RTab value="home" :aria-label="home">
+      <template #icon><svg class="tile" viewBox="0 0 20 20"><path fill="currentColor" d="M4 4H16V16H4Z"/></svg></template>
+      Home
+    </RTab>
+    <RTab value="files" :aria-label="files">Files</RTab>
+  </RTabList>
+</template>
+<script lang="rust">
+use rufluent::views::{RTab, RTabList};
+struct Props { name: String, size: String, appearance: String, vertical: bool }
+fn home(props: &Props) -> String { format!("{}-Home", props.name) }
+fn files(props: &Props) -> String { format!("{}-Files", props.name) }
+</script>
+<style scoped>
+.tile { width: 100%; height: 100%; }
+</style>

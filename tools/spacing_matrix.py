@@ -31,6 +31,39 @@ def samples(matrix, key, names, keyboard, focus_targets):
     return path, steps, frames
 
 
+def switch_misses(actions, steps):
+    """Check the reference click against Next *before* each layout change."""
+    previous = None
+    presses = []
+    misses = []
+    frame = 0
+    for action, step in zip(actions, steps, strict=True):
+        for kind in ("pointerDown", "pointerUp"):
+            if kind in action:
+                assert len(action) == 1
+                presses.append((kind, action[kind]))
+        if "tree" not in action:
+            continue
+        if previous is None:
+            assert not presses
+        else:
+            assert [kind for kind, _ in presses] == ["pointerDown", "pointerUp"]
+            assert presses[0][1] == presses[1][1]
+            x, y = presses[0][1]
+            buttons = [n for n in previous if n["role"] == "Button" and n["label"] == "Next"]
+            boxes = [n["bounds"] for n in buttons]
+            if len(boxes) != 1 or not (
+                boxes[0]["x"] <= x < boxes[0]["x"] + boxes[0]["width"]
+                and boxes[0]["y"] <= y < boxes[0]["y"] + boxes[0]["height"]
+            ):
+                misses.append([MODES[frame], "switch-target", [x, y], boxes])
+        previous = step["elements"]
+        presses.clear()
+        frame += 1
+    assert frame == len(MODES) and not presses
+    return misses
+
+
 def verify(package, prefix, source, size, names, parts, probes=lambda _: [], *, keyboard=(), focus_targets=None):
     if not __debug__:
         raise RuntimeError("Enable assertions")
@@ -52,8 +85,10 @@ def verify(package, prefix, source, size, names, parts, probes=lambda _: [], *, 
                 expected = parts(nodes)["0-" + mode] if keyboard else focus_targets[mode](nodes)
                 if focused != [expected]:
                     m.report["issues"].append([key, mode, "focus", [n["template"] for n in focused]])
-        elif digest(m.root / frames[0][0].name) != digest(m.root / frames[-1][0].name):
-            m.report["issues"].append([key, "restore"])
+        else:
+            m.report["issues"].extend([key, *miss] for miss in switch_misses(actions, result["steps"]))
+            if digest(m.root / frames[0][0].name) != digest(m.root / frames[-1][0].name):
+                m.report["issues"].append([key, "restore"])
     m.finish()
     print("Issues", len(m.report["issues"]), m.report["issues"][:3])
     raise SystemExit(int(bool(m.report["issues"])))

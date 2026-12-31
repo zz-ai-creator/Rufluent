@@ -1,0 +1,58 @@
+<template>
+  <window title="Tab spacing" width="924px" height="536px">
+    <RFluentProvider class="page" :class="{ custom: step === 1 || step === 2 }" :dir="step >= 2 ? 'rtl' : 'ltr'">
+      <div class="line">
+        <div class="sizeStack">
+          <TabSpacingRow name="small-row" size="small" appearance="transparent" :vertical="false"/>
+          <TabSpacingRow name="small-column" size="small" appearance="transparent" :vertical="true"/>
+          <TabSpacingRow name="small-round" size="small" appearance="subtle-circular" :vertical="false"/>
+          <TabSpacingRow name="small-stack" size="small" appearance="filled-circular" :vertical="true"/>
+        </div>
+        <div class="sizeStack">
+          <TabSpacingRow name="medium-row" size="medium" appearance="transparent" :vertical="false"/>
+          <TabSpacingRow name="medium-column" size="medium" appearance="transparent" :vertical="true"/>
+          <TabSpacingRow name="medium-round" size="medium" appearance="subtle-circular" :vertical="false"/>
+          <TabSpacingRow name="medium-stack" size="medium" appearance="filled-circular" :vertical="true"/>
+        </div>
+        <div class="sizeStack">
+          <TabSpacingRow name="large-row" size="large" appearance="transparent" :vertical="false"/>
+          <TabSpacingRow name="large-column" size="large" appearance="transparent" :vertical="true"/>
+          <TabSpacingRow name="large-round" size="large" appearance="subtle-circular" :vertical="false"/>
+          <TabSpacingRow name="large-stack" size="large" appearance="filled-circular" :vertical="true"/>
+        </div>
+      </div>
+      <button class="next" @click="next()">Next</button>
+    </RFluentProvider>
+  </window>
+</template>
+<script lang="rust">
+use crate::views::TabSpacingRow;
+use rufluent::views::RFluentProvider;
+#[derive(Default)]
+struct State { step: i32 }
+impl State {
+    fn next(&mut self) { self.step = (self.step + 1) % 4; }
+}
+</script>
+<style scoped>
+.page, .sizeStack { display: flex; flex-direction: column; gap: 12px; }
+.page { height: 100%; padding: 12px; box-sizing: border-box; }
+.line { display: flex; gap: 12px; }
+.sizeStack { width: 292px; }
+.custom {
+  --spacingHorizontalXXS: 5px;
+  --spacingHorizontalSNudge: 10px;
+  --spacingHorizontalS: 12px;
+  --spacingHorizontalMNudge: 14px;
+  --spacingHorizontalM: 18px;
+  --spacingVerticalNone: 2px;
+  --spacingVerticalXXS: 4px;
+  --spacingVerticalXS: 7px;
+  --spacingVerticalSNudge: 10px;
+  --spacingVerticalS: 13px;
+  --spacingVerticalMNudge: 16px;
+  --spacingVerticalM: 18px;
+  --spacingVerticalL: 21px;
+}
+.next { width: 96px; height: 32px; }
+</style>
