@@ -1838,6 +1838,12 @@ type1392/lib566/proof.json SHA256 41a7b1e5bb5f9dec2d9b0e001a20414f5b330171c37d82
 - 15 个要求附加内容的位置尚无相同输入，1020 条布局、3244 条原框像素、3074 条扩框像素归入待补槽位组，另有 68 条全窗。408 个默认行次中 plain 无单列失败，search 46 条均在 large 1×。24×24 图标 34 次，浅色每次 7 点、暗色 6 点超过 8，均超过原 1% 门槛。需独立核对矢量路径与覆盖。
 - 文本 8 次及其中 RTL 外框 4 次重复计区。type1392/ed668.py 对两主题、两方向、两套令牌逐对比 small 与 medium 焦点帧，未聚焦的 large-search 参考行属性完全相同。按通道极差大于 3 计彩边，Chrome 从 0 变为 LTR 92 / RTL 104，原生两帧均 92 / 104。medium 帧两端文本区超 8 点为零。焦点相关栅格变化单列，未证明合成原因，不按焦点改组件。ed668.json SHA256 f02c46b965122364a3f012d521eacb3f1bef0835d84ebda72de9f4473af63a78。全部原始记录保留，未新增通过入口。
 
+### 1596 默认搜索符号的跨尺寸覆盖核查
+
+- Fluent react-search/lib/components/SearchBox/useSearchBox.js 默认 SearchRegular，react-icons/lib/icons/chunk-0.js 路径与 RSearchBox.rv 逐字符同，core/svg.js 的 1em 对应 20×20 viewBox。三档尺寸为 16、20、24 CSS px。组件无需替换图标或调整坐标。
+- tools/editor_symbol_audit.py 对 1595 原图逐框重算 204 个默认搜索图标，校验采集图哈希、原框计数、峰值与失败多重集。34 条全部来自 1× 的 24px 图标，每主题 17 帧各自两端裁图哈希恒定。浅色 7 点峰 27，暗色 6 点峰 23，暗色超限坐标均在浅色集合内，位于局部 x=3..5、y=9..13 的左侧圆弧。其他 170 框均在原门槛内，仍有非零差异。2× small 两主题各有两种原生哈希，计数与峰值分别相同，保留两版。
+- type1392/ico670.json SHA256 30754be3e288a5092d6aec11401d393c24a7bd18230b82058e732c94eab2e094。ico671.py 在内存分别移除一条失败、篡改原框计数、替换截图哈希均被拒。后续优先以同路径独立验证 Ruvis 矢量弧线覆盖，尚未判定具体栅格机制。未重采、未修改原始分数。
+
 ## 核对资料
 
 - 本地审计底稿在 `target/rust/integration932/audit1387/`。定向复验的 `archive/receipt.json`、`gallery/receipt.json`、`picker/`、`widgets/`、`drawer/`、`disclosure/` 和各轮日志均在 `fix1388/`。早期失败保留，未用诊断回算代替首次结果。
