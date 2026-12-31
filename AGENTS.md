@@ -2,6 +2,11 @@
 
 These instructions apply to Rufluent components, examples, documentation and tests.
 
+## Local Cargo builds
+
+- Use standard Cargo commands from the workspace root. Optional local RuCache installations share dependency artifacts across worktrees of the same repository and isolate workspace builds by source fingerprint. Keep machine paths and cache setup outside the repository.
+- Preserve explicit target directories, host provenance and isolated CI/release checks. A cache hit never replaces testing. With RuCache, use `RU_CACHE_TRACE=1` to inspect routing or `RU_CACHE=off` to bypass it.
+
 ## Component design
 
 - Follow [the component design standard](docs/design.md). Use Fluent UI React v9 as the reference for appearance, defaults, interaction and accessibility.
