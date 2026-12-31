@@ -105,6 +105,7 @@ def verify(job, commands, result):
         if scenario == "examples/checkboxes/Indicators.json":
             verify_indicators(result["steps"], commands)
         check = {
+            "examples/nav/Decorations.json": verify_decorations,
             "examples/tables/SortIcons.json": verify_sort_icons,
             "examples/overflow/Paired.json": verify_paired_overflow,
             "examples/providers/PortalNotices.json": verify_portal_notices,
@@ -113,6 +114,50 @@ def verify(job, commands, result):
         }.get(scenario)
         if check:
             check(result["steps"])
+
+
+def verify_decorations(steps):
+    trees = [step["elements"] for step in steps if step["action"] == "tree"]
+    toggle = "Toggle navigation"
+    focus = [None, "Bold", "Bold", "Left", "Left", "Right", "Right",
+             toggle, toggle, toggle, "Files", "Files", "Files"]
+    for i, (nodes, active) in enumerate(zip(trees, focus, strict=True)):
+        buttons = [n for n in nodes if n["type"] == "button"]
+        controls = {n["label"]: n for n in buttons}
+        names = {"Bold", "Left", "Right", toggle}
+        icons = {"B": "Bold", "◀": "Left", "▶": "Right", "☰": toggle}
+        if i != 8:
+            names.add("Files")
+            icons.update({"▤": "Files", "⌄": "Files", "◆": "Workspace"})
+            assert controls["Files"]["expanded"] is (i == 11)
+        if i == 11:
+            names.add("Drafts")
+        assert controls.keys() == names and len(buttons) == len(names)
+        for name, button in controls.items():
+            assert not button["accessibilityHidden"]
+            assert button["role"] == ("Radio" if name in ("Left", "Right") else "Button")
+        assert [n["id"] for n in nodes if n["focused"]] == (
+            [controls[active]["id"]] if active else [])
+        assert controls["Bold"]["ariaPressed"] is (i >= 2)
+        assert controls["Left"]["checked"] is (4 <= i < 6)
+        assert controls["Right"]["checked"] is (i >= 6)
+        assert not any(n["type"] == "svg" for n in nodes)
+        assert sorted(n["text"] for n in nodes if n.get("text") and n["accessibilityHidden"]) == sorted(icons)
+        for symbol, name in icons.items():
+            icon, = [n for n in nodes if n["text"] == symbol]
+            box = icon["bounds"]
+            assert box["width"] > 0 and box["height"] > 0
+            if name in controls:
+                button = controls[name]["bounds"]
+                for axis, size in (("x", "width"), ("y", "height")):
+                    assert button[axis] <= box[axis] <= button[axis] + button[size] - box[size]
+            if name != toggle:
+                caption, = [n["bounds"] for n in nodes if n["text"] == name]
+                assert abs(caption["y"] - box["y"]) < box["height"]
+                if symbol == "⌄":
+                    assert caption["x"] + caption["width"] <= box["x"]
+                else:
+                    assert box["x"] + box["width"] <= caption["x"]
 
 
 def verify_sort_icons(steps):

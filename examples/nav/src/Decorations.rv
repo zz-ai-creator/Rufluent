@@ -1,0 +1,51 @@
+<template>
+  <window width="480px" height="400px" title="Workspace controls">
+    <RFluentProvider>
+      <div class="workspace">
+        <RToolbar aria-label="Formatting">
+          <RToolbarToggleButton name="format" value="bold">
+            <template #icon><span>B</span></template>Bold
+          </RToolbarToggleButton>
+          <RToolbarRadioGroup aria-label="Alignment">
+            <RToolbarRadioButton name="align" value="left">
+              <template #icon><span>◀</span></template>Left
+            </RToolbarRadioButton>
+            <RToolbarRadioButton name="align" value="right">
+              <template #icon><span>▶</span></template>Right
+            </RToolbarRadioButton>
+          </RToolbarRadioGroup>
+        </RToolbar>
+        <RHamburger aria-label="Toggle navigation" @click="toggle()">
+          <template #icon><span>☰</span></template>
+        </RHamburger>
+        <nav v-if="!hidden" aria-label="Projects">
+          <RAppItemStatic><template #icon><span>◆</span></template>Workspace</RAppItemStatic>
+          <RNav>
+            <RNavCategory value="files">
+              <RNavCategoryItem>
+                <template #icon><span>▤</span></template>
+                Files
+                <template #expandIcon><span>⌄</span></template>
+              </RNavCategoryItem>
+              <RNavSubItemGroup><RNavSubItem value="drafts">Drafts</RNavSubItem></RNavSubItemGroup>
+            </RNavCategory>
+          </RNav>
+        </nav>
+      </div>
+    </RFluentProvider>
+  </window>
+</template>
+<script lang="rust">
+use rufluent::views::{
+    RFluentProvider, RToolbar, RToolbarRadioGroup, RToolbarRadioButton, RToolbarToggleButton,
+    RHamburger, RAppItemStatic, RNav, RNavCategory, RNavCategoryItem, RNavSubItemGroup, RNavSubItem,
+};
+#[derive(Default)]
+struct State { hidden: bool }
+impl State {
+    fn toggle(&mut self) { self.hidden = !self.hidden; }
+}
+</script>
+<style scoped>
+.workspace { display: flex; flex-direction: column; gap: 8px; padding: 16px; }
+</style>

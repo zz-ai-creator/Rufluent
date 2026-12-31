@@ -375,6 +375,7 @@
     "RAppItemStatic": {
       "examples": [
         "examples/nav/src/Apps.rv",
+        "examples/nav/src/Decorations.rv",
         "examples/nav/src/NavLinks.rv",
         "examples/nav/src/Typography.rv",
         "examples/themes/src/Foregrounds.rv",
@@ -1920,6 +1921,7 @@
         "examples/nav/src/Categories.rv",
         "examples/nav/src/CategoryMotion.rv",
         "examples/nav/src/Controlled.rv",
+        "examples/nav/src/Decorations.rv",
         "examples/nav/src/Direction.rv",
         "examples/nav/src/Drawer.rv",
         "examples/nav/src/DrawerDirection.rv",
@@ -2101,7 +2103,8 @@
     },
     "RHamburger": {
       "examples": [
-        "examples/nav/src/Apps.rv"
+        "examples/nav/src/Apps.rv",
+        "examples/nav/src/Decorations.rv"
       ],
       "gallery": [
         "apps/gallery/src/App.rv"
@@ -2812,6 +2815,7 @@
         "examples/nav/src/Categories.rv",
         "examples/nav/src/CategoryMotion.rv",
         "examples/nav/src/Controlled.rv",
+        "examples/nav/src/Decorations.rv",
         "examples/nav/src/Exclusive.rv",
         "examples/nav/src/Footer.rv",
         "examples/nav/src/Locked.rv",
@@ -2836,6 +2840,7 @@
       "examples": [
         "examples/nav/src/Categories.rv",
         "examples/nav/src/CategoryMotion.rv",
+        "examples/nav/src/Decorations.rv",
         "examples/nav/src/Exclusive.rv",
         "examples/nav/src/Locked.rv",
         "examples/nav/src/Workspaces.rv"
@@ -2849,6 +2854,7 @@
       "examples": [
         "examples/nav/src/Categories.rv",
         "examples/nav/src/CategoryMotion.rv",
+        "examples/nav/src/Decorations.rv",
         "examples/nav/src/Exclusive.rv",
         "examples/nav/src/Locked.rv",
         "examples/nav/src/NavLinks.rv",
@@ -2997,6 +3003,7 @@
       "examples": [
         "examples/nav/src/Categories.rv",
         "examples/nav/src/CategoryMotion.rv",
+        "examples/nav/src/Decorations.rv",
         "examples/nav/src/Exclusive.rv",
         "examples/nav/src/Locked.rv",
         "examples/nav/src/NavLinks.rv",
@@ -3013,6 +3020,7 @@
       "examples": [
         "examples/nav/src/Categories.rv",
         "examples/nav/src/CategoryMotion.rv",
+        "examples/nav/src/Decorations.rv",
         "examples/nav/src/Exclusive.rv",
         "examples/nav/src/Locked.rv",
         "examples/nav/src/NavLinks.rv",
@@ -4322,6 +4330,7 @@
     },
     "RToolbar": {
       "examples": [
+        "examples/nav/src/Decorations.rv",
         "examples/toolbars/src/App.rv",
         "examples/toolbars/src/Choices.rv",
         "examples/toolbars/src/Reentry.rv"
@@ -4370,6 +4379,7 @@
     },
     "RToolbarRadioButton": {
       "examples": [
+        "examples/nav/src/Decorations.rv",
         "examples/toolbars/src/Choices.rv"
       ],
       "gallery": [
@@ -4379,6 +4389,7 @@
     },
     "RToolbarRadioGroup": {
       "examples": [
+        "examples/nav/src/Decorations.rv",
         "examples/toolbars/src/Choices.rv"
       ],
       "gallery": [
@@ -4388,6 +4399,7 @@
     },
     "RToolbarToggleButton": {
       "examples": [
+        "examples/nav/src/Decorations.rv",
         "examples/toolbars/src/Choices.rv"
       ],
       "gallery": [
