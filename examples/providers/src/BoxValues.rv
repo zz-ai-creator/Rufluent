@@ -1,0 +1,41 @@
+<template>
+  <window title="Combobox context values" width="620px" height="240px">
+    <RFluentProvider>
+      <div class="sample">
+        <RButton @click="toggle()">Change values</RButton>
+        <RComboboxProvider :open="active" :size="size" :appearance="appearance"
+                           :selected-options="selected" :focus-visible="active">
+          <BoxValueLine label="Before"/>
+          <RComboboxProvider>
+            <BoxValueLine label="Default"/>
+          </RComboboxProvider>
+          <RComboboxProvider open size="large" appearance="filled-lighter"
+                             :selected-options="fixed">
+            <BoxValueLine label="Fixed"/>
+          </RComboboxProvider>
+          <BoxValueLine label="After"/>
+        </RComboboxProvider>
+      </div>
+    </RFluentProvider>
+  </window>
+</template>
+<script lang="rust">
+use crate::views::BoxValueLine;
+use rufluent::views::{RButton, RComboboxProvider, RFluentProvider};
+#[derive(Default)]
+struct State { active: bool }
+impl State {
+    fn toggle(&mut self) { self.active = !self.active; }
+    fn size(&self) -> String { if self.active { "small" } else { "medium" }.into() }
+    fn appearance(&self) -> String {
+        if self.active { "filled-darker" } else { "outline" }.into()
+    }
+    fn selected(&self) -> Vec<String> {
+        if self.active { vec!["B".into(), "A".into()] } else { vec!["A".into()] }
+    }
+    fn fixed(&self) -> Vec<String> { vec!["C".into()] }
+}
+</script>
+<style scoped>
+.sample { display: flex; flex-direction: column; align-items: flex-start; gap: 12px; padding: 20px; }
+</style>

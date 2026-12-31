@@ -803,6 +803,7 @@
         "examples/providers/src/Announce.rv",
         "examples/providers/src/App.rv",
         "examples/providers/src/BoxScopes.rv",
+        "examples/providers/src/BoxValues.rv",
         "examples/providers/src/Default.rv",
         "examples/providers/src/Form.rv",
         "examples/providers/src/Gap.rv",
@@ -1270,7 +1271,8 @@
     },
     "RComboboxProvider": {
       "examples": [
-        "examples/providers/src/BoxScopes.rv"
+        "examples/providers/src/BoxScopes.rv",
+        "examples/providers/src/BoxValues.rv"
       ],
       "gallery": [],
       "composedBy": []
@@ -1896,7 +1898,9 @@
         "examples/menus/src/Subtitles.rv",
         "examples/menus/src/TriggerPairs.rv",
         "examples/menus/src/Wrapping.rv",
+        "examples/messages/src/App.rv",
         "examples/messages/src/Spacing.rv",
+        "examples/messages/src/Update.rv",
         "examples/nav/src/App.rv",
         "examples/nav/src/Apps.rv",
         "examples/nav/src/Categories.rv",
@@ -1929,6 +1933,7 @@
         "examples/providers/src/Announce.rv",
         "examples/providers/src/App.rv",
         "examples/providers/src/BoxScopes.rv",
+        "examples/providers/src/BoxValues.rv",
         "examples/providers/src/Default.rv",
         "examples/providers/src/Direct.rv",
         "examples/providers/src/Form.rv",
@@ -1996,6 +2001,7 @@
         "examples/tag-picker/src/Locked.rv",
         "examples/tag-picker/src/Palette.rv",
         "examples/tag-picker/src/Replacement.rv",
+        "examples/tag-picker/src/Spacing.rv",
         "examples/tag-picker/src/Variants.rv",
         "examples/tag-picker/src/Widths.rv",
         "examples/tags/src/Actions.rv",
@@ -2025,6 +2031,7 @@
         "examples/themes/src/Identity.rv",
         "examples/themes/src/Menus.rv",
         "examples/themes/src/NavTokens.rv",
+        "examples/themes/src/Nested.rv",
         "examples/themes/src/OverflowTrigger.rv",
         "examples/themes/src/Rings.rv",
         "examples/themes/src/Selections.rv",

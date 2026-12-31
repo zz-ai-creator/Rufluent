@@ -2278,6 +2278,13 @@ See [menu](../examples/providers/src/MenuScopes.rv),
 Their parents own selection and navigation state. See the
 [comparison record](parity.md) for the tested subset of each context.
 
+[BoxValues](../examples/providers/src/BoxValues.rv) shows how a custom child reads
+[combobox context](../examples/providers/src/BoxValueLine.rv). Press Tab then Enter
+to change the outer values. Click the button to restore them. Nested providers use
+their own defaults for omitted inputs. The next sibling reads the outer values again.
+The [16-step scenario](../examples/providers/BoxValues.json) checks context delivery.
+For visible option selection, pass the selected values to RListboxProvider as in BoxScopes.
+
 ## Replaying a context comparison
 
 The `templateReferences` field in [catalog.json](catalog.json) lists

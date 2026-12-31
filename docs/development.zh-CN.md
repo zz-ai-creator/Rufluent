@@ -1920,6 +1920,12 @@ Steps 和 Count 示例按展示顺序声明卡片值，在轮播上监听 `value
 [轮播](../examples/providers/src/Pages.rv)的独立用法。
 示例由父级管理选择和导航状态，各上下文的实测范围见[对照记录](parity.md)。
 
+[BoxValues](../examples/providers/src/BoxValues.rv) 展示如何在自定义子项中读取
+[组合框上下文](../examples/providers/src/BoxValueLine.rv)。按 Tab、Enter 切换外层值，
+再点击按钮还原。内层未指定的属性使用自身默认值，退出内层后再次读取外层值。
+配套的 [16 步脚本](../examples/providers/BoxValues.json) 只核查上下文传递。
+若要让选项显示选中状态，请按 BoxScopes 示例向 RListboxProvider 传入选中值。
+
 ## 回放上下文对照
 
 [组件目录](catalog.json)中的 `templateReferences` 按独立示例、Gallery、库内组合

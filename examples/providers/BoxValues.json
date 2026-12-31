@@ -1,0 +1,18 @@
+[
+  {"assertVisible": "Before false medium outline [A] false"},
+  {"assertVisible": "Default false medium outline [] false"},
+  {"assertVisible": "Fixed true large filled-lighter [C] false"},
+  {"assertVisible": "After false medium outline [A] false"},
+  {"key": "Tab"},
+  {"assertFocused": "Change values"},
+  {"key": "Enter"},
+  {"assertVisible": "Before true small filled-darker [B,A] true"},
+  {"assertVisible": "Default false medium outline [] false"},
+  {"assertVisible": "Fixed true large filled-lighter [C] false"},
+  {"assertVisible": "After true small filled-darker [B,A] true"},
+  {"click": "Change values"},
+  {"assertVisible": "Before false medium outline [A] false"},
+  {"assertVisible": "Default false medium outline [] false"},
+  {"assertVisible": "Fixed true large filled-lighter [C] false"},
+  {"assertVisible": "After false medium outline [A] false"}
+]

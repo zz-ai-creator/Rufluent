@@ -1769,6 +1769,12 @@ type1392/lib566/proof.json SHA256 41a7b1e5bb5f9dec2d9b0e001a20414f5b330171c37d82
 - 余 51 个没有对应槽声明，37 个为 Provider 命名入口，其余 14 个为 5 个触发器、4 个 Overflow 入口、AriaLiveAnnouncer、NavCategory、Portal、PresenceGroup、TreeRootReset。其中 49 个 Rust 入口仅有默认槽，RMenuTrigger 另含 icon 和 menuIcon，ROverflowReorderObserver 无槽。后续按子项组合、上下文和行为检查，不能据名称判断缺失。额外 4 个 Rust 导出仍单列。
 - 根组件已有同名槽且包装层未透传的三处归 Rufluent。RCounterBadge → RBadge 的 icon，RMenuItemCheckbox、RMenuItemRadio → RMenuItem 的 submenuIndicator。需先核默认值、图标与文字间距、选中状态及子菜单语义，不把单独显示指示器当作拥有子菜单。RAvatarGroupPopover 内嵌 RTooltip 的 content 不属于此类。RNavDivider、RToolbarDivider 共用 RDivider，其 wrapper 是内部内容容器，须与默认子项展示分开核查。保持冻结，不修改共享接口。
 
+### 1584 组合框上下文与独立消费
+
+- 1583 未匹配槽声明的 37 个 Provider 模板都直接渲染默认子项。逐文件静态核查共 119 个 provide 函数，原有 3 个键在库和示例均未找到同名 Inject 字段，集中于 RComboboxProvider 的外观、选中列表与焦点可见性。新增独立消费后全部找到类型相容的声明，其中 9 个只在示例找到。37 个均在模板中被引用。type1392/provider608.json SHA256 1f77de03…，静态关联不代表每个消费者已实测。
+- 新增 examples/providers/src/BoxValues.rv、BoxValueLine.rv 及同名窗口脚本。Ruvue 3f67ed97、Ruvis 7c8d4a7，按已提交依赖工具核实际链接与 ICU。16 步通过，外层五个值通过键盘切换与点击还原，内层默认和固定组合均不漂移，退出后仍读外层值。ROption 的实际选择另取列表框上下文，未据此推断选项交互。type1392/box607/proof.json SHA256 c61e4ebd192391dfae36be7840e6b59409efebf1dadd81bee84efc9ee5ee22ca。
+- 用 catalog.py 的纯 Python 模板索引刷新 examples 字段，补新入口和此前消息两例、标签选择器及嵌套主题的 RFluentProvider 引用。example_windows.py 自动发现该脚本并以原实测轨迹通过 verify。未运行 JS 或 Gallery，未改共享接口。
+
 ## 核对资料
 
 - 本地审计底稿在 `target/rust/integration932/audit1387/`。定向复验的 `archive/receipt.json`、`gallery/receipt.json`、`picker/`、`widgets/`、`drawer/`、`disclosure/` 和各轮日志均在 `fix1388/`。早期失败保留，未用诊断回算代替首次结果。

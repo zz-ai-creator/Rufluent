@@ -1,0 +1,19 @@
+<template>
+  <span>{{ summary }}</span>
+</template>
+<script lang="rust">
+struct Props { label: String }
+struct Inject {
+    combobox_open: bool,
+    combobox_size: String,
+    combobox_appearance: String,
+    combobox_selected: Vec<String>,
+    combobox_focus_visible: bool,
+}
+#[derive(Default)]
+struct State {}
+fn summary(props: &Props, ctx: &Inject) -> String {
+    format!("{} {} {} {} [{}] {}", props.label, ctx.combobox_open, ctx.combobox_size,
+            ctx.combobox_appearance, ctx.combobox_selected.join(","), ctx.combobox_focus_visible)
+}
+</script>
