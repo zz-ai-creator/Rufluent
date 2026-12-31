@@ -3980,6 +3980,12 @@ Capture with `node datagrid.cjs` under tools/reference. Replay with
 `python -B tools/datagrids.py CLI RENDERER CAPTURE` from the root.
 Pass the same optional switch to both commands.
 
+The Rust comparison runs one matrix per explicit Fluent theme, with both
+scales in each matrix. Keep the document light in both runs to match the
+browser outside the provider. Sorting examples mount their provider in
+`SortFiles.rv`. The capture retains each themed template digest and the
+full viewport, including the area below the grid.
+
 | Width or size | Reference | Native replay | Largest edge error, CSS px |
 | --- | --- | --- | ---: |
 | Full width | FW861p | jvgwyuqw | 0 |

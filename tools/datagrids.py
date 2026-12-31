@@ -7,6 +7,7 @@ import tempfile
 
 from PIL import Image, ImageChops
 
+from context_matrix import themed_source
 from ruvis_pin import run_matrix
 
 if not __debug__:
@@ -64,7 +65,8 @@ for theme in ("light", "dark"):
             steps.append({"screenshot": (out / f"{key}-{i}.png").as_posix()})
         path = out / f"{key}.json"
         path.write_text(json.dumps(steps, indent=2))
-        jobs.append(dict(id=key, scale=scale, theme=theme, scenario=str(path), motion="reduce"))
+        # The React provider owns the grid colors. The surrounding document stays light.
+        jobs.append(dict(id=key, scale=scale, theme="light", scenario=str(path), motion="reduce"))
 
 
 def run(matrix, name, *entry):
@@ -181,7 +183,17 @@ def compare(key, scale, steps):
 fixture = "Controlled" if controlled else "Multiple" if multiple else "Single" if single else "Intrinsic" if intrinsic else "Narrow" if narrow else "Small" if small else "ExtraSmall" if extra else ""
 if sorting:
     fixture = sort_entries[sys.argv[4]]
-entry = [f"examples/datagrids/src/{fixture}.rv"] if fixture else []
-for job, steps in zip(jobs, run(jobs,"matrix",*entry), strict=True):
-    compare(job["id"], job["scale"], steps)
+source = Path("examples/datagrids/src") / ((fixture or "App") + ".rv")
+for theme in ("light", "dark"):
+    if sorting:
+        provider = themed_source(source.with_name("SortFiles.rv"), theme, [source.name, "FileRow.rv"])
+        entry = Path(provider).with_name(source.name)
+    else:
+        entry = Path(themed_source(source, theme))
+    report.setdefault("providers", {})[theme] = hashlib.sha256(
+        (entry.with_name("SortFiles.rv") if sorting else entry).read_bytes()
+    ).hexdigest()
+    group = [job for job in jobs if job["id"].startswith(theme + "-")]
+    for job, steps in zip(group, run(group, theme, entry), strict=True):
+        compare(job["id"], job["scale"], steps)
 sys.exit(int(bool(report["issues"])))
