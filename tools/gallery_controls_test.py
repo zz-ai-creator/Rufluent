@@ -1,7 +1,34 @@
 """Natural-position Gallery controls. No host or browser is needed."""
 import unittest
 
-from gallery_controls import check_row, validate_reference
+from gallery_controls import check_row, panels, validate_inventory, validate_reference
+
+
+class InventoryTest(unittest.TestCase):
+    def setUp(self):
+        self.rows = {f"{mode}/{view}/{cell}": dict(issues=[], pixels=100, over8=1, peak=9, flatPeak=1)
+                     for mode in ("light-1", "light-2", "dark-1", "dark-2")
+                     for view, names in panels.items() for cell in names.split()}
+        self.keys = list(self.rows)
+
+    def test_exact_area_and_flat_limits(self):
+        validate_inventory("panels", self.rows, self.keys[::-1])
+        row = self.rows[self.keys[0]]
+        row.update(over8=2, flatPeak=2)
+        with self.assertRaises(ValueError):
+            validate_inventory("panels", self.rows, self.keys)
+        row["issues"] = ["pixels", "flat"]
+        validate_inventory("panels", self.rows, self.keys)
+        row["peak"] = 8
+        with self.assertRaises(ValueError):
+            validate_inventory("panels", self.rows, self.keys)
+
+    def test_same_count_does_not_prove_coverage(self):
+        with self.assertRaises(ValueError):
+            validate_inventory("panels", self.rows, self.keys[1:] + self.keys[-1:])
+        self.rows[self.keys[0] + "-other"] = self.rows.pop(self.keys[0])
+        with self.assertRaises(ValueError):
+            validate_inventory("panels", self.rows, self.rows)
 
 
 def block(x, y, width, height):

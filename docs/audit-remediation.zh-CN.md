@@ -1918,6 +1918,11 @@ type1392/lib566/proof.json SHA256 41a7b1e5bb5f9dec2d9b0e001a20414f5b330171c37d82
 - example_windows.py 原先只固定入口，场景到执行前才取哈希。现将各包 Cargo.toml、src 下 Rust、模板和资源纳入计划，执行前统一固定场景哈希，每项启动前与成功后核对，新增或删除的资源也会报错。覆盖 63 包 404 窗口与 47 个附加场景的计划检查，未将计划计为运行通过。example_windows_test.py 两项通过，含入口、子模板、Rust、清单、图片、场景变化及新增和删除反例。
 - 复用 1606 同一路径及相同指纹的原生宿主，原操作插入四次截图，15 步通过。type1392/av759/assets.json SHA256 b697443fc164ac3233b15e5e6bfd4eac6405d2ced4dca5812c0d1d71a6fd0517。共享头像 48×48 区首帧、Tab 后、恢复帧 RGB 逐字节相同；两条各 24 点的色带分别精确命中 bands.svg 绿红色，移除后均退出。仅验证资源呈现与切换，不是 React 像素对照。未重编 Gallery。
 
+### 1610 Gallery 历史区域清单与评分完整性
+
+- 三表 380、60、44 区除总数外，固定原四档 mode/view/cell 有序键集的 SHA256，核对 HTML 区域与报告一一对应。尺寸相同的区域另核超 8 点、1% 严格上限、平色峰 1 与失败标签一致性。增加等数替换、重复区域、边界及不一致计分反例，Gallery 工具 32 项通过。
+- 仅用 gallery1262/live/gallery 和既有 React 参考 BOMoK5、KWji5S、PR7jS7 离线复算。gallery-review-bz8xv97f 和 gallery-review-m8hzasvt 的 report.json SHA256 均为 8af85261309297d2b2b463048d9e009fa131fc5d16e9397c98dd7ef46001c39e。57 视图 484 区中 430 通过，view 16 区几何及裁切尺寸、share 16 区行几何及像素，其余 color 6 与 saveName、summary、outline、contrast 各 4 均仅像素。原 54 区继续保留，见 1392 的分组证据。未运行或编译 Gallery，不计作当前组件版本验收。
+
 ## 核对资料
 
 - 本地审计底稿在 `target/rust/integration932/audit1387/`。定向复验的 `archive/receipt.json`、`gallery/receipt.json`、`picker/`、`widgets/`、`drawer/`、`disclosure/` 和各轮日志均在 `fix1388/`。早期失败保留，未用诊断回算代替首次结果。

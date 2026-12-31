@@ -66,6 +66,31 @@ def digest(file):
     return hashlib.sha256(file.read_bytes()).hexdigest()
 
 
+# SHA-256 of the sorted, LF-joined mode/view/cell keys of the 484-region review.
+# Independent of input ordering, pixel scores and the current control selectors.
+REGION_KEYS = {
+    "controls": "13e35734e91e6c2872a06b64dcc16b6216d30bec10dc4c9950bdc0578374db2c",
+    "groups": "888e416bbb9c5670db7ce38d5ca2b288c422f76ea190c6c00f1dbedc06c9a5c3",
+    "panels": "5221d45fd8a148796ef38c894e2832bd6c4ee701179c039856879e83cda76873",
+}
+
+
+def validate_inventory(suite, rows, labels):
+    if hashlib.sha256("\n".join(sorted(rows)).encode()).hexdigest() != REGION_KEYS[suite]:
+        raise ValueError(f"Changed {suite} region list")
+    if sorted(labels) != sorted(rows):
+        raise ValueError(f"Missing or duplicated {suite} comparison panels")
+    for key, row in rows.items():
+        if "crop size" in row["issues"]:
+            continue
+        pixels, over, peak, flat = (row[k] for k in ("pixels", "over8", "peak", "flatPeak"))
+        if not (0 <= over <= pixels and pixels > 0 and 0 <= flat <= peak <= 255
+                and (over > 0) == (peak > 8)
+                and ("pixels" in row["issues"]) == (over * 100 > pixels)
+                and ("flat" in row["issues"]) == (flat > 1)):
+            raise ValueError(f"Inconsistent pixel results for {key}")
+
+
 def rect(node):
     return [node["layoutBounds"][f] for f in ("x","y","width","height")]
 

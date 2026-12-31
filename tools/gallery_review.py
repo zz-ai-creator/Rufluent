@@ -6,6 +6,7 @@ from pathlib import Path
 import subprocess
 import sys
 import tempfile
+from gallery_controls import validate_inventory
 
 if not __debug__:
     raise RuntimeError("Enable assertions")
@@ -41,9 +42,9 @@ for suite, option, count in (("controls","--actions",380),("groups","--groups",6
     # Reuse the existing lazy-loading crops. Every report lives one level below target/rust.
     articles = (folder/"index.html").read_text("utf8").split("<article ")[1:]
     assert len(articles)==count
-    for text in articles:
-        label = text.split("<h2>",1)[1].split(" · ",1)[0]
-        assert label in rows
+    labels = [text.split("<h2>",1)[1].split(" · ",1)[0] for text in articles]
+    validate_inventory(suite, rows, labels)
+    for label, text in zip(labels, articles, strict=True):
         mode, view, cell = label.split("/")
         sections.append((view, mode, cell, '<article data-view="'+escape(view)+'" data-mode="'+mode+'" '+
                          text.split("</article>",1)[0]+"</article>"))
