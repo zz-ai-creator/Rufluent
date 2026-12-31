@@ -2,7 +2,6 @@
 import hashlib
 import json
 from pathlib import Path
-import subprocess
 import sys
 import tempfile
 
@@ -12,10 +11,10 @@ if not __debug__:
     raise RuntimeError("Enable assertions")
 
 import ruvis_pin
+from context_matrix import themed_source
 
 cli, renderer, reference = map(Path, sys.argv[1:4])
-env = ruvis_pin.environment(renderer)
-live=sys.argv[4:]==["--live"]
+live=sys.argv[4:] in (["--live"], ["--live-visual"])
 assert live or len(sys.argv)==4
 out = Path(tempfile.mkdtemp(dir="target/rust",prefix="toaster-" if live else "toast-")).resolve()
 print(out,flush=True)
@@ -55,20 +54,18 @@ for theme in ("light", "dark"):
             steps.append({"screenshot": (out / f"{key}-{i}.png").as_posix()})
         path = out / f"{key}.json"
         path.write_text(json.dumps(steps, indent=2))
-        jobs.append(dict(id=key, scale=scale, theme=theme, scenario=str(path), motion="reduce"))
+        jobs.append(dict(id=key, scale=scale, theme="light", scenario=str(path), motion="reduce"))
 
 
 def run(matrix, name, *entry):
     path = out / f"{name}.json"
     path.write_text(json.dumps(matrix, indent=2))
-    proc = subprocess.run([cli, "test", "-p", "rufluent-toast", *entry, "--engine", "native",
-                           *ruvis_pin.renderer_args(renderer), "--matrix", path, "--json"], capture_output=True, env=env)
-    (out / f"{name}.trace.json").write_bytes(proc.stdout)
+    proc = ruvis_pin.run_matrix(cli, renderer, "rufluent-toast", path, out / f"{name}.trace.json", *entry)
+    (out / f"{name}.stderr.log").write_bytes(proc.stderr)
     data = json.loads(proc.stdout)
     assert "cases" in data, data.get("diagnostics",out)
     assert [c["id"] for c in data["cases"]] == [j["id"] for j in matrix]
     assert not proc.returncode, out
-    ruvis_pin.record_hosts(data, renderer, env, out / f"{name}.pin.json", out / f"{name}.trace.json")
     for case in data["cases"]:
         result = case["result"]
         assert case["exitCode"] == 0 and result["ok"] and not result["requiresVm"]
@@ -132,6 +129,12 @@ def compare(key, scale, steps):
                 k=roots[0]-1
             elif cls=="fui-Toast":
                 k=roots.pop(0)
+                if live:
+                    # The list item owns a clipping wrapper around the toast grid.
+                    # Keep the original wrapper check and measure the grid itself too.
+                    assert ordered[k-1]["role"] == "ListItem" and ordered[k]["type"] == "div"
+                    geometry(i, f"{j}-clip", ordered[k]["layoutBounds"], box)
+                    k += 1
             elif cls=="fui-ToastTitle":
                 k=titles.pop(0)
             elif cls=="fui-ToastTitle__media":
@@ -162,7 +165,12 @@ def compare(key, scale, steps):
     print(key,metrics["steps"],metrics["maxEdge"],len(report["issues"]),flush=True)
 
 
-for job, steps in zip(jobs, run(jobs,"matrix",*(["examples/toast/src/Live.rv"] if live else [])), strict=True):
+source = Path("examples/toast/src") / ("Live.rv" if live else "App.rv")
+captures = []
+for theme in ("light", "dark"):
+    group = [job for job in jobs if job["id"].startswith(theme+"-")]
+    captures.extend(run(group, theme+"-matrix", themed_source(source, theme)))
+for job, steps in zip(jobs, captures, strict=True):
     compare(job["id"], job["scale"], steps)
 def clock_cases():
     entered = [{"advanceMs": 200}, {"advanceMs": 1}]
@@ -195,7 +203,7 @@ def clock_cases():
     }
 
 
-if live:
+if sys.argv[4:] == ["--live"]:
     report["clocks"] = {}
     for entry, scenarios in clock_cases().items():
         matrix = []
