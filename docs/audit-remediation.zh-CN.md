@@ -1820,6 +1820,12 @@ type1392/lib566/proof.json SHA256 41a7b1e5bb5f9dec2d9b0e001a20414f5b330171c37d82
 - tools/slot_review.py 核对原声明版本、逐字段完整性、默认槽与根透传分类。slot*_test.py 共 10 项通过。type1392/slots648.py 回读现有声明索引与 slots605.json 条目完全相同。
 - 在 examples/carousel/target/slot651 副本仅将原 Autoplay.rv 的播放按钮移入 RCarouselNavContainer 默认槽。3f67ed97 / 7c8d4a7 独立 Rust 实链 5 步，三次布局 Previous、Rotate、Next 的 x 为 112、144、264，y 均 204。点击和空格后 ariaPressed 为 false→true→false，焦点保持 Rotate。type1392/nav651/proof.json SHA256 ebe6d5c5745bae0d4a5443d7adb7352edb4d3dd0392a50f6b9cc47a5352232a9。未检查播放计时或动画，不等于原版具名插槽完全等价。
 
+### 1593 Input 与 SearchBox 两侧内容的浏览器对照
+
+- 1592 中同一类的四个独立内容入口归 Rufluent。仅建立原生组件用的真实 Chrome 对照，未改公开接口。tools/reference/editor_content.jsx 与 editor_content.cjs 调用本地 Fluent 9.75.0，Chrome 159.0.8154.113，浅暗 1×、2×，标准、自定义、双向和恢复。三个尺寸各有原样、仅前、仅后、两侧、禁用两侧、默认搜索和自定义搜索。每档 17 帧，68 张五连稳定图，1428 个控件记录。tools/editor_content_reference.py 核对静态几何、插入内容、输入值、焦点和指针落点，四档首尾整图及布局一致。
+- Input 未放内容一侧由输入框承载 8/12/18px。放内容一侧的外框为 6/10/12px，间隙与输入框内距各 2/2/6px。自定义时未放内容一侧 12/18/28px，放内容时外框 10/14/18px，间隙与内距各 5/5/10px。SearchBox 尾部自定义内容与清除控件共享容器，失焦容器 0×0 且裁剪。首次工具错误假设清除控件始终正方形、大号间隙与中号同值，查明失焦清除控件宽度保留但高度为零，大号用 spacingHorizontalSNudge。仅修正工具假设，原始资料未变。
+- 参考 target/rust/editor-content-web-bhFikj，type1392/editor657.json 保存 72 份输入摘要，SHA256 70e20618fb312296e6b700738677a9051dd363db21a07b5a04d9286f7e7c9ebc。解冻后需补原生槽位和真实宿主对照，另验清除及键盘交互。本轮无组件通过结论，不涉及动画、脚本引擎测试或 Gallery。
+
 ## 核对资料
 
 - 本地审计底稿在 `target/rust/integration932/audit1387/`。定向复验的 `archive/receipt.json`、`gallery/receipt.json`、`picker/`、`widgets/`、`drawer/`、`disclosure/` 和各轮日志均在 `fix1388/`。早期失败保留，未用诊断回算代替首次结果。
