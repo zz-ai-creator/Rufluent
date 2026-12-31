@@ -1142,6 +1142,12 @@ Rufluent 35ed6b0。先核 1489 后的组合输入，按两个原因处理。各�
 - 在固定物理坐标检查整图 RGB 任一通道差大于 8 的集合，每帧每个位置只计一次，分开报告新增、消失、持续和新增集合的包围盒。区域交叠和区域外均不漏算，不裁图或调整门槛。原评分脚本未变。两组单测 10 项通过。type1392/fault1494.py 在内存中分别改变归档哈希、动作、实际步骤、像素网格和案例数量，5 个反例均拒绝。
 - 只读重算。spacing1491/tag-delta.json 记录标签原版对 grid656 的 414 个新增位置；spacing1492/baseline-mapped-delta.json 记录选择器首组对末组新增 4 个，持续 802 个；complete-mapped-delta.json 单独比较编辑框方向映射，新增 0 个，清除 4602 个。与原逐项核查一致。没有重新运行控件、动画或 Gallery。
 
+### 1495 标签样例的相邻文本节点
+
+- 按对照输入分组。React 9.75.0 对原 tag_spacing.jsx 的 Page 使用 renderToString，18 个标题均有一个文本边界，Details 为单段。Ruvue 同一节点内的 Rust 插值和字面量合成一个文本值，HTML 注释两侧为独立节点。Ruvis 按行内片段分别取到 1/64 CSS px。独立宿主 a05b296a 两倍率合计 216 个宽度均与浏览器一致。M Plain、M Clear、M Media、M Open 的分段宽度比整串多 1/64，其余 14 个不变。此组差异归 Rufluent 对照样例，不对引擎做统一舍入或加宽。
+- 在 1492 隔离源码和 1491 槽位样式上，另存按原 JSX 边界分段的输入，随后换回原整串。各 4 路 128 步 20 帧、16 次切换，沿用 tag-spacing-web-3Dt6NJ 的五连参考和原门槛。分段组 880 框边差为零，880 原区峰 4，900 个扩区或整窗均通过。超 8 点 13381 → 520，无新增，余点均在 Next。换回整串的 20 张图逐字节复现 1491，原区 104 和扩区 96 条均保留。两次宿主键 7689833b、源码、清单、锁、链接指纹与 ICU 一致，可执行文件分别为 040a6a23 和 cd8ef5ad，均非缓存命中。该对照不能替代原输入验收。
+- Ruvue/target/rf977/spacing1495 的 input.patch、widths.json、ssr.json、delta.json 及 receipt.json 留档，回执 e83f250e0a60c1c494497ccbac55386224330f9f31d75f1ec96530f0077eca3f，143 份哈希。另查 tools/reference 下 213 个顶层 JSX 的简单插值相邻字面量，10 文件 15 行含本组 6 行，仅作排查线索，其余 9 行未计为缺陷。leads.json 哈希 5afba4686dcb58971fb1a31c0c31404b08cea83873a13e1df04da574a58b72af。未改正式输入、参考或底层主线。
+
 ## 核对资料
 
 - 本地审计底稿在 `target/rust/integration932/audit1387/`。定向复验的 `archive/receipt.json`、`gallery/receipt.json`、`picker/`、`widgets/`、`drawer/`、`disclosure/` 和各轮日志均在 `fix1388/`。早期失败保留，未用诊断回算代替首次结果。
