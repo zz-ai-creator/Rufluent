@@ -2092,6 +2092,10 @@ MI 集成后的 Ruvis 1912791c 不需变更。Ruvue main 45cdd4a4 修复 span �
 
 go885.py 复用 1630 和 1631 动作，正式主题 4 路 134 步、树 3 路 114 步。verify886.py 复核 63 棵树的角色、标签、焦点、选择、勾选、展开和布局绘制框，61 对 RGB 逐像素一致，各宿主及实际链接库已核。故 1628 自定义主题 24 角差异清零，默认 24 角不变，指针切键盘、树项抑制及还焦通过。该结果为 Rust 宿主与已验隔离结果对照，不扩大为新 React 全库验收。mi885/summary.json SHA256 017f4d7f23567ee6cdeb1165a5f5bd83a23df043107658f6b908840ff3f0ad5d。设计审计 260 入口、64 消费工程通过，未构建 Gallery。
 
+### 1635 原生绘制与主线依赖复核
+
+Ruvis 7ce0162 的六个失败反例覆盖滚动实底、非对称阴影、圆形裁剪、SVG 控制点与两类字段文字绘制。修后合成 133 过 1 忽略、SVG 5 过，严格 Clippy 通过，日志见 Ruvis/target/rf887。Ruvue 9ecbbbb6 对应快照 0ad68db5，新增清单记录仅为私有 SHADOW_OVER 宏。逐 Git 对象核对、快照测试和 Rufluent 本地主线来源检查通过。仅记原生和依赖验证，未将历史宿主或组件结果计作新点通过。
+
 ## 核对资料
 
 - 本地审计底稿在 `target/rust/integration932/audit1387/`。定向复验的 `archive/receipt.json`、`gallery/receipt.json`、`picker/`、`widgets/`、`drawer/`、`disclosure/` 和各轮日志均在 `fix1388/`。早期失败保留，未用诊断回算代替首次结果。
