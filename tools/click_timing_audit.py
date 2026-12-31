@@ -3,6 +3,7 @@
 This is a diagnostic. The two original acceptance reports remain independent.
 """
 import argparse
+import hashlib
 import json
 from pathlib import Path
 
@@ -13,14 +14,36 @@ def read(path):
     return json.loads(path.read_bytes())
 
 
+def recorded_case(root, key):
+    """Bind per-profile steps to their original batch and recorded executable."""
+    pin = root / "ruvis-pin.json"
+    if pin.exists():
+        paths = [p for p in (root / "trace.json", root / "matrix.trace.json") if p.exists()]
+        path, = paths
+    else:
+        path = root / (key.split("-")[0] + ".trace.json")
+        pin = path.with_suffix(".pin.json")
+    receipt = read(pin)
+    raw = path.read_bytes()
+    if hashlib.sha256(raw).hexdigest() != receipt["trace"]:
+        raise ValueError(f"Batch digest mismatch: {path}")
+    batch = json.loads(raw)
+    case, = [c for c in batch["cases"] if c["id"] == key]
+    if not batch["ok"] or case["exitCode"]:
+        raise ValueError(f"Failed batch or case: {path}/{key}")
+    trace = case["result"]
+    single = root / f"{key}.trace.json"
+    if single.exists() and read(single) != trace:
+        raise ValueError(f"Per-profile trace differs from batch: {single}")
+    host = receipt["hosts"][trace["executable"]]
+    if host["executable"] != trace["executable"] or host["revision"] != receipt["revision"] or not host["sha256"]:
+        raise ValueError(f"Host identity mismatch: {path}/{key}")
+    return trace, host
+
+
 def steps(root, key):
     actions = read(root / f"{key}.json")
-    single = root / f"{key}.trace.json"
-    if single.exists():
-        trace = read(single)
-    else:
-        batch = read(root / (key.split("-")[0] + ".trace.json"))
-        trace, = [c["result"] for c in batch["cases"] if c["id"] == key]
+    trace, host = recorded_case(root, key)
     if not trace["ok"] or trace["behavior"] != "rust" or trace["requiresVm"]:
         raise ValueError(f"Invalid native trace {root}/{key}")
     records = []
@@ -30,7 +53,7 @@ def steps(root, key):
         if "screenshot" in action:
             action = {"screenshot": Path(action["screenshot"]).name}
         records.append((action, result))
-    return trace["executable"], records
+    return host, records
 
 
 def align(original, spaced):
@@ -69,7 +92,7 @@ def compare(original, spaced):
         host, a = steps(original, key)
         other, b = steps(spaced, key)
         if not host or host != other:
-            raise ValueError(f"Different host paths for {key}")
+            raise ValueError(f"Different recorded hosts for {key}")
         waits = align(a, b)
         shots = [op["screenshot"] for op, _ in a if "screenshot" in op]
         if not shots or len(set(shots)) != len(shots):
@@ -84,7 +107,8 @@ def compare(original, spaced):
             if delta.getbbox():
                 changed[name] = {"box": delta.getbbox(), "over8": sum(delta.histogram()[9:]),
                                  "peak": delta.getextrema()[1]}
-        result[key] = dict(host=host, waits=waits, steps=len(a), frames=len(shots), changed=changed)
+        result[key] = dict(host=host["executable"], sha256=host["sha256"], waits=waits,
+                           steps=len(a), frames=len(shots), changed=changed)
     return dict(issues=[len(r["issues"]) for r in reports], cases=result)
 
 

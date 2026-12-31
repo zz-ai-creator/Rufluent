@@ -1750,6 +1750,12 @@ type1392/lib566/proof.json SHA256 41a7b1e5bb5f9dec2d9b0e001a20414f5b330171c37d82
 - Ruvue 3f67ed97 / Ruvis 7c8d4a7，CLI 25b2a95d…，两组均采用 c9199c3 已提交依赖检查工具，独立缓存。card-choice-wvwwax0t 与 card-choice-l2cx3t6u 各 4 路 932 步 72 帧。同一 card-choice-web-z5oVV6 原参考、原连续点击。首次采集通过临时入口选择样例，正式工具 --recheck 对两组逐项核同 cases、issues 和 pairs，核对实际宿主、链接和 ICU。type1392/verify600.json SHA256 c57d6364010d94289243de66bb2ca40f1e9ffca997927f68a167f962bc4462b4。
 - History 严格失败 16→0，峰 139→1。两套原生图互差超 8 共 10901 点，记录扩区以外全图逐像素相同。其余控件指标逐项不变。连续点击 Rejected 四帧（两种外沿各四条）仍然失败，两套首次及复算退出均为 1。保留原 16 条记录，不将结构对照通过视为卡片整组通过。
 
+### 1581 连续点击与记录行的联合反例
+
+- 当前 Ruvue 3f67ed97 的 ruvis_input.inc 将 clickAt 投影为按下、刷新、抬起，坐标对没有点击次数参数。Ruvis 7c8d4a7 的 ui/route.rs 依同目标、时间和物理半径判双击。保留默认输入与文字选择行为。已有 --separate-clicks 仅为独立单击对照，未修改原动作时间。
+- tools/click_timing_audit.py 改为回读带摘要的批量轨迹，核完整宿主记录相同、有单路副本时逐字段核同，拒绝同路径不同产物。5 项测试通过。历史卡片、单选表头、单选组 216 对截图和原 click580 记录除新增宿主摘要外逐字段一致，原 4、36、12 条不变。历史链接仍依原回执。
+- 原相邻节点宿主 b2c952d1…，app.exe SHA256 3a695ec481e1911c3c1a4e1b6ffc74d67dfbf34e1050ed78771a44dab938b46b。仅追加 --choice --adjacent-history --separate-clicks，card-choice-single-nodes-c9nl13uq 4 路 952 步 72 帧首次和独立复算通过，核实际链接和 ICU。对 1580 同源连续组 932 步，仅 20 个等待不同，其余动作及每步结果逐字段相同。仅各档索引 15 的 Rejected 变化，范围均为 CSS [32,172,85,192)。原 4 帧两种外沿 8 项保留。与记录行分段相互独立，不将双条件对照计作原组通过。type1392/timing602.json SHA256 cf7455ed314aff338d91da62add66dc37ac6b0bdcda74e12517713dba9ac07ab。
+
 ## 核对资料
 
 - 本地审计底稿在 `target/rust/integration932/audit1387/`。定向复验的 `archive/receipt.json`、`gallery/receipt.json`、`picker/`、`widgets/`、`drawer/`、`disclosure/` 和各轮日志均在 `fix1388/`。早期失败保留，未用诊断回算代替首次结果。

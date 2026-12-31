@@ -1,6 +1,10 @@
+import hashlib
+import json
+from pathlib import Path
+import tempfile
 import unittest
 
-from click_timing_audit import align
+from click_timing_audit import align, recorded_case
 
 
 def records(*actions):
@@ -10,6 +14,32 @@ def records(*actions):
 class ClickTimingTest(unittest.TestCase):
     press = {"clickAt": [10, 20]}
     wait = {"advanceMs": 5001}
+
+    def test_batch_and_profile_must_agree_with_recorded_host(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            key = "light-1"
+            trace = {"executable": "app.exe", "steps": []}
+            case = {"id": key, "result": trace, "exitCode": 0}
+            raw = json.dumps({"ok": True, "cases": [case]}).encode()
+            batch = root / "trace.json"
+            batch.write_bytes(raw)
+            host = {"revision": "rev", "executable": "app.exe", "sha256": "a" * 64}
+            receipt = dict(hosts={"app.exe": host}, revision="rev", trace=hashlib.sha256(raw).hexdigest())
+            pin = root / "ruvis-pin.json"
+            pin.write_text(json.dumps(receipt))
+            self.assertEqual(recorded_case(root, key), (trace, host))
+            single = root / "light-1.trace.json"
+            single.write_text(json.dumps(dict(trace, steps=[{"ok": True}])))
+            with self.assertRaisesRegex(ValueError, "Per-profile"):
+                recorded_case(root, key)
+            single.write_text(json.dumps(trace))
+            pin.write_text(json.dumps(dict(receipt, revision="other")))
+            with self.assertRaisesRegex(ValueError, "Host identity"):
+                recorded_case(root, key)
+            batch.write_bytes(raw + b" ")
+            with self.assertRaisesRegex(ValueError, "Batch digest"):
+                recorded_case(root, key)
 
     def test_click_and_pointer_sequences(self):
         for tail in ([self.press], [{"pointerDown": [1, 2]}],
