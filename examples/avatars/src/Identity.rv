@@ -1,0 +1,41 @@
+<template>
+  <window title="Account status" width="480px" height="280px">
+    <RFluentProvider>
+      <div class="page">
+        <div class="people">
+          <RAvatar aria-label="Guest online" :size="48">
+            <template #icon><span>★</span></template>
+            <template #badge><span class="presence" aria-hidden="true">●</span></template>
+          </RAvatar>
+          <RAvatar name="Ada Lee" :size="48">
+            <template #icon><span>◇</span></template>
+          </RAvatar>
+          <RAvatar aria-label="Shared account" :image="photo" :size="48">
+            <template #icon><span>◎</span></template>
+          </RAvatar>
+        </div>
+        <RMessageBar intent="success" :hide-icon="compact">
+          <template #icon><span>✓</span></template>
+          <RMessageBarBody>
+            <RMessageBarTitle>Connected</RMessageBarTitle><span>Accounts are online.</span>
+          </RMessageBarBody>
+        </RMessageBar>
+        <RButton @click="toggle()">Toggle details</RButton>
+      </div>
+    </RFluentProvider>
+  </window>
+</template>
+<script lang="rust">
+use rufluent::views::{RAvatar, RButton, RFluentProvider, RMessageBar, RMessageBarBody, RMessageBarTitle};
+#[derive(Default)]
+struct State { compact: bool }
+impl State {
+    fn photo(&self) -> Option<String> { (!self.compact).then(|| "./bands.svg".into()) }
+    fn toggle(&mut self) { self.compact = !self.compact; }
+}
+</script>
+<style scoped>
+.page { display: flex; flex-direction: column; gap: 16px; padding: 16px; }
+.people { display: flex; gap: 16px; }
+.presence { position: absolute; bottom: 0; right: 0; color: var(--colorStatusSuccessForeground1); }
+</style>

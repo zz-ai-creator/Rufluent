@@ -1897,6 +1897,11 @@ type1392/lib566/proof.json SHA256 41a7b1e5bb5f9dec2d9b0e001a20414f5b330171c37d82
 - examples/nav/src/Decorations.rv 与 Decorations.json 在同一窗口直接使用六个槽，同名槽消费 69→75，余 6 槽和一个布尔输入。覆盖静态标题、导航开关、分类的前后图标、切换按钮和单选按钮。核对可访问名称、角色、装饰隐藏、位置、方向键、选中互斥、导航卸载与恢复、展开与收起。按名称定位后再比实际焦点 ID，避免焦点改变绘序干扰判定。
 - 首次模板内赋值被 Rust 动作检查拒绝，改为调用 toggle()。type1392/nav740/proof.json SHA256 e20c5a55ecb26bd376059df3cdff3814fa0a0b8de1c1dbb4c96084592f704a6b，实链 Ruvue 3f67ed97 / Ruvis 7c8d4a7，37 步 13 棵树。nav744.py 510 个错误变异均拒绝，工具测试 17 项通过。仅验稳定状态，不含动画、系统读屏或像素对照。未动共享契约，未重编 Gallery。
 
+### 1606 头像与消息条装饰内容
+
+- examples/avatars/src/Identity.rv 与 Identity.json 同窗覆盖替代图标、头像徽章和消息条图标，直接消费 75→78，余 3 槽与一个布尔输入。核首字母优先、照片节点与替代图标互换、徽章右下角、装饰隐藏、头像和消息组名称、键盘切换和焦点。图像元素有框且无独立名称，未据此判定解码像素或系统读屏。
+- Ruvue 3f67ed97 / Ruvis 7c8d4a7 Rust 实链，type1392/av745/proof.json SHA256 996c8361d76326bf2b61e45d42cb488a5e24e50e3fc5885e290589f7710c826e，含 bands.svg 输入哈希。11 步 4 棵树，av749.py 114 项错误变异均拒绝，工具测试 17 项通过。未改共享契约或重编 Gallery。
+
 ## 核对资料
 
 - 本地审计底稿在 `target/rust/integration932/audit1387/`。定向复验的 `archive/receipt.json`、`gallery/receipt.json`、`picker/`、`widgets/`、`drawer/`、`disclosure/` 和各轮日志均在 `fix1388/`。早期失败保留，未用诊断回算代替首次结果。

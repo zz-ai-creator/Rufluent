@@ -400,6 +400,7 @@
     "RAvatar": {
       "examples": [
         "examples/avatars/src/App.rv",
+        "examples/avatars/src/Identity.rv",
         "examples/tables/src/Avatars.rv",
         "examples/tag-picker/src/Directory.rv",
         "examples/themes/src/Identity.rv",
@@ -639,6 +640,7 @@
         "examples/avatar-groups/src/Initial.rv",
         "examples/avatar-groups/src/Local.rv",
         "examples/avatar-groups/src/Overflow.rv",
+        "examples/avatars/src/Identity.rv",
         "examples/badges/src/Direction.rv",
         "examples/button-icons/src/App.rv",
         "examples/button-icons/src/Direction.rv",
@@ -1800,6 +1802,7 @@
         "examples/avatar-groups/src/Initial.rv",
         "examples/avatar-groups/src/Local.rv",
         "examples/avatar-groups/src/Overflow.rv",
+        "examples/avatars/src/Identity.rv",
         "examples/badges/src/Direction.rv",
         "examples/button-icons/src/App.rv",
         "examples/button-icons/src/Direction.rv",
@@ -2739,6 +2742,7 @@
     },
     "RMessageBar": {
       "examples": [
+        "examples/avatars/src/Identity.rv",
         "examples/messages/src/App.rv",
         "examples/messages/src/Spacing.rv",
         "examples/messages/src/Update.rv",
@@ -2767,6 +2771,7 @@
     },
     "RMessageBarBody": {
       "examples": [
+        "examples/avatars/src/Identity.rv",
         "examples/messages/src/App.rv",
         "examples/messages/src/Spacing.rv",
         "examples/messages/src/Update.rv",
@@ -2797,6 +2802,7 @@
     },
     "RMessageBarTitle": {
       "examples": [
+        "examples/avatars/src/Identity.rv",
         "examples/messages/src/App.rv",
         "examples/messages/src/Update.rv",
         "examples/providers/src/Labels.rv",

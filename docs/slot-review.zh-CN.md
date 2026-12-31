@@ -77,17 +77,18 @@
 
 运行 `python -B tools/slot_consumers.py` 可查看同名槽的实际模板出口、同名输入的 Rust 类型，以及 `examples/*/src` 和 `apps/*/src` 下的直接调用位置。工具保留大小写，区分命名槽与属性，按模板最近父级归属。统计仅覆盖字面量调用，不能证明分支可达、视觉一致、键盘操作或无障碍语义。
 
-81 个同名槽中，75 个在独立示例中直接传入，其中 18 个在应用中也有使用。[选择指示器示例](../examples/checkboxes/src/Indicators.rv) 展示如何在 Checkbox、Radio 和 Switch 中提供 `#indicator`。子内容只负责装饰，名称和交互仍由原输入与标签提供。示例用受控状态更新开关文字，不依赖默认滑块的内部样式。
+81 个同名槽中，78 个在独立示例中直接传入，其中 18 个在应用中也有使用。[选择指示器示例](../examples/checkboxes/src/Indicators.rv) 展示如何在 Checkbox、Radio 和 Switch 中提供 `#indicator`。子内容只负责装饰，名称和交互仍由原输入与标签提供。示例用受控状态更新开关文字，不依赖默认滑块的内部样式。
 
 [排序图标示例](../examples/tables/src/SortIcons.rv) 在普通表格和从右向左的数据网格中传入 `#sortIcon`。排序方向由表头公开，图标作为装饰，不参与按钮名称。
 
 [工作区示例](../examples/nav/src/Decorations.rv) 演示静态应用标题、导航开关、分类和工具栏按钮的装饰图标。方向键移动工具栏焦点，空格或回车选择，分类的展开图标不单独获取焦点。
 
-以下 6 个有模板出口，仍缺直接消费样例。
+[账户示例](../examples/avatars/src/Identity.rv) 展示无照片和首字母时的替代图标、右下角自定义徽章及消息条图标。徽章作为装饰隐藏，在线状态由头像公开名称提供。切换详情可验证照片与替代图标互换以及隐藏消息图标。
+
+以下 3 个有模板出口，仍缺直接消费样例。
 
 | 分组 | 待验证的槽 | 验证重点 |
 |---|---|---|
-| 头像和消息 | `RAvatar.badge`、`RAvatar.icon`、`RMessageBar.icon` | 图像、首字母及替代图标的优先级，徽章位置和重复朗读。 |
 | 输入和标签 | `RSelect.icon`、`RTag.dismissIcon`、`RInteractionTagPrimary.secondaryText` | 原生选择入口、删除动作与多行内容的可见性。 |
 
 19 个同名输入中，18 个是字符串，均有直接示例。剩余的 `RListItem.checkmark` 为布尔值，只有列表注入选中上下文时才控制内置复选框显隐，不接收自定义图形。不要仅凭同名字段将字符串、布尔值或装饰容器的子内容当作完整的 Fluent 节点定制能力。

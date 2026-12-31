@@ -105,6 +105,7 @@ def verify(job, commands, result):
         if scenario == "examples/checkboxes/Indicators.json":
             verify_indicators(result["steps"], commands)
         check = {
+            "examples/avatars/Identity.json": verify_identity,
             "examples/nav/Decorations.json": verify_decorations,
             "examples/tables/SortIcons.json": verify_sort_icons,
             "examples/overflow/Paired.json": verify_paired_overflow,
@@ -114,6 +115,47 @@ def verify(job, commands, result):
         }.get(scenario)
         if check:
             check(result["steps"])
+
+
+def verify_identity(steps):
+    trees = [step["elements"] for step in steps if step["action"] == "tree"]
+    assert len(trees) == 4
+    for i, nodes in enumerate(trees):
+        compact = i == 2
+        avatars = [n for n in nodes if n["role"] == "Image"]
+        assert [n["label"] for n in avatars] == ["Guest online", "Ada Lee", "Shared account"]
+        assert all(not n["accessibilityHidden"] for n in avatars)
+        guest, initials, shared = [n["bounds"] for n in avatars]
+        assert guest["x"] < initials["x"] < shared["x"]
+        assert all(n["bounds"]["width"] == n["bounds"]["height"] == 48 for n in avatars)
+        photos = [n for n in nodes if n["type"] == "img"]
+        assert [n["bounds"] for n in photos] == ([] if compact else [shared])
+        assert all(n["role"] is None and not n["label"] for n in photos)
+        group, = [n for n in nodes if n["role"] == "Group"]
+        assert group["label"].strip() == "Connected" and not group["accessibilityHidden"]
+        body, = [n for n in nodes if n["text"] == "Connected Accounts are online."]
+        assert not body["accessibilityHidden"]
+        assert not any(n["type"] == "svg" or n["text"] == "◇" for n in nodes)
+        decorations = {"★": guest, "●": guest, "AL": initials}
+        if compact:
+            decorations["◎"] = shared
+        else:
+            decorations["✓"] = group["bounds"]
+        hidden = [n for n in nodes if n["text"] in ("★", "●", "AL", "◎", "✓")]
+        assert all(n["accessibilityHidden"] for n in hidden)
+        assert sorted(n["text"] for n in hidden) == sorted(decorations)
+        for node in hidden:
+            outer, box = decorations[node["text"]], node["bounds"]
+            for axis, size in (("x", "width"), ("y", "height")):
+                assert box[size] > 0
+                assert outer[axis] <= box[axis] <= outer[axis] + outer[size] - box[size]
+                if node["text"] == "●":
+                    assert box[axis] + box[size] == outer[axis] + outer[size]
+            if node["text"] == "✓":
+                assert box["x"] + box["width"] <= body["bounds"]["x"]
+        button, = [n for n in nodes if n["role"] == "Button"]
+        assert button["label"] == "Toggle details"
+        assert [n["id"] for n in nodes if n["focused"]] == ([button["id"]] if i else [])
 
 
 def verify_decorations(steps):
