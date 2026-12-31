@@ -24,6 +24,21 @@ class TemplateOrderTest(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "instance-aware"):
             static_template_order([{"template": 4}, {"template": 4}])
 
+    def test_editor_columns_reject_slot_drift_before_comparing_roles(self):
+        from editor_direction import editor_columns
+
+        groups = [[{"name": "fui-Label"}] * 3 + [{"name": "fui-Input"}]] * 3
+        roles = ([None] * 2 + ["Label", None, None] * 3 + [None, None, "SearchBox"]) * 3
+        painted = [dict(template=i, role=role) for i, role in enumerate(roles)]
+        columns = editor_columns(painted[::-1], groups)
+        self.assertEqual([col[-1]["template"] for col in columns], [13, 27, 41])
+        for i in range(3):
+            with self.subTest(column=i):
+                # Add one obsolete slot between the search field and the next wrapper.
+                extra = dict(template=13.5 + i * 14, role=None)
+                with self.assertRaisesRegex(ValueError, f"EditorColumn {i+1} .*expected 12 .*got 13"):
+                    editor_columns(painted + [extra], groups)
+
 
 def fixture_host(root, key="fixture"):
     root = root.resolve()

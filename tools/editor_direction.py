@@ -34,6 +34,25 @@ LAYOUT = {
 }
 
 
+def editor_columns(elements, groups):
+    """Check the static EditorColumn structure before interpreting any field slots."""
+    nodes = static_template_order(elements)
+    labels = [i for i, node in enumerate(nodes) if node["role"] == "Label"]
+    if len(groups) != 3 or len(labels) != 9:
+        raise ValueError(f"Expected three columns of three labels, got {len(groups)} columns and {len(labels)} labels")
+    starts = labels[::3]
+    columns = []
+    for index, (start, rows) in enumerate(zip(starts, groups, strict=True)):
+        # Each subsequent column is inside a local dir wrapper and an editors div.
+        stop = starts[index + 1] - 2 if index + 1 < len(starts) else len(nodes)
+        expected = sum(LAYOUT[row["name"].removeprefix("fui-")][0] for row in rows)
+        if stop - start != expected:
+            raise ValueError(f"EditorColumn {index+1} template mismatch: expected {expected} "
+                             f"control nodes, got {stop-start}. Check capture and scorer revisions.")
+        columns.append(nodes[start:stop])
+    return columns
+
+
 def edges(rect):
     x, y, w, h = (rect[f] for f in ("x", "y", "width", "height"))
     return x, y, x+w, y+h
@@ -97,13 +116,10 @@ def compare(matrix, result, key, source, states, scale, actions):
         case.setdefault("viewport", []).append(viewport)
         frame = []
         zones = matrix.regions(path, scale, source, f"/states/{i}")
-        assert len(state["groups"]) == 3
-        nodes = static_template_order(steps[3*i]["elements"])
-        starts = [index for index, node in enumerate(nodes) if node["role"] == "Label"]
-        assert len(starts) == 9
-        for j,rows in enumerate(state["groups"]):
+        columns = editor_columns(steps[3*i]["elements"], state["groups"])
+        for j, (rows, nodes) in enumerate(zip(state["groups"], columns, strict=True)):
             assert len(rows) == 17
-            pos = starts[j*3]
+            pos = 0
             for k,row in enumerate(rows):
                 assert row["direction"] == [state["direction"], "ltr", "rtl"][j]
                 size, bounds = geometry(row, nodes[pos:])
@@ -120,8 +136,7 @@ def compare(matrix, result, key, source, states, scale, actions):
                 frame.append(dict(name=row["name"],over8=count,area=area,peak=crop.getextrema()[1],flat=flat,edges=bounds))
                 if count*100 > area or flat > 1:
                     issues.append([key,i,j,k,count,area,flat])
-            # Two wrappers precede the next column. Consume every control exactly once.
-            assert pos == (starts[(j+1)*3] - 2 if j < 2 else len(nodes))
+            assert pos == len(nodes)  # Consume every control in this column exactly once.
         case["frames"].append(frame)
     if digest(matrix.root / f"{key}-0.png") != digest(matrix.root / f"{key}-2.png"):
         issues.append([key,"restore"])
