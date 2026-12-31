@@ -230,6 +230,8 @@ python -B tools/example_windows.py ../Ruvue/target/debug/ruvue.exe git
 python -B tools/example_windows.py ../Ruvue/target/debug/ruvue.exe git --additional-scenarios
 ```
 
+同一窗口可以有多个独立场景。以 `Triggers.rv` 为例，`Triggers.json` 检查键盘与指针激活，`TriggersDisabled.json` 在初始状态下直接点击五个禁用按钮，并核对点击位置。补充脚本在工具的 `SUPPLEMENTAL` 表中登记。`cases.json` 使用计划中的 `caseId` 分开记录各次结果。只有该窗口所有场景都通过，才将其计入一次模板覆盖。
+
 ## 组件
 
 保留 Fluent 的组件名和语义，统一添加 R 前缀。例如 `<RTitle1>概览</RTitle1>` 和 `<RBody1>详情</RBody1>` 将内容传给同一个文字渲染实现。修改[共享实现](../crates/rufluent/src/typography/RText.rv)与[入口生成器](../tools/text_presets.py)后，运行不带 `--check` 的生成命令。按钮统一通过 RButton 的 `appearance`、`size`、`shape` 和 `disabled` 属性配置。

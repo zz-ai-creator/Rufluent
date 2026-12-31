@@ -52,8 +52,11 @@ def plan(catalog):
                        scenario=scenario.as_posix() if path == main else None)
 
 
+SUPPLEMENTAL = {"examples/providers/src/Triggers.rv": ("TriggersDisabled.json",)}
+
+
 def additional_scenarios(jobs):
-    """Pair standalone src/Name.rv entries with their package's Name.json."""
+    """Pair standalone windows with their primary and supplemental scenarios."""
     used = set()
     for job in jobs:
         if job["scenario"] is not None:
@@ -62,11 +65,15 @@ def additional_scenarios(jobs):
         if source.parent.name != "src":
             continue
         path = source.parent.parent / (source.stem + ".json")
-        if not path.is_file():
+        extra = SUPPLEMENTAL.get(source.as_posix(), ())
+        if not path.is_file() and not extra:
             continue
-        assert path.resolve() not in used, path
-        used.add(path.resolve())
-        yield dict(job, scenario=path.as_posix())
+        for scenario in [path, *(path.with_name(name) for name in extra)]:
+            resolved = scenario.resolve(strict=True)
+            assert resolved not in used, scenario
+            used.add(resolved)
+            yield dict(job, scenario=scenario.as_posix(),
+                       caseId=job["source"] if scenario == path else scenario.as_posix())
 
 
 def verify(job, commands, result):
@@ -92,13 +99,63 @@ def verify(job, commands, result):
                 assert all(math.isfinite(rect[k]) for k in ("x", "y", "width", "height"))
                 assert min(rect["width"], rect["height"]) >= 0, (node["id"], rect)
     if job["scenario"]:
+        scenario = Path(job["scenario"]).as_posix()
+        if scenario in ("examples/providers/Triggers.json", "examples/providers/TriggersDisabled.json"):
+            verify_triggers(result["steps"], commands, scenario.endswith("Disabled.json"))
         check = {
+            "examples/overflow/Paired.json": verify_paired_overflow,
             "examples/providers/PortalNotices.json": verify_portal_notices,
             "examples/nav/Workspaces.json": verify_workspaces,
             "examples/tree/Both.json": verify_tree_reset,
-        }.get(Path(job["scenario"]).as_posix())
+        }.get(scenario)
         if check:
             check(result["steps"])
+
+
+def verify_triggers(steps, commands, disabled_clicks):
+    names = ["Confirm", "Commands", "Details", "Tour", "Dismiss"]
+    disabled = ["Disabled " + name.lower() for name in names]
+    frames = [s["elements"] for s in steps if s["action"] == "tree"]
+    assert len(frames) == (6 if disabled_clicks else 11)
+    for i, nodes in enumerate(frames):
+        count = 0 if disabled_clicks else i
+        focus = [names[(count - 1) % len(names)]] if count else []
+        assert [n["label"] for n in nodes if n["focused"]] == focus
+        assert any(n["label"] == "Actions " + "DMPGTDMPGT"[:count] + "." for n in nodes)
+        buttons = [n for n in nodes if n["role"] == "Button"]
+        assert sorted(n["label"] for n in buttons) == sorted(names + disabled)
+        for button in buttons:
+            label = button["label"]
+            off = label in disabled
+            index = (disabled if off else names).index(label)
+            assert button["disabled"] is off and button["hasPopup"] is (index == 1), label
+            expanded = None if index in (0, 4) else not off and index < count <= index + 5
+            assert button["expanded"] is expanded, (i, label)
+            if disabled_clicks and off and index == i:
+                x, y = commands[3 * i + 1]["clickAt"]
+                box = button["layoutBounds"]
+                assert box["x"] <= x < box["x"] + box["width"], label
+                assert box["y"] <= y < box["y"] + box["height"], label
+
+
+def verify_paired_overflow(steps):
+    frames = [s["elements"] for s in steps if s["action"] == "tree"]
+    assert len(frames) == 5
+    for i, nodes in enumerate(frames):
+        for prefix, visible, offset in [("Top", ["AB", "BA", "BA", "B", "BA"], 0),
+                                        ("Base", ["CD", "CD", "CD", "D", "CD"], 12)]:
+            buttons = [n for n in nodes if n["role"] == "Button" and (n["label"] or "").startswith(prefix + " ")]
+            buttons.sort(key=lambda n: n["layoutBounds"]["x"])
+            expected = visible[i] + str(4 - len(visible[i]))
+            assert [n["label"] for n in buttons] == [prefix + " " + item for item in expected]
+            for j, button in enumerate(buttons):
+                box = button["layoutBounds"]
+                assert box["width"] == 96 and box["x"] == offset + 96 * j, (i, button["label"])
+            if prefix == "Base":
+                first = buttons[0]["layoutBounds"]
+                center = first["y"] + first["height"] / 2
+                rules = [n["layoutBounds"] for n in nodes if n["layoutBounds"]["width"] == 12]
+                assert rules and all(b["x"] == 0 and b["height"] == 20 and b["y"] + 10 == center for b in rules)
 
 
 def verify_tree_reset(steps):
@@ -167,8 +224,11 @@ def verify_portal_notices(steps):
 def report(out, jobs, cases, names):
     rows = []
     for name in sorted(names):
-        sources = [job["source"] for job in jobs if name in job["components"]]
-        passed = [s for s in sources if cases.get(s, {}).get("ok")]
+        sources = {}
+        for job in jobs:
+            if name in job["components"]:
+                sources.setdefault(job["source"], []).append(job.get("caseId", job["source"]))
+        passed = [s for s, keys in sources.items() if all(cases.get(k, {}).get("ok") for k in keys)]
         rows.append(["R" + name, " | ".join(passed), " | ".join(sources)])
     with (out / "coverage.csv").open("w", encoding="utf-8-sig", newline="") as stream:
         writer = csv.writer(stream)
@@ -233,7 +293,9 @@ def main():
         (out / (stem + ".log")).write_bytes(result.stderr)
         case = dict(trace=trace.name, sha256=digest(trace), exit=result.returncode,
                     scenarioHash=scenario_hash, ok=False)
-        cases[source] = case
+        key = job.get("caseId", source)
+        assert key not in cases, key
+        cases[key] = case
         try:
             result.check_returncode()
             assert digest(path) == scenario_hash and digest(Path(source)) == job["sha256"]

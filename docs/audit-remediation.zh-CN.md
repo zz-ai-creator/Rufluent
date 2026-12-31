@@ -1796,6 +1796,11 @@ type1392/lib566/proof.json SHA256 41a7b1e5bb5f9dec2d9b0e001a20414f5b330171c37d82
 - examples/tree/Both.json 复用 Both.rv。外层和内层同用 S，重置后首层项目均 level=1。保留原 Space 冒泡和 -IO 顺序。重新打开外层后再次 Space 只清外层，内层仍选中，History -IO+O。13 步 5 棵树核对两根、焦点、展开、复选框与树项状态。
 - Ruvue 3f67ed97 / Ruvis 7c8d4a7，type1392/w628、bt630 的 proof.json SHA256 前缀 89b16cec、cb0ca964。example_windows.py --additional-scenarios 绑定两份脚本。check634.py 离线核对三份轨迹含既有 PortalNotices，导航与树各三种错误变异均被拒。未改共享契约、未重编 Gallery。1583 剩余 14 个非 Provider 入口已补 13 个组合专项，PresenceGroup 随动画另列。组合核对不代表所有公开槽位已等价，累计 234/260 未变。
 
+### 1589 补充交互场景的发现、计数与断言
+
+- tools/example_windows.py 原先仅按窗口同名脚本发现，遗漏 1585 的 TriggersDisabled.json。现在同一入口可登记多个独立场景，计划中 42 个场景标识互异。保留原主场景键，额外场景独立存档。任一缺失或失败时该入口不能计入通过，全部通过也只计一次。双语开发指南已同步。
+- 将触发器的 170 条按钮状态、禁用点击位置、动作记录，以及双栏 Overflow 的顺序、尺寸和分隔线位置加入正式断言。type1392/contract637.py 核对 6 份既有 Rust 轨迹的回执摘要，154 步均通过。错误展开、禁用获焦、下栏偏移、顺序标签错误及禁用点击落空均拒绝。example_windows_test.py 四种组合含缺件通过。未运行其余场景，未重编 Gallery，未将历史通过计为当前全量验收。
+
 ## 核对资料
 
 - 本地审计底稿在 `target/rust/integration932/audit1387/`。定向复验的 `archive/receipt.json`、`gallery/receipt.json`、`picker/`、`widgets/`、`drawer/`、`disclosure/` 和各轮日志均在 `fix1388/`。早期失败保留，未用诊断回算代替首次结果。

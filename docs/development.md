@@ -230,6 +230,8 @@ Run the additional interaction scripts separately. For each standalone window in
 python -B tools/example_windows.py ../Ruvue/target/debug/ruvue.exe git --additional-scenarios
 ```
 
+A window can have several independent scenarios. For `Triggers.rv`, `Triggers.json` checks keyboard and pointer activation. `TriggersDisabled.json` starts from the initial state, clicks five disabled buttons and checks each click location. Register extra scripts in the tool’s `SUPPLEMENTAL` table. Each result in `cases.json` uses the plan’s `caseId`. A window counts once toward template coverage only when all its scenarios pass.
+
 ## Components
 
 Use Fluent names with an R prefix. For example, `<RTitle1>Overview</RTitle1>` and `<RBody1>Details</RBody1>` forward content to the same text renderer. Edit the shared [text implementation](../crates/rufluent/src/typography/RText.rv) and [entry generator](../tools/text_presets.py). Run the generator without `--check` after changing its template. Button variants use `appearance`, `size`, `shape` and `disabled` on RButton.
