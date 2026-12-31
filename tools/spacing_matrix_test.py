@@ -3,9 +3,9 @@ import unittest
 from spacing_matrix import switch_misses
 
 
-def route():
+def route(count=5):
     actions, results = [], []
-    for i in range(5):
+    for i in range(count):
         if i:
             xy = [10, (i - 1) * 20]
             actions.extend([{"pointerDown": xy}, {"pointerUp": xy}])
@@ -17,6 +17,16 @@ def route():
 
 
 class SwitchTargets(unittest.TestCase):
+    def test_extra_states_are_checked_before_restore(self):
+        actions, results = route(7)
+        results[9]["elements"] = []
+        modes = ["standard", "custom", "custom-rtl", "standard-rtl", "level", "level-rtl", "restore"]
+        self.assertEqual(switch_misses(actions, results, modes), [
+            ["level", "switch-target", [10, 60], []]
+        ])
+        with self.assertRaises(AssertionError):
+            switch_misses(*route(), modes)
+
     def test_clicks_use_the_previous_tree(self):
         self.assertEqual(switch_misses(*route()), [])
 

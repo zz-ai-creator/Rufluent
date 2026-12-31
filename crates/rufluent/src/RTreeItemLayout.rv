@@ -70,8 +70,8 @@ fn indent(ctx: &Inject) -> String {
 /* Indentation follows the provider even when the row has a local direction. */
 .indent { flex-shrink: 0; }
 .indent.inLtr:dir(rtl), .indent:not(.inLtr):dir(ltr) { display: none; }
-.disclosure { display: flex; align-items: center; justify-content: center; min-width: 24px; flex: 0 0 auto; padding: 4px 0; color: var(--colorNeutralForeground3, light-dark(#616161,#adadad)); }
-.main { padding: 0 2px; text-align: left; }
+.disclosure { display: flex; align-items: center; justify-content: center; min-width: 24px; flex: 0 0 auto; padding: var(--spacingVerticalXS, 4px) 0; color: var(--colorNeutralForeground3, light-dark(#616161,#adadad)); }
+.main { padding: 0 var(--spacingHorizontalXXS, 2px); text-align: left; }
 .main.reverse { text-align: right; }
 .persona .main { display: flex; flex: 1 1 0px; padding: 0; }
 .arrow { width: 12px; height: 12px; }

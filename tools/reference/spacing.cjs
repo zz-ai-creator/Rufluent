@@ -3,7 +3,7 @@ const assert=require('node:assert/strict')
 const {chromium}=require('playwright-core')
 const {settle,capture}=require('./stable.cjs')
 const version=require('./node_modules/@fluentui/react-components/package.json').version
-async function record(page,key,root,{inspect,names,viewport,keyboard,scenario}){
+async function record(page,key,root,{inspect,names,viewport,keyboard,scenario,extraModes=[]}){
   const states=[]
   async function shot(mode,actions,delay=0){
     for(const step of actions){
@@ -41,7 +41,7 @@ async function record(page,key,root,{inspect,names,viewport,keyboard,scenario}){
     return states
   }
   await shot('standard',[outside])
-  for(const mode of ['custom','custom-rtl','standard-rtl','restore']){
+  for(const mode of ['custom','custom-rtl','standard-rtl',...extraModes,'restore']){
     const {x,y,width,height}=await page.getByRole('button',{name:'Next',exact:true}).boundingBox()
     assert(y+height<=viewport.height)
     await shot(mode,click([x,y,width,height]))

@@ -1,0 +1,89 @@
+<template>
+  <window title="Tree spacing" width="720px" height="396px">
+    <RFluentProvider class="page" :class="{ custom: custom, levels: levels }" :dir="rtl ? 'rtl' : 'ltr'">
+      <button class="advance" @click="next()">Next</button>
+      <div class="columns">
+        <div class="sample">
+          <RTree aria-label="People" :default-open-items="expanded">
+            <RTreeItem value="A" item-type="branch">
+              <RTreeItemLayout>People</RTreeItemLayout>
+              <RTree>
+                <RTreeItem value="B" item-type="branch">
+                  <RTreeItemPersonaLayout>
+                    <template #media><span class="tile"/></template>
+                    Ada
+                    <template #description>Director</template>
+                  </RTreeItemPersonaLayout>
+                  <RTree>
+                    <RTreeItem value="C">
+                      <RTreeItemPersonaLayout>
+                        <template #media><span class="tile"/></template>
+                        Ben
+                      </RTreeItemPersonaLayout>
+                    </RTreeItem>
+                    <RTreeItem value="D"><RTreeItemLayout>Projects</RTreeItemLayout></RTreeItem>
+                  </RTree>
+                </RTreeItem>
+                <RTreeItem value="E"><RTreeItemLayout>Files</RTreeItemLayout></RTreeItem>
+              </RTree>
+            </RTreeItem>
+            <RTreeItem value="F"><RTreeItemLayout>Archive</RTreeItemLayout></RTreeItem>
+          </RTree>
+        </div>
+        <div class="sample">
+          <RFlatTree aria-label="Library" size="small" :open-items="expanded">
+            <RFlatTreeItem value="A" item-type="branch" :aria-level="1" :aria-posinset="1" :aria-setsize="2">
+              <RTreeItemLayout>Library</RTreeItemLayout>
+            </RFlatTreeItem>
+            <RFlatTreeItem value="B" item-type="branch" parent-value="A" :aria-level="2" :aria-posinset="1" :aria-setsize="1">
+              <RTreeItemLayout>Art</RTreeItemLayout>
+            </RFlatTreeItem>
+            <RFlatTreeItem value="C" parent-value="B" :aria-level="3" :aria-posinset="1" :aria-setsize="2">
+              <RTreeItemLayout>Design</RTreeItemLayout>
+            </RFlatTreeItem>
+            <RFlatTreeItem value="D" parent-value="B" :aria-level="3" :aria-posinset="2" :aria-setsize="2">
+              <RTreeItemPersonaLayout>
+                <template #media><span class="tile"/></template>
+                Cleo
+                <template #description>Designer</template>
+              </RTreeItemPersonaLayout>
+            </RFlatTreeItem>
+            <RFlatTreeItem value="E" :aria-level="1" :aria-posinset="2" :aria-setsize="2">
+              <RTreeItemLayout>Catalog</RTreeItemLayout>
+            </RFlatTreeItem>
+          </RFlatTree>
+        </div>
+      </div>
+    </RFluentProvider>
+  </window>
+</template>
+<script lang="rust">
+use rufluent::views::{RFluentProvider, RTree, RTreeItem, RTreeItemLayout, RTreeItemPersonaLayout,
+    RFlatTree, RFlatTreeItem};
+#[derive(Default)]
+struct State { step: i32 }
+impl State {
+    fn next(&mut self) { self.step = (self.step + 1) % 6; }
+    fn custom(&self) -> bool { matches!(self.step, 1 | 2) }
+    fn levels(&self) -> bool { self.step >= 4 }
+    fn rtl(&self) -> bool { matches!(self.step, 2 | 3 | 5) }
+}
+fn expanded() -> Vec<String> { vec!["A".into(), "B".into()] }
+</script>
+<style scoped>
+.page { height: 100%; display: flex; flex-direction: column; padding: 16px; gap: 16px; box-sizing: border-box; }
+.advance { align-self: center; width: 96px; height: 32px; }
+.columns { display: flex; gap: 24px; }
+.sample { display: flex; flex-direction: column; width: 332px; }
+.tile { display: block; width: 18px; height: 18px; background: #5880ad; }
+.page.custom {
+  --spacingVerticalXXS: 7px;
+  --spacingVerticalXS: 13px;
+  --spacingVerticalMNudge: 15px;
+  --spacingHorizontalNone: 3px;
+  --spacingHorizontalXXS: 6px;
+  --spacingHorizontalXS: 9px;
+  --spacingHorizontalS: 14px;
+}
+.page.levels { --spacingHorizontalXXL: 32px; }
+</style>

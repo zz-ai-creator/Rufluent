@@ -417,8 +417,8 @@ impl State {
 <style scoped>
 .treeHost { display: flex; flex-direction: column; }
 .treeHost.closingTree { pointer-events: none; }
-.tree { display: flex; flex-direction: column; row-gap: 2px; }
-.subtree { flex-shrink: 0; padding-top: 2px; }
+.tree { display: flex; flex-direction: column; row-gap: var(--spacingVerticalXXS, 2px); }
+.subtree { flex-shrink: 0; padding-top: var(--spacingVerticalXXS, 2px); }
 .treeHost.branch {
   overflow-y: hidden; opacity: 0;
   transition: max-height 200ms cubic-bezier(.8,0,.2,1);

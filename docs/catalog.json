@@ -1741,7 +1741,8 @@
     "RFlatTree": {
       "examples": [
         "examples/tree/src/Flat.rv",
-        "examples/tree/src/FlatSmall.rv"
+        "examples/tree/src/FlatSmall.rv",
+        "examples/tree/src/Spacing.rv"
       ],
       "gallery": [
         "apps/gallery/src/App.rv"
@@ -1751,7 +1752,8 @@
     "RFlatTreeItem": {
       "examples": [
         "examples/tree/src/Flat.rv",
-        "examples/tree/src/FlatSmall.rv"
+        "examples/tree/src/FlatSmall.rv",
+        "examples/tree/src/Spacing.rv"
       ],
       "gallery": [
         "apps/gallery/src/App.rv"
@@ -2039,6 +2041,7 @@
         "examples/tree/src/Shared.rv",
         "examples/tree/src/Single.rv",
         "examples/tree/src/Small.rv",
+        "examples/tree/src/Spacing.rv",
         "examples/typography/src/Providers.rv"
       ],
       "gallery": [
@@ -4332,7 +4335,8 @@
         "examples/tree/src/Reset.rv",
         "examples/tree/src/Shared.rv",
         "examples/tree/src/Single.rv",
-        "examples/tree/src/Small.rv"
+        "examples/tree/src/Small.rv",
+        "examples/tree/src/Spacing.rv"
       ],
       "gallery": [
         "apps/gallery/src/App.rv"
@@ -4357,7 +4361,8 @@
         "examples/tree/src/Reset.rv",
         "examples/tree/src/Shared.rv",
         "examples/tree/src/Single.rv",
-        "examples/tree/src/Small.rv"
+        "examples/tree/src/Small.rv",
+        "examples/tree/src/Spacing.rv"
       ],
       "gallery": [
         "apps/gallery/src/App.rv"
@@ -4383,7 +4388,8 @@
         "examples/tree/src/Reset.rv",
         "examples/tree/src/Shared.rv",
         "examples/tree/src/Single.rv",
-        "examples/tree/src/Small.rv"
+        "examples/tree/src/Small.rv",
+        "examples/tree/src/Spacing.rv"
       ],
       "gallery": [
         "apps/gallery/src/App.rv"
@@ -4396,7 +4402,8 @@
       "examples": [
         "examples/tree/src/People.rv",
         "examples/tree/src/Persona.rv",
-        "examples/tree/src/PersonaSmall.rv"
+        "examples/tree/src/PersonaSmall.rv",
+        "examples/tree/src/Spacing.rv"
       ],
       "gallery": [
         "apps/gallery/src/App.rv"

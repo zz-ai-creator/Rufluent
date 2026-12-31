@@ -15,8 +15,8 @@ struct State {}
 </script>
 <style scoped>
 .person { display: flex; flex-direction: column; flex: 1 1 0px; }
-.name { padding: 10px 4px 10px 8px; }
+.name { padding: var(--spacingVerticalMNudge, 10px) var(--spacingHorizontalXS, 4px) var(--spacingVerticalMNudge, 10px) var(--spacingHorizontalS, 8px); }
 .detailed { padding-bottom: 0; }
-.description { padding: 0 4px 10px 8px; font-size: 12px; line-height: 16px; }
-.reverse .name, .reverse .description { padding-left: 4px; padding-right: 8px; }
+.description { padding: 0 var(--spacingHorizontalXS, 4px) var(--spacingVerticalMNudge, 10px) var(--spacingHorizontalS, 8px); font-size: 12px; line-height: 16px; }
+.reverse .name, .reverse .description { padding-left: var(--spacingHorizontalXS, 4px); padding-right: var(--spacingHorizontalS, 8px); }
 </style>
