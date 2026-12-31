@@ -82,5 +82,5 @@ impl State {
 }
 .on .indicator { border-color: var(--choiceBorder); color: var(--choiceMark); }
 .locked .indicator { border-color: var(--colorNeutralStrokeDisabled, light-dark(#e0e0e0,#424242)); color: var(--colorNeutralForegroundDisabled, light-dark(#bdbdbd,#5c5c5c)); }
-.dot { width: 10px; height: 10px; border-radius: 10000px; background: currentColor; }
+.dot { width: 10px; height: 10px; border-radius: var(--borderRadiusCircular, 10000px); background: currentColor; }
 </style>

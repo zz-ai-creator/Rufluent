@@ -47,10 +47,10 @@
   box-sizing: border-box;
   flex-shrink: 0;
   border: 1px solid var(--stroke);
-  border-radius: 2px;
+  border-radius: var(--borderRadiusSmall, 2px);
   pointer-events: none;
 }
-.circular { border-radius: 10000px; }
+.circular { border-radius: var(--borderRadiusCircular, 10000px); }
 .choice > :deep(label) {
   color: inherit;
   padding: var(--choiceY) var(--choiceX) var(--choiceY) var(--choiceGap);

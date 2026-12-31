@@ -93,7 +93,7 @@ impl State {
   display: flex;
   flex-shrink: 0;
   box-sizing: border-box;
-  border-radius: 10000px;
+  border-radius: var(--borderRadiusCircular, 10000px);
   border: 1px solid var(--stroke);
   color: var(--stroke);
   background-color: transparent;
