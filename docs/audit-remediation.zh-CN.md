@@ -1610,6 +1610,12 @@ target/rust/integration932/type1392/seam559.py 只链接 split-buttons-eq8ulrc9 
 
 证据 type1392 下 arc560.py、chrome560.py、stable560.py、inner560.py、arc560/inner/proof.json（139209a6…）。下层集成冻结期间仅独立链接既有库，不切快照，不重编 Gallery。仍待 Ruvis 修复及实组件验证。
 
+### 1560 短屏对话框静止文字与阴影对照
+
+1539 首开态，浅暗 × 1×/2× × 高 320/520。用原对话框链接的 Ruvis 7c8d4a7 库 b2767569… 独立绘制，每组五段可见正文，保留阴影时 40 段对原生截图逐像素相同。320 外层滚动时文字全灰阶，对 Chrome 超 8 共 14877 点。仅在诊断板关闭阴影后峰 1，超 8 清零。520 内层滚动保留阴影峰 1，去阴影却在 1× 浅暗新增 2029、1999 点。两档结构与高度同时变化，尚不能只按滚动位置判定。
+
+归 Ruvis 继续核实合成层内文字实底与外阴影的边界。Rufluent 不去阴影。六入口原 301 项保留，不外推至全部帧。证据 target/rust/integration932/type1392 下 exact561.py、auditexact561.py、exact561/audit.json（SHA256 8c3adc83b4673608cccf890f2ef8b44587f0c3c5c669521095ca27bb02bf79dd）。早期 text561 用同快照不同构建的库，单列保留。
+
 ## 核对资料
 
 - 本地审计底稿在 `target/rust/integration932/audit1387/`。定向复验的 `archive/receipt.json`、`gallery/receipt.json`、`picker/`、`widgets/`、`drawer/`、`disclosure/` 和各轮日志均在 `fix1388/`。早期失败保留，未用诊断回算代替首次结果。
