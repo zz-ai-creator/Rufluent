@@ -1948,6 +1948,12 @@ type1392/lib566/proof.json SHA256 41a7b1e5bb5f9dec2d9b0e001a20414f5b330171c37d82
 
 工具 `tools/editor_focus_audit.py` 与独立复算一致，编辑器工具单测 7 项通过。证据 `target/rust/integration932/type1392/ed792.json` SHA256 `567c5a5845ba317d73ace88e82d05d86bc3904194142796c242e0d70134121a8`。未重编 Gallery。
 
+### 1615 相邻输入标签的原生最小对照
+
+取 1613 浅色标准左向右布局，1×、2× 各取未聚焦和三列搜索聚焦，按参考盒直接建立 21 个原生编辑器及 USD、kg 文字，省略图标和清除按钮，保留原占位。使用隔离 lib717，按焦点开关与透明外轮廓开关交叉得到 32 个场景。174 个可见标签的彩边有无与原宿主全部相符，150 个计数相同，四种条件下原生计数逐区不变。Chrome 有 12 个标签归灰，1× 小列聚焦 1 个，2× 小列聚焦 8 个、中列聚焦 3 个。其余 162 个作为反例。此处按原标签盒检查，不替代 1614 的外扩评分，也不外推至深色与反向。
+
+Ruvis 最小样例已复现，不在组件改文字色。证据 `target/rust/integration932/type1392/{ed793.py,ed794.py,caret793/audit.json}`，JSON SHA256 `e42720963e0ca08f0801bf562b7d8cd2a31c527a22a544b07cfa72d72f781326`。未切主线依赖。
+
 ## 核对资料
 
 - 本地审计底稿在 `target/rust/integration932/audit1387/`。定向复验的 `archive/receipt.json`、`gallery/receipt.json`、`picker/`、`widgets/`、`drawer/`、`disclosure/` 和各轮日志均在 `fix1388/`。早期失败保留，未用诊断回算代替首次结果。
