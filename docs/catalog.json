@@ -277,7 +277,8 @@
         "examples/accordion/src/App.rv",
         "examples/accordion/src/Lifecycle.rv",
         "examples/nav/src/Typography.rv",
-        "examples/tabs/src/WayColumn.rv"
+        "examples/tabs/src/WayColumn.rv",
+        "examples/themes/src/ControlInk.rv"
       ],
       "gallery": [
         "apps/gallery/src/App.rv"
@@ -290,7 +291,8 @@
         "examples/accordion/src/Lifecycle.rv",
         "examples/nav/src/Typography.rv",
         "examples/providers/src/Sections.rv",
-        "examples/tabs/src/WayColumn.rv"
+        "examples/tabs/src/WayColumn.rv",
+        "examples/themes/src/ControlInk.rv"
       ],
       "gallery": [
         "apps/gallery/src/App.rv"
@@ -303,7 +305,8 @@
         "examples/accordion/src/Lifecycle.rv",
         "examples/nav/src/Typography.rv",
         "examples/providers/src/Sections.rv",
-        "examples/tabs/src/WayColumn.rv"
+        "examples/tabs/src/WayColumn.rv",
+        "examples/themes/src/ControlInk.rv"
       ],
       "gallery": [
         "apps/gallery/src/App.rv"
@@ -1950,6 +1953,7 @@
         "examples/themes/src/Buttons.rv",
         "examples/themes/src/Choices.rv",
         "examples/themes/src/Commands.rv",
+        "examples/themes/src/ControlInk.rv",
         "examples/themes/src/Elevation.rv",
         "examples/themes/src/Feedback.rv",
         "examples/themes/src/Fields.rv",
@@ -2063,6 +2067,7 @@
         "examples/info/src/Controlled.rv",
         "examples/info/src/Events.rv",
         "examples/info/src/Initial.rv",
+        "examples/themes/src/ControlInk.rv",
         "examples/themes/src/FocusTokens.rv",
         "examples/themes/src/Foregrounds.rv"
       ],
@@ -3683,7 +3688,8 @@
         "examples/tag-picker/src/Palette.rv",
         "examples/tag-picker/src/PickerSample.rv",
         "examples/tag-picker/src/Replacement.rv",
-        "examples/tag-picker/src/Widths.rv"
+        "examples/tag-picker/src/Widths.rv",
+        "examples/themes/src/ControlInk.rv"
       ],
       "gallery": [
         "apps/gallery/src/App.rv"
@@ -3697,7 +3703,8 @@
         "examples/tag-picker/src/Button.rv",
         "examples/tag-picker/src/Directory.rv",
         "examples/tag-picker/src/Palette.rv",
-        "examples/tag-picker/src/PickerSample.rv"
+        "examples/tag-picker/src/PickerSample.rv",
+        "examples/themes/src/ControlInk.rv"
       ],
       "gallery": [],
       "composedBy": []
@@ -3715,7 +3722,8 @@
         "examples/tag-picker/src/Palette.rv",
         "examples/tag-picker/src/PickerSample.rv",
         "examples/tag-picker/src/Replacement.rv",
-        "examples/tag-picker/src/Widths.rv"
+        "examples/tag-picker/src/Widths.rv",
+        "examples/themes/src/ControlInk.rv"
       ],
       "gallery": [
         "apps/gallery/src/App.rv"
@@ -3735,7 +3743,8 @@
         "examples/tag-picker/src/Palette.rv",
         "examples/tag-picker/src/PickerSample.rv",
         "examples/tag-picker/src/Replacement.rv",
-        "examples/tag-picker/src/Widths.rv"
+        "examples/tag-picker/src/Widths.rv",
+        "examples/themes/src/ControlInk.rv"
       ],
       "gallery": [
         "apps/gallery/src/App.rv"
@@ -3770,7 +3779,8 @@
         "examples/tag-picker/src/Palette.rv",
         "examples/tag-picker/src/PickerSample.rv",
         "examples/tag-picker/src/Replacement.rv",
-        "examples/tag-picker/src/Widths.rv"
+        "examples/tag-picker/src/Widths.rv",
+        "examples/themes/src/ControlInk.rv"
       ],
       "gallery": [
         "apps/gallery/src/App.rv"
@@ -3790,7 +3800,8 @@
         "examples/tag-picker/src/Palette.rv",
         "examples/tag-picker/src/PickerSample.rv",
         "examples/tag-picker/src/Replacement.rv",
-        "examples/tag-picker/src/Widths.rv"
+        "examples/tag-picker/src/Widths.rv",
+        "examples/themes/src/ControlInk.rv"
       ],
       "gallery": [
         "apps/gallery/src/App.rv"

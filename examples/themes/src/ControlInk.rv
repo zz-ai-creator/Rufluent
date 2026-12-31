@@ -1,0 +1,47 @@
+<template>
+  <window title="Control foregrounds" width="384px" height="272px">
+    <RFluentProvider>
+      <div class="board" :class="{ custom: custom }">
+        <button class="switch" @click="toggle()">Theme</button>
+        <RAccordion collapsible>
+          <RAccordionItem value="Inbox"><RAccordionHeader>Inbox</RAccordionHeader></RAccordionItem>
+          <RAccordionItem value="Locked" disabled><RAccordionHeader>Locked</RAccordionHeader></RAccordionItem>
+        </RAccordion>
+        <div class="info"><RInfoButton aria-label="Details" info="Reports"/></div>
+        <RTagPicker>
+          <RTagPickerControl aria-label="People">
+            <RTagPickerGroup aria-label="Chosen"/>
+            <RTagPickerButton aria-label="People" placeholder="Invite"/>
+          </RTagPickerControl>
+          <template #list><RTagPickerList><RTagPickerOption value="A">Amber</RTagPickerOption></RTagPickerList></template>
+        </RTagPicker>
+      </div>
+    </RFluentProvider>
+  </window>
+</template>
+<script lang="rust">
+use rufluent::views::{
+    RAccordion, RAccordionHeader, RAccordionItem, RFluentProvider, RInfoButton, RTagPicker,
+    RTagPickerButton, RTagPickerControl, RTagPickerGroup, RTagPickerList, RTagPickerOption,
+};
+struct State { custom: bool }
+impl Default for State {
+    fn default() -> Self { Self { custom: true } }
+}
+impl State {
+    fn toggle(&mut self) { self.custom = !self.custom; }
+}
+</script>
+<style scoped>
+.board { display: flex; flex-direction: column; gap: 16px; padding: 16px 32px; height: 272px; }
+.switch { width: 112px; height: 32px; }
+.info { display: flex; }
+.custom {
+  --colorNeutralForeground1: #703160;
+  --colorNeutralForegroundDisabled: #6e814b;
+  --colorNeutralStrokeAccessible: #1c579e;
+  --colorNeutralForeground2BrandHover: #a21c6f;
+  --colorNeutralForeground2BrandPressed: #177d4b;
+  --colorNeutralForeground2BrandSelected: #8d4f0f;
+}
+</style>

@@ -128,8 +128,9 @@ impl State {
 }
 .anchor[data-size="small"] .info { width: 20px; height: 20px; }
 .anchor[data-size="large"] .info { padding: 2px; }
-.info:hover, .info[aria-expanded="true"] { color: light-dark(#0f6cbd,#479ef5); }
-.info:active { color: light-dark(#115ea3,#2886de); }
+.info:hover { color: var(--colorNeutralForeground2BrandHover, light-dark(#0f6cbd,#479ef5)); }
+.info:hover:active { color: var(--colorNeutralForeground2BrandPressed, light-dark(#115ea3,#2886de)); }
+.info[aria-expanded="true"] { color: var(--colorNeutralForeground2BrandSelected, light-dark(#0f6cbd,#479ef5)); }
 .surface:focus-visible { outline: 1px auto #101010; }
 .info:focus-visible { border-radius: 2px; outline: 2px solid var(--colorStrokeFocus2, light-dark(#000000,#ffffff)); outline-offset: 0px; }
 .symbol { width: 16px; height: 16px; }
