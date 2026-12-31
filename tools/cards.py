@@ -1,5 +1,6 @@
 """Compare card groups and their actions with the pinned Fluent UI React reference."""
 from context_regions import context_bounds
+from gallery_pixels import regions
 import argparse
 import json
 import sys
@@ -75,6 +76,24 @@ def compare(result, key, scale, states, actions, indexes):
         diff = ImageChops.lighter(ImageChops.lighter(r,g),b)
         rows = report["cases"][sample] = {}
         zones = matrix.regions(source, scale, reference/(key+".json"), f"/states/{i}")
+        # In both pinned columns the last full-width child precedes the log
+        # by the provider's 20px gap. The reference uses Body1 (20px line).
+        anchor = "Done" if choice else "Nested"
+        last, = [item for item in state["items"] if item["name"] == anchor]
+        left, top, width, height = last["bounds"]
+        bottom = top + height
+        assert all(item["bounds"][1] + item["bounds"][3] <= bottom for item in state["items"])
+        assert left == 20 and width == 360 and bottom + 40 <= web.height / scale
+        history = dict(name="History", box=[left, bottom + 20, width, 20])
+        zones.append(history)
+        metric, = regions(dict(scale=scale, regions=[history]), diff)
+        rows["History"] = metric
+        if metric["flagged"]:
+            issues.append([sample, "History", "pixels", metric["over8"]])
+        over = sum(diff.histogram()[9:])
+        rows["viewport"] = dict(over=over, peak=diff.getextrema()[1])
+        if over * 100 > diff.width * diff.height:
+            issues.append([sample, "viewport", "pixels", over])
         for j,item in enumerate(state["items"]):
             step = steps[indexes[i]+j]
             sem = step["semantics"]
