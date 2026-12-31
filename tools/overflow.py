@@ -7,6 +7,7 @@ import tempfile
 
 from PIL import Image, ImageChops
 
+from context_matrix import with_theme
 from ruvis_pin import run_matrix
 
 if not __debug__:
@@ -50,7 +51,7 @@ for theme in ("light", "dark"):
             steps.append({"screenshot": (out / f"{key}-{i}.png").as_posix()})
         path = out / f"{key}.json"
         path.write_text(json.dumps(steps, indent=2))
-        jobs.append(dict(id=key, scale=scale, theme=theme, scenario=str(path), motion="reduce"))
+        jobs.append(dict(id=key, scale=scale, theme="light", scenario=str(path), motion="reduce"))
 
 
 def run(matrix, name, *entry):
@@ -108,13 +109,13 @@ def compare(key, scale, steps):
             if label=="rail":
                 matches=[n for n in nodes if (n["elementId"] or "").startswith("strip-")]
             elif label=="rule":
-                matches=[n for n in nodes if n["template"]==21]
+                matches=[n for n in nodes if n["elementId"]=="overflow-rule"]
             else:
                 matches=[n for n in controls if n["label"]==label]
             check(label+" count",len(matches),1)
             if matches:
                 geometry(i,label,matches[0]["bounds"],box)
-        check("divider",any(n["template"]==21 for n in nodes),any(b["label"]=="rule" for b in visible))
+        check("divider",any(n["elementId"]=="overflow-rule" for n in nodes),any(b["label"]=="rule" for b in visible))
         for name, region in regions.items():
             over = sum(region.histogram()[9:])
             frame[name] = [over, region.getextrema()[1]]
@@ -125,6 +126,18 @@ def compare(key, scale, steps):
 
 
 entry = {"--vertical":"Vertical","--start":"Start"}.get(mode,"App")
-for job, steps in zip(jobs, run(jobs,"matrix",f"examples/overflow/src/{entry}.rv"),strict=True):
-    compare(job["id"], job["scale"], steps)
+source = Path("examples/overflow/src") / f"{entry}.rv"
+template = source.read_bytes()
+rule = b'<div class="rule"/>'
+assert template.count(rule) == 1
+for theme in ("light", "dark"):
+    data = with_theme(template, theme).replace(rule, b'<div id="overflow-rule" class="rule"/>')
+    fixture = source.parents[1] / "target/contexts" / hashlib.sha256(data).hexdigest() / source.name
+    fixture.parent.mkdir(parents=True, exist_ok=True)
+    if not fixture.exists():
+        fixture.write_bytes(data)
+    assert fixture.read_bytes() == data
+    group = [job for job in jobs if job["id"].startswith(theme+"-")]
+    for job, steps in zip(group, run(group,theme+"-matrix",fixture.as_posix()),strict=True):
+        compare(job["id"], job["scale"], steps)
 sys.exit(int(bool(report["issues"])))
