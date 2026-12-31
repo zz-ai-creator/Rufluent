@@ -1,0 +1,12 @@
+.field {
+  --endInset: var(--spacingHorizontalMNudge, 10px);
+  --arrowGap: var(--spacingHorizontalXXS, 2px);
+  --startInset: calc(var(--endInset) + var(--arrowGap));
+}
+.field[data-size="small"] { --endInset: var(--spacingHorizontalSNudge, 6px); }
+.field[data-size="large"] {
+  --endInset: var(--spacingHorizontalM, 12px);
+  --arrowGap: var(--spacingHorizontalSNudge, 6px);
+}
+.arrow { margin-left: var(--arrowGap); }
+.reverse .arrow { margin-left: 0; margin-right: var(--arrowGap); }

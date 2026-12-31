@@ -172,6 +172,7 @@ impl State {
 <style scoped src="./editor.css"></style>
 <style scoped src="./listbox.css"></style>
 <style scoped src="./combobox.css"></style>
+<style scoped src="./combobox-spacing.css"></style>
 <style scoped>
 .trigger {
   display: flex;
@@ -179,7 +180,8 @@ impl State {
   justify-content: space-between;
   flex-grow: 1;
   min-width: 0;
-  padding: 5px 10px 5px 12px;
+  padding: 5px var(--endInset) 5px var(--startInset);
+  column-gap: var(--arrowGap);
   background-color: transparent;
   border: none;
   outline: none;
@@ -190,28 +192,27 @@ impl State {
   color: var(--colorNeutralForeground1, light-dark(#242424,#ffffff));
   cursor: pointer;
 }
-.reverse .trigger { padding-left: 10px; padding-right: 12px; }
+.reverse .trigger { padding-left: var(--endInset); padding-right: var(--startInset); }
 .empty { color: var(--colorNeutralForeground4, light-dark(#707070,#999999)); }
 .arrow {
   display: flex;
+  flex-shrink: 0;
   width: 20px;
   height: 20px;
   color: var(--colorNeutralStrokeAccessible, light-dark(#616161,#adadad));
 }
 .field[data-size="small"] .trigger {
-  padding: 3px 6px 3px 8px;
+  padding-block: 3px;
   font-size: var(--fontSizeBase200, 12px);
   line-height: var(--lineHeightBase200, 16px);
 }
 .field[data-size="large"] .trigger {
-  padding: 7px 12px 7px 18px;
+  padding-block: 7px;
   font-size: var(--fontSizeBase400, 16px);
   line-height: var(--lineHeightBase400, 22px);
 }
 .field[data-size="small"] .arrow { width: 16px; height: 16px; }
 .field[data-size="large"] .arrow { width: 24px; height: 24px; }
-.field.reverse[data-size="small"] .trigger { padding-left: 6px; padding-right: 8px; }
-.field.reverse[data-size="large"] .trigger { padding-left: 12px; padding-right: 18px; }
 .disabled .arrow, .disabled .trigger {
   color: var(--colorNeutralForegroundDisabled, light-dark(#bdbdbd,#5c5c5c));
   cursor: default;
@@ -239,10 +240,4 @@ impl State {
   text-align: left;
 }
 .reverse .caption { text-align: right; }
-.trigger { column-gap: 2px; }
-.arrow { margin-left: 2px; flex-shrink: 0; }
-.reverse .arrow { margin-left: 0; margin-right: 2px; }
-.field[data-size="large"] .trigger { column-gap: 6px; }
-.field[data-size="large"] .arrow { margin-left: 6px; }
-.field.reverse[data-size="large"] .arrow { margin-left: 0; margin-right: 6px; }
 </style>

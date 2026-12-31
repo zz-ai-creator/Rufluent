@@ -1,0 +1,62 @@
+<template>
+  <window title="Combo spacing" width="648px" height="528px">
+    <RFluentProvider class="page" :class="{ custom: step === 1 || step === 2 }" :dir="step >= 2 ? 'rtl' : 'ltr'">
+      <button class="advance" @click="next()">Next</button>
+      <div class="columns">
+        <div class="stack">
+          <RCombobox size="small" aria-label="Color-small" value="Amber"><ROption value="Amber">Amber</ROption></RCombobox>
+          <RCombobox size="medium" aria-label="Color-medium" value="Blue"><ROption value="Blue">Blue</ROption></RCombobox>
+          <RCombobox size="large" aria-label="Color-large" value="Coral"><ROption value="Coral">Coral</ROption></RCombobox>
+          <RListbox aria-label="Color choices" :default-selected-options="selected">
+            <ROptionGroup label="Color group">
+              <ROption value="a">Amber</ROption>
+              <ROption value="b">Blue</ROption>
+            </ROptionGroup>
+            <ROptionGroup label="Other Color">
+              <ROption value="c" disabled>Coral</ROption>
+            </ROptionGroup>
+          </RListbox>
+        </div>
+        <div class="stack">
+          <RDropdown size="small" aria-label="City-small" value="Bonn"><ROption value="Bonn">Bonn</ROption></RDropdown>
+          <RDropdown size="medium" aria-label="City-medium" value="Oslo"><ROption value="Oslo">Oslo</ROption></RDropdown>
+          <RDropdown size="large" aria-label="City-large" value="Paris"><ROption value="Paris">Paris</ROption></RDropdown>
+          <RListbox aria-label="City choices" multiselect :default-selected-options="selected">
+            <ROptionGroup label="City group">
+              <ROption value="a">Bonn</ROption>
+              <ROption value="b">Oslo</ROption>
+            </ROptionGroup>
+            <ROptionGroup label="Other City">
+              <ROption value="c" disabled>Paris</ROption>
+            </ROptionGroup>
+          </RListbox>
+        </div>
+      </div>
+    </RFluentProvider>
+  </window>
+</template>
+<script lang="rust">
+use rufluent::views::{RFluentProvider, RCombobox, RDropdown, RListbox, ROptionGroup, ROption};
+#[derive(Default)]
+struct State { step: i32 }
+impl State {
+    fn next(&mut self) { self.step = (self.step + 1) % 4; }
+}
+fn selected() -> Vec<String> { vec!["a".into()] }
+</script>
+<style scoped>
+.page { height: 100%; display: flex; flex-direction: column; gap: 16px; padding: 16px; box-sizing: border-box; }
+.advance { align-self: center; width: 96px; height: 32px; }
+.columns { display: flex; gap: 24px; }
+.stack { display: flex; flex-direction: column; gap: 12px; width: 296px; }
+.page.custom {
+  --spacingHorizontalXXS: 5px;
+  --spacingHorizontalXS: 9px;
+  --spacingHorizontalSNudge: 11px;
+  --spacingHorizontalS: 14px;
+  --spacingHorizontalMNudge: 16px;
+  --spacingHorizontalM: 20px;
+  --spacingVerticalXS: 7px;
+  --spacingVerticalSNudge: 10px;
+}
+</style>

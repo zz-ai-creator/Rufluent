@@ -1253,6 +1253,7 @@
         "examples/comboboxes/src/Navigation.rv",
         "examples/comboboxes/src/Replacement.rv",
         "examples/comboboxes/src/Revision.rv",
+        "examples/comboboxes/src/Spacing.rv",
         "examples/comboboxes/src/Tabs.rv",
         "examples/comboboxes/src/ToggleDisabled.rv",
         "examples/fields/src/EditorColumn.rv",
@@ -1689,6 +1690,7 @@
     },
     "RDropdown": {
       "examples": [
+        "examples/comboboxes/src/Spacing.rv",
         "examples/comboboxes/src/Tabs.rv",
         "examples/dropdowns/src/App.rv",
         "examples/dropdowns/src/Controlled.rv",
@@ -1805,6 +1807,7 @@
         "examples/comboboxes/src/Navigation.rv",
         "examples/comboboxes/src/Replacement.rv",
         "examples/comboboxes/src/Revision.rv",
+        "examples/comboboxes/src/Spacing.rv",
         "examples/comboboxes/src/Tabs.rv",
         "examples/comboboxes/src/ToggleDisabled.rv",
         "examples/compound/src/App.rv",
@@ -2287,6 +2290,7 @@
     "RListbox": {
       "examples": [
         "examples/cards/src/EdgeColumn.rv",
+        "examples/comboboxes/src/Spacing.rv",
         "examples/listboxes/src/App.rv",
         "examples/listboxes/src/Choices.rv",
         "examples/listboxes/src/Controlled.rv",
@@ -2976,6 +2980,7 @@
         "examples/comboboxes/src/Navigation.rv",
         "examples/comboboxes/src/Replacement.rv",
         "examples/comboboxes/src/Revision.rv",
+        "examples/comboboxes/src/Spacing.rv",
         "examples/comboboxes/src/Tabs.rv",
         "examples/comboboxes/src/ToggleDisabled.rv",
         "examples/dropdowns/src/App.rv",
@@ -3001,6 +3006,7 @@
     },
     "ROptionGroup": {
       "examples": [
+        "examples/comboboxes/src/Spacing.rv",
         "examples/listboxes/src/App.rv",
         "examples/listboxes/src/Choices.rv",
         "examples/listboxes/src/Controlled.rv",

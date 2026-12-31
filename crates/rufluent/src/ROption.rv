@@ -31,8 +31,8 @@ fn filled(props: &Props, ctx: &Inject) -> bool { ctx.box_multiple && chosen(prop
   display: flex;
   align-items: center;
   position: relative;
-  column-gap: 4px;
-  padding: 6px 8px;
+  column-gap: var(--spacingHorizontalXS, 4px);
+  padding: var(--spacingVerticalSNudge, 6px) var(--spacingHorizontalS, 8px);
   border-radius: 4px;
   font-size: 14px;
   line-height: 20px;
@@ -57,10 +57,13 @@ fn filled(props: &Props, ctx: &Inject) -> bool { ctx.box_multiple && chosen(prop
   flex-shrink: 0;
   width: 16px;
   height: 16px;
-  margin-left: -2px;
-  margin-right: 2px;
+  margin-left: calc(var(--spacingHorizontalXXS, 2px) * -1);
+  margin-right: var(--spacingHorizontalXXS, 2px);
 }
-.mark.reverse { margin-left: 2px; margin-right: -2px; }
+.mark.reverse {
+  margin-left: var(--spacingHorizontalXXS, 2px);
+  margin-right: calc(var(--spacingHorizontalXXS, 2px) * -1);
+}
 .singleMark { width: 16px; height: 16px; }
 .multiMark { width: 12px; height: 12px; }
 .multiple {

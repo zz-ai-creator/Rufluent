@@ -23,11 +23,11 @@ impl State {
 }
 </script>
 <style scoped>
-.optionGroup { display: flex; flex-direction: column; row-gap: 2px; }
+.optionGroup { display: flex; flex-direction: column; row-gap: var(--spacingHorizontalXXS, 2px); }
 .divider {
   display: block;
-  margin: 0 -4px 4px;
-  padding-bottom: 4px;
+  margin: 0 calc(var(--spacingHorizontalXS, 4px) * -1) var(--spacingVerticalXS, 4px);
+  padding-bottom: var(--spacingHorizontalXS, 4px);
   border-bottom: 1px solid var(--colorNeutralStroke2, light-dark(#e0e0e0,#525252));
 }
 .optionGroup:last-child .divider { display: none; }
@@ -37,6 +37,6 @@ impl State {
   font-size: 12px;
   line-height: 16px;
   font-weight: 600;
-  padding: 8px 6px;
+  padding: var(--spacingHorizontalS, 8px) var(--spacingHorizontalSNudge, 6px);
 }
 </style>
