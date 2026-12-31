@@ -14,11 +14,15 @@ if not __debug__:
     raise RuntimeError("Assertions required")
 parser = argparse.ArgumentParser(add_help=False, allow_abbrev=False)
 parser.add_argument("--radio", action="store_true")
+parser.add_argument("--separate-clicks", action="store_true",
+                    help="Supplementary run with consecutive single clicks outside the double-click interval")
 options, args = parser.parse_known_args()
 radio = options.radio
 package, role = ("radios", "Radio") if radio else ("checkboxes", "Checkbox")
-matrix = VisualMatrix(package, args)
+matrix = VisualMatrix(package, args, prefix=package+"-single" if options.separate_clicks else None)
 root, reference, report = matrix.root, matrix.args.reference, matrix.report
+if options.separate_clicks:
+    report["separateClicks"] = True
 
 
 def edges(box):
@@ -52,8 +56,13 @@ def prepare(theme, scale):
     for state, stop in zip(states, boundaries, strict=True):
         rows = states[state]["rows"]
         assert len(rows) == 11
-        for action in fixture[start:stop]:
+        for index in range(start, stop):
+            action = fixture[index]
             if "click" in action:
+                # Separate Playwright click() calls each send clickCount=1.
+                # Preserve the default timing as an independent double-click case.
+                if options.separate_clicks and index and fixture[index-1] == action:
+                    actions.append({"advanceMs": 5001})
                 label = action["click"]
                 row = next(r for r in rows if r["label"] == label)
                 box = row["caption" if label in ("Before", "Edit") else "input"]
