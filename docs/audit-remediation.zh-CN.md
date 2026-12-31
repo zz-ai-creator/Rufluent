@@ -1333,6 +1333,10 @@ Rufluent 35ed6b0。先核 1489 后的组合输入，按两个原因处理。各�
 - 1515 方向例的 EditorColumn 将三个 RLabel 和编辑控件并排声明。用独立纯 HTML 板在两个方向、两倍率、三字号及两组行高下比较行内与 flex。原 108 个标记框中，12px 字号 36 个相同，14px 和 16px 各 36 个高度多 1 CSS px，位置和宽度全同。原生与 flex 一致，React 与行内盒一致。增大行高后行内标记高度仍为 16、19、21，flex 随行高变化。证据 type1392/labels1520/proof.json SHA256 e6abfe9437c35d5bdce2fbde2dd93db7e7412e4c0e44aaef01e3f66cb0677857。下一步先核 Ruvue 的行内盒映射与 Ruvis 字体度量，再处理 RLabel 的 flex 结构。原 72 项保留。
 - type1392/component-progress-1519.csv SHA256 d4f5485202d19992c1621f594f951f6fa83beb57772929a7951f995c5be3d981。260 个导出入口累计专项通过 120，差异或单列 18，待按入口核对 122。较 1518 净增 4，其中新验收教学弹层 1 个。原先 4 个输入入口按 1515 间距和焦点原评分归档，必填标志移至独立 RLabel，保留其先前主题专项通过记录。未重跑输入组、动画或 Gallery，未执行联合验收。
 
+### 1520 行内文字和标签根盒
+
+- 先核验收工具。tools/reference/label_type.cjs 量取 .fui-Label 根盒及其计算行高。tools/label_type.py 原读文字子项，高度包含行距时两者碰巧相同。现在按 Label 角色、名称和列读取根盒，保留文字数量、精确行高、1 CSS px 边界和原图区域及整图的 1% 门槛。单测覆盖 19px 文字与 20px 行高、第二列、错误行高和缺失根盒。历史 4lm3axm6、7tm5qbem 两批各 28 框根盒与原取值逐项相同，原 28 项和 0 项记录保留。仅核对已有数据，未作为新通过。证据 type1392/labels1520/owners.json。
+
 ## 核对资料
 
 - 本地审计底稿在 `target/rust/integration932/audit1387/`。定向复验的 `archive/receipt.json`、`gallery/receipt.json`、`picker/`、`widgets/`、`drawer/`、`disclosure/` 和各轮日志均在 `fix1388/`。早期失败保留，未用诊断回算代替首次结果。

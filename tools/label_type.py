@@ -4,6 +4,16 @@ from PIL import Image, ImageChops
 from visual_matrix import VisualMatrix, digest
 
 
+def label_box(nodes, text, column):
+    """Match the measured .fui-Label, whose line box contains the text run."""
+    labels = sorted(
+        (n for n in nodes if n["role"] == "Label" and n["label"] == text),
+        key=lambda n: n["layoutBounds"]["x"],
+    )
+    assert len(labels) == (1 if text == "Restored" else 2)
+    return labels[column]["layoutBounds"]
+
+
 def run():
     matrix = VisualMatrix("labels", prefix="label-type")
     refs = {}
@@ -36,10 +46,12 @@ def run():
             x,y,w,h = box = [row[k] for k in ("x","y","width","height")]
             matches = sorted((n for n in nodes if n.get("text") == row["label"]), key=lambda n:n["layoutBounds"]["x"])
             assert len(matches) == (1 if row["label"] == "Restored" else 2)
-            text = matches[int(5 <= i < 10)]["layoutBounds"]
-            if text["height"] != float(row["lineHeight"].removesuffix("px")):
-                issues.append([key,i,"line-height",text["height"]])
-            actual = text
+            column = int(5 <= i < 10)
+            actual = matches[column]["layoutBounds"]
+            if row["label"] not in ("Options", "Shortcuts"):
+                actual = label_box(nodes, row["label"], column)
+            if actual["height"] != float(row["lineHeight"].removesuffix("px")):
+                issues.append([key,i,"line-height",actual["height"]])
             if row["label"] == "Options":
                 separators = sorted((n for n in nodes if n["role"] == "Separator"), key=lambda n:n["layoutBounds"]["x"])
                 assert len(separators) == 2
