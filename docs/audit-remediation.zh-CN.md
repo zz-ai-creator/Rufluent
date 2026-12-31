@@ -1986,6 +1986,12 @@ Windows Rust 专项覆盖普通、独立定位、父级裁剪、双编辑器及�
 
 证据 `target/rust/integration932/type1392/host816/{links.json,summary.json,residual.json,control,trial}` 与 ed816–822 脚本。隔离宿主 SHA256 `f2e60f0332b7a426d599971ce18050e70b313ef3cf47f9eae0923a1b8fb69066`，summary.json `7ed8d30102be07056cb629d963fcc95997a58e3ea449e9b087094a5151c47591`。未编译 Gallery。
 
+### 1620 搜索后缀清除与连续输入
+
+沿用 1613 的两个组件副本及 editor.css，仅在独立 diag823 入口将三档自定义搜索改为独立 Rust 双向绑定。正式依赖 3f67ed97 / 7c8d4a7，非隔离 lib809，宿主 cea1a327。浅色两倍率、两种间距、双向、三尺寸共 24 轮 412 步。按原参考清除按钮中心点击，核对初始值、清空、输入 q、Escape 清空、重新输入 125 共 120 个状态和两个终点。每次检查搜索角色、唯一焦点、显示值、全部 21 个输入值及节点身份，全部通过。只验证所列 Rust 交互，非正式组件落地或视觉验收。
+
+工具 `tools/editor_search_audit.py` 已用提交版 pin 工具重新核验。失焦、双焦点、误清其他字段、替换节点和显示值滞留反例均被拒绝。编辑器工具单测 8 项通过。证据 `target/rust/integration932/type1392/ed823/{inputs.json,trace.json,trace.pin.json}`，trace SHA256 `38e2c5f30af68631041374dcd7cd03ac93700f76bc783202cd21195d228e8c3c`。
+
 ## 核对资料
 
 - 本地审计底稿在 `target/rust/integration932/audit1387/`。定向复验的 `archive/receipt.json`、`gallery/receipt.json`、`picker/`、`widgets/`、`drawer/`、`disclosure/` 和各轮日志均在 `fix1388/`。早期失败保留，未用诊断回算代替首次结果。

@@ -5,11 +5,30 @@ from PIL import Image
 from editor_content import NAMES, check_state, content_layout, parts, pixel_parts
 from editor_content_reference import KINDS, SIZES, check_content_geometry
 from editor_focus_audit import audit_frame, compare_rest
+from editor_search_audit import check_tree
 from gallery_pixels import regions
 from theme_regions import exact_pixels
 
 
 class EditorContentTest(unittest.TestCase):
+    def test_controlled_clear_keeps_focus_identity_and_other_values(self):
+        target = "medium-customSearch"
+        fields = [dict(type="input", id=i, label=name, focused=name == target,
+                       role="SearchBox", selection={"display": ""}, value="" if name == target else "125")
+                  for i, name in enumerate(sorted(NAMES))]
+        ids = check_tree(fields, target, "", {})
+        active = next(node for node in fields if node["focused"])
+        other = next(node for node in fields if not node["focused"])
+        for node, key, replacement in [(active, "focused", False), (other, "focused", True),
+                                       (other, "value", ""), (active, "id", 99),
+                                       (active, "selection", {"display": "125"})]:
+            with self.subTest(key=key, label=node["label"]):
+                previous = node[key]
+                node[key] = replacement
+                with self.assertRaises(ValueError):
+                    check_tree(fields, target, "", ids)
+                node[key] = previous
+
     def test_focus_audit_counts_overlapping_failures_once_per_pixel(self):
         white = Image.new("RGB", (30, 30), "white")
         host = white.copy()
