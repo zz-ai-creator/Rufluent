@@ -1814,6 +1814,12 @@ type1392/lib566/proof.json SHA256 41a7b1e5bb5f9dec2d9b0e001a20414f5b330171c37d82
 - 1573 浅色第 4、5 帧各 46 点，按相同坐标分为 36、6、4。独立统计的 38 和 8 并非这 46 点的互斥分解。18 个仅原生对全绘超限的点全在 Blue、Mint 左外沿或上外沿，旧离屏板和实宿主逐点相同，lib576 联合候选在这些点对全绘均差不超过 1。仍保留 1573 的 12 个预测新增点，冻结期间不切主线。
 - type1392/circle645.json SHA256 c7823abf78a7925d234c072c2626fcc7a02e120ef9af1a24ddb9d34b41090bb6，circle647.py 核对离屏板来源和 18 点。工具测试两项通过。未重新运行组件或 Gallery。
 
+### 1592 非同名槽位逐项归类
+
+- [非同名槽位表](slot-review.zh-CN.md) 逐项登记 62 个入口的 121 处名称差异。8 处默认内容、2 处子组件组合、81 处内置或关联结构、3 处根组件有同名槽但未透传、27 处未见独立入口。内置结构不证明可定制性相同，后两类也未直接折算成新增视觉失败。按 1582–1583 继续优先输入框两侧、表头和树行、根组件透传。主线集成冻结期间未改公开接口。
+- tools/slot_review.py 核对原声明版本、逐字段完整性、默认槽与根透传分类。slot*_test.py 共 10 项通过。type1392/slots648.py 回读现有声明索引与 slots605.json 条目完全相同。
+- 在 examples/carousel/target/slot651 副本仅将原 Autoplay.rv 的播放按钮移入 RCarouselNavContainer 默认槽。3f67ed97 / 7c8d4a7 独立 Rust 实链 5 步，三次布局 Previous、Rotate、Next 的 x 为 112、144、264，y 均 204。点击和空格后 ariaPressed 为 false→true→false，焦点保持 Rotate。type1392/nav651/proof.json SHA256 ebe6d5c5745bae0d4a5443d7adb7352edb4d3dd0392a50f6b9cc47a5352232a9。未检查播放计时或动画，不等于原版具名插槽完全等价。
+
 ## 核对资料
 
 - 本地审计底稿在 `target/rust/integration932/audit1387/`。定向复验的 `archive/receipt.json`、`gallery/receipt.json`、`picker/`、`widgets/`、`drawer/`、`disclosure/` 和各轮日志均在 `fix1388/`。早期失败保留，未用诊断回算代替首次结果。
