@@ -10,6 +10,57 @@ from rating_context import inspect as inspect_rating
 
 
 class ContextMatrixTest(unittest.TestCase):
+    def test_tall_context_keeps_bottom_of_viewport(self):
+        with tempfile.TemporaryDirectory() as folder:
+            path = Path(folder)
+            image = Image.new("RGB", (580, 420), "white")
+            web, native = path / "old.png", path / "new.png"
+            image.save(web)
+            image.putpixel((500, 419), (0, 0, 0))
+            image.save(native)
+            with self.assertRaises(AssertionError):
+                measure(web, native, path, 1, [])
+            diff = measure(web, native, path, 1, [], height=420)["viewport"]
+            self.assertEqual(diff.size, (580, 420))
+            self.assertEqual(sum(diff.histogram()[9:]), 1)
+
+    def test_id_suffix_stability_is_per_case(self):
+        from identity_context import Identity
+        inspect = Identity()
+        errors = []
+
+        def check(name, actual, expected):
+            if actual != expected:
+                errors.append(name)
+
+        def sample(index, prefix, suffix):
+            ref = prefix + "field-caption"
+            box = dict(label="First", htmlFor="control", id="control", labelId=ref)
+            state = dict(count=7, boxes=[box] + [dict(label=str(i)) for i in range(6)])
+            node = dict(label="First", labelledBy=ref, elementId=prefix + "field-" + suffix, role="TextInput")
+            inspect(index, state, [dict(elementId=ref), node], [node], check)
+
+        sample(0, "outer-", "one")
+        sample(1, "nested-", "one")
+        sample(2, "outer-", "two")
+        sample(0, "outer-", "two")
+        self.assertEqual(errors, ["First stable"])
+
+    def test_portal_checks_mount_and_history_even_when_geometry_matches(self):
+        from portal import inspect
+        errors = []
+
+        def check(name, actual, expected):
+            if actual != expected:
+                errors.append(name)
+
+        state = dict(history="History S.", target="alt", boxes=[dict(label="Open report"), dict(label="history")])
+        nodes = [dict(elementId="history", text="History D."), dict(elementId="alt", layoutBounds={"y": 20})]
+        controls = [dict(label="Open report", layoutBounds={"y": 42})]
+        targets = inspect(0, state, nodes, controls, check)
+        self.assertEqual(targets, {0: dict(control_name="Open report"), 1: dict(element_id="history")})
+        self.assertEqual(errors, ["destination", "history"])
+
     def test_structural_selector_does_not_fall_back_to_text_or_template(self):
         decoy = dict(elementId="child", text="Projects", label="Projects", template=6)
         row = dict(elementId="projects-row", text="", label="", template=134)

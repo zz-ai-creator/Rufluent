@@ -43,9 +43,9 @@ def read_reference(reference, key, count):
     return web["states"]
 
 
-def measure(web, native, out, scale, boxes):
+def measure(web, native, out, scale, boxes, height=360):
     with Image.open(web) as a, Image.open(native) as b:
-        assert a.size == b.size == (580 * scale, 360 * scale)
+        assert a.size == b.size == (580 * scale, height * scale)
         r, g, b = ImageChops.difference(a.convert("RGB"), b.convert("RGB")).split()
     diff = ImageChops.lighter(ImageChops.lighter(r, g), b)
     regions = frame_regions(out, web.name, diff)
@@ -66,6 +66,25 @@ def raw_names(controls, roles, ax):
     return actual, expected
 
 
+def check_form_controls(state, controls, roles, check):
+    for n in controls:
+        label = n["label"]
+        matches = [a for a in state["ax"] if a["role"] == roles[n["role"]] and a["name"] == label]
+        check(label + " AX count", len(matches), 1)
+        if len(matches) != 1:
+            continue
+        ax, = matches
+        attrs = ax["attrs"]
+        check(label + " disabled", n["disabled"], attrs.get("disabled", False))
+        if n["role"] == "TextInput":
+            for prop in ("value", "description"):
+                check(prop, n[prop], ax.get(prop))
+            check("required", n["required"], attrs["required"])
+            check("invalid", n["invalid"], attrs["invalid"] == "true")
+        if n["role"] == "Radio":
+            check(label + " checked", n["checked"], attrs["checked"] == "true")
+
+
 def box_matches(box, nodes, controls, panel_text):
     label = box["label"]
     if "element_id" in box:
@@ -77,7 +96,7 @@ def box_matches(box, nodes, controls, panel_text):
     return [n for n in controls if n["label"] == label or n["elementId"] == label]
 
 
-def compare(matrix, key, scale, result, states, expected_steps, roles, inspect, names, *, panel_text):
+def compare(matrix, key, scale, result, states, expected_steps, roles, inspect, names, *, panel_text, height):
     assert result["behavior"] == "rust" and not result["requiresVm"]
     steps = result["steps"]
     assert len(steps) == expected_steps
@@ -111,7 +130,7 @@ def compare(matrix, key, scale, result, states, expected_steps, roles, inspect, 
             boxes[index] = dict(boxes[index], **target)
         shot = f"{key}-{i}.png"
         zones = matrix.regions(ref / shot, scale, ref / f"{key}.json", f"/states/{i}")
-        zones.append(dict(name="viewport", box=[0, 0, 580, 360]))
+        zones.append(dict(name="viewport", box=[0, 0, 580, height]))
         for box in boxes:
             label = box["label"]
             zones.append(dict(name=label, box=[box[k] for k in ("x", "y", "width", "height")]))
@@ -125,7 +144,7 @@ def compare(matrix, key, scale, result, states, expected_steps, roles, inspect, 
                 if error > 1:
                     issues.append([key, i, label, "geometry", error])
         frame = {}
-        regions = measure(ref / shot, matrix.root / shot, matrix.out, scale, boxes)
+        regions = measure(ref / shot, matrix.root / shot, matrix.out, scale, boxes, height)
         for name, region in regions.items():
             over = sum(region.histogram()[9:])
             frame[name] = [over, region.getextrema()[1]]
@@ -170,7 +189,7 @@ def themed_source(source, theme, siblings=()):
     return (folder / source.name).as_posix()
 
 
-def run(matrix, provider, entry, count, roles, inspect, advance_ms, panel_text, siblings):
+def run(matrix, provider, entry, count, roles, inspect, advance_ms, panel_text, siblings, height):
     cases = {}
     actions = None
     for theme in ([provider] if provider else ("light", "dark")):
@@ -191,7 +210,8 @@ def run(matrix, provider, entry, count, roles, inspect, advance_ms, panel_text, 
     results = matrix.run(source=source)
     names = []
     for key, (scale, states, expected_steps) in cases.items():
-        compare(matrix, key, scale, results[key], states, expected_steps, roles, inspect, names, panel_text=panel_text)
+        compare(matrix, key, scale, results[key], states, expected_steps, roles, inspect, names,
+                panel_text=panel_text, height=height)
     (matrix.out / "raw-names.json").write_text(json.dumps(names, indent=2), encoding="utf-8")
     if names:
         print(f"Literal accessibility names differ in {len(names)} frames. See raw-names.json.", flush=True)
@@ -215,7 +235,8 @@ def combine(folder, runs):
     return report
 
 
-def verify(prefix, entry, count, roles, inspect, *, advance_ms=350, panel_text=False, siblings=()):
+def verify(prefix, entry, count, roles, inspect, *, advance_ms=350, panel_text=False, siblings=(),
+           height=360, preflight=None):
     if not __debug__:
         raise RuntimeError("Enable assertions")
     parser = argparse.ArgumentParser(add_help=False, allow_abbrev=False)
@@ -231,7 +252,9 @@ def verify(prefix, entry, count, roles, inspect, *, advance_ms=350, panel_text=F
         provider = options.provider_theme
         if matrix.args.recheck and not (provider or options.system_theme):
             provider = json.loads((matrix.root / "report.json").read_bytes()).get("providerTheme")
-        run(matrix, provider, entry, count, roles, inspect, advance_ms, panel_text, siblings)
+        if preflight and provider != "dark":
+            matrix.report["preflight"] = preflight(matrix)
+        run(matrix, provider, entry, count, roles, inspect, advance_ms, panel_text, siblings, height)
         report = matrix.report
     else:
         folder = Path(tempfile.mkdtemp(dir="target/rust", prefix=prefix + "-suite-")).resolve()
@@ -239,7 +262,9 @@ def verify(prefix, entry, count, roles, inspect, *, advance_ms=350, panel_text=F
         runs = []
         for provider in ("light", "dark"):
             matrix = VisualMatrix("providers", argv=args, prefix=prefix)
-            run(matrix, provider, entry, count, roles, inspect, advance_ms, panel_text, siblings)
+            if preflight and provider == "light":
+                matrix.report["preflight"] = preflight(matrix)
+            run(matrix, provider, entry, count, roles, inspect, advance_ms, panel_text, siblings, height)
             runs.append(matrix.out)
         report = combine(folder, runs)
     raise SystemExit(int(bool(report["issues"])))

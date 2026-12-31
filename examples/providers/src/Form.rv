@@ -7,14 +7,14 @@
         <div id="field" class="line">
           <RFieldContextProvider generated-control-id="name" label-id="title" hint-id="hint"
               :validation-state="validation" :required="locked" :size="size">
-            <RInput v-model="project"/>
+            <RInput id="project-field" v-model="project"/>
           </RFieldContextProvider>
         </div>
         <span id="hint">Use a short title</span>
         <div id="choices" class="line">
           <RRadioGroupProvider name="format" :value="format" required :layout="layout" :disabled="locked">
-            <RRadio value="html" label="HTML"/>
-            <RRadio value="pdf" label="PDF"/>
+            <RRadio id="html-option" value="html" label="HTML"/>
+            <RRadio id="pdf-option" value="pdf" label="PDF"/>
           </RRadioGroupProvider>
         </div>
         <RButton>After</RButton>

@@ -4957,6 +4957,27 @@ themes. A read-only set has no radio controls.
 
 ## Form and navigation context results
 
+For a Rust-only replay, use the existing frozen directory for each recorder.
+Pass the pinned CLI, `git` and the matching directory to the checker.
+The following checks share the explicit provider theme and independent
+3px and 4px crop budgets. Use `--recheck <capture>` on each of the two
+captures listed in the suite report to rescore offline. The legacy
+system-theme experiment remains available with `--system-theme`.
+
+| Checker under tools | Reference | CSS viewport | Additional checks |
+| --- | --- | --- | --- |
+| form_scopes.py | form-providers | 580×360 | Field and option wrappers, controlled values, validation and nested defaults |
+| identity_context.py | identity-context | 580×420 | Label relations, explicit IDs, stable suffixes and scope restoration |
+| menu_context.py | menu-context | 580×360 | Disabled items, trigger context and dismissal history |
+| page_context.py | page-context | 580×360 | Selected tabs and delegated clicks |
+| portal.py | portal | 580×420 | Mount destination, focus and logical event history |
+| nav_providers.py | nav-providers | 580×360 | Current item, expanded state, injected status and focus |
+
+The form checker records the separate eleven-step `Default.rv` run under
+`preflight` in the light capture. Rechecking that capture also verifies the
+default selection history. The dark capture only exercises the controlled
+form. The counts below refer to the earlier runs identified by CLI version.
+
 From tools/reference run `node form-providers.cjs` and `node nav-providers.cjs`.
 After preparing rufluent and rufluent-providers, supply CLI, renderer crate
 and the respective reference directory to `tools/form_scopes.py` and
