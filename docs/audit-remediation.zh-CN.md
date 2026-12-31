@@ -1651,6 +1651,12 @@ target/rust/nested-provider-mew4pi79，Ruvue 3f67ed97、Ruvis 7c8d4a7，宿主 7
 
 type1392/lib566/proof.json SHA256 41a7b1e5bb5f9dec2d9b0e001a20414f5b330171c37d825dfa191611f9a6ce86，candidate.diff SHA256 9c91999737f6fb6ce59ec715fd04e9aa289ed07ab4de11df98a18d047869bb2a，仅 git apply --check。解冻后按届时主线复核改动，重新验证真实宿主。
 
+### 1566 非对称圆角阴影与逐层混色
+
+- 原 1558 对照补齐单侧圆角。Chrome 独立 HTML 对 8 个接缝中点逐通道复现。896 例改变宽高与圆角的对照中，非对称轮廓最长物理边从 64 到 65 时覆盖路径改变，等半径反例无此切换。96×24 直边实测 2 倍率 × 6 透明度 × 256 底色共 3072 个通道，按每层先量化预乘颜色再混合全部吻合。
+- Ruvis 7c8d4a7 的忽略区候选保持 Skia 不动，紧凑阴影按通用轮廓与物理尺寸选择遮罩或卷积，混色器在每层输入量化。128 个图块中原 8 个双阴影接缝全部精确，3 条严格超限清零。同板没有新增超 8 位置，单侧圆角整块超 8 点 163→162，保留其余像素。1008 个宽高、倍率及模糊半径交叉样本直边差值大于 1 的有 202→10，余 10 在未变的宽核路径，2×、blur 6、峰 2。
+- 原库新增测试失败，候选五项全过，含四个透明边、圆形、半透明及静态深度反例。type1392/lib570/proof.json SHA256 76a288a3147c2238b1ef54bcb90c056aede988582e2d705272700c530abb4a4b，candidate.diff SHA256 a6d5060809b79537386c66e3e99229f15abbdd801db3f34f81a49bd98e84aa20。仅独立 CPU 诊断与 git apply --check，未动冻结主线。原 RSplitButton 仍需真实宿主，以及其他阴影和设备反例复验。
+
 ## 核对资料
 
 - 本地审计底稿在 `target/rust/integration932/audit1387/`。定向复验的 `archive/receipt.json`、`gallery/receipt.json`、`picker/`、`widgets/`、`drawer/`、`disclosure/` 和各轮日志均在 `fix1388/`。早期失败保留，未用诊断回算代替首次结果。
