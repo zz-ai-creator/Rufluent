@@ -15,15 +15,16 @@ def read(path):
     return json.loads(path.read_bytes())
 
 
+def mask(reference, native):
+    if native.size != reference.size:
+        raise ValueError("Frame dimensions changed")
+    r, g, b = ImageChops.difference(reference.convert("RGB"), native.convert("RGB")).split()
+    return ImageChops.lighter(r, ImageChops.lighter(g, b)).point(lambda v: 255 if v > 8 else 0)
+
+
 def compare(reference, before, after):
     """Count positions once per frame, including those outside named or overlapping regions."""
-    def mask(native):
-        if native.size != reference.size:
-            raise ValueError("Frame dimensions changed")
-        r, g, b = ImageChops.difference(reference.convert("RGB"), native.convert("RGB")).split()
-        return ImageChops.lighter(r, ImageChops.lighter(g, b)).point(lambda v: 255 if v > 8 else 0)
-
-    previous, current = mask(before), mask(after)
+    previous, current = mask(reference, before), mask(reference, after)
     added = ImageChops.subtract(current, previous)
     old, new, extra = (m.histogram()[255] for m in (previous, current, added))
     return dict(before=old, after=new, added=extra, remaining=new - extra,
@@ -63,7 +64,7 @@ def inputs(root, reference, modes, names):
                 variants=[{k: v for k, v in job.items() if k != "scenario"} for job in jobs])
 
 
-def audit(reference, before, after, extra_modes=()):
+def schema(reference, extra_modes):
     if not __debug__:
         raise RuntimeError("Enable assertions")
     modes = [*MODES[:-1], *extra_modes, MODES[-1]]
@@ -71,6 +72,11 @@ def audit(reference, before, after, extra_modes=()):
         raise ValueError("Invalid or duplicate spacing mode")
     names = [r["name"] for r in read(reference / "light-1.json")["states"][0]["rows"]]
     assert names and len(set(names)) == len(names)
+    return modes, names
+
+
+def audit(reference, before, after, extra_modes=()):
+    modes, names = schema(reference, extra_modes)
     first, second = (inputs(p.resolve(), reference, modes, names) for p in (before, after))
     if first["entry"] != second["entry"]:
         raise ValueError("Different spacing entries")
