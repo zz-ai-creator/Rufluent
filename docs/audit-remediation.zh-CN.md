@@ -1744,6 +1744,12 @@ type1392/lib566/proof.json SHA256 41a7b1e5bb5f9dec2d9b0e001a20414f5b330171c37d82
 - 与 4decb71 的原评分比较，3 组 200 帧所有既有指标与失败逐项同，新增整图均通过。Choice 连续和分隔点击各 72 帧，History 各 16 条超限，均为浅暗 2× 索引 10–17，各 10901 个超 8 点。两组逐帧记录行指标完全相同，同一套参考仅有 16 个不同失败状态。App 56 帧共 20 个超 8 点，未超区预算。原 1572 独立对照已将这批位置逐点归入文字节点边界，保留严格失败，不计入连续点击引起的 Rejected 选区。
 - type1392/history597.json SHA256 a6e3c00f…，原图均核五连哈希。两种点击方式的既有通过范围限于各自原评分，不代表新增区域通过。未修改原示例、参考、引擎或阈值，未重新采集。
 
+### 1580 卡片记录行相邻文本节点的 Rust 实证
+
+- 归属对照输入的文字节点结构。tools/cards.py --choice 保留整串原样例，另加 --adjacent-history，仅在忽略区按 React 前缀、动态值和句号三个相邻文本节点生成独立来源，去掉两个 HTML 注释后与原文件逐字节同。无额外元素、字距、偏移、动作或门槛改变。不在组件内拆分调用方的字符串。
+- Ruvue 3f67ed97 / Ruvis 7c8d4a7，CLI 25b2a95d…，两组均采用 c9199c3 已提交依赖检查工具，独立缓存。card-choice-wvwwax0t 与 card-choice-l2cx3t6u 各 4 路 932 步 72 帧。同一 card-choice-web-z5oVV6 原参考、原连续点击。首次采集通过临时入口选择样例，正式工具 --recheck 对两组逐项核同 cases、issues 和 pairs，核对实际宿主、链接和 ICU。type1392/verify600.json SHA256 c57d6364010d94289243de66bb2ca40f1e9ffca997927f68a167f962bc4462b4。
+- History 严格失败 16→0，峰 139→1。两套原生图互差超 8 共 10901 点，记录扩区以外全图逐像素相同。其余控件指标逐项不变。连续点击 Rejected 四帧（两种外沿各四条）仍然失败，两套首次及复算退出均为 1。保留原 16 条记录，不将结构对照通过视为卡片整组通过。
+
 ## 核对资料
 
 - 本地审计底稿在 `target/rust/integration932/audit1387/`。定向复验的 `archive/receipt.json`、`gallery/receipt.json`、`picker/`、`widgets/`、`drawer/`、`disclosure/` 和各轮日志均在 `fix1388/`。早期失败保留，未用诊断回算代替首次结果。

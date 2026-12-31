@@ -2,7 +2,9 @@
 from context_regions import context_bounds
 from gallery_pixels import regions
 import argparse
+from hashlib import sha256
 import json
+from pathlib import Path
 import sys
 from PIL import Image, ImageChops
 from visual_matrix import VisualMatrix, digest
@@ -11,6 +13,8 @@ if not __debug__:
     raise RuntimeError("Assertions required")
 parser = argparse.ArgumentParser(add_help=False)
 parser.add_argument("--choice", action="store_true")
+parser.add_argument("--adjacent-history", action="store_true",
+                    help="Separately compare Choice with React's three adjacent history text nodes")
 parser.add_argument("--separate-clicks", action="store_true",
                     help="Also model the reference's independent mouse.click calls in a separate run")
 options, argv = parser.parse_known_args()
@@ -20,9 +24,33 @@ if options.separate_clicks and not choice:
 prefix = "card-choice" if choice else "cards"
 if options.separate_clicks:
     prefix += "-single"
+if options.adjacent_history:
+    if not choice:
+        parser.error("--adjacent-history requires --choice")
+    prefix += "-nodes"
 matrix = VisualMatrix("cards", argv, prefix=prefix)
 root, reference, report = matrix.root, matrix.args.reference, matrix.report
 issues = report["issues"]
+
+
+def choice_source():
+    source = Path("examples/cards/src/Choice.rv")
+    if not options.adjacent_history:
+        return source.as_posix()
+    # HTML comments delimit text nodes without introducing an inline element.
+    template = source.read_bytes()
+    reference_text = Path("tools/reference/card_choice.jsx").read_bytes()
+    title = b"<span>History {{ history }}.</span>"
+    if template.count(title) != 1 or reference_text.count(b'<span id="history">History {history}.</span>') != 1:
+        raise ValueError("Expected one Choice history line in each source")
+    content = template.replace(title, b"<span>History <!-- -->{{ history }}<!-- -->.</span>")
+    target = source.parents[1] / "target/history" / sha256(content).hexdigest() / source.name
+    if not target.exists() and not matrix.args.recheck:
+        target.parent.mkdir(parents=True, exist_ok=True)
+        target.write_bytes(content)
+    if target.read_bytes() != content:
+        raise ValueError(f"Unexpected history fixture at {target}")
+    return target.as_posix()
 
 
 def prepare(theme, scale):
@@ -141,7 +169,7 @@ def compare(result, key, scale, states, actions, indexes):
 
 
 jobs = [prepare(theme, scale) for theme in ("light", "dark") for scale in (1, 2)]
-results = matrix.run(source="examples/cards/src/Choice.rv" if choice else None)
+results = matrix.run(source=choice_source() if choice else None)
 for job in jobs:
     compare(results[job[0]], *job)
 matrix.finish()
