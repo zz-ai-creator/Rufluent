@@ -787,6 +787,7 @@
         "examples/nav/src/Tabbable.rv",
         "examples/overflow/src/App.rv",
         "examples/overflow/src/Insert.rv",
+        "examples/overflow/src/Paired.rv",
         "examples/overflow/src/Start.rv",
         "examples/overflow/src/Vertical.rv",
         "examples/pilot/src/App.rv",
@@ -1924,6 +1925,7 @@
         "examples/nav/src/Typography.rv",
         "examples/overflow/src/App.rv",
         "examples/overflow/src/Insert.rv",
+        "examples/overflow/src/Paired.rv",
         "examples/overflow/src/Start.rv",
         "examples/overflow/src/Vertical.rv",
         "examples/personas/src/Typography.rv",
@@ -3060,6 +3062,7 @@
       "examples": [
         "examples/overflow/src/App.rv",
         "examples/overflow/src/Insert.rv",
+        "examples/overflow/src/Paired.rv",
         "examples/overflow/src/Start.rv",
         "examples/overflow/src/Vertical.rv"
       ],
@@ -3071,6 +3074,7 @@
     "ROverflowDivider": {
       "examples": [
         "examples/overflow/src/App.rv",
+        "examples/overflow/src/Paired.rv",
         "examples/overflow/src/Start.rv",
         "examples/overflow/src/Vertical.rv"
       ],
@@ -3081,6 +3085,7 @@
       "examples": [
         "examples/overflow/src/App.rv",
         "examples/overflow/src/Insert.rv",
+        "examples/overflow/src/Paired.rv",
         "examples/overflow/src/Start.rv",
         "examples/overflow/src/Vertical.rv"
       ],
@@ -3093,6 +3098,7 @@
       "examples": [
         "examples/overflow/src/App.rv",
         "examples/overflow/src/Insert.rv",
+        "examples/overflow/src/Paired.rv",
         "examples/overflow/src/Start.rv",
         "examples/overflow/src/Vertical.rv"
       ],

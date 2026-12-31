@@ -1,0 +1,45 @@
+<template>
+  <window title="Paired command bars" width="500px" height="300px">
+    <RFluentProvider>
+      <RButton @click="swap()">Swap</RButton>
+      <RButton @click="resize()">Resize</RButton>
+      <div class="rails" :style="{width: width}">
+        <ROverflow more-label="Top" overflow-direction="end" @more="top">
+          <ROverflowReorderObserver/>
+          <ROverflowItem v-for="id in labels" :key="id" :item-id="id"><RButton>Top {{ id }}</RButton></ROverflowItem>
+          <ROverflowDivider group-id="tools"><div class="rule"/></ROverflowDivider>
+          <ROverflowItem item-id="C" group-id="tools"><RButton>Top C</RButton></ROverflowItem>
+          <ROverflowItem item-id="D" group-id="tools"><RButton>Top D</RButton></ROverflowItem>
+        </ROverflow>
+        <ROverflow more-label="Base" overflow-direction="start" @more="base">
+          <ROverflowReorderObserver/>
+          <ROverflowItem v-for="id in labels" :key="id" :item-id="id"><RButton>Base {{ id }}</RButton></ROverflowItem>
+          <ROverflowDivider group-id="tools"><div class="rule"/></ROverflowDivider>
+          <ROverflowItem item-id="C" group-id="tools"><RButton>Base C</RButton></ROverflowItem>
+          <ROverflowItem item-id="D" group-id="tools"><RButton>Base D</RButton></ROverflowItem>
+        </ROverflow>
+      </div>
+      <span>{{ report }}</span>
+    </RFluentProvider>
+  </window>
+</template>
+<script lang="rust">
+use rufluent::views::{RFluentProvider, RButton, ROverflow, ROverflowDivider, ROverflowItem, ROverflowReorderObserver};
+struct State { labels: Vec<String>, report: String, narrow: bool }
+impl Default for State {
+    fn default() -> Self {
+        Self { labels: vec!["A".into(), "B".into()], report: String::new(), narrow: false }
+    }
+}
+impl State {
+    fn resize(&mut self) { self.narrow = !self.narrow; }
+    fn width(&self) -> String { if self.narrow { "270px" } else { "310px" }.into() }
+    fn swap(&mut self) { self.labels.reverse(); }
+    fn top(&mut self, ids: Vec<String>) { self.report = format!("Upper {}", ids.join(",")); }
+    fn base(&mut self, ids: Vec<String>) { self.report = format!("Lower {}", ids.join(",")); }
+}
+</script>
+<style scoped>
+.rails { display: flex; flex-direction: column; gap: 12px; }
+.rule { width: 12px; height: 20px; background: #888888; }
+</style>

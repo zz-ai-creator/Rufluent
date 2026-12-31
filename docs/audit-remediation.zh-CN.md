@@ -1780,6 +1780,11 @@ type1392/lib566/proof.json SHA256 41a7b1e5bb5f9dec2d9b0e001a20414f5b330171c37d82
 - Ruvue 3f67ed97、Ruvis 7c8d4a7。examples/providers/src/Triggers.rv 配 Triggers.json 44 步，另用同一入口配 TriggersDisabled.json 16 步。原生宿主和链接回执一致。17 份树核对 170 条按钮记录，Tab 跳过禁用项，Enter、空格与指针按序激活，菜单及两种浮层触发器的展开值正确。五次直接点击均在对应禁用按钮布局框内，无焦点及动作变化。
 - type1392/tr611、tr613 的 proof.json SHA256 前缀分别为 d1fb85cd、84fa6f77，离线断言 tr616.py。禁用脚本归档仅调整 JSON 换行。首次 tr610 示例辅助函数签名被拒，已改为 String。未覆盖真实弹层与任意子组件委托，不抵消短屏 Dialog 等原视觉记录。累计分类不变。
 
+### 1586 两个 Overflow 容器共用项目及分组标识
+
+- 独立 Rust 消费 examples/overflow/src/Paired.rv 与 Paired.json，覆盖四个 Overflow 导出。两个容器使用相同 A–D、tools 和共享重排输入，分别从末尾、开头隐藏。310→270→310px，28 步通过。五份状态树核对两栏项目顺序与位置，上栏工具组全隐藏后不占位，下栏保留 12px 分隔线。上栏菜单 Tab 到下栏首个可见命令，两个菜单独立回传隐藏 ID。
+- type1392/pair617 首次在 270px 误估能放三个按钮，实际单钮 96px。pair619 缺少原构建凭据，不计验收。新增双宽往返后 pair621 正式宿主 3f67ed97 / 7c8d4a7 实链通过，proof.json SHA256 2a5241710c6cc27df53dabae71088f6ed188d7a0a84249ffb6ba4de53ee68efd。pair624.py 复算布局。仅补消费行为证据，未重跑视觉及 Gallery。
+
 ## 核对资料
 
 - 本地审计底稿在 `target/rust/integration932/audit1387/`。定向复验的 `archive/receipt.json`、`gallery/receipt.json`、`picker/`、`widgets/`、`drawer/`、`disclosure/` 和各轮日志均在 `fix1388/`。早期失败保留，未用诊断回算代替首次结果。
