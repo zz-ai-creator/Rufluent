@@ -8,6 +8,7 @@ import tempfile
 from PIL import Image, ImageChops
 
 from context_regions import add_context_margin, frame_regions
+from context_matrix import themed_source
 from ruvis_pin import run_matrix
 
 if not __debug__:
@@ -60,7 +61,7 @@ for theme in ("light", "dark"):
             steps.append({"screenshot": (out / f"{key}-{i}.png").as_posix()})
         path = out / f"{key}.json"
         path.write_text(json.dumps(steps, indent=2))
-        jobs.append(dict(id=key, scale=scale, theme=theme, scenario=str(path), motion="reduce"))
+        jobs.append(dict(id=key, scale=scale, theme="light", scenario=str(path), motion="reduce"))
 
 
 def run(matrix, name, *entry):
@@ -141,6 +142,11 @@ def compare(key, scale, steps):
 
 
 entry = "Brand" if brand else "Sizes" if sizes else "Grid" if grid else "Media" if media else None
-for job, steps in zip(jobs, run(jobs,"matrix",*([f"examples/swatches/src/{entry}.rv"] if entry else [])), strict=True):
+source = Path("examples/swatches/src") / ((entry or "App") + ".rv")
+captures = []
+for theme in ("light", "dark"):
+    group = [job for job in jobs if job["id"].startswith(theme+"-")]
+    captures.extend(run(group, theme+"-matrix", themed_source(source, theme)))
+for job, steps in zip(jobs, captures, strict=True):
     compare(job["id"], job["scale"], steps)
 sys.exit(int(bool(report["issues"])))

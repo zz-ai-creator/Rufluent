@@ -7,6 +7,7 @@ import tempfile
 
 from PIL import Image, ImageChops
 
+from context_matrix import themed_source
 from ruvis_pin import run_matrix
 
 if not __debug__:
@@ -62,7 +63,7 @@ for theme in ("light", "dark"):
             steps.append({"screenshot": (out / f"{key}-{i}.png").as_posix()})
         path = out / f"{key}.json"
         path.write_text(json.dumps(steps, indent=2))
-        jobs.append(dict(id=key, scale=scale, theme=theme, scenario=str(path), motion="reduce"))
+        jobs.append(dict(id=key, scale=scale, theme="light", scenario=str(path), motion="reduce"))
 
 
 def run(matrix, name, *entry):
@@ -151,7 +152,11 @@ def compare(key, scale, steps):
 
 
 fixture = {"--locked":"Locked", "--vertical":"Vertical", "--standalone":"Standalone","--alpha":"Alpha","--area":"Area","--area-locked":"AreaLocked","--area-keys":"Area"}.get(mode,"")
-entry = [f"examples/color-sliders/src/{fixture}.rv"] if fixture else []
-for job, steps in zip(jobs, run(jobs,"matrix",*entry), strict=True):
+source = Path("examples/color-sliders/src") / ((fixture or "App") + ".rv")
+captures = []
+for theme in ("light", "dark"):
+    group = [job for job in jobs if job["id"].startswith(theme+"-")]
+    captures.extend(run(group, theme+"-matrix", themed_source(source, theme)))
+for job, steps in zip(jobs, captures, strict=True):
     compare(job["id"], job["scale"], steps)
 sys.exit(int(bool(report["issues"])))
