@@ -2,13 +2,13 @@
 
 本次处理 1387 审计。核查按三仓库本地 main 的提交和本次消费端记录分组。复验仅重新生成受影响的库和示例宿主，同一入口成组执行动作，复用可验证的缓存。未构建 Gallery，未修改 Skia 源码、SDK、二进制、原对照图或判定阈值。
 
-## 按组件查看整改进度（累计分类与分组验证截至 1546）
+## 按组件查看整改进度（累计分类与分组验证截至 1547）
 
 1406 盘点核到 Fluent UI React 9.75.0 的 256 个对应入口、额外 4 个导出和 63 个独立示例包。下表按组件和专项列出已核范围。不同帧的同一根因会重复计数，历史与当前数据分列。尚未逐项完成当前版本的视觉、交互和无障碍联合验收。
 
-截至 1546，260 个 Rust 导出中，192 个已通过所列专项，24 个有差异或单列记录，44 个待按入口核对。每个入口只计一次。1491 原盘点为 108、30、122，1518 为 116、22、122，1525 为 135、14、111，1529 为 136、13、111，1531 为 142、13、105。1538 为 158、14、88。1542 为 180、24、56。1545 为 188、24、48。累计数字包含历史专项，不能作为当前主线整库通过率。
+截至 1547，260 个 Rust 导出中，198 个已通过所列专项，24 个有差异或单列记录，38 个待按入口核对。每个入口只计一次。1491 原盘点为 108、30、122，1518 为 116、22、122，1525 为 135、14、111，1529 为 136、13、111，1531 为 142、13、105。1538 为 158、14、88。1542 为 180、24、56。1546 为 192、24、44。累计数字包含历史专项，不能作为当前主线整库通过率。
 
-逐入口清单在 target/rust/integration932/type1392/component-progress-1546.csv，SHA256 为 b72f7359b6b8cc2973915bc73e2eb05747999c52b335ba70a414b1fd2691a083。csv546.py 核对 1545 原表、导出、公开契约、入口文件和本组回执。原表、专项回执及失败记录保留。24 个差异或单列入口包括对话框 6、标签 4、色板 4、导航与焦点按钮 4、头像组 3、卡片、菜单和数据网格表头单元格各 1。
+逐入口清单在 target/rust/integration932/type1392/component-progress-1547.csv，SHA256 为 acc37282323710d4d946edcb84325f776564466037c7c26450ebdb566b471403。csv547.py 核对 1546 原表、导出、公开契约、入口文件和本组回执。原表、专项回执及失败记录保留。24 个差异或单列入口包括对话框 6、标签 4、色板 4、导航与焦点按钮 4、头像组 3、卡片、菜单和数据网格表头单元格各 1。
 
 从 1456 复验结束起，动画标准化由另一会话负责。本会话仅登记后续动画问题的来源、现象和范围，暂跳过相关改动与回放。已完成的实测保留，未验证的动画不计通过。静态布局、主题及局部重绘继续单独处理。
 
@@ -1511,6 +1511,12 @@ Rufluent 35ed6b0。先核 1489 后的组合输入，按两个原因处理。各�
 - ROverflow、ROverflowItem、ROverflowDivider、ROverflowReorderObserver 共用 3 个入口。原 overflow546.log 四组共 396 条。模板编号 21 已失效，分隔线数量及显示状态各误报 144 条。暗色整窗 108 条，React 在浅色文档显式设置 Fluent 主题，原生原先切换了文档主题。
 - 仅改 tools/overflow.py。在忽略区给示例分隔线加唯一 ID，复用 with_theme 设置 Provider。原参考 overflow-web-{EAOtmJ,SvPdw6,5m8Sfj,apLKwP} 保留，逐帧核五次哈希，动作文件仅截图路径变化。原像素门槛和外扩 3px 保持。末端、重排、起始、纵向共 16 路 848 步 216 帧，1808 框最大误差 0，2024 区全过，按钮顺序、焦点、AX 名称及分隔线检查无差异。
 - Rufluent 90f7ccf 产品输入、Ruvue 3f67ed97、Ruvis 7c8d4a7。固定已提交的 ruvis_pin.py，核八份矩阵回执及每份七库实链。type1392/overflow-verified1546.json SHA256 453d93fa9303af146dbf150bccdfef62f3b3bb5e476e32cb5d055be09a6f4ce3。
+
+### 1547 图片轮播与共享主题输入
+
+- 延续 1546 核查。tools/reference/carousel.cjs 使用默认浅色页面和 reduce，carousel.jsx 显式选择 webLightTheme 或 webDarkTheme。tools/carousel.py 改用已有 themed_source，在忽略区挂载显式 Provider 并带上三份原 SVG，保持动作与评分不变。共享脚本本轮仅验 --images。
+- Images.rv 直接覆盖 RCarouselViewport、RCarouselSlider、RCarouselCard、RCarouselNavContainer、RCarouselNavImageButton，容器内前后两个 RCarouselButton。核 Tab 和反向 Tab、左右键、Home、End、Space、Enter，逐帧比较历史、可访问名称、焦点、禁用与选中。浅暗双倍率 4 路 220 步 56 帧，896 框最大误差 0。独立复算原区、可见外扩及整窗 1832 区全过，整窗累计 2032 个超 8 点。未验动画、自动播放或其他入口。
+- Rufluent 78f484c 产品源码，Ruvue 3f67ed97，Ruvis 7c8d4a7，沿用已提交的依赖核验工具。target/rust/carousel-web-xcndc3 每帧五连哈希与 carousel-images-8juzwblz 两份宿主记录、各七库实链核同。type1392/carousel-verified1547.json SHA256 d8bcaa243cbd6552cce5640336d86fafdd3b580cc277893ee62161565e80905f。
 
 ## 核对资料
 

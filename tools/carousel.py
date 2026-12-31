@@ -7,6 +7,7 @@ import tempfile
 
 from PIL import Image, ImageChops
 
+from context_matrix import themed_source
 from context_regions import add_context_margin, frame_regions
 from ruvis_pin import run_matrix
 
@@ -51,7 +52,7 @@ for theme in ("light", "dark"):
             steps.append({"screenshot": (out / f"{key}-{i}.png").as_posix()})
         path = out / f"{key}.json"
         path.write_text(json.dumps(steps, indent=2))
-        jobs.append(dict(id=key, scale=scale, theme=theme, scenario=str(path), motion="reduce"))
+        jobs.append(dict(id=key, scale=scale, theme="light", scenario=str(path), motion="reduce"))
 
 
 def run(matrix, name, *entry):
@@ -146,6 +147,13 @@ def compare(key, scale, steps):
     print(key,metrics["steps"],metrics["maxEdge"],len(report["issues"]),flush=True)
 
 
-for job, steps in zip(jobs, run(jobs,"matrix",*(["examples/carousel/src/Circular.rv"] if mode=="--circular" else ["examples/carousel/src/Images.rv"] if mode=="--images" else ["examples/carousel/src/Autoplay.rv"] if mode=="--autoplay" else ["examples/carousel/src/Locked.rv"] if mode=="--locked" else [])), strict=True):
-    compare(job["id"], job["scale"], steps)
+entry = {"--circular": "Circular", "--images": "Images", "--autoplay": "Autoplay",
+         "--locked": "Locked"}.get(mode, "App")
+source = Path("examples/carousel/src") / f"{entry}.rv"
+assets = ("morning.svg", "noon.svg", "evening.svg") if mode == "--images" else ()
+for theme in ("light", "dark"):
+    fixture = themed_source(source, theme, assets)
+    group = [job for job in jobs if job["id"].startswith(theme+"-")]
+    for job, steps in zip(group, run(group,theme+"-matrix",fixture), strict=True):
+        compare(job["id"], job["scale"], steps)
 sys.exit(int(bool(report["issues"])))
