@@ -7,5 +7,7 @@ struct Props { aria_label: Option<String> }
 struct State {}
 </script>
 <style scoped>
-nav { display: flex; flex-direction: row; align-items: center; margin: -8px -16px; }
+nav {
+  margin: calc(var(--spacingVerticalS, 8px) * -1) calc(var(--spacingHorizontalL, 16px) * -1);
+}
 </style>

@@ -14,9 +14,9 @@ fn divided(ctx: &Inject) -> bool { matches!(ctx.drawer_scroll.as_deref(), Some("
   width: 100%;
   max-width: 100%;
   box-sizing: border-box;
-  padding: 16px 24px 24px;
+  padding: var(--spacingVerticalL, 16px) var(--spacingHorizontalXXL, 24px) var(--spacingVerticalXXL, 24px);
   align-items: center;
-  column-gap: 8px;
+  column-gap: var(--spacingHorizontalS, 8px);
   position: relative;
   z-index: 2;
 }

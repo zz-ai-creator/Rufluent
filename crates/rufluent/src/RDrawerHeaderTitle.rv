@@ -11,8 +11,16 @@ struct Inject { drawer_title_id: Option<String>, dialog_title_id: Option<String>
 fn title_id(ctx: &Inject) -> String { ctx.drawer_title_id.clone().or_else(||ctx.dialog_title_id.clone()).unwrap_or_default() }
 </script>
 <style scoped>
-.title { display: flex; flex-direction: row; align-items: center; justify-content: space-between; column-gap: 8px; }
-h2 { font-size: 20px; font-weight: 600; line-height: 28px; margin: 0; }
-.action { margin-right: -8px; }
-.action:dir(rtl) { margin-right: 0; margin-left: -8px; }
+.title {
+  display: flex; flex-direction: row; align-items: center; justify-content: space-between;
+  column-gap: var(--spacingHorizontalS, 8px);
+}
+h2 {
+  font-family: var(--fontFamilyBase, "Segoe UI");
+  font-size: var(--fontSizeBase500, 20px);
+  font-weight: var(--fontWeightSemibold, 600);
+  line-height: var(--lineHeightBase500, 28px);
+  margin: 0;
+}
+.action { align-self: flex-start; margin-inline-end: calc(var(--spacingHorizontalS, 8px) * -1); }
 </style>

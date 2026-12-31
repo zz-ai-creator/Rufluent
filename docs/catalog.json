@@ -1615,7 +1615,8 @@
         "examples/drawers/src/App.rv",
         "examples/drawers/src/Controlled.rv",
         "examples/drawers/src/Lifecycle.rv",
-        "examples/drawers/src/Overlay.rv"
+        "examples/drawers/src/Overlay.rv",
+        "examples/drawers/src/Spacing.rv"
       ],
       "gallery": [
         "apps/gallery/src/App.rv"
@@ -1627,6 +1628,7 @@
         "examples/drawers/src/App.rv",
         "examples/drawers/src/Controlled.rv",
         "examples/drawers/src/Overlay.rv",
+        "examples/drawers/src/Spacing.rv",
         "examples/providers/src/Surfaces.rv"
       ],
       "gallery": [
@@ -1641,6 +1643,7 @@
         "examples/drawers/src/App.rv",
         "examples/drawers/src/Controlled.rv",
         "examples/drawers/src/Overlay.rv",
+        "examples/drawers/src/Spacing.rv",
         "examples/providers/src/Surfaces.rv"
       ],
       "gallery": [
@@ -1652,7 +1655,8 @@
     },
     "RDrawerHeaderNavigation": {
       "examples": [
-        "examples/drawers/src/App.rv"
+        "examples/drawers/src/App.rv",
+        "examples/drawers/src/Spacing.rv"
       ],
       "gallery": [
         "apps/gallery/src/App.rv"
@@ -1664,6 +1668,7 @@
         "examples/drawers/src/App.rv",
         "examples/drawers/src/Controlled.rv",
         "examples/drawers/src/Overlay.rv",
+        "examples/drawers/src/Spacing.rv",
         "examples/providers/src/Surfaces.rv"
       ],
       "gallery": [
@@ -1673,6 +1678,7 @@
     },
     "RDrawerProvider": {
       "examples": [
+        "examples/drawers/src/Spacing.rv",
         "examples/providers/src/Surfaces.rv"
       ],
       "gallery": [],
@@ -1808,6 +1814,7 @@
         "examples/datagrids/src/Small.rv",
         "examples/datagrids/src/SortFiles.rv",
         "examples/dialogs/src/ResizeRtl.rv",
+        "examples/drawers/src/Spacing.rv",
         "examples/dropdowns/src/App.rv",
         "examples/dropdowns/src/Controlled.rv",
         "examples/dropdowns/src/Narrow.rv",

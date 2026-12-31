@@ -6,7 +6,10 @@
 struct State {}
 </script>
 <style scoped>
-.body { flex: 1; align-self: stretch; position: relative; z-index: 1; overflow: auto; padding: 0 24px; }
-.body:first-child { padding-top: 25px; }
-.body:last-child { padding-bottom: 25px; }
+.body {
+  flex: 1; align-self: stretch; position: relative; z-index: 1; overflow: auto;
+  padding: 0 var(--spacingHorizontalXXL, 24px);
+}
+.body:first-child { padding-top: calc(var(--spacingHorizontalXXL, 24px) + 1px); }
+.body:last-child { padding-bottom: calc(var(--spacingHorizontalXXL, 24px) + 1px); }
 </style>

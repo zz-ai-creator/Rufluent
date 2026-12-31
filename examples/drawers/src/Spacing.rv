@@ -1,0 +1,50 @@
+<template>
+  <window title="Drawer sections" width="360px" height="452px">
+    <RFluentProvider class="page" :class="{ custom: step === 1 || step === 2 }" :dir="step >= 2 ? 'rtl' : 'ltr'">
+      <div class="panel">
+        <RDrawerProvider scroll-state="middle">
+          <RDrawerHeader>
+            <RDrawerHeaderNavigation aria-label="History"><div>Back</div></RDrawerHeaderNavigation>
+            <RDrawerHeaderTitle>
+              Report
+              <template #action><div>Close</div></template>
+            </RDrawerHeaderTitle>
+          </RDrawerHeader>
+          <RDrawerBody><div>Content</div></RDrawerBody>
+          <RDrawerFooter><div>Save</div><div>Cancel</div></RDrawerFooter>
+        </RDrawerProvider>
+      </div>
+      <div class="single">
+        <RDrawerBody><div class="fill">Standalone</div></RDrawerBody>
+      </div>
+      <button class="next" @click="next()">Next</button>
+    </RFluentProvider>
+  </window>
+</template>
+<script lang="rust">
+use rufluent::views::{RFluentProvider, RDrawerProvider, RDrawerHeader, RDrawerHeaderNavigation,
+    RDrawerHeaderTitle, RDrawerBody, RDrawerFooter};
+#[derive(Default)]
+struct State { step: i32 }
+impl State {
+    fn next(&mut self) { self.step = (self.step + 1) % 4; }
+}
+</script>
+<style scoped>
+.page { display: flex; flex-direction: column; height: 100%; padding: 12px; gap: 12px; box-sizing: border-box; }
+.page.custom {
+  --spacingHorizontalXXL: 30px;
+  --spacingHorizontalL: 12px;
+  --spacingHorizontalS: 14px;
+  --spacingVerticalXXL: 18px;
+  --spacingVerticalL: 22px;
+  --spacingVerticalS: 6px;
+  --fontSizeBase500: 22px;
+  --lineHeightBase500: 32px;
+  --fontWeightSemibold: 700;
+}
+.panel, .single { display: flex; flex-direction: column; height: 240px; }
+.single { height: 108px; }
+.fill { height: 100%; background-color: var(--colorNeutralBackground3); }
+.next { width: 96px; height: 32px; }
+</style>
