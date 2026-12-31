@@ -1664,6 +1664,13 @@ type1392/lib566/proof.json SHA256 41a7b1e5bb5f9dec2d9b0e001a20414f5b330171c37d82
 - type1392/lib574/proof.json SHA256 be0a59ce9a5500593b50dc9c7311264fdf8208d8020fdb4fa1b29d56a6b8fd2f，candidate.diff SHA256 f2718d84233217c6cda88a86880f86756a0f366c4c11e6a5a3798e01dc58e22a，组合复算 cmp575.log。仅在忽略区基于 7c8d4a7 离屏验证并检查补丁可应用。冻结主线未改，1475 真实头像组及 1559 局部重绘记录仍保留，未调整入口通过数。
 
 
+### 1568 三项原生修复的联合反例
+
+- 冻结期间在忽略区将 1565–1567 四份实现文件和三项新增测试合成单份补丁。原 composition.rs 逐字节作为前缀保留。Ruvis 7c8d4a7 原先 50 过、三个新增测试均失败，合并后同一批 CPU 定向测试 53 全过。32 张滚动文字板、128 张阴影板、32 张圆形板分别与各自独立修复的 RGB 文件逐字节一致。
+- 额外将扩张 2px 的外环和透明边框圆面置于父子节点，父级允许溢出。沿用 1559 原始 Chrome 参考，32 块含无边框对照、每侧扩 4 CSS px，超 8 点 4→0，峰 2。再对 1475 原 12 张 Chrome 图逐一取两个头像顶沿中央两列，48 点候选 24 点全同、24 点差 1。该诊断包含两倍率和额外邻点，区别于原 12 条严格失败。仅取独立面板与历史参考对照，尚未以实际组件复验。
+- type1392/lib576/candidate.diff SHA256 638771ac05579d7902f7ba701b3b4933be6965acb313f3900aecc4930e2c95c6，proof.json SHA256 e130f233ee3e04b2ee35af6755e993b7cfb685260f7ca3aced500d1ae4f02871。git apply --check 通过。合入时仅用联合补丁，按实际新主线重新核对冲突、设备和受影响组件。两仓主线及快照仍未动。
+
+
 ## 核对资料
 
 - 本地审计底稿在 `target/rust/integration932/audit1387/`。定向复验的 `archive/receipt.json`、`gallery/receipt.json`、`picker/`、`widgets/`、`drawer/`、`disclosure/` 和各轮日志均在 `fix1388/`。早期失败保留，未用诊断回算代替首次结果。
