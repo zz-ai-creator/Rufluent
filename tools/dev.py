@@ -3,6 +3,8 @@
 import argparse
 import hashlib
 import json
+import os
+import re
 import subprocess
 import time
 import tomllib
@@ -91,6 +93,91 @@ def read(path):
     return {}
 
 
+def local_path(path):
+    return str(Path(path.removeprefix("\\\\?\\")).resolve(strict=True))
+
+
+def relinkable(old, now, packages):
+    if not old.get("index") or any(
+        old.get(k) != v for k, v in now.items() if k != "files"
+    ):
+        return None
+    if old["files"].keys() != now["files"].keys():
+        return None
+    changes = [p for p, h in now["files"].items() if old["files"][p] != h]
+    if len(changes) != 1 or any(
+        outputs(base, n == KIT) != old["outputs"][n] for n, base in packages.items()
+    ):
+        return None
+    for source, contract, factory in old["index"]["getters"]:
+        if local_path(source) == changes[0]:
+            return source, contract, factory
+    return None
+
+
+def rebind(previous, index, apps):
+    source, contract, old = previous
+    candidates = [
+        f for path, key, f in index["getters"] if (path, key) == (source, contract)
+    ]
+    if (
+        len(candidates) != 1
+        or candidates[0] == old
+        or candidates[0] not in index["ranges"]
+    ):
+        return False
+    updates = {}
+    for base in apps:
+        for name in ("dynamic.rs", "static.rs"):
+            file = base / "target/ruvue" / name
+            data = file.read_bytes()
+            symbol = b"::rufluent::views::" + old.encode()
+            if data.count(old.encode()) != 1 or not any(
+                line.startswith(b"const FACTORIES:") and symbol in line
+                for line in data.splitlines()
+            ):
+                return False
+            updates[file] = data.replace(
+                symbol, b"::rufluent::views::" + candidates[0].encode()
+            )
+    for file, data in updates.items():
+        file.write_bytes(data)
+    return True
+
+
+def project_views(packages, index):
+    base = packages[KIT]
+    data = (base / "ruvue-generated/views.rs").read_bytes()
+    if hashlib.sha256(data).hexdigest() != index["sha256"]:
+        raise RuntimeError("Generated library changed during preparation")
+    required = set()
+    for n, app in packages.items():
+        if n != KIT:
+            for name in ("dynamic.rs", "static.rs"):
+                code = (app / "target/ruvue" / name).read_bytes()
+                required.update(
+                    m.decode()
+                    for m in re.findall(
+                        rb"rufluent::views::(__factory_[0-9a-f]{64})", code
+                    )
+                )
+    ranges = index["ranges"]
+    if not required or not required.issubset(ranges):
+        return 0
+    start = min(pair[0] for pair in ranges.values())
+    end = max(pair[1] for pair in ranges.values())
+    pieces = [data[:start]]
+    for key in sorted(required):
+        a, b = ranges[key]
+        pieces.append(data[a:b])
+    pieces.append(data[end:])
+    projected = b"".join(pieces)
+    file = base / "target/ruvue/selected.rs"
+    if not file.exists() or file.read_bytes() != projected:
+        file.write_bytes(projected)
+    return len(required)
+
+
 def develop(cli, names, *, all_targets=False):
     start = time.perf_counter()
     available = members()
@@ -104,13 +191,21 @@ def develop(cli, names, *, all_targets=False):
     deps = old.get("dependencies", {})
     if selected:
         (path.parent / "ruvis-pin.json").unlink(missing_ok=True)
-    result = batch(cli, selected)
+    previous = relinkable(old, now, packages) if KIT in selected else None
+    result = batch(cli, [KIT] if previous else selected)
+    index = result[KIT]["factoryIndex"] if KIT in selected else old["index"]
+    reused = False
+    if previous:
+        consumers = [n for n in selected if n != KIT]
+        reused = rebind(previous, index, [packages[n] for n in consumers])
+        if not reused:
+            result.update(batch(cli, consumers))
     for name in selected:
         if name == KIT:
             deps[name] = [
                 p for p in now["files"] if Path(p).is_relative_to(packages[KIT])
             ]
-        else:
+        elif not reused:
             sources = {
                 str(Path(p.removeprefix("\\\\?\\")).resolve(strict=True))
                 for p in result[name]["inputs"]
@@ -121,28 +216,41 @@ def develop(cli, names, *, all_targets=False):
     if selected and snapshot(cli, packages) != now:
         raise RuntimeError("Inputs changed during prepare, retry")
     now.update(
+        index=index,
         dependencies=deps,
         outputs={n: outputs(base, n == KIT) for n, base in packages.items()},
     )
     if any(None in hashes for hashes in now["outputs"].values()):
         raise RuntimeError("Incomplete generated outputs")
     targets = names if all_targets else [n for n in selected if n != KIT]
+    factories = (
+        project_views(packages, index) if targets and "CI" not in os.environ else 0
+    )
+    env = os.environ.copy()
+    env.pop("RUFLUENT_SELECTED_VIEWS", None)
+    if factories:
+        env["RUFLUENT_SELECTED_VIEWS"] = str(packages[KIT] / "target/ruvue/selected.rs")
     prepared = time.perf_counter()
     if targets:
         subprocess.run(
             ["cargo", "ui-dev", *[a for n in targets for a in ("-p", n)]],
             cwd=ROOT,
+            env=env,
             check=True,
         )
     elif selected:
-        subprocess.run(["cargo", "build", "--locked", "-p", KIT], cwd=ROOT, check=True)
+        subprocess.run(
+            ["cargo", "build", "--locked", "-p", KIT], cwd=ROOT, env=env, check=True
+        )
     now["checksum"] = checksum(now)
     path.write_text(json.dumps(now), encoding="utf8")
     print(
         json.dumps(
             {
+                "rebound": reused,
+                "factories": factories,
                 "reused": result.get(KIT, {}).get("reusedExports"),
-                "prepared": selected,
+                "prepared": list(result),
                 "consumers": targets,
                 "prepare_ms": round((prepared - start) * 1000, 2),
                 "build_ms": round((time.perf_counter() - prepared) * 1000, 2),

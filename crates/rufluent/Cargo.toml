@@ -1,4 +1,5 @@
 [package]
+build = "src/build.rs"
 name = "rufluent"
 description = "Rust foundations for Rufluent"
 version.workspace = true

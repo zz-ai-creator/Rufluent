@@ -43,6 +43,50 @@ class Selection(unittest.TestCase):
         self.old["cli"] = "2"
         self.assertEqual(self.choose(), list(self.packages))
 
+    def test_rebind_requires_matching_contract_and_both_hosts(self):
+        with TemporaryDirectory() as tmp:
+            base = Path(tmp)
+            folder = base / "target/ruvue"
+            folder.mkdir(parents=True)
+            hosts = [folder / "dynamic.rs", folder / "static.rs"]
+            previous = ("Button.rv", "shape", "old")
+            index = {
+                "getters": [("Button.rv", "shape", "new")],
+                "ranges": {"new": [0, 1]},
+            }
+            code = b"const FACTORIES:x=&[::rufluent::views::old];"
+            hosts[0].write_bytes(code)
+            hosts[1].write_bytes(b"unknown")
+            self.assertFalse(dev.rebind(previous, index, [base]))
+            self.assertEqual(hosts[0].read_bytes(), code)
+            hosts[1].write_bytes(code)
+            self.assertFalse(dev.rebind(("Button.rv", "other", "old"), index, [base]))
+            self.assertTrue(dev.rebind(previous, index, [base]))
+            for host in hosts:
+                self.assertEqual(host.read_bytes(), code.replace(b"old", b"new"))
+
+    def test_projection_checks_source_and_preserves_static_dependencies(self):
+        with TemporaryDirectory() as tmp:
+            base = Path(tmp)
+            folder = base / "target/ruvue"
+            folder.mkdir(parents=True)
+            full = base / "ruvue-generated/views.rs"
+            full.parent.mkdir()
+            full.write_bytes(b"<ABC>")
+            ids = ["__factory_" + c * 64 for c in "abc"]
+            for name, key in zip(("dynamic.rs", "static.rs"), ids[::2], strict=True):
+                (folder / name).write_text("::rufluent::views::" + key)
+            index = {
+                "ranges": {k: [i + 1, i + 2] for i, k in enumerate(ids)},
+                "sha256": dev.pin.digest(full),
+            }
+            packages = {dev.KIT: base, "example": base}
+            self.assertEqual(dev.project_views(packages, index), 2)
+            self.assertEqual((folder / "selected.rs").read_bytes(), b"<AC>")
+            full.write_bytes(b"<XXX>")
+            with self.assertRaises(RuntimeError):
+                dev.project_views(packages, index)
+
     def test_interrupted_or_modified_receipt(self):
         with TemporaryDirectory() as tmp:
             path = Path(tmp) / "dev.json"

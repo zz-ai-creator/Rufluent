@@ -6,13 +6,17 @@ pub mod announcement;
 
 pub mod presence;
 
+#[cfg_attr(selected_views, allow(dead_code))]
 mod arrow;
 mod overflow;
 pub use overflow::{OverflowItem, OverflowLayout, hidden_items};
 
+#[cfg_attr(selected_views, allow(dead_code))]
 mod picker;
+#[cfg_attr(selected_views, allow(dead_code))]
 mod spin;
 mod spin_ax;
+#[cfg_attr(selected_views, allow(dead_code))]
 mod toggle;
 pub use spin_ax::SpinButtonAxValue;
 
@@ -45,6 +49,7 @@ mod initials;
 pub use initials::initials;
 
 // Fluent UI System Icons, ArrowUpRegular and ArrowDownRegular. See licenses/fluent-icons.txt.
+#[cfg_attr(selected_views, allow(dead_code))]
 pub(crate) fn table_sort_icon(direction: Option<&str>) -> String {
     if direction == Some("descending") {
         "M16.87 10.84a.5.5 0 1 0-.74-.68l-5.63 6.17V2.5a.5.5 0 0 0-1 0v13.83l-5.63-6.17a.5.5 0 0 0-.74.68l6.31 6.91a.75.75 0 0 0 1.11 0z".into()
@@ -53,7 +58,10 @@ pub(crate) fn table_sort_icon(direction: Option<&str>) -> String {
     }
 }
 
+#[cfg(not(selected_views))]
 include!("../ruvue-generated/views.rs");
+#[cfg(selected_views)]
+include!("../target/ruvue/selected.rs");
 
 #[doc(hidden)]
 pub fn avatar_group_spacing(size: i32, stack: bool) -> &'static str {
