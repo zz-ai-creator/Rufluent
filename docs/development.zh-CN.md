@@ -14,6 +14,12 @@ python -B tools/dev.py -p rufluent-buttons -p rufluent-badges
 
 准备步骤共享工作区写锁。更换 CLI、修改清单、增删文件或记录失效后重新准备所选集合。复合组件仍会检查依赖关系。局部生成会撤销全量准备凭据，验收或重新使用 `--affected` 前需完整执行 `tools/prepare.py`。
 
+### 复用开发宿主
+
+Buttons 和 Badges 已接入可选的 `dev-host` 特性。仍使用上面的命令，保持示例列表与顺序一致。首次生成时将桌面宿主编入 `rufluent-dev-host`，示例入口负责绑定定长工厂表。CLI 输出的 `stable_hosts` 记录所选特性。修改取值函数体后，Cargo 可以直接使用已有宿主。组件实现、示例入口和最终链接仍可能执行。切换示例集合或更改宿主契约可能重新编译整个开发宿主库。
+
+其他示例保留原构建路径。接入时可参考 `examples/buttons/Cargo.toml` 和 `src/main.rs` 的特性开关，使用普通构建及定向构建分别核验。生成格式不匹配时工具回退到标准入口。普通 Cargo、CI、发布构建不需要开发宿主的生成文件。不要在全局设置 `RUFLUENT_DEV_HOST`。
+
 ## 日常构建与源码调试
 
 请把三个独立检出目录并排命名为 `Ruvis`、`Ruvue`、`Rufluent`。相对路径指向同组工作树。先在 Ruvue 根目录执行 `cargo ui-dev`，再回 Rufluent 检查固定版本、准备并构建所需示例。

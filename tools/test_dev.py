@@ -87,6 +87,52 @@ class Selection(unittest.TestCase):
             with self.assertRaises(RuntimeError):
                 dev.project_views(packages, index)
 
+    def test_stable_host_binding_and_fallback(self):
+        with TemporaryDirectory() as tmp:
+            base = Path(tmp)
+            source = base / "target/ruvue/dynamic.rs"
+            source.parent.mkdir(parents=True)
+            code = (
+                "#[allow(dead_code,unused_imports,clippy::all)]\nmod ruvue_ui {\nuse ::ruvue::*;\n"
+                'concat!(env!("CARGO_MANIFEST_DIR"),"/target/ruvue/app.rvui")\n'
+                "&document().plan,FACTORIES,native_full()\nmod rv_component {}\n"
+                'const CATALOG:&str="catalog";\nconst FIELDS:&[u8]=&[];\n'
+                "const FACTORIES:&[ruvue_runtime::native_view::Factory]=&["
+                "rv_component::binding::create,::rufluent::views::__factory_"
+                + "a"
+                * 64
+                + "];\n"
+                "const DEMAND_SAFE:bool=false;\npub(super) fn run() { main() }\n}\n"
+                "pub fn run() {ruvue_ui::run()}\n"
+            )
+
+            def split(text):
+                source.write_text(text, encoding="utf8")
+                return dev.split_host(base, "example")
+
+            host, launch = split(code)
+            self.assertNotIn("__factory_", host)
+            self.assertIn("Factory;2]", launch)
+            new_host, new_launch = split(code.replace("a" * 64, "b" * 64))
+            self.assertEqual(new_host, host)
+            self.assertNotEqual(new_launch, launch)
+            self.assertNotEqual(split(code.replace("catalog", "changed"))[1], launch)
+            for token in (
+                "use ::ruvue::*;",
+                "native_full()",
+                "const CATALOG:",
+                "app.rvui",
+            ):
+                self.assertIsNone(split(code.replace(token, "unknown")))
+            self.assertIsNone(
+                split(code.replace("const CATALOG:", "const CATALOG:const CATALOG:"))
+            )
+
+    def test_ci_does_not_select_local_hosts(self):
+        env = {"CI": "true", "RUFLUENT_DEV_HOST": "foreign"}
+        self.assertEqual(dev.stable_hosts({}, ["buttons"], env), [])
+        self.assertNotIn("RUFLUENT_DEV_HOST", env)
+
     def test_interrupted_or_modified_receipt(self):
         with TemporaryDirectory() as tmp:
             path = Path(tmp) / "dev.json"

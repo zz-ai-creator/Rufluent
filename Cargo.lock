@@ -1946,6 +1946,7 @@ name = "rufluent-badges"
 version = "0.2.0-dev"
 dependencies = [
  "rufluent",
+ "rufluent-dev-host",
  "ruvue",
 ]
 
@@ -1970,6 +1971,7 @@ name = "rufluent-buttons"
 version = "0.2.0-dev"
 dependencies = [
  "rufluent",
+ "rufluent-dev-host",
  "ruvue",
 ]
 
@@ -2026,6 +2028,13 @@ name = "rufluent-datagrids"
 version = "0.2.0-dev"
 dependencies = [
  "rufluent",
+ "ruvue",
+]
+
+[[package]]
+name = "rufluent-dev-host"
+version = "0.2.0-dev"
+dependencies = [
  "ruvue",
 ]
 

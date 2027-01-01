@@ -45,6 +45,9 @@ def snapshot(cli, packages):
         for path in (base / "src").rglob("*"):
             if path.is_file():
                 files[str(path.resolve())] = pin.digest(path)
+    for part in ("build.rs", "src/lib.rs"):
+        path = ROOT / "tools/dev-host" / part
+        files[str(path)] = pin.digest(path)
     return dict(
         pin.preparation_inputs(cli),
         files=files,
@@ -178,6 +181,101 @@ def project_views(packages, index):
     return len(required)
 
 
+def split_host(base, module):
+    """Keep application bindings in the binary. Only the stable desktop host is shared."""
+    text = (base / "target/ruvue/dynamic.rs").read_text(encoding="utf8")
+    body = "\nmod rv_component {"
+    catalog = "\nconst CATALOG:"
+    start = "\nconst FACTORIES:&[ruvue_runtime::native_view::Factory]=&["
+    end = "];\nconst DEMAND_SAFE:"
+    trailer = "\npub(super) fn run() { main() }\n}\npub fn run() {ruvue_ui::run()}\n"
+    path = 'concat!(env!("CARGO_MANIFEST_DIR"),"/target/ruvue/app.rvui")'
+    call = "&document().plan,FACTORIES,native_full()"
+    if not text.endswith(trailer) or any(
+        text.count(m) != 1 for m in (body, catalog, start, end, path, call)
+    ):
+        return None
+    prefix, rest = text.removesuffix(trailer).split(body)
+    marker = "#[allow(dead_code,unused_imports,clippy::all)]\nmod ruvue_ui {\nuse ::ruvue::*;"
+    if (
+        prefix.count(marker) != 1
+        or call not in prefix
+        or path not in prefix
+        or prefix.count("FACTORIES") != 1
+    ):
+        return None
+    if not (0 <= rest.find(catalog) < rest.find(start) < rest.find(end)):
+        return None
+    implementation, rest = rest.split(catalog)
+    fields, rest = rest.split(start)
+    if not fields.startswith('&str="') or fields.count("\nconst FIELDS:") != 1:
+        return None
+    bindings, safe = rest.split(end)
+    if not re.fullmatch(
+        r"(?:rv_component(?:_\d+)?::binding::create|::rufluent::views::__factory_[0-9a-f]{64})(?:,(?:rv_component(?:_\d+)?::binding::create|::rufluent::views::__factory_[0-9a-f]{64}))*",
+        bindings,
+    ):
+        return None
+    table = f"&'static [::ruvue::ruvue_runtime::native_view::Factory;{bindings.count(',') + 1}]"
+    host = prefix.replace(
+        path,
+        json.dumps((base / "target/ruvue/app.rvui").as_posix(), ensure_ascii=False),
+    )
+    host = host.replace(
+        call, '&document().plan,*BOUND.get().expect("host not bound"),native_full()'
+    )
+    host += catalog + fields + "\nconst DEMAND_SAFE:" + safe
+    # A stale launcher must fail to link to a different host of the same arity.
+    entry = "bind_" + hashlib.sha256(host.encode()).hexdigest()
+    host += f"""
+static BOUND:std::sync::OnceLock<{table}>=std::sync::OnceLock::new();
+pub(super) fn run(table:{table}) {{
+    assert!(BOUND.set(table).is_ok());
+    main()
+}}
+}}
+pub fn {entry}(table:{table}) {{ruvue_ui::run(table)}}
+"""
+    launcher = prefix.split(marker)[0] + marker
+    launcher += body + implementation + f"\nconst FACTORIES:{table}=&[{bindings}];\n"
+    launcher += f"pub(super) fn run() {{ ::rufluent_dev_host::{module}::{entry}(FACTORIES) }}\n}}\npub fn run() {{ruvue_ui::run()}}\n"
+    return f"pub mod {module} {{\n{host}}}\n", launcher
+
+
+def write_changed(file, content):
+    data = content.encode()
+    if not file.exists() or file.read_bytes() != data:
+        file.parent.mkdir(parents=True, exist_ok=True)
+        file.write_bytes(data)
+
+
+def stable_hosts(packages, targets, env):
+    env.pop("RUFLUENT_DEV_HOST", None)
+    if "CI" in env or not targets:
+        return []
+    hosts = []
+    features = []
+    for name, base in packages.items():
+        if name == KIT:
+            continue
+        manifest = tomllib.loads((base / "Cargo.toml").read_text(encoding="utf8"))
+        if manifest.get("features", {}).get("dev-host") != ["dep:rufluent-dev-host"]:
+            continue
+        pair = split_host(base, name.replace("-", "_"))
+        if not pair:
+            continue
+        host, launcher = pair
+        hosts.append(host)
+        write_changed(base / "target/ruvue/launch.rs", launcher)
+        if name in targets:
+            features.extend(["--features", name + "/dev-host"])
+    if features:
+        path = ROOT / "tools/dev-host/target/hosts.rs"
+        write_changed(path, "".join(hosts))
+        env["RUFLUENT_DEV_HOST"] = str(path)
+    return features
+
+
 def develop(cli, names, *, all_targets=False):
     start = time.perf_counter()
     available = members()
@@ -187,6 +285,12 @@ def develop(cli, names, *, all_targets=False):
     old = read(path)
     now = snapshot(cli, packages)
     selected = choose(old, now, packages)
+    # Auxiliary sources can be cleaned independently of the CLI outputs.
+    if any(
+        not (ROOT / f).is_file() or pin.digest(ROOT / f) != digest
+        for f, digest in old.get("host_inputs", {}).items()
+    ):
+        all_targets = True
     path.unlink(missing_ok=True)
     deps = old.get("dependencies", {})
     if selected:
@@ -230,10 +334,24 @@ def develop(cli, names, *, all_targets=False):
     env.pop("RUFLUENT_SELECTED_VIEWS", None)
     if factories:
         env["RUFLUENT_SELECTED_VIEWS"] = str(packages[KIT] / "target/ruvue/selected.rs")
+    features = stable_hosts(packages, targets, env)
+    now["host_inputs"] = old.get("host_inputs", {})
+    if targets:
+        now["host_inputs"] = {}
+        if features:
+            aux = [ROOT / "tools/dev-host/target/hosts.rs"]
+            aux.extend(
+                base / "target/ruvue/launch.rs"
+                for base in packages.values()
+                if (base / "target/ruvue/launch.rs").exists()
+            )
+            now["host_inputs"] = {
+                p.relative_to(ROOT).as_posix(): pin.digest(p) for p in aux
+            }
     prepared = time.perf_counter()
     if targets:
         subprocess.run(
-            ["cargo", "ui-dev", *[a for n in targets for a in ("-p", n)]],
+            ["cargo", "ui-dev", *features, *[a for n in targets for a in ("-p", n)]],
             cwd=ROOT,
             env=env,
             check=True,
@@ -249,6 +367,7 @@ def develop(cli, names, *, all_targets=False):
             {
                 "rebound": reused,
                 "factories": factories,
+                "stable_hosts": features[1::2],
                 "reused": result.get(KIT, {}).get("reusedExports"),
                 "prepared": list(result),
                 "consumers": targets,

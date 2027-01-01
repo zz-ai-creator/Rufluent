@@ -1,0 +1,12 @@
+[package]
+name = "rufluent-dev-host"
+version.workspace = true
+edition.workspace = true
+publish = false
+license-file.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+ruvue.workspace = true

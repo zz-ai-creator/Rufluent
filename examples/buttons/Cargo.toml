@@ -8,7 +8,11 @@ publish = false
 [lints]
 workspace = true
 
+[features]
+dev-host = ["dep:rufluent-dev-host"]
+
 [dependencies]
+rufluent-dev-host = { path = "../../tools/dev-host", optional = true }
 rufluent = { path = "../../crates/rufluent" }
 ruvue.workspace = true
 
