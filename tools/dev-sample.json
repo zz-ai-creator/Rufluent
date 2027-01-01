@@ -1,0 +1,123 @@
+{
+  "platform": "Windows x64 MSVC, incremental dev, RU_CACHE=off",
+  "scenario": "Ruvue tools/br910 button edit, Buttons and Badges, warmed target. Single observation per path.",
+  "baseline": "Ruvue tools/br910/daily.json, button edit",
+  "before": {
+    "times_ms": {
+      "prepare": 13711.58,
+      "app": 11287.26
+    },
+    "calls_ms": [
+      [
+        "rufluent",
+        5260.146
+      ],
+      [
+        "link",
+        1005.7312
+      ],
+      [
+        "rufluent_badges",
+        5599.19
+      ],
+      [
+        "link",
+        996.1974
+      ],
+      [
+        "rufluent_buttons",
+        5678.6462
+      ]
+    ],
+    "disk_bytes": 2322174898,
+    "changed_files_bytes": 502619172
+  },
+  "after": {
+    "times_ms": {
+      "daily": 13618.25
+    },
+    "calls_ms": [
+      [
+        "rufluent",
+        4187.4619
+      ],
+      [
+        "link",
+        956.2686
+      ],
+      [
+        "rufluent_buttons",
+        2932.9567
+      ]
+    ],
+    "disk_bytes": 2341059210,
+    "changed_files_bytes": 328941127
+  },
+  "stages": [
+    {
+      "reused": 0,
+      "prepared": [
+        "rufluent",
+        "rufluent-buttons",
+        "rufluent-badges"
+      ],
+      "consumers": [
+        "rufluent-buttons",
+        "rufluent-badges"
+      ],
+      "prepare_ms": 13675.31,
+      "build_ms": 2188.81
+    },
+    {
+      "reused": null,
+      "prepared": [],
+      "consumers": [],
+      "prepare_ms": 136.94,
+      "build_ms": 0.87
+    },
+    {
+      "reused": 187,
+      "prepared": [
+        "rufluent",
+        "rufluent-buttons"
+      ],
+      "consumers": [
+        "rufluent-buttons"
+      ],
+      "prepare_ms": 5164.54,
+      "build_ms": 7481.92
+    },
+    {
+      "reused": 187,
+      "prepared": [
+        "rufluent",
+        "rufluent-buttons"
+      ],
+      "consumers": [
+        "rufluent-buttons"
+      ],
+      "prepare_ms": 5093.67,
+      "build_ms": 7558.02
+    },
+    {
+      "reused": null,
+      "prepared": [],
+      "consumers": [],
+      "prepare_ms": 131.47,
+      "build_ms": 0.85
+    }
+  ],
+  "after_extra_bytes": {
+    "exports.cache": 1383406,
+    "dev-inputs.json": 85707
+  },
+  "post_edit_idle": {
+    "times_ms": {
+      "daily": 1094.9
+    },
+    "calls_ms": [],
+    "disk_bytes": 2341116535,
+    "changed_files_bytes": 17531
+  },
+  "accounting": "Cargo and generated files counted once by inode, extra files listed separately. Changed file sizes are not physical write traffic. Target histories differ. New elapsed includes pin and compiler checks."
+}

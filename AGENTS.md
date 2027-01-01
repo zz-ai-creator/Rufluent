@@ -4,6 +4,8 @@ These instructions apply to Rufluent components, examples, documentation and tes
 
 ## Local Cargo builds
 
+- For component edits run `python -B tools/dev.py -p rufluent-buttons -p rufluent-badges` with the same consumer list. This prepares and builds affected consumers only. After cleaning, switching Cargo targets or when you need every listed executable, add `--all-targets`. Keep full preparation for acceptance.
+
 - From this repository root run `cargo ui-dev` for daily work (locked, incremental, no debug symbols). Use `cargo ui-debug` for full symbols in the separate `dev-debug` directory. Both keep debug assertions. Run the preparation steps in docs/development.zh-CN.md first. Append explicit consumers, for example `cargo ui-dev -p rufluent-buttons`. Use sibling Ruvue and Ruvis checkouts matching the workspace pins.
 - Let Cargo validate its own fingerprints and lockfile. Never copy fingerprints or force reuse across feature sets. Workspace configuration is discovered from the working directory, so change to the project root before invoking Cargo. Explicit environment overrides still apply. Keep release and acceptance gates separate.
 

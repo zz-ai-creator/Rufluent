@@ -10,6 +10,7 @@ import tomllib
 
 sys.dont_write_bytecode = True
 import ruvis_pin
+from preparation import batch, lock
 
 root = Path(__file__).resolve().parents[1]
 args = argparse.ArgumentParser()
@@ -19,6 +20,7 @@ args.add_argument("--affected", nargs="+", type=Path, metavar="FILE",
 options = args.parse_args()
 cli = options.cli.resolve(strict=True)
 os.chdir(root)
+lock()
 scratch = root / "target" / "rust"
 subprocess.run(["git", "check-ignore", "-q", "target/rust/tmp/probe"], check=True)
 for name, folder in {
@@ -75,6 +77,16 @@ def needs_refresh(member, available):
 
 # An interrupted write must not authorize the next partial preparation.
 previous.unlink(missing_ok=True)
+(scratch / "dev-inputs.json").unlink(missing_ok=True)
+
+
+def generate(names):
+    for name, data in batch(cli, names).items():
+        (scratch / (name + ".json")).write_text(json.dumps(data), encoding="utf8")
+        print("Prepared", name)
+
+
+pending = []
 consumers = []
 for member in [kit, *(m for m in members if m != kit)]:
     package = tomllib.loads((root / member / "Cargo.toml").read_text())["package"]
@@ -85,16 +97,13 @@ for member in [kit, *(m for m in members if m != kit)]:
         consumers.append(member)
         if selected is not None and name not in selected and not needs_refresh(member, available):
             continue
-    result = subprocess.run([cli, "prepare", "-p", name, "--json"], stdout=subprocess.PIPE)
-    (scratch / (name + ".json")).write_bytes(result.stdout)
-    result.check_returncode()
-    if not json.loads(result.stdout)["ok"]:
-        raise RuntimeError(f"Preparation failed for {name}")
-    print("Prepared", name)
-
     if member == kit and selected is not None:
+        generate([name])
         available = factories()
+    else:
+        pending.append(name)
 
+generate(pending)
 if selected is not None:
     current = factories()
     stale = [m for m in consumers if needs_refresh(m, current)]
