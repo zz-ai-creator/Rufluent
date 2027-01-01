@@ -31,6 +31,46 @@ class Selection(unittest.TestCase):
         with patch.object(dev, "outputs", return_value=["valid"]):
             return dev.choose(self.old, current, self.packages)
 
+    def test_verified_library_requires_closed_graph(self):
+        pin = dev.pin
+        kit = pin.ROOT / "crates/rufluent/Cargo.toml"
+        dep = {"id": "dep", "metadata": {}}
+        graph = {
+            "workspace_members": ["kit"],
+            "packages": [
+                {
+                    "id": "kit",
+                    "name": "rufluent",
+                    "version": "1",
+                    "manifest_path": str(kit),
+                },
+                dep,
+            ],
+            "resolve": {"nodes": [{"id": "kit", "deps": [{"pkg": "dep"}]}]},
+        }
+        with (
+            patch.object(pin, "metadata", return_value=graph),
+            patch.object(pin, "check_checkout") as checked,
+            patch.object(
+                pin, "_sources", return_value=(pin.VUE / "vendor/ruvis", {}, {})
+            ),
+        ):
+            proof = pin.verify_development("rufluent")
+            self.assertEqual(proof["digest"], pin.digest(kit))
+            checked.assert_called_once_with(pin.VUE / "vendor/ruvis")
+            dep["metadata"]["ruvue"] = {}
+            self.assertIsNone(pin.verify_development("rufluent"))
+            with (
+                patch.object(
+                    pin, "manifests", side_effect=[{"lock": "1"}, {"lock": "2"}]
+                ),
+                self.assertRaisesRegex(ValueError, "Workspace changed"),
+            ):
+                pin.verify_development("rufluent")
+            checked.side_effect = ValueError("dirty checkout")
+            with self.assertRaisesRegex(ValueError, "dirty checkout"):
+                pin.verify_development("rufluent")
+
     def test_local_edit_and_shared_input(self):
         self.assertEqual(self.choose(), [])
         self.assertEqual(self.choose(**{"button.rv": "B"}), ["rufluent", "buttons"])

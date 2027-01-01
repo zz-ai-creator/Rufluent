@@ -23,11 +23,20 @@ def lock():
         fcntl.flock(_writer, fcntl.LOCK_EX | fcntl.LOCK_NB)
 
 
-def batch(cli, names):
+def batch(cli, names, library=None):
     if not names:
         return {}
     args = [arg for name in names for arg in ("-p", name)]
-    raw = subprocess.check_output([cli, "prepare", *args, "--json"], cwd=ROOT)
+    command = [cli, "prepare", *args, "--json"]
+    if library is not None:
+        if len(names) != 1:
+            raise ValueError("Expected one verified library")
+        command.append("--library-input")
+        raw = subprocess.check_output(
+            command, cwd=ROOT, input=json.dumps(library).encode()
+        )
+    else:
+        raw = subprocess.check_output(command, cwd=ROOT)
     data = json.loads(raw)
     rows = data["members"] if len(names) > 1 else [{"name": names[0], "result": data}]
     if not data["ok"] or [row["name"] for row in rows] != names:

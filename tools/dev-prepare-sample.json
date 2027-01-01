@@ -1,0 +1,113 @@
+{
+  "baseline": "dev-host-sample.json after, Rufluent 7c0c2a5",
+  "platform": "Windows x64 MSVC, incremental dev, isolated fresh target, RuCache off",
+  "scenario": "Same Buttons and Badges selection, Button getter edit and restore. First run includes compiler and both applications.",
+  "accounting": "disk_bytes includes generated example launchers. Add extra_bytes for the shared host sources, selection and receipts. Changed file sizes exclude extras and do not measure physical writes.",
+  "after": {
+    "extra_bytes": {
+      "crates/rufluent/target/ruvue/exports.cache": 2601796,
+      "target/rust/dev-inputs.json": 119930,
+      "crates/rufluent/target/ruvue/selected.rs": 25003,
+      "tools/dev-host/target/hosts.rs": 1566671
+    },
+    "prepare": {
+      "elapsed_ms": 80666.2,
+      "prepare_ms": 12814.15,
+      "build_ms": 35852.21,
+      "disk_bytes": 2205718513,
+      "changed_file_bytes": 2205718513
+    },
+    "hot": {
+      "elapsed_ms": 827.95,
+      "prepare_ms": 96.71,
+      "build_ms": 1.27,
+      "disk_bytes": 2205718513,
+      "changed_file_bytes": 17747
+    },
+    "edit": {
+      "elapsed_ms": 2850.44,
+      "prepare_ms": 455.33,
+      "build_ms": 1669.47,
+      "disk_bytes": 2205740580,
+      "changed_file_bytes": 75742146,
+      "calls": [
+        [
+          "rufluent",
+          248.8189
+        ],
+        [
+          "link",
+          885.0045
+        ],
+        [
+          "rufluent_buttons",
+          1064.7119
+        ]
+      ],
+      "result": {
+        "verify_ms": 356.06,
+        "compiler_ms": 285.55,
+        "rebound": true,
+        "factories": 3,
+        "stable_hosts": [
+          "rufluent-buttons/dev-host"
+        ],
+        "reused": 246,
+        "prepared": [
+          "rufluent"
+        ],
+        "consumers": [
+          "rufluent-buttons"
+        ],
+        "prepare_ms": 455.33,
+        "build_ms": 1669.47
+      }
+    },
+    "restore": {
+      "elapsed_ms": 2869.83,
+      "prepare_ms": 457.66,
+      "build_ms": 1673.65,
+      "disk_bytes": 2205737942,
+      "changed_file_bytes": 75739508,
+      "calls": [
+        [
+          "rufluent",
+          237.4947
+        ],
+        [
+          "link",
+          902.3177
+        ],
+        [
+          "rufluent_buttons",
+          1080.2058
+        ]
+      ],
+      "result": {
+        "verify_ms": 357.55,
+        "compiler_ms": 297.75,
+        "rebound": true,
+        "factories": 3,
+        "stable_hosts": [
+          "rufluent-buttons/dev-host"
+        ],
+        "reused": 246,
+        "prepared": [
+          "rufluent"
+        ],
+        "consumers": [
+          "rufluent-buttons"
+        ],
+        "prepare_ms": 457.66,
+        "build_ms": 1673.65
+      }
+    },
+    "post": {
+      "elapsed_ms": 838.5,
+      "prepare_ms": 98.42,
+      "build_ms": 1.16,
+      "disk_bytes": 2205737942,
+      "changed_file_bytes": 17747
+    }
+  }
+}

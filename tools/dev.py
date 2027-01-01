@@ -5,6 +5,7 @@ import hashlib
 import json
 import os
 import re
+import stat
 import subprocess
 import time
 import tomllib
@@ -42,9 +43,19 @@ def outputs(base, library):
 def snapshot(cli, packages):
     files = {}
     for base in packages.values():
-        for path in (base / "src").rglob("*"):
-            if path.is_file():
-                files[str(path.resolve())] = pin.digest(path)
+        src = base / "src"
+        for path in (src, *src.rglob("*")):
+            meta = path.lstat()
+            if (
+                stat.S_ISLNK(meta.st_mode)
+                or getattr(meta, "st_file_attributes", 0)
+                & stat.FILE_ATTRIBUTE_REPARSE_POINT
+            ):
+                raise ValueError(
+                    f"Redirected development source {path}, use full preparation"
+                )
+            if stat.S_ISREG(meta.st_mode):
+                files[str(path)] = pin.digest(path)
     for part in ("build.rs", "src/lib.rs"):
         path = ROOT / "tools/dev-host" / part
         files[str(path)] = pin.digest(path)
@@ -276,7 +287,7 @@ def stable_hosts(packages, targets, env):
     return features
 
 
-def develop(cli, names, *, all_targets=False):
+def develop(cli, names, *, all_targets=False, timings=None, library=None):
     start = time.perf_counter()
     available = members()
     packages = {name: available[name] for name in [KIT, *names]}
@@ -296,7 +307,7 @@ def develop(cli, names, *, all_targets=False):
     if selected:
         (path.parent / "ruvis-pin.json").unlink(missing_ok=True)
     previous = relinkable(old, now, packages) if KIT in selected else None
-    result = batch(cli, [KIT] if previous else selected)
+    result = batch(cli, [KIT], library) if previous else batch(cli, selected)
     index = result[KIT]["factoryIndex"] if KIT in selected else old["index"]
     reused = False
     if previous:
@@ -365,6 +376,7 @@ def develop(cli, names, *, all_targets=False):
     print(
         json.dumps(
             {
+                **(timings or {}),
                 "rebound": reused,
                 "factories": factories,
                 "stable_hosts": features[1::2],
@@ -393,7 +405,9 @@ if __name__ == "__main__":
     )
     args = parser.parse_args()
     lock()
-    pin.check_renderer("git")
+    started = time.perf_counter()
+    library = pin.verify_development(KIT)
+    verified = time.perf_counter()
     lines = subprocess.check_output(
         ["cargo", "ui-dev", "--message-format=json"], cwd=pin.VUE
     ).splitlines()
@@ -402,4 +416,13 @@ if __name__ == "__main__":
         for m in map(json.loads, lines)
         if m.get("executable") and m["target"]["name"] == "ruvue"
     ]
-    develop(cli, list(dict.fromkeys(args.packages)), all_targets=args.all_targets)
+    develop(
+        cli,
+        list(dict.fromkeys(args.packages)),
+        all_targets=args.all_targets,
+        library=library,
+        timings={
+            "verify_ms": round((verified - started) * 1000, 2),
+            "compiler_ms": round((time.perf_counter() - verified) * 1000, 2),
+        },
+    )

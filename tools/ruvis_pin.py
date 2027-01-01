@@ -28,11 +28,15 @@ def digest(path):
     return hashlib.sha256(path.read_bytes()).hexdigest()
 
 
-def preparation_inputs(cli):
+def manifests():
     """Identity of build inputs not covered by component dependency selection."""
     files = ["Cargo.toml", "Cargo.lock", ".cargo/config.toml"]
     files.extend(f"{member}/Cargo.toml" for member in WORKSPACE["members"])
-    return dict(cli=digest(cli), inputs={file: digest(ROOT / file) for file in files})
+    return {file: digest(ROOT / file) for file in files}
+
+
+def preparation_inputs(cli):
+    return dict(cli=digest(cli), inputs=manifests())
 
 
 def git_blob(data):
@@ -128,7 +132,7 @@ def metadata(manifest):
                           "--format-version", "1", "--filter-platform", platform))
 
 
-def resolved(graph, renderer=None):
+def _sources(graph, renderer=None):
     # Each generated host has its own manifest and lockfile.
     packages = {}
     checkout = None
@@ -162,7 +166,40 @@ def resolved(graph, renderer=None):
         raise ValueError("Missing Ruvis dependency")
     if "ruvue-runtime" not in vue:
         raise ValueError("Missing Ruvue runtime dependency")
+    return checkout, packages, vue
+
+
+def resolved(graph, renderer=None):
+    checkout, packages, vue = _sources(graph, renderer)
     return dict(**check_checkout(checkout), packages=packages, ruvue_manifests=vue)
+
+
+def verify_development(library):
+    """Validate the same graph and snapshot concurrently, before executing Cargo builds."""
+    from concurrent.futures import ThreadPoolExecutor
+
+    initial = manifests()
+    expected = VUE / "vendor/ruvis"
+    with ThreadPoolExecutor(max_workers=1) as pool:
+        graph = pool.submit(metadata, ROOT / "Cargo.toml")
+        check_checkout(expected)
+        data = graph.result()
+        checkout, _, _ = _sources(data)
+    if checkout != expected:
+        raise ValueError(f"Unexpected development checkout {checkout}")
+    if initial != manifests():
+        raise ValueError("Workspace changed during verification")
+    members = set(data["workspace_members"])
+    packages = {p["id"]: p for p in data["packages"]}
+    package, = [packages[k] for k in members if packages[k]["name"] == library]
+    node = next(n for n in data["resolve"]["nodes"] if n["id"] == package["id"])
+    if any((packages[d["pkg"]]["metadata"] or {}).get("ruvue") is not None for d in node["deps"]):
+        return None
+    path = Path(package["manifest_path"]).resolve(strict=True)
+    rel = path.relative_to(ROOT)
+    return dict(id=package["id"], manifest=str(path), member=rel.parent.as_posix(),
+                version=package["version"], digest=initial[rel.as_posix()],
+                workspace=initial["Cargo.toml"], lock=initial["Cargo.lock"])
 
 
 def check_renderer(renderer):
