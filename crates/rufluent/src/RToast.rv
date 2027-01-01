@@ -20,7 +20,7 @@ fn duration(props: &Props, ctx: &Inject) -> String {
 }
 #[derive(Default)]
 struct State { clip_id: String, item: String, clipped: bool, leaving: bool, limit: String }
-fn natural(root: &ruvue_runtime::app::WebElement) -> Option<String> {
+fn natural(root: &ruvue_runtime::web::Element) -> Option<String> {
     let rect = root.query_selector(".toast").ok()??.get_bounding_client_rect()?;
     Some(format!("{}px",rect.height))
 }

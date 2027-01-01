@@ -43,11 +43,13 @@ for package, checkout in (("ruvue", "Ruvue"), ("ruvue-runtime", "Ruvue")):
     print(package, subprocess.check_output(["git","-C",str(root.parent / checkout),"rev-parse","HEAD"], text=True).strip())
 members = tomllib.loads((root / "Cargo.toml").read_text())["workspace"]["members"]
 kit = "crates/rufluent"
+inputs = ruvis_pin.preparation_inputs(cli)
 selected = None
+previous = scratch / "ruvis-pin.json"
 if options.affected:
-    previous = scratch / "ruvis-pin.json"
-    if not previous.is_file() or json.loads(previous.read_bytes()).get("workspace") != workspace:
-        args.error("A new Ruvis baseline needs a full preparation before --affected.")
+    receipt = json.loads(previous.read_bytes()) if previous.is_file() else {}
+    if receipt.get("workspace") != workspace or any(receipt.get(k) != v for k, v in inputs.items()):
+        args.error("Changed workspace, CLI or Cargo inputs require full preparation before --affected.")
     from style_consumers import impact
     change = impact(root, options.affected)
     if not change["direct"] and not change["packages"]:
@@ -71,6 +73,8 @@ def needs_refresh(member, available):
     return not references or not references.issubset(available)
 
 
+# An interrupted write must not authorize the next partial preparation.
+previous.unlink(missing_ok=True)
 consumers = []
 for member in [kit, *(m for m in members if m != kit)]:
     package = tomllib.loads((root / member / "Cargo.toml").read_text())["package"]
@@ -98,8 +102,8 @@ if selected is not None:
         raise RuntimeError(f"Unresolved generated factory references in {stale}")
     print(f"Verified generated references in {len(consumers)} consumers")
 
-if ruvis_pin.check_renderer(renderer) != workspace:
-    raise RuntimeError("Ruvis changed during preparation")
-(scratch / "ruvis-pin.json").write_text(json.dumps(
-    dict(workspace=workspace, cli=ruvis_pin.digest(cli), consumers=consumers),
+if ruvis_pin.check_renderer(renderer) != workspace or ruvis_pin.preparation_inputs(cli) != inputs:
+    raise RuntimeError("Workspace or compiler changed during preparation")
+previous.write_text(json.dumps(
+    dict(workspace=workspace, **inputs, consumers=consumers),
     indent=2), encoding="utf-8")

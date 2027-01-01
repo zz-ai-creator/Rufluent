@@ -4,7 +4,7 @@ use ruvue_runtime::events::Modifiers;
 pub(crate) fn selected_label(
     owner: &str,
     keys: &[String],
-    rows: &[ruvue_runtime::app::WebElement],
+    rows: &[ruvue_runtime::web::Element],
 ) -> String {
     let prefix = format!("{owner}-");
     rows.iter()

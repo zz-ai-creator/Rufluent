@@ -1,8 +1,21 @@
 # 开发指南
 
+## 日常构建与源码调试
+
+请把三个独立检出目录并排命名为 `Ruvis`、`Ruvue`、`Rufluent`。相对路径指向同组工作树。先在 Ruvue 根目录执行 `cargo ui-dev`，再回 Rufluent 检查固定版本、准备并构建所需示例。
+
+```sh
+python -B tools/ruvis_pin.py --upstream ../Ruvis
+python -B tools/prepare.py ../Ruvue/target/debug/ruvue.exe
+cargo ui-dev -p rufluent-buttons -p rufluent-badges
+cargo ui-debug -p rufluent-buttons
+```
+
+非 Windows 平台省略 .exe。若指定了目标目录，请使用实际 CLI 路径。日常产物在 debug，完整调试符号在 dev-debug。两者使用相同的开发视图。CLI、依赖锁、构建配置或清单变更后，需要全量准备。运行中断后不能复用上轮准备记录。此入口不替代发布与验收。
+
 ## Ruvis 验收基线
 
-`Cargo.toml` 的 `[workspace.metadata.rufluent]` 记录 Ruvue、Ruvis 两个本地主线提交及 Ruvis 源码清单的 SHA-256。工作区和生成宿主统一从 `../Ruvue/vendor/ruvis` 加载渲染器。从相邻的 Ruvue 目录构建 CLI，生成宿主会使用编译 CLI 时的源码路径。采集脚本保留 `git` 作为默认渲染器参数，并清除 `RUVIS_PATH`。显式路径只接受 `../Ruvue/vendor/ruvis/crates/ruvis`。
+`Cargo.toml` 的 `[workspace.metadata.rufluent]` 记录 Ruvue、Ruvis 两个固定提交及 Ruvis 源码清单的 SHA-256。工作区和生成宿主统一从 `../Ruvue/vendor/ruvis` 加载渲染器。从相邻的 Ruvue 目录构建 CLI，生成宿主会使用编译 CLI 时的源码路径。采集脚本保留 `git` 作为默认渲染器参数，并清除 `RUVIS_PATH`。显式路径只接受 `../Ruvue/vendor/ruvis/crates/ruvis`。
 
 运行 `python -B tools/ruvis_pin.py --upstream ../Ruvis`，用锁定的 Cargo 依赖图、清单和两个仓库的 Git 对象核对源码。加 `--host <app.exe>` 可检查生成宿主的独立依赖图和锁文件。Windows 上保留可执行文件旁的 `icudtl.dat`。依赖图本身无法证明旧二进制的来源。
 

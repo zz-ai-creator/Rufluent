@@ -52,7 +52,7 @@ fn props_changed(state: &mut State, ctx: &Inject, tasks: &mut Tasks<State>) {
     }).expect("carousel direction");
 }
 impl State {
-    fn measure(&mut self, track: &ruvue_runtime::app::WebElement,
+    fn measure(&mut self, track: &ruvue_runtime::web::Element,
                mut watches: Option<&mut Vec<ruvue_runtime::app::LayoutObserver>>) {
         use ruvue_runtime::app::ObservationKind;
         let Some(band) = track.get_bounding_client_rect() else { return; };

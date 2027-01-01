@@ -31,7 +31,7 @@ fn leaving(state: &State) -> bool {
 fn settled(state: &State) -> bool {
     state.visible && state.requested && state.limit == "none"
 }
-fn natural_height(body: ruvue_runtime::app::WebElement) -> Option<String> {
+fn natural_height(body: ruvue_runtime::web::Element) -> Option<String> {
     body.scroll_height().map(|height| format!("{height}px"))
 }
 fn props_changed(state: &mut State, ctx: &Inject, tasks: &mut Tasks<State>) {

@@ -11,6 +11,24 @@ import ruvis_pin as pin
 from visual_matrix_test import stub_host
 
 
+class PreparationInputsTest(unittest.TestCase):
+    def test_cargo_inputs_and_compiler_invalidate_partial_preparation(self):
+        with tempfile.TemporaryDirectory() as tmp, patch.object(pin, "ROOT", Path(tmp)), \
+                patch.object(pin, "WORKSPACE", {"members": ["crates/lib"]}):
+            cli = pin.ROOT / "cli"
+            paths = [cli, *(pin.ROOT / name for name in
+                     ("Cargo.toml", "Cargo.lock", ".cargo/config.toml", "crates/lib/Cargo.toml"))]
+            for path in paths:
+                path.parent.mkdir(parents=True, exist_ok=True)
+                path.write_bytes(b"one")
+            identity = pin.preparation_inputs(cli)
+            for path in paths:
+                path.write_bytes(b"two")
+                self.assertNotEqual(identity, pin.preparation_inputs(cli))
+                path.write_bytes(b"one")
+            self.assertEqual(identity, pin.preparation_inputs(cli))
+
+
 class MatrixCaptureTest(unittest.TestCase):
     def setUp(self):
         root = pin.ROOT / "target/rust"

@@ -1,0 +1,11 @@
+[alias]
+ui-dev = "build --locked -p ruvue -p rufluent"
+ui-debug = "build --locked --profile dev-debug -p ruvue -p rufluent"
+
+[profile.dev]
+debug = 0
+incremental = true
+
+[profile.dev-debug]
+inherits = "dev"
+debug = 2

@@ -12,7 +12,7 @@ fn expanded(state: &State) -> bool {
     state.visible && state.requested && state.limit == "none"
 }
 // With display: contents the wrappers have no box. Measure the unclipped rows.
-fn natural_height(group: ruvue_runtime::app::WebElement) -> Option<String> {
+fn natural_height(group: ruvue_runtime::web::Element) -> Option<String> {
     let rows = group.query_selector_all(".navItem").ok()?;
     let first = rows.first()?.get_bounding_client_rect()?;
     let last = rows.last()?.get_bounding_client_rect()?;

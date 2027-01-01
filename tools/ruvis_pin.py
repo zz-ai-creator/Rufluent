@@ -28,6 +28,13 @@ def digest(path):
     return hashlib.sha256(path.read_bytes()).hexdigest()
 
 
+def preparation_inputs(cli):
+    """Identity of build inputs not covered by component dependency selection."""
+    files = ["Cargo.toml", "Cargo.lock", ".cargo/config.toml"]
+    files.extend(f"{member}/Cargo.toml" for member in WORKSPACE["members"])
+    return dict(cli=digest(cli), inputs={file: digest(ROOT / file) for file in files})
+
+
 def git_blob(data):
     return hashlib.sha1(f"blob {len(data)}\0".encode() + data).hexdigest()
 
