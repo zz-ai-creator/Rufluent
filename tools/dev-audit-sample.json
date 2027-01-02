@@ -1,0 +1,935 @@
+{
+  "revisions": {
+    "Rufluent": "9d24bbf",
+    "Ruvue": "2d24ce96",
+    "Ruvis": "a3f65ca"
+  },
+  "daily": [
+    {
+      "case": "initial",
+      "action": "cold",
+      "wall_ms": 81773.55,
+      "verify_ms": 435.68,
+      "cli_ms": 31198.62,
+      "prepare_ms": 13069.72,
+      "build_ms": 36979.23,
+      "smoke_ms": 221.31,
+      "prepared": [
+        "rufluent",
+        "rufluent-buttons",
+        "rufluent-badges"
+      ],
+      "reused": 0,
+      "rustc": 263,
+      "links": 50,
+      "link_ms": 9612.2,
+      "total_mib": 2107.6,
+      "changed_mib": 2103.49,
+      "calls": null,
+      "changed": [
+        "crates/rufluent/target/ruvue/exports.cache",
+        "crates/rufluent/target/ruvue/selected.rs",
+        "tools/dev-host/target/hosts.rs",
+        "crates/rufluent/ruvue-generated/views.rs",
+        "examples/buttons/target/ruvue/dynamic.rs",
+        "examples/buttons/target/ruvue/static.rs",
+        "examples/buttons/target/ruvue/app.rvui",
+        "examples/buttons/target/ruvue/launch.rs",
+        "examples/badges/target/ruvue/dynamic.rs",
+        "examples/badges/target/ruvue/static.rs",
+        "examples/badges/target/ruvue/app.rvui",
+        "examples/badges/target/ruvue/launch.rs"
+      ]
+    },
+    {
+      "case": "idle",
+      "action": "warm",
+      "wall_ms": 868.68,
+      "verify_ms": 377.92,
+      "cli_ms": 293.23,
+      "prepare_ms": 103.46,
+      "build_ms": 1.38,
+      "smoke_ms": 210.99,
+      "prepared": [],
+      "reused": null,
+      "rustc": 0,
+      "links": 0,
+      "link_ms": 0,
+      "total_mib": 2107.6,
+      "changed_mib": 0.02,
+      "calls": [],
+      "changed": []
+    },
+    {
+      "case": "page-css",
+      "action": "edit",
+      "wall_ms": 5313.29,
+      "verify_ms": 361.09,
+      "cli_ms": 292.05,
+      "prepare_ms": 4200.76,
+      "build_ms": 339.15,
+      "smoke_ms": 185.19,
+      "prepared": [
+        "rufluent-buttons"
+      ],
+      "reused": null,
+      "rustc": 0,
+      "links": 0,
+      "link_ms": 0,
+      "total_mib": 2107.6,
+      "changed_mib": 3.51,
+      "calls": [],
+      "changed": [
+        "examples/buttons/target/ruvue/static.rs",
+        "examples/buttons/target/ruvue/app.rvui"
+      ]
+    },
+    {
+      "case": "page-css",
+      "action": "restore",
+      "wall_ms": 5291.21,
+      "verify_ms": 369.18,
+      "cli_ms": 294.39,
+      "prepare_ms": 4182.01,
+      "build_ms": 337.62,
+      "smoke_ms": 188.89,
+      "prepared": [
+        "rufluent-buttons"
+      ],
+      "reused": null,
+      "rustc": 0,
+      "links": 0,
+      "link_ms": 0,
+      "total_mib": 2107.6,
+      "changed_mib": 3.51,
+      "calls": [],
+      "changed": [
+        "examples/buttons/target/ruvue/static.rs",
+        "examples/buttons/target/ruvue/app.rvui"
+      ]
+    },
+    {
+      "case": "component-css",
+      "action": "edit",
+      "wall_ms": 5595.02,
+      "verify_ms": 359.53,
+      "cli_ms": 286.83,
+      "prepare_ms": 4513.84,
+      "build_ms": 339.03,
+      "smoke_ms": 187.57,
+      "prepared": [
+        "rufluent",
+        "rufluent-buttons"
+      ],
+      "reused": 238,
+      "rustc": 0,
+      "links": 0,
+      "link_ms": 0,
+      "total_mib": 2107.6,
+      "changed_mib": 3.51,
+      "calls": [],
+      "changed": [
+        "crates/rufluent/target/ruvue/exports.cache",
+        "examples/buttons/target/ruvue/static.rs",
+        "examples/buttons/target/ruvue/app.rvui"
+      ]
+    },
+    {
+      "case": "component-css",
+      "action": "restore",
+      "wall_ms": 5842.13,
+      "verify_ms": 386.45,
+      "cli_ms": 294.29,
+      "prepare_ms": 4657.93,
+      "build_ms": 341.86,
+      "smoke_ms": 185.98,
+      "prepared": [
+        "rufluent",
+        "rufluent-buttons"
+      ],
+      "reused": 238,
+      "rustc": 0,
+      "links": 0,
+      "link_ms": 0,
+      "total_mib": 2107.6,
+      "changed_mib": 3.51,
+      "calls": [],
+      "changed": [
+        "crates/rufluent/target/ruvue/exports.cache",
+        "examples/buttons/target/ruvue/static.rs",
+        "examples/buttons/target/ruvue/app.rvui"
+      ]
+    },
+    {
+      "case": "page-text",
+      "action": "edit",
+      "wall_ms": 5383.53,
+      "verify_ms": 360.36,
+      "cli_ms": 313.38,
+      "prepare_ms": 4262.22,
+      "build_ms": 351.33,
+      "smoke_ms": 186.8,
+      "prepared": [
+        "rufluent-buttons"
+      ],
+      "reused": null,
+      "rustc": 0,
+      "links": 0,
+      "link_ms": 0,
+      "total_mib": 2107.6,
+      "changed_mib": 3.51,
+      "calls": [],
+      "changed": [
+        "examples/buttons/target/ruvue/static.rs",
+        "examples/buttons/target/ruvue/app.rvui"
+      ]
+    },
+    {
+      "case": "page-text",
+      "action": "restore",
+      "wall_ms": 5499.09,
+      "verify_ms": 367.09,
+      "cli_ms": 292.64,
+      "prepare_ms": 4373.76,
+      "build_ms": 358.13,
+      "smoke_ms": 187.1,
+      "prepared": [
+        "rufluent-buttons"
+      ],
+      "reused": null,
+      "rustc": 0,
+      "links": 0,
+      "link_ms": 0,
+      "total_mib": 2107.6,
+      "changed_mib": 3.51,
+      "calls": [],
+      "changed": [
+        "examples/buttons/target/ruvue/static.rs",
+        "examples/buttons/target/ruvue/app.rvui"
+      ]
+    },
+    {
+      "case": "component-tree",
+      "action": "edit",
+      "wall_ms": 5859.06,
+      "verify_ms": 374.37,
+      "cli_ms": 291.02,
+      "prepare_ms": 4764.35,
+      "build_ms": 325.56,
+      "smoke_ms": 187.16,
+      "prepared": [
+        "rufluent",
+        "rufluent-buttons"
+      ],
+      "reused": 246,
+      "rustc": 0,
+      "links": 0,
+      "link_ms": 0,
+      "total_mib": 2107.61,
+      "changed_mib": 3.51,
+      "calls": [],
+      "changed": [
+        "crates/rufluent/target/ruvue/exports.cache",
+        "examples/buttons/target/ruvue/static.rs",
+        "examples/buttons/target/ruvue/app.rvui"
+      ]
+    },
+    {
+      "case": "component-tree",
+      "action": "restore",
+      "wall_ms": 5583.73,
+      "verify_ms": 362.91,
+      "cli_ms": 286.42,
+      "prepare_ms": 4499.13,
+      "build_ms": 338.84,
+      "smoke_ms": 189.89,
+      "prepared": [
+        "rufluent",
+        "rufluent-buttons"
+      ],
+      "reused": 246,
+      "rustc": 0,
+      "links": 0,
+      "link_ms": 0,
+      "total_mib": 2107.6,
+      "changed_mib": 3.51,
+      "calls": [],
+      "changed": [
+        "crates/rufluent/target/ruvue/exports.cache",
+        "examples/buttons/target/ruvue/static.rs",
+        "examples/buttons/target/ruvue/app.rvui"
+      ]
+    },
+    {
+      "case": "prop",
+      "action": "edit",
+      "wall_ms": 8872.94,
+      "verify_ms": 358.97,
+      "cli_ms": 289.92,
+      "prepare_ms": 4543.67,
+      "build_ms": 3587.69,
+      "smoke_ms": 199.25,
+      "prepared": [
+        "rufluent",
+        "rufluent-buttons"
+      ],
+      "reused": 246,
+      "rustc": 3,
+      "links": 1,
+      "link_ms": 892.6,
+      "total_mib": 2106.33,
+      "changed_mib": 258.93,
+      "calls": [
+        [
+          "rufluent",
+          274.602
+        ],
+        [
+          "rufluent_dev_host",
+          2137.1138
+        ],
+        [
+          "link",
+          892.625
+        ],
+        [
+          "rufluent_buttons",
+          1074.1774
+        ]
+      ],
+      "changed": [
+        "crates/rufluent/target/ruvue/exports.cache",
+        "crates/rufluent/target/ruvue/selected.rs",
+        "tools/dev-host/target/hosts.rs",
+        "crates/rufluent/ruvue-generated/views.rs",
+        "examples/buttons/target/ruvue/dynamic.rs",
+        "examples/buttons/target/ruvue/static.rs",
+        "examples/buttons/target/ruvue/app.rvui",
+        "examples/buttons/target/ruvue/launch.rs"
+      ]
+    },
+    {
+      "case": "prop",
+      "action": "restore",
+      "wall_ms": 8786.29,
+      "verify_ms": 365.37,
+      "cli_ms": 294.76,
+      "prepare_ms": 4463.02,
+      "build_ms": 3553.75,
+      "smoke_ms": 192.87,
+      "prepared": [
+        "rufluent",
+        "rufluent-buttons"
+      ],
+      "reused": 246,
+      "rustc": 3,
+      "links": 1,
+      "link_ms": 883.9,
+      "total_mib": 2106.31,
+      "changed_mib": 258.91,
+      "calls": [
+        [
+          "rufluent",
+          248.5357
+        ],
+        [
+          "rufluent_dev_host",
+          2123.1138
+        ],
+        [
+          "link",
+          883.9292
+        ],
+        [
+          "rufluent_buttons",
+          1062.9172
+        ]
+      ],
+      "changed": [
+        "crates/rufluent/target/ruvue/exports.cache",
+        "crates/rufluent/target/ruvue/selected.rs",
+        "tools/dev-host/target/hosts.rs",
+        "crates/rufluent/ruvue-generated/views.rs",
+        "examples/buttons/target/ruvue/dynamic.rs",
+        "examples/buttons/target/ruvue/static.rs",
+        "examples/buttons/target/ruvue/app.rvui",
+        "examples/buttons/target/ruvue/launch.rs"
+      ]
+    }
+  ],
+  "prepare_probe": [
+    {
+      "key": "page-css",
+      "us": {
+        "graph": 377932,
+        "compiler": 2220415,
+        "checks": 30,
+        "dynamic": 676792,
+        "static": 716269,
+        "specialize": 1881,
+        "io": 4501
+      },
+      "wall_ms": 4056.2949999948614
+    },
+    {
+      "key": "component-css",
+      "us": {
+        "graph": 366866,
+        "compiler": 2104909,
+        "checks": 26,
+        "dynamic": 638744,
+        "static": 660836,
+        "specialize": 1787,
+        "io": 3827
+      },
+      "wall_ms": 3828.9643000025535
+    },
+    {
+      "key": "page-text",
+      "us": {
+        "graph": 366884,
+        "compiler": 2272969,
+        "checks": 27,
+        "dynamic": 646728,
+        "static": 632821,
+        "specialize": 1884,
+        "io": 3630
+      },
+      "wall_ms": 3979.406699996616
+    },
+    {
+      "key": "component-tree",
+      "us": {
+        "graph": 364537,
+        "compiler": 2380949,
+        "checks": 30,
+        "dynamic": 682982,
+        "static": 633439,
+        "specialize": 1636,
+        "io": 3547
+      },
+      "wall_ms": 4122.637000000395
+    },
+    {
+      "key": "prop",
+      "us": {
+        "graph": 366980,
+        "compiler": 2195966,
+        "checks": 26,
+        "dynamic": 667397,
+        "static": 620126,
+        "specialize": 1723,
+        "io": 3624
+      },
+      "wall_ms": 3908.337799999572
+    }
+  ],
+  "watch_cold": {
+    "key": "start",
+    "ms": 40509.1535,
+    "pid": 16552,
+    "rustc": 141,
+    "links": 26
+  },
+  "watch_mib": 1343.49,
+  "watch": [
+    {
+      "key": "start",
+      "ms": 4609.5042,
+      "calls": [],
+      "pid": 20452
+    },
+    {
+      "key": "scan",
+      "ms": 2400.7538,
+      "info": {
+        "accepted": true,
+        "ack_us": 0,
+        "bytes": 0,
+        "changes": {
+          "causes": [
+            "component",
+            "index",
+            "style"
+          ],
+          "indexes": true,
+          "reset": true
+        },
+        "compare_us": 2610,
+        "compile_us": 2138534,
+        "encode_us": 0,
+        "full_bytes": 2170374,
+        "host_us": 273,
+        "local": false,
+        "lower": {
+          "budget_exceeded": false,
+          "computed": 113,
+          "finish_us": 4448,
+          "frontend_us": 117926,
+          "reused": 0,
+          "reused_paints": 0,
+          "styles_us": 2015502
+        },
+        "revision": 0,
+        "scan_us": 19082,
+        "sent": false,
+        "snapshot": false,
+        "view_us": 363453
+      },
+      "calls": []
+    },
+    {
+      "key": "page-css",
+      "action": "edit",
+      "present_ms": 2574.3166,
+      "receipt_ms": 2574.6213,
+      "info": {
+        "accepted": true,
+        "ack_us": 2746,
+        "bytes": 190,
+        "changes": {
+          "causes": [
+            "component"
+          ],
+          "indexes": false,
+          "reset": false
+        },
+        "compare_us": 906,
+        "compile_us": 2160429,
+        "encode_us": 0,
+        "full_bytes": 2170374,
+        "host_us": 229,
+        "local": true,
+        "lower": {
+          "budget_exceeded": false,
+          "computed": 112,
+          "finish_us": 4317,
+          "frontend_us": 107379,
+          "reused": 1,
+          "reused_paints": 0,
+          "styles_us": 2048084
+        },
+        "revision": 1,
+        "scan_us": 321,
+        "sent": true,
+        "snapshot": false,
+        "view_us": 375945
+      },
+      "calls": [],
+      "host": {
+        "bytes": 190,
+        "decode_us": 103,
+        "trial_us": 471,
+        "apply_us": 1682,
+        "prior_refs": 0,
+        "reused": 138,
+        "mounted": 138,
+        "clocks": 0,
+        "local_writes": 1
+      }
+    },
+    {
+      "key": "page-css",
+      "action": "restore",
+      "present_ms": 2477.7704,
+      "receipt_ms": 2477.8782,
+      "info": {
+        "accepted": true,
+        "ack_us": 2718,
+        "bytes": 190,
+        "changes": {
+          "causes": [
+            "component"
+          ],
+          "indexes": false,
+          "reset": false
+        },
+        "compare_us": 853,
+        "compile_us": 2087897,
+        "encode_us": 0,
+        "full_bytes": 2170374,
+        "host_us": 217,
+        "local": true,
+        "lower": {
+          "budget_exceeded": false,
+          "computed": 112,
+          "finish_us": 4017,
+          "frontend_us": 106437,
+          "reused": 1,
+          "reused_paints": 0,
+          "styles_us": 1976763
+        },
+        "revision": 2,
+        "scan_us": 312,
+        "sent": true,
+        "snapshot": false,
+        "view_us": 352525
+      },
+      "calls": [],
+      "host": {
+        "bytes": 190,
+        "decode_us": 64,
+        "trial_us": 428,
+        "apply_us": 1640,
+        "prior_refs": 0,
+        "reused": 138,
+        "mounted": 138,
+        "clocks": 0,
+        "local_writes": 1
+      }
+    },
+    {
+      "key": "component-css",
+      "action": "edit",
+      "present_ms": 3257.6927,
+      "receipt_ms": 3257.901,
+      "info": {
+        "accepted": true,
+        "ack_us": 223074,
+        "bytes": 2170374,
+        "changes": {
+          "causes": [
+            "style"
+          ],
+          "indexes": false,
+          "reset": false
+        },
+        "compare_us": 481,
+        "compile_us": 2117789,
+        "encode_us": 481215,
+        "full_bytes": 2170374,
+        "host_us": 279,
+        "local": false,
+        "lower": {
+          "budget_exceeded": false,
+          "computed": 105,
+          "finish_us": 5094,
+          "frontend_us": 108443,
+          "reused": 8,
+          "reused_paints": 14,
+          "styles_us": 2003532
+        },
+        "revision": 3,
+        "scan_us": 304,
+        "sent": true,
+        "snapshot": true,
+        "view_us": 395527
+      },
+      "calls": [],
+      "host": {
+        "bytes": 2170374,
+        "decode_us": 68305,
+        "trial_us": 70866,
+        "apply_us": 73120,
+        "prior_refs": 0,
+        "reused": 138,
+        "mounted": 138,
+        "clocks": 0
+      }
+    },
+    {
+      "key": "component-css",
+      "action": "restore",
+      "present_ms": 3161.1723,
+      "receipt_ms": 3161.4456,
+      "info": {
+        "accepted": true,
+        "ack_us": 218228,
+        "bytes": 2170374,
+        "changes": {
+          "causes": [
+            "style"
+          ],
+          "indexes": false,
+          "reset": false
+        },
+        "compare_us": 445,
+        "compile_us": 2105757,
+        "encode_us": 449693,
+        "full_bytes": 2170374,
+        "host_us": 206,
+        "local": false,
+        "lower": {
+          "budget_exceeded": false,
+          "computed": 105,
+          "finish_us": 4497,
+          "frontend_us": 106587,
+          "reused": 8,
+          "reused_paints": 14,
+          "styles_us": 1994006
+        },
+        "revision": 4,
+        "scan_us": 278,
+        "sent": true,
+        "snapshot": true,
+        "view_us": 354606
+      },
+      "calls": [],
+      "host": {
+        "bytes": 2170374,
+        "decode_us": 67950,
+        "trial_us": 70796,
+        "apply_us": 69328,
+        "prior_refs": 0,
+        "reused": 138,
+        "mounted": 138,
+        "clocks": 0
+      }
+    },
+    {
+      "key": "page-text",
+      "action": "edit",
+      "present_ms": 3316.3558,
+      "receipt_ms": 3316.2174,
+      "info": {
+        "accepted": true,
+        "ack_us": 226946,
+        "bytes": 2170377,
+        "changes": {
+          "causes": [
+            "component"
+          ],
+          "indexes": false,
+          "reset": false
+        },
+        "compare_us": 8,
+        "compile_us": 2225819,
+        "encode_us": 472088,
+        "full_bytes": 2170377,
+        "host_us": 229,
+        "local": false,
+        "lower": {
+          "budget_exceeded": false,
+          "computed": 112,
+          "finish_us": 4016,
+          "frontend_us": 107975,
+          "reused": 1,
+          "reused_paints": 0,
+          "styles_us": 2113205
+        },
+        "revision": 5,
+        "scan_us": 303,
+        "sent": true,
+        "snapshot": true,
+        "view_us": 380465
+      },
+      "calls": [],
+      "host": {
+        "bytes": 2170377,
+        "decode_us": 70733,
+        "trial_us": 72036,
+        "apply_us": 73090,
+        "prior_refs": 0,
+        "reused": 138,
+        "mounted": 138,
+        "clocks": 0
+      }
+    },
+    {
+      "key": "page-text",
+      "action": "restore",
+      "present_ms": 3285.4441,
+      "receipt_ms": 3285.455,
+      "info": {
+        "accepted": true,
+        "ack_us": 218808,
+        "bytes": 2170374,
+        "changes": {
+          "causes": [
+            "component"
+          ],
+          "indexes": false,
+          "reset": false
+        },
+        "compare_us": 12,
+        "compile_us": 2151242,
+        "encode_us": 511350,
+        "full_bytes": 2170374,
+        "host_us": 235,
+        "local": false,
+        "lower": {
+          "budget_exceeded": false,
+          "computed": 112,
+          "finish_us": 4397,
+          "frontend_us": 106631,
+          "reused": 1,
+          "reused_paints": 0,
+          "styles_us": 2039575
+        },
+        "revision": 6,
+        "scan_us": 345,
+        "sent": true,
+        "snapshot": true,
+        "view_us": 393073
+      },
+      "calls": [],
+      "host": {
+        "bytes": 2170374,
+        "decode_us": 67371,
+        "trial_us": 69939,
+        "apply_us": 70982,
+        "prior_refs": 0,
+        "reused": 138,
+        "mounted": 138,
+        "clocks": 0
+      }
+    },
+    {
+      "key": "component-tree",
+      "action": "edit",
+      "present_ms": 1931.5685,
+      "receipt_ms": 1931.8127,
+      "info": {
+        "accepted": true,
+        "ack_us": 237501,
+        "bytes": 2171514,
+        "changes": {
+          "causes": [
+            "component"
+          ],
+          "indexes": false,
+          "reset": false
+        },
+        "compare_us": 8,
+        "compile_us": 1067243,
+        "encode_us": 450584,
+        "full_bytes": 2171514,
+        "host_us": 204,
+        "local": false,
+        "lower": {
+          "budget_exceeded": false,
+          "computed": 75,
+          "finish_us": 3760,
+          "frontend_us": 108259,
+          "reused": 38,
+          "reused_paints": 2708,
+          "styles_us": 954588
+        },
+        "revision": 7,
+        "scan_us": 327,
+        "sent": true,
+        "snapshot": true,
+        "view_us": 115762
+      },
+      "calls": [],
+      "host": {
+        "bytes": 2171514,
+        "decode_us": 67360,
+        "trial_us": 70129,
+        "apply_us": 89871,
+        "prior_refs": 0,
+        "reused": 78,
+        "mounted": 138,
+        "clocks": 0
+      }
+    },
+    {
+      "key": "component-tree",
+      "action": "restore",
+      "present_ms": 1726.3613,
+      "receipt_ms": 1725.8314,
+      "info": {
+        "accepted": true,
+        "ack_us": 229684,
+        "bytes": 2170374,
+        "changes": {
+          "causes": [
+            "component"
+          ],
+          "indexes": false,
+          "reset": false
+        },
+        "compare_us": 11,
+        "compile_us": 840501,
+        "encode_us": 472745,
+        "full_bytes": 2170374,
+        "host_us": 211,
+        "local": false,
+        "lower": {
+          "budget_exceeded": false,
+          "computed": 75,
+          "finish_us": 3767,
+          "frontend_us": 109806,
+          "reused": 38,
+          "reused_paints": 2708,
+          "styles_us": 726310
+        },
+        "revision": 8,
+        "scan_us": 289,
+        "sent": true,
+        "snapshot": true,
+        "view_us": 121855
+      },
+      "calls": [],
+      "host": {
+        "bytes": 2170374,
+        "decode_us": 71514,
+        "trial_us": 70970,
+        "apply_us": 76886,
+        "prior_refs": 0,
+        "reused": 78,
+        "mounted": 138,
+        "clocks": 0
+      }
+    },
+    {
+      "key": "prop",
+      "action": "edit",
+      "present_ms": null,
+      "receipt_ms": 818.5103,
+      "info": {
+        "accepted": false,
+        "changes": {
+          "causes": [
+            "component"
+          ],
+          "indexes": false,
+          "reset": false
+        },
+        "elapsed_us": 816145,
+        "failed": "restart"
+      },
+      "calls": []
+    },
+    {
+      "key": "prop",
+      "action": "restore",
+      "present_ms": null,
+      "receipt_ms": 2579.5906,
+      "info": {
+        "accepted": true,
+        "ack_us": 0,
+        "bytes": 0,
+        "changes": {
+          "causes": [
+            "component",
+            "retry"
+          ],
+          "indexes": true,
+          "reset": true
+        },
+        "compare_us": 2505,
+        "compile_us": 2177845,
+        "encode_us": 0,
+        "full_bytes": 2170374,
+        "host_us": 240,
+        "local": false,
+        "lower": {
+          "budget_exceeded": false,
+          "computed": 113,
+          "finish_us": 3849,
+          "frontend_us": 108451,
+          "reused": 0,
+          "reused_paints": 0,
+          "styles_us": 2064911
+        },
+        "revision": 8,
+        "scan_us": 19147,
+        "sent": false,
+        "snapshot": false,
+        "view_us": 376180
+      },
+      "calls": []
+    }
+  ]
+}
