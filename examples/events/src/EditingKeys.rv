@@ -1,5 +1,4 @@
-<template>
-  <window title="Preedit keyboard events" width="600px" height="360px">
+<template title="Preedit keyboard events" width="600px" height="360px">
     <div id="form" class="form" @keydown="bubble" @keyup="bubble">
       <RInput id="name-field" input-id="name" label="Name" v-model="name"
         @keydown="observe" @keyup="observe"/>
@@ -8,7 +7,6 @@
       <text>Keys {{ trace }}.</text>
       <text>Model {{ name }}|{{ memo }}.</text>
     </div>
-  </window>
 </template>
 <script lang="rust">
 use rufluent::views::{RInput, RTextarea};

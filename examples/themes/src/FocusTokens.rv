@@ -1,5 +1,4 @@
-<template>
-  <window width="1000px" height="540px" title="Focus token">
+<template width="1000px" height="540px" title="Focus token">
     <RFluentProvider>
       <div class="panel" :class="{ custom: custom }">
         <div class="column">
@@ -41,7 +40,6 @@
         </RToaster>
       </div>
     </RFluentProvider>
-  </window>
 </template>
 <script lang="rust">
 use rufluent::views::{

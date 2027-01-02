@@ -1,5 +1,4 @@
-<template>
-  <window title="Toast and message bar direction" width="988px" height="854px">
+<template title="Toast and message bar direction" width="988px" height="854px">
     <RFluentProvider class="page">
       <div class="toolbar"><RButton @click="reverse()">Reverse</RButton></div>
       <RFluentProvider class="samples" :dir="rtl ? 'rtl' : 'ltr'">
@@ -8,7 +7,6 @@
         <div dir="rtl"><NoticeColumn/></div>
       </RFluentProvider>
     </RFluentProvider>
-  </window>
 </template>
 <script lang="rust">
 use rufluent::views::{RButton, RFluentProvider};

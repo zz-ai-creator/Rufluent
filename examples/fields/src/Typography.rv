@@ -1,5 +1,4 @@
-<template>
-  <window title="Form typography" width="628px" height="430px">
+<template title="Form typography" width="628px" height="430px">
     <RFluentProvider class="page">
       <RFluentProvider class="column">
         <RField label="Format" hint="Choose one">
@@ -62,7 +61,6 @@
         <div class="row"><RLink>Details</RLink></div>
       </RFluentProvider>
     </RFluentProvider>
-  </window>
 </template>
 <script lang="rust">
 use rufluent::views::{RFluentProvider, RField, RSelect, RLink, RTagPicker,

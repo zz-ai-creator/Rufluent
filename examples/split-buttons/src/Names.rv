@@ -1,5 +1,4 @@
-<template>
-  <window title="Split button names" width="320px" height="200px">
+<template title="Split button names" width="320px" height="200px">
     <div class="stack">
       <RSplitButton @primary-click="publish" @menu-click="options">Publish</RSplitButton>
       <RSplitButton>Download</RSplitButton>
@@ -8,7 +7,6 @@
       </RSplitButton>
       <span>Source {{ history }}.</span>
     </div>
-  </window>
 </template>
 <script lang="rust">
 use rufluent::views::RSplitButton;

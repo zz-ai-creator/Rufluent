@@ -8,6 +8,7 @@ import sys
 import tempfile
 
 from PIL import Image, ImageChops
+from context_matrix import themed_source
 
 if not __debug__:
     raise RuntimeError("Enable assertions")
@@ -157,36 +158,47 @@ for theme in ("light", "dark"):
     for scale in (1, 2):
         key = f"{theme}-{scale}"
         plans[key] = replay(key, theme, scale)
-matrix = out / "matrix.json"
 if args.recheck:
     original = read(capture / "report.json")
     assert original["cli"] == digest(cli) and original["reference"] == ref.name
-    assert read(capture / matrix.name) == jobs
-    trace = read(capture / "trace.json")
-    assert trace["ok"]
-else:
-    matrix.write_text(json.dumps(jobs, indent=2), encoding="utf-8")
-    proc = ruvis_pin.run_matrix(cli, renderer, "rufluent-providers", matrix,
-                                out / "trace.json", "examples/providers/src/Announce.rv")
-    (out / "stderr.log").write_bytes(proc.stderr)
-    trace = json.loads(proc.stdout)
-    assert proc.returncode == 0 and trace["ok"], str(trace.get("diagnostics", ""))[:500]
-assert [c["id"] for c in trace["cases"]] == list(plans)
+
+# Older receipts used system themes. New captures reproduce the React page's
+# light document with a named theme on the provider.
+legacy = args.recheck and (capture / "matrix.json").exists()
+paths, cases = [], []
+for mode in ([""] if legacy else ["light", "dark"]):
+    prefix = mode + "-" if mode else ""
+    matrix = capture / (prefix + "matrix.json")
+    trace = capture / (prefix + "trace.json")
+    batch = jobs if legacy else [dict(j, theme="light") for j in jobs if j["theme"] == mode]
+    if args.recheck:
+        assert read(matrix) == batch
+    else:
+        source = themed_source(Path("examples/providers/src/Announce.rv"), mode,
+                               ["Sender.rv"], root=b'<RFluentProvider class="stack">')
+        matrix.write_text(json.dumps(batch, indent=2), encoding="utf-8")
+        proc = ruvis_pin.run_matrix(cli, renderer, "rufluent-providers", matrix, trace, source)
+        (out / (prefix + "stderr.log")).write_bytes(proc.stderr)
+        proc.check_returncode()
+    data = read(trace)
+    assert data["ok"]
+    cases.extend(data["cases"])
+    paths.extend([trace, matrix])
+    pin = trace.with_suffix(".pin.json")
+    if not legacy or pin.exists():
+        ruvis_pin.check_record(pin, trace)
+        paths.append(pin)
+assert [c["id"] for c in cases] == list(plans)
 report = dict(cli=digest(cli), reference=ref.name, cases={}, issues=[])
-for case in trace["cases"]:
+for case in cases:
     assert not case["exitCode"]
     compare(case["id"], case["result"])
 # Old captures have only a report. New ones also bind the raw inputs.
 receipt = capture / "inputs.json"
 if not args.recheck or receipt.exists():
-    paths = [capture / "trace.json", capture / "matrix.json"]
     for key in plans:
         paths.extend([capture / f"{key}.json", ref / f"{key}.json"])
         paths.extend(capture / f"{key}-{stage}.png" for stage in stages)
-    pin = capture / "trace.pin.json"
-    if pin.exists():
-        ruvis_pin.check_record(pin, capture / "trace.json")
-        paths.append(pin)
     inputs = dict(renderer=ruvis_pin.renderer_id(renderer), cli=digest(cli),
                   files={str(path.resolve()): digest(path) for path in paths})
     if args.recheck:

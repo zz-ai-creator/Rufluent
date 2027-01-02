@@ -1,5 +1,4 @@
-<template>
-  <window width="848px" height="312px" title="Choose several colors">
+<template width="848px" height="312px" title="Choose several colors">
     <RFluentProvider>
       <div class="page">
         <div class="row">
@@ -29,7 +28,6 @@
         <span class="log">History <span>{{ history }}</span>. Model <span>{{ model }}</span>.</span>
       </div>
     </RFluentProvider>
-  </window>
 </template>
 <script lang="rust">
 use rufluent::views::{RButton,RCombobox,RFluentProvider,ROption};

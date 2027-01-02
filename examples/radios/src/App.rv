@@ -1,5 +1,4 @@
-<template>
-  <window title="Radio groups" width="400px" height="440px">
+<template title="Radio groups" width="400px" height="440px">
     <RFluentProvider class="page">
       <div class="groups" @change="observe">
         <RRadioGroup name="format" aria-label="Format" default-value="pdf" :required="true">
@@ -24,7 +23,6 @@
         <span>{{ status }}</span>
       </div>
     </RFluentProvider>
-  </window>
 </template>
 <script lang="rust">
 use rufluent::views::{RFluentProvider, RRadio, RRadioGroup};
@@ -45,7 +43,7 @@ impl State {
 }
 </script>
 <style scoped>
-.page { height: 100%; }
+.page { height: 100vh; }
 .groups {
   display: flex;
   flex-direction: column;

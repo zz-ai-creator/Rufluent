@@ -1,5 +1,4 @@
-<template>
-  <window title="Dialog" width="800px" height="520px">
+<template title="Dialog" width="800px" height="520px">
     <div class="page">
       <RDialog @open-change="record">
         <template #trigger>Open report</template>
@@ -17,7 +16,6 @@
       <RButton>After</RButton>
       <span>Log {{ log }}.</span>
     </div>
-  </window>
 </template>
 <script lang="rust">
 use rufluent::views::{RButton, RDialog, RDialogSurface, RDialogBody, RDialogTitle, RDialogContent, RDialogActions, RDialogTrigger};

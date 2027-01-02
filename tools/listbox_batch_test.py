@@ -190,7 +190,7 @@ class ListboxReviewTest(unittest.TestCase):
             return CompletedProcess(cmd, 0, json.dumps(data).encode(), b"")
 
         fixture = self.make("controlled", receipt=True)
-        options = [str(cli), "git", str(self.web), "--controlled"]
+        options = [str(cli), "git", str(self.web), "--controlled", "--system-theme"]
         with chdir(self.base), redirect_stdout(io.StringIO()) as out:
             Path("target/rust").mkdir(parents=True)
             with (

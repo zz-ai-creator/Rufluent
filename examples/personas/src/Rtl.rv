@@ -1,5 +1,4 @@
-<template>
-  <window title="Personas" width="1100px" height="768px">
+<template title="Personas" width="1100px" height="768px">
     <div class="page">
       <div class="row">
         <div class="cell" dir="rtl">
@@ -254,7 +253,6 @@
         </div>
       </div>
     </div>
-  </window>
 </template>
 <script lang="rust">
 use rufluent::views::RPersona;

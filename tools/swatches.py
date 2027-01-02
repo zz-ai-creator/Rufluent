@@ -146,7 +146,7 @@ source = Path("examples/swatches/src") / ((entry or "App") + ".rv")
 captures = []
 for theme in ("light", "dark"):
     group = [job for job in jobs if job["id"].startswith(theme+"-")]
-    captures.extend(run(group, theme+"-matrix", themed_source(source, theme)))
+    captures.extend(run(group, theme+"-matrix", themed_source(source, theme, ["bands.svg"] if media else [])))
 for job, steps in zip(jobs, captures, strict=True):
     compare(job["id"], job["scale"], steps)
 sys.exit(int(bool(report["issues"])))

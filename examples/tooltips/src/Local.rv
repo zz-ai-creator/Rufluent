@@ -1,5 +1,4 @@
-<template>
-  <window title="Local" width="480px" height="320px">
+<template title="Local" width="480px" height="320px">
     <div class="page">
       <div class="row">
         <RTooltip relationship="description" content="Save changes" :show-delay="80" :hide-delay="120"
@@ -10,7 +9,6 @@
       </div>
       <span>Log {{ log }}.</span>
     </div>
-  </window>
 </template>
 <script lang="rust">
 use rufluent::views::{RButton, RTooltip};

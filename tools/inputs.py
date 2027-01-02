@@ -26,6 +26,9 @@ if args.recheck:
     argv.extend(["--recheck", str(args.recheck)])
 matrix = VisualMatrix(suite, argv)
 root, reference, report = matrix.root, matrix.args.reference, matrix.report
+# stable.cjs waits for finite transitions. Preserve the original clock for archived traces.
+settle = not args.recheck or any("advanceMs" in action for action in
+                                 json.loads((root / "light-1.json").read_bytes()))
 plans = []
 
 
@@ -75,6 +78,8 @@ for key in ("light-1","light-2","dark-1","dark-2"):
                     value.replace("\n", "/") + "|" for _, value in state["events"])
         if state["events"]:
             steps.append({"assertVisible":"".join(value.replace("\n","/")+"|" for _,value in state["events"])})
+        if settle:
+            steps.append({"advanceMs": 300})
         steps.append({"screenshot":(root/f"{key}-{name}.png").as_posix()})
         steps.extend({"inspect":r["label"]} for r in state["rows"])
 

@@ -1,5 +1,4 @@
-<template>
-  <window width="400px" height="384px" title="Navigation footers">
+<template width="400px" height="384px" title="Navigation footers">
     <RFluentProvider>
       <div class="rails">
         <nav aria-label="Navigation separator" class="rail">
@@ -22,7 +21,6 @@
         </nav>
       </div>
     </RFluentProvider>
-  </window>
 </template>
 <script lang="rust">
 use rufluent::views::{RDivider, RFluentProvider, RNav, RNavDivider, RNavItem};

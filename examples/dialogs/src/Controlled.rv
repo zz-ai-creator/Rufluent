@@ -1,5 +1,4 @@
-<template>
-  <window title="Controlled" width="800px" height="520px">
+<template title="Controlled" width="800px" height="520px">
     <div class="page">
       <RDialog :open="shown" @update:open="update" @open-change="record">
         <template #trigger>Open</template>
@@ -16,7 +15,6 @@
       <RButton @click="allow()">Allow</RButton>
       <span>Log {{ log }}.</span>
     </div>
-  </window>
 </template>
 <script lang="rust">
 use rufluent::views::{RButton, RDialog, RDialogSurface, RDialogBody, RDialogTitle, RDialogActions, RDialogTrigger};

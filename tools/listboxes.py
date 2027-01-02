@@ -5,6 +5,7 @@ from pathlib import Path
 
 from PIL import Image, ImageChops
 
+from context_matrix import themed_source
 from gallery_regions import collect
 from visual_archive import unique
 from visual_matrix import VisualMatrix, digest
@@ -137,6 +138,8 @@ def main(argv=None):
     parser.add_argument("renderer")
     parser.add_argument("reference")
     parser.add_argument("--controlled", action="store_true")
+    parser.add_argument("--system-theme", action="store_true",
+                        help="Use OS appearance for the whole document (legacy matrix)")
     parser.add_argument("--recheck", type=Path, help="Recheck a VisualMatrix receipt. For older data use listbox_batch.py.")
     args = parser.parse_args(argv)
     root = Path.cwd() / "target/rust"
@@ -146,16 +149,33 @@ def main(argv=None):
     options = [args.cli, args.renderer, args.reference]
     if args.recheck:
         options.extend(["--recheck", str(args.recheck)])
+        provider = read(args.recheck / "report.json").get("providerTheme")
+        if provider and args.system_theme:
+            parser.error("A provider receipt cannot be rechecked as a system theme")
+        return run(args, options, provider)
+    if args.system_theme:
+        return run(args, options, None)
+    # React mounts the themed Provider in a light document. Keep one
+    # verified source and receipt per theme, including both scale factors.
+    return max(run(args, options, theme) for theme in ("light", "dark"))
+
+
+def run(args, options, provider):
     matrix = VisualMatrix("listboxes", options)
     variant = "controlled" if args.controlled else "default"
     entry = Path("examples/listboxes/src/Controlled.rv") if args.controlled else None
     reference = matrix.args.reference
     profiles = list(plan(reference, matrix.root))
+    if provider is not None:
+        entry = Path(themed_source(entry or Path("examples/listboxes/src/App.rv"), provider))
+        profiles = [row for row in profiles if row[1] == provider]
+        assert len(profiles) == 2
+        matrix.report["providerTheme"] = provider
     matrix.report["reference"] = {key: digest(reference / f"{key}.json") for key, *_ in profiles}
     if args.recheck:
         assert read(matrix.root / "report.json")["reference"] == matrix.report["reference"]
     for key, theme, scale, _, commands in profiles:
-        matrix.add(key, theme, scale, commands, "reduce")
+        matrix.add(key, "light" if provider else theme, scale, commands, "reduce")
     results = matrix.run(source=entry)
     if args.controlled and args.recheck:
         alias = matrix.root / "matrix.trace.json"

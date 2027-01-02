@@ -1,5 +1,4 @@
-<template>
-  <window title="Scrolling popovers" width="600px" height="400px">
+<template title="Scrolling popovers" width="600px" height="400px">
     <RFluentProvider class="page">
       <div class="pane">
         <RFluentProvider class="track" dir="ltr">
@@ -18,7 +17,6 @@
         </RFluentProvider>
       </div>
     </RFluentProvider>
-  </window>
 </template>
 <script lang="rust">
 use rufluent::views::{RButton, RFluentProvider, RPopover};

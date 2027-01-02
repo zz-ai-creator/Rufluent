@@ -1,5 +1,4 @@
-<template>
-  <window title="Spin binding precision" width="600px" height="600px">
+<template title="Spin binding precision" width="600px" height="600px">
     <RFluentProvider class="stack">
       <RSpinButton label="Rejected" input-id="Rejected" text-commit :value="1.25" :min="1" :max="9" :step="1" :precision="0"
         @update:value="reject" @update:display-value="reject_text"/>
@@ -24,7 +23,6 @@
       <text>Rewritten {{ rewritten }}.</text>
       <text>Requests {{ requests }}.</text>
     </RFluentProvider>
-  </window>
 </template>
 <script lang="rust">
 use rufluent::views::{RFluentProvider, RSpinButton};

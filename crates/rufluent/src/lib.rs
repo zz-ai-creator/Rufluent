@@ -3,6 +3,7 @@
 //! Prepare the Rust views before building this crate.
 
 pub mod announcement;
+pub mod window_theme;
 
 pub mod presence;
 

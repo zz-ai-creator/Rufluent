@@ -1,5 +1,4 @@
-<template>
-  <window title="Surface colors" width="928px" height="510px">
+<template title="Surface colors" width="928px" height="510px">
     <RFluentProvider>
       <div class="page" :class="{ custom: custom }">
         <div class="actions">
@@ -39,7 +38,6 @@
         </ROverlayDrawer>
       </div>
     </RFluentProvider>
-  </window>
 </template>
 <script lang="rust">
 use rufluent::views::{

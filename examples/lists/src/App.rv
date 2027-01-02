@@ -1,5 +1,4 @@
-<template>
-  <window width="480px" height="440px" title="Lists">
+<template width="480px" height="440px" title="Lists">
     <RFluentProvider>
       <div class="page">
         <RButton class="bookend">Before</RButton>
@@ -21,7 +20,6 @@
         <span>History {{ history }}.</span>
       </div>
     </RFluentProvider>
-  </window>
 </template>
 <script lang="rust">
 use rufluent::views::{RButton,RFluentProvider,RList,RListItem};

@@ -1,5 +1,4 @@
-<template>
-  <window title="Combobox replacement" width="620px" height="520px">
+<template title="Combobox replacement" width="620px" height="520px">
     <RFluentProvider>
       <div class="page" @input="typed" @change="changed" @focusin="focused" @focusout="focused" @keyup="released">
         <div class="modes">
@@ -25,7 +24,6 @@
         <span>Preedit {{ range }}.</span>
       </div>
     </RFluentProvider>
-  </window>
 </template>
 <script lang="rust">
 use rufluent::views::{RButton, RCombobox, RFluentProvider, ROption};

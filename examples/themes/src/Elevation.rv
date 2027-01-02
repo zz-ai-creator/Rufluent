@@ -1,5 +1,4 @@
-<template>
-  <window title="Elevation" width="576px" height="352px">
+<template title="Elevation" width="576px" height="352px">
     <RFluentProvider class="surface">
       <RButton @click="toggle()">Change palette</RButton>
       <div class="stack" :class="{ custom: custom }">
@@ -31,7 +30,6 @@
         </div>
       </div>
     </RFluentProvider>
-  </window>
 </template>
 <script lang="rust">
 use rufluent::views::{

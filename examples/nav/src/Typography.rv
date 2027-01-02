@@ -1,5 +1,4 @@
-<template>
-  <window title="Navigation typography" width="692px" height="508px">
+<template title="Navigation typography" width="692px" height="508px">
     <RFluentProvider class="page">
       <RFluentProvider class="column">
         <RNav default-selected-value="home">
@@ -38,7 +37,6 @@
         </RAccordion>
       </RFluentProvider>
     </RFluentProvider>
-  </window>
 </template>
 <script lang="rust">
 use rufluent::views::{RFluentProvider, RNav, RAppItemStatic, RAppItem, RNavItem, RMenuList, RMenuItem,

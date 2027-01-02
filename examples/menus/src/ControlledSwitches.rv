@@ -1,5 +1,4 @@
-<template>
-  <window title="Controlled menu" width="520px" height="340px">
+<template title="Controlled menu" width="520px" height="340px">
     <div class="page">
       <RMenu :checked-values="selection" @checked-value-change="record">
         <template #trigger>View</template>
@@ -17,7 +16,6 @@
       </RMenu>
       <span>Log {{ log }}.</span>
     </div>
-  </window>
 </template>
 <script lang="rust">
 use rufluent::views::{RMenu, RMenuList, RMenuItemSwitch, RMenuItemRadio};

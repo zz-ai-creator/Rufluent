@@ -1,5 +1,4 @@
-<template>
-  <window title="Star contexts" width="580px" height="360px">
+<template title="Star contexts" width="580px" height="360px">
     <RFluentProvider>
       <div class="demo">
         <RButton @click="toggle()">Change mode</RButton>
@@ -20,7 +19,6 @@
         <RButton>After</RButton>
       </div>
     </RFluentProvider>
-  </window>
 </template>
 <script lang="rust">
 use rufluent::views::{RFluentProvider,RRatingItem,RRatingItemProvider,RButton};

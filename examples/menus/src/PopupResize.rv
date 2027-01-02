@@ -1,10 +1,8 @@
-<template>
-  <window title="Resize during menu entry" width="560px" height="336px">
+<template title="Resize during menu entry" width="560px" height="336px">
     <RFluentProvider class="page">
       <RFluentProvider dir="ltr"><div dir="rtl"><EdgeActions/></div></RFluentProvider>
       <RFluentProvider dir="rtl"><div dir="ltr"><EdgeActions/></div></RFluentProvider>
     </RFluentProvider>
-  </window>
 </template>
 <script lang="rust">
 use rufluent::views::RFluentProvider;

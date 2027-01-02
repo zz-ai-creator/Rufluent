@@ -1,5 +1,4 @@
-<template>
-  <window title="Empty spin editors" width="272px" height="280px">
+<template title="Empty spin editors" width="272px" height="280px">
     <div class="stack" @focusin="entered" @focusout="departed">
       <RSpinButton label="Amount" input-id="Amount" :empty="is_empty" :value="amount" :min="3" :max="7" @update:value="accept" @update:display-value="typed"/>
       <RSpinButton label="Pending" input-id="Pending" empty display-value="Pending" :min="3" :max="7" @update:value="decline" @update:display-value="edited"/>
@@ -9,7 +8,6 @@
       <text>Focus {{ focus }}.</text>
       <text>History {{ history }}.</text>
     </div>
-  </window>
 </template>
 <script lang="rust">
 use rufluent::views::RSpinButton;

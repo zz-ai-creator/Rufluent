@@ -1,5 +1,4 @@
-<template>
-  <window title="Teaching colors" width="456px" height="344px">
+<template title="Teaching colors" width="456px" height="344px">
     <RFluentProvider class="theme" :class="{ custom: custom }">
       <div class="page">
         <RTeachingPopover aria-label="Tips" appearance="brand">
@@ -20,7 +19,6 @@
         <button class="change" @click="toggle()">Theme</button>
       </div>
     </RFluentProvider>
-  </window>
 </template>
 <script lang="rust">
 use rufluent::views::{RFluentProvider, RTeachingPopover, RTeachingPopoverHeader, RTeachingPopoverFooter,

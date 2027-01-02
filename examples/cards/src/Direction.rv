@@ -1,5 +1,4 @@
-<template>
-  <window title="Direction and spacing" width="988px" height="660px">
+<template title="Direction and spacing" width="988px" height="660px">
     <RFluentProvider class="page">
       <div class="toolbar"><RButton @click="reverse()">Reverse</RButton></div>
       <RFluentProvider class="samples" :dir="rtl ? 'rtl' : 'ltr'">
@@ -44,7 +43,6 @@
         </div>
       </RFluentProvider>
     </RFluentProvider>
-  </window>
 </template>
 <script lang="rust">
 use rufluent::views::{RButton, RCardFooter, RField, RFluentProvider, RInput, RRatingDisplay, RTeachingPopoverHeader};

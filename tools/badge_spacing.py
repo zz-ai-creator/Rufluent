@@ -21,10 +21,9 @@ def fixture():
                     rows.append(f'<RBadge size="{size}" icon-position="{pos}">'
                                 '<template #icon>F</template>123</RBadge>')
             rows.append("</div></RFluentProvider>")
-    return """<template>
-<window title="Badge spacing" width="860px" height="240px"><div class="page">
+    return """<template title="Badge spacing" width="860px" height="240px"><div class="page">
 """ + "\n".join(rows) + """
-</div></window>
+</div>
 </template>
 <script lang="rust">
 use rufluent::views::{RBadge,RFluentProvider};

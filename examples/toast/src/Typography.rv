@@ -1,5 +1,4 @@
-<template>
-  <window title="Feedback typography" width="692px" height="392px">
+<template title="Feedback typography" width="692px" height="392px">
     <RFluentProvider class="page">
       <RFluentProvider class="column">
         <RMessageBar :hide-icon="true">
@@ -26,7 +25,6 @@
         <RSpinner size="huge" label="Checking"/>
       </RFluentProvider>
     </RFluentProvider>
-  </window>
 </template>
 <script lang="rust">
 use rufluent::views::{RFluentProvider, RMessageBar, RMessageBarBody, RMessageBarTitle,

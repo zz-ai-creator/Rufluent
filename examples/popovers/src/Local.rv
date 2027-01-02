@@ -1,5 +1,4 @@
-<template>
-  <window title="Local" width="480px" height="320px">
+<template title="Local" width="480px" height="320px">
     <div class="page">
       <div class="row">
         <RPopover aria-label="Information" @open-change="request">
@@ -11,7 +10,6 @@
       </div>
       <span>Log {{ log }}.</span>
     </div>
-  </window>
 </template>
 <script lang="rust">
 use rufluent::views::{RButton, RPopover};

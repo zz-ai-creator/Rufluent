@@ -61,7 +61,7 @@ def plan(catalog):
                 continue
             text = candidate.read_text(encoding="utf8")
             markup = re.split(r"<(?:script|style)\b", text, maxsplit=1)[0]
-            if re.search(r"<window\b", re.sub(r"<!--.*?-->", "", markup, flags=re.S)):
+            if re.search(r"<template\s+[^>]*\btitle=", re.sub(r"<!--.*?-->", "", markup, flags=re.S)):
                 extra.append(candidate)
         for path in [main, *extra]:
             source = path.as_posix()

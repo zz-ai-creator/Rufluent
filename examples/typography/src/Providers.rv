@@ -1,5 +1,4 @@
-<template>
-  <window title="Typography" width="480px" height="680px">
+<template title="Typography" width="480px" height="680px">
     <RFluentProvider class="stack" :class="{ custom: custom }">
       <RBody1>Body1</RBody1>
       <RBody1Strong>Body1Strong</RBody1Strong>
@@ -21,7 +20,6 @@
       <RText>Text</RText>
       <button class="change" @click="toggle()">Theme</button>
     </RFluentProvider>
-  </window>
 </template>
 <script lang="rust">
 use rufluent::views::{RFluentProvider, RBody1, RBody1Strong, RBody1Stronger, RBody2, RCaption1, RCaption1Strong, RCaption1Stronger, RCaption2, RCaption2Strong, RSubtitle1, RSubtitle2, RSubtitle2Stronger, RTitle1, RTitle2, RTitle3, RLargeTitle, RDisplay, RText};

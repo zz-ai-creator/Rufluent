@@ -14,7 +14,7 @@ class NestedProviderTest(unittest.TestCase):
         css = (root / "crates/rufluent/src/provider.css").read_text(encoding="utf-8")
         # Keep duplicate declarations visible before converting the block to a map.
         palettes = []
-        for selector, body in re.findall(r"^([.]provider[^{}\n]*)\s*\{([^{}]+)\}", css, re.M):
+        for selector, body in re.findall(r"^(:where[(][.]provider[^{}\n]*)\s*\{([^{}]+)\}", css, re.M):
             pairs = re.findall(r"^\s*(--[\w-]+):\s*([^;]+);", body, re.M)
             if pairs:
                 self.assertEqual(len(pairs), len(dict(pairs)), selector)
@@ -24,12 +24,12 @@ class NestedProviderTest(unittest.TestCase):
         # The nested and named selectors have equal specificity. Source order
         # determines whether an explicit theme can replace inherited colors.
         self.assertEqual([selector for selector, _ in palettes], [
-            ".provider", ".provider", ".provider .provider",
-            *(f'.provider[data-theme="{name}"]' for name in names),
+            ":where(.provider)", ":where(.provider)", ':where(.provider) :where(.provider:not([data-theme="auto"]))',
+            *(f':where(.provider[data-theme="{name}"])' for name in names),
         ])
         light, dark, nested, *themes = [tokens for _, tokens in palettes]
         dark_rule, = re.findall(
-            r"@media\s*\(prefers-color-scheme:\s*dark\)\s*\{\s*\.provider\s*\{([^{}]+)\}\s*\}",
+            r"@media\s*\(prefers-color-scheme:\s*dark\)\s*\{\s*:where\(\.provider\)\s*\{([^{}]+)\}\s*\}",
             css,
         )
         self.assertEqual(dict(re.findall(r"^\s*(--[\w-]+):\s*([^;]+);", dark_rule, re.M)), dark)

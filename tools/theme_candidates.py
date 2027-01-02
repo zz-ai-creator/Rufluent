@@ -90,7 +90,7 @@ def batches(rows, provider):
     tokens = defaultdict(list)
     themes = {}
     for name in ("webLight", "webDark"):
-        block = re.search(r'\.provider\[data-theme="' + name + r'"\]\s*\{([^{}]*)\}', provider)
+        block = re.search(r':where\(\.provider\[data-theme="' + name + r'"\]\)\s*\{([^{}]*)\}', provider)
         if not block:
             raise ValueError(f"Missing provider theme {name}")
         themes[name] = dict(re.findall(r"--(color\w+):\s*(#[0-9A-Fa-f]{6})\s*;", block[1]))

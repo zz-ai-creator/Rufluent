@@ -1,5 +1,4 @@
-<template>
-  <window title="Accordion state" width="360px" height="360px">
+<template title="Accordion state" width="360px" height="360px">
     <RAccordion :open-items="opened" :collapsible="true" @update:open-items="accept">
       <RAccordionItem value="group">
         <RAccordionHeader @click.prevent.once="cancel">Options</RAccordionHeader>
@@ -18,7 +17,6 @@
     </RAccordion>
     <button type="button">After</button>
     <span>Cancelled {{ cancelled }}.</span>
-  </window>
 </template>
 <script lang="rust">
 use rufluent::views::{RAccordion, RAccordionItem, RAccordionHeader, RAccordionPanel, RToggleButton};

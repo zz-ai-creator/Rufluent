@@ -1,5 +1,4 @@
-<template>
-  <window title="Labels" width="320px" height="360px">
+<template title="Labels" width="320px" height="360px">
     <div class="stack">
       <RLabel html-for="account">Account</RLabel>
       <RLabel size="small">Small</RLabel>
@@ -12,7 +11,6 @@
       <RLabel :required="true" :disabled="true">Override<template #required>!</template></RLabel>
       <input id="account" aria-label="Editor" v-model="value"/>
     </div>
-  </window>
 </template>
 <script lang="rust">
 use rufluent::views::RLabel;
@@ -26,7 +24,7 @@ struct State { value: String }
   box-sizing: border-box;
   gap: 12px;
   padding: 16px;
-  height: 100%;
+  height: 100vh;
   color-scheme: light dark;
   background: light-dark(#ffffff,#292929);
 }

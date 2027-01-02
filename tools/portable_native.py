@@ -1,8 +1,7 @@
 """Rust control matrix with the original spacing and pixel gates."""
 import json
 import argparse
-import os
-import sys
+import shutil
 import time
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
@@ -18,6 +17,7 @@ from portable_visual import BASE, TABLE, TOOLS, validate
 from visual_matrix import VisualMatrix
 
 ENTRY = Path("examples/themes/src/PortableControls.rv")
+FONT_ASSET = ENTRY.parents[1] / "target/portable-font" / Path(FONT).name
 
 
 def actions(root, key, case):
@@ -38,11 +38,11 @@ def actions(root, key, case):
     return steps
 
 
-def capture(cli, mode, recheck=None):
+def capture(cli, mode, recheck=None, entry=ENTRY):
     validate(BASE)
-    before = font_identity()
-    if not recheck and not before["installed"]:
-        raise ValueError("Missing exact Inter Variable registration")
+    if not recheck:
+        stage_font()
+        before = font_identity(FONT_ASSET)
     if mode not in ("rvui", "static"):
         raise ValueError(mode)
     Path("target/rust").mkdir(parents=True, exist_ok=True)
@@ -52,12 +52,12 @@ def capture(cli, mode, recheck=None):
     matrix = VisualMatrix("themes", args, prefix="portable-" + mode)
     for key, case in TABLE.items():
         matrix.add(key, case["theme"], case["scale"], actions(matrix.root, key, case), motion="reduce")
-    results = matrix.run(source=ENTRY.as_posix(), release=mode == "static", dynamic_view=mode == "rvui")
+    results = matrix.run(source=entry.as_posix(), release=mode == "static", dynamic_view=mode == "rvui")
     for case in results.values():
         check_mode(case, mode)
     if not recheck:
-        if font_identity() != before:
-            raise ValueError("Font registration changed during capture")
+        if font_identity(FONT_ASSET) != before:
+            raise ValueError("Font asset changed during capture")
         receipt = dict(font=before, trace=digest(matrix.root / "trace.json"),
                        reference=digest(BASE / "manifest.json"))
         (matrix.root / "font.json").write_text(json.dumps(receipt), encoding="utf8")
@@ -130,7 +130,7 @@ def compare(root, key, case, observed, result, out):
     return rows, issues
 
 
-def evaluate(root, mode, out):
+def evaluate(root, mode, out, entry=ENTRY):
     started = time.monotonic()
     validate(BASE)
     trace = root / "trace.json"
@@ -138,7 +138,7 @@ def evaluate(root, mode, out):
     receipt = json.loads((root / "capture.json").read_bytes())
     if receipt.get("dynamicView", False) != (mode == "rvui") or receipt.get("release", False) != (mode == "static"):
         raise ValueError("Wrong renderer receipt")
-    if receipt["source"] != dict(path=ENTRY.as_posix(), sha256=digest(ENTRY)):
+    if receipt["source"] != dict(path=entry.as_posix(), sha256=digest(entry)):
         raise ValueError("Native fixture changed")
     hashes = receipt["hashes"]
     required = {"trace.json", "matrix.json"}
@@ -161,7 +161,7 @@ def evaluate(root, mode, out):
                   font=witness.get("font"), trace=digest(trace))
     if not report["font"]:
         report["issues"].append(["host", "Inter Variable", "fontUnavailable"])
-    elif (not report["font"]["installed"] or report["font"]["sha256"] != digest(TOOLS / FONT)
+    elif (report["font"] != font_identity(TOOLS / FONT)
           or witness["reference"] != report["reference"] or witness["trace"] != report["trace"]):
         raise ValueError("Stale font evidence")
     with ThreadPoolExecutor(max_workers=4) as pool:
@@ -179,29 +179,17 @@ def evaluate(root, mode, out):
     return report
 
 
-def font_identity():
-    """Require a matching system font file as well as the actual per-run advances."""
-    expected = digest(TOOLS / FONT)
-    matching = []
-    if sys.platform == "win32":
-        import winreg
-        key = r"SOFTWARE\Microsoft\Windows NT\CurrentVersion\Fonts"
-        for hive in (winreg.HKEY_LOCAL_MACHINE, winreg.HKEY_CURRENT_USER):
-            try:
-                installed = winreg.OpenKey(hive, key)
-            except FileNotFoundError:
-                continue
-            with installed:
-                for i in range(winreg.QueryInfoKey(installed)[1]):
-                    family, value, _ = winreg.EnumValue(installed, i)
-                    if "inter" not in family.lower() or not isinstance(value, str):
-                        continue
-                    path = Path(os.path.expandvars(value))
-                    if not path.is_absolute():
-                        path = Path(os.environ["WINDIR"]) / "Fonts" / path
-                    if path.is_file() and digest(path) == expected:
-                        matching.append(path.name)
-    return dict(sha256=expected, installed=bool(matching), matches=matching)
+def font_identity(path):
+    return dict(family="PortableInter", asset=FONT_ASSET.as_posix(), sha256=digest(path))
+
+
+def stage_font():
+    # Ruvue resolves local CSS resources within the example package.
+    source = TOOLS / FONT
+    FONT_ASSET.parent.mkdir(parents=True, exist_ok=True)
+    shutil.copyfile(source, FONT_ASSET)
+    if digest(FONT_ASSET) != digest(source):
+        raise ValueError("Bundled font copy mismatch")
 
 
 def main():
@@ -209,21 +197,22 @@ def main():
     parser.add_argument("cli", type=Path)
     parser.add_argument("--mode", choices=["rvui", "static", "both"], default="both")
     parser.add_argument("--recheck", type=Path)
+    parser.add_argument("--keep", action="store_true", help="Retain successful native screenshots for rechecking")
+    parser.add_argument("--portal", action="store_true", help="Render the same controls into a separate mount node")
     args = parser.parse_args()
+    entry = ENTRY.with_name("PortalControls.rv") if args.portal else ENTRY
     if args.recheck and args.mode == "both":
         parser.error("Select the captured mode for --recheck")
     validate(BASE)
-    if not args.recheck and not font_identity()["installed"]:
-        parser.error("Bundled Inter Variable is not registered on Windows. No fallback allowed.")
     failed = False
     for mode in (["rvui", "static"] if args.mode == "both" else [args.mode]):
         start = time.monotonic()
-        matrix, _ = capture(args.cli, mode, args.recheck)
-        report = evaluate(matrix.root, mode, matrix.out)
+        matrix, _ = capture(args.cli, mode, args.recheck, entry)
+        report = evaluate(matrix.root, mode, matrix.out, entry)
         print(mode, len(report["issues"]), "issues", round(report["seconds"], 3),
               "comparison seconds", round(time.monotonic() - start, 3), "total seconds")
         failed |= bool(report["issues"])
-        if not args.recheck and not report["issues"]:
+        if not args.recheck and not args.keep and not report["issues"]:
             for path in matrix.files:
                 if path.suffix == ".png":
                     path.unlink()

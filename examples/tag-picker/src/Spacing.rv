@@ -1,5 +1,4 @@
-<template>
-  <window title="Picker spacing" width="980px" height="324px">
+<template title="Picker spacing" width="980px" height="324px">
     <RFluentProvider class="page" :class="{ custom: step === 1 || step === 2, compact: step >= 4 }" :dir="rtl ? 'rtl' : 'ltr'">
       <button class="advance" @click="next()">Next</button>
       <div class="columns">
@@ -20,7 +19,6 @@
         </div>
       </div>
     </RFluentProvider>
-  </window>
 </template>
 <script lang="rust">
 use rufluent::views::RFluentProvider;

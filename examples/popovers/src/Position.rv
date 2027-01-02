@@ -1,5 +1,4 @@
-<template>
-  <window title="Popovers" width="600px" height="400px">
+<template title="Popovers" width="600px" height="400px">
     <div class="page">
       <div class="row">
         <RPopover aria-label="Details panel">
@@ -30,7 +29,6 @@
       </div>
       <span>History {{ history }}.</span>
     </div>
-  </window>
 </template>
 <script lang="rust">
 use rufluent::views::{RButton, RPopover, RPositioningConfigurationProvider};
@@ -42,7 +40,7 @@ impl State {
 </script>
 <style scoped>
 .page {
-  display: flex; flex-direction: column; box-sizing: border-box; height: 100%; padding: 180px 64px 0;
+  display: flex; flex-direction: column; box-sizing: border-box; height: 100vh; padding: 180px 64px 0;
   color-scheme: light dark; font-family: "Segoe UI"; font-size: 14px; line-height: 20px;
   color: light-dark(#242424,#ffffff); background: light-dark(#fafafa,#1f1f1f);
 }

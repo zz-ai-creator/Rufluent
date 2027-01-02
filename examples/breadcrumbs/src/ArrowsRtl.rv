@@ -1,5 +1,4 @@
-<template>
-  <window title="Breadcrumbs" width="360px" height="180px">
+<template title="Breadcrumbs" width="360px" height="180px">
     <div class="page" dir="rtl">
       <button>Before</button>
       <RBreadcrumb focus-mode="arrow">
@@ -13,7 +12,6 @@
       </RBreadcrumb>
       <button>After</button>
     </div>
-  </window>
 </template>
 <script lang="rust">
 use rufluent::views::{RBreadcrumb, RBreadcrumbItem, RBreadcrumbDivider, RBreadcrumbButton};

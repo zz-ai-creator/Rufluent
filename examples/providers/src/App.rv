@@ -1,5 +1,4 @@
-<template>
-  <window title="Providers" width="580px" height="360px">
+<template title="Providers" width="580px" height="360px">
     <RFluentProvider>
       <div class="demo">
         <RButton @click="toggle()">Toggle size</RButton>
@@ -27,7 +26,6 @@
         <RButton>After</RButton>
       </div>
     </RFluentProvider>
-  </window>
 </template>
 <script lang="rust">
 use rufluent::views::{RFluentProvider, RButton, RSkeletonItem, RAvatarGroupItem, RBreadcrumbButton,

@@ -1,5 +1,4 @@
-<template>
-  <window title="Switches" width="320px" height="560px">
+<template title="Switches" width="320px" height="560px">
     <RFluentProvider class="switches" @change="observe">
       <RSwitch label="Sync" :checked="enabled" :required="true"/>
       <RSwitch label="Compact" :checked="compact" size="small"/>
@@ -13,7 +12,6 @@
       <RButton @click="toggle()">Reverse</RButton>
       <span>{{ status }}</span>
     </RFluentProvider>
-  </window>
 </template>
 <script lang="rust">
 use rufluent::views::{RButton, RFluentProvider, RSwitch};
@@ -38,7 +36,7 @@ impl State {
   align-items: flex-start;
   gap: 12px;
   padding: 16px;
-  height: 100%;
+  height: 100vh;
   box-sizing: border-box;
 }
 </style>

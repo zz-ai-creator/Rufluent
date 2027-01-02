@@ -1,5 +1,4 @@
-<template>
-  <window title="Picker tab order" width="360px" height="480px">
+<template title="Picker tab order" width="360px" height="480px">
     <RFluentProvider class="panel">
       <RButton aria-label="Toggle" @click="toggle()">Toggle</RButton>
       <RCombobox aria-label="Color" :input-tab-index="editor" :expand-icon-tab-index="icon">
@@ -11,7 +10,6 @@
       <RCombobox aria-label="Locked" :disabled="true" :expand-icon-tab-index="0"><ROption value="X">X</ROption></RCombobox>
       <RButton aria-label="After">After</RButton>
     </RFluentProvider>
-  </window>
 </template>
 <script lang="rust">
 use rufluent::views::{RButton, RFluentProvider, RCombobox, RDropdown, ROption};

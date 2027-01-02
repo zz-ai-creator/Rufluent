@@ -1,5 +1,4 @@
-<template>
-  <window title="Form rows" width="880px" height="528px">
+<template title="Form rows" width="880px" height="528px">
     <RFluentProvider class="page">
       <div class="gallery">
         <div class="rail"/>
@@ -34,7 +33,6 @@
         </div>
       </div>
     </RFluentProvider>
-  </window>
 </template>
 <script lang="rust">
 use rufluent::views::{RFluentProvider, RButton, RField, RTextarea, RCombobox, ROption};

@@ -1,5 +1,4 @@
-<template>
-  <window title="Review pages" width="580px" height="420px">
+<template title="Review pages" width="580px" height="420px">
     <RFluentProvider>
       <div class="review">
         <RTitle1>Design review</RTitle1>
@@ -33,7 +32,6 @@
         </div>
       </div>
     </RFluentProvider>
-  </window>
 </template>
 <script lang="rust">
 use rufluent::views::{RFluentProvider, RTitle1, RBody1, RButton, RCarouselProvider, RCarouselButton,

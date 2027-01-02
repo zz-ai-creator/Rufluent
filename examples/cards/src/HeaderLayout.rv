@@ -1,5 +1,4 @@
-<template>
-  <window title="Card header layout" width="644px" height="432px">
+<template title="Card header layout" width="644px" height="432px">
     <RFluentProvider class="page">
       <RCard aria-label="Launch brief">
         <RCardHeader>
@@ -33,7 +32,6 @@
         </RCardHeader>
       </RCard>
     </RFluentProvider>
-  </window>
 </template>
 <script lang="rust">
 use rufluent::views::{RFluentProvider, RCard, RCardHeader, RCardFooter, RButton, RBody1Strong, RBody1};

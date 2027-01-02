@@ -1,5 +1,4 @@
-<template>
-  <window title="Shared strokes" width="688px" height="480px">
+<template title="Shared strokes" width="688px" height="480px">
     <RFluentProvider>
       <div class="board" :class="{ custom: custom }">
         <button class="switch" @click="toggle()">Theme</button>
@@ -39,7 +38,6 @@
         </RFluentProvider>
       </div>
     </RFluentProvider>
-  </window>
 </template>
 <script lang="rust">
 use rufluent::views::{RAlphaSlider, RColorArea, RColorSlider, RFluentProvider, RImage,

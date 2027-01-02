@@ -1,5 +1,4 @@
-<template>
-  <window title="Tooltip arrows" width="520px" height="400px">
+<template title="Tooltip arrows" width="520px" height="400px">
     <RFluentProvider class="page">
       <RTooltip with-arrow content="Show settings" relationship="description">
         <template #default="trigger"><RButton v-bind="trigger">Settings</RButton></template>
@@ -16,7 +15,6 @@
         <template #default="trigger"><RButton v-bind="trigger">Save</RButton></template>
       </RTooltip>
     </RFluentProvider>
-  </window>
 </template>
 <script lang="rust">
 use rufluent::views::{RButton, RFluentProvider, RTooltip};

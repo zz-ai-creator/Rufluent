@@ -1,11 +1,9 @@
-<template>
-  <window width="240px" height="180px" title="Nested provider inheritance">
+<template width="240px" height="180px" title="Nested provider inheritance">
     <RFluentProvider theme="webDark" class="outer">
       <div class="block"/>
       <RFluentProvider dir="rtl"><div class="block"/></RFluentProvider>
       <RFluentProvider theme="webLight"><div class="block"/></RFluentProvider>
     </RFluentProvider>
-  </window>
 </template>
 <script lang="rust">
 use rufluent::views::RFluentProvider;

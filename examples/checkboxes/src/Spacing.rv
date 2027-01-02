@@ -1,5 +1,4 @@
-<template>
-  <window title="Choice spacing" width="692px" height="480px">
+<template title="Choice spacing" width="692px" height="480px">
     <RFluentProvider class="page" :class="{ custom: step === 1 || step === 2 }" :dir="step >= 2 ? 'rtl' : 'ltr'">
       <button class="advance" @click="next()">Next</button>
       <div class="columns">
@@ -21,7 +20,6 @@
         </div>
       </div>
     </RFluentProvider>
-  </window>
 </template>
 <script lang="rust">
 use rufluent::views::{RFluentProvider, RCheckbox, RRadio, RSwitch, RButton};

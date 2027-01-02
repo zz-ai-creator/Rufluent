@@ -1,5 +1,4 @@
-<template>
-  <window title="Tab label sizing" width="400px" height="248px">
+<template title="Tab label sizing" width="400px" height="248px">
     <RFluentProvider>
       <div class="page">
         <RButton @click="toggle()">Toggle reserve</RButton>
@@ -20,7 +19,6 @@
         </div>
       </div>
     </RFluentProvider>
-  </window>
 </template>
 <script lang="rust">
 use rufluent::views::{RButton, RFluentProvider, RTab, RTabList, RTabListProvider};

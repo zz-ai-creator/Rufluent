@@ -1,5 +1,4 @@
-<template>
-  <window title="Split button labels" width="760px" height="620px">
+<template title="Split button labels" width="760px" height="620px">
     <RFluentProvider class="page">
       <div class="toolbar"><RButton @click="reverse()">Reverse</RButton></div>
       <RFluentProvider v-if="rtl" class="samples" dir="rtl">
@@ -13,7 +12,6 @@
         <div dir="rtl"><WrappedColumn/></div>
       </RFluentProvider>
     </RFluentProvider>
-  </window>
 </template>
 <script lang="rust">
 use rufluent::views::{RButton, RFluentProvider};

@@ -1,5 +1,4 @@
-<template>
-  <window title="Overflow" width="580px" height="260px">
+<template title="Overflow" width="580px" height="260px">
     <RFluentProvider>
       <div class="demo">
         <RButton @click="resize()">Resize</RButton>
@@ -18,7 +17,6 @@
         <span v-if="has_summary">{{ summary }}</span>
       </div>
     </RFluentProvider>
-  </window>
 </template>
 <script lang="rust">
 use rufluent::views::{RFluentProvider, RButton, ROverflow, ROverflowItem, ROverflowDivider, ROverflowReorderObserver};

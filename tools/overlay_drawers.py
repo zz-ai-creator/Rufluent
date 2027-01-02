@@ -45,7 +45,8 @@ def plan(batch, app, theme, scale):
                 actions.extend({e: action} for e in ("pointerMove", "pointerDown", "pointerUp"))
             else:
                 actions.append({"key": action})
-            actions.append({"advanceMs": 1})
+            # Match the React capture after the slide and backdrop transitions.
+            actions.append({"advanceMs": 600})
             actions.append({"assertFocused": state["focus"]})
             assert len(state["rows"]) == (8 if state["open"] else 2)
             if state["open"]:

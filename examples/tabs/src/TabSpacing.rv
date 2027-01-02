@@ -1,5 +1,4 @@
-<template>
-  <window title="Tab spacing" width="924px" height="536px">
+<template title="Tab spacing" width="924px" height="536px">
     <RFluentProvider class="page" :class="{ custom: step === 1 || step === 2 }" :dir="step >= 2 ? 'rtl' : 'ltr'">
       <div class="line">
         <div class="sizeStack">
@@ -23,7 +22,6 @@
       </div>
       <button class="next" @click="next()">Next</button>
     </RFluentProvider>
-  </window>
 </template>
 <script lang="rust">
 use crate::views::TabSpacingRow;

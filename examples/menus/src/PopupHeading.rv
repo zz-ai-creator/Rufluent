@@ -1,5 +1,4 @@
-<template>
-  <window title="Sharing options with a heading" width="900px" height="360px">
+<template title="Sharing options with a heading" width="900px" height="360px">
     <RFluentProvider class="page">
       <RButton @click="next()">Next</RButton>
       <RFluentProvider :dir="rtl ? 'rtl' : 'ltr'">
@@ -28,7 +27,6 @@
         </div>
       </RFluentProvider>
     </RFluentProvider>
-  </window>
 </template>
 <script lang="rust">
 use rufluent::views::{RButton, RFluentProvider, RMenu, RMenuList, RMenuGroup, RMenuGroupHeader, RMenuItem};

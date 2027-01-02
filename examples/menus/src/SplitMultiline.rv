@@ -1,5 +1,4 @@
-<template>
-  <window title="Menu" width="400px" height="320px">
+<template title="Menu" width="400px" height="320px">
     <div class="page">
       <div class="row">
         <RMenu>
@@ -21,7 +20,6 @@
       </div>
       <span>Events {{ history }}.</span>
     </div>
-  </window>
 </template>
 <script lang="rust">
 use rufluent::views::{RButton, RMenu, RMenuList, RMenuItem, RMenuDivider, RMenuSplitGroup};

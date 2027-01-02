@@ -1,5 +1,4 @@
-<template>
-  <window title="Switch" width="600px" height="260px">
+<template title="Switch" width="600px" height="260px">
     <div class="page">
       <RTooltip @visible-change="save" content="Save changes" relationship="description"><template #default="trigger"><RButton v-bind="trigger">Save</RButton></template></RTooltip>
       <RTooltip @visible-change="copy" content="Copy link" relationship="label" appearance="inverted" positioning="below-start"><template #default="trigger"><RButton v-bind="trigger">Copy</RButton></template></RTooltip>
@@ -7,7 +6,6 @@
       <RButton>After</RButton>
     </div>
     <span>Events {{ log }}.</span>
-  </window>
 </template>
 <script lang="rust">
 use rufluent::views::{RButton, RTooltip};

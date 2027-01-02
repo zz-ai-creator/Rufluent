@@ -1,5 +1,4 @@
-<template>
-  <window title="Field colors" width="832px" height="480px">
+<template title="Field colors" width="832px" height="480px">
     <RFluentProvider class="surface">
       <RButton @click="toggle()">Change palette</RButton>
       <div class="grid" :class="{ custom: custom }">
@@ -30,7 +29,6 @@
         </div>
       </div>
     </RFluentProvider>
-  </window>
 </template>
 <script lang="rust">
 use rufluent::views::{RButton, RFluentProvider, RCombobox, RDropdown, RField, RInput, RLabel, ROption, RSearchBox, RSelect, RSpinButton, RTextarea};

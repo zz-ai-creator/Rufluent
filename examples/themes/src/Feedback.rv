@@ -1,5 +1,4 @@
-<template>
-  <window title="Feedback palette" width="272px" height="320px">
+<template title="Feedback palette" width="272px" height="320px">
     <RFluentProvider class="surface">
       <div class="column palette" :class="{ custom: active }">
         <RFluentProvider class="column" theme="webLight">
@@ -18,7 +17,6 @@
         </div>
       </div>
     </RFluentProvider>
-  </window>
 </template>
 <script lang="rust">
 use rufluent::views::{RButton, RFluentProvider, RProgressBar, RSkeletonItem, RSpinner};

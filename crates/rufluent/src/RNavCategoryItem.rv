@@ -4,7 +4,7 @@
       :aria-current="page" :disabled="disabled" :aria-label="aria_label" :class="{ reverse: fluent_dir === 'rtl', chosen: category_selected, small: small }">
       <span v-if="!!$slots.icon" class="icon" aria-hidden="true"><slot name="icon"/></span>
       <span><slot/></span>
-      <span class="expand" :id="icon_id" aria-hidden="true" :class="{ open: category_open }">
+      <span class="expand" @transitionend.self="settled" :id="icon_id" aria-hidden="true" :class="{ open: category_open }">
         <slot name="expandIcon">
           <!-- Microsoft Fluent System Icons, MIT. See licenses/fluent-icons.txt. -->
           <svg class="chevron" viewBox="0 0 20 20"><path fill="currentColor" d="M15.85 7.65c.2.2.2.5 0 .7l-5.46 5.49a.55.55 0 0 1-.78 0L4.15 8.35a.5.5 0 1 1 .7-.7L10 12.8l5.15-5.16c.2-.2.5-.2.7 0"/></svg>
@@ -20,28 +20,40 @@ struct Inject { fluent_dir: Option<String>, nav_stop: Option<String>, nav_densit
 #[derive(Default)]
 struct State {
     icon_id: String,
-    initial_rotation: Option<ruvue_runtime::app::WebAnimation>,
+    open: bool,
+    rotation: Option<ruvue_runtime::app::WebAnimation>,
 }
 fn mounted(state: &mut State, ctx: &Inject, tasks: &mut Tasks<State>) {
     use std::sync::atomic::{AtomicU64, Ordering};
-    use ruvue_runtime::app::{AnimationFill, AnimationFrames, AnimationOptions};
     static NEXT: AtomicU64 = AtomicU64::new(1);
     state.icon_id = format!("nav-expand-{}", NEXT.fetch_add(1, Ordering::Relaxed));
-    if !ctx.category_open { return; }
-    // Presence finishes an initially visible rotation without playing its entrance.
-    let doc = tasks.host().document();
-    let _ = tasks.after_frame("appear", move |s| {
-        let Some(icon) = doc.get_element_by_id(&s.icon_id) else { return; };
-        s.initial_rotation = icon.animate_with_options(
-            AnimationFrames::RotateDegrees(vec![0., 180.]),
-            AnimationOptions { duration_ms: 150, fill: AnimationFill::Forwards },
-        ).filter(|animation| animation.finish());
-    });
+    state.open = ctx.category_open;
+    state.hold_rotation(tasks);
 }
 fn props_changed(state: &mut State, ctx: &Inject, tasks: &mut Tasks<State>) {
-    if !ctx.category_open {
+    if state.open != ctx.category_open {
         tasks.cancel("appear");
-        state.initial_rotation = None;
+        state.rotation = None;
+        state.open = ctx.category_open;
+    }
+}
+impl State {
+    fn settled(&mut self, event: TransitionEvent, tasks: &mut Tasks<Self>) {
+        if event.property_name() == "transform" { self.hold_rotation(tasks); }
+    }
+    // Keep the completed rotation on both presence endpoints. CSS owns
+    // the transition itself, including interruption and reduced motion.
+    fn hold_rotation(&self, tasks: &mut Tasks<Self>) {
+        use ruvue_runtime::app::{AnimationFill, AnimationFrames, AnimationOptions};
+        let doc = tasks.host().document();
+        let _ = tasks.after_frame("appear", move |s| {
+            let Some(icon) = doc.get_element_by_id(&s.icon_id) else { return; };
+            let frames = if s.open { vec![0., 180.] } else { vec![180., 0.] };
+            s.rotation = icon.animate_with_options(
+                AnimationFrames::RotateDegrees(frames),
+                AnimationOptions { duration_ms: 150, fill: AnimationFill::Forwards },
+            ).filter(|animation| animation.finish());
+        });
     }
 }
 fn order(ctx: &Inject) -> Option<i32> {

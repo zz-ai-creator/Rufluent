@@ -70,6 +70,8 @@ def compare(theme, scale):
         indexes.append(len(actions))
         assert [b["name"] for b in state["boxes"]] == [n for r, n in state["ax"] if r == "tab"]
         actions.extend({"inspect": b["name"]} for b in state["boxes"])
+        # Match the end of the finite indicator transition captured by stable.cjs.
+        actions.append({"advanceMs": 300})
         actions.append({"screenshot": (root / f"{key}-{index}.png").as_posix()})
     scenario = root / f"{key}.json"
     scenario.write_text(json.dumps(actions))

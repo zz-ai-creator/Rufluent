@@ -1,5 +1,4 @@
-<template>
-  <window title="Cards" width="400px" height="380px">
+<template title="Cards" width="400px" height="380px">
     <div class="page">
       <RCard aria-label="Local" :default-selected="false" @selection-change="local">
         <RCardHeader>
@@ -25,7 +24,6 @@
       <RButton @click="done()">Done</RButton>
       <span>History {{ history }}.</span>
     </div>
-  </window>
 </template>
 <script lang="rust">
 use rufluent::views::{RCard, RCardHeader, RButton};

@@ -1,5 +1,4 @@
-<template>
-  <window title="Control foregrounds" width="384px" height="272px">
+<template title="Control foregrounds" width="384px" height="272px">
     <RFluentProvider>
       <div class="board" :class="{ custom: custom }">
         <button class="switch" @click="toggle()">Theme</button>
@@ -17,7 +16,6 @@
         </RTagPicker>
       </div>
     </RFluentProvider>
-  </window>
 </template>
 <script lang="rust">
 use rufluent::views::{

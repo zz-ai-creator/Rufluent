@@ -1,7 +1,5 @@
-<template>
-  <window width="640px" height="420px" title="Sort files">
+<template width="640px" height="420px" title="Sort files">
     <SortFiles locked/>
-  </window>
 </template>
 <script lang="rust">
 use crate::views::SortFiles;

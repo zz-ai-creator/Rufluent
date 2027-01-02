@@ -1,5 +1,4 @@
-<template>
-  <window width="480px" height="520px" title="Freeform colors">
+<template width="480px" height="520px" title="Freeform colors">
     <RFluentProvider>
       <div class="page">
         <RButton @click="toggle">Auto-focus {{ mode }}</RButton>
@@ -13,7 +12,6 @@
         <span class="history">History {{ history }}.</span>
       </div>
     </RFluentProvider>
-  </window>
 </template>
 <script lang="rust">
 use rufluent::views::{RButton,RFluentProvider,RCombobox,ROption};

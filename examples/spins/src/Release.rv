@@ -1,5 +1,4 @@
-<template>
-  <window title="Spin button release" width="320px" height="240px">
+<template title="Spin button release" width="320px" height="240px">
     <div class="stack" @mouseup.capture="intercept" @pointerup.capture="released">
       <RSpinButton label="Upper" :min="3" :max="5" :default-value="3" @update:value="upper"/>
       <RSpinButton label="Lower" :min="3" :max="5" :default-value="5" @update:value="lower"/>
@@ -7,7 +6,6 @@
       <text>Pointer releases {{ releases }}.</text>
       <text>Intercepted {{ intercepted }}.</text>
     </div>
-  </window>
 </template>
 <script lang="rust">
 use rufluent::views::RSpinButton;

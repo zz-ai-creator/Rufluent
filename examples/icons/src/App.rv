@@ -1,5 +1,4 @@
-<template>
-  <window title="Icons" width="288px" height="144px">
+<template title="Icons" width="288px" height="144px">
     <div class="sample">
       <!-- Microsoft Fluent System Icons, MIT. See crates/rufluent/licenses/fluent-icons.txt. -->
       <div class="icons">
@@ -12,7 +11,6 @@
       </div>
       <button @click="toggle()">Change icon</button>
     </div>
-  </window>
 </template>
 <script lang="rust">
 use rufluent::views::RIcon;
@@ -30,7 +28,7 @@ impl State {
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  height: 100%;
+  height: 100vh;
   padding: 16px;
   font-size: 14px;
   color-scheme: light dark;
@@ -39,4 +37,5 @@ impl State {
 }
 .icons { display: flex; gap: 12px; align-items: flex-start; height: 60px; }
 .glyph { width: 100%; height: 100%; }
+button:focus-visible { outline: 1px auto #101010; }
 </style>

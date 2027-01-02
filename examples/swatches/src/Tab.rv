@@ -1,5 +1,4 @@
-<template>
-  <window width="480px" height="520px" title="Swatches">
+<template width="480px" height="520px" title="Swatches">
     <RFluentProvider>
       <div class="page" @keydown="observe">
         <RButton>Before</RButton>
@@ -16,7 +15,6 @@
         <span>Keys {{ keys }}.</span>
       </div>
     </RFluentProvider>
-  </window>
 </template>
 <script lang="rust">
 use rufluent::views::{RButton, RFluentProvider, RSwatchPicker, RColorSwatch};

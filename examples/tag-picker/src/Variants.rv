@@ -1,5 +1,4 @@
-<template>
-  <window title="Tag picker variants" width="932px" height="400px">
+<template title="Tag picker variants" width="932px" height="400px">
     <RFluentProvider>
       <div class="page">
         <div class="line">
@@ -28,7 +27,6 @@
         </div>
       </div>
     </RFluentProvider>
-  </window>
 </template>
 <script lang="rust">
 use rufluent::views::{RButton, RFluentProvider};

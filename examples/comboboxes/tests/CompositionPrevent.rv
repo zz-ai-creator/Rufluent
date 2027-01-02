@@ -1,5 +1,4 @@
-<template>
-  <window title="Editing colors" width="780px" height="640px">
+<template title="Editing colors" width="780px" height="640px">
     <RFluentProvider>
       <div class="page" @compositionstart.capture="compose" @compositionupdate.capture="compose"
         @compositionend.capture="compose" @beforeinput.capture="input" @input.capture="input">
@@ -23,7 +22,6 @@
         <text>Trace {{ trace }}.</text>
       </div>
     </RFluentProvider>
-  </window>
 </template>
 <script lang="rust">
 use rufluent::views::{RInput, RTextarea, RCombobox, RFluentProvider, ROption};

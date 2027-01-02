@@ -1,5 +1,4 @@
-<template>
-  <window width="572px" height="420px" title="Dropdown sizes">
+<template width="572px" height="420px" title="Dropdown sizes">
     <RFluentProvider>
       <div class="page">
         <div class="column">
@@ -23,7 +22,6 @@
         </div>
       </div>
     </RFluentProvider>
-  </window>
 </template>
 <script lang="rust">
 use rufluent::views::{RFluentProvider,RDropdown,ROption};

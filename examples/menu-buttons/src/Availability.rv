@@ -1,5 +1,4 @@
-<template>
-  <window title="Menu button availability" width="460px" height="320px">
+<template title="Menu button availability" width="460px" height="320px">
     <RFluentProvider class="page">
       <div class="buttons">
         <RFluentProvider class="column" dir="ltr">
@@ -69,7 +68,6 @@
       </div>
       <span>Events <span>{{ history }}</span>.</span>
     </RFluentProvider>
-  </window>
 </template>
 <script lang="rust">
 use rufluent::views::{RFluentProvider, RMenuButton};

@@ -1,5 +1,4 @@
-<template>
-  <window title="Page navigation" width="580px" height="360px">
+<template title="Page navigation" width="580px" height="360px">
     <RFluentProvider>
       <div id="host" class="demo" @click="select">
         <RCarouselProvider :active-index="active" :count="3">
@@ -12,7 +11,6 @@
         <RButton>History {{ history }}.</RButton>
       </div>
     </RFluentProvider>
-  </window>
 </template>
 <script lang="rust">
 use rufluent::views::{RFluentProvider,RButton,RCarouselProvider,RCarouselNav,RCarouselNavButton};

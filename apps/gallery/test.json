@@ -2492,11 +2492,11 @@
     "click": "Upload"
   },
   {
-    "assertVisible": "Uploaded Your report is online."
+    "assertVisible": "Uploaded Your report is online."
   },
   {
     "inspect": {
-      "label": "Uploaded",
+      "label": "Uploaded ",
       "role": "Group"
     }
   },
@@ -3089,7 +3089,10 @@
     "advanceMs": 1
   },
   {
-    "assertVisible": {"label": "Related examples", "role": "Menu"}
+    "assertVisible": {
+      "label": "Related examples",
+      "role": "Menu"
+    }
   },
   {
     "assertFocused": "Back to routing"
@@ -3269,6 +3272,9 @@
     "key": "Enter"
   },
   {
+    "advanceMs": 250
+  },
+  {
     "assertVisible": "Published reports"
   },
   {
@@ -3291,6 +3297,9 @@
   },
   {
     "key": "Enter"
+  },
+  {
+    "advanceMs": 250
   },
   {
     "assertHidden": "Published reports"
@@ -3326,6 +3335,9 @@
     "key": "Space"
   },
   {
+    "advanceMs": 650
+  },
+  {
     "assertVisible": "Budget pinned"
   },
   {
@@ -3338,6 +3350,9 @@
     "key": "Enter"
   },
   {
+    "advanceMs": 650
+  },
+  {
     "assertHidden": "Budget pinned"
   },
   {
@@ -3345,6 +3360,9 @@
   },
   {
     "key": "Space"
+  },
+  {
+    "advanceMs": 650
   },
   {
     "assertVisible": "Budget pinned"
@@ -3356,6 +3374,9 @@
     "click": "Undo pin"
   },
   {
+    "advanceMs": 650
+  },
+  {
     "assertHidden": "Budget pinned"
   },
   {
@@ -3363,6 +3384,9 @@
   },
   {
     "click": "Refresh calendar"
+  },
+  {
+    "advanceMs": 650
   },
   {
     "assertVisible": "Calendar updated"
@@ -3383,6 +3407,9 @@
     "key": "Enter"
   },
   {
+    "advanceMs": 650
+  },
+  {
     "assertHidden": "Calendar updated"
   },
   {
@@ -3396,6 +3423,9 @@
   },
   {
     "key": "Delete"
+  },
+  {
+    "advanceMs": 650
   },
   {
     "assertHidden": "Calendar updated"
@@ -3414,6 +3444,9 @@
       325,
       175
     ]
+  },
+  {
+    "advanceMs": 250
   },
   {
     "assertVisible": "Meeting notes"
@@ -3437,6 +3470,9 @@
     "key": "ArrowLeft"
   },
   {
+    "advanceMs": 250
+  },
+  {
     "assertHidden": "Meeting notes"
   },
   {
@@ -3450,6 +3486,9 @@
   },
   {
     "key": "ArrowRight"
+  },
+  {
+    "advanceMs": 250
   },
   {
     "assertVisible": "Travel plan"
@@ -3486,6 +3525,9 @@
   },
   {
     "key": "ArrowRight"
+  },
+  {
+    "advanceMs": 250
   },
   {
     "assertVisible": "Color palette"
@@ -3525,6 +3567,9 @@
   },
   {
     "key": "ArrowLeft"
+  },
+  {
+    "advanceMs": 250
   },
   {
     "assertHidden": "Font samples"

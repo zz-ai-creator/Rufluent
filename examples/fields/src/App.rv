@@ -1,5 +1,4 @@
-<template>
-  <window title="Fields" width="512px" height="512px">
+<template title="Fields" width="512px" height="512px">
     <div class="stack">
       <RField label="Alias" :required="true" hint="Letters only" :validation-message="message" :orientation="direction">
         <RInput placeholder="Name" v-model="alias"/>
@@ -18,7 +17,6 @@
       </RField>
       <button class="rotate" @click="rotate()"><span>Rotate</span></button>
     </div>
-  </window>
 </template>
 <script lang="rust">
 use rufluent::views::{RField, RInput, RTextarea};

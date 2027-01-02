@@ -1,5 +1,4 @@
-<template>
-  <window title="Inline navigation drawers" width="644px" height="324px">
+<template title="Inline navigation drawers" width="644px" height="324px">
     <RFluentProvider class="page">
       <div class="toolbar"><RButton @click="reverse()">Reverse</RButton></div>
       <RFluentProvider class="samples" :dir="rtl ? 'rtl' : 'ltr'">
@@ -24,7 +23,6 @@
         </RNavDrawer>
       </RFluentProvider>
     </RFluentProvider>
-  </window>
 </template>
 <script lang="rust">
 use rufluent::views::{RButton, RFluentProvider, RNavDrawer, RNavDrawerBody, RNavDrawerFooter, RNavDrawerHeader, RNavItem};

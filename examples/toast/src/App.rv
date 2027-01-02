@@ -1,5 +1,4 @@
-<template>
-  <window title="Notifications" width="400px" height="480px">
+<template title="Notifications" width="400px" height="480px">
     <RFluentProvider>
       <div class="page">
         <div class="stack">
@@ -23,7 +22,6 @@
         <span>Requests {{ history }}.</span>
       </div>
     </RFluentProvider>
-  </window>
 </template>
 <script lang="rust">
 use rufluent::views::{RFluentProvider, RButton, RToast, RToastTitle, RToastBody, RToastFooter};

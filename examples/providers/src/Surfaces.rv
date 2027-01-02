@@ -1,5 +1,4 @@
-<template>
-  <window title="Surface contexts" width="580px" height="360px">
+<template title="Surface contexts" width="580px" height="360px">
     <RFluentProvider>
       <div class="demo">
         <RButton @click="next()">Change position</RButton>
@@ -19,7 +18,6 @@
         </div>
       </div>
     </RFluentProvider>
-  </window>
 </template>
 <script lang="rust">
 use rufluent::views::{RFluentProvider,RButton,RDialogProvider,RDialogTitle,RDrawerProvider,RDrawerHeader,RDrawerHeaderTitle,RDrawerFooter};

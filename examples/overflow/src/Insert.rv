@@ -1,5 +1,4 @@
-<template>
-  <window title="Insert" width="580px" height="280px">
+<template title="Insert" width="580px" height="280px">
     <RFluentProvider>
       <RButton @click="toggle()">Insert</RButton>
       <RButton @click="grow()">Resize item</RButton>
@@ -13,7 +12,6 @@
         </ROverflow>
       </div>
     </RFluentProvider>
-  </window>
 </template>
 <script lang="rust">
 use rufluent::views::{RFluentProvider, RButton, ROverflow, ROverflowItem, ROverflowReorderObserver};

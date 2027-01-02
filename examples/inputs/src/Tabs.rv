@@ -1,5 +1,4 @@
-<template>
-  <window title="Editor tab order" width="360px" height="480px">
+<template title="Editor tab order" width="360px" height="480px">
     <RFluentProvider class="panel">
       <RButton aria-label="Toggle" @click="toggle()">Toggle</RButton>
       <RInput label="Name" :input-tab-index="order" v-model="name"/>
@@ -9,7 +8,6 @@
       <RInput label="After" :read-only="true"/>
       <span>Model {{ name }}|{{ memo }}.</span>
     </RFluentProvider>
-  </window>
 </template>
 <script lang="rust">
 use rufluent::views::{RButton, RFluentProvider, RInput, RTextarea, RSpinButton};

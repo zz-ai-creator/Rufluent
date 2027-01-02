@@ -1,5 +1,4 @@
-<template>
-  <window title="Editor focus" width="368px" height="408px">
+<template title="Editor focus" width="368px" height="408px">
     <RFluentProvider class="editors">
       <div id="field-Name"><RInput label="Name"/></div>
       <div id="field-Files"><RSearchBox label="Files"/></div>
@@ -12,7 +11,6 @@
       </div>
       <div id="field-Notes"><RTextarea label="Notes"/></div>
     </RFluentProvider>
-  </window>
 </template>
 <script lang="rust">
 use rufluent::views::{RCombobox, RFluentProvider, RInput, ROption, RSearchBox, RSelect,

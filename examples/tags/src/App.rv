@@ -1,5 +1,4 @@
-<template>
-  <window title="Tags" width="480px" height="320px">
+<template title="Tags" width="480px" height="320px">
     <RFluentProvider>
       <div class="page">
         <RTagGroup aria-label="Topics">
@@ -39,7 +38,6 @@
         <div>History {{ history }}.</div>
       </div>
     </RFluentProvider>
-  </window>
 </template>
 <script lang="rust">
 use rufluent::views::{RFluentProvider, RTag, RTagGroup, RInteractionTag, RInteractionTagPrimary, RInteractionTagSecondary};

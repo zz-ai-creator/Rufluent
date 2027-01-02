@@ -18,7 +18,8 @@ struct Props {
 </script>
 <style scoped>
 .caption {
-  display: block;
+  display: flex;
+  align-items: center;
   text-align: left;
   font-family: var(--fontFamilyBase, "Segoe UI");
   font-size: var(--fontSizeBase300, 14px);

@@ -1,5 +1,4 @@
-<template>
-  <window title="Choice themes" width="960px" height="288px">
+<template title="Choice themes" width="960px" height="288px">
     <RFluentProvider>
       <div class="palette" :class="{ copper: custom }">
         <ChoiceRow name="Palette"/>
@@ -11,7 +10,6 @@
       <div class="controls"><RButton @click="change()">Change palette</RButton></div>
     </RFluentProvider>
     <div class="standalone"><ChoiceRow name="Standalone"/></div>
-  </window>
 </template>
 <script lang="rust">
 use rufluent::views::{RButton, RFluentProvider};

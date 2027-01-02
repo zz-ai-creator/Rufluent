@@ -1,5 +1,4 @@
-<template>
-  <window title="Links" width="240px" height="400px">
+<template title="Links" width="240px" height="400px">
     <RFluentProvider class="examples">
       <RLink control-id="G" href="https://example.org/guide" @click="record">Guide</RLink>
       <RLink control-id="E" @click="record">Expand</RLink>
@@ -13,7 +12,6 @@
       <RLink control-id="F" @click="record">Finish</RLink>
       <span>Clicks {{ history }}|end</span>
     </RFluentProvider>
-  </window>
 </template>
 <script lang="rust">
 use rufluent::views::{RFluentProvider, RLink};
@@ -37,6 +35,6 @@ impl State {
   gap: 16px;
   padding: 16px;
   box-sizing: border-box;
-  height: 100%;
+  height: 100vh;
 }
 </style>

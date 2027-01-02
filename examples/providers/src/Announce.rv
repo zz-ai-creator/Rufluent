@@ -1,6 +1,5 @@
-<template>
-  <window title="Announcements" width="420px" height="240px">
-    <RFluentProvider>
+<template title="Announcements" width="420px" height="240px">
+    <RFluentProvider class="stack">
       <RAriaLiveAnnouncer v-if="active" batch>
         <Sender label="First" :messages="first"/>
         <RAnnounceProvider target="custom">
@@ -11,7 +10,6 @@
       <RButton @click="toggle()">Toggle scope</RButton>
       <span id="custom" @announce="intercept">{{ log }}</span>
     </RFluentProvider>
-  </window>
 </template>
 <script lang="rust">
 use crate::views::Sender;
@@ -32,3 +30,6 @@ impl State {
     }
 }
 </script>
+<style scoped>
+.stack { display: flex; flex-direction: column; }
+</style>

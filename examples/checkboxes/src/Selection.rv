@@ -1,5 +1,4 @@
-<template>
-  <window title="Selection spacing" width="420px" height="480px">
+<template title="Selection spacing" width="420px" height="480px">
     <RFluentProvider class="page" :class="{ custom: step === 1 || step === 2 }" :dir="step >= 2 ? 'rtl' : 'ltr'">
       <button class="advance" @click="next()">Next</button>
       <RList aria-label="Colors" selection-mode="multiselect">
@@ -30,7 +29,6 @@
         </RDataGridBody>
       </RDataGrid>
     </RFluentProvider>
-  </window>
 </template>
 <script lang="rust">
 use rufluent::views::{

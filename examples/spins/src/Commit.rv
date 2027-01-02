@@ -1,5 +1,4 @@
-<template>
-  <window title="Spin text commits" width="520px" height="420px">
+<template title="Spin text commits" width="520px" height="420px">
     <div class="stack">
       <RSpinButton text-commit label="Local" input-id="Local" :default-value="2" :min="0" :max="9" :step="0.25"
         @update:value="local_step" @update:display-value="local_text"/>
@@ -13,7 +12,6 @@
       <text>Bound {{ bound }}.</text>
       <text>Requests {{ requests }}.</text>
     </div>
-  </window>
 </template>
 <script lang="rust">
 use rufluent::views::RSpinButton;

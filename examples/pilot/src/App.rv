@@ -1,12 +1,10 @@
-<template>
-  <window title="Rufluent" width="320px" height="200px">
+<template title="Rufluent" width="320px" height="200px">
     <div class="page">
       <RBody1>Account</RBody1>
       <RButton @click="save()">Save</RButton>
       <div class="entry"><RInput label="Name" placeholder="Name" v-model="name"/></div>
       <span v-if="confirmed">Saved {{ name }}</span>
     </div>
-  </window>
 </template>
 <script lang="rust">
 use rufluent::views::{RBody1, RButton, RInput};

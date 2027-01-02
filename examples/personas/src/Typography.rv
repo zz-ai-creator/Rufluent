@@ -1,5 +1,4 @@
-<template>
-  <window title="Identity typography" width="540px" height="364px">
+<template title="Identity typography" width="540px" height="364px">
     <RFluentProvider class="page">
       <RFluentProvider class="column">
         <RBadge size="small">New</RBadge>
@@ -22,7 +21,6 @@
         <RPersona name="Emily Roe" size="large" secondary-text="Reports"/>
       </RFluentProvider>
     </RFluentProvider>
-  </window>
 </template>
 <script lang="rust">
 use rufluent::views::{RFluentProvider, RBadge, RTag, RPersona};

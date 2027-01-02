@@ -1,5 +1,4 @@
-<template>
-  <window title="Foreground tokens" width="800px" height="440px">
+<template title="Foreground tokens" width="800px" height="440px">
     <RFluentProvider>
       <div class="sample" :class="{ custom: custom }">
         <button class="switch" @click="toggle()">Theme</button>
@@ -42,7 +41,6 @@
         </div>
       </div>
     </RFluentProvider>
-  </window>
 </template>
 <script lang="rust">
 use rufluent::views::{

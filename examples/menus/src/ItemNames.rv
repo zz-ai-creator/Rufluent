@@ -1,5 +1,4 @@
-<template>
-  <window title="Menu item names" width="380px" height="320px">
+<template title="Menu item names" width="380px" height="320px">
     <RMenuList aria-label="Edit">
       <RMenuItem>
         <template #icon><svg class="symbol" viewBox="0 0 20 20"><path fill="currentColor" d="M3 8H8V3H12V8H17V12H12V17H8V12H3Z"/></svg></template>
@@ -20,7 +19,6 @@
         <template #secondaryContent>F2</template>
       </RMenuItem>
     </RMenuList>
-  </window>
 </template>
 <script lang="rust">
 use rufluent::views::{RMenuList, RMenuItem};

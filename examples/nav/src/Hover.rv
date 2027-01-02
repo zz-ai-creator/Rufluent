@@ -1,5 +1,4 @@
-<template>
-  <window title="Navigation hover" width="320px" height="228px">
+<template title="Navigation hover" width="320px" height="228px">
     <RFluentProvider class="page">
       <RNavProvider density="medium" selected-value="home">
         <div class="rows">
@@ -16,7 +15,6 @@
         </RNavProvider>
       </RFluentProvider>
     </RFluentProvider>
-  </window>
 </template>
 <script lang="rust">
 use rufluent::views::{RAppItem, RFluentProvider, RNavItem, RNavProvider};

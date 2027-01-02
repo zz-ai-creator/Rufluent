@@ -27,7 +27,10 @@ impl State {
 }
 </script>
 <style scoped>
-.splitGroup { display: flex; }
+.splitGroup { display: flex; background: var(--colorNeutralBackground1, light-dark(#ffffff,#292929)); }
+/* Paint the shared resting surface below both actions so an adjacent
+   command cannot cover the keyboard focus ring at their shared edge. */
+.splitGroup > :deep(.menuItem:not(:hover):not(.openSubmenu)) { background: transparent; }
 /* Fluent counts actions of each element type separately. A link and a
    command are both first of their type, so both share the available width. */
 .splitGroup > :deep(.menuItem) { flex: 1 1 0%; }

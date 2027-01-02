@@ -1,5 +1,4 @@
-<template>
-  <window width="480px" height="520px" title="Listboxes">
+<template width="480px" height="520px" title="Listboxes">
     <RFluentProvider>
       <div class="page">
         <RButton class="edge">Before</RButton>
@@ -20,7 +19,6 @@
         <span>History {{ history }}.</span>
       </div>
     </RFluentProvider>
-  </window>
 </template>
 <script lang="rust">
 use rufluent::views::{RButton,RFluentProvider,RListbox,ROption,ROptionGroup};

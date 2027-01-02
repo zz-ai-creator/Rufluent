@@ -1,5 +1,4 @@
-<template>
-  <window title="Drawer sections" width="360px" height="452px">
+<template title="Drawer sections" width="360px" height="452px">
     <RFluentProvider class="page" :class="{ custom: step === 1 || step === 2 }" :dir="step >= 2 ? 'rtl' : 'ltr'">
       <div class="panel">
         <RDrawerProvider scroll-state="middle">
@@ -19,7 +18,6 @@
       </div>
       <button class="next" @click="next()">Next</button>
     </RFluentProvider>
-  </window>
 </template>
 <script lang="rust">
 use rufluent::views::{RFluentProvider, RDrawerProvider, RDrawerHeader, RDrawerHeaderNavigation,

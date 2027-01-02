@@ -1,5 +1,4 @@
-<template>
-  <window title="Composition feedback" width="640px" height="480px">
+<template title="Composition feedback" width="640px" height="480px">
     <div class="form" @input="input" @change="change">
       <RInput label="Name" input-id="name" v-model="name"/>
       <RButton>Save</RButton>
@@ -11,7 +10,6 @@
       <text>Models {{ name }}|{{ fixed }}|{{ memo }}.</text>
       <text>Requests {{ attempts }}.</text>
     </div>
-  </window>
 </template>
 <script lang="rust">
 use rufluent::views::{RInput, RTextarea, RButton};

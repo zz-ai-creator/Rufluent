@@ -7,6 +7,7 @@ import tempfile
 
 from PIL import Image, ImageChops
 
+from context_matrix import provider_pairs
 from ruvis_pin import run_matrix
 
 if not __debug__:
@@ -92,6 +93,9 @@ def compare(key, scale, steps):
         ids = (by_role("Image")[0]["labelledBy"] or "").split()
         check("name references",len(ids),0 if "aria-label" in state["row"] else 1+int("count" in state["row"]))
         children = [n for n in nodes if n["type"]=="span" and n["label"]!="Next"]
+        # Paint order can put the value before the repeated stars. Match
+        # React's DOM order, preserving instance order within the same template.
+        children.sort(key=lambda node: node["template"])
         check("children",len(children),len(state["boxes"])-1)
         for j,(node,box) in enumerate(zip(by_role("Image")+children,state["boxes"])):
             label=f"{j}-{box['cls']}"
@@ -106,7 +110,7 @@ def compare(key, scale, steps):
     print(key,metrics["steps"],metrics["maxEdge"],len(report["issues"]),flush=True)
 
 
-for job, steps in zip(jobs, run(jobs,"matrix"), strict=True):
+for job, steps in provider_pairs(jobs, Path("examples/ratings/src/App.rv"), run):
     compare(job["id"], job["scale"], steps)
     for folder in (reference,out):
         with Image.open(folder/f"{job['id']}-0.png") as a, Image.open(folder/f"{job['id']}-8.png") as b:

@@ -1,5 +1,4 @@
-<template>
-  <window title="Theme rings" width="384px" height="272px">
+<template title="Theme rings" width="384px" height="272px">
     <RFluentProvider class="surface" :class="{ custom: custom }">
       <div class="board">
         <button class="switch" @click="toggle()">Theme</button>
@@ -16,7 +15,6 @@
         <RColorSlider aria-label="Hue"/>
       </div>
     </RFluentProvider>
-  </window>
 </template>
 <script lang="rust">
 use rufluent::views::{RFluentProvider, RAvatarGroup, RAvatarGroupItem, RAvatarGroupPopover, RColorSlider};

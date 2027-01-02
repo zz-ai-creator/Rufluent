@@ -1,5 +1,4 @@
-<template>
-  <window title="Spinners" width="400px" height="672px">
+<template title="Spinners" width="400px" height="672px">
     <div class="page">
       <div class="column">
         <div class="cell"><RSpinner label="Load 0" size="extra-tiny" label-position="after"/></div>
@@ -22,7 +21,6 @@
         <div class="cell"><RSpinner label="Sync 7" size="huge" label-position="below" appearance="inverted"/></div>
       </div>
     </div>
-  </window>
 </template>
 <script lang="rust">
 use rufluent::views::RSpinner;
@@ -30,7 +28,7 @@ use rufluent::views::RSpinner;
 struct State {}
 </script>
 <style scoped>
-.page { display: flex; height: 100%; color-scheme: light dark; background: light-dark(#ffffff,#292929); }
+.page { display: flex; height: 100vh; color-scheme: light dark; background: light-dark(#ffffff,#292929); }
 .column { display: flex; flex-direction: column; width: 200px; }
 .cell { display: flex; flex-direction: column; justify-content: center; height: 84px; }
 .brand { background: #0f6cbd; }

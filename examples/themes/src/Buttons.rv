@@ -1,5 +1,4 @@
-<template>
-  <window title="Button colors" width="560px" height="152px">
+<template title="Button colors" width="560px" height="152px">
     <RFluentProvider class="surface">
       <div class="stack custom">
         <div class="row">
@@ -70,7 +69,6 @@
         </div>
       </div>
     </RFluentProvider>
-  </window>
 </template>
 <script lang="rust">
 use rufluent::views::{RButton, RFluentProvider, RToggleButton};

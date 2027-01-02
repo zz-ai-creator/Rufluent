@@ -1,5 +1,4 @@
-<template>
-  <window title="Menu colors" width="576px" height="300px">
+<template title="Menu colors" width="576px" height="300px">
     <RFluentProvider class="surface">
       <RButton @click="toggle()">Change palette</RButton>
       <div class="menus" :class="{ custom: custom }">
@@ -39,7 +38,6 @@
         </RMenuList>
       </div>
     </RFluentProvider>
-  </window>
 </template>
 <script lang="rust">
 use rufluent::views::{

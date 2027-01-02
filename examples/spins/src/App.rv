@@ -1,5 +1,4 @@
-<template>
-  <window title="Spin buttons" width="272px" height="512px">
+<template title="Spin buttons" width="272px" height="512px">
     <RFluentProvider class="spins">
       <RSpinButton label="Quantity" increment-label="Quantity up" decrement-label="Quantity down" :default-value="2" :min="0" :max="5" :step="0.25" :step-page="2"/>
       <RSpinButton label="Disabled" increment-label="Disabled up" decrement-label="Disabled down" :disabled="true" :default-value="4"/>
@@ -16,7 +15,6 @@
         <span>Limit {{ limits }}|end</span>
       </div>
     </RFluentProvider>
-  </window>
 </template>
 <script lang="rust">
 use rufluent::views::{RFluentProvider, RSpinButton};
@@ -29,5 +27,5 @@ impl State {
 </script>
 <style scoped>
 .trace { display: flex; flex-direction: column; }
-.spins { display: flex; flex-direction: column; gap: 12px; padding: 16px; height: 100%; box-sizing: border-box; }
+.spins { display: flex; flex-direction: column; gap: 12px; padding: 16px; height: 100vh; box-sizing: border-box; }
 </style>

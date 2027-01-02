@@ -1,5 +1,4 @@
-<template>
-  <window width="1008px" height="480px" title="Inline notification positions">
+<template width="1008px" height="480px" title="Inline notification positions">
     <RFluentProvider class="page">
       <div class="toolbar"><RButton @click="advance()">Next</RButton></div>
       <RFluentProvider class="page" :dir="rtl ? 'rtl' : 'ltr'">
@@ -27,7 +26,6 @@
         </div>
       </RFluentProvider>
     </RFluentProvider>
-  </window>
 </template>
 <script lang="rust">
 use rufluent::views::{RButton, RFluentProvider, RToaster};

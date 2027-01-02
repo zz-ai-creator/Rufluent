@@ -7,8 +7,8 @@ from theme_candidates import batches, candidates
 class ThemeCandidates(unittest.TestCase):
     def test_batch_reach_aliases_and_distinct_roles(self):
         provider = """
-        .provider[data-theme="webLight"] { --colorA: #aaaaaa; --colorB: #aaaaaa; --colorC: #aaaaaa; }
-        .provider[data-theme="webDark"] { --colorA: #ffffff; --colorB: #FFFFFF; --colorC: #bbbbbb; }
+        :where(.provider[data-theme="webLight"]) { --colorA: #aaaaaa; --colorB: #aaaaaa; --colorC: #aaaaaa; }
+        :where(.provider[data-theme="webDark"]) { --colorA: #ffffff; --colorB: #FFFFFF; --colorC: #bbbbbb; }
         """
         rows = [dict(file=f, entries=e, group=g, value=v) for f, e, g, v in [
             ("a", ["A"], "surface", "light-dark(#aaaaaa,#ffffff)"),

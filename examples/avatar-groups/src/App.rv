@@ -1,5 +1,4 @@
-<template>
-  <window width="360px" height="520px" title="Groups">
+<template width="360px" height="520px" title="Groups">
     <RFluentProvider>
       <div class="page">
         <RButton @click="resize()">Resize</RButton>
@@ -43,7 +42,6 @@
         <RButton>Done</RButton>
       </div>
     </RFluentProvider>
-  </window>
 </template>
 <script lang="rust">
 use rufluent::views::{RFluentProvider,RAvatarGroup,RAvatarGroupItem,RButton};

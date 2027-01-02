@@ -222,6 +222,9 @@ def environment(renderer, base=None):
     # Keep ICU build outputs with the target selected by the native host.
     env.pop("CARGO_BUILD_BUILD_DIR", None)
     env["CARGO_TARGET_DIR"] = str(cache / "cargo")
+    if os.name == "nt":
+        import check_cache
+        check_cache.register(env)
     return env
 
 

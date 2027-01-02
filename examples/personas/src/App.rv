@@ -1,5 +1,4 @@
-<template>
-  <window title="Personas" width="1100px" height="768px">
+<template title="Personas" width="1100px" height="768px">
     <div class="page">
       <div class="row">
         <div class="cell"><RPersona name="Ada Lovelace" avatar-label="Person 1" size="extra-small"/></div>
@@ -44,7 +43,6 @@
         <div class="cell"><RPersona name="Ada Lovelace" avatar-label="Person 30" size="huge" secondary-text="Engineering" presence-only status="available"/></div>
       </div>
     </div>
-  </window>
 </template>
 <script lang="rust">
 use rufluent::views::RPersona;

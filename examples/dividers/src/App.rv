@@ -1,5 +1,4 @@
-<template>
-  <window title="Dividers" width="512px" height="528px">
+<template title="Dividers" width="512px" height="528px">
     <div class="stack">
       <div class="row"><RDivider/></div>
       <div class="row"><RDivider appearance="brand" align-content="start">H1</RDivider></div>
@@ -20,7 +19,6 @@
         <div class="column"><RDivider :vertical="true" :inset="true" appearance="subtle" align-content="center">V7</RDivider></div>
       </div>
     </div>
-  </window>
 </template>
 <script lang="rust">
 use rufluent::views::RDivider;
@@ -32,7 +30,7 @@ struct State {}
   display: flex;
   flex-direction: column;
   box-sizing: border-box;
-  height: 100%;
+  height: 100vh;
   padding: 16px;
   color-scheme: light dark;
   background: light-dark(#ffffff,#292929);

@@ -1,12 +1,10 @@
-<template>
-  <window title="Upload status" width="640px" height="360px">
+<template title="Upload status" width="640px" height="360px">
     <RFluentProvider class="page">
       <RMessageBar :intent="intent" :layout="layout">
         <RMessageBarBody><RMessageBarTitle>{{ heading }}</RMessageBarTitle>{{ description }}</RMessageBarBody>
         <RMessageBarActions><RButton size="medium" @click="toggle()">Toggle</RButton></RMessageBarActions>
       </RMessageBar>
     </RFluentProvider>
-  </window>
 </template>
 <script lang="rust">
 use rufluent::views::{RFluentProvider, RMessageBar, RMessageBarBody, RMessageBarTitle, RMessageBarActions, RButton};

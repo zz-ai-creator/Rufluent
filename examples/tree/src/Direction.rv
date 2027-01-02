@@ -1,12 +1,10 @@
-<template>
-  <window title="Tree direction" width="1024px" height="480px">
+<template title="Tree direction" width="1024px" height="480px">
     <RFluentProvider class="page">
       <div class="toolbar"><RButton @click="reverse()">Reverse</RButton></div>
       <RFluentProvider class="trees" :dir="rtl ? 'rtl' : 'ltr'">
         <People v-for="mode in columns" :key="mode" :mode="mode"/>
       </RFluentProvider>
     </RFluentProvider>
-  </window>
 </template>
 <script lang="rust">
 use rufluent::views::{RButton, RFluentProvider};

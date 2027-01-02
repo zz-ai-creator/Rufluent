@@ -1,5 +1,4 @@
-<template>
-  <window title="Filters" width="480px" height="440px">
+<template title="Filters" width="480px" height="440px">
     <RFluentProvider>
       <div class="filters">
         <RSelect label="Scope" default-value="all" @update:value="scope_changed">
@@ -27,7 +26,6 @@
         <span>Actions{{ history }}</span>
       </div>
     </RFluentProvider>
-  </window>
 </template>
 <script lang="rust">
 use rufluent::views::{

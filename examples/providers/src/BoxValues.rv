@@ -1,5 +1,4 @@
-<template>
-  <window title="Combobox context values" width="620px" height="240px">
+<template title="Combobox context values" width="620px" height="240px">
     <RFluentProvider>
       <div class="sample">
         <RButton @click="toggle()">Change values</RButton>
@@ -17,7 +16,6 @@
         </RComboboxProvider>
       </div>
     </RFluentProvider>
-  </window>
 </template>
 <script lang="rust">
 use crate::views::BoxValueLine;

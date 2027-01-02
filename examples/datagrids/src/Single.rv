@@ -1,5 +1,4 @@
-<template>
-  <window width="640px" height="420px" title="Data grid">
+<template width="640px" height="420px" title="Data grid">
     <RFluentProvider>
       <div class="page">
         <RButton>Before</RButton>
@@ -17,7 +16,6 @@
         <span class="requests">Requests {{ history }}.</span>
       </div>
     </RFluentProvider>
-  </window>
 </template>
 <script lang="rust">
 use rufluent::views::{RButton,RFluentProvider,RDataGridSelectionCell,RDataGrid,RDataGridHeader,RDataGridBody,RDataGridRow,RDataGridHeaderCell,RDataGridCell};

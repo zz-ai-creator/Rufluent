@@ -1,5 +1,4 @@
-<template>
-  <window title="Cards" width="400px" height="620px">
+<template title="Cards" width="400px" height="620px">
     <div class="page">
       <RCard aria-label="Project">
         <template #floatingAction><RButton @click="pin()">Pin</RButton></template>
@@ -36,7 +35,6 @@
       </RCard>
       <span>History {{ history }}.</span>
     </div>
-  </window>
 </template>
 <script lang="rust">
 use rufluent::views::{RCard, RCardHeader, RCardFooter, RCardPreview, RButton};
@@ -53,7 +51,7 @@ impl State {
 </script>
 <style scoped>
 .page {
-  display: flex; flex-direction: column; height: 100%; padding: 20px; gap: 20px; color-scheme: light dark;
+  display: flex; flex-direction: column; height: 100vh; padding: 20px; gap: 20px; color-scheme: light dark;
   font-family: "Segoe UI"; font-size: 14px; line-height: 20px;
   color: light-dark(#242424,#ffffff); background: light-dark(#fafafa,#1f1f1f);
 }

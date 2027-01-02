@@ -1,5 +1,4 @@
-<template>
-  <window title="Command colors" width="608px" height="328px">
+<template title="Command colors" width="608px" height="328px">
     <RFluentProvider class="surface">
       <RButton @click="toggle()">Change palette</RButton>
       <div class="samples" :class="{ custom: custom }">
@@ -40,7 +39,6 @@
         </div>
       </div>
     </RFluentProvider>
-  </window>
 </template>
 <script lang="rust">
 use rufluent::views::{

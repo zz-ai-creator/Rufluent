@@ -1,5 +1,4 @@
-<template>
-  <window title="Render scopes" width="580px" height="420px">
+<template title="Render scopes" width="580px" height="420px">
     <RFluentProvider>
       <div class="demo">
         <RButton @click="toggle()">Change scope</RButton>
@@ -21,7 +20,6 @@
         </RRendererProvider>
       </div>
     </RFluentProvider>
-  </window>
 </template>
 <script lang="rust">
 use crate::views::Phase;

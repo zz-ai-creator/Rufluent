@@ -1,5 +1,4 @@
-<template>
-  <window title="Inline surface" width="580px" height="360px">
+<template title="Inline surface" width="580px" height="360px">
     <RFluentProvider>
       <div class="demo">
         <RPopoverProvider :open="open" size="small" appearance="brand">
@@ -9,7 +8,6 @@
         <RButton>After</RButton>
       </div>
     </RFluentProvider>
-  </window>
 </template>
 <script lang="rust">
 use rufluent::views::{RPopoverProvider,RPopoverTrigger,RPopoverSurface,RButton,RFluentProvider};

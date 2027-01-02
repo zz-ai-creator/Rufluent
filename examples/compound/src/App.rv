@@ -1,5 +1,4 @@
-<template>
-  <window title="Compound buttons" width="320px" height="840px">
+<template title="Compound buttons" width="320px" height="840px">
     <RFluentProvider class="sample">
       <RCompoundButton secondary-content="New file" @click="record(0)">Create</RCompoundButton>
       <RCompoundButton appearance="primary" secondary-content="By email" @click="record(1)">
@@ -22,7 +21,6 @@
       </RCompoundButton>
       <span>Events {{ history }}.</span>
     </RFluentProvider>
-  </window>
 </template>
 <script lang="rust">
 use rufluent::views::{RFluentProvider, RCompoundButton};
@@ -39,7 +37,7 @@ impl State {
   align-items: flex-start;
   gap: 12px;
   padding: 16px;
-  height: 100%;
+  height: 100vh;
   box-sizing: border-box;
 }
 .mark { width: 40px; height: 40px; }

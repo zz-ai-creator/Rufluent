@@ -1,5 +1,4 @@
-<template>
-  <window title="Teaching" width="560px" height="440px">
+<template title="Teaching" width="560px" height="440px">
     <RFluentProvider>
       <div class="page">
         <RTeachingPopover aria-label="Sharing tips" @open-change="opened">
@@ -37,7 +36,6 @@
         <div class="history"><span>{{ prefix }}</span><span>{{ log }}</span><span>.</span></div>
       </div>
     </RFluentProvider>
-  </window>
 </template>
 <script lang="rust">
 use rufluent::views::{RFluentProvider, RButton, RTeachingPopover, RTeachingPopoverHeader, RTeachingPopoverBody, RTeachingPopoverTitle, RTeachingPopoverCarousel, RTeachingPopoverCarouselCard, RTeachingPopoverCarouselFooter, RTeachingPopoverCarouselPageCount};

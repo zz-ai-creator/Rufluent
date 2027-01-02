@@ -1,5 +1,4 @@
-<template>
-  <window title="Drawer state" width="800px" height="360px">
+<template title="Drawer state" width="800px" height="360px">
     <div class="row">
       <RButton @click="toggle()">Toggle</RButton>
       <RInlineDrawer :open="visible">
@@ -9,7 +8,6 @@
         <RDrawerBody><RToggleButton>Kept</RToggleButton></RDrawerBody>
       </RInlineDrawer>
     </div>
-  </window>
 </template>
 <script lang="rust">
 use rufluent::views::{RButton, RInlineDrawer, RDrawerBody, RToggleButton};

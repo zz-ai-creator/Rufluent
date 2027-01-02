@@ -1,10 +1,8 @@
-<template>
-  <window title="Menu alignment at viewport corners" width="320px" height="336px">
+<template title="Menu alignment at viewport corners" width="320px" height="336px">
     <RFluentProvider class="page">
       <RFluentProvider dir="ltr"><div dir="rtl"><EdgeActions/></div></RFluentProvider>
       <RFluentProvider dir="rtl"><div dir="ltr"><EdgeActions/></div></RFluentProvider>
     </RFluentProvider>
-  </window>
 </template>
 <script lang="rust">
 use rufluent::views::RFluentProvider;

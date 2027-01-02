@@ -1,5 +1,4 @@
-<template>
-  <window title="Message spacing" width="560px" height="376px">
+<template title="Message spacing" width="560px" height="376px">
     <RFluentProvider class="page" :class="{ custom: step === 1 || step === 2 }" :dir="step >= 2 ? 'rtl' : 'ltr'">
       <button class="advance" @click="next()">Next</button>
       <RMessageBar layout="singleline">
@@ -17,7 +16,6 @@
         <RMessageBarBody>Local changes only.</RMessageBarBody>
       </RMessageBar>
     </RFluentProvider>
-  </window>
 </template>
 <script lang="rust">
 use rufluent::views::{RFluentProvider, RMessageBar, RMessageBarBody, RMessageBarActions, RButton};

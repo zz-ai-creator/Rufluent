@@ -1,5 +1,4 @@
-<template>
-  <window title="Color channels" width="380px" height="500px">
+<template title="Color channels" width="380px" height="500px">
     <RFluentProvider>
       <div class="page">
         <RButton>Before</RButton>
@@ -12,7 +11,6 @@
         <span>{{ status }}</span>
       </div>
     </RFluentProvider>
-  </window>
 </template>
 <script lang="rust">
 use rufluent::views::{RButton, RColorArea, RColorPicker, RFluentProvider};

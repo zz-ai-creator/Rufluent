@@ -1,5 +1,4 @@
-<template>
-  <window title="Compound button direction" width="448px" height="464px">
+<template title="Compound button direction" width="448px" height="464px">
     <div class="columns">
       <RFluentProvider dir="ltr" class="column">
         <RCompoundButton appearance="primary" secondary-content="By email" @click="record(0)">
@@ -37,7 +36,6 @@
       </RFluentProvider>
     </div>
     <span>Events {{ history }}.</span>
-  </window>
 </template>
 <script lang="rust">
 use rufluent::views::{RFluentProvider, RCompoundButton};

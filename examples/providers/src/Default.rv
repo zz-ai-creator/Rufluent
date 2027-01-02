@@ -1,5 +1,4 @@
-<template>
-  <window title="Choice scopes" width="580px" height="360px">
+<template title="Choice scopes" width="580px" height="360px">
     <RFluentProvider>
       <RRadioGroupProvider name="format" default-value="pdf">
         <RRadio value="pdf" label="PDF"/>
@@ -15,7 +14,6 @@
       </RRadioGroupProvider>
       <RButton>After</RButton>
     </RFluentProvider>
-  </window>
 </template>
 <script lang="rust">
 use rufluent::views::{RFluentProvider, RButton, RRadioGroup, RRadio, RRadioGroupProvider};

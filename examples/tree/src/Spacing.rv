@@ -1,5 +1,4 @@
-<template>
-  <window title="Tree spacing" width="720px" height="396px">
+<template title="Tree spacing" width="720px" height="396px">
     <RFluentProvider class="page" :class="{ custom: custom, levels: levels }" :dir="rtl ? 'rtl' : 'ltr'">
       <button class="advance" @click="next()">Next</button>
       <div class="columns">
@@ -55,7 +54,6 @@
         </div>
       </div>
     </RFluentProvider>
-  </window>
 </template>
 <script lang="rust">
 use rufluent::views::{RFluentProvider, RTree, RTreeItem, RTreeItemLayout, RTreeItemPersonaLayout,

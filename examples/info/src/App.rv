@@ -1,5 +1,4 @@
-<template>
-  <window width="480px" height="400px" title="Information">
+<template width="480px" height="400px" title="Information">
     <RFluentProvider>
       <div class="page">
         <RInfoButton aria-label="About" info="About reports"/>
@@ -10,7 +9,6 @@
         <RButton @click="proceed()">Continue</RButton>
       </div>
     </RFluentProvider>
-  </window>
 </template>
 <script lang="rust">
 use rufluent::views::{RFluentProvider, RInfoButton, RInfoLabel, RButton};

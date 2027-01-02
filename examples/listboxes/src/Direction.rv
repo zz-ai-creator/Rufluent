@@ -1,12 +1,10 @@
-<template>
-  <window title="Listbox direction" width="1024px" height="560px">
+<template title="Listbox direction" width="1024px" height="560px">
     <RFluentProvider class="page">
       <div class="toolbar"><RButton @click="reverse()">Reverse</RButton></div>
       <RFluentProvider class="lists" :dir="rtl ? 'rtl' : 'ltr'">
         <Choices v-for="mode in columns" :key="mode" :mode="mode"/>
       </RFluentProvider>
     </RFluentProvider>
-  </window>
 </template>
 <script lang="rust">
 use rufluent::views::{RButton, RFluentProvider};

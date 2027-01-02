@@ -1,5 +1,4 @@
-<template>
-  <window title="Badge direction" width="340px" height="580px">
+<template title="Badge direction" width="340px" height="580px">
     <RFluentProvider class="page">
       <div class="toolbar"><RButton @click="reverse()">Reverse</RButton></div>
       <RFluentProvider class="samples" :dir="rtl ? 'rtl' : 'ltr'">
@@ -83,7 +82,6 @@
         </div>
       </RFluentProvider>
     </RFluentProvider>
-  </window>
 </template>
 <script lang="rust">
 use rufluent::views::{RBadge, RButton, RFluentProvider};

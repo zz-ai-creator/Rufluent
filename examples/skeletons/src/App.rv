@@ -1,5 +1,4 @@
-<template>
-  <window title="Skeletons" width="256px" height="320px">
+<template title="Skeletons" width="256px" height="320px">
     <div class="page">
       <RSkeletonItem/>
       <RSkeleton aria-label="Profile" shape="circle" :size="40">
@@ -18,7 +17,6 @@
         <RSkeletonItem animation="pulse" shape="rectangle" :size="28"/>
       </RSkeleton>
     </div>
-  </window>
 </template>
 <script lang="rust">
 use rufluent::views::{RSkeleton, RSkeletonItem};
@@ -26,5 +24,5 @@ use rufluent::views::{RSkeleton, RSkeletonItem};
 struct State {}
 </script>
 <style scoped>
-.page { display: flex; flex-direction: column; height: 100%; padding: 16px; gap: 12px; color-scheme: light dark; background: light-dark(#ffffff,#292929); }
+.page { display: flex; flex-direction: column; height: 100vh; padding: 16px; gap: 12px; color-scheme: light dark; background: light-dark(#ffffff,#292929); }
 </style>

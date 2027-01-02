@@ -1,5 +1,4 @@
-<template>
-  <window title="Select tab order" width="360px" height="380px">
+<template title="Select tab order" width="360px" height="380px">
     <RFluentProvider class="panel">
       <RButton aria-label="Toggle" @click="toggle()">Toggle</RButton>
       <RSelect label="Target" :select-tab-index="order" @update:value="record">
@@ -15,7 +14,6 @@
       <RSelect label="After"><option value="e">Echo</option></RSelect>
       <span>History {{ history }}.</span>
     </RFluentProvider>
-  </window>
 </template>
 <script lang="rust">
 use rufluent::views::{RButton, RFluentProvider, RSelect};

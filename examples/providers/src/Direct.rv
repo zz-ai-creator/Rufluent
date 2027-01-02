@@ -1,5 +1,4 @@
-<template>
-  <window title="Announcements" width="420px" height="720px">
+<template title="Announcements" width="420px" height="720px">
     <RFluentProvider>
       <RAriaLiveAnnouncer>
         <Sender label="First" :messages="first"/>
@@ -20,7 +19,6 @@
       </RAriaLiveAnnouncer>
       <span id="custom" @announce="intercept">{{ log }}</span>
     </RFluentProvider>
-  </window>
 </template>
 <script lang="rust">
 use crate::views::Sender;

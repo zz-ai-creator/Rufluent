@@ -1,5 +1,4 @@
-<template>
-  <window title="Tables" width="640px" height="480px">
+<template title="Tables" width="640px" height="480px">
     <RFluentProvider>
       <div class="files">
         <RTable size="medium" aria-label="medium files">
@@ -151,7 +150,6 @@
         </RTable>
       </div>
     </RFluentProvider>
-  </window>
 </template>
 <script lang="rust">
 use rufluent::views::{RFluentProvider, RAvatar, RTable, RTableHeader, RTableBody, RTableRow, RTableCell, RTableCellLayout, RTableHeaderCell};

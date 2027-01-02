@@ -1,5 +1,4 @@
-<template>
-  <window title="Accordion" width="360px" height="480px">
+<template title="Accordion" width="360px" height="480px">
     <div class="page">
       <RAccordion :default-open-items="initial" @item-toggle="record">
         <RAccordionItem value="Account">
@@ -37,7 +36,6 @@
       </RAccordion>
       <span>History {{ history }}.</span>
     </div>
-  </window>
 </template>
 <script lang="rust">
 use rufluent::views::{RAccordion, RAccordionItem, RAccordionHeader, RAccordionPanel};
@@ -55,5 +53,5 @@ impl State {
 }
 </script>
 <style scoped>
-.page { display: flex; flex-direction: column; gap: 12px; padding: 16px; height: 100%; color-scheme: light dark; background: light-dark(#ffffff,#292929); color: light-dark(#242424,#ffffff); font-family: "Segoe UI"; font-size: 14px; line-height: 20px; }
+.page { display: flex; flex-direction: column; gap: 12px; padding: 16px; height: 100vh; color-scheme: light dark; background: light-dark(#ffffff,#292929); color: light-dark(#242424,#ffffff); font-family: "Segoe UI"; font-size: 14px; line-height: 20px; }
 </style>

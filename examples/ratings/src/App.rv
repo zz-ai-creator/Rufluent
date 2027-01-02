@@ -1,12 +1,10 @@
-<template>
-  <window width="480px" height="300px" title="Ratings">
+<template width="480px" height="300px" title="Ratings">
     <RFluentProvider>
       <div class="page">
         <RButton @click="next()">Next</RButton>
         <RRatingDisplay :value="value" :max="maximum" :compact="compact" :count="count" :color="color" :size="size" :aria-label="label"/>
       </div>
     </RFluentProvider>
-  </window>
 </template>
 <script lang="rust">
 use rufluent::views::{RButton,RFluentProvider,RRatingDisplay};

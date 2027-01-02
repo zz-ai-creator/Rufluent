@@ -1,5 +1,4 @@
-<template>
-  <window title="Command contexts" width="580px" height="360px">
+<template title="Command contexts" width="580px" height="360px">
     <RFluentProvider>
       <div class="demo">
         <RButton @click="toggle()">Toggle commands</RButton>
@@ -15,7 +14,6 @@
         <RButton>History {{ history }}.</RButton>
       </div>
     </RFluentProvider>
-  </window>
 </template>
 <script lang="rust">
 use rufluent::views::{RMenuProvider,RMenuListProvider,RMenuItem,RMenuTriggerContextProvider,RFluentProvider,RButton};

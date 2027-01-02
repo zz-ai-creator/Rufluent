@@ -1,10 +1,8 @@
-<template>
-  <window title="Tooltip directions" width="800px" height="520px">
+<template title="Tooltip directions" width="800px" height="520px">
     <RFluentProvider class="page">
       <HintColumn flow="ltr"/>
       <HintColumn flow="rtl"/>
     </RFluentProvider>
-  </window>
 </template>
 <script lang="rust">
 use rufluent::views::RFluentProvider;

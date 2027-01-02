@@ -1,9 +1,7 @@
-<template>
-  <window title="Hold and update" width="320px" height="1176px">
+<template title="Hold and update" width="320px" height="1176px">
     <RFluentProvider class="stack">
       <HoldField v-for="name in names" :key="name" :name="name"/>
     </RFluentProvider>
-  </window>
 </template>
 <script lang="rust">
 use crate::views::HoldField;

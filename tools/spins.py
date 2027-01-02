@@ -25,6 +25,9 @@ if args.recheck:
     argv.extend(["--recheck", args.recheck])
 matrix = VisualMatrix("spins", argv)
 root, reference, report = matrix.root, matrix.args.reference, matrix.report
+# stable.cjs waits for finite transitions. Preserve the original clock for archived traces.
+settle = not args.recheck or any("advanceMs" in action for action in
+                                 json.loads((root / "light-1.json").read_bytes()))
 accessibility = args.accessibility
 
 
@@ -64,6 +67,8 @@ def prepare(theme, scale):
             assert len(state["history"]) == 2
             for line in state["history"]:
                 actions.append({"assertVisible": line["text"]})
+        if settle:
+            actions.append({"advanceMs": 300})
         actions.append({"screenshot": (root / f"{key}-{name}.png").as_posix()})
     actions.append({"assertVisible": "Trace 3.25,3.25,|end"})
     pointer = []

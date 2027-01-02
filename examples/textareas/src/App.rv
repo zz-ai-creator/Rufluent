@@ -1,5 +1,4 @@
-<template>
-  <window title="Textareas" width="720px" height="660px">
+<template title="Textareas" width="720px" height="660px">
     <div class="stack">
       <div class="row">
         <div class="item"><RTextarea @input="track" label="Normal1" placeholder="Normal1" size="small" appearance="outline" v-model="normal1"/></div>
@@ -57,7 +56,6 @@
       </div>
       <text class="history">{{ history }}</text>
     </div>
-  </window>
 </template>
 <script lang="rust">
 use rufluent::views::RTextarea;
@@ -96,7 +94,7 @@ impl State {
   flex-direction: column;
   gap: 12px;
   padding: 16px;
-  height: 100%;
+  height: 100vh;
   color-scheme: light dark;
   background: light-dark(#ffffff,#292929);
   color: light-dark(#242424,#ffffff);

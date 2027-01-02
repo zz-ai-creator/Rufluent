@@ -1,5 +1,4 @@
-<template>
-  <window title="Textarea resize" width="1016px" height="1080px">
+<template title="Textarea resize" width="1016px" height="1080px">
     <div class="stack">
       <div class="row">
         <div class="item"><RTextarea size="small" label="small-none" resize="none"/></div>
@@ -20,7 +19,6 @@
         <div class="item"><RTextarea size="large" label="large-both" resize="both"/></div>
       </div>
     </div>
-  </window>
 </template>
 <script lang="rust">
 use rufluent::views::RTextarea;

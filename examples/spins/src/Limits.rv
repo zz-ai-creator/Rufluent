@@ -1,5 +1,4 @@
-<template>
-  <window title="Holding a step button" width="320px" height="260px">
+<template title="Holding a step button" width="320px" height="260px">
     <div class="stack">
       <RSpinButton label="Upper" input-id="Upper" increment-label="Upper up" decrement-label="Upper down"
         :min="3" :max="5" :default-value="3" @update:value="upper"/>
@@ -8,7 +7,6 @@
       <text>Requests {{ history }}.</text>
       <text>Capture {{ trace }}.</text>
     </div>
-  </window>
 </template>
 <script lang="rust">
 use rufluent::views::RSpinButton;

@@ -1,5 +1,4 @@
-<template>
-  <window title="Menu indicators" width="766px" height="660px">
+<template title="Menu indicators" width="766px" height="660px">
     <RFluentProvider class="page">
       <div class="toolbar"><RButton @click="reverse()">Reverse</RButton></div>
       <RFluentProvider class="samples" :dir="rtl ? 'rtl' : 'ltr'">
@@ -8,7 +7,6 @@
         <div dir="rtl"><IndicatorColumn/></div>
       </RFluentProvider>
     </RFluentProvider>
-  </window>
 </template>
 <script lang="rust">
 use rufluent::views::{RButton, RFluentProvider};

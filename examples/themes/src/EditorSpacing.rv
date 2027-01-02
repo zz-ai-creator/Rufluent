@@ -1,5 +1,4 @@
-<template>
-  <window title="Editor spacing" width="840px" height="340px">
+<template title="Editor spacing" width="840px" height="340px">
     <RFluentProvider class="page" :class="{ custom: step === 1 || step === 2 }" :dir="step >= 2 ? 'rtl' : 'ltr'">
       <div class="line">
         <div class="column">
@@ -23,7 +22,6 @@
       </div>
       <button class="next" @click="next()">Next</button>
     </RFluentProvider>
-  </window>
 </template>
 <script lang="rust">
 use rufluent::views::{RFluentProvider, RInput, RSearchBox, RSelect, RTextarea};

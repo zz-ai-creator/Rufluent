@@ -8,4 +8,5 @@ impl State {
 </script>
 <style scoped>
 thead { display: table-row-group; }
+thead:focus-within:input-modality(keyboard) { position: relative; z-index: 1; }
 </style>

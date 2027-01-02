@@ -1,12 +1,10 @@
-<template>
-  <window title="Precision during a press" width="320px" height="240px">
+<template title="Precision during a press" width="320px" height="240px">
     <RFluentProvider class="stack">
       <RSpinButton label="Step" increment-label="Step up" :step="step" :value="amount" @update:value="change_step"/>
       <span>Step [{{ increments }}]</span>
       <RSpinButton label="Digits" decrement-label="Digits down" :step="0.25" :precision="digits" :value="quantity" @update:value="change_digits"/>
       <span>Digits [{{ decrements }}]</span>
     </RFluentProvider>
-  </window>
 </template>
 <script lang="rust">
 use rufluent::views::{RFluentProvider, RSpinButton};

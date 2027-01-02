@@ -1,5 +1,4 @@
-<template>
-  <window title="Slider palette" width="272px" height="224px">
+<template title="Slider palette" width="272px" height="224px">
     <RFluentProvider class="surface">
       <div class="palette" :class="{ copper: custom }" @keydown.enter="toggle()">
         <RSlider label="Level" :step="10" :default-value="50"/>
@@ -10,7 +9,6 @@
         </RFluentProvider>
       </div>
     </RFluentProvider>
-  </window>
 </template>
 <script lang="rust">
 use rufluent::views::{RFluentProvider, RSlider};

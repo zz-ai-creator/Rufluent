@@ -1,5 +1,4 @@
-<template>
-  <window title="People" width="480px" height="520px">
+<template title="People" width="480px" height="520px">
     <RFluentProvider>
       <div class="page">
         <RButton @click="one()">One person</RButton>
@@ -31,7 +30,6 @@
         <span>Targets {{ targets }}.</span>
       </div>
     </RFluentProvider>
-  </window>
 </template>
 <script lang="rust">
 use rufluent::views::{RFluentProvider, RButton, RTagPicker, RTagPickerControl, RTagPickerGroup, RTagPickerInput, RTagPickerList, RTagPickerOption, RTagPickerOptionGroup, RTag};

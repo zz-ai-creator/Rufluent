@@ -1,5 +1,4 @@
-<template>
-  <window title="Event delivery" width="680px" height="560px">
+<template title="Event delivery" width="680px" height="560px">
     <div class="events" id="form" @input="bubble" @change="commit">
       <RInput id="field" input-id="name" label="Name" v-model="name"
         @beforeinput="guard" @input="observe" @change="committed"/>
@@ -18,7 +17,6 @@
       <span>Parent {{ fixed }}|end</span>
       <span>Attempts{{ attempts }}|end</span>
     </div>
-  </window>
 </template>
 <script lang="rust">
 use rufluent::views::{RButton, RInput, RTextarea};

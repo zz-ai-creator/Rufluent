@@ -1,5 +1,4 @@
-<template>
-  <window width="300px" height="224px" title="Choice indicators">
+<template width="300px" height="224px" title="Choice indicators">
     <RFluentProvider>
       <div class="stack">
         <RCheckbox label="Notify" v-model:checked="notify">
@@ -16,7 +15,6 @@
         </RSwitch>
       </div>
     </RFluentProvider>
-  </window>
 </template>
 <script lang="rust">
 use rufluent::views::{RCheckbox, RFluentProvider, RRadio, RSwitch};

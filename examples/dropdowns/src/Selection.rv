@@ -1,5 +1,4 @@
-<template>
-  <window width="480px" height="520px" title="Dropdown selection">
+<template width="480px" height="520px" title="Dropdown selection">
     <RFluentProvider>
       <div class="page">
         <RButton>Before</RButton>
@@ -15,7 +14,6 @@
         <span>History {{ history }}.</span>
       </div>
     </RFluentProvider>
-  </window>
 </template>
 <script lang="rust">
 use rufluent::views::{RButton, RFluentProvider, RDropdown, ROption};

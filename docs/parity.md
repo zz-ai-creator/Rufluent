@@ -3646,7 +3646,10 @@ multiselect attribute, which Chrome reports as effectively false.
 
 For standalone Listbox, run `node listboxes.cjs` in tools/reference and
 `python -B tools/listboxes.py CLI RENDERER CAPTURE` from the workspace.
-Repeat both with `--controlled`. The multiselect fixture uses the menu
+Repeat both with `--controlled`. The native run writes one receipt per provider theme
+in a light document. Each contains both scales. Use `--recheck DIRECTORY`
+for each receipt or `--system-theme` to capture the legacy four-profile
+matrix for listbox_batch.py. The multiselect fixture uses the menu
 and menuitemcheckbox roles emitted by Fluent. Values are the unique
 initials of the fixture labels. The native tree exposes the resolved
 active ID, whose suffix is compared with the browser target. Both

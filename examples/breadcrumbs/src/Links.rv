@@ -1,5 +1,4 @@
-<template>
-  <window title="Breadcrumbs" width="360px" height="180px">
+<template title="Breadcrumbs" width="360px" height="180px">
     <div class="page">
       <RBreadcrumb size="small" aria-label="Path">
         <RBreadcrumbItem><RBreadcrumbButton href="#Home" @click.prevent="visit(0)">Home</RBreadcrumbButton></RBreadcrumbItem>
@@ -24,7 +23,6 @@
       </RBreadcrumb>
       <span>Visited {{ history }}.</span>
     </div>
-  </window>
 </template>
 <script lang="rust">
 use rufluent::views::{RBreadcrumb, RBreadcrumbItem, RBreadcrumbDivider, RBreadcrumbButton};

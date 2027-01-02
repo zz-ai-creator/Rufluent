@@ -874,6 +874,10 @@
         "examples/themes/src/Fields.rv",
         "examples/themes/src/Identity.rv",
         "examples/themes/src/Menus.rv",
+        "examples/themes/src/PortableControls.rv",
+        "examples/themes/src/PortalControls.rv",
+        "examples/themes/src/ProviderTypography.rv",
+        "examples/themes/src/ProviderWindows.rv",
         "examples/themes/src/Status.rv",
         "examples/themes/src/ThemeRow.rv",
         "examples/toast/src/App.rv",
@@ -2058,6 +2062,10 @@
         "examples/themes/src/NavTokens.rv",
         "examples/themes/src/Nested.rv",
         "examples/themes/src/OverflowTrigger.rv",
+        "examples/themes/src/PortableControls.rv",
+        "examples/themes/src/PortalControls.rv",
+        "examples/themes/src/ProviderTypography.rv",
+        "examples/themes/src/ProviderWindows.rv",
         "examples/themes/src/Rings.rv",
         "examples/themes/src/Selections.rv",
         "examples/themes/src/Status.rv",
@@ -2285,7 +2293,11 @@
         "examples/labels/src/App.rv",
         "examples/labels/src/Typography.rv",
         "examples/themes/src/ButtonColumn.rv",
-        "examples/themes/src/Fields.rv"
+        "examples/themes/src/Fields.rv",
+        "examples/themes/src/PortableControls.rv",
+        "examples/themes/src/PortalControls.rv",
+        "examples/themes/src/ProviderTypography.rv",
+        "examples/themes/src/ProviderWindows.rv"
       ],
       "gallery": [
         "apps/gallery/src/App.rv"
@@ -3220,7 +3232,8 @@
     "RPortal": {
       "examples": [
         "examples/providers/src/Portal.rv",
-        "examples/providers/src/PortalNotices.rv"
+        "examples/providers/src/PortalNotices.rv",
+        "examples/themes/src/PortalControls.rv"
       ],
       "gallery": [
         "apps/gallery/src/App.rv"
@@ -4335,6 +4348,9 @@
         "examples/drawers/src/Lifecycle.rv",
         "examples/themes/src/ButtonColumn.rv",
         "examples/themes/src/Buttons.rv",
+        "examples/themes/src/PortableControls.rv",
+        "examples/themes/src/PortalControls.rv",
+        "examples/themes/src/ProviderWindows.rv",
         "examples/toggles/src/App.rv"
       ],
       "gallery": [

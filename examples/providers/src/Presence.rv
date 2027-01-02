@@ -1,5 +1,4 @@
-<template>
-  <window title="Presence" width="580px" height="360px">
+<template title="Presence" width="580px" height="360px">
     <RFluentProvider>
       <div class="demo">
         <RButton @click="next()">Advance</RButton>
@@ -8,7 +7,6 @@
         </RPresenceGroup>
       </div>
     </RFluentProvider>
-  </window>
 </template>
 <script lang="rust">
 use crate::views::PresenceItem;

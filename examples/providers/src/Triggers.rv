@@ -1,5 +1,4 @@
-<template>
-  <window title="Trigger composition" width="560px" height="450px">
+<template title="Trigger composition" width="560px" height="450px">
     <RFluentProvider>
       <div class="actions">
         <RDialogTrigger @click="record('D')">Confirm</RDialogTrigger>
@@ -17,7 +16,6 @@
         <span>Actions {{ log }}.</span>
       </div>
     </RFluentProvider>
-  </window>
 </template>
 <script lang="rust">
 use rufluent::views::{RButton, RDialogTrigger, RFluentProvider, RMenuTrigger, RPopoverProvider,

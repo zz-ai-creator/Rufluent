@@ -1,5 +1,4 @@
-<template>
-  <window width="640px" height="420px" title="Navigation">
+<template width="640px" height="420px" title="Navigation">
     <RFluentProvider>
       <div class="page">
         <RButton>Before</RButton>
@@ -16,7 +15,6 @@
         <span>Requests {{ history }}.</span>
       </div>
     </RFluentProvider>
-  </window>
 </template>
 <script lang="rust">
 use rufluent::views::{RFluentProvider, RButton, RNav, RNavItem, RSplitNavItem};

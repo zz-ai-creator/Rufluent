@@ -1,5 +1,4 @@
-<template>
-  <window title="Controlled tags" width="480px" height="320px">
+<template title="Controlled tags" width="480px" height="320px">
     <RFluentProvider>
       <div class="page">
         <RTagGroup aria-label="Local" selectable :default-selected-values="defaults" @tag-select="select">
@@ -13,7 +12,6 @@
         <div>History {{ history }}.</div>
       </div>
     </RFluentProvider>
-  </window>
 </template>
 <script lang="rust">
 use rufluent::views::{RFluentProvider, RTagGroup, RInteractionTag, RInteractionTagPrimary};

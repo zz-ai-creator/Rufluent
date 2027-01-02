@@ -1,5 +1,4 @@
-<template>
-  <window title="Sort files" width="640px" height="480px">
+<template title="Sort files" width="640px" height="480px">
     <RFluentProvider>
       <div class="files">
         <RTable :sortable="true" aria-label="Files">
@@ -25,7 +24,6 @@
         </RTable>
       </div>
     </RFluentProvider>
-  </window>
 </template>
 <script lang="rust">
 use rufluent::views::{RFluentProvider, RTable, RTableHeader, RTableBody, RTableRow, RTableHeaderCell, RTableCell};

@@ -1,5 +1,4 @@
-<template>
-  <window width="480px" height="300px" title="Counts">
+<template width="480px" height="300px" title="Counts">
     <RFluentProvider>
       <div class="page">
         <RButton @click="next()">Next</RButton>
@@ -9,7 +8,6 @@
         </RAvatarGroup>
       </div>
     </RFluentProvider>
-  </window>
 </template>
 <script lang="rust">
 use rufluent::views::{RAvatarGroup,RAvatarGroupItem,RAvatarGroupPopover,RButton,RFluentProvider};

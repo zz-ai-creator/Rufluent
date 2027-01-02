@@ -1,5 +1,4 @@
-<template>
-  <window title="Themes" width="560px" height="480px">
+<template title="Themes" width="560px" height="480px">
     <RTheme>
       <ThemeRow label="Auto"/>
       <RFluentProvider theme="webLight"><ThemeRow label="T1"/></RFluentProvider>
@@ -12,7 +11,6 @@
       <RFluentProvider :theme="active"><ThemeRow label="Active"/></RFluentProvider>
       <div class="controls"><RButton @click="change()">Change</RButton><span>Outer</span></div>
     </RTheme>
-  </window>
 </template>
 <script lang="rust">
 use rufluent::views::{RFluentProvider, RTheme, RHighContrast, RButton};

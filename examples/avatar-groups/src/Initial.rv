@@ -1,5 +1,4 @@
-<template>
-  <window width="480px" height="520px" title="Overflow">
+<template width="480px" height="520px" title="Overflow">
     <RFluentProvider>
       <div class="page">
         <RButton>Before</RButton>
@@ -18,7 +17,6 @@
         <span>Log {{ log }}.</span>
       </div>
     </RFluentProvider>
-  </window>
 </template>
 <script lang="rust">
 use rufluent::views::{RAvatarGroup,RAvatarGroupItem,RAvatarGroupPopover,RButton,RFluentProvider};

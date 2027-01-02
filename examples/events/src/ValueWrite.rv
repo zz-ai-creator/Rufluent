@@ -1,5 +1,4 @@
-<template>
-  <window title="Writing during composition" width="760px" height="480px">
+<template title="Writing during composition" width="760px" height="480px">
     <div class="form" @input="observe" @beforeinput="observe" @change="changed"
       @compositionstart="composition" @compositionupdate="composition" @compositionend="composition">
       <div class="modes">
@@ -16,7 +15,6 @@
       <text>Model {{ value }}.</text>
       <text>Requests {{ requests }}.</text>
     </div>
-  </window>
 </template>
 <script lang="rust">
 use rufluent::views::{RButton, RInput, RTextarea};

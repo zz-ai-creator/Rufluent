@@ -9,6 +9,7 @@ import tempfile
 from PIL import Image, ImageChops
 
 from ruvis_pin import run_matrix
+from context_matrix import provider_pairs
 
 if not __debug__:
     raise RuntimeError("Enable assertions")
@@ -42,6 +43,8 @@ for theme in ("light", "dark"):
                 steps.append(expected)
             assert len(state["fields"]) == 6
             steps.append({"tree": True})
+            # The browser capture waits for the focus underline to finish.
+            steps.append({"advanceMs": 300})
             steps.append({"screenshot": (out / f"{key}-{i}.png").as_posix()})
             steps.extend({"inspect": f["name"]} for f in state["fields"])
         path = out / f"{key}.json"
@@ -65,7 +68,7 @@ def run(matrix, name, *entry):
 
 def compare(key, scale, steps):
     metrics = report["cases"][key] = dict(steps=len(steps), maxEdge=0, boxes=0, frames=[])
-    assert len(steps) == 125
+    assert len(steps) == 10 * len(references[key]) - 1
 
     def geometry(index, name, actual, expected):
         error = max(abs(a-b) for a,b in zip(edges(actual), edges(expected)))
@@ -84,13 +87,13 @@ def compare(key, scale, steps):
         regions = {"viewport": diff}
         frame = {}
         metrics["frames"].append(frame)
-        snapshot = steps[9*i]
+        snapshot = steps[10*i]
         assert snapshot["action"] == "tree"
         nodes = snapshot["elements"]
         indexes = [j for j,node in enumerate(nodes) if node["role"] == "SearchBox"]
         assert len(indexes) == 6
         assert sum(n["role"] == "Button" for n in nodes) == sum(f["focus"] for f in state["fields"])
-        inspection = steps[9*i+2:9*i+8]
+        inspection = steps[10*i+3:10*i+9]
         assert len(inspection) == 6
         for j, field, step in zip(indexes, state["fields"], inspection, strict=True):
             name, sem = field["name"], step["semantics"]
@@ -121,7 +124,7 @@ def compare(key, scale, steps):
     print(key,metrics["steps"],metrics["maxEdge"],len(report["issues"]),flush=True)
 
 
-for job, steps in zip(jobs, run(jobs,"matrix"), strict=True):
+for job, steps in provider_pairs(jobs, Path("examples/search/src/App.rv"), run):
     compare(job["id"], job["scale"], steps)
 events = json.loads(Path("examples/search/events.json").read_bytes())
 for job in jobs:

@@ -1,5 +1,4 @@
-<template>
-  <window title="Activation" width="460px" height="160px">
+<template title="Activation" width="460px" height="160px">
     <RBreadcrumb>
       <RBreadcrumbItem><RBreadcrumbButton href="#home" @click="record">Home</RBreadcrumbButton></RBreadcrumbItem>
       <RBreadcrumbItem><RBreadcrumbButton href="#one" :current="true" @click="record">First</RBreadcrumbButton></RBreadcrumbItem>
@@ -12,7 +11,6 @@
       </RBreadcrumb>
     </div>
     <span>History {{ history }}.</span>
-  </window>
 </template>
 <script lang="rust">
 use rufluent::views::{RBreadcrumb, RBreadcrumbButton, RBreadcrumbItem};

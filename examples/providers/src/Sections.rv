@@ -1,5 +1,4 @@
-<template>
-  <window title="Section contexts" width="580px" height="360px">
+<template title="Section contexts" width="580px" height="360px">
     <RFluentProvider>
       <div class="demo">
         <RButton @click="toggle()">Change mode</RButton>
@@ -22,7 +21,6 @@
         <span id="history">History {{ log }}.</span>
       </div>
     </RFluentProvider>
-  </window>
 </template>
 <script lang="rust">
 use rufluent::views::{RFluentProvider,RButton,RAccordionProvider,RAccordionItemProvider,RAccordionItem,RAccordionHeader,RAccordionPanel};

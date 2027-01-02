@@ -4,13 +4,31 @@ import shutil
 import tempfile
 import unittest
 from pathlib import Path
+from unittest.mock import patch
 
 from PIL import Image
 
+import portable_native as native
 from portable_native import BASE, TABLE, actions, check_mode, compare
 
 
 class NativeChecks(unittest.TestCase):
+    def test_package_font(self):
+        css = native.ENTRY.read_text(encoding="utf8")
+        relative = native.FONT_ASSET.relative_to(native.ENTRY.parents[1]).as_posix()
+        self.assertIn(f'url("../{relative}")', css)
+        self.assertIn('<RFluentProvider class="board">', css)
+        self.assertEqual(css.count("--fontFamilyBase:"), 1)
+        self.assertRegex(css, r'\.board\s*\{[^}]*--fontFamilyBase:\s*"PortableInter"')
+        with tempfile.TemporaryDirectory() as folder:
+            asset = Path(folder) / "fonts" / native.FONT_ASSET.name
+            with patch.object(native, "FONT_ASSET", asset):
+                native.stage_font()
+                expected = native.font_identity(native.TOOLS / native.FONT)
+                self.assertEqual(native.font_identity(asset), expected)
+                asset.write_bytes(b"changed")
+                self.assertNotEqual(native.font_identity(asset), expected)
+
     def test_modes(self):
         case = dict(execution="rust-view", engine="native", behavior="rust", diagnostics=[],
                     requiresVm=False, viewFormat="rvui-binary-v12")

@@ -1,5 +1,4 @@
-<template>
-  <window width="1680px" height="350px" title="Controlled combobox selection revisions">
+<template width="1680px" height="350px" title="Controlled combobox selection revisions">
     <RFluentProvider>
       <div class="page" @keydown.capture="command">
         <button type="button" class="before">Before</button>
@@ -53,7 +52,6 @@
         <span>{{ audit }}</span>
       </div>
     </RFluentProvider>
-  </window>
 </template>
 <script lang="rust">
 use rufluent::views::{RButton, RCombobox, RFluentProvider, ROption};

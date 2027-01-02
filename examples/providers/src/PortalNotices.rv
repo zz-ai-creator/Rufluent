@@ -1,5 +1,4 @@
-<template>
-  <window title="Portal announcements" width="480px" height="320px">
+<template title="Portal announcements" width="480px" height="320px">
     <RFluentProvider>
       <RButton @click="move_target()">Move</RButton>
       <RAriaLiveAnnouncer batch>
@@ -13,7 +12,6 @@
         <div id="second" class="outlet"/>
       </RAriaLiveAnnouncer>
     </RFluentProvider>
-  </window>
 </template>
 <script lang="rust">
 use crate::views::Sender;

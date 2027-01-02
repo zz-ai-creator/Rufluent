@@ -1,5 +1,4 @@
-<template>
-  <window title="Reentry" width="480px" height="360px">
+<template title="Reentry" width="480px" height="360px">
     <RFluentProvider>
       <RButton @click="change()">Before</RButton>
       <RToolbar aria-label="Edit">
@@ -11,7 +10,6 @@
       </RToolbar>
       <RButton @click="change()">After</RButton>
     </RFluentProvider>
-  </window>
 </template>
 <script lang="rust">
 use rufluent::views::{RButton, RFluentProvider, RToolbar, RToolbarButton, RToolbarGroup};

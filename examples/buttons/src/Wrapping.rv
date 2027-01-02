@@ -1,5 +1,4 @@
-<template>
-  <window title="Button labels" width="760px" height="620px">
+<template title="Button labels" width="760px" height="620px">
     <RFluentProvider class="page">
       <div class="toolbar"><RButton @click="reverse()">Reverse</RButton></div>
       <RFluentProvider class="samples" :dir="rtl ? 'rtl' : 'ltr'">
@@ -8,7 +7,6 @@
         <div dir="rtl"><WrappedColumn/></div>
       </RFluentProvider>
     </RFluentProvider>
-  </window>
 </template>
 <script lang="rust">
 use rufluent::views::{RButton, RFluentProvider};

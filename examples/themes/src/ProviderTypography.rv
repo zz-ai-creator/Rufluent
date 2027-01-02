@@ -1,0 +1,35 @@
+<template title="Provider typography" width="240px" height="160px">
+    <RFluentProvider class="brand" :theme="active">
+      <RLabel>Project</RLabel>
+      <RFluentProvider><RLabel>Project</RLabel></RFluentProvider>
+      <RFluentProvider class="local"><RLabel>Project</RLabel></RFluentProvider>
+      <RLabel>Project</RLabel>
+      <RButton @click="toggle()">Change</RButton>
+    </RFluentProvider>
+</template>
+<script lang="rust">
+use rufluent::views::{RButton, RFluentProvider, RLabel};
+#[derive(Default)]
+struct State { dark: bool }
+impl State {
+    fn active(&self) -> String { if self.dark { "webDark" } else { "webLight" }.into() }
+    fn toggle(&mut self) { self.dark = !self.dark; }
+}
+</script>
+<style scoped>
+@font-face {
+  font-family: PortableInter;
+  src: url("../target/portable-font/InterVariable.ttf") format("truetype");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+.brand {
+  --fontFamilyBase: "PortableInter";
+  --colorNeutralForeground1: #147d64;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+.local { --fontFamilyBase: "Segoe UI"; --colorNeutralBackground1: #dbedfa; }
+</style>

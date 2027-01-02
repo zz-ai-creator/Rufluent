@@ -1,5 +1,4 @@
-<template>
-  <window title="Controlled tabs" width="360px" height="200px">
+<template title="Controlled tabs" width="360px" height="200px">
     <div class="page">
       <RTabList aria-label="Display" v-model:selected-value="view" @tab-select="record">
         <RTab value="List">List</RTab>
@@ -9,7 +8,6 @@
       <span>Requests {{ log }}.</span>
       <button @click="reset()">Reset</button>
     </div>
-  </window>
 </template>
 <script lang="rust">
 use rufluent::views::{RTab, RTabList};

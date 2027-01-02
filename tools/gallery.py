@@ -180,7 +180,8 @@ for key, (theme, scale, path, steps, shots) in jobs.items():
     cells = [s for s in data["steps"] if s["action"] == "inspect" and s["semantics"]["role"] == "Cell"]
     assert len(cells) == 6
     assert [a["layoutBounds"]["y"] < b["layoutBounds"]["y"] for a,b in zip(cells[::2],cells[1::2])] == [True, False, True]
-    uploaded, = [s for s in inspected if s["role"] == "Group" and s["name"] == "Uploaded"]
+    # MessageBarTitle::after supplies one trailing space in the referenced AX name (tools/messages.py).
+    uploaded, = [s for s in inspected if s["role"] == "Group" and s["name"] == "Uploaded "]
     assert uploaded["labelledBy"] and not uploaded["accessibilityHidden"]
     file_view, = [s for s in inspected if s["role"] == "Toolbar" and s["name"] == "File view"]
     assert file_view["orientation"] == "horizontal"

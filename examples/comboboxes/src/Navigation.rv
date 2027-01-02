@@ -1,5 +1,4 @@
-<template>
-  <window width="480px" height="520px" title="Combobox navigation">
+<template width="480px" height="520px" title="Combobox navigation">
     <RFluentProvider>
       <div class="page" @keydown.capture="mutate" @keyup.capture="rows">
         <RButton>Before</RButton>
@@ -10,7 +9,6 @@
         <span>Rows {{ options }}.</span><span>History {{ history }}.</span>
       </div>
     </RFluentProvider>
-  </window>
 </template>
 <script lang="rust">
 use rufluent::views::{RButton,RFluentProvider,RCombobox,ROption};

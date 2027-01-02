@@ -7,6 +7,7 @@ import tempfile
 
 from PIL import Image, ImageChops
 
+from context_matrix import provider_pairs
 from ruvis_pin import run_matrix
 
 if not __debug__:
@@ -114,6 +115,6 @@ def compare(key, scale, steps):
     print(key,metrics["steps"],metrics["maxEdge"],len(report["issues"]),flush=True)
 
 
-for job, steps in zip(jobs, run(jobs,"matrix","examples/ratings/src/Interactive.rv"), strict=True):
+for job, steps in provider_pairs(jobs, Path("examples/ratings/src/Interactive.rv"), run):
     compare(job["id"], job["scale"], steps)
 sys.exit(int(bool(report["issues"])))

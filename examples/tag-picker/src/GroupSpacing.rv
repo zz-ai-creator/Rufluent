@@ -1,5 +1,4 @@
-<template>
-  <window title="Tag group spacing" width="612px" height="488px">
+<template title="Tag group spacing" width="612px" height="488px">
     <RFluentProvider class="page" :class="{ custom: step === 1 || step === 2 }" :dir="step >= 2 ? 'rtl' : 'ltr'">
       <button class="advance" @click="next()">Next</button>
       <div class="columns">
@@ -51,7 +50,6 @@
         </div>
       </div>
     </RFluentProvider>
-  </window>
 </template>
 <script lang="rust">
 use rufluent::views::{RFluentProvider, RTagGroup, RTagPicker, RTagPickerGroup, RTag};

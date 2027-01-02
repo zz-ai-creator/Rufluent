@@ -1,5 +1,4 @@
-<template>
-  <window title="Avatars" width="896px" height="584px">
+<template title="Avatars" width="896px" height="584px">
     <div class="stack">
       <div class="row">
         <RAvatar name="Alex A0" :size="16" shape="circular" color="neutral"/>
@@ -79,7 +78,6 @@
         <RAvatar name="홍길동" :size="72"/>
       </div>
     </div>
-  </window>
 </template>
 <script lang="rust">
 use rufluent::views::RAvatar;

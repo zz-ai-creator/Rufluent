@@ -2126,8 +2126,79 @@ Windows 未见匹配的 Inter Variable 注册文件，原生 64 个字宽全偏�
 - source902/Rufluent/target/rust/avatar-groups-o1ai8ebk 的四档 92 步 24 帧 1368 区，浅色逐像素不变，暗色仅底带 18→255，原 4 项 40 点仍在，无新增位置。另 swatch-sizes-t94onucv 四档 348 步 88 帧 1496 区，原 28 项名称全同，整图超 8 从 6528 降至 6440，无新增位置。四宿主各七库及 ICU 核同。两组全绘诊断均无超限，常规参考继续计 32 项。1591 的 18 个仅原生对全绘超限的点仍在，1573 的离屏预测未在本轮实测兑现。
 - 原件 raster-batch-6sgxh_zu，主题修正后 raster-batch-aq2dwwpk，type1392/{change906,circle906,change908,circle908,live909}.json。头像组先按两份显式主题实跑，再提取 provider_pairs，复核提取后的任务与两份实际矩阵相同。context_matrix_test.py 14 项通过。计数和弹层未作新版本组件验收。
 
+### 1641 恢复 1638 随库字体对照
+
+- 基于 Rufluent 7405ed3，使用 Ruvue 721f84f9 干净副本与内置 Ruvis 2d6b4f7。六处旧 app::WebElement 类型迁至 web::Element。保留 RFluentProvider、RButton、RToggleButton、RLabel 及原状态动作。对照板经 @font-face 加载随库 InterVariable.ttf，别名 PortableInter，字重 100–900。未安装系统字体，未修改参考图或阈值。
+- 仅在 Provider 上设置令牌的首轮两宿主各 224 项问题，含 64 个字宽偏差。改在内部 controls 容器设置 --fontFamilyBase，Create 从 40.921875 对齐 45.109375 CSS px。正式 RVUI v12 和静态 Rust 各四组 16 帧、64 个字宽完全一致，控件边缘最大误差 0，交互与像素判定全部通过。每路径独立复算 1064960 像素，8696 点有差异，RGB 通道最大差值 2，超过 8 的点为 0。范围仅限 PortableControls。
+- 本机证据 target/rust/font1641/summary.json、verify.py、Rufluent/target/rust/ 下的 portable-rvui-s08myoqe 和 portable-static-7x_h9hj3。首轮为 portable-rvui-n_tu712n 和 portable-static-rsjxtxq4。复跑使用 portable_native.py 的 --keep。
+
+### 1642 Provider 自定义主题和字体继承
+
+- 使用 Fluent UI React 9.75.0 的 7 套预设、每套 459 个令牌。生成器用 :where() 降低预设选择器优先级，保留嵌套继承和显式预设的顺序。PortableControls 的字体从内部容器移至根 RFluentProvider 的类，无控件级字体覆盖。
+- 沿用 1641 的独立工作树、基准和判定。RVUI 与静态 Rust 各 16 帧、64 次字宽匹配，布局最大误差 0。各 1064960 像素中 8696 点有差异，最大通道差 2，超过 8 的点为 0。另跑原嵌套调色板四组及新 RVUI 动态切换六帧，验证根节点和未指定主题的子节点继承、局部覆盖及兄弟隔离。未覆盖跨窗口浮层。
+- 证据 target/rust/font1641/provider-summary.json、provider-verify.py 和 Rufluent/target/rust/ 下的 portable-rvui-uwh8_859、portable-static-h9r0v908、nested-provider-3c1lipdl、provider-font-wtscjjn_。
+
+### 1643 全组件主题覆盖、Portal 和独立原生窗口
+
+- 沿用 1641 的 Ruvue 721f84f9、Ruvis 2d6b4f7，分别使用 Rufluent 和 WindowCheck 隔离目录。Gallery 根节点改用 RFluentProvider。RAvatar 的遮罩与调色板分层，消除 Ruvue 对 8192 种继承样式组合的限制冲突，未改编译器上限。更新头像结构检查，保留原始姓名、字母、几何和像素判定。
+- 260 个导出接口核对通过，72 个独立示例覆盖全部模板引用。144 帧中每组明暗像素均有变化。条件节点和无图形上下文按模板计数。未逐个导出生成独立 React 基准。Gallery 首轮在 720 步遇到过期的不换行空格，随后在 721 步检查标题生成的尾随空格，按消息栏专项修正。第 978 步的导航展开要等待下一帧测量和过渡，已为导航、树和通知保留动画时间。四组尾段各 203 步通过。最终整程四档各 1174 步、57 张截图通过，共 4696 步、228 帧。使用 release CLI 和优化的 dev 宿主，保留链接核对。Python 476 项、Rust 库 31 项通过。
+- RPortal 将原对照板传送到外部挂载节点，目标字体故意与声明处不同。RVUI 和静态 Rust 各 16 帧，Chrome 字宽和状态检查通过，最大通道差 2，超过 8 的点为 0。原头像组四档 24 帧几何误差 0，深色 1× 第 2 号帧 Alan Turing 所在四个重叠区域仍各报同一组 40 点。
+- ThemeWindows 通过 OpenWindow.data 与父子消息共享预设、品牌键和方向。应用为各窗口声明字体文件并映射品牌类。真实 Win32 owner 和子窗口在 125% 下，深、浅、深、系统字体、恢复品牌字体五帧的 520×80 控件区 RGB 逐像素相同。另测 Chrome 159 页面 125% 时深色 1027、浅色 713 点通道差超过 8。将 Chrome 进程缩放也设为 125% 的独立诊断中，三个按钮均无超限，Project 标签原生文字低 1 个设备像素，深色 419、浅色 405 点超限。此项尚未通过，不以平移结果替代实测。
+- 本机证据在 target/rust/font1641/provider-audit.json。WindowCheck/target/rust/ 下的 gallery-8705_cyn、provider-desktop-0t8l9k35 为最终整程和独立窗口，Rufluent/target/rust/ 下的 provider-coverage-8fwz6iz4、portable-rvui-jkwyi_ii、portable-static-e0ui1n07、avatar-groups-0f30rjro 为独立示例、传送和头像组。device/ 为额外的 Chrome 进程缩放诊断。
+
 ## 核对资料
 
 - 本地审计底稿在 `target/rust/integration932/audit1387/`。定向复验的 `archive/receipt.json`、`gallery/receipt.json`、`picker/`、`widgets/`、`drawer/`、`disclosure/` 和各轮日志均在 `fix1388/`。早期失败保留，未用诊断回算代替首次结果。
 - Ruvis 的 `target/fix1388/` 保存原生实测和反例，Ruvue 的 `target/rf977/` 保存来源清单、实宿主和编译器验证。以上目录均为本机证据，不随 Git 跟踪。
 - 可在 Rufluent 根目录运行 `python -B tools/design_audit.py` 和 `python -B -m unittest discover -s tools -p "*_test.py"`。核对本地依赖时使用 `python -B tools/ruvis_pin.py --local-main --upstream ../Ruvis`。三条命令均不构建 Gallery。
+
+### 1644 标签、公告与逐导出像素对照
+
+- 125% 真实窗口下，RLabel 使用 Flex 对齐内容。窗口脚本让 Chrome 进程和页面采用相同设备倍率，保留原页面模拟参考。Project 区域浅色 405 点、深色 419 点超差均归零。provider-desktop-45zq_zgl 四个随库字体状态的组件行对 React 峰值 1、超 8 为 0。切到系统字体时，Create 处父子窗口仍有 12 点相差 1，因此严格同图检查未过。该状态无 React 参考。
+- 子 Provider 显式 theme="auto" 恢复系统明暗对应的 Web 预设。未传主题继续继承。label-type-_oc0voba 及 labels-native-ld81bdvp 验证默认、自定义、重置、必填和自定义标记。普通板和 Portal 在 RVUI、静态两种宿主各 16 帧通过。公告示例复用 RFluentProvider 的纵向 Flex 布局，匹配 React 的浅色文档和显式主题。announcement-layout-09o1t7vl 及离线复核均为 48 态 0 问题。
+- 复验使用隔离目录 target/rust/font1641 下的 Rufluent、Check、WindowCheck 及 Ruvue 721f84f9、Ruvis 2d6b4f7。tools/component_pixels.py 读取本轮 confirmed.json，核对宿主回执、动作、截图和浏览器五连哈希。Chrome 参考来自已存档的 Fluent UI React 9.75.0 场景。覆盖 256 个同名入口和 4 个扩展。RIcon 对照图标示例，RTheme、RHighContrast 对照主题示例，RMenuSubTrigger 通过 RMenu 的嵌套菜单对照。非绘制入口按所属组合场景计。
+- 原始记录在 target/rust/component-pixels-l7cgxqal。116 组，浅深色 1×、2×，7320 对画面中 5517 对哈希组合不同，0 对无效。103464 个区域有 1958 个超限，涉及 21 组 535 帧。整帧诊断另有 1026 帧超差，两种口径合并去重为 1397 帧。exports.csv 中 195 个导出所有关联区域通过，65 个有关联区域超差。共享场景按相关导出列出，不能据此单独归因，亦不能替代几何、字体及交互的联合验收。受控抽屉 Escape 后的 History 断言仍失败，独立保留 7 种浮层布局的截图评分。单选组连续操作出现文字选择，分开单击的补充专项四档通过，原失败保留。
+- 头像组 Local 原参考保持不变。avatar-groups-7pu9pgzp 中 24 帧只有 dark-1-2 在 Alan Turing 圆边超差 40 点。组件组和成员的外扩区域重叠，原专项另有 3px 复核，同一批点共触发四条记录。Enter 前后，同样布局的 RTL 组含 4px 外扩，Chrome 自身变化超过 8 的有 36 点、峰值 13，原生 0 点、峰值 4。两帧间变化无法代替原生对 Chrome 的严格评分。本项未通过。
+
+### 1645 逐导出回放、焦点边框与图片色板
+
+- 以 1644 的 confirmed.json 为输入，保留 React 参考、状态、区域和旧失败帧。对超差组分别复跑，其他组复用有宿主回执的截图。复核命令为 `python -B tools/component_pixels.py target/rust/font1641/audit45.json`。报告在 target/rust/component-pixels-_lyulsr0，changes.csv 对比每个导出的前后结果，failures.csv 给出超限区域、差异点范围及彩边计数。同一帧有多个区域，同一示例关联多个导出，按导出求和会重复。
+- 面包屑当前项保留按下态。拆分菜单的共同底色移到容器，键盘焦点边不再被相邻项覆盖。表头仅在键盘焦点进入时提高绘制层级。三者分别通过四组回放、104 帧及 68 帧。图片色板以无障碍树隐藏的 img 承载动态资源，覆盖层显示交互描边，临时主题页面同步复制 bands.svg。普通网格通过，图片与参考背景的右边界和 SVG 分色边仍有差异。
+- 静态回放与浏览器等待有限动画的方式对齐。输入、多行、步进、搜索和标签页在截图前推进 300ms，浮层抽屉为 600ms。抽屉 28 个视觉用例单独运行，未据此认定 Controlled 等独立行为断言通过。单选使用独立单击回放，保留连续点击失败证据。导航提供者再用 600ms 复验，24 个区域仍超限。菜单等待 600ms 后差异不变。试去除动画 forwards 后，Switches 从 220 降至 44，Choices 从 38 增至 114，未采用。
+- 116 组浅深色 1×、2× 共 7320 对，0 无效。103464 个区域中 385 个超限，涉及 143 帧。整帧另行判定有 876 帧超限，合并去重为 963 帧。260 个导出中 233 个关联区域通过，原 65 个中新增 38 个通过，余 27 个。没有导出新增超差区域计数。工具单测 489 项通过，目录检查 256/256。
+- 仍超限的区域分布为菜单 Switches 220、Choices 38，图片色板 78，导航提供者 24，标签 19，输入 4，头像组 2。菜单文字超差点中 Chrome 有彩边、原生为灰阶，导航和 Locked5 方向相反。彩边诊断以通道极差大于 3 计，未用于验收。标签的 10 帧集中于头像边缘。
+- 头像组原生 24 帧使用 avatar-groups-7pu9pgzp。默认 Chrome 两次新采集 avatar-groups-web-ynFD4r、avatar-groups-web-gYWV5z 在还原断言失败前均复现 dark-1-2 的 40 点，峰值 12，位于 x=21…49、y=392…423。原生对关闭局部栅格化的 avatar-full-raster-probe-p1OIiX 同帧超 8 为零，该诊断图对默认参考超 8 为 36 点。保留默认参考，组与成员两个重叠区域均判失败。未替换渲染器或调整门槛。
+
+### 1646 Ruvis 文字合成、圆角与图片资源复验
+
+- Ruvis 本地 3e0195f、63a8b74，Ruvue 本地 ac1d16b8、62dc6ceb、9beb7d2a。最终整批使用 63a8b745ccbefd0c0f6a827de335b35354eae08e 和 9beb7d2a556cf96b0f9de732df866b0bead15c5c。Rufluent 工作区快照在 target/rust/font1641/Final，依赖路径指向相邻 VueFinal 隔离检出。原生动态视图与上轮冻结 Fluent UI React 截图对照，沿用原区域、交互和阈值。
+- 菜单动画结束后保留已验证的不相交文字层合成判定。导航分类保留收起与展开的旋转终态，Ruvis 按逻辑面积处理有裁剪的正层级合并。空编辑器按占位文字墨迹计算前景范围，已输入值仍使用编辑行。Switches 220、Choices 38、导航提供者 24、输入 4 个超差区域均清零。
+- 更正 1645 的标签归因。超差位于次级按钮的单侧圆角背景，Ruvis 复用圆角填充处理非对称内缩，88 帧原 19 区清零。Ruvue 编译器为动态背景图模板追溯传入图片的来源，RImageSwatch 恢复 CSS 背景图，84 帧原 78 区清零。
+- target/rust/font1641/audit47.json 对应 all47 下 116 组。Final/target/rust/component-pixels-9ewaqa28 保存报告及 changes.csv、failures.csv。浅深色 1× 和 2× 共 7320 对，0 无效，103464 区中 2 区超差。260 个导出中 256 个关联区域通过，新增 23 个，无新增失败。整帧单独超差 872，合并去重为 873，验收命令退出 1。
+- avatar-local/dark-1-2.png 的 Right to left 及 Alan Turing 共享 40 点，峰值 12，父区 40/3840，子区 40/1600。关联 RAvatarGroup、RAvatarGroupItem、RButton、RFluentProvider。Chrome 复跑 target/rust/avatar-damage-OztXef 共 30 个位置，其中 12 个触发局部边界差异。零偏移组静止头像在 Chrome 自身重绘前后有 36 点超 8。保留此失败，未按动作或坐标补偿。Ruvis composition 136 通过、1 忽略，Rufluent 工具测试 489 通过，目录映射 256/256。
+
+### 1647 深色头像组与 260 个导出区域复验
+
+- Ruvis 721936f4fcbea41fa9df64043548dafd766468ca，Ruvue 8fee54dd2fa3c5883c0adedd40683867bfaf5714，快照 c779e3a4a9f633309bd413d7029c0ffae9ed2331fd2170f83cabc1aade232579。本地固定提交，Final48 与 VueFinal48 隔离构建。原生动态视图复跑全部 116 组，浅深色各 1×、2×，冻结的 React 参考按帧 ID 对齐后 7320 项 SHA-256 与 1646 一致。
+- 透明边框实心圆有隐式圆锥裁剪和距离抗锯齿两种边缘覆盖。完整圆形在图元内部取两种覆盖率的中点，最小化两者间最坏绝对误差。图元外沿仍由原裁剪控制。若祖先裁掉抗锯齿边缘则保留原裁剪路径。普通绘制与合成层从同一祖先裁剪范围判断完整性，消除合成层接手阴影时裁剪信息缺失的影响。未按组件、颜色、坐标、交互或截图分支。
+- 独立圆形回归测试在旧实现失败，修复后通过。Ruvis composition 137 通过、1 忽略，lib 174 通过、1 忽略。Rufluent 工具测试 489 通过，目录映射 256/256。
+- target/rust/font1641/Final48/target/rust/component-pixels-1ekn828p 保存报告、changes.csv、avatar40.csv 和 avatar48.csv。头像组 24 帧全部无超 8 像素。dark-1-2 的原 40 点峰值 12 降至 6，仍有 RGB 差异，部分其他帧峰值升至 8。默认 Chrome 额外采集 Rz7VvD、gbn8Mq 在返回初始尺寸时各有一次浏览器自身的逐像素还原断言失败，单跑深色 2× 的 0DhfyY 通过。三次已采集的 30 张图覆盖 24 帧，与原生对照均无超 8 像素，未替换正式参考。
+- 正式报告 7320 对有效，103464 个区域零超差，260/260 个导出均有关联区域并通过。RAvatarGroup、RAvatarGroupItem、RButton、RFluentProvider 由失败转通过。按 ID 复核 360 帧原生图变化，新增超 8 像素 0，消除 40。全部非完全相同像素数由 153408519 增到 153462620，超 8 像素总数降到 103071107。整帧超差仍为原 872 帧，合并超差由 873 降至 872，包含整帧门槛的报告命令仍退出 1。
+
+### 1648 本地主分支快照修复与新版窗口入口复验
+
+- Rufluent 本地 main 基点 d1373f0，包含远程 main 7405ed3，领先 7 个提交，落后 0。Ruvue 002cf5f6 合并后，清单中 crates/ruvis/src/ui/paint.rs 仍列旧摘要。对照 Ruvis 8d56202f520beb6bb8b0a31b77a05ef8b6c7d280 的 Git 对象和 Ruvue 内置源码，共 245 个文件一致。Ruvue 60ee11880b875a404fde34059489e7e85c5d9300 仅修复此行，清单重算后为 2e0b7bd0ab70b31aa860d82562382031008a9285f1c1547846e0dc13a8d1bf95，与渲染器、API 和 CI 声明一致。Rufluent 更新 Ruvue 版本号。
+- 迁移 Gallery 和示例的 411 个窗口入口，将标题、宽高移到 template。跨窗主题使用 BrowserWindow、WindowId、WindowMessage，保留发送者和父窗口检查。调整窗口发现与样例生成。复验中页面百分比高度随内容收缩，42 个相关入口改用视口高度，搜索框示例改用内容盒内边距。修复前三个浮层场景、搜索和底部抽屉分别超差 6、138、4 区。
+- 隔离目录 target/rust/font1641/Final49 和 VueFinal49。保留原 Ruvue 工作区未跟踪文件，隔离检出执行 --local-main --upstream 验证。audit49.json 使用常规批次 99 组和复测 17 组，原生窗口入口按新规范生成，React 截图与区域门槛未变。Final49/target/rust/component-pixels-joly1tsq 对比 1647，7320 对均有效，按 ID 对齐后原生和参考各自的 SHA-256 全同。regions.csv 和 exports.csv 各自与上轮逐字节一致。103464 个区域零超差，260 个导出全通过。整帧仍有 872 帧超差，综合命令退出 1。
+- Rufluent 库测试 31 项、工具测试 490 项通过，目录映射 256/256。125% 桌面父子窗口报告见 desktop49/report.json，四个随库字体状态对 Chrome 峰值 1、超 8 为 0。系统字体切换时父子窗口仍有 12 点相差 1，独立严格同图检查退出 1。
+
+### 1649 Windows LCD 子像素定位与整帧复验
+
+Ruvis 本地提交 `3f95a176` 在 Windows LCD 缓存回放时只提取整数位移，保留字形的小数坐标，使直接合成和缓存回放按相同设备坐标判断字形重叠。新增 125% 四相位回归测试，修复前独立样例相差 28 像素，修复后全部一致。Ruvue 本地提交 `f15a3115` 同步快照，Rufluent 更新依赖。验证在隔离的 Ruvue 检出和 Rufluent 工作副本中进行。
+
+- 125% 实际桌面父子窗口经过深色、浅色、深色、系统字体、恢复五个状态，逐像素最大差值均为 0。系统字体切换时父窗口保持原图，子窗口原有 12 处差异消失。其余四个状态与 Chrome 的最大通道差为 1。系统字体状态只做父子窗口对照。
+- 732 帧来自文档背景与 Provider 主题混用。按 React 场景在浅色文档中显式切换 Provider，保留同目录组件与 SVG 资源。菜单补齐事件记录及布局，覆盖 132 帧。图标按钮按浏览器焦点轮廓绘制，覆盖 8 帧。
+- 对照第 1648 项，116 组原生回放共 7,320 帧，Chrome 参考图 SHA-256 全部一致。103,464 个区域名称、边界和面积不变。沿用通道差大于 8 的像素占比超过 1% 即超差的规则，整帧超差从 872 降到 0，区域超差和无效输入均为 0。260 个导出全部有覆盖且通过。逐帧及逐区域的超差像素数均未增加。
+- 全帧累计通道差大于 8 的像素从 103,071,107 降至 477,960。最高比例为 `menu-links-dax8ll15/light-1-cancelClick.png` 的 522 / 128,000（0.4078125%）。验收按阈值判断，仍存在像素差异。
+- Ruvis 库及合成测试分别通过 174 和 138 项，各忽略 1 项。Rufluent 库测试通过 31 项，工具测试通过 490 项，目录映射 256/256。
+- 本地证据在 `target/rust/font1641/Final50/target/rust/` 下。查看 `component-pixels-ir03snku/index.html`、同目录的 `exports.csv` 与 `fixed-872.csv`，以及 `provider-desktop-_ktekwez/system-font-12.csv`。

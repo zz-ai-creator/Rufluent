@@ -1,5 +1,4 @@
-<template>
-  <window width="480px" height="350px" title="Single selection guard">
+<template width="480px" height="350px" title="Single selection guard">
     <RFluentProvider>
       <div class="page" @keydown.capture="command">
         <button type="button">Before</button>
@@ -17,7 +16,6 @@
         <span>{{ status }}</span>
       </div>
     </RFluentProvider>
-  </window>
 </template>
 <script lang="rust">
 use rufluent::views::{RCombobox, RFluentProvider, ROption};

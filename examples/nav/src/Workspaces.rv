@@ -1,5 +1,4 @@
-<template>
-  <window title="Workspaces" width="560px" height="280px">
+<template title="Workspaces" width="560px" height="280px">
     <RFluentProvider>
       <div class="columns">
         <nav aria-label="Personal">
@@ -30,7 +29,6 @@
       <RButton @click="apply()">Apply</RButton>
       <span>Requests {{ history }}.</span>
     </RFluentProvider>
-  </window>
 </template>
 <script lang="rust">
 use rufluent::views::{RFluentProvider, RButton, RNav, RNavItem, RNavCategory, RNavCategoryItem, RNavSubItemGroup, RNavSubItem};

@@ -1,5 +1,4 @@
-<template>
-  <window title="Carousel colors" width="320px" height="224px">
+<template title="Carousel colors" width="320px" height="224px">
     <RFluentProvider class="theme" :class="{ custom: custom }">
       <div class="sample">
         <button class="themeSwitch" @click="toggle()">Theme</button>
@@ -28,7 +27,6 @@
         </div>
       </div>
     </RFluentProvider>
-  </window>
 </template>
 <script lang="rust">
 use rufluent::views::{RFluentProvider, RCarousel, RCarouselAutoplayButton, RCarouselNav, RCarouselNavButton,

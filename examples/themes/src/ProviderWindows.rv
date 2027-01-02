@@ -1,0 +1,82 @@
+<template title="Provider owner" width="416px" height="112px">
+    <div class="board">
+      <RFluentProvider v-if="dark" theme="webDark" :class="{ brand: branded }">
+        <div class="controls">
+          <RButton appearance="primary" aria-label="Create">Create</RButton>
+          <RToggleButton aria-label="Pin">Pin</RToggleButton>
+          <RButton disabled aria-label="Delete">Delete</RButton>
+          <RLabel>Project</RLabel>
+        </div>
+      </RFluentProvider>
+      <RFluentProvider v-if="!dark" theme="webLight" :class="{ brand: branded }">
+        <div class="controls">
+          <RButton appearance="primary" aria-label="Create">Create</RButton>
+          <RToggleButton aria-label="Pin">Pin</RToggleButton>
+          <RButton disabled aria-label="Delete">Delete</RButton>
+          <RLabel>Project</RLabel>
+        </div>
+      </RFluentProvider>
+      <div v-if="!child" class="actions">
+        <RButton @click="open()">Open</RButton>
+        <RButton @click="toggle()">Change</RButton>
+        <RButton @click="font()">Font</RButton>
+      </div>
+    </div>
+</template>
+<script lang="rust">
+use rufluent::views::{RButton, RToggleButton, RLabel, RFluentProvider};
+use rufluent::window_theme::{ThemeWindows, WindowTheme};
+use electron::BrowserWindowOptions;
+#[derive(Default)]
+struct State { windows: ThemeWindows, child: bool }
+fn mounted(state: &mut State, tasks: &mut Tasks<State>) {
+    let host = tasks.host().clone();
+    let Ok(window) = host.browser_window() else { return };
+    let Ok(info) = window.info() else { return };
+    state.child = info.opener.is_some();
+    state.windows = ThemeWindows::new(&info, WindowTheme {
+        preset: "webDark".into(), palette: "brand".into(), rtl: false,
+    });
+    tasks.every("desktop", 80, move |state| {
+        for event in window.take_events().unwrap_or_default() {
+            state.windows.handle(&info, &event);
+        }
+        state.windows.flush(&host);
+    }).expect("desktop events");
+}
+impl State {
+    fn dark(&self) -> bool { self.windows.current().preset == "webDark" }
+    fn branded(&self) -> bool { self.windows.current().palette == "brand" }
+    fn open(&mut self, tasks: &mut Tasks<Self>) {
+        if self.child || self.windows.has_children() { return; }
+        let Ok(parent) = tasks.host().browser_window() else { return };
+        let _ = self.windows.open(tasks.host(), BrowserWindowOptions {
+            title: "Provider flyout".into(), width: 416, height: 112, parent: Some(parent.id()),
+            ..Default::default()
+        });
+    }
+    fn font(&mut self) {
+        let mut theme = self.windows.current().clone();
+        theme.palette = if self.branded() { "system" } else { "brand" }.into();
+        self.windows.set(theme);
+    }
+    fn toggle(&mut self) {
+        let mut theme = self.windows.current().clone();
+        theme.preset = if self.dark() { "webLight" } else { "webDark" }.into();
+        self.windows.set(theme);
+    }
+}
+</script>
+<style scoped>
+@font-face {
+  font-family: PortableInter;
+  src: url("../target/portable-font/InterVariable.ttf") format("truetype");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+.board { height: 100%; display: flex; flex-direction: column; }
+.actions { display: flex; flex-direction: row; gap: 12px; padding-left: 16px; }
+.brand { --fontFamilyBase: "PortableInter"; }
+.controls { display: flex; flex-direction: row; align-items: center; padding: 16px; gap: 12px; }
+</style>

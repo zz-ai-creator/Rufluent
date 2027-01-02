@@ -1,5 +1,4 @@
-<template>
-  <window title="Icon targets" width="448px" height="192px">
+<template title="Icon targets" width="448px" height="192px">
     <RFluentProvider class="page">
       <div class="actions">
         <RButton aria-label="Small" size="small" @click="activate()">
@@ -28,7 +27,6 @@
       </div>
       <span>Hits {{ hits }}</span>
     </RFluentProvider>
-  </window>
 </template>
 <script lang="rust">
 use rufluent::views::{RButton, RFluentProvider, RIcon};

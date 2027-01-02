@@ -1,5 +1,4 @@
-<template>
-  <window title="Group names" width="320px" height="320px">
+<template title="Group names" width="320px" height="320px">
     <RMenuList aria-label="Tools menu">
       <RMenuGroup>
         <RMenuGroupHeader>Tools</RMenuGroupHeader>
@@ -17,7 +16,6 @@
         <RMenuItem>Blank</RMenuItem>
       </RMenuGroup>
     </RMenuList>
-  </window>
 </template>
 <script lang="rust">
 use rufluent::views::{RMenuList, RMenuGroup, RMenuGroupHeader, RMenuItem};

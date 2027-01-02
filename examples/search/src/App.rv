@@ -1,5 +1,4 @@
-<template>
-  <window title="Search" width="320px" height="336px">
+<template title="Search" width="320px" height="336px">
     <RFluentProvider>
       <div class="page">
         <RSearchBox label="Files" placeholder="Files" v-model="files"/>
@@ -10,7 +9,6 @@
         <RSearchBox label="Issues" placeholder="Issues" invalid appearance="underline"/>
       </div>
     </RFluentProvider>
-  </window>
 </template>
 <script lang="rust">
 use rufluent::views::{RFluentProvider, RSearchBox};
@@ -22,5 +20,5 @@ impl State {
 }
 </script>
 <style scoped>
-.page { display: flex; flex-direction: column; width: 240px; gap: 16px; margin: 16px; }
+.page { display: flex; flex-direction: column; width: 240px; gap: 16px; box-sizing: content-box; padding: 16px; }
 </style>

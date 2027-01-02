@@ -4,6 +4,43 @@
 
 [English](README.md)
 
+### 在应用入口设置字体与主题
+
+把自定义类放在根 `RFluentProvider` 上。省略 `theme` 时跟随系统明暗，也可指定 `theme="webLight"` 或用 `:theme="active"` 动态切换预设。
+
+```html
+<template>
+  <RFluentProvider class="brand">
+    <RButton>Create</RButton>
+    <RFluentProvider><RLabel>Project</RLabel></RFluentProvider>
+  </RFluentProvider>
+</template>
+<style scoped>
+.brand {
+  --fontFamilyBase: "Segoe UI", "Microsoft YaHei", sans-serif;
+  --colorNeutralForeground1: #147d64;
+}
+</style>
+```
+
+`theme` 选择完整预设，类中的 CSS 令牌覆盖同名值。子 Provider 省略 `theme` 时继承父级，可用自己的类局部覆盖。在子级使用 `theme="auto"` 可恢复跟随系统明暗的 Web 默认令牌，例如[字阶示例](examples/labels/src/Typography.rv)中的 Restored。子级显式指定完整预设会重新选择整套令牌，若要保留品牌字体，在该节点复用品牌类。普通控件按各自的字重和字号排版。等宽字体与数字字体分别使用 `--fontFamilyMonospace` 和 `--fontFamilyNumeric`。
+
+随包字体需在应用入口用 `@font-face` 声明可访问的包内文件，再把族名填入 `--fontFamilyBase`。参见[动态切换与局部覆盖示例](examples/themes/src/ProviderTypography.rv)及[随库字体采集步骤](docs/portable-visual.zh-CN.md)。示例的 TTF 由采集脚本准备。
+
+### 浮层和独立窗口
+
+同一窗口的菜单、对话框与抽屉应放在调用方的 Provider 下。使用 [RPortal](examples/themes/src/PortalControls.rv) 将内容挂载到外部节点时，主题和字体来自声明位置。目标节点无需再安装主题。
+
+独立原生窗口有自己的文档与字体集合。使用 [ThemeWindows](crates/rufluent/src/window_theme.rs) 同步应用选择的预设、品牌样式键和文字方向。每个文档在入口声明相同的字体资源和品牌类。应用用 `current()` 绑定 Provider，将 `palette` 映射到已声明的类。该接口不复制任意 CSS、字体字节或系统字体设置。
+
+1. 在窗口挂载时用 `ThemeWindows::new(&info, fallback)` 创建作用域。将 `BrowserWindowOptions.parent` 设为当前窗口的 `Some(window.id())`，再调用 `open` 打开子窗口，初始主题随 `BrowserWindowOptions.data` 传递。
+2. 应用切换主题时调用 `set`。将桌面事件分发给 `handle`，每轮调用 `flush`，将最新状态发给子窗口。组件库不会自行取走应用事件。
+3. 如果应用已使用 `BrowserWindowOptions.data`，可在自己的数据格式中嵌入 `WindowTheme::encode()` 的结果，接收时使用 `decode`。默认的 `open` 拒绝覆盖已有数据。
+
+[双窗口示例](examples/themes/src/ProviderWindows.rv) 演示浅色、深色及随库字体与系统字体切换。[验证说明](docs/portable-visual.zh-CN.md) 列出了截图和像素比较命令。
+
+### 组件示例
+
 在[图库](apps/gallery/src/App.rv)打开 **Typography**，对比全部 17 个命名文字预设与默认 Text。[独立示例](examples/typography/src/App.rv)展示了每个预设在 Rust 模板中的用法。
 
 在 **Tabs → Lists and options → Navigation** 试用[分类导航](examples/nav/src/Categories.rv)。

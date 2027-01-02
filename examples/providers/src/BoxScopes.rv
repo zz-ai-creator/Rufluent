@@ -1,5 +1,4 @@
-<template>
-  <window title="Option contexts" width="580px" height="360px">
+<template title="Option contexts" width="580px" height="360px">
     <RFluentProvider>
       <div class="demo">
         <RButton @click="toggle()">Toggle selection</RButton>
@@ -15,7 +14,6 @@
         </RComboboxProvider>
       </div>
     </RFluentProvider>
-  </window>
 </template>
 <script lang="rust">
 use crate::views::LegacyStatus;

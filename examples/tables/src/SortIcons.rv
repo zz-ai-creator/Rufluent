@@ -1,5 +1,4 @@
-<template>
-  <window title="Custom sort indicators" width="520px" height="280px">
+<template title="Custom sort indicators" width="520px" height="280px">
     <RFluentProvider>
       <RTable sortable aria-label="Files">
         <RTableHeader>
@@ -34,7 +33,6 @@
         </RDataGrid>
       </RFluentProvider>
     </RFluentProvider>
-  </window>
 </template>
 <script lang="rust">
 use rufluent::views::{

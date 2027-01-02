@@ -1,5 +1,4 @@
-<template>
-  <window title="Narrow dropdowns" width="736px" height="336px">
+<template title="Narrow dropdowns" width="736px" height="336px">
     <RFluentProvider>
       <div class="toolbar"><RButton @click="next_language()">Next language</RButton></div>
       <div class="pane">
@@ -31,7 +30,6 @@
         </div>
       </div>
     </RFluentProvider>
-  </window>
 </template>
 <script lang="rust">
 use rufluent::views::{RButton, RDropdown, RFluentProvider, ROption};

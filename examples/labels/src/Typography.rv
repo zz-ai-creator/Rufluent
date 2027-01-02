@@ -1,5 +1,4 @@
-<template>
-  <window title="Typography" width="540px" height="244px">
+<template title="Typography" width="540px" height="244px">
     <RFluentProvider class="page">
       <RFluentProvider class="column">
         <RLabel size="small">Secondary</RLabel>
@@ -14,10 +13,9 @@
         <RLabel size="large">Settings</RLabel>
         <RDivider>Options</RDivider>
         <RNavSectionHeader>Shortcuts</RNavSectionHeader>
-        <RFluentProvider><RLabel>Restored</RLabel></RFluentProvider>
+        <RFluentProvider theme="auto"><RLabel>Restored</RLabel></RFluentProvider>
       </RFluentProvider>
     </RFluentProvider>
-  </window>
 </template>
 <script lang="rust">
 use rufluent::views::{RFluentProvider, RLabel, RDivider, RNavSectionHeader};

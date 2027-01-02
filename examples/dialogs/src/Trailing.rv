@@ -1,5 +1,4 @@
-<template>
-  <window title="Trailing" width="800px" height="520px">
+<template title="Trailing" width="800px" height="520px">
     <div class="page">
       <RDialog :default-open="true" @open-change="record">
         <template #trigger>Open</template>
@@ -18,7 +17,6 @@
       <RButton :disabled="true">Unavailable</RButton>
       <span>Log {{ log }}.</span>
     </div>
-  </window>
 </template>
 <script lang="rust">
 use rufluent::views::{RButton, RDialog, RDialogSurface, RDialogBody, RDialogTitle, RDialogActions, RDialogTrigger};

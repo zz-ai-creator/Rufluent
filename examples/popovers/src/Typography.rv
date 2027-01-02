@@ -1,10 +1,8 @@
-<template>
-  <window title="Overlay typography" width="680px" height="520px">
+<template title="Overlay typography" width="680px" height="520px">
     <RFluentProvider class="page">
       <TypeRow/>
       <TypeRow :custom="true"/>
     </RFluentProvider>
-  </window>
 </template>
 <script lang="rust">
 use rufluent::views::RFluentProvider;

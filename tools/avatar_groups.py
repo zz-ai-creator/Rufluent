@@ -7,7 +7,7 @@ import tempfile
 
 from PIL import Image, ImageChops
 
-from context_regions import add_context_box, frame_regions
+from context_regions import add_context_box, context_bounds, frame_regions
 from context_matrix import provider_pairs
 from ruvis_pin import run_matrix
 
@@ -81,12 +81,19 @@ def compare(key, scale, steps):
         if error > 1:
             report["issues"].append([key,index,name,"geometry",error])
 
+    # Compare the same group across actions as a separate diagnostic. A changed
+    # browser raster never waives the direct native-versus-browser checks below.
+    initial = references[key][0]["groups"]
+    drift = []
     for i, state in enumerate(references[key]):
         shot = f"{key}-{i}.png"
         assert state["hashes"] == [hashlib.sha256((reference/shot).read_bytes()).hexdigest()] * 5
         with Image.open(reference/shot) as a, Image.open(out/shot) as b:
             assert a.size == b.size == (360*scale, 520*scale)
-            r,g,b = ImageChops.difference(a.convert("RGB"), b.convert("RGB")).split()
+            web, native = a.convert("RGB"), b.convert("RGB")
+            r,g,b = ImageChops.difference(web, native).split()
+        if i == 0:
+            first_web, first_native = web, native
         diff = ImageChops.lighter(ImageChops.lighter(r,g),b)
         regions = frame_regions(out, shot, diff)
         frame = {}
@@ -114,6 +121,17 @@ def compare(key, scale, steps):
             assert nodes[root]["label"] == name
             geometry(i,name,nodes[root]["layoutBounds"],group["box"])
             region(name,group["box"])
+            if i and group == initial[j]:
+                box = context_bounds(web.size, scale, edges(group["box"]), 4)
+                def change(first, current):
+                    channels = ImageChops.difference(first.crop(box), current.crop(box)).split()
+                    peak = ImageChops.lighter(ImageChops.lighter(*channels[:2]), channels[2])
+                    return dict(over8=sum(peak.histogram()[9:]), peak=peak.getextrema()[1])
+                browser = change(first_web, web)
+                host = change(first_native, native)
+                if browser["over8"] or host["over8"]:
+                    drift.append(dict(index=i, action=state["action"], group=name,
+                                      box=box, browser=browser, native=host))
             end = groups[j+1] if j+1<len(groups) else len(nodes)
             avatars = [k for k in range(root+1,end) if nodes[k]["role"]=="Image"]
             assert len(avatars)==len(group["items"])==3
@@ -122,7 +140,10 @@ def compare(key, scale, steps):
                 assert nodes[k]["label"] == item["name"]
                 assert nodes[k-1]["type"] == "div" and nodes[k-1]["role"] is None
                 assert nodes[k-1]["id"] + 1 == nodes[k]["id"]
-                assert nodes[k+2]["label"] == item["initials"], (key,i,label,nodes[k+2]["label"],item["initials"])
+                # The initials follow the mask and palette in declaration order.
+                mask, face, initials = nodes[k+1:k+4]
+                assert mask["type"] == face["type"] == "div" and initials["type"] == "span"
+                assert initials["label"] == item["initials"], (key, i, label, initials["label"], item["initials"])
                 geometry(i,label+"/item",nodes[k-1]["layoutBounds"],item["box"])
                 geometry(i,label,nodes[k]["layoutBounds"],item["avatar"])
                 region(label,item["avatar"])
@@ -131,6 +152,7 @@ def compare(key, scale, steps):
             frame[name] = [over, region.getextrema()[1]]
             if over > 0.01 * region.width * region.height:
                 report["issues"].append([key,i,name,"pixels",over])
+    (out / f"{key}.drift.json").write_text(json.dumps(drift, indent=2))
     (out/"report.json").write_text(json.dumps(report,indent=2))
     print(key,metrics["steps"],metrics["maxEdge"],len(report["issues"]),flush=True)
 

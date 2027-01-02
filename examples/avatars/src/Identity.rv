@@ -1,5 +1,4 @@
-<template>
-  <window title="Account status" width="480px" height="280px">
+<template title="Account status" width="480px" height="280px">
     <RFluentProvider>
       <div class="page">
         <div class="people">
@@ -23,7 +22,6 @@
         <RButton @click="toggle()">Toggle details</RButton>
       </div>
     </RFluentProvider>
-  </window>
 </template>
 <script lang="rust">
 use rufluent::views::{RAvatar, RButton, RFluentProvider, RMessageBar, RMessageBarBody, RMessageBarTitle};

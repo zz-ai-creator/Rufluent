@@ -1,5 +1,4 @@
-<template>
-  <window title="Spin defaults" width="320px" height="220px">
+<template title="Spin defaults" width="320px" height="220px">
     <div class="stack">
       <RSpinButton label="defaultNull" default-empty display-value="Pending" :min="3" :max="7"
         @update:value="initial" @update:display-value="typed"/>
@@ -9,7 +8,6 @@
         @update:value="missing" @update:display-value="typed"/>
       <text>History {{ history }}.</text>
     </div>
-  </window>
 </template>
 <script lang="rust">
 use rufluent::views::RSpinButton;
