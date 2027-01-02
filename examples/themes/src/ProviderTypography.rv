@@ -4,6 +4,7 @@
       <RFluentProvider><RLabel>Project</RLabel></RFluentProvider>
       <RFluentProvider class="local"><RLabel>Project</RLabel></RFluentProvider>
       <RLabel>Project</RLabel>
+      <RFluentProvider theme="webDark" class="contrast"><RLabel>Project</RLabel></RFluentProvider>
       <RButton @click="toggle()">Change</RButton>
     </RFluentProvider>
 </template>
@@ -31,5 +32,6 @@ impl State {
   flex-direction: column;
   height: 100%;
 }
+.contrast { --colorNeutralForeground1: #147d64; }
 .local { --fontFamilyBase: "Segoe UI"; --colorNeutralBackground1: #dbedfa; }
 </style>

@@ -23,7 +23,7 @@
 </style>
 ```
 
-`theme` 选择完整预设，类中的 CSS 令牌覆盖同名值。子 Provider 省略 `theme` 时继承父级，可用自己的类局部覆盖。在子级使用 `theme="auto"` 可恢复跟随系统明暗的 Web 默认令牌，例如[字阶示例](examples/labels/src/Typography.rv)中的 Restored。子级显式指定完整预设会重新选择整套令牌，若要保留品牌字体，在该节点复用品牌类。普通控件按各自的字重和字号排版。等宽字体与数字字体分别使用 `--fontFamilyMonospace` 和 `--fontFamilyNumeric`。
+`theme` 选择完整预设，类中的 CSS 令牌覆盖同名值。子 Provider 省略 `theme` 时继承父级，可用自己的类局部覆盖。在子级使用 `theme="auto"` 可恢复跟随系统明暗的 Web 默认令牌，例如[字阶示例](examples/labels/src/Typography.rv)中的 Restored。子级切换预设或使用 `auto` 时，三种字体族仍分别继承父级。需要局部字体时在该节点的类中覆盖对应令牌。方向沿用父级，局部 `dir` 可独立设为 `ltr` 或 `rtl`。普通控件按各自的字重和字号排版。等宽字体与数字字体分别使用 `--fontFamilyMonospace` 和 `--fontFamilyNumeric`。
 
 随包字体需在应用入口用 `@font-face` 声明可访问的包内文件，再把族名填入 `--fontFamilyBase`。参见[动态切换与局部覆盖示例](examples/themes/src/ProviderTypography.rv)及[随库字体采集步骤](docs/portable-visual.zh-CN.md)。示例的 TTF 由采集脚本准备。
 
@@ -33,9 +33,12 @@
 
 独立原生窗口有自己的文档与字体集合。使用 [ThemeWindows](crates/rufluent/src/window_theme.rs) 同步应用选择的预设、品牌样式键和文字方向。每个文档在入口声明相同的字体资源和品牌类。应用用 `current()` 绑定 Provider，将 `palette` 映射到已声明的类。该接口不复制任意 CSS、字体字节或系统字体设置。
 
-1. 在窗口挂载时用 `ThemeWindows::new(&info, fallback)` 创建作用域。将 `BrowserWindowOptions.parent` 设为当前窗口的 `Some(window.id())`，再调用 `open` 打开子窗口，初始主题随 `BrowserWindowOptions.data` 传递。
-2. 应用切换主题时调用 `set`。将桌面事件分发给 `handle`，每轮调用 `flush`，将最新状态发给子窗口。组件库不会自行取走应用事件。
-3. 如果应用已使用 `BrowserWindowOptions.data`，可在自己的数据格式中嵌入 `WindowTheme::encode()` 的结果，接收时使用 `decode`。默认的 `open` 拒绝覆盖已有数据。
+主题的优先顺序为局部覆盖、打开者传入的有效主题、应用默认配置、系统偏好、`webLight`。显式设置 `auto` 直接跟随当前窗口的系统偏好。应用根窗口的 `WindowTheme.preset` 留空时也跟随系统。颜色、品牌字体类和方向可以独立覆盖。参见[桌面示例](examples/themes/src/ProviderWindows.rv)。
+
+1. 在窗口挂载时用 `ThemeWindows::new(&info, fallback)` 创建作用域，调用 `observe_native(&window.native_theme())` 获取初值。将 `BrowserWindowOptions.parent` 设为当前窗口的 `Some(window.id())`，再调用 `open` 打开子窗口，初始主题随 `BrowserWindowOptions.data` 传递。
+2. 应用切换主题时调用 `set`。将桌面事件分发给 `handle`，每轮调用 `flush`，将最新有效状态发给子窗口。`NativeThemeUpdated` 会更新系统偏好，显式预设保持不变。组件库不会自行取走应用事件。
+3. 绑定界面时读取 `current()`。编辑全局配置时从 `source().clone()` 开始，避免切换字体时将自动主题锁定为当前明暗。独立窗口可调用 `set_overrides(ThemeOverrides { rtl: Some(true), ..Default::default() })` 仅覆盖方向，传入 `ThemeOverrides::default()` 即恢复最新继承值。
+4. 如果应用已使用 `BrowserWindowOptions.data`，可在自己的数据格式中嵌入 `WindowTheme::encode()` 的结果，接收时使用 `decode`。默认的 `open` 拒绝覆盖已有数据。
 
 [双窗口示例](examples/themes/src/ProviderWindows.rv) 演示浅色、深色及随库字体与系统字体切换。[验证说明](docs/portable-visual.zh-CN.md) 列出了截图和像素比较命令。
 

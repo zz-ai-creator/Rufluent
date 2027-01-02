@@ -4611,6 +4611,11 @@
   --strokeWidthThickest: 4px;
   --strokeWidthThin: 1px;
 }
+:where(.provider) :where(.provider) {
+  --fontFamilyBase: inherit;
+  --fontFamilyMonospace: inherit;
+  --fontFamilyNumeric: inherit;
+}
 .provider {
   background: var(--colorNeutralBackground1); color: var(--colorNeutralForeground1);
   font-family: var(--fontFamilyBase); font-size: var(--fontSizeBase300);

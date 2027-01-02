@@ -52,8 +52,8 @@ def main():
                                    if color == (20, 125, 100)))
             base = (41, 41, 41) if "-dark." in name else (255, 255, 255)
             report[name] = dict(widths=widths, backgrounds=colors, brandPixels=ink)
-            if (len(widths) != 4 or not all(ink) or widths[2] <= 0 or widths[2] == expected or widths[:2] + widths[3:] != [expected] * 3
-                    or colors != [base, base, (219, 237, 250), base]):
+            if (len(widths) != 5 or not all(ink) or widths[2] <= 0 or widths[2] == expected or widths[:2] + widths[3:] != [expected] * 4
+                    or colors != [base, base, (219, 237, 250), base, (41, 41, 41)]):
                 raise ValueError(f"{name}: {report[name]}")
     if len(report) != 6:
         raise ValueError("Incomplete theme change matrix")

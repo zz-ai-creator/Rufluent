@@ -23,6 +23,10 @@ class NestedProviderTest(unittest.TestCase):
                  "teamsDarkV21", "teamsHighContrast"]
         # The nested and named selectors have equal specificity. Source order
         # determines whether an explicit theme can replace inherited colors.
+        self.assertEqual(palettes.pop(), (":where(.provider) :where(.provider)", {
+            "--fontFamilyBase": "inherit", "--fontFamilyMonospace": "inherit",
+            "--fontFamilyNumeric": "inherit",
+        }))
         self.assertEqual([selector for selector, _ in palettes], [
             ":where(.provider)", ":where(.provider)", ':where(.provider) :where(.provider:not([data-theme="auto"]))',
             *(f':where(.provider[data-theme="{name}"])' for name in names),

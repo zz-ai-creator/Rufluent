@@ -1,6 +1,6 @@
 <template title="Provider owner" width="416px" height="112px">
     <div class="board">
-      <RFluentProvider v-if="dark" theme="webDark" :class="{ brand: branded }">
+      <RFluentProvider v-if="dark && !rtl" theme="webDark" dir="ltr" :class="{ brand: branded }">
         <div class="controls">
           <RButton appearance="primary" aria-label="Create">Create</RButton>
           <RToggleButton aria-label="Pin">Pin</RToggleButton>
@@ -8,7 +8,23 @@
           <RLabel>Project</RLabel>
         </div>
       </RFluentProvider>
-      <RFluentProvider v-if="!dark" theme="webLight" :class="{ brand: branded }">
+      <RFluentProvider v-if="!dark && !rtl" theme="webLight" dir="ltr" :class="{ brand: branded }">
+        <div class="controls">
+          <RButton appearance="primary" aria-label="Create">Create</RButton>
+          <RToggleButton aria-label="Pin">Pin</RToggleButton>
+          <RButton disabled aria-label="Delete">Delete</RButton>
+          <RLabel>Project</RLabel>
+        </div>
+      </RFluentProvider>
+      <RFluentProvider v-if="dark && rtl" theme="webDark" dir="rtl" :class="{ brand: branded }">
+        <div class="controls">
+          <RButton appearance="primary" aria-label="Create">Create</RButton>
+          <RToggleButton aria-label="Pin">Pin</RToggleButton>
+          <RButton disabled aria-label="Delete">Delete</RButton>
+          <RLabel>Project</RLabel>
+        </div>
+      </RFluentProvider>
+      <RFluentProvider v-if="!dark && rtl" theme="webLight" dir="rtl" :class="{ brand: branded }">
         <div class="controls">
           <RButton appearance="primary" aria-label="Create">Create</RButton>
           <RToggleButton aria-label="Pin">Pin</RToggleButton>
@@ -17,9 +33,11 @@
         </div>
       </RFluentProvider>
       <div v-if="!child" class="actions">
-        <RButton @click="open()">Open</RButton>
-        <RButton @click="toggle()">Change</RButton>
-        <RButton @click="font()">Font</RButton>
+        <RButton size="small" @click="open()">Open</RButton>
+        <RButton size="small" @click="toggle()">Change</RButton>
+        <RButton size="small" @click="font()">Font</RButton>
+        <RButton size="small" @click="flip()">RTL</RButton>
+        <RButton size="small" @click="follow()">System</RButton>
       </div>
     </div>
 </template>
@@ -37,6 +55,7 @@ fn mounted(state: &mut State, tasks: &mut Tasks<State>) {
     state.windows = ThemeWindows::new(&info, WindowTheme {
         preset: "webDark".into(), palette: "brand".into(), rtl: false,
     });
+    state.windows.observe_native(&window.native_theme());
     tasks.every("desktop", 80, move |state| {
         for event in window.take_events().unwrap_or_default() {
             state.windows.handle(&info, &event);
@@ -45,6 +64,7 @@ fn mounted(state: &mut State, tasks: &mut Tasks<State>) {
     }).expect("desktop events");
 }
 impl State {
+    fn rtl(&self) -> bool { self.windows.current().rtl }
     fn dark(&self) -> bool { self.windows.current().preset == "webDark" }
     fn branded(&self) -> bool { self.windows.current().palette == "brand" }
     fn open(&mut self, tasks: &mut Tasks<Self>) {
@@ -55,14 +75,24 @@ impl State {
             ..Default::default()
         });
     }
+    fn flip(&mut self) {
+        let mut theme = self.windows.source().clone();
+        theme.rtl = !theme.rtl;
+        self.windows.set(theme);
+    }
     fn font(&mut self) {
-        let mut theme = self.windows.current().clone();
+        let mut theme = self.windows.source().clone();
         theme.palette = if self.branded() { "system" } else { "brand" }.into();
         self.windows.set(theme);
     }
     fn toggle(&mut self) {
-        let mut theme = self.windows.current().clone();
+        let mut theme = self.windows.source().clone();
         theme.preset = if self.dark() { "webLight" } else { "webDark" }.into();
+        self.windows.set(theme);
+    }
+    fn follow(&mut self) {
+        let mut theme = self.windows.source().clone();
+        theme.preset = "auto".into();
         self.windows.set(theme);
     }
 }
@@ -76,7 +106,7 @@ impl State {
   font-display: swap;
 }
 .board { height: 100%; display: flex; flex-direction: column; }
-.actions { display: flex; flex-direction: row; gap: 12px; padding-left: 16px; }
+.actions { display: flex; flex-direction: row; gap: 4px; padding-left: 8px; }
 .brand { --fontFamilyBase: "PortableInter"; }
 .controls { display: flex; flex-direction: row; align-items: center; padding: 16px; gap: 12px; }
 </style>

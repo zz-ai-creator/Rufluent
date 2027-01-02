@@ -106,8 +106,17 @@ $node.GetCurrentPattern([Windows.Automation.InvokePattern]::Pattern).Invoke()
                 raise ValueError("Wrong Win32 owner")
             if user.GetDpiForWindow(child) != user.GetDpiForWindow(owner):
                 raise ValueError("Owner and child require matching DPI for pixel comparison")
+            import winreg
+            with winreg.OpenKey(winreg.HKEY_CURRENT_USER,
+                                r"Software\Microsoft\Windows\CurrentVersion\Themes\Personalize") as prefs:
+                try:
+                    light = winreg.QueryValueEx(prefs, "AppsUseLightTheme")[0]
+                except FileNotFoundError:
+                    light = 1
+            system = "light" if light else "dark"
             sequence = (("dark", None), ("light", "Change"), ("dark", "Change"),
-                        ("dark", "Font"), ("dark", "Font"))
+                        ("dark", "Font"), ("dark", "Font"), ("dark", "RTL"), ("dark", "RTL"),
+                        (system, "System"))
             for i, (theme, action) in enumerate(sequence):
                 if action:
                     click(action)
@@ -123,10 +132,18 @@ $node.GetCurrentPattern([Windows.Automation.InvokePattern]::Pattern).Invoke()
                     rows[role] = frame.crop((0, 0, *chrome.size))
                 if i == 0:
                     original = rows["child"]
+                if i == 5:
+                    left = (round(24 * scale), round(24 * scale))
+                    right = (original.width - left[0] - 1, left[1])
+                    if (original.getpixel(left) == original.getpixel(right)
+                            or rows["child"].getpixel(right) != original.getpixel(left)
+                            or rows["child"].getpixel(left) != original.getpixel(right)):
+                        raise ValueError("RTL did not move the primary button to the right")
                 report[key] = dict(
                     owner=compare(rows["child"], rows["owner"], out / f"{key}.owner.png"),
-                    chrome=None if i == 3 else compare(rows["child"], chrome, out / f"{key}.chrome.png"),
-                    fontChanged=original.tobytes() != rows["child"].tobytes() if theme == "dark" else None,
+                    chrome=None if i in (3, 5) else compare(rows["child"], chrome, out / f"{key}.chrome.png"),
+                    fontChanged=original.tobytes() != rows["child"].tobytes() if theme == "dark" and i != 5 else None,
+                    rtlChanged=original.tobytes() != rows["child"].tobytes() if i == 5 else None,
                     themeMatched=rows["child"].getpixel((2, 2)) == chrome.getpixel((2, 2)),
                 )
         finally:
@@ -135,6 +152,7 @@ $node.GetCurrentPattern([Windows.Automation.InvokePattern]::Pattern).Invoke()
     (out / "report.json").write_text(json.dumps(report, indent=2))
     print(report)
     return int(any(row["owner"]["peak"] or not row["themeMatched"] or (row["chrome"] and row["chrome"]["over8"])
+                   or row["rtlChanged"] is False
                    or (row["fontChanged"] is not None and row["fontChanged"] != (row["chrome"] is None))
                    for row in report.values()))
 
